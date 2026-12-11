@@ -1,0 +1,143 @@
+# The literature, claim by claim
+
+This file lists published objections to argumentation ethics (AE), and published replies to them. Each
+claim is classified by the kind of objection it is (strategy.md §2) and mapped to where the model stands
+on it. The model's results and premises are numbered as in premises.md: `#n` is a result, `R`/`C`/`F`/`D`
+is a premise.
+
+**Kinds of objection:**
+- **A**: a premise (the presupposition is different);
+- **B**: an inference (it doesn't follow);
+- **C**: expressivity (a norm is left out);
+- **D**: the model (robots aren't arguers);
+- **E**: metaethics (outside the model).
+
+**Where each claim stands:**
+- **answered**: the model refutes it or meets it, with a witness or a proof;
+- **conceded**: the model agrees with the critic;
+- **reading**: it turns on a premise the model names but doesn't settle;
+- **open**: not yet modelled;
+- **outside**: kind E.
+
+Every row below cites a text that was read. Rows taken from a source through another author's quotation say
+so. Sources not yet read are listed at the end. Page numbers are the journal's.
+
+## Murphy and Callahan (2006)
+
+"Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of Libertarian Studies* 20(2): 53–64.
+Read in full.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| MC1 | The argument covers only body parts needed to argue, not legs or a kidney | 56 | A | **answered** while the part is in the body: taking it uses the body, and self-ownership forbids that with no premise about goods (#27, `ae justify parts`). Once a part is out of the body it is a far good: **reading** (R10/R11, #4) |
+| MC2 | At best the argument protects the body only during the debate (conscription) | 56 | A | **answered** given R1 and R4: the standard under which only dialogues in progress count fails its own test at every length (`actual_fails_every`, #1–2) |
+| MC3 | A rule may be upheld by force if it was defended beforehand (the noisy patron ejected from a cinema) | 57–58 | B | **conceded**, and it doesn't count against AE as modelled. What binds is the earlier dialogue (R1), not whether debate is possible now. The patron's agreement is a convention like C1, and ejecting him is the possessor's defence of its room (#5, #15) |
+| MC4 | One may consistently argue for a right to club someone | 58 | B | **answered**: the act of arguing it is consistent; the norm argued for is refuted by its victim's counted dialogue (#1) |
+| MC5 | Rights proved only for debate participants: Aristotle may deny them to barbarians | 58 | A/C | **answered** for anyone who can argue: renaming robots renames the verdict, so a norm that gives one robot what it denies another in the same position is refuted (`impartial`, #23, caste and privilege rules). The boundary of who can argue remains (MC6) |
+| MC6 | Animals, infants and the comatose, none of whom can debate | 59–60 | A | **conceded** for those who never argue (#11: unprotected). A future arguer is protected by custody under R8 and R9 (#11): a **reading** |
+| MC7 | Universalisability could equally prove equal shares for all (fn. 3) | 59 | C | **answered**: equal-share norms are among the candidates (D3), and `all`, `shared` and "necessity shares" are refuted (#2, #26) |
+| MC8 | A theist may hold that God owns everyone without contradiction | 60–61 | C | **answered**: an owner outside every dialogue gets nothing. `authority` fails its own test (#2), and an owner's command over a robot's body is refuted (#13). Van Dun's reply: one would have to argue with God, not about God |
+| MC9 | Needing standing room doesn't make one its owner; the Georgist; Hoppe commits the same fallacy for the body | 61 | A | **answered**: the asymmetry is letting go. Room held is possessed until let go (#3); room needed but not held gives no title (#26); a body is never let go (R5) |
+| MC10 | Dependence stacks the deck (a worker reliant on his wage) (fn. 8) | 61 | A | **answered**: reading withholding the means to argue as prevention fails the self-application test, for the last unit and for a surplus (#26) |
+| MC11 | Rothbardians themselves let criminals be enslaved; may a convict appeal? | 62 | B | **conceded** against Rothbard: punishment is refuted. An aggressor can't object to force up to its act's degree and no more (#5, #24) |
+| MC12 | Slaves argue, so self-ownership isn't a precondition of arguing (after Friedman 1988) | 62–63 | A/D | **answered**: norms are entitlements and histories record control (D2). The dialogue a slave could have begun counts, and its body is its own though another controls it (#1) |
+| MC13 | If the argument doesn't prove criminals own themselves, it proves it for no one | 64 | B | **answered**: aggression is defined in the model, and the exemption (R7) says exactly what an aggressor can't object to (#5) |
+
+## Eabrasu (2009)
+
+"A Reply to the Current Critiques Formulated Against Hoppe's Argumentation Ethics." *Libertarian Papers*
+1, 20. Read in full. A defence that separates the definition of self-ownership from its justification.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| E1 | Against Terrell (2000): the axiom is a matter of logic, not faith | 7–8 | (reply) | Made exact: proved, but given R1–R4 (#2). Terrell is right that there are premises, and the ledger lists them |
+| E2 | Against Godefridi (2004): the claim is descriptive, so no "ought" is derived from an "is" | 11–12 | (reply) | Agreed: refutation is defined (R3). Godefridi's gap between control and appropriation lands on R1 and R4, which the reply leaves unnamed |
+| E3 | Who counts (the criterion) is separate from the justification | 9–11 | (reply) | The model shows more: for those who can argue, no criterion is needed (#23). Only the boundary is left (#11) |
+| E4 | Against MC1: the body is the arguer's as a whole, by definition | 13–15 | (reply) | The model needs no definition for a part in the body (#27). Eabrasu's fallback, that a part is "a fortiori homesteaded", is #4 for a part taken out |
+| E5 | Against MC2: the contradiction lies between a claim and its conditions, so absent persons are covered | 15–17 | (reply) | Holds given R1 (counterfactual dialogues count) and R4 |
+| E6 | A slave who obeys is not the author of its words, and coercion and argument are distinct | 17–23 | (reply) | Authorship under coercion is a **reading** (#25): without duress the threatened hand answers; under duress (R10) its threatener does. Eabrasu treats it as necessary to ethics; the model finds it isn't forced |
+| E7 | Against MC9: land used to argue may be lent, while the body can't be | 23–24 | (reply) | Same verdict for a different reason: room held is possessed (#3), need gives no title (#26) |
+| E8 | The argument justifies defence; punishment needs another theory (Kinsella's estoppel) | 19 | (reply) | **answered** more sharply: estoppel is consistent only if the exemption outlasts the act (R7′, a reading not selected), and punishment beyond the act's degree is refuted (#24) |
+| E9 | Future work: the logical structure of the contradiction; reflexivity; self-ownership is necessary, not sufficient, for homesteading | 25 | (agenda) | The project is that study. The gap between #1 and #3–4 is where reflexivity ends |
+
+## Van Dun (2009)
+
+"Argumentation Ethics and the Philosophy of Freedom." *Libertarian Papers* 1, 19. Read: §§I–II, VII,
+VIII (in part) and X. A defence built on presumptions (of rationality, innocence and self-ownership) that
+hold until rebutted.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| V1 | Arguing about principles differs from arguing about particular cases | 4 | (reply) | The model's norms are principles (functions of every history), and its witnesses are particular cases |
+| V2 | Of the alternatives (I own me and you own you; I own you and you own me; I own both of us; you own both; we both own both; no one owns either), only self-ownership survives argument | 22–23 | (reply) | **made exhaustive**: every such norm, 4^5652 of them at three rounds, is a candidate, and only self-ownership survives (#1, D3) |
+| V3 | A tortfeasor who refuses restitution makes himself an outlaw and loses every claim, self-ownership included; a repentant one may not be punished | 16–18 | B | Agreed on the repentant (#17, #24). **Disagreement** on the outlaw: forfeiting all protection fails the test (`forfeiture_fails`). Withholding the good is a continuing aggression, so proportionate force to recover it is permitted while it lasts (#17) |
+| V4 | Needing a court translator doesn't make him yours; needing standing room in a Chinese court doesn't make the soil yours | 20–21 | A | Agreed (#26) |
+| V5 | Whether God owns us would have to be argued with God, not about God | 21 | C | Agreed (MC8) |
+
+## Kinsella
+
+Read only in part, through reprints on the author's site; page numbers unavailable:
+- "Defending Argumentation Ethics: Reply to Murphy & Callahan" (2002), reprinted as chapter 7 of *Legal
+  Foundations of a Free Society* (2023);
+- "Argumentation Ethics and Liberty: A Concise Guide" (*Mises Daily*, 2011).
+
+The estoppel claim (K4) is quoted through Eabrasu (2009, 19).
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| K1 | Universalisability is "a purely formal criterion" (quoting Hoppe), a first filter only | (reply) | Not needed as a separate filter: it follows (#23) |
+| K2 | An objective link between owner and resource is required: first use, not verbal decree | (reply) | Agreed: title by declaration is refuted (#8) |
+| K3 | Aristotle granting rights to Greeks only would be particularistic | (reply) | Agreed (#23) |
+| K4 | Estoppel: an aggressor can't object to punishment proportionate to his act (Kinsella 1996b) | B | **reading**: consistent if the exemption lasts (R7′), refuted if it lasts only while he acts (#24) |
+
+## Slenzok (2022)
+
+"The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language, and the Conflict-Freedom
+Principle." *Analiza i Egzystencja* 58, 35–64 (doi:10.18276/aie.2022.58-03). Read in full. A defender's
+reconstruction: Hoppe's a priori of argumentation depends on Apel's consensus theory of truth, and AE is best
+read as a theory of rational conflict-freedom. Hoppe's own words are quoted from Slenzok's 2017 interview and
+from Hoppe 2016b ("On the Ethics of Argumentation").
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| S1 | Hoppe's step from "one can't argue that one can't argue" to "every truth claim must be decided in argument" infers a universal from a particular. The "must" has to be a duty to argue, and the contradiction is with that duty | 43–45 | E | **outside**. The model is conditional: a norm is refuted given R1–R4, with R3 defining refutation. That is the "if"-ethics of early Hoppe, which Slenzok rejects (fn. 7). A duty to argue is what would make the conditional bind (premises §4) |
+| S2 | Hoppe (2016b): whoever refuses to argue is owed no argument | 43 | A | Consistent for a robot that never argues: it is unprotected (#11). A robot that can argue but refuses keeps its body, because its counterfactual dialogue counts (R1). Refusing to argue doesn't forfeit anything |
+| S3 | That arguing is public, between real others, is a premise Hoppe leaves undefended. Apel's case against solipsism fills it | 44–45, 54 | A | **fact** in the model: F2 assumes two robots in symmetric roles and doesn't argue for it |
+| S4 | Hoppe (1987): valid is what everyone can agree to as an autonomous subject, "not under threat of violence" (plus competence, truthfulness, dedication) | 46, fn. 10 | A | **textual support for R10**. If agreement under threat isn't consent, then a threat to a held good decides one's answer. Duress is then part of arguing, not a convention. This favours the duress reading of #25 and the R10 route to far goods (#4). It is support, not proof |
+| S5 | Hoppe: actual agreement guarantees nothing; a claim is made toward an indefinite community and stays open | 53 | A | This is R1: dialogues never held count, including later ones. The model doesn't take R1 from a theory of truth. Given R2–R4, it is the only one of seven standards that passes the self-application test (#2) |
+| S6 | Against MC5: universalisation is grounded in the indefinite community. Every claim addresses all rational beings, so all have identical rights | 55 | (reply) | Same conclusion by another route: impartiality follows from renaming (#23), with no separate premise of universalisation. The model needs Slenzok's community only as R1 |
+| S7 | Against MC2: consensual truth is a regulative idea, so argument never ends, and rights don't end with a debate | 55 | (reply) | **gap**. That argument never ends doesn't protect a particular robot after its dialogue ends. The model needs R1 (later dialogues count) and R4 (a dialogue goes on until let go), and the reply names neither. Without R4, "only while arguing" returns (premises §3) |
+| S8 | Against MC1, MC12 and Frederick: AE is transcendental, not a claim about physical preconditions. An assault on legs or kidneys ends a peaceful exchange | 55–56 | (reply) | Agreed that norms are entitlements, not conditions (D2, #1). Same verdict on the kidney, different reason: taking it out uses the body (#27). Slenzok's reason, that the assault halts the exchange, doesn't reach a part already out, which the model also leaves to R10/R11 |
+| S9 | A slave: a master who refrains from force while arguing has a duty, so by Hohfeld someone holds the correlative right. Only the slave can hold it, since any other holder is another slaver. So refusing to free the slave is a performative contradiction | 57 | B | Three gaps, closed by the model. (i) The right might be no one's, or anyone's; D3 includes both, and only self-ownership survives (#1), which makes the step exhaustive as with V2. (ii) Restraint during a debate gives a right during the debate; freedom afterwards needs R1 and R4 (as in S7). (iii) That the master refrains "out of duty" is assumed, and a master restrained by prudence admits nothing. The model doesn't depend on the master's motive: the slave's counted dialogue refutes the norm |
+| S10 | Conflict-freedom is the kernel: proposing a conflict-generating norm is a performative contradiction | 57–58 | A | **discrepancy**: in the model, conflict-freedom and the test come apart both ways. *Conflict-free but refuted:* "sovereign: A owns both bodies and the good" has one decision-maker for everything. B's dialogue refutes it at `[AA_]`, and Slenzok concedes (p. 59) that conflict-freedom with non-contradiction doesn't exclude it. *Conflicts allowed, yet surviving:* AE leaves an unheld good to anyone, so two robots may both reach for it, and F4 (one holder at a time), not the norm, settles who gets it. "A part taken out is anyone's" passes without reliance (#27). So the test does the selecting; conflict-freedom is neither necessary nor sufficient for it |
+| S11 | Conflict-generating norms are self-contradictory (Steiner, Dominiak: compossibility). A right to care for both A and B, with one ventilator, is a contradiction | 58–59 | B | **built in, then found**. The model can't express incompossible rights: a norm gives each resource one verdict per history (D3), so two exclusive titles to one ventilator aren't candidates. What the model does test is the reading behind such a right, withholding as prevention. Two dialogues then demand the one unit and no norm survives (#26). That is the ventilator, reached by the test rather than assumed |
+| S12 | AE is no empirical theory of conflict reduction. It gives a principled resolution of every dispute, if followed | 59 | (reply) | Agreed: without an arbiter, the possessor keeps a contested good (#15); survival doesn't select rules (#22) |
+| S13 | Ownership of brain and mouth only, bare possession ("not even a normative proposal") and slavery can't realise conflict-freedom | 59–60 | (reply) | Each is a candidate, refuted with a witness: levy (#27), master, caste, sovereign (#1, #23). The model treats possession as title as a norm ("might makes right: whoever controls each resource") and refutes it, rather than calling it non-normative |
+| S14 | With harmony of interests, joint ownership (kibbutz, marriage) is conflict-free | 40, fn. 5 | C | **answered** (#28, `ae justify joint`). Pooling a good by agreement gives no joint title, whether it lets the good go or not. A co-owner's right to use, or take, what its partner holds is refuted, because the holder can argue from it anew, like a binding promise (#18). What co-owners can share is use by delivery, as often as they like. Under harmony nobody takes, so a kibbutz or a marriage needs no more than that |
+| S15 | Hoppe moved from labour-mixing (1987) to first possession, meaning exclusive physical control (2016b, 2021) | 41–42 | A | **convention** (#29, C7, `ae justify labour`). Working on a good uses it, so labour presupposes possession and acquires nothing first possession doesn't. The two differ only on abandonment: does dropping a good one worked on let it go? Both readings pass the test, so R5's "dropping lets go" is a choice, not forced |
+| S16 | All potential arguers are subjects of identical rights | 55 | A | **discrepancy**. The model gives a potential arguer (a drone) custody, not self-ownership: restraint is permitted, harm forbidden (#11, R8). Identical rights for potential arguers would forbid restraint, which R9 rules out, since a drone could then never be operated and made autonomous |
+
+## Not yet read
+
+Next to read and encode:
+- Friedman, Yeager, Steele, Rasmussen and Rothbard in *Liberty* (November 1988), with Hoppe's replies;
+- Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
+- Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
+- Block's rejoinder to Murphy and Callahan (*Journal of Libertarian Studies* 22, 2011);
+- Kinsella, "Punishment and Proportionality: the Estoppel Approach" (*Journal of Libertarian Studies* 12(1),
+  1996);
+- van Dun's comment on Murphy and Callahan;
+- Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
+- From Slenzok (2022): Schmelzer, "Against Absolute Certainty" (2013, a critical-rationalist critique);
+  Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
+  Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
+
+From discourse ethics: Habermas and Apel on whether argument yields democracy or welfare rights (#20 and
+#26 bear on both).
+
+## Adding a source
+
+1. Read the text; quote nothing you haven't read.
+2. Add one row per distinct claim: what it says, the page, its kind (A–E), and where it stands.
+3. If it stands **open**, encode it: a rival standard, a named rule in `rust/src/justify.rs` (or a sibling
+   module), or a new reading. Then run it, record the witness, and add the result to premises.md.

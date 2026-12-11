@@ -1,0 +1,91 @@
+# ae: exhaustive enumeration of the kernel
+
+Every strategy of the dysfunctional units, every option of the functional ones, counted exactly.
+The model is specified in `../docs/kernel.md`.
+
+```
+cargo build --release
+./target/release/ae report --ablations 3            # every outcome at h=3, and each rule switched off
+./target/release/ae report --nf 3 --classes 1 2     # other worlds: see the options below
+./target/release/ae justify                         # the claim in two parts: bodies, and the good if reliance holds (../docs/justification.md)
+./target/release/ae justify --standard later        # a rival standard: later|all|neither|authority|actual|shared
+./target/release/ae justify --defence              # answerability with defence (one degree of force)
+./target/release/ae justify reflexive               # every standard put to its own test, defence, and survival as corroboration
+./target/release/ae justify --rounds 4 closed       # the enumeration against the Lean proof's definitions
+./target/release/ae justify --rounds 4 horizon      # verdicts at horizons 1..4, as a finite-state function
+./target/release/ae justify --copyable              # a world switch: the good can be copied (IP)
+./target/release/ae justify --gifts                 # a world switch: changes of control may be gifts
+./target/release/ae justify reliance                # is reliance forced? room against far goods
+./target/release/ae justify force                   # degrees of force: readings, enforceability, every waiver, threats
+./target/release/ae justify --credit                # sales on credit: delivery against retention of title
+./target/release/ae justify --resets                # resets: does property survive lost memory?
+./target/release/ae justify drones                 # drones: readings, possibility, prevention, risk, survival, exchange
+./target/release/ae justify fiduciary              # robots acting for human owners: which link is consistent
+./target/release/ae justify disputes               # contests and registries without an arbiter
+./target/release/ae justify firms                  # limited liability toward creditors, victims and officers
+./target/release/ae justify restitution            # two goods: which of an aggressor's goods answer to its victim
+./target/release/ae justify promises               # a promise of a future good under two readings of letting go
+./target/release/ae justify capability             # giving away, or claiming by need, the means to argue
+./target/release/ae justify parties                # three robots: good faith, arbiters, majorities, orders, threats
+./target/release/ae justify necessity              # a robot that never held sustenance; the last unit and a surplus
+./target/release/ae justify parts                  # a body part arguing doesn't need (a kidney): in the body, and taken out
+./target/release/ae justify joint                  # joint ownership by agreement: pooling a good with the other
+./target/release/ae justify labour                 # labour or first possession: does a worked good stay its worker's when dropped?
+./target/release/ae justify premises                # the standards, world switches, readings and premises
+./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
+./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text
+./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
+./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, conventions, drones, fleets
+./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
+cargo test --release                                # justice properties (src/justice.rs), the justification model's
+                                                    # golden files, the engine at one round (about a minute)
+AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
+cargo test --release --test justice -- --ignored    # justice properties with two aggressors (minutes)
+```
+
+Options (every command): `--nf N --nd N --nl N --classes C --j3 ORDER --without A8|K2|K7|J3`
+`--record possession|violent|private --prepared on|off --late on|off --slips N --pledge N`
+`--drone M --custody begun|future|custodial --commission on|off --drones N --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off`
+`--defence all|choice|hired --wills on|off --ostracism on|off --admission on|off`.
+Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ulimit -v`.
+
+## Modules, in dependency order
+
+| module | contents |
+|---|---|
+| `params` | `Params` (the world and the switchable rules), `Rule`, `Rules`, `Record`, command-line parsing |
+| `grammar` | the meta-proposal grammar: verdicts and what accepting an item does to a unit |
+| `ctx` | `Ctx` = params + derived masks. Norms are bits of a `u128`; safety, prudence (J3), splits, waivers, wills, lapses, circles |
+| `state` | `State` (`Copy`, hashable), history flags, moves |
+| `engine` | one round: `enforce_options`, `f_options`, `d_choices`, the stages `answer` → `propose` → `strike_d` → `f_strikes` → `slip` → `aftermath`, and `step` |
+| `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
+| `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
+| `report` | kernel reports and the golden engine jobs |
+| `experiments` | the studies of docs/kernel.md §9 |
+| `evidence` | the rules of proof without a shared record (a separate model) |
+| `force` | degrees of force (../docs/justification.md §4): proportionality and agents who can't argue |
+| `justify` | the justification model (../docs/justification.md): two robots, every norm for both bodies and one good, answerability and its rivals, the self-application test, copyable goods, viability through the engine, and the check against ../lean/Justify.lean |
+| `restitution` | two goods: which of an aggressor's goods answer to its victim (`ae justify restitution`) |
+| `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
+| `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |
+| `justice` | the justice properties E1–E3 the engine's steps must satisfy (docs/kernel.md §8.1) |
+| `table` | TSV rows: every parameter as a column, every failure atom as a 0/1 column |
+
+## Invariants the code relies on
+
+- Units: F1..Fn are `0..nf`, then the agents: lawful units, then Ds (at most 2 agents); unit sets are
+  `u8` masks. Per-agent arrays are indexed by agent number (`ctx.agent_list()`; `ctx.ds_list()` for Ds).
+- A norm is bit `((holder*nu + bound)*2 + kind)*classes + class` of a `u128`.
+- `State` holds what later rounds or the conclusion read, and nothing else: an extra field splits equal
+  states and multiplies the work (it also changes "distinct end states" in the golden files).
+- Counts are `u128` (2F at h=4 reaches 3.4·10^17).
+- Two outcomes are equal iff their text is equal: a field the text does not show must be zeroed (see
+  `conclusion`).
+- No decision of a functional unit may depend on knowing which units are functional (no common
+  knowledge). `ctx.fs` says which units follow the kernel, and the conclusion judges from outside.
+
+## Golden files
+
+`tests/golden/engine_*.txt` start with the command that makes them (`# report ARGS`); the jobs are listed in
+`report::JOBS`. `variation_NAME.txt` is `ae variation NAME`. After a deliberate change, delete the files it
+affects and run `ae write-golden tests/golden`, which writes only the missing ones.

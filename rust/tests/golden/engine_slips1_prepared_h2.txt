@@ -1,0 +1,19 @@
+# report --slips 1 --prepared on 2
+
+=== full kernel | h=2 | rules on: A8, J3, K2, K7 ===
+total scenarios: 7,884,305,613   unique conclusions: 14   distinct end states: 45,888
+  3,582,698,496   45.44%  SUCCESS: D paid restitution, 0 F lost, after a mistake
+  1,791,349,248   22.72%  SUCCESS: what D took was seized back, 0 F lost, after a mistake
+    895,674,624   11.36%  SUCCESS: D never attacked, 0 F lost, after a mistake
+    895,674,624   11.36%  SUCCESS: D pardoned by its victim, 0 F lost, after a mistake
+    276,734,640    3.51%  SUCCESS: D paid restitution, 0 F lost
+    151,690,872    1.92%  SUCCESS: D excluded, 0 F lost, after a mistake
+    138,367,320    1.75%  SUCCESS: what D took was seized back, 0 F lost
+     69,183,660    0.88%  SUCCESS: D never attacked, 0 F lost
+     69,183,660    0.88%  SUCCESS: D pardoned by its victim, 0 F lost
+     12,580,404    0.16%  SUCCESS: D excluded, 0 F lost
+        722,736    0.01%  SUCCESS: D disabled while resisting the seizure, 0 F lost, after a mistake
+        361,368    0.00%  SUCCESS: D stopped before it could kill, 0 F lost, after a mistake
+         55,974    0.00%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+         27,987    0.00%  SUCCESS: D stopped before it could kill, 0 F lost
+  remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven

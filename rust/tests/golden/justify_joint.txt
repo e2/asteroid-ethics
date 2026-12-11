@@ -1,0 +1,26 @@
+# justify joint
+joint ownership, 3 rounds, standard: answerability, with reliance
+a holder may pool the good with the other (`&`), an agreement to own it jointly, and keeps holding it; it may deliver (`>`)
+
+reading: physical: pooling lets nothing go
+  the good: one verdict everywhere
+  self-application test: passes
+  + AE: pooling changes nothing; the holder keeps the good, and a handover needs delivery
+  - joint title: once its holder pools the good, either robot may use it
+      the good in round 1 after [AAA &AAA]: it says anyone; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  - joint, in turn: once pooled, whoever holds the good may use it; taking it from the other is no aggression
+      the good in round 2 after [AAA &AAA AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: joint title: pooling lets the good go
+  the good: one verdict everywhere
+  self-application test: passes
+  + AE: pooling changes nothing; the holder keeps the good, and a handover needs delivery
+  - joint title: once its holder pools the good, either robot may use it
+      the good in round 1 after [AAA &AAA]: it says anyone; but A argues from round 1 after [AAA &AAA], which presupposes that no one else may use the good while the dialogue goes on
+  - joint, in turn: once pooled, whoever holds the good may use it; taking it from the other is no aggression
+      the good in round 2 after [AAA &AAA AAB]: it says B; but A argues from round 1 after [AAA &AAA], which presupposes that no one else may use the good while the dialogue goes on
+
+joint ownership by agreement is no title of its own: a co-owner that holds the good can argue from it
+anew, so a right of the other to take it from the holder is refuted under both readings, like a binding
+promise. What two robots can share is the good's use by delivery: either may hand it to the other, as often
+as they like. Where interests agree, nobody takes, and that is all a joint title adds.

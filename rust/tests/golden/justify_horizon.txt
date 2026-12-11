@@ -1,0 +1,9 @@
+# justify --rounds 4 horizon
+horizons 1..4: 2 robots, 4 rounds; standard: answerability, with reliance
+state: the resource, who would hold the good without force, who controls each resource now
+
+  rounds  histories  unique  states  new  verdict a function of the state
+       1         12     yes      32   32  yes
+       2        156     yes      56   24  yes
+       3       1884     yes      72   16  yes
+       4      22620     yes      72    0  yes

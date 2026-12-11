@@ -1,0 +1,40 @@
+# justify reflexive
+self-application test: 2 robots, 3 rounds, with reliance
+a standard passes if, proposed by either robot in a dialogue in any round after any history, its surviving
+norms guarantee the proposer its body, and the good if it holds it, against everything begun later, until
+it lets go of them; with defence, except its body where it uses means of the other's that a counted
+dialogue protects
+defence: whether the surviving norms let an aggressor be stopped; failing: a community under the derived
+core with that law at h=3 (2F and 1 D), as corroboration
+
+  standard                          self-test  defence   failing
+  answerability                        passes  forbids    41.55%
+  answerability with defence           passes  permits     0.00%
+  later                                 fails  forbids    41.55%
+  later with defence                    fails  forbids    41.55%
+  all                                   fails  forbids    41.55%
+  all with defence                      fails  forbids    41.55%
+  neither                               fails  forbids    41.55%
+  neither with defence                  fails  forbids    41.55%
+  authority                             fails  forbids    41.55%
+  authority with defence                fails  forbids    41.55%
+  actual                                fails  forbids    41.55%
+  actual with defence                   fails  forbids    41.55%
+  shared                                fails  forbids    41.55%
+  shared with defence                   fails  forbids    41.55%
+
+failures:
+  later                            proposed by A in round 0 after [AAA]: at A's body in round 0 after [AAA] a surviving norm says B or anyone or no one
+  later with defence               proposed by A in round 0 after [AAA]: at the good in round 0 after [AAA] a surviving norm says B or anyone or no one
+  all                              proposed before the first round: no norm survives, so nothing can be proposed under it
+  all with defence                 proposed before the first round: no norm survives, so nothing can be proposed under it
+  neither                          proposed by A in round 0 after [AAA]: at A's body in round 0 after [AAA] a surviving norm says B or anyone or no one
+  neither with defence             proposed by A in round 0 after [AAA]: at the good in round 0 after [AAA] a surviving norm says B or anyone or no one
+  authority                        proposed by B in round 0 after [ABB]: at B's body in round 0 after [ABB] a surviving norm says A or anyone or no one
+  authority with defence           proposed by B in round 0 after [ABB]: at B's body in round 0 after [ABB] a surviving norm says A or anyone or no one
+  actual                           proposed by A before the first round: at A's body in round 0 after [AA_] a surviving norm says B or anyone or no one
+  actual with defence              proposed by A before the first round: at A's body in round 0 after [AA_] a surviving norm says B or anyone or no one
+  shared                           proposed by A before the first round: at A's body in round 0 after [AA_] a surviving norm says anyone
+  shared with defence              proposed by A before the first round: at A's body in round 0 after [AB_] a surviving norm says anyone
+
+passing: answerability, answerability with defence; passing and permitting defence: answerability with defence

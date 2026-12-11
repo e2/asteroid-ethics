@@ -1,0 +1,875 @@
+# The justification model
+
+kernel.md's engine asks whether a group of robots survives under a kernel of rules. This model asks which
+rules can be proposed at all without contradicting what proposing them presupposes. It is `ae justify`
+(`rust/src/justify.rs`). Its central theorems, and the failure of every rival standard, are proved in
+`lean/Justify.lean`.
+
+**Names.** *Reliance*: a dialogue relies on the goods it argues from (earlier: `standing`). *Forfeiture*:
+an aggressor loses its body's protection while it aggresses (earlier: clean hands). *Proportionate
+defence*: an aggressor can't object to force up to the degree of its own act (earlier: estoppel). It
+differs from Kinsella's estoppel, which also justifies proportionate punishment after the act; here
+punishment is refuted (§4). *Drones* play the part human infants play in argumentation ethics: a drone
+isn't autonomous, so it can't argue, but it will be upgraded to an autonomous robot that can. *Operating*
+a drone (controlling its body) is a restraint; destroying it is a strike. A drone never upgraded plays the
+part of an agent that never argues. Readings of a drone's protection: *begun*, *future* and *custodial*
+(earlier, for infants: actual, prospective, guardian).
+
+## 1. The claim
+
+**Its form.** Every result is a conditional: *if* arguing presupposes the readings R and the facts F hold,
+*then* the norms that survive are N. The conditionals are proved in Lean or checked exhaustively, so they
+hold a priori. Whether R is part of the concept of arguing, and whether F holds, is not settled by the
+model (§7).
+
+| Result | Readings R | Facts F |
+|---|---|---|
+| self-ownership | answerability, counterfactual dialogues, performative contradiction | a robot argues with its own body |
+| possession | the same; for far goods, uniformity (one rule for every good) | reliance: forced for room and sustenance |
+| proportionate defence | the same, and enforceability | — |
+| no intellectual property | the same | copying takes nothing from the holder |
+| transfers by delivery | the same | a gift counts as letting go |
+| property through resets | the same | a robot is its body |
+| custody of drones | the same, prevention, and possibility | force from a strike on prevents a drone's future dialogue, operation doesn't (with other facts, other readings follow: §4) |
+
+1. **Self-ownership** follows from three things:
+   - answerability: a dialogue binds every dialogue begun later, actual or counterfactual, and a
+     participant's means are its alone while the dialogue goes on;
+   - performative contradiction: a norm that forbids what a counted dialogue presupposes is refuted;
+   - the facts of arguing: a robot argues with its own body, and either robot may propose.
+2. **Possession of a good** (by its first peaceful holder, until it lets go) follows from the same, **if
+   `reliance` holds**: arguing uses the good the arguer holds. Without `reliance`, nothing about goods
+   follows. `reliance` is itself forced for the goods arguing needs, now (room) or to go on arguing
+   (sustenance): a critic who rejects it can be deprived of them mid-argument, so its standard fails the
+   self-application test (§4). For goods arguing doesn't need, it follows if one rule must cover every good
+   (uniformity), itself a premise.
+
+In both parts the result is AE's rule, and only it, wherever a resource is in use. Every rival standard
+and every named rival rule is refuted by a concrete history.
+
+3. **Proportionate defence, from argument alone.** With degrees of force, an aggressor can't object to
+   force up to the degree of its own act (proportionate defence), and can object to more. Forfeiture (any force against
+   an aggressor) fails the self-application test; plain answerability (no force at all) passes it but is
+   unenforceable: the arguer may not even free itself from a robot silencing it. Proportionate defence is the only
+   reading that passes both, and it is also the one that survives (§4). Punishment and excessive defence
+   are refuted.
+4. **No intellectual property.** Where a good can be copied, an exclusive right to every copy is refuted:
+   whoever argues from its own copy presupposes that it may use it (§3).
+5. **Transfers by delivery.** If a gift counts as letting go, a delivered gift passes title; title
+   without delivery and voluntary slavery are refuted (§3).
+6. **Property survives a reset.** A standard under which a reset (lost memory) ends a robot's dialogues
+   fails the self-application test, given that the robot is its body (§3).
+
+**Not derived:**
+- sales on credit: whether title passes on delivery or on payment. Both readings pass the test, and under
+  each the verdict is unique, so it is the parties' convention (§3);
+- protection of agents who can't argue yet, such as drones: argument rules out protection that forbids
+  operation (no robot could be made autonomous under it); custody over no protection follows if counterfactual
+  dialogues are read as prevention, given that a strike prevents a drone's future dialogue and operation
+  doesn't (§4). Agents that never argue stay unprotected;
+- property in far goods: it follows from uniformity, one rule for every good, which is a premise (§4).
+
+They are consistent with the claim (§6), and kernel.md treats them as conventions.
+
+## 2. The model
+
+**World.** Two robots, A and B, each with a body, and one good. A history records, round by round, who
+controls A's body, who controls B's body and who holds the good. `[AB_ BBA]` means: first each robot
+controls its own body and nobody holds the good; then B controls both bodies and A holds the good.
+
+**Norms.** A norm says who may use each resource after each history: A, B, anyone, or no one. Every
+such norm is a candidate. With 3 rounds there are 1,884 histories and 4^5652 norms.
+
+**Dialogues.**
+- Robot x argues from some round, or from before the first round.
+- It uses its body and, under `reliance`, the good it holds then.
+- Proposing presupposes that no one else may use these means while the dialogue goes on, which is
+  until x lets the good go. A body is never let go.
+- A robot whose body another controls can't argue, but under answerability the dialogue it *could* have
+  begun counts: another controls a body only by force.
+
+**Refutation.** A norm is refuted if it forbids, at some history, what a counted dialogue presupposes
+there. The survivors at each history are what every unrefuted norm may say.
+
+**Standards** (`--standard`): which dialogues count. AE's standard is answerability. Each rival drops
+or replaces one part of it:
+
+| Standard | Which dialogues count |
+|---|---|
+| `answerability` | every dialogue, actual or counterfactual; of two that conflict, the earlier |
+| `later` | of two that conflict, the later |
+| `all` | both |
+| `neither` | neither: a conflict is undecidable |
+| `authority` | the one A takes part in |
+| `actual` | only actual dialogues, begun in the last round |
+| `shared` | every one, but anyone may use a participant's means meanwhile |
+
+**A reading** (`--defence`): a robot that uses means another's counted dialogue protects can't count on its
+own body meanwhile. The model has one degree of force, taking control, and with one degree forfeiture and
+proportionate defence coincide (the window with k = 1, §4).
+
+**A world switch** (`--copyable`): the good can be copied. Both robots may hold it at once (`*` in a
+history), and using a copy doesn't stop the other using its own. So a dialogue standing on a copy
+presupposes only that its holder may use it ("it or anyone"), not that no one else may. A robot lets go
+when it drops its copy. Taking someone's only copy is still a wrong in the sense that a rule giving the
+good to the taker alone is refuted; but even a single holder's use is left open between it and "anyone",
+since others could copy instead of taking. The switch models goods whose use never excludes others.
+
+**A world switch** (`--gifts`, up to 3 rounds): a round's changes of control may be gifts of whoever had
+control (`>` in a history). A gift of the good is its holder letting it go to the receiver. A gift with
+no change of control is a declaration.
+
+**A world switch** (`--credit`, up to 3 rounds): a holder may give the good on credit (`?`), and the
+receiver may pay later (`$`). Two readings of letting go: *delivery*, where a gift on credit is let go at
+once, and *retention* (`--retain`), where it is let go only when the receiver pays while holding it.
+
+**A world switch** (`--resets`, up to 3 rounds): a robot may be reset (`A~`), losing the memory of its
+dialogues. Two readings: *persistence*, where a reset changes nothing, and *lapse* (`--lapse`), where it
+ends the robot's dialogues as if it had let go of what it held. The test's proposer is the robot, which is
+its body; a reset isn't letting go.
+
+**Worlds that need no switch.**
+- *Abundance:* more goods change nothing. The verdict for each good depends on its own history alone, for
+  any number of goods (`verdictS`, §5).
+- *Remote bodies:* the model has no places. A body is a means only its robot argues with, wherever it is.
+- *More robots:* the closed form is proved for any number (§5), and the self-application test is checked
+  for three (§4). A majority isn't a standard here: the robots who would vote don't stand on the good, so
+  their dialogues presuppose nothing about it; only its holder's do.
+
+## 3. Results (`ae justify`, 3 rounds; answerability gives the same at 4)
+
+| Standard | 1. Bodies | 2. The good, with `reliance` | Named rules that survive |
+|---|---|---|---|
+| answerability | AE only | AE only | AE |
+| answerability with defence | open while the robot aggresses | AE only | AE, defence |
+| `later` | AE only | AE refuted; 104 of 1,256 uses open | none |
+| `all` | AE only | no norm survives | none |
+| `neither` | AE only | 616 of 1,256 uses open | AE, not unique |
+| `authority` | AE only | AE refuted; 36 uses open | none |
+| `actual` | 2,040 of 3,768 uses open | AE refuted | might makes right |
+| `shared` | all open ("anyone") | AE refuted | none |
+
+Without `reliance`, the good is open at every use under every standard.
+
+The named rival rules (punishment, master, might makes right) are refuted under answerability with a
+witness each. For example, master: "B's body in round 0 after `[AA_]`: it says A; but B argues before
+the first round". Defence is refuted too unless hands must be clean (§6).
+
+**A good that can be copied** (`ae justify --copyable`, answerability, 3 rounds). Of the 3,276 uses of
+the good, 1,764 are forced to "anyone": all 1,092 points where both hold a copy, and the points where a
+holder's dialogue meets one of the other robot's. The rest are open between the holder and "anyone"; no
+use is forced to one robot. Of the named rules:
+- **no IP** (anyone may use the good, whoever made the copy) survives;
+- **IP** (whoever first held the good decides who may use every copy) is refuted: "the good in round 1
+  after `[AAA AA*]`: it says A; but B argues from round 1, which presupposes that it may use the good";
+- **whoever holds it** is refuted where B takes A's only copy.
+
+So argument gives no exclusive right in what can be copied. Possession of a scarce good rests on the
+conflict over a single means; a copy removes the conflict, and with it the right to exclude.
+
+**Gifts** (`ae justify --gifts`, answerability, 3 rounds: 14,424 histories). AE is unique, with title
+passing by delivered gift. Refuted:
+- **an inalienable good** (a gift passes nothing): "the good in round 1 after `[AAA >AAB]`: it says A; but
+  B argues from round 1";
+- **title without delivery** (declaring the good the other's passes title): "the good in round 1 after
+  `[AAA >AAA]`: it says B; but A argues from round 0", since A still stands on it;
+- **voluntary slavery**: "B's body in round 0 after `[>AA_]`: it says A; but B argues before the first
+  round". A body is never let go, even by gift, because the dialogue its robot could begin covers it.
+
+The closed form holds with gifts at 1–3 rounds (`ae justify --gifts closed`), and the self-application
+test gives the same result. In Lean a gift is the holder's release and the receiver's take-up at once
+(`gift`).
+
+**Gifts on credit** (`ae justify --credit`, 3 rounds). Under each reading the good has one verdict
+everywhere, and the self-application test passes:
+
+| Reading | Delivery rule | Retention rule (an unpaid giver may take it back) |
+|---|---|---|
+| delivery | survives | refuted: "after `[AAA ?AAB]`: it says A; but B argues from round 1" |
+| retention | refuted: "it says B; but A argues from round 0" | survives |
+
+So argument settles what follows from a reading, not which reading parties use: retention of title and
+delivery are equally consistent. The verdict then follows uniquely. Contract terms about when title passes
+are a convention, the one the parties choose. The closed form holds under both readings at 1–3 rounds.
+
+**Promises** (`ae justify promises`, gifts world, 3 rounds). A holder may promise the good to the other,
+due in the next round (`p`), and keeps holding it. Under each reading the good has one verdict everywhere,
+and the self-application test passes:
+
+| Rule | physical (only delivery lets go) | title transfer (a promise lets go when due) |
+|---|---|---|
+| conditional delivery: title passes on delivery, an unkept promise passes nothing | AE | refuted at `[pAAA AAB]` |
+| binding promise: title passes when due, delivered or not | refuted at `[pAAA AAA]` | refuted at `[pAAA AAA]` |
+| abandonment: when due the good is no one's, whoever holds it takes it up | refuted at `[pAAA AAB]` | survives |
+
+A binding promise is refuted under both readings: a promisor that still holds the good can argue from it
+anew, and nothing the promisee does stands on it. Even read as letting go, as the title-transfer theories
+of Rothbard and Kinsella read it, a promise doesn't hand the good to the promisee; it abandons it, and the
+promisee gets it only by taking it up first. So the title-transfer reading is consistent, but what it
+yields is abandonment, not transfer. A promise binds only through title the promisee already has: a good
+given on terms that retain it until paid (credit, above). For robots that means a contract is enforced by
+what was delivered and retained (pledges, retention of title), never by a claim on what the promisor still
+holds.
+
+**Capability** (`ae justify capability`, gifts world, 3 rounds). The good is sustenance: a robot argues in
+a round only if it held the good in the round before, so it is the means to argue (an asteroid miner's
+energy, or the tool that is its only source of it). May consent give it away? Two readings of a gift:
+
+| Rule | a gift lets go | consent keeps the means to argue |
+|---|---|---|
+| consent alienates: a delivered gift of sustenance passes title | AE, test passes | refuted at `[AAA >AAB]` |
+| consent keeps the means: a gift of sustenance passes nothing | refuted at `[AAA >AAB]` | survives, test passes |
+
+Both readings pass the self-application test, so argument doesn't settle whether a robot may give away
+what it needs to argue: like credit terms, it is a convention, and the verdict follows from the reading.
+The body differs: no reading lets it go (voluntary slavery is refuted under every one). So the capacity to
+argue is protected without a goal of survival: no force and no agreement can take the body, and the means
+to argue are protected against others while they are held. Whether one's own consent can part with them
+is open to the reading, and the second reading has a cost: no robot could ever receive sustenance by
+gift, so a robot without it could be helped by no one. With one good the model can't tell the last unit
+from a surplus, which a reading that only protects the last unit would need. Above the means to argue, a
+fiduciary's tools are protected by its mandate (only authorised gifts pass), by pledges and by prudence,
+not by argument.
+
+Necessity is refuted: a rule that lets a robot without sustenance share (`[AAA]`: anyone) or claim (`B`)
+the holder's contradicts the holder's dialogue, which stands on it. Need gives no title against a holder.
+What protects a robot that never held sustenance is the dialogue it could begin; whether one it can't
+begin for lack of means, not for force, counts is the open part of the lifeboat case.
+
+**Three parties** (`ae justify parties`, `rust/src/parties.rs`). Robots A, B and C and one good, under
+answerability with reliance. In the goods world (3 rounds) bodies stay their robots' and a round may carry
+a gift (`>`), a ruling by C as arbiter (`=A`, `=B`) or a majority's vote (`vA`, `vB`, `vC`):
+
+| Rule | Verdict |
+|---|---|
+| nemo dat: a good taken and passed on stays its owner's | AE |
+| good-faith purchase: whoever receives the good by gift owns it | refuted at `[ABCA ABCB >ABCC]` |
+| arbitration by escrow: the arbiter rules by delivering a good handed to it | AE (title passes by the gifts) |
+| the arbiter's ruling makes title | refuted at `[=BABCA]` |
+| majority makes title | refuted at `[vBABCA]` |
+| majority over the unowned: a vote gives a good no one holds | refuted at `[vAABC_ ABCB]` |
+
+A buyer in good faith gets nothing from a thief: the owner's dialogue still stands on the good, and the
+thief had nothing to give. An arbiter's ruling and a majority's vote are declarations by third parties,
+refuted as title by declaration is (§3), and as the registry is with two robots. Arbitration binds by
+delivery: the parties hand the good to the arbiter, which passes it on, so a ruling finds facts and the
+gifts carry title. Majority rule is now tested with a real majority, not a tie, and is refuted for goods:
+the voters don't stand on the good, so their dialogues presuppose nothing about it.
+
+In the orders world (2 rounds, bodies and defence) a round's changes may be made on a robot's order (`A:`,
+`B:`, `C:`), and B is C's robot. Who may the victim use force against?
+
+| Rule | the hand (only the robot using another's means is exempt) | the author too (and the robot whose order it carries out) |
+|---|---|---|
+| the hand answers: the robot holding the victim's good | AE | AE |
+| the author answers too: the robot on whose order it was taken | refuted at `[ABCA C:ABCB]` | consistent |
+| the owner answers: the owner of the robot that took it, order or not | refuted at `[ABCA ABCB]` | refuted at `[ABCA ABCB]` |
+
+Liability follows acts, not ownership: an owner never answers for what its robot did unordered. Whether
+an order makes its author answer is a reading, like the exemption itself: an order carried out is its
+author's act if an agent executing it is the author's means. That is the reading under which threats are
+force (§4), and with it a firm's officer, or an owner, who orders a taking answers as its author, and a
+shareholder who doesn't, doesn't (firms, above).
+
+**Resets** (`ae justify --resets`, 3 rounds):
+
+| Reading | Test | Surviving rule |
+|---|---|---|
+| persistence | passes | a reset robot keeps what it held |
+| lapse | fails: A proposes holding the good; A is reset and B takes it (`[AAA A~AAB]`), and a surviving norm gives it to B | a reset ends title |
+
+A standard under which forgetting ends title lets the proposer lose its good without letting it go. So,
+given that a robot is its body, its property persists through a reset. A critic who identifies the robot
+with its memory instead says the reset robot is a new one; then the proposer is gone, and the test asks
+nothing. The model makes that premise explicit. The closed form holds under both readings.
+
+**Self-ownership needs only two parts of answerability:** counterfactual dialogues (without them,
+`actual` leaves bodies open) and exclusive means (without them, `shared` does). Which of two conflicting
+dialogues counts never matters for a body, since only its own robot argues with it. "The earlier
+dialogue counts" is needed for goods alone.
+
+## 4. The self-application test (`ae justify reflexive`)
+
+A standard is itself proposed in a dialogue. It passes if, whenever either robot proposes it, in any
+round after any history, its survivors guarantee the proposer its body, and the good if it holds it,
+against everything begun later, until it lets go. With defence, the body needn't be guaranteed where
+the proposer aggresses.
+
+| Standard | Plain | With defence |
+|---|---|---|
+| answerability | passes | passes |
+| `later`, `neither` | fails: proposed at `[AAA]`, a later taker (`[AAA AAB]`) overrides or neutralises the proposer's dialogue; Rust reports it at A's body, which the lost dialogue also covered | fails |
+| `all` | fails: nothing survives, so nothing can be proposed | fails |
+| `authority` | fails: B's body when B proposes, at `[ABB]` | fails |
+| `actual` | fails: the proposer's body at `[AA_]` | fails |
+| `shared` | fails: "anyone" may use the proposer's body | fails |
+
+Only answerability passes. It passes with defence as well, so the test alone doesn't decide defence;
+enforceability does (below).
+
+**Testing `reliance`** (`ae justify reliance`). A critic who rejects `reliance` proposes its standard in a
+dialogue like anyone. If the good is *room*, a robot argues only while it holds it, so the proposer argues
+from the room it holds. If the good is *far*, arguing doesn't need it.
+
+| Good | With `reliance` | Without `reliance` |
+|---|---|---|
+| room | passes | fails: A holds the room and proposes; a surviving norm gives it to B or anyone |
+| sustenance (needed in the round before arguing; relied on from then) | passes | fails: A, sustained by it, proposes; it goes to B or anyone |
+| far | passes | passes |
+| far, under duress | passes | fails: A holds the good, B doesn't, A answers; it goes to B or anyone |
+
+The same holds with defence. So `reliance` is forced for every good arguing needs, now or to go on: a standard that
+leaves the room unprotected lets its own proposer be evicted mid-argument. For far goods both pass, and
+`reliance` stays a premise. In Lean: `no_reliance_fails` and `reliance_ok`.
+
+**Far goods and the argument from latecomers.** Hoppe argues that if latecomers' claims counted, no one
+could act at all. In the model that force is already captured: whoever rejects first use for the goods
+arguing needs (room, sustenance) is refuted. It reaches far goods only through a further premise,
+*uniformity*: one rule covers every good, since a history records who controls what, not which goods a
+dialogue needs. Then the rule must survive where `reliance` is forced, so it is AE's:
+
+| Rule for far goods | Verdict (3 rounds) |
+|---|---|
+| a rule of their own | undecided at every use (1,256 of 1,256) |
+| one rule for every good (uniformity) | AE's verdict, and only it, everywhere (also with gifts) |
+
+**Far goods and duress.** A second route to far goods needs no uniformity. A threat to a good can decide
+an argument: someone told their house will burn unless they agree doesn't argue freely, though arguing
+doesn't need the house. So a dialogue presupposes not only the goods it argues from but every good whose
+threat would decide its answer: a robot answers freely only while no one holds its good hostage. Under
+that reading (`duress` in `ae justify reliance`), `reliance` is forced for a far good as it is for room
+(Lean: `no_reliance_fails_duress`). For humans which goods a threat would reach is a matter of what each
+cares about. For a fiduciary robot it isn't: it answers to its owner for every good it holds for the
+owner, so a threat to any of them reaches its answer, and it may not accept the proposals of a robot that
+holds one of them hostage. Fiduciary duty turns duress from a psychological fact into an institutional
+one, and with it `reliance` covers every good a fiduciary holds. Where nothing is held for anyone, far
+goods still rest on uniformity.
+
+In Lean this holds at every length: `duress_forces_reliance` proves that without `reliance` the test
+fails on every history in which the proposer holds the good at a point, and with it answerability passes
+(`passes`) and the good's verdict is first use and delivery (`verdict`). So in an economy where every
+robot holds what it holds for a principal (an owner, a firm, investors who sent it), possession of far
+goods follows without uniformity (`ae justify reliance`: "every robot a fiduciary, no uniformity: AE's
+verdict, and only it, everywhere"). The premise left is a fact about that economy: that every good is held
+for someone. A robot that is its own principal fits it only if answering to itself for its goods counts
+as a duty, which is where the human case was.
+
+No test refutes a rule that names goods by their role in arguing, so uniformity is a premise: Hoppe's
+universalisability, applied to goods. It is the price of possession in far goods; without it they are a
+convention. With copyable goods, uniformity gives the copyable verdict (open between the holder and
+"anyone", §3).
+
+**Degrees of force** (`ae justify force`, `rust/src/force.rs`). Each round each robot does nothing to the
+other's body, restrains it, or strikes it. An act is an aggression if it uses more force than was
+permitted against the other then. The readings differ in what an aggressor can't object to in the next
+round: nothing (plain), anything (forfeiture), or force up to its own act's degree (proportionate defence: objecting
+to that would contradict its own conduct). The test with degrees asks that the proposer be protected
+against any force beyond the degree of its own aggression.
+
+| Reading | Test | Defence | Community failing (h=3) | Surviving rules |
+|---|---|---|---|---|
+| plain | passes | forbidden | 41.55% | no defence |
+| forfeiture | fails: B only restrains (`[-r]`), and a strike against B is permitted | permitted | 0 | no defence, proportionate, excessive |
+| proportionate defence | passes | permitted, up to the aggression's degree | 0 | no defence, proportionate |
+
+Punishment (force after the aggression ends) is refuted under all three. So is punishment in goods
+(`ae justify --gifts --rounds 4`): under *punitive forfeiture* a robot that once took the other's good
+forfeits to its victim whatever it later acquires; it is refuted at `[AAA AAB AAA >AAB]`, where B, given
+the good after returning what it took, argues from it. Restitution (the good back) is all a taking costs;
+taking back more is a new aggression. In Lean, for every history:
+`proportionate_passes`, `plain_passes`, `proportionate_cap` (the force permitted is exactly the
+aggression's degree), and `forfeiture_fails` on the one-round witness. With enforceability (below), argument alone selects
+proportionate defence, which makes proportionality derived, not a convention. The test's exemption is the
+proportionate defence principle stated once: a proposer can't consistently object to the kind and degree of act it is
+doing, and can to anything more.
+
+**Agents who can't argue** (`ae justify drones`, proportionate defence). B argues from round 1 on (a drone) or never.
+Three readings of what protects B before it argues:
+
+| B | begun (only dialogues it can begin) | future (those it will begin) | custodial (those, against a strike only) |
+|---|---|---|---|
+| drone, before round 1 | a strike permitted | nothing permitted | restraint (operation) permitted, no strike |
+| never argues | a strike permitted | a strike permitted | a strike permitted |
+
+All readings pass the self-application test: the proposers are A, and B from round 1, and none of the
+readings touches a proposer's own protection. So argument leaves the protection of drones open, and
+gives none to agents that never argue.
+
+**Survival corroborates** (`ae justify drones`, part 5). An autonomous F lives 4 rounds; a drone I is upgraded at round
+3 and needs operation (restraint) in every round before; an aggressor D may strike I in any round. F never
+aggresses, so it operates it only if restraint of I is permitted, and stops a strike only if the strike is an
+aggression. Every strategy of D (32) is a scenario; the community survives if I reaches adulthood:
+
+| Reading | Survives | I is lost unattended | I is destroyed |
+|---|---|---|---|
+| begun | 12.5% | 0 | 87.5% |
+| future | 0 | 100% | 0 |
+| custodial | 100% | 0 | 0 |
+
+Future protection forbids operation itself; begun protection leaves the drone to any aggressor.
+Custody, restraint permitted and harm forbidden, is the only reading under which a community
+outlives its first generation. Like proportionate defence, it is selected by argument and survival
+together. This is a small dedicated model: it assumes F is never attacked itself, and operates I and
+stops an illegal strike at no cost. SPEC's engine, with a drone among everything else that can go wrong
+(kernel.md §9.10), gives the same order: under `begun` 6.92% of the scenarios end with the drone destroyed and
+its destroyer free, under `future` all with it unattended, under custody almost none.
+
+**Enforceability in place of survival** (`ae justify force`). Arguing presupposes that the arguer may
+resist being silenced. So a standard must also be *enforceable*: whenever a robot's protection is
+violated, the norms permit stopping the aggressor with at least the force it used.
+
+| Reading | Self-application test | Enforceable |
+|---|---|---|
+| plain | passes | fails: B restrains A (`[-r]`), and nothing is permitted against B, so A may not free itself |
+| forfeiture | fails | passes |
+| proportionate defence | passes | passes |
+
+Proportionate defence is selected by argument alone, without survival; in Lean, `proportionate_unique`.
+
+**Every rival reading.** A reading is any rule for how much force an aggressor can't object to, by the
+degree of its act: 9 with two degrees. The test has its own reading too, the *exemption*: what a
+proposer's own aggression stops it objecting to. For every pair, a reading passes the test and is
+enforceable exactly when, at every degree, the aggression ≤ the waiver ≤ the exemption (Lean: `window`,
+for any scale of force; Rust: all 9 readings at 1–3 rounds):
+
+| Exemption of the test | Readings passing both |
+|---|---|
+| none: the proposer may object to any force, even after aggressing | none (`strict_impossible`) |
+| up to its own act's degree | proportionate defence only (`proportionate_only`) |
+| everything, or one degree more | several (`wider_not_unique`) |
+
+So the uniqueness of proportionate defence rests on the exemption, which is the aggressor's own
+performative contradiction: objecting to force up to the degree of one's own act contradicts the act;
+objecting to more doesn't. Without any exemption, the test and enforceability can't both hold, and so a
+critic who denies the exemption must give up one of them.
+
+**Threats** (`ae justify force`, last part). Under the duress reading (above) a threat decides an answer,
+so it is force against the proposer, of a degree between restraint and a strike: a prepared strike. With
+four degrees (nothing, restraint, a threat, a strike), of the 64 waivers only proportionate defence passes
+the test and is enforceable (3 rounds), and against a robot that threatened:
+
+| The most force a rule permits | Verdict |
+|---|---|
+| a counter-threat | consistent |
+| restraint only | unenforceable after `[-t]`: the threat may be stopped only with less |
+| a pre-emptive strike | refuted after `[-t]`: at most a threat survives |
+| nothing until it strikes (threats are speech) | unenforceable |
+
+A threat may be met with a threat, or with anything less the defender chooses, never with a pre-emptive
+strike (Lean: `threat_answer`). The engine stays within it: an armed D is asked to stand down, and one
+that refuses is disabled for the round (kernel.md §5.3). Without the duress reading a threat is speech: it
+violates nothing, and nothing may answer it before the strike. So whether threats may be answered at all
+is the duress reading's consequence, not a separate premise.
+
+For drones, two
+internal premises, since every autonomous robot was once a drone:
+- *possible*: a standard under which no robot could be made autonomous can't be proposed by any robot made autonomous under it,
+  so operation must be permitted. This rules out future protection;
+- *guaranteed*: the robot's own commissioning was owed protection, so a strike against a drone must be an
+  aggression, which can be stopped. This rules out begun protection.
+
+| Reading | Possible | Guaranteed |
+|---|---|---|
+| begun | yes | no |
+| future | no | yes |
+| custodial | yes | yes |
+
+Possibility is as strong as the self-application test: it asks only that the standard be one its
+proposer could have been made autonomous under. In Lean, `commissioning` checks the readings' definitions. The rivals of
+prevention are the other shields, begun and future; all pass the self-application test, since the proposer
+is autonomous. Prevention is chosen as the counterfactual clause extended in time: the `actual` standard,
+which drops the counterfactual clause, fails the test (§4), but no test in the model reaches a dialogue
+displaced in time, because the main model has no drones.
+
+**The guarantee from argument** (`ae justify drones`, parts 3–4). Two routes were tested:
+- *Enforceability over the whole life* (its time as a drone included) can't supply it. It passes under every custody
+  reading: where a reading gives a drone no protection, nothing is violated, so nothing needs enforcing.
+- *Prevention.* Answerability already counts the dialogue a robot would begin but for force. Read as
+  prevention, that dialogue presupposes that no one may prevent it. A drone can't survive a strike;
+  restraint leaves it able to argue. So before it argues, restraint is permitted and a strike is
+  forbidden: exactly custody, which passes the self-application test and is enforceable. In Lean,
+  `prevention_selects_custody`. An agent that never argues has no future dialogue, so it stays
+  unprotected.
+
+The premise doing the work is empirical, not normative: that a strike prevents a drone's future
+dialogue and operation doesn't. So it is a parameter: if force from degree k on prevents it, at most k − 1 is
+permitted before the drone argues (Lean: `prevention_shield`, for every k). If even operation prevented it,
+future protection would follow; if nothing did, begun protection; the fact assumed gives custody. The prevention reading is the same counterfactual clause that already protects
+a slave's body (§1), extended from arguments stopped to arguments never begun.
+
+**Prevention under risk** (`ae justify drones`, part 5). Force may only risk destroying a drone: each act
+has a chance of it. Operation itself may carry some risk (a drone can crash while operated); rough
+handling more; a strike is certain. Three readings of prevention:
+
+| Reading | Forbids | Operation risk-free | Operation risks 10% |
+|---|---|---|---|
+| strict | any risk | possible, no gratuitous risk | impossible: operation is forbidden |
+| necessary | more risk than operation | possible, no gratuitous risk | possible, no gratuitous risk |
+| certain | only certain destruction | permits rough handling: gratuitous risk | the same |
+
+Possibility and prevention together permit exactly the risk operation carries, and no more (Lean:
+`risk_strict_impossible`, and `risk_necessary` for every threshold and any scale of risk). Strict
+prevention collapses into future protection as soon as operation is risky: no drone could ever be
+upgraded. The rule is the drone counterpart of a duty of care: the custodian may take the risks
+operating a drone needs, never more.
+
+**Exchange: what can be sold** (`ae justify drones`, part 7). Owners may exchange a drone for a good. The
+good passes on delivery (§3); what passes with the drone is what the seller held over its body. With the
+drone upgraded at round 2, under custody:
+
+| What the buyer gets | Verdict |
+|---|---|
+| custody: it may operate the drone until its upgrade | consistent |
+| the drone as property: it may restrain it after its upgrade too | refuted after `[-- --]`: nothing survives against an upgraded robot |
+| the drone as a good: it may scrap it before its upgrade | refuted after `[--]`: at most restraint survives |
+
+Only custody can be sold: a trusteeship that ends on the upgrade, as guardianship of a child may pass
+between guardians while the child can't be sold (Lean: `exchange`, for every upgrade round and every
+sale). In the engine the delivery is `--transfer` (kernel.md §9.11).
+
+**Fiduciary robots** (`ae justify fiduciary`). Robots act for human owners, who are outside the model and
+act only by instructing their robots. The law the test leaves refers to robots and histories, never to owners, so robots of
+different owners live under one law, and each keeps its autonomy: it argues, holds, defends and deals in
+its own right. Which link to the owner is consistent with that? With A and B robots of the same owner
+(gifts world, 3 rounds):
+
+| Owner's link | Verdict |
+|---|---|
+| pooled fleet: either robot may use what either holds | refuted at `[AAA]`: A's dialogue presupposes no one else uses its good |
+| binding instruction: the owner's word reassigns a good, without delivery | refuted at `[AAA >AAA]`, as title by declaration (§3) |
+| owner's command over a robot's body, for good | refuted at `[>AA_]`, as voluntary slavery |
+| instruction as proposal: the holding robot delivers or declines | AE |
+
+So the owner's link is weak: it reaches its robots' goods by delivery between them, and their estates
+when they are removed (kernel.md §9.11), never the means of a robot that holds them. In robotics terms, a
+fleet must hand resources over, not grab them from its own robots, and two fleets need no law of their own.
+Custody of drones follows the owner, with others stepping in when its robots can't (kernel.md §9.11).
+An owner's instruction is therefore a proposal: the robot may decline it, and whether declining breaches
+its duty to the owner is a matter between the two, not the law among robots. In the engine, robots that
+obeyed instructions unevaluated failed like robots that evaluate nothing (kernel.md §9.11.2). Duress, above,
+completes the picture: a fiduciary may not deal with a robot that holds its owner's goods hostage.
+
+**Ransom: duress across two resources** (`ae justify fiduciary`, gifts world). B restrains A, holding its
+body hostage, while A gives B the good. Two readings of letting go:
+
+| Reading of a coerced gift | ransom binds (title passes) | duress voids (the good stays A's) |
+|---|---|---|
+| it lets the good go | passes | refuted at `[AAA >BAB]`: B's later dialogue relies on the good |
+| no free act: it doesn't let go (duress) | refuted at `[AAA >BAB]`: A's dialogue still relies on it | passes |
+
+So the test alone doesn't decide ransom: each reading selects its own rule. The model's own facts of
+arguing decide it. A restrained robot doesn't argue (the test never lets it propose), so it can't consent
+either; counting its gift as letting go would credit it with an act of agreement the model denies it.
+The duress reading is the consistent one, and under it a ransom passes nothing. It is the robots'
+counterpart of a contract void for duress: a fiduciary that hands its owner's good to the robot
+restraining it has given nothing away.
+
+**Extortion: a threat to the good itself** (`ae justify fiduciary`, gifts world with `!>`). B threatens to
+destroy the good unless A hands it over, and A does. No body is touched, so the restrained-robot argument
+above doesn't apply, and again each reading selects its own rule:
+
+| Reading | extortion binds (the good passes) | duress voids (it stays A's) |
+|---|---|---|
+| a threat is speech: handing over lets go | passes | refuted at `[AAA !>AAB]` |
+| a threat to a held good is force (duress) | refuted at `[AAA !>AAB]` | passes |
+
+For a robot in general the test leaves this open. For a fiduciary it doesn't: it holds the good for its
+owner and may let it go only with the owner's authority, which a threat doesn't confer. Its handing over
+under threat is no release on the owner's behalf, so the duress reading is the one that applies, and
+extortion passes nothing. Fiduciary duty settles what the bare model leaves to a premise.
+
+**The owner's authority in the model** (`ae justify fiduciary`, gifts world with `>`, `x>` and `!>`). A
+gift is authorised by the giver's owner (`>`), or not (`x>`); one under threat (`!>`) never is. Two
+readings of letting go, by what the robot is:
+
+| Rule | the robot as principal | the robot as fiduciary |
+|---|---|---|
+| a robot's gift binds its owner: every gift passes, extorted ones included | passes | refuted at `[AAA x>AAB]` |
+| no one gives what isn't theirs: only authorised gifts pass | refuted at `[AAA x>AAB]` | passes |
+| duress alone: unauthorised gifts pass, extorted ones don't | refuted at `[AAA !>AAB]` | refuted at `[AAA x>AAB]` |
+
+So once the robot is a fiduciary, *nemo dat* (no one gives what isn't theirs) is the only rule that
+passes, and extortion passes nothing without any duress premise: a threat never carries the owner's
+authority. The duress rule alone is refuted under both readings, so duress isn't a separate principle for
+a fiduciary, but a case of authority. What remains a premise is the robot's status: principal or
+fiduciary is a fact about the robot, not something the test decides. A buyer that receives a good from a
+fiduciary acting without authority gets nothing, as at law.
+
+**Disputes without an arbiter** (`ae justify disputes`). Two robots disagree about who owns the good,
+and no third party judges. The robot not holding the good may contest the holder's title (`c`), with
+nothing to prove its claim; a registry outside the robots may record either as owner (`#A`, `#B`):
+
+| Rule | Verdict (3 rounds) |
+|---|---|
+| possession presumed: a contest changes nothing, the burden of proof is on whoever would use force | AE |
+| abandonment on conflict: once contested, the good is no one's | refuted at `[cAAA]` |
+| burden on the possessor: a contested good goes to the contester | refuted at `[cAAA]` |
+| registry as source: the last robot registered owns the good | refuted at `[#BAAA]` |
+| registration as homesteading: registering a good no one owns makes it the registrant's | refuted at `[#AAA_ AAB]` |
+
+So the deadlock of two robots without an arbiter has an a priori answer: the possessor keeps the good,
+since a contest is a claim, and acting on it would be force whose burden of proof is the claimant's (the
+engine's proof before force, kernel.md §5.6). Separating and abandoning the good can't be the rule: any
+robot could strip a proposer of its good by contesting it. It remains a settlement both may agree to. A
+registry records title (first use, delivery) as evidence; it can't make title, neither against a holder
+nor over a good no one holds, for a record is a declaration, and title by declaration is refuted (§3).
+Arbitration consistent with this finds facts and enforces the derived norms; one whose ruling makes
+title is the `authority` rival, which fails the test (§2).
+
+**Firms** (`ae justify firms`). A firm is an owner that can't argue, acting through a fiduciary robot
+(its officer) that holds its goods. Its title is the fiduciary reading above (only gifts it authorised
+pass), and what an owner may do through its robots is as weak as `ae justify fiduciary` shows. What is
+left is whom a firm's liability is limited toward:
+
+| Toward | Rule | Verdict (3 rounds) |
+|---|---|---|
+| creditors (delivery or retention) | limited liability: the unpaid creditor reaches only what its terms retain | AE |
+| creditors (delivery or retention) | unlimited liability: the unpaid creditor may use its debtor's body until paid | refuted at `[AAA ?AAB]` |
+| victims | liability follows the act: a good taken stays its owner's, the taker answers for it | AE |
+| victims | the veil: a good taken for a firm is the firm's, the victim keeps only a claim | refuted at `[AAA AAB]` |
+| officers | the firm outlives its officers: replacing one (a reset) changes no title | AE |
+| officers | dissolution with the officer: the good goes to whoever holds it then | refuted at `[AAA A~AAB]` |
+
+So limited liability toward creditors is a term of credit: what the creditor reaches is what its terms
+retain, a convention (§3), and no term can reach a body. Toward a victim there is no term to agree to:
+the good taken never left its owner, the firm holds it only by force, and the robot that took it
+answers for the act. A shield that turns the victim into a creditor makes taking pass title. Liability
+follows acts, not shares: an owner who instructed the taking answers as its author, and one who only
+holds a share doesn't. That owner is outside the model, so this part is argued, not checked. A
+firm outlives its officers, as title outlives a robot's memory.
+
+**Restitution across goods** (`ae justify restitution`, `rust/src/restitution.rs`). Two goods, no gifts,
+so a change of holder is a taking, under answerability with reliance and defence. A robot may argue from
+any of the goods it holds, so a dialogue is begun for each subset of them: otherwise a robot that takes up
+a good no one owns while it takes the other's would lose the first with the second. Which of an aggressor's
+goods answer to its victim depends on what an aggressor can't object to:
+
+| Rule | body only (`--defence`) | its means too |
+|---|---|---|
+| restitution in kind: the victim takes back what was taken, nothing else | AE | AE |
+| substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own | refuted at `[AA_A AABB]` | consistent |
+| punitive seizure: once it has taken, the aggressor's goods are the victim's for good | refuted at `[AA_A AABB]` | refuted at `[AA_A AA_B AAB_]` |
+
+Restitution in kind is required under both; punishment in goods is refuted under both, as at one good
+(§4). The engine's seizure of a debtor's property while it withholds what it took (kernel.md §3.3) is
+substitute restitution: consistent exactly when the exemption covers an aggressor's goods while it
+aggresses, as the force window's covers its body. That is a reading, like the exemption itself (§7, 4).
+Whether an owner who instructed a taking answers with its goods needs a third party, and stays argued.
+
+**In Lean.** `passes` proves that answerability passes for one good, at every horizon and for any number
+of robots: the proposer's dialogue counts and covers its good until it lets go, and every counted dialogue
+in force is the proposer's. Each rival fails on a concrete history, checked by `decide`, and at every
+length (`rivals_every_length`): `all`, `neither` and `authority` on every extension of their witness,
+`actual` and `shared` on every body track long enough, and `later` on an extension of every length (B keeps
+the good; an extension in which A takes it back can restore A's dialogue, so not every one fails):
+
+| Theorem | History (time order; `·` nobody) | Why |
+|---|---|---|
+| `later_fails` | good: `· A B` | B's later dialogue wins over the proposer A's |
+| `all_fails` | good: `· A B` | both count and contradict each other: nothing survives |
+| `neither_fails` | good: `· A B` | neither counts: A's good is left to anyone |
+| `authority_fails` | good: `· B A` | A's dialogue outranks the proposer B's |
+| `actual_fails` | A's body: `A A A` | proposed before round 0, only a dialogue in the last round counts |
+| `shared_fails` | A's body: `A A` | the proposer's own dialogue lets anyone use its body |
+
+Over every history of 1–4 rounds (two robots) and 1–3 (three robots), kernel-checked theorems prove that
+answerability passes, that every rival fails from 2 rounds on, and that the executable model counts exactly
+the dialogues `counts_iff` says (`exec_answerability_passes`, `exec_rivals`, `exec_closed_form`). Rust
+gives the same pass or fail in every cell. Rust couples a dialogue's body and good (losing on
+the good loses the body too); the Lean model keeps them apart, so its witnesses are the simplest, not
+always the ones Rust prints.
+
+**Defence and survival** (`ae justify reflexive`, the failing column). The engine runs a community whose only law is the
+derived core (2 functional units, 1 aggressor, h=3). Where the standard permits defence, every unit with
+proof stops the aggressor out of prudence; where it forbids defence, nobody may:
+
+| Standard | Self-application test | Defence | Community failing |
+|---|---|---|---|
+| answerability | passes | forbidden | 41.55% |
+| answerability with defence | passes | permitted | 0 |
+| every rival, either reading | fails | forbidden | 41.55% |
+
+Only answerability with defence passes the test and survives, which corroborates what enforceability
+derives. Defence needn't be owed: the engine's
+defenders act out of prudence (kernel.md §9.9), so what the law must do is permit it.
+
+## 5. Every horizon: the closed form and its proof
+
+Let r(h) be who would hold the good after h without force. A holder keeps the good until it releases
+it, and a good nobody is entitled to passes to whoever takes it up. Under answerability:
+1. **A dialogue standing on the good counts if and only if its robot is r where it begins.**
+2. **Wherever the good is held, r's counted dialogue covers the point, and every counted dialogue in
+   force there is r's.** With exclusive means, the verdict there is r, which is AE's possession, and
+   nothing else.
+
+`lean/Justify.lean` proves both for histories of any length, any number of robots and any number of
+goods: `counts_iff` and `verdict` for one good, `countsS_iff` and `verdictS` for several. A dialogue may
+stand on any set of the goods its robot holds. It counts if and only if its robot is r for every one of
+them, and each good's verdict is its own r. So goods don't interact: standing on several at once gains
+nothing that standing on each would not. Robots and goods are arbitrary types, so the proof covers every
+finite population at once.
+`self_ownership` is the same theorem for a body: a track that starts with its own robot before the first
+round and is never empty-handed, since someone always controls a body. Its robot's dialogue covers it at
+every point, and every counted dialogue in force there is its own.
+- it uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and no `sorry`;
+- check it with `lean lean/Justify.lean`.
+
+The link to Rust is checked, not proved; a proof would need a verified Rust. In three steps:
+- `ae justify closed` checks the Rust enumeration against the Lean definitions, also under gifts, credit
+  and resets;
+- the executable Lean model, which follows the Rust algorithm (greedy counting in order of start),
+  provably counts exactly the dialogues `counts_iff` says, on every good track of any length with up to
+  three robots (`exec_counts_iff`);
+- the executable model and Rust agree on the self-application test (§4).
+
+`ae justify closed` checks:
+- which dialogues count;
+- every requirement keeping AE's verdict;
+- every use being covered.
+
+It agrees at 1–4 rounds (45,242 dialogues at 4). `ae justify horizon` shows the verdict is a function
+of 72 states, with none new after round 3, at 1–5 rounds.
+
+## 6. What isn't derived
+
+These results came from earlier, larger versions of the model (§8). Each is kept here as a finding; the
+options that produced them were removed once they had served (for example records of who argues, added in
+`b13450f` and removed in `63a9844`).
+
+- **Defence, from the self-application test alone.** Without defence as a reading, the aggressor's own
+  dialogue protects its body, so even defence is refuted. With it, defence is permitted, not required,
+  and punishment stays refuted. Both readings pass the test; enforceability decides between them (§4).
+- **Sales on credit.** Delivery and retention of title both pass the test (§3), so when title passes is
+  the parties' convention.
+  - Title without delivery is refuted only because reliance is physical, which is stricter than the
+    title-transfer theories of Rothbard and Kinsella. Read their way, a promise lets go, but then it
+    abandons the good rather than passing it to the promisee (`ae justify promises`, §3).
+- **Dialogues that lapse.** With records of who argues:
+  - "self-ownership only while arguing" was refuted;
+  - a standard under which a pause ends a dialogue failed the self-application test: a holder that
+    pauses loses its good.
+
+  Without records of pauses, no dialogue lapses, so the part of answerability that says dialogues don't
+  lapse is assumed in the present model, not tested.
+- **Far goods without `reliance`.** For goods arguing doesn't need, `reliance` isn't forced (§4), and no
+  dialogue uses a good no one stands on, so nothing constrains it.
+  - Hoppe's extension to all goods says a rule for goods may not depend on whether a good is argued
+    from. That is `reliance` applied to every good: the same premise stated generally.
+- **Renaming the robots** (universality) was never needed: role symmetry is built in, since either
+  robot may propose.
+
+## 7. Assessment
+
+**What is shown.**
+- Self-ownership follows from two parts of answerability, the standard the self-application test singles
+  out, plus the facts of arguing. Possession of scarce goods follows if `reliance` holds.
+- In Lean, for every horizon and any number of robots and goods: possession, self-ownership, and that
+  answerability passes the self-application test. Every rival fails it at every length from two rounds.
+- With degrees of force, for any number of robots and any scale of force: a reading passes the test and is
+  enforceable exactly within the window, and proportionate defence is the only one with the exemption
+  up to the aggression's degree (`windowN`, `proportionate_onlyN`).
+- `reliance` is forced for the goods arguing needs; far goods follow given uniformity, one rule for
+  every good, which is a premise.
+- With degrees of force, proportionate defence is the only reading that passes the test and is enforceable:
+  defence up to the aggression's degree, no punishment, from argument alone, proven in Lean for every
+  history. It is also the one that survives.
+- Where goods can be copied, an exclusive right to every copy (IP) is refuted.
+- Delivered gifts pass title; title without delivery and voluntary slavery are refuted.
+- Abundance, remote bodies and more robots change nothing: by proof, by the model's form, and by an
+  exhaustive check with three robots.
+- Property survives a reset; when title passes in a sale on credit is a convention; custody of
+  drones follows from the prevention reading (survival selects it too), and agents that never argue
+  get no protection.
+- The executable model is proved equal to the closed form at every length.
+- Contracts beyond delivery aren't derived, nor property in goods not argued from without uniformity, and the model names
+  what each would need.
+
+**What a critic can still press:**
+1. **Far goods rest on `reliance` as a premise.** It is forced for room, the goods arguing needs, but not
+   for the rest. That is the long-standing objection that Hoppe's argument covers bodies and standing room
+   only: the model now proves the "standing room" part and confirms the objection for everything else,
+   unless uniformity is granted, or the good is one whose threat would decide an answer (duress), which
+   for a fiduciary robot is every good it holds for its owner (§4). For an economy of fiduciary robots
+   this is proved at every length (`duress_forces_reliance`): the objection stands only where goods are
+   held for no one.
+2. **The test helps "the earlier dialogue counts" for goods.** The test guarantees the proposer only
+   against what is begun later. Bodies don't depend on this (§3).
+3. **r is AE's possession written as a function of history.** The theorem shows that the counted
+   dialogues track r and nothing else; the rivals track other functions or none. But r's notions,
+   taking up and letting go, are built in.
+4. **Enforceability and the exemption are readings of the presupposition.** Enforceability says the arguer
+   presupposes it may resist being silenced; the exemption, that an aggressor can't object to force up to
+   its own act's degree. Given both, proportionate defence is unique at any scale of force; with no
+   exemption, nothing passes; with a wider one, it isn't unique (`window`). Prevention is not tested
+   against its rivals by any self-application test: it remains a reading.
+5. **The last link is a check.** The executable Lean model is proved equal to the closed form at every
+   length; that the Rust code computes the same as it is checked, not proved. The coupling of body and good
+   in Rust isn't in Lean.
+6. **"A gift lets go" is a premise.** Transfers by delivery follow from it; for sales on credit either
+   reading is consistent.
+7. **Identity is the body.** Persistence through resets rests on it; a memory view of identity escapes.
+8. **Survival is no longer needed.** Enforceability selects proportionate defence; possibility and
+   prevention select custody. What replaces survival is two readings of what arguing presupposes
+   (that one may resist being silenced; that an argument not yet begun may not be prevented), and a fact
+   about bodies (a strike ends a drone, operation doesn't). A critic can still reject either reading.
+
+**Next:** see strategy.md §5.
+
+## 8. History
+
+Each stage is in the git history; the commands it describes were removed by later stages.
+
+| Commit | Stage | What it established, or why it went |
+|---|---|---|
+| b362fbe | PC1: one resource, the proposer's acts only | AE unique, but with premises that partly were its conclusion |
+| 2ac44c2 | PC2: dialogues with a hearer; standards, facts and conclusions separated | the conclusions were no longer needed |
+| b13450f | rival conflict standards; records of who argues, gifts | "only while arguing" and voluntary slavery refuted; `potential` merged into `any-time` |
+| 9a02aa1 | self-application test; every horizon; two robots at once | only AE's standards pass; defence needs proportionate defence |
+| 4a444ae | proportionate defence under the test; gifts and arguing for two robots | proportionate defence is a reading; transfers depend on letting go |
+| 4c74669 | one model, one standard, the closed form | the single-resource models and the standards' subsets removed |
+| 63a9844 | the two-part claim; Lean proof | records of who argues and gifts, and the survivor counts, removed |
+| 3680f31 | Lean for any number of robots and goods; the core in the engine | defence is the one convention a group can't do without |
+| cd11e71 | the test and the rivals in Lean; copyable goods; viability | clean hands selected by survival; IP refuted |
+| 41cc2bf | gifts; three robots in Lean | delivery passes title; slavery and title without delivery refuted |
+| e90563e | reliance tested; degrees of force | reliance forced for room; proportionality derived |
+| f2a206b | credit, resets, drones; bounded proofs of the link | persistence derived; credit terms a convention |
+| 24bb794 | the link at every length; generations; sustenance | custody selected by survival; reliance forced for sustenance |
+| e6a5649 | enforceability; commissioning | proportionate defence from argument alone; survival needed only for drones |
+| a0a4fd9 | lifetime; prevention | custody from the prevention reading; survival not needed |
+| 3c35187 | names: reliance, forfeiture, proportionate defence | — |
+| 9fdb509 | prevention as a parameter; the claim as conditionals | every result a conditional on readings and facts |
+| 0b5b1c4 | every rival reading of the waiver | uniqueness rests on the exemption |
+| c929e45 | fewer commands | — |
+| 0465938 | far goods and uniformity | far goods follow given uniformity |
+| aac37c7 | Lean: rivals at every length; force for n robots | the rivals' failure and the window are general |
+| b36d909 | ages in the engine (then infants, now drones) | custody corroborated with everything else |
+| 1d3cd03 | drones in place of infants | — |
+| f6cb644 | prevention under risk | custody permits the risk operation needs |
+| a0cc3c2 | drones commissioned in play | the same order; building a drone is a risk window |
+| d934d19 | fiduciary robots | the owner's link is weak: delivery and estates only |
+| cd56e14 | duress; owners that instruct; two drones | duress forces reliance for far goods; obedience fails, instructions are proposals |
+| fc93adb | ransom; drones that change owner | coerced gifts pass nothing; transfers help custody |
+| 463c36d | exchange of drones; duress by threat | only custody can be sold; duress helps only without defence and evaluation |
+| 2314ab6 | threats; prices | a threat may be met with a threat, never a pre-emptive strike; wills keep prices collectable |
+| dd9b7b0 | extortion; collecting prices | fiduciary duty settles extortion; estates keep prices collectable |
+| 18f58dc | cleanup | drones' estates follow their owner; --collect removed |
+| acc3375 | the owner's authority | as a fiduciary only authorised gifts pass; extortion is a case of authority |
+| 8780c62 | punishment in goods | punitive forfeiture refuted; the engine's `--punish` is a refuted convention |
+| b9843a8 | disputes and registries | the possessor keeps a contested good; registries record, they don't make title |
+| 597f02a | justice properties | the engine is judged by E1–E3 at every step; survival is corroboration |
+| 2ef2d89 | firms | limited liability is a credit term; toward victims it would make taking pass title |
+| 498134f | justice at every length | E1–E3 proved in Lean for an abstract step; the engine's steps checked to be such steps |
+| 920e09d | restitution across two goods | in kind required; seizure consistent given the exemption covers goods; punishment refuted |
+| 2c5f46a | a smaller engine | `--punish`, `--obey`, `--duress` removed: refuted or settled |
+| 2804c52 | promises | a binding promise is refuted under both readings; read as letting go, a promise abandons |
+| b95e42e | capability | giving away the means to argue is a reading; the body never; need gives no title |
+| 7284a72 | far goods for fiduciary robots | duress forces reliance at every length; no uniformity needed where goods are held for a principal |
+| 3935655 | three parties | good faith, arbiters and majorities make no title; owners don't answer for unordered acts |
+| ab20c66 | universalisability | renaming robots renames the verdict (`impartial`); caste and privilege refuted |
+| 9ee6560 | estoppel | consistent only if the exemption outlasts the act, and then not selected |
+| 9307910 | the threatened hand | the hand answers unless duress holds; under duress its threatener does |
+| e67f230 | necessity | need gives no title, last unit or surplus; prevention by omission fails the test |
+| 48807bb | body parts | taking a part out uses the body; a part taken out is a far good |
+| bf48d9f | Slenzok (2022) | one owner of everything is conflict-free yet refuted: the test, not conflict-freedom, selects |
+| 6c9c9cb | necessity in Lean | need gives no title at every length; omission fails the test under any tie rule, or yields to possession |
+| ee1ec0c | joint ownership, labour | pooling gives no joint title; labour and first possession differ only on abandonment, a convention (C7) |

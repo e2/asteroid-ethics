@@ -1,0 +1,23 @@
+# justify capability
+capability, 3 rounds, standard: answerability, with reliance
+the good is sustenance: a robot argues in a round only if it held the good in the round before; it may give it (`>`)
+
+reading: a gift lets go, sustenance included
+  the good: one verdict everywhere
+  self-application test: passes
+  + consent alienates: a delivered gift of sustenance passes title
+  - consent keeps the means to argue: a gift of sustenance passes nothing
+      the good in round 1 after [AAA >AAB]: it says A; but B argues from round 1 after [AAA >AAB], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: consent keeps the means to argue: a gift of sustenance lets nothing go
+  the good: one verdict everywhere
+  self-application test: passes
+  - consent alienates: a delivered gift of sustenance passes title
+      the good in round 1 after [AAA >AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  + consent keeps the means to argue: a gift of sustenance passes nothing
+
+necessity: a robot that doesn't hold the good claims the other's (no gifts needed):
+  - necessity shares: a held good of sustenance may be used by either robot
+      the good in round 0 after [AAA]: it says anyone; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  - need gives title: the robot without the good is entitled to the other's
+      the good in round 0 after [AAA]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on

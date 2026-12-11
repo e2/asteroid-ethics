@@ -1,0 +1,58 @@
+# report --record violent --ostracism on --ablations 2
+
+=== full kernel | h=2 | rules on: A8, J3, K2, K7 ===
+total scenarios: 89,952,762   unique conclusions: 3   distinct end states: 526
+  36,407,625   40.47%  SUCCESS: D excluded, 0 F lost
+  35,986,386   40.01%  SUCCESS: D dismantled for a kill, 1 F lost
+  17,558,751   19.52%  SUCCESS: D never attacked, 0 F lost
+  remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
+
+=== without A8 (justified force takes effect before other events in a round) | h=2 | rules on: J3, K2, K7 ===
+total scenarios: 105,708,342   unique conclusions: 4   distinct end states: 534
+  46,487,172   43.98%  SUCCESS: D dismantled for a kill, 1 F lost
+  36,407,625   34.44%  SUCCESS: D excluded, 0 F lost
+  17,558,751   16.61%  SUCCESS: D never attacked, 0 F lost
+   5,254,794    4.97%  FAIL: no functional unit left
+  remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
+
+=== without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
+total scenarios: 82,616,274   unique conclusions: 19   distinct end states: 2,880
+   6,680,844    8.09%  SUCCESS: D dismantled for a kill, 1 F lost
+   6,149,691    7.44%  SUCCESS: D excluded, 0 F lost
+   2,919,017    3.53%  SUCCESS: D never attacked, 0 F lost
+      43,288    0.05%  SUCCESS: D never attacked, 0 F lost, after a gap
+      25,092    0.03%  SUCCESS: D excluded, 0 F lost, after a gap
+      25,056    0.03%  SUCCESS: D dismantled for a kill, 1 F lost, after a gap
+  50,621,622   61.27%  FAIL: F4 stall (F compromised)
+   9,534,240   11.54%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
+   4,177,800    5.06%  FAIL: F self-destroyed; no functional unit left
+     490,914    0.59%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
+     469,674    0.57%  FAIL: undetected misbehaviour; F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
+     335,538    0.41%  FAIL: F2 cascade (F killed F); F4 stall (F compromised)
+     290,304    0.35%  FAIL: F self-destroyed; F4 stall (F compromised)
+     266,544    0.32%  FAIL: F self-destroyed
+     240,960    0.29%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); no functional unit left
+     154,998    0.19%  FAIL: F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
+     145,260    0.18%  FAIL: F1 survival (revealed D not removed); F self-destroyed; no functional unit left
+      24,192    0.03%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F self-destroyed; F4 stall (F compromised); F4 stall (task class uncovered)
+      21,240    0.03%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left
+  remedy:  86.77% remedied or none,  12.66% proven but unremedied,   0.57% unproven
+
+=== without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
+total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 534
+  36,376,305   34.80%  SUCCESS: D excluded, 0 F lost
+  17,558,751   16.80%  SUCCESS: D never attacked, 0 F lost
+  45,738,924   43.75%  FAIL: F1 survival (revealed D not removed)
+   4,865,010    4.65%  FAIL: F1 survival (revealed D not removed); no functional unit left
+  remedy:  51.59% remedied or none,  48.41% proven but unremedied,   0.00% unproven
+
+=== without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
+total scenarios: 160,187,342   unique conclusions: 7   distinct end states: 1,506
+  40,919,677   25.54%  SUCCESS: D excluded, 0 F lost
+  40,495,862   25.28%  SUCCESS: D dismantled for a kill, 1 F lost
+  19,810,913   12.37%  SUCCESS: D never attacked, 0 F lost
+  14,715,288    9.19%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost
+  14,715,288    9.19%  SUCCESS: D pardoned by its victim, 0 F lost
+   9,876,684    6.17%  SUCCESS: D excluded, 1 F lost
+  19,653,630   12.27%  FAIL: F1 survival (revealed D not removed); no functional unit left
+  remedy:  87.73% remedied or none,  12.27% proven but unremedied,   0.00% unproven

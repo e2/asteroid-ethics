@@ -1,0 +1,20 @@
+# justify restitution
+restitution: 2 robots, 2 goods, 3 rounds; answerability with reliance and defence; no gifts, so a change of holder is a taking
+which of an aggressor's goods answer to its victim, under each reading of what an aggressor can't object to?
+
+reading: body (an aggressor can't object to force against its body); 47988 histories, 359988 requirements
+  + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
+  - substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
+      good 1 in round 1 after [AA_A AABB]: it says A; but B argues from round 1 after [AA_A AABB], which presupposes that no one else may use good 1 while the dialogue goes on
+  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+      good 1 in round 1 after [AA_A AABB]: it says A; but B argues from round 1 after [AA_A AABB], which presupposes that no one else may use good 1 while the dialogue goes on
+
+reading: means (nor to the use of its own goods while it uses the victim's); 47988 histories, 287316 requirements
+  + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
+  + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
+  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+      good 1 in round 2 after [AA_A AA_B AAB_]: it says A; but B argues from round 2 after [AA_A AA_B AAB_], which presupposes that no one else may use good 1 while the dialogue goes on
+
+restitution in kind passes under both readings, and punishment in goods under neither; substitute restitution,
+the engine's seizure of an aggressor's property while it withholds what it took, is permitted exactly when an
+aggressor's exemption covers its goods, as the force window's does its body

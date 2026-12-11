@@ -1,0 +1,15 @@
+# justify disputes
+disputes: 2 robots, 3 rounds; standard: answerability; the non-holder may contest (c), a registry may record an owner (#A, #B)
+no third party judges: which rule for a contested or registered good is consistent with what the robots' dialogues presuppose?
+  + possession presumed: a contest changes nothing, the burden of proof is on whoever would use force (AE)
+  - abandonment on conflict: once contested, the good is no one's
+      the good in round 0 after [cAAA]: it says no one; but A argues from round 0 after [cAAA], which presupposes that no one else may use the good while the dialogue goes on
+  - burden on the possessor: a contested good goes to the contester
+      the good in round 0 after [cAAA]: it says B; but A argues from round 0 after [cAAA], which presupposes that no one else may use the good while the dialogue goes on
+  - registry as source: the last robot registered owns the good
+      the good in round 0 after [#BAAA]: it says B; but A argues from round 0 after [#BAAA], which presupposes that no one else may use the good while the dialogue goes on
+  - registration as homesteading: registering a good no one owns or holds makes it the registered robot's
+      the good in round 1 after [#AAA_ AAB]: it says A; but B argues from round 1 after [#AAA_ AAB], which presupposes that no one else may use the good while the dialogue goes on
+with two robots and no arbiter, the possessor keeps the good: a contest is a claim, and acting on it is force
+whose burden of proof is the claimant's; separating and abandoning the good remains a settlement the two may
+agree to, never a rule. A registry records title; it can't make it, from a holder or from nothing

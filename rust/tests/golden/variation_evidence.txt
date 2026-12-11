@@ -1,0 +1,21 @@
+
+2 functional units + D, h=3: share of D's strategies that end in each failure
+  observe  proof  burden    failing   cascade no F left   D free
+  all      trust  presume     0.00%     0.00%     0.00%    0.00%
+  all      trust  burden      0.00%     0.00%     0.00%    0.00%
+  all      two    presume     0.00%     0.00%     0.00%    0.00%
+  all      two    burden      0.00%     0.00%     0.00%    0.00%
+  all      own    presume     0.00%     0.00%     0.00%    0.00%
+  all      own    burden      0.00%     0.00%     0.00%    0.00%
+  violent  trust  presume     5.19%     3.00%     2.12%    2.34%
+  violent  trust  burden      5.19%     3.00%     2.12%    2.34%
+  violent  two    presume     2.25%     0.00%     2.00%    2.25%
+  violent  two    burden      1.16%     0.00%     0.00%    1.16%
+  violent  own    presume     2.25%     0.00%     2.00%    2.25%
+  violent  own    burden      1.16%     0.00%     0.00%    1.16%
+  private  trust  presume    22.02%    11.69%    10.02%   10.87%
+  private  trust  burden     22.02%    11.69%    10.02%   10.87%
+  private  two    presume    14.84%     0.00%    13.19%   14.84%
+  private  two    burden      9.27%     0.00%     6.52%    9.27%
+  private  own    presume    31.15%     0.00%    27.69%   31.15%
+  private  own    burden     59.14%     0.00%    46.59%   59.14%

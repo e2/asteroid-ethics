@@ -1,0 +1,10 @@
+# justify --rounds 4 closed
+the enumeration against the closed form proved in ../lean/Justify.lean, 1..4 rounds, answerability, reliance
+(1) a dialogue counts if and only if it doesn't stand on the good or its robot would hold the good without
+    force when it begins (counts_iff)
+(2) every requirement keeps AE's verdict; (3) every resource in use is covered (verdict)
+
+1 round   dialogues     26, counted     26: holds
+2 rounds  dialogues    314, counted    282: holds
+3 rounds  dialogues   3770, counted   3354: holds
+4 rounds  dialogues  45242, counted  39706: holds

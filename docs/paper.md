@@ -1,0 +1,271 @@
+# Argumentation Ethics, Mechanized: What Follows, From What, and Against Which Objections
+
+*Draft. Every claim is checked by the code and proofs in this repository; section numbers refer to
+justification.md, kernel.md and premises.md. The bibliography is to be verified before submission.*
+
+## Abstract
+
+Hoppe's argumentation ethics claims that whoever argues presupposes self-ownership and the property of
+first users, so that any norm denying them is refuted by the act of proposing it. The debate about the
+claim has stalled on whether such "performative contradictions" are real contradictions, which dialogues
+they bind, and whether they reach beyond the body. We make the claim exact. A finite model of two or three
+robots, their bodies and goods over a few rounds represents dialogues as uses of means, norms as
+assignments of who may use each resource after each history, and refutation as a norm forbidding what a
+counted dialogue presupposes. Seven standards for which dialogues count are put to a self-application
+test: proposed in a dialogue, a standard must guarantee the proposer what proposing presupposes. Only
+answerability, under which an earlier dialogue, actual or prevented by force, binds every later one,
+passes, and under it self-ownership and first possession are the only surviving norms. The central
+results are proved in Lean for every horizon and any number of robots and goods; the extensions are
+checked exhaustively within stated bounds. The model confirms one classic objection precisely: possession
+of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
+principal, as in an economy of fiduciary robots, where it is proved. It settles several disputes inside
+libertarian theory, some against their authors: proportionate defence is the unique reading that is both
+consistent and enforceable, punishment is refuted, and Kinsella's estoppel holds only under a reading of
+the exemption that nothing selects; a promise, even read as a title transfer, abandons
+the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
+victims; an arbiter's ruling and a majority's vote make no title; need gives no title, and reading
+withholding as prevention fails the test. Universalisability needs no separate premise: renaming robots
+renames the verdict. We give a premise ledger mapping every result to what it rests on, and a catalogue
+mapping published objections and replies, with page numbers, to the results.
+
+## 1. Introduction
+
+Argumentation ethics (Hoppe 1988, 1989) is an attempt to ground libertarian rights a priori: arguing over
+norms is itself an activity with presuppositions, and a norm that contradicts them can't be consistently
+proposed. Its critics press four kinds of objection. Some deny that the presupposition is what Hoppe says
+(Murphy and Callahan 2006: non-interference is presupposed only during the argument). Some deny the
+inference (a performative contradiction is not a logical one). Some say the norm language leaves out
+rivals (majorities, welfare rights; Habermas, Apel). Some deny that the argument reaches beyond the body
+and the room one stands on.
+
+Prose has not settled these, because each side reads the key terms its own way. We fix the terms in a
+model small enough to enumerate and general enough to prove things about, and we ask of every objection
+which kind it is (premises.md, strategy.md §2): a different reading of the presupposition (then we test the
+reading), a failed inference (then we exhibit a witness or a proof), a missing norm (then we enumerate all
+norms), or a different model (then we show the result doesn't depend on the details targeted). Questions
+of metaethics (is and ought; why justify at all) are outside it.
+
+The agents are robots. This is not decoration. Robots differ from humans exactly where objections bite:
+they can be copied (intellectual property), reset (identity and memory), paused (lapsing dialogues),
+operated before they are autonomous (infants), and owned by others while acting for them (fiduciaries).
+And an economy in which robots do most of the work needs norms its agents can check, which motivates the
+second half of the project: a coordination kernel whose acts are proved just.
+
+## 2. The model
+
+**World.** Robots with bodies and goods, over discrete rounds. A history records who controls each body
+and who holds each good in each round (justification.md §2).
+
+**Norms.** A norm says, after every history, who may use each resource: a robot, anyone, or no one. Every
+such function is a candidate; at three rounds there are 4^5652.
+
+**Dialogues.** A robot argues from some round, using its body and, under the premise `reliance`, the goods
+it holds then. Proposing presupposes that no one else may use these means while the dialogue goes on, that
+is, until the robot lets the good go (drops or delivers it); a body is never let go. A robot whose body
+another controls can't argue, but the dialogue it could have begun counts: another controls a body only by
+force.
+
+**Standards.** Which dialogues count when two conflict: the earlier (answerability), the later, both,
+neither, the one a privileged robot takes part in, only actual ones begun last, or every one with shared
+means. A norm is refuted if it forbids, at some history, what a counted dialogue presupposes there.
+
+**The self-application test.** A standard is itself proposed in a dialogue. It passes if the norms
+surviving under it guarantee the proposer what proposing presupposes: its body always, the goods it argues
+from until it lets them go.
+
+**Evidence.** The model is enumerated in Rust (`ae justify`); its central theorems, and the failure of
+every rival, are proved in Lean (`lean/Justify.lean`), including that the executable model equals a closed
+form at every length.
+
+## 3. Core results
+
+1. **Self-ownership.** Under answerability, each body is its robot's, and no other verdict survives, for
+   every horizon and any number of robots (`self_ownership`, `passes`).
+2. **The rivals fail.** Every rival standard fails the self-application test on a concrete history, and on
+   an extension of it of every length (`rivals_every_length`). In particular the standard under which only
+   dialogues actually in progress count, the formal content of Murphy and Callahan's objection, fails: a
+   proposer is not guaranteed its own body (`actual_fails_every`).
+3. **Possession.** Given `reliance`, the good is its first peaceful holder's until it lets it go, and only
+   that verdict survives (`counts_iff`, `verdict`). `reliance` is forced for the goods arguing needs: a
+   critic who rejects it for room or sustenance can be deprived of them mid-argument, and its standard
+   fails the test (`no_reliance_fails`).
+4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
+   one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
+   covers bodies and standing room only. There is a second route: a threat to a good one holds decides
+   one's answer (duress), so a dialogue relies on every such good. For humans this depends on what they
+   care about; for a robot that holds every good for a principal it is a duty, and then possession of far
+   goods follows at every length without uniformity (`duress_forces_reliance`).
+5. **Impartiality.** Renaming the robots renames the verdict (`r_rename`), so every norm that agrees with
+   the counted dialogues treats robots by what they did, never by who they are (`impartial`). Caste,
+   privilege and sovereign rules are refuted with witnesses. Universalisability is a consequence, not a premise.
+
+## 4. Force
+
+With degrees of force (nothing, restraint, threat, strike), the presupposition must say what an aggressor
+can object to. Under the reading that it can't object to force up to its own act's degree, and the reading
+that one may resist being silenced (enforceability), proportionate defence is the unique standard that
+passes the test and is enforceable, at any scale of force and for any number of robots (`window`,
+`proportionate_onlyN`). Forfeiture of all protection fails the test; no force at all is unenforceable.
+Punishment, of the body or in goods, is refuted. Kinsella's estoppel (1996b) licenses force proportionate
+to the act after it has ended; whether that is consistent turns on how long the exemption lasts. If an
+aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
+only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
+then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption lasts, estoppel passes
+too, and nothing selects between it and defence (`lasting_not_unique`). Rothbard's "two teeth for a tooth"
+and punishment fail under both (`ae justify force`). A threat may be answered with a threat, never
+a pre-emptive strike (`threat_answer`). With two goods, restitution in kind is required, and seizing an
+aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
+
+## 5. Contracts
+
+- **Delivery.** A delivered gift passes title; title by declaration and voluntary slavery are refuted.
+- **Credit.** Whether title passes on delivery or on payment is a convention: both readings pass the test.
+- **Promises.** A promise of a future good is refuted as a source of title under the physical reading of
+  letting go, and also under the title-transfer reading of Rothbard (1982) and Kinsella (2003): read as
+  letting go when due, a promise abandons the good, so the promisee gets it only by taking it up first. A
+  contract binds through what was delivered and retained, never through a claim on what the promisor
+  still holds.
+- **Capability.** Whether consent can give away the means to argue (sustenance) is a convention; the body
+  can never be given. Need gives no title against a holder.
+- **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
+  the last unit or a surplus. The one reading that would give it one, that withholding the means to argue
+  prevents an argument as force does, fails the self-application test: a robot proposing while it holds
+  sustenance can't be guaranteed it against a needy robot's claim begun at the same moment. This holds at
+  any length, for any number of robots and units, and whatever rule settles which simultaneous dialogues
+  count: if the needy robot's claim counts where the proposer holds every unit, the test fails. The only
+  escape is a rule under which need yields to possession, and then the reading adds nothing
+  (`omission_dilemma`, `guaranteed_excludes`). That a robot which never held a unit is never entitled to it
+  is proved at every length too (`never_held`). Because any unit a robot holds could be the one it needs,
+  every unit is protected, the surplus with the last.
+- **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership
+  forbids it with no premise about goods; a part already out is a far good (section 3, result 4).
+- **Joint ownership.** Two robots that agree to own a good jointly gain no joint title. A co-owner's right
+  to use or take the good its partner holds is refuted, whether the agreement lets the good go or not: the
+  holder can argue from it anew, as with a binding promise. What they can share is use by delivery.
+- **Labour.** Working on a good uses it, so a labour theory of acquisition adds nothing to first
+  possession. The two differ only on abandonment: whether dropping a good one worked on lets it go. Both
+  readings pass the test, so that is a convention (C7), and the premise that dropping lets go (R5) is a
+  choice the test doesn't force.
+
+## 6. Institutions
+
+- **Disputes without an arbiter.** The possessor keeps a contested good: a contest is a claim, and acting
+  on it is force whose burden of proof is the claimant's. Abandonment on conflict is refuted, as is a
+  registry as a source of title: a registry records title, it can't make it.
+- **Three parties.** A buyer in good faith gets nothing from a thief. An arbiter's ruling and a majority's
+  vote make no title, for held goods or unowned ones: the voters don't stand on the good, so their
+  dialogues presuppose nothing about it. This answers the discourse-ethical route to democracy for
+  property. Arbitration binds by escrow and delivery, and its rulings find facts.
+- **Threats.** A robot threatened into a taking answers for it unless one reads a threatened act as its
+  threatener's (duress); under that reading the threatener answers and the hand is excused. Either way the
+  victim may take its good back from the hand.
+- **Firms.** Limited liability is a credit term toward creditors and refuted toward victims, where it would
+  make taking pass title. An owner never answers for its robot's unordered act; the author of an order
+  answers under the reading that an order carried out is its act. A firm outlives its officers.
+- **Fiduciary robots.** A robot acting for an owner keeps its autonomy; the owner's link runs through
+  delivery and estates only. Its instructions are proposals; gifts without its authority pass nothing,
+  and extortion is a case of that.
+
+## 7. A just kernel for robots
+
+The second model (kernel.md) is an engine in which functional and dysfunctional robots coordinate under a
+kernel of rules the first model justifies. Survival turned out to be the wrong criterion: a community
+survives under a rule the first model refutes (punishment) and may die under just ones. The kernel is
+instead judged by justice at every step: force only on proof, proportionate force, and claims with living
+holders. These are proved in Lean for an abstract enforcement step at every length (`e1`, `e2`, `e3`), and
+the engine is checked to take such steps on every state reachable within three rounds.
+
+## 8. Earlier replies, made exact
+
+The model doesn't only answer critics; it also shows what earlier defences of argumentation ethics
+assumed without saying so. Eabrasu (2009) replies to the critiques of Terrell (2000), Godefridi (2004) and
+Murphy and Callahan (2006). Each of his replies holds in the model, but each rests on a premise it doesn't
+name (literature.md):
+- against conscription, that the contradiction concerns the conditions of a claim, so absent persons are
+  covered: this holds given that counterfactual dialogues count and that dialogues don't lapse (R1, R4);
+- against "faith, not logic": the uniqueness is proved, but from R1–R3;
+- against the slave who argues: his reply turns on whether a coerced act is its author's, which the model
+  finds to be a reading (duress) and not something arguing forces (result 25);
+- that universality and the criterion of membership are separate questions: for beings that can argue,
+  the model needs no criterion. A norm that treats one robot worse than another in the same position is
+  refuted, because the verdict commutes with every renaming of the robots (`impartial`). Only the boundary
+  of who can argue is left, which the drone results address.
+
+Where Eabrasu leaves punishment to a separate theory, the model decides it given a reading of the
+exemption's duration (section 4). Van Dun (2009) lists the alternatives to self-ownership two arguers
+might consider (each owns itself, each the other, one both, both both, no one either) and finds only
+self-ownership "argumentatively robust"; the model makes his list exhaustive, every norm over every
+history, and the conclusion a theorem. It parts with him on outlaws: forfeiting all protection fails the
+test, while proportionate force to recover what was taken is permitted for as long as it is withheld.
+
+Slenzok (2022) reads argumentation ethics as a theory of conflict-freedom, resting on Apel's consensus
+theory of truth. His "indefinite community of arguers" is what the model calls R1: dialogues never held
+count. In the model, R1 is not taken from a theory of truth; it is the only standard that passes its own
+test. The model also separates two things Slenzok joins. A norm with one decision-maker for everything is
+conflict-free, and Slenzok concedes it is consistent; the test refutes it all the same ("sovereign",
+result 23). AE itself leaves an unheld good to anyone, and a fact, not the norm, settles who takes it first.
+So the test, not conflict-freedom, does the selecting. His ventilator example, a right to care for two
+patients with one ventilator, is incompossible, and the model can't state it: a norm gives each resource
+one verdict (D3). The test finds the same failure from the reading behind such rights: when withholding
+counts as prevention, no norm survives (result 26). His reply to the slave who argues, by way of Hohfeld's
+correlates, leaves two cases open: a right that is no one's, and one that is everyone's. The model makes
+that step exhaustive. Freeing the slave after the debate also needs R1 and R4. His two further questions
+are encoded: joint ownership by agreement gives no title (result 28), and labour differs from first
+possession only as a convention about abandonment (result 29).
+
+## 9. What is not shown
+
+- **Fit.** Whether dialogues as modelled are argumentation. The model can only show that results don't
+  depend on the details a critic targets.
+- **Readings.** Enforceability, the exemption, prevention, duress, and the letting-go readings are readings
+  of the presupposition, stated as premises (premises.md); the model shows what follows from each, not
+  which is the concept of arguing.
+- **Built-in notions.** Possession is a function of history with taking up and letting go built in; the
+  theorem is that the counted dialogues track it and the rivals track other functions or none.
+- **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
+  robots, one or two goods; the core is proved at every length.
+- **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7) or lasts (R7′):
+  both pass the test, and estoppel's standing depends on it.
+- **Metaethics.** Is and ought, and why justify at all, are outside the model.
+
+## 10. Conclusion
+
+Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its core, self-ownership and
+first possession of what arguing uses, follows from one standard of rational criticism, the only one of
+seven that survives its own test, and the facts of arguing. Its extension to all goods rests on a premise
+its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
+theorists disagree among themselves, on punishment, title transfer, limited liability and arbitration, the
+model takes sides, with witnesses. Every result is tied to its premises in a ledger, so a critic knows
+exactly where to aim.
+
+## Reproducibility
+
+`cargo test --release` (in `rust/`) checks every report against golden files; `AE_GOLDEN_ALL=1` adds the
+slow ones. `lean Justify.lean` (in `lean/`) checks every theorem. `ae justify premises` lists the model's
+switches.
+
+## References (to verify)
+
+- Eabrasu, M. (2009). "A Reply to the Current Critiques Formulated Against Hoppe's Argumentation Ethics."
+  *Libertarian Papers* 1, art. 20. (read)
+- Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale."
+  *Le Banquet* 21. (via Eabrasu)
+- Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
+  Studies* 12(1): 51–74. (via Eabrasu)
+- Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language,
+  and the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64. (read)
+- Terrell, T. D. (2000). "The Origin of Property Rights: A Critique of Rothbard and Hoppe on Natural
+  Rights." *Faith and Economics* 36. (via Eabrasu)
+- van Dun, F. (2009). "Argumentation Ethics and the Philosophy of Freedom." *Libertarian Papers* 1, art.
+  19. (read in part)
+- Apel, K.-O. (1980). *Towards a Transformation of Philosophy.* Routledge.
+- Habermas, J. (1990). *Moral Consciousness and Communicative Action.* MIT Press.
+- Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
+- Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Kluwer.
+- Kinsella, N. S. (1996). "New Rationalist Directions in Libertarian Rights Theory." *Journal of
+  Libertarian Studies* 12(2).
+- Kinsella, N. S. (2003). "A Libertarian Theory of Contract: Title Transfer, Binding Promises, and
+  Inalienability." *Journal of Libertarian Studies* 17(2).
+- Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
+  of Libertarian Studies* 20(2): 53–64. (read)
+- Rothbard, M. N. (1982). *The Ethics of Liberty.* Humanities Press.

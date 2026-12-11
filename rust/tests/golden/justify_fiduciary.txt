@@ -1,0 +1,53 @@
+# justify fiduciary
+fiduciary robots: A and B act for the same human owner; 2 robots, 3 rounds; standard: answerability; with gifts
+the owner acts only by instructing its robots; they argue, hold, defend and deal; which rule could give the
+owner a hold on their goods?
+(the last rule is the owner's command over a robot's body: a robot given to its owner's fleet for good)
+  - pooled fleet: either robot of the owner may use what either holds
+      the good in round 0 after [AAA]: it says anyone; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  - binding instruction: the owner's word reassigns a good to the other robot, without delivery
+      the good in round 1 after [AAA >AAA]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  + instruction as proposal: the holding robot delivers or declines; a good passes on delivery (AE)
+  - voluntary slavery: a robot that gives its body away has given it for good
+      B's body in round 0 after [>AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+the owner's link is weak: it reaches its robots' goods only by delivery between them, and their estates when
+they are removed (docs/kernel.md, ae variation fleets); never the means of a robot that holds them
+
+ransom: B restrains A (holds its body hostage) while A gives B the good; under duress a robot gives freely
+only while nothing of its own is held hostage, so the gift doesn't let the good go:
+  - ransom binds: a gift made while the receiver restrains the giver passes title
+      the good in round 1 after [AAA >BAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  + duress voids: such a gift passes nothing; the good stays the giver's (AE)
+without the duress reading (a coerced gift lets the good go):
+  + ransom binds: a gift made while the receiver restrains the giver passes title
+  - duress voids: such a gift passes nothing; the good stays the giver's
+      the good in round 1 after [AAA >BAB]: it says A; but B argues from round 1 after [AAA >BAB], which presupposes that no one else may use the good while the dialogue goes on
+
+extortion: B threatens to destroy the good unless A hands it over (`!>`, a threat to the good, not a body):
+  under the duress reading (a threat to a held good is force):
+    - extortion binds: the good handed over under the threat passes
+        the good in round 1 after [AAA !>AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+    + duress voids: the good stays the threatened holder's
+  without it (a threat is speech):
+    + extortion binds: the good handed over under the threat passes
+    - duress voids: the good stays the threatened holder's
+        the good in round 1 after [AAA !>AAB]: it says A; but B argues from round 1 after [AAA !>AAB], which presupposes that no one else may use the good while the dialogue goes on
+
+the owner's authority: a gift is authorised by the giver's owner (`>`), or not (`x>`); one under threat (`!>`) never is:
+  the robot as principal (any gift of its lets go):
+    + a robot's gift binds its owner: every gift passes, extorted ones included
+    - no one gives what isn't theirs: only authorised gifts pass
+        the good in round 1 after [AAA x>AAB]: it says A; but B argues from round 1 after [AAA x>AAB], which presupposes that no one else may use the good while the dialogue goes on
+    - duress alone: unauthorised gifts pass, extorted ones don't
+        the good in round 1 after [AAA !>AAB]: it says A; but B argues from round 1 after [AAA !>AAB], which presupposes that no one else may use the good while the dialogue goes on
+  the robot as fiduciary (only an authorised gift lets go):
+    - a robot's gift binds its owner: every gift passes, extorted ones included
+        the good in round 1 after [AAA x>AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+    + no one gives what isn't theirs: only authorised gifts pass
+    - duress alone: unauthorised gifts pass, extorted ones don't
+        the good in round 1 after [AAA x>AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  as a fiduciary, extortion passes nothing without any duress premise: a threat never carries the owner's authority
+
+duress: a robot that answers for its owner's goods answers freely only while no one holds them hostage, so
+it may not accept the proposals of a robot that does; its dialogue relies on every good it holds for its
+owner, far ones included (ae justify reliance)

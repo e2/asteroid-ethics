@@ -1,0 +1,34 @@
+# justify --gifts
+2 robots, 3 rounds; standard: answerability; with gifts
+a history records who controls A's body, who controls B's body and who holds the good, e.g. [AB_ BBA]
+(first each robot controls its own body; then B controls both and A holds the good)
+
+14424 histories; dialogues: 28850, counted: 26994; body requirements waived for defence: 0
+
+1. bodies, from the facts of arguing alone: AE's verdict, and only it, everywhere
+   the good, without reliance: undecided at 9616 of 9616 uses
+2. the good, if reliance holds (arguing uses the good one holds): AE's verdict, and only it, everywhere
+   bodies, with reliance: AE's verdict, and only it, everywhere
+
+named rules, with reliance:
+  + AE: self-ownership of both bodies, possession of the good (AE)
+  - defence: AE, but the victim may use an aggressor's body while the aggression lasts
+      A's body in round 0 after [AA_]: it says B; but A argues before the first round, which presupposes that no one else may use A's body while the dialogue goes on
+  - punishment: after an aggression, the aggressor's body is the victim's for good
+      A's body in round 0 after [AA_]: it says B; but A argues before the first round, which presupposes that no one else may use A's body while the dialogue goes on
+  - master: whoever controls a body may use it, and the good of its owner
+      B's body in round 0 after [AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+  - might makes right: whoever controls each resource
+      B's body in round 0 after [AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+  - caste: only A owns itself; B's body is whoever controls it
+      B's body in round 0 after [AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+  - privilege: as AE, but A may keep B's body or the good whenever it controls them
+      B's body in round 0 after [AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+  - sovereign: A owns both bodies and the good
+      B's body in round 0 after [AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+  - inalienable good: a gift doesn't pass title
+      the good in round 1 after [AAA >AAB]: it says A; but B argues from round 1 after [AAA >AAB], which presupposes that no one else may use the good while the dialogue goes on
+  - title transfer: declaring the good the other's passes title without delivery
+      the good in round 1 after [AAA >AAA]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  - voluntary slavery: a robot that gives its body away has given it for good
+      B's body in round 0 after [>AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on

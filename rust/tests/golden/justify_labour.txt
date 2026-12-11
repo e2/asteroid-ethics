@@ -1,0 +1,21 @@
+# justify labour
+labour, 3 rounds, standard: answerability, with reliance
+the holder may work on the good (`w`); a robot may drop the good (`_`) and the other take it up
+
+reading: letting go (R5): dropping a good lets it go
+  the good: one verdict everywhere
+  self-application test: passes
+  + first possession: a good dropped is let go, worked on or not
+  - labour: a good its holder worked on stays its own when dropped, until it delivers it
+      the good in round 2 after [wAAA AA_ AAB]: it says A; but B argues from round 2 after [wAAA AA_ AAB], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: labour: dropping a good one worked on lets nothing go
+  the good: one verdict everywhere
+  self-application test: passes
+  - first possession: a good dropped is let go, worked on or not
+      the good in round 1 after [wAAA AA_]: it says anyone; but A argues from round 0 after [wAAA], which presupposes that no one else may use the good while the dialogue goes on
+  + labour: a good its holder worked on stays its own when dropped, until it delivers it
+
+both readings pass the test, so whether labour keeps title to a dropped good is a convention, like credit
+terms. Working on a good uses it, so labour presupposes possession and acquires nothing first possession
+doesn't: the two differ only on abandonment, which R5 reads as dropping and labour as delivery alone.

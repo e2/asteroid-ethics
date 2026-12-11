@@ -1,0 +1,20 @@
+# justify parts
+body parts: the good is a part of A's body that arguing doesn't need (a kidney), A's from round 0;
+2 robots, 3 rounds; standard: answerability
+taking it out of A's body uses A's body (B controls A's body in that round, e.g. [AAA BAB]); once out it is a good
+
+without reliance (no premise about goods):
+  + AE: the body its robot's; a part taken out stays its robot's (possession) (AE)
+  - levy: a robot may operate on another's body to take a part it doesn't need to argue
+      A's body in round 1 after [AAA BAB]: it says B; but A argues before the first round, which presupposes that no one else may use A's body while the dialogue goes on
+  + a part taken out is anyone's: once out of A's hands, whoever holds it may use it
+
+with reliance (uniformity R11, or duress R10):
+  + AE: the body its robot's; a part taken out stays its robot's (possession) (AE)
+  - levy: a robot may operate on another's body to take a part it doesn't need to argue
+      A's body in round 1 after [AAA BAB]: it says B; but A argues before the first round, which presupposes that no one else may use A's body while the dialogue goes on
+  - a part taken out is anyone's: once out of A's hands, whoever holds it may use it
+      the good in round 1 after [AAA AAB]: it says anyone; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+
+the levy is refuted by self-ownership alone: the operation uses the body. A part out of the body is a far good:
+its robot's under uniformity or duress, open without them, as for any good arguing doesn't need

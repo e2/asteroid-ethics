@@ -1,0 +1,125 @@
+# Premise ledger
+
+Every result of the project is a conditional: given these readings of what arguing presupposes, these facts
+and these modelling choices, the norms that survive are these. This ledger names each premise once, and
+for every result lists the premises it uses, the evidence (a Lean theorem at every length, or an exhaustive
+check within stated bounds) and the criticisms it answers. A critic can reject a premise; the ledger says
+what goes with it.
+
+Sources: justification.md (the justification model), kernel.md (the kernel engine), `lean/Justify.lean`,
+`ae justify …` and `ae variation …` (`rust/`). The criticisms, source by source, with page numbers: literature.md.
+
+## 1. Premises
+
+### Readings (what arguing presupposes)
+
+| Id | Reading | Status |
+|---|---|---|
+| R1 | **Answerability.** A dialogue binds every dialogue begun later, actual or counterfactual (one that force prevented counts) | the only standard of seven that passes the self-application test (Lean: `passes`, rivals: `rivals_every_length`) |
+| R2 | **Exclusivity.** A participant's means are its alone while the dialogue goes on | part of R1; its rival `shared` fails the test (`shared_fails_every`) |
+| R3 | **Performative contradiction.** A norm that forbids what a counted dialogue presupposes is refuted | the method's definition of refutation |
+| R4 | **Dialogues don't lapse.** A dialogue goes on until its robot lets go | assumed; an earlier model with records of pauses refuted the rivals (justification.md §6) |
+| R5 | **Letting go.** A robot lets a good go by dropping it or delivering it (a gift); a body is never let go | assumed; title by declaration, voluntary slavery refuted given it. Its labour variant (dropping a good one worked on lets nothing go) passes the test too: a convention, C7 |
+| R6 | **Enforceability.** One may resist being silenced | a reading; with R7 it selects proportionate defence |
+| R7 | **The exemption.** An aggressor can't object to force up to its own act's degree, while it acts | a reading; no exemption: nothing passes; wider: not unique (`window`); while it acts: proportionate defence alone (`now_unique`) |
+| R7′ | **The lasting exemption.** … up to the degree of its worst act, at any later time | a rival reading of R7: estoppel then passes too, and nothing selects between them (`lasting_not_unique`) |
+| R8 | **Prevention.** An argument not yet begun may not be prevented by force | a reading; selects custody of drones. Its extension to withholding the means to argue (omission) fails the test, or else yields to possession wherever they meet, whatever settles ties (`omission_dilemma`) |
+| R9 | **Possibility.** Making a drone autonomous must stay possible | a reading; rules out protection that forbids operation |
+| R10 | **Duress.** A threat to a good one holds decides one's answer, so a dialogue relies on every such good | a reading for humans; for a fiduciary robot it follows from F8. Hoppe (1987, quoted by Slenzok 2022, fn. 10) makes validity what one can agree to "not under threat of violence": support for it |
+| R11 | **Uniformity.** One rule covers every good, since a history records control, not need | a premise (Hoppe's universalisability applied to goods) |
+
+### Readings that are conventions (both pass the test; the parties choose)
+
+| Id | Choice | Evidence |
+|---|---|---|
+| C1 | credit: title passes on delivery, or on payment (retention) | `ae justify --credit` |
+| C2 | a promise: lets nothing go (physical), or lets go when due (title transfer) | `ae justify promises` |
+| C3 | consent: a gift of the means to argue lets go, or lets nothing go | `ae justify capability` |
+| C4 | restitution: the exemption covers the aggressor's body only, or its goods too (seizure) | `ae justify restitution` |
+| C5 | authorship: an order carried out is, or isn't, its author's act | `ae justify parties` |
+| C6 | a robot's status: principal, or fiduciary of an owner | `ae justify fiduciary` |
+| C7 | abandonment: dropping a good lets it go, or, for a good one worked on, only delivery does (labour) | `ae justify labour` |
+
+### Facts
+
+| Id | Fact |
+|---|---|
+| F1 | A robot argues with its own body, and only while it controls it |
+| F2 | Either robot may propose and criticise (role symmetry) |
+| F3 | Arguing needs some goods: room now, sustenance to go on (reliance is forced for them) |
+| F4 | One holder at a time, and control is observable |
+| F5 | Copying a good takes nothing from its holder (for copyable goods) |
+| F6 | A robot is its body (identity survives a reset) |
+| F7 | A strike prevents a drone's future dialogue; operation (restraint) doesn't |
+| F8 | Every good a robot holds, it holds for a principal (an owner, a firm, investors), to whom it answers |
+
+### Design choices of the model (D)
+
+| Id | Choice | What is general anyway |
+|---|---|---|
+| D1 | Small worlds: two robots (three in `parties`), one good (two in `restitution`), 2–4 rounds | the core is proved for every horizon, any number of robots and of goods |
+| D2 | Possession as a function of history: taking up and letting go are built in | the counted dialogues are proved to track it, and the rivals other functions |
+| D3 | Norms say who may use each resource after each history: a robot, anyone, no one | every such norm is a candidate (4^5652 at 3 rounds) |
+| D4 | Degrees of force as a scale (nothing, restraint, threat, strike) | the window is proved at any scale |
+| D5 | The engine: units, classes, a grammar of proposals | E1–E3 proved for an abstract step; the engine checked to take such steps |
+
+## 2. Results
+
+Evidence: **L** proved in Lean at every length (named theorems); **E** exhaustive check (bounds); **S**
+engine studies (corroboration only).
+
+| # | Result | Premises | Evidence | Criticisms answered |
+|---|---|---|---|---|
+| 1 | Self-ownership: each body its robot's, for every horizon and number of robots | R1–R4, F1, F2 | L `self_ownership`, `passes`; E 1–4 rounds | "a slave can argue"; Murphy and Callahan (only during argument); Godefridi (control isn't appropriation: the step is R1 with R4) |
+| 2 | Every rival standard fails the self-application test | R1–R3, F1, F2 | L `rivals_every_length`, `*_fails_every` | "why the first user, not latecomers, majority, strongest?"; Terrell (faith, not logic: logic, given R1–R3) |
+| 3 | Possession of goods arguing needs (room, sustenance) | R1–R5, F3 | L `no_reliance_fails`, `counts_iff`, `verdict`; E `ae justify reliance` | "standing room only": answered for room and sustenance |
+| 4 | Possession of far goods | 3 + R11, or 3 + R10 | L `duress_forces_reliance` (with R10); E `ae justify reliance` | "standing room only": answered given uniformity, or for fiduciary robots (F8) |
+| 5 | Proportionate defence, unique; punishment refuted | R1–R4, R6, R7 | L `window`, `windowN`, `proportionate_only(N)`, `forfeiture_fails`, `plain_not_enforceable`; E `ae justify force`, `--gifts --rounds 4` | Kinsella (estoppel with punishment); "an aggressor need not argue" |
+| 6 | A threat may be met with a threat, never a pre-emptive strike | 5 | L `threat_answer` | pre-emption |
+| 7 | No intellectual property | R1–R5, F5 | E `ae justify --copyable` | IP defenders |
+| 8 | Transfers by delivery; title by declaration and voluntary slavery refuted | R1–R5, F2 | L `gift`; E `ae justify --gifts` | Rothbard and Kinsella (title transfer); voluntary slavery |
+| 9 | Credit terms a convention | R1–R5, C1 | E `ae justify --credit` | contract theories |
+| 10 | Property through resets | R1–R5, F6 | E `ae justify --resets` | memory views of identity (escapes only by rejecting F6) |
+| 11 | Custody of drones: restraint permitted, harm forbidden; never-arguers unprotected | R1, R8, R9, F7 | L `commissioning`, `prevention_selects_custody`, `prevention_thresholds`; E `ae justify drones` | infants, animals, the comatose |
+| 12 | Only custody of a drone can be sold; under risk, custody permits the risk operation needs | 11 | L `exchange`, `risk_necessary` | sale of persons |
+| 13 | Fiduciary robots keep their autonomy; an owner's link is delivery and estates only; instructions are proposals | R1–R5, C6 | E `ae justify fiduciary`; S `ae variation fleets` | "whose rights are these?" |
+| 14 | Duress voids coerced gifts; extortion passes nothing to a fiduciary's extorter | R1–R5, R10, C6 | E `ae justify fiduciary` | consent under threat |
+| 15 | Disputes without an arbiter: the possessor keeps a contested good; registries record, don't make title | R1–R5 | E `ae justify disputes` | "who judges?" |
+| 16 | Firms: limited liability a credit term toward creditors, refuted toward victims; a firm outlives its officers | R1–R5, C1, F6 | E `ae justify firms` | limited liability as privilege |
+| 17 | Restitution in kind required; seizure consistent given C4; punishment in goods refuted | R1–R5, R7, C4 | E `ae justify restitution` | restitution theories |
+| 18 | A binding promise refuted under both readings; read as letting go, it abandons | R1–R5, C2 | E `ae justify promises` | title-transfer theory of contract |
+| 19 | Giving away the means to argue a convention; the body never; need gives no title | R1–R5, F3, C3 | E `ae justify capability` | necessity, lifeboat cases (see #26) |
+| 20 | Three parties: good-faith purchase, an arbiter's ruling and a majority's vote make no title; arbitration binds by escrow; owners don't answer for unordered acts; authors answer given C5 | R1–R5, R7, C5 | E `ae justify parties` | Habermas and Apel (majority); vicarious liability; "who judges?" |
+| 21 | The engine's acts are just at every step: force only on proof, proportionate force, claims with holders | 5, D5 | L `e1`, `e2`, `e2_window`, `e3`, `engine_force_permitted`; E `cargo test --test justice` (3 rounds) | "a framework needs enforcement" |
+| 22 | Survival doesn't select rules: the community survives a refuted rule (punishment) and dies under just ones | D5 | S kernel.md §9 | survival-based (prudential) defences of AE |
+| 23 | Universalisability follows: renaming robots renames the verdict, so caste and privilege rules are refuted | R1–R5, F2 | L `r_rename`, `impartial`; E `ae justify` (caste, privilege, sovereign) | Murphy and Callahan (Aristotle, barbarians); Terrell (universalisability unargued); Eabrasu (criterion separate); Slenzok (conflict-freedom doesn't exclude one owner of all: the test does) |
+| 24 | Estoppel (Kinsella) is consistent only under the lasting exemption, and not selected there; two teeth for a tooth and punishment refuted under both | R1–R4, R6, R7 or R7′ | L `now_unique`, `estoppel_fails_now`, `lasting_not_unique`, `punishment_fails_lasting`; E `ae justify force` (3 rounds) | Kinsella 1996b; Rothbard (two teeth); Eabrasu (punishment needs a separate theory) |
+| 25 | A robot threatened into a taking answers for it unless duress holds; under duress its threatener answers and it is excused; the victim recovers its good either way | R1–R5, R7, R10 | E `ae justify parties` (threats, 2 rounds, 3 robots) | Eabrasu (the coerced slave isn't the author); the soldier under orders at gunpoint |
+| 26 | Necessity: reading withholding as prevention fails the test, for the last unit and for a surplus, unless need yields to possession wherever they meet; need gives no title; a robot that never held sustenance has no claim | R1–R5, F3, R8 | L `never_held`, `omission_dilemma`, `guaranteed_excludes` (any length, robots, units, tie rule); E `ae justify necessity` (one and two units, 3 rounds) | Georgists; Murphy and Callahan (fn. 8, dependence); welfare rights; lifeboat cases |
+| 27 | Body parts: taking a part out uses the body, so self-ownership protects it with no premise about goods; a part taken out is a far good | R1–R5, F1 (and R10/R11 once out) | E `ae justify parts` | Murphy and Callahan (legs, kidneys); Eabrasu (definition) |
+| 28 | Joint ownership by agreement is no title: a co-owner's right to use, or take, the good its partner holds is refuted whether pooling lets the good go or not; sharing is delivery | R1–R5 | E `ae justify joint` (3 rounds) | Slenzok (kibbutz, marriage: joint ownership under harmony) |
+| 29 | Labour or first possession: both pass the test, and differ only on abandonment; labour acquires nothing first possession doesn't, since working a good uses it | R1–R4, R5 or C7 | E `ae justify labour` (3 rounds) | Locke and the early Hoppe (labour-mixing); Slenzok (the later Hoppe's first possession) |
+
+## 3. What rejecting a premise costs
+
+| Rejected | Lost | Kept |
+|---|---|---|
+| R1 (answerability) | everything: some rival standard decides instead, and it fails its own test | — |
+| R4 (no lapse) | property over time; "only while arguing" returns | self-ownership at each moment |
+| R5 (letting go) | transfers; title by declaration returns | self-ownership, first possession |
+| R6 or R7 | defence: no force passes (no exemption), or any within a window (wider) | the window theorem itself |
+| R7 for R7′ | the uniqueness of proportionate defence: estoppel becomes consistent | punishment beyond the act's degree stays refuted |
+| R8, R9 | custody of drones; never-arguers were unprotected anyway | autonomous robots' rights |
+| R10 and R11 | far goods: they become a convention | bodies, room, sustenance |
+| F5 | the IP result (for goods whose copying harms the holder) | everything else |
+| F6 | persistence through resets | everything else |
+| F8 | the duress route to far goods: back to R11 | everything else |
+| D2 | the claim that AE's possession function is the one the counted dialogues track is still proved; a different function of history would have to be proposed and tested | — |
+
+## 4. What no premise here reaches
+
+- **Is and ought, and why justify at all** (kind E): outside the model.
+- **Adequacy:** whether robot dialogue as modelled is argumentation; the model shows only that results
+  don't depend on the details a critic targets.
+- **Which reading of the exemption's duration** (R7 or R7′) is the concept of arguing: the test passes both.
+- **The Rust engine itself:** tested, not proved, against the Lean step.

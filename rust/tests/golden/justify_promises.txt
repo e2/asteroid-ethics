@@ -1,0 +1,26 @@
+# justify promises
+promises, 3 rounds, standard: answerability, with reliance
+a holder may promise the good to the other (`p`), due in the next round, and keeps holding it; it may deliver (`>`)
+
+reading: physical: only delivery lets go
+  the good: one verdict everywhere
+  self-application test: passes
+  + promise as conditional delivery: title passes on delivery; an unkept promise passes nothing
+  - binding promise: title passes when the promise falls due, delivered or not
+      the good in round 1 after [pAAA AAA]: it says B; but A argues from round 0 after [pAAA], which presupposes that no one else may use the good while the dialogue goes on
+  - promise as abandonment: when it falls due the good is no one's, and whoever holds it takes it up
+      the good in round 1 after [pAAA AAB]: it says B; but A argues from round 0 after [pAAA], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: title transfer: a promise lets go when it falls due
+  the good: one verdict everywhere
+  self-application test: passes
+  - promise as conditional delivery: title passes on delivery; an unkept promise passes nothing
+      the good in round 1 after [pAAA AAB]: it says A; but B argues from round 1 after [pAAA AAB], which presupposes that no one else may use the good while the dialogue goes on
+  - binding promise: title passes when the promise falls due, delivered or not
+      the good in round 1 after [pAAA AAA]: it says B; but A argues from round 1 after [pAAA AAA], which presupposes that no one else may use the good while the dialogue goes on
+  + promise as abandonment: when it falls due the good is no one's, and whoever holds it takes it up
+
+a binding promise is refuted under both readings: a promisor that still holds the good can argue from it
+anew. Read as letting go, a promise abandons the good, so the promisee gets it only by taking it up first;
+read physically, it passes nothing until delivered. Either way a promise is enforceable only through title
+the promisee keeps: a good given on terms that retain it until paid (ae justify --credit)

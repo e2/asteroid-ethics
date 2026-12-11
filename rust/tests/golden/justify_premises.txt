@@ -1,0 +1,22 @@
+# justify premises
+standards of rational criticism (--standard; AE's is answerability, the rest are its rivals):
+  answerability  AE: a dialogue binds every dialogue begun later, actual or counterfactual
+  later          of two conflicting dialogues, the one begun later counts
+  all            conflicting dialogues all count
+  neither        conflicting dialogues don't count: a conflict is undecidable
+  authority      of two conflicting dialogues, the one A takes part in counts
+  actual         only actual dialogues count, and only one begun in the last round
+  shared         anyone may use a participant's means while the dialogue goes on
+a world switch:
+  --copyable     the good can be copied: both may hold it at once, and using it doesn't exclude the other
+  --gifts        a round's changes of control may be gifts (`>`): a gift of the good lets it go to the receiver
+  --credit       a gift may be on credit (`?`) and paid for later (`$`); --retain: let go only when paid
+  --resets       a robot may be reset (`A~`), losing its memory; --lapse: a reset ends its dialogues
+a reading of answerability:
+  --defence      an aggressor can't object to being stopped: a robot that uses means another's counted dialogue protects can't count on its own body meanwhile
+                 (with one degree of force, taking control, forfeiture and proportionate defence coincide: ae justify force)
+facts about arguing:
+  own-body       a robot argues only while it controls its own body
+  roles          either robot may propose and criticise
+the premise on which property in goods depends (the report shows the model without it and with it):
+  reliance       arguing uses the good the robot holds

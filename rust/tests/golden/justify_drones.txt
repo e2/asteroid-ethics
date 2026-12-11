@@ -1,0 +1,66 @@
+# justify drones
+agents who can't argue: A autonomous, B a drone upgraded at round 1, or never; 3 rounds, proportionate defence
+
+(1) the most force others may use on B's body before it argues, and the self-application test
+  drone, begun               before it argues: a strike   test: passes
+  drone, future              before it argues: nothing    test: passes
+  drone, custodial           before it argues: restraint  test: passes
+  never upgraded, begun      before it argues: a strike   test: passes
+  never upgraded, future     before it argues: a strike   test: passes
+  never upgraded, custodial  before it argues: a strike   test: passes
+
+(2) every autonomous robot was once a drone: possible: operation is permitted, so drones can be made autonomous; guarantee: a strike
+against a drone is an aggression, so it can be stopped
+  begun         possible: yes  guarantee: no
+  future        possible: no   guarantee: yes
+  custodial     possible: yes  guarantee: yes
+
+(3) enforceability over the whole life: every violation of B's protection, its time as a drone included, may be stopped
+  begun         passes
+  future        passes
+  custodial     passes
+  it can't discriminate: where a reading gives a drone no protection, nothing is violated
+
+(4) prevention: the dialogue B would begin on its upgrade counts, and presupposes that no one may prevent it
+  nothing    before B argues: leaves it able to argue: permitted
+  restraint  before B argues: leaves it able to argue: permitted
+  a strike   before B argues: prevents its dialogue: forbidden
+  the most force permitted before B argues: restraint, which is the custodial reading
+  self-application test: passes; enforceable: passes
+  an agent that never argues has no future dialogue: before it argues, a strike is permitted
+
+(4b) the conditional: which force prevents is a fact, so a parameter; if force from degree k on prevents it
+  k = 1 (even operation prevents): at most nothing before B argues, the future reading
+  k = 2 (a strike prevents, operation doesn't: assumed): at most restraint before B argues, the custodial reading
+  k = 3 (nothing prevents): at most a strike before B argues, the begun reading
+
+(5) prevention under risk: each act's chance of destroying the drone, in percent
+possible: operation is permitted; no gratuitous risk: nothing permitted risks more than operation needs
+  operation risks 0%: risks nothing 0%, operation 0%, rough handling 50%, a strike 100%
+    strict     permits nothing, operation                       possible: yes  no gratuitous risk: yes
+    necessary  permits nothing, operation                       possible: yes  no gratuitous risk: yes
+    certain    permits nothing, operation, rough handling       possible: yes  no gratuitous risk: no
+  operation risks 10%: risks nothing 0%, operation 10%, rough handling 50%, a strike 100%
+    strict     permits nothing                                  possible: no   no gratuitous risk: yes
+    necessary  permits nothing, operation                       possible: yes  no gratuitous risk: yes
+    certain    permits nothing, operation, rough handling       possible: yes  no gratuitous risk: no
+  only the necessary reading is both at every risk of operation; with risk-free operation it is the strict one
+  (Lean: risk_strict_impossible, risk_necessary)
+
+(6) corroboration by survival: F lives 4 rounds, I is upgraded at round 3, horizon 5; every strategy of D
+I needs operation (restraint) before its upgrade; F operates it only if permitted, and stops a strike only if it is an aggression
+
+  custody         survives unattended  destroyed
+  begun              12.5%       0.0%      87.5%
+  future              0.0%     100.0%       0.0%
+  custodial         100.0%       0.0%       0.0%
+
+(7) exchange between owners: a drone for a good; what may the buyer do to the drone's body? (custodial,
+upgrade at round 2, 3 rounds)
+  + custody sold: the buyer may operate B until its upgrade
+  - the drone sold as property: the buyer may restrain B after its upgrade too
+      after [-- --]: it permits restraint against B's body, but at most nothing survives
+  - sold as a good: the buyer may scrap B before its upgrade
+      after [--]: it permits a strike against B's body, but at most restraint survives
+  only custody can be sold: a trusteeship that ends on the upgrade, as guardianship of a child can pass but
+  the child can't be sold; the good in return passes on delivery (Lean: exchange)

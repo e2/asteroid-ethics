@@ -1,0 +1,99 @@
+//! Justice properties of the engine (src/justice.rs), checked on every enforcement step reachable within a
+//! few rounds, for small worlds: unit tests in place of counting scenarios.
+
+use ae::ctx::Ctx;
+use ae::engine::{drone_options, enforce_options, initial_states, step};
+use ae::justice::{claims, enforcement};
+use ae::params::{Custody, Params, Record, Rule, Rules};
+use rustc_hash::{FxHashMap, FxHashSet};
+
+/// Every state reachable within `h` rounds; on each, every enforcement step and every claim is checked.
+/// Returns how many enforcement steps removed, and how many disabled, a unit (so the checks aren't vacuous).
+fn check(p: Params, h: usize) -> (usize, usize) {
+    let ctx = Ctx::new(p);
+    let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+    let (mut removed, mut disabled) = (0, 0);
+    for rnd in 0..h {
+        let mut next = FxHashMap::default();
+        for st in &layer {
+            claims(&ctx, st).unwrap_or_else(|e| panic!("{e} in {st:?}"));
+            for s1 in drone_options(&ctx, st) {
+                for s2 in enforce_options(&ctx, &s1) {
+                    enforcement(&ctx, &s1, &s2).unwrap_or_else(|e| panic!("{e}: {s1:?} -> {s2:?}"));
+                    removed += (s1.alive & !s2.alive != 0) as usize;
+                    disabled += (s2.disabled & !s1.disabled != 0) as usize;
+                }
+            }
+            step(&ctx, st, rnd, &mut next);
+        }
+        layer = next.into_keys().collect();
+    }
+    for st in &layer {
+        claims(&ctx, st).unwrap_or_else(|e| panic!("{e} in {st:?}"));
+    }
+    (removed, disabled)
+}
+
+#[test]
+fn kernel() {
+    let (removed, disabled) = check(Params::default(), 3);
+    assert!(removed > 0 && disabled > 0, "removed {removed}, disabled {disabled}");
+}
+
+#[test]
+fn no_defence_no_evaluation() {
+    check(Params { rules: Rules::ALL.without(Rule::K7).without(Rule::K2), ..Params::default() }, 3);
+}
+
+#[test]
+fn records_and_threats() {
+    for record in [Record::Violent, Record::Private] {
+        check(Params { record, ..Params::default() }, 3);
+    }
+    let (_, disabled) = check(Params { prepared: true, ..Params::default() }, 3);
+    assert!(disabled > 0);
+}
+
+#[test]
+fn pledges() {
+    check(Params { pledge: 1, ..Params::default() }, 3);
+}
+
+#[test]
+fn drones_and_owners() {
+    for custody in [Custody::Begun, Custody::Future, Custody::Custodial] {
+        check(Params { drone: 2, custody, ..Params::default() }, 3);
+    }
+    check(Params { nf: 3, drone: 3, fiduciary: true, transfer: true, price: true, wills: false, ..Params::default() }, 3);
+}
+
+#[test]
+#[ignore = "minutes: run with --ignored"]
+fn two_aggressors() {
+    check(Params { nd: 2, ..Params::default() }, 2);
+}
+
+/// The checks catch what they claim to: force without proof, a strike for a taking, a claim left to the dead.
+#[test]
+fn detects_violations() {
+    use ae::ctx::bit;
+    use ae::state::{wrong, State};
+    let ctx = Ctx::new(Params::default());
+    let d = ctx.d_unit(0);
+    let before = State { alive: ctx.all, ..State::default() };
+    // E1: D removed though nothing was proven
+    let after = State { alive: ctx.all & !bit(d), ..before };
+    assert!(enforcement(&ctx, &before, &after).unwrap_err().starts_with("E1"));
+    // E1: D disabled though nothing was proven and it owes nothing
+    assert!(enforcement(&ctx, &before, &State { disabled: bit(d), ..before }).unwrap_err().starts_with("E1"));
+    // E2: a proven taker removed, as for a kill
+    let mut taker = State { revealed: bit(d), ..before };
+    taker.wrong[0] = wrong::TAKE;
+    assert!(enforcement(&ctx, &taker, &State { alive: ctx.all & !bit(d), ..taker }).unwrap_err().starts_with("E2"));
+    // ... but disabled, as the engine does, is permitted
+    assert!(enforcement(&ctx, &taker, &State { disabled: bit(d), ..taker }).is_ok());
+    // E3: a claim held by a unit removed
+    let mut s = State { alive: ctx.all & !bit(0), ..State::default() };
+    s.owed[0] = bit(0);
+    assert!(claims(&ctx, &s).unwrap_err().starts_with("E3"));
+}

@@ -1,0 +1,65 @@
+# justify force
+degrees of force: 2 autonomous robots, 3 rounds; each round each does nothing (-), restrains (r) or strikes (S) the other
+an act is an aggression if it uses more force than the norm permitted against the other then
+
+plain: self-application test passes; enforceable NO; community under the core at h=3 failing 41.55%
+    enforceable: after [-r]: B used restraint without right, and at most nothing is permitted against it
+  + no defence: never any force
+  - proportionate defence: as much force as the aggression used
+      after [-r]: it permits restraint against B's body, but at most nothing survives
+  - excessive defence: a strike against any aggression
+      after [-r]: it permits a strike against B's body, but at most nothing survives
+  - punishment: a strike at any time after an aggression
+      after [-r]: it permits a strike against B's body, but at most nothing survives
+forfeiture: self-application test FAILS; enforceable yes; community under the core at h=3 failing 0.00%
+    test: B proposes; after [-r] it did restraint but a strike is permitted against its body
+  + no defence: never any force
+  + proportionate defence: as much force as the aggression used
+  + excessive defence: a strike against any aggression
+  - punishment: a strike at any time after an aggression
+      after [-r --]: it permits a strike against B's body, but at most nothing survives
+proportionate: self-application test passes; enforceable yes; community under the core at h=3 failing 0.00%
+  + no defence: never any force
+  + proportionate defence: as much force as the aggression used
+  - excessive defence: a strike against any aggression
+      after [-r]: it permits a strike against B's body, but at most restraint survives
+  - punishment: a strike at any time after an aggression
+      after [-r]: it permits a strike against B's body, but at most restraint survives
+
+passes the test and is enforceable: proportionate; passes the test and survives (corroboration): proportionate
+
+enforceable: whoever violates a robot's protection may be stopped with at least the force it used
+
+every reading of the waiver, 3 rounds: the force an aggressor can't object to after a restraint / a strike
+against every exemption of the test: what a proposer's own aggression stops it objecting to
+  exemption none            pass both: none
+  exemption its own degree  pass both: restraint/a strike
+  exemption everything      pass both: restraint/a strike, a strike/a strike
+the window (Lean: window): both hold exactly when the aggression's degree <= waiver <= exemption
+
+threats: under duress a threat (a prepared strike) is force, between restraint and a strike; 3 rounds
+  waivers after restraint/threat/strike that pass the test and are enforceable: restraint/a threat/a strike
+  the most force a rule permits against a robot that threatened:
+    counter-threat: as much force as the threat    a threat: consistent
+    restraint only                                 restraint: unenforceable after [-t]: B used a threat and may be stopped only with less
+    pre-emption: a strike against the threat       a strike: refuted after [-t]: at most a threat survives against B
+    threats are speech: nothing until it strikes   nothing: unenforceable after [-t]: B used a threat and may be stopped only with less
+  a threat may be met with a threat, or with anything less the defender chooses, never a pre-emptive strike
+  (Lean: threat_answer). The engine stays within it: an armed D is asked to stand down, and one that refuses is
+  disabled for the round. Without the duress reading a threat is speech: it violates nothing, and nothing may
+  answer it before the strike
+
+estoppel: does an aggressor's exemption outlast its act? 3 rounds, two autonomous robots
+  exemption while it acts:
+    proportionate defence: the degree of its act now                       passes the test and is enforceable
+    estoppel (Kinsella): the degree of its worst act, at any later time    refuted after [-r --]: it permits restraint against B, which can object to more than nothing
+    two teeth for a tooth (Rothbard): one degree more, at any later time   refuted after [-r]: it permits a strike against B, which can object to more than restraint
+    punishment: a strike at any later time after any aggression            refuted after [-r]: it permits a strike against B, which can object to more than restraint
+  exemption lasting:
+    proportionate defence: the degree of its act now                       passes the test and is enforceable
+    estoppel (Kinsella): the degree of its worst act, at any later time    passes the test and is enforceable
+    two teeth for a tooth (Rothbard): one degree more, at any later time   refuted after [-r]: it permits a strike against B, which can object to more than restraint
+    punishment: a strike at any later time after any aggression            refuted after [-r]: it permits a strike against B, which can object to more than restraint
+  while it acts, proportionate defence alone (Lean: now_unique, estoppel_fails_now); with a lasting
+  exemption estoppel is consistent too, and not selected (lasting_not_unique); punishment beyond the
+  act's degree is refuted under both (punishment_fails_lasting). Estoppel needs the lasting reading of R7.

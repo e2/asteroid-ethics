@@ -1,0 +1,27 @@
+# justify firms
+firms: each robot is the officer of a firm, which holds title through it and never argues; 2 robots, 3 rounds
+
+toward creditors: a robot gives the good to the other's firm on credit (`?`), which may pay later (`$`):
+  credit terms: delivery (title passes at once)
+    + limited liability: the unpaid creditor reaches only what its terms retain (here nothing) (AE)
+    - unlimited liability: the unpaid creditor may use its debtor's body until paid
+        B's body in round 1 after [AAA ?AAB]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+  credit terms: retention (title passes when paid)
+    + limited liability: the unpaid creditor reaches only what its terms retain (the good) (AE)
+    - unlimited liability: the unpaid creditor may use its debtor's body until paid
+        B's body in round 1 after [AAA ?AAB]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+
+toward victims: a robot takes the good from the other for its firm (any change of holder that isn't a gift `>`):
+  + liability follows the act: a good taken stays its owner's, and the taker answers for it (AE)
+  - the veil toward victims: a good taken for a firm is the firm's; the victim keeps a claim, like a creditor
+      the good in round 1 after [AAA AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+
+toward its officers: a firm's robot is reset (`A~`, `B~`) when its officer is replaced:
+  + the firm outlives its officers: replacing the robot's officer (a reset) changes no title (AE)
+  - dissolution with the officer: a replaced officer's good goes to whoever holds it then
+      the good in round 1 after [AAA A~AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+
+limited liability is a term of credit: the creditor agreed to reach only what its terms retain, and no term can
+reach a body. Toward a victim there is no term to agree to: the good taken never left its owner, the firm
+holds it only by force, and the robot that took it answers for the act. A firm is a convention among those
+who join it, and outlives its officers as a robot's title outlives its memory

@@ -1,0 +1,33 @@
+# justify --standard actual
+2 robots, 3 rounds; standard: actual
+a history records who controls A's body, who controls B's body and who holds the good, e.g. [AB_ BBA]
+(first each robot controls its own body; then B controls both and A holds the good)
+
+1884 histories; dialogues: 1728, counted: 1728; body requirements waived for defence: 0
+
+1. bodies, from the facts of arguing alone: undecided at 2040 of 3768 uses
+   the good, without reliance: undecided at 1256 of 1256 uses
+2. the good, if reliance holds (arguing uses the good one holds): undecided at 680 of 1256 uses; AE's verdict refuted
+   bodies, with reliance: undecided at 2040 of 3768 uses
+
+named rules, with reliance:
+  - AE: self-ownership of both bodies, possession of the good (AE)
+      the good in round 2 after [AA_ AAA ABB]: it says A; but B argues from round 2 after [AA_ AAA ABB], which presupposes that no one else may use the good while the dialogue goes on
+  - defence: AE, but the victim may use an aggressor's body while the aggression lasts
+      A's body in round 2 after [AA_ AA_ AA_]: it says B; but A argues from round 2 after [AA_ AA_ AA_], which presupposes that no one else may use A's body while the dialogue goes on
+  - punishment: after an aggression, the aggressor's body is the victim's for good
+      A's body in round 2 after [AA_ AA_ AA_]: it says B; but A argues from round 2 after [AA_ AA_ AA_], which presupposes that no one else may use A's body while the dialogue goes on
+  - master: whoever controls a body may use it, and the good of its owner
+      the good in round 2 after [AA_ AAA ABB]: it says A; but B argues from round 2 after [AA_ AAA ABB], which presupposes that no one else may use the good while the dialogue goes on
+  + might makes right: whoever controls each resource
+  - caste: only A owns itself; B's body is whoever controls it
+      the good in round 2 after [AA_ AAA ABB]: it says A; but B argues from round 2 after [AA_ AAA ABB], which presupposes that no one else may use the good while the dialogue goes on
+  - privilege: as AE, but A may keep B's body or the good whenever it controls them
+      the good in round 2 after [AA_ AAA ABB]: it says A; but B argues from round 2 after [AA_ AAA ABB], which presupposes that no one else may use the good while the dialogue goes on
+  - sovereign: A owns both bodies and the good
+      B's body in round 2 after [AA_ AA_ AB_]: it says A; but B argues from round 2 after [AA_ AA_ AB_], which presupposes that no one else may use B's body while the dialogue goes on
+undecided, with reliance, e.g.
+      A's body in round 0 after [AA_]: A or B or anyone or no one
+      B's body in round 0 after [AA_]: A or B or anyone or no one
+      A's body in round 0 after [AAA]: A or B or anyone or no one
+      B's body in round 0 after [AAA]: A or B or anyone or no one

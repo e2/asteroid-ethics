@@ -1,0 +1,19 @@
+[package]
+name = "ae"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Argumentation ethics, mechanized: which norms robots can propose without contradicting themselves, by exhaustive enumeration (docs/justification.md, docs/kernel.md)"
+
+[dependencies]
+rayon = "1"
+rustc-hash = "2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false
+
+[profile.test]
+opt-level = 3

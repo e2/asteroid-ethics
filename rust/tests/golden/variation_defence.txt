@@ -1,0 +1,21 @@
+cost per attack, all members together (c = 1 round of work; L = rounds lost if struck)
+    L   n  nobody defends  free riders    maximin   contract
+    4   2           25.0%          2.0        2.0        1.0
+    4   3           65.0%          3.0        3.0        1.0
+    4   4          100.0%          4.0        4.0        1.0
+    4   6          100.0%          4.0        6.0        1.0
+    4   8          100.0%          4.0        8.0        1.0
+    4  12          100.0%          4.0       12.0        1.0
+    8   2            6.2%          2.0        2.0        1.0
+    8   3           23.0%          3.0        3.0        1.0
+    8   4           39.7%          4.0        4.0        1.0
+    8   6           70.8%          6.0        6.0        1.0
+    8   8          100.0%          8.0        8.0        1.0
+    8  12          100.0%          8.0       12.0        1.0
+   16   2            1.6%          2.0        2.0        1.0
+   16   3            8.1%          3.0        3.0        1.0
+   16   4           15.7%          4.0        4.0        1.0
+   16   6           30.8%          6.0        6.0        1.0
+   16   8           45.3%          8.0        8.0        1.0
+   16  12           73.1%         12.0       12.0        1.0
+the defender keeps the contract if its pledge is at least c; premium per member c/n per attack

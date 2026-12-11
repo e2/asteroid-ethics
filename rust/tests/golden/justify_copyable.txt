@@ -1,0 +1,15 @@
+# justify --copyable
+2 robots, 3 rounds; standard: answerability; the good can be copied, with reliance
+in a history `*` means both robots hold a copy of the good; using a copy doesn't stop the other using its own,
+so arguing from a copy presupposes only that its holder may use it, not that no one else may
+
+the good, at 3276 points where it is held (1092 with two copies):
+  forced to 'anyone': 1764; forced to one robot: 0; open: 1512
+bodies: AE's verdict, and only it, everywhere
+
+named rules:
+  + no IP: anyone may use the good, whoever made the copy
+  - IP: whoever first held the good decides who may use every copy
+      the good in round 1 after [AAA AA*]: it says A; but B argues from round 1 after [AAA AA*], which presupposes that it may use the good while the dialogue goes on
+  - might makes right: whoever holds it
+      the good in round 1 after [AAA AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that it may use the good while the dialogue goes on

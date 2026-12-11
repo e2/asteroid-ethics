@@ -1,0 +1,17 @@
+# justify --resets
+resets, 3 rounds, standard: answerability, with reliance
+a robot may be reset (`A~`, `B~`): it no longer recalls its dialogues; the test's proposer is the robot, its body
+
+reading: persistence: a reset changes nothing
+  the good: one verdict everywhere
+  self-application test: passes
+  + persistence: a reset robot keeps what it held
+  - lapse: a reset ends title, and whoever holds the good then takes it up
+      the good in round 1 after [AAA A~AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: lapse: a reset ends the robot's dialogues
+  the good: one verdict everywhere
+  self-application test: FAILS: proposed by A in round 0 after [AAA]: at the good in round 1 after [AAA A~AAB] a surviving norm says B
+  - persistence: a reset robot keeps what it held
+      the good in round 1 after [AAA A~AAB]: it says A; but B argues from round 1 after [AAA A~AAB], which presupposes that no one else may use the good while the dialogue goes on
+  + lapse: a reset ends title, and whoever holds the good then takes it up

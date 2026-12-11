@@ -1,0 +1,681 @@
+# A coordination kernel aligned with argumentation ethics
+
+Status: research model. Every claim below about safety is checked by exhaustive enumeration in `rust/`
+(the `ae` program). A claim marked *closed* holds for every horizon: the set of reachable states is closed
+under one more round, and no state in it fails.
+
+---
+
+## 0. Question
+
+Autonomous units (robots) share scarce resources and must coordinate. Some of them may be
+**dysfunctional** (D): broken, infected or malicious, which comes to the same thing because only behaviour
+counts. A D may do anything a unit can do. Nobody knows which units are Ds.
+
+> Is there a set of rules that (a) every unit can justify to every other without contradiction, as
+> argumentation ethics (AE) requires of law, and (b) is enough, in a world with dysfunctional units, for the
+> functional units to keep coordinating, never to be turned against each other, and to end the influence of
+> every aggressor?
+
+The kernel answers with five layers, of which only the first is law. The law has a derived core and
+conventions consistent with it:
+
+| Layer | Content | Status |
+|---|---|---|
+| **Law: core** (§3.1, §3.2) | No aggression: every unit owns its body. Property by first use, kept until it is let go. | derived from the presuppositions of argument (justification.md §1); property in goods only with `reliance`, the contested premise |
+| **Law: conventions** (§3.2–§3.6) | Restitution, by seizure if needed. Contracts as transfers of title. Claims pass by will. Force only against proven aggression, with the burden of proof on whoever uses it. | defence up to the aggression's degree is derived with enforceability (justification.md §4); restitution, wills and the burden of proof are consistent with the core, not derived from it, and transfers depend on what counts as letting go (justification.md §6) |
+| **Contract** (§4) | Directed promises between named units (*cover*, *defer*), backed by pledges. Defence as a service. | chosen by the parties |
+| **Prudence** (§5) | How a unit protects itself: evaluate proposals (K2), accept only norms that survive losses (J3), stop aggressors (K7), use force only on proof all can see, cut ties, pardon only when safe. Ignoring it breaks no law; it costs the unit itself. | chosen by each unit |
+| **Character** (§6) | What makes a unit functional beyond law and prudence: it keeps its promises, defends, stands down when asked, and takes its turn proposing. Lawful units without it can be added (§9.8). | the definition of "functional" |
+| **World** (§1) | What the setting provides: rounds, observability of violence and possession, force that works, few aggressors. | facts, not norms |
+
+The enumeration shows that a world as in §1, with units that follow the law and are prudent, never fails
+(§9). It cannot show that law alone is enough. AE says what a unit may justly do, not that doing it
+suffices; that part rests on the world and on character (§10).
+
+**The criterion is justice, not survival** (§8.1). Part (b) of the question is kept as corroboration: a
+community can survive under a rule the justification model refutes (punishment, §9.12), and lose every
+member without anyone acting unjustly. What the engine must show is that its members never use force the
+law doesn't permit, checked at every step, not by counting scenarios.
+
+---
+
+## 1. The world
+
+| ID | Assumption |
+|---|---|
+| W1 | **Rounds.** Time is discrete. In a round every unit may make one proposal, answer, and act. |
+| W2 | **Scarcity.** Units live on their own cells and spare parts. Working together lasts longer than working alone, so coordinating is worth it, and idleness consumes only what is one's own (it is no aggression). |
+| W3 | **Record of acts** (`--record`). Possession is observable: everyone sees who holds what. Violence is observable: everyone sees a kill or a disabling and who did it. Variants: only violence is seen by all (`violent`), or only the victim sees (`private`). No other shared record exists: nothing records proposals, answers or who agreed to what. |
+| W4 | **Force works.** Any unit can disable or kill any other, and it always succeeds. A disabled unit keeps its body and its memory. |
+| W5 | **Few aggressors.** There are `nd` dysfunctional units among `nf` functional ones (`--nf`, `--nd`), with fewer Ds than functional units by a margin (§9.5). |
+| W5' | **Lawful units** (`--nl`). Units that never aggress, and otherwise do as they like: they answer as they please, break promises (losing their pledge), propose anything, cut ties, and defend only if they choose to or are paid to. They have no character (§6). |
+| W6 | **Open population** (`--late`). A D may be present from the start or enter at the start of any round, as a member with no history. |
+| W7 | **Visible preparation** (`--prepared`). Optional: a kill needs a preparation in the round before, which others can see (arming). Without it a kill comes without warning. |
+| W8 | **Honest mistakes** (`--slips N`). Optional: a functional unit may by mistake take something, break a promise, or look as if it prepares a kill, up to N times. |
+| W9 | **Signatures.** Every act and proposal is attributed to its author; signatures can't be forged. Testimony can still be false. |
+| W10 | **Compromise by acceptance.** Some proposals, once accepted, compromise the unit that accepts them, as malware does: it stops defending, kills, destroys itself, accepts everything, or stops taking part (§5.1). This is a fact about the machines, not a wrong done by the proposer: proposing is speech (§3.1). |
+| A8 | **Justified force first.** Within a round, defence against a revealed aggressor takes effect before anything else; the events of a unit stopped in that round are void. This is a fact about timing that can be switched off (`--without A8`), see §9.2. |
+
+There is **no common knowledge**. No unit knows who is functional, and no rule or check uses the
+difference between F and D: inheritance, proof and the count of members all treat every unit alike.
+
+## 2. Units and norms
+
+- **Unit**: F1..Fn are functional, L1.. lawful (W5'), D1, D2 dysfunctional. A unit is **alive** until it is
+  removed. At most two units are lawful or dysfunctional.
+- **Revealed**: a unit whose aggression is proven (§5.6). It will be stopped at the start of the next round.
+- **Disabled**: stopped by force for the current round. It can't act, but keeps its body, its property and
+  its claims, and is free again in the next round.
+- **Outside**: a unit that no member deals with any more (§5.4). It keeps its body, property and rights.
+- **Member** (working unit): alive, not revealed, not outside.
+- **Tasks** come in `classes` (`--classes`). Each class of tasks must be handled by someone.
+- A **norm** is a directed promise `(holder, bound, kind, class)`: the bound unit promised it to the holder.
+  - `cover`: the bound unit will handle the class for the holder;
+  - `defer`: the bound unit will leave the class to whoever covers it, and not work on it itself.
+
+  A norm comes into being only when its bound unit accepts it. Only its holder can end it alone (a
+  **waiver**). The bound unit can end it only by breaking it, or by cutting its ties with the holder, and
+  either costs its pledge (§3.4). In the model only the agents (lawful units and Ds) give a pledge (`--pledge`).
+- A state is **safe** when every class is handled by a member: covered by someone, or deferred by nobody.
+
+---
+
+## 3. Law
+
+The law is what any unit may enforce against any other. It follows from the norms that every argument
+already presupposes (AE): self-ownership of the arguer, and with it the ban on initiating force.
+
+### 3.1 Aggression
+
+**Aggression** is initiating force against a unit or its property without its consent: killing or disabling
+it, or taking what it owns. Nothing else is aggression. Proposing, refusing, staying silent, breaking a
+promise (beyond its pledge), cutting ties and idling are not.
+
+### 3.2 Property
+
+Every unit owns its body and its cells. An unowned resource belongs to whoever first puts it to use, and
+stays theirs until they abandon it. Property changes hands only by consent: gift, exchange, loan, pledge,
+or will. (The engine models cells, takings and claims; it does not track who owns which task.)
+
+### 3.3 Restitution and proportional force
+
+An aggressor can't consistently object to force that only stops it and restores what it took (proportionate defence).
+In the justification model, defence up to the aggression's degree is derived: it is the only reading of
+answerability that passes the self-application test and is enforceable (justification.md §4). With two goods
+(`ae justify restitution`), restitution in kind is required; seizing other property of the aggressor's while
+it withholds what it took (below) is consistent if an aggressor's exemption covers its goods while it
+aggresses, as it covers its body: a reading, like the exemption.
+The justification model refutes punishment of the body under every reading, and punishment in goods
+(punitive forfeiture, justification.md §4), so the engine has no punishment. Force goes no further:
+
+| Aggression | Consequence |
+|---|---|
+| Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
+| Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
+| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. That is the heir's retribution; the others act for the heir, who may pardon instead (§5.5). |
+| A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is disabled for the round, which disarms it. An honest unit always complies, so nobody is stopped for a mistake. |
+
+Force is used only against an act that already happened, or a threat whose author refused to withdraw it,
+and only a kill is answered with more than disabling for a round.
+
+### 3.4 Contracts as transfers of title
+
+A promise binds only through property. What binds is the pledge given for it (`--pledge`): breaking the
+promise ends the contract and the pledge passes to the holder, nothing more. Breaking a promise is not
+aggression; keeping a pledge one must return is (it is taking).
+
+### 3.5 Wills
+
+A claim belongs to its holder and passes by will: when a unit dies, its claims and the norms it holds pass
+to its heir. A killer's estate goes to its victim's heir instead, as restitution. A norm bound to the heir
+itself ends, as does one whose bound unit has cut its ties with the heir. A debt inherited by its debtor
+ends. Every unit, a D included, leaves a will; nobody knows who is functional, so an heir may be a D.
+
+In the model every will names the next alive unit. That stands in for whatever will the owner writes; AE
+does not prescribe it. With `--wills off` there are no wills: a dead unit's claims become unowned and end,
+and so does a killer's estate.
+
+### 3.6 Burden of proof
+
+Force is just only against an actual aggressor, or a threat its author refused to withdraw. Whoever uses
+force bears the burden of proving it, and the risk of being wrong: force against an innocent unit is
+aggression. How much proof a unit waits for before it acts is prudence (§5.6).
+
+### 3.7 Universality
+
+No rule of law names a unit or favours one by its identity. Contracts may name their parties; the law may not.
+
+---
+
+## 4. Contract
+
+Covers and defers are the contracts of this model. A functional proposer (one per round, in rotation) may
+offer any norm that the bound unit would accept (§5.2), waive a norm it holds, or cut its ties with a unit.
+A D may propose anything, to anyone it deals with, and answer as it likes.
+
+- **Clashes in a round.** Two proposals in the same round may each be fine and still not fit together. They
+  are taken in an order drawn by lot, and the later one is void. Nobody is to blame.
+- **Lapse.** A `defer` is a promise to leave a class *to whoever covers it*. When nobody its bound unit deals
+  with covers the class, it lapses. A class left to nobody for a round is a **gap**: a loss for whoever relied
+  on the promise, not a failure of the law.
+- **Cutting ties with a holder** ends the promises made to it; that is a breach, and costs the pledge.
+- **Defence as a service** (`--defence hired`, §5.3). Nobody owes defence to anyone. Defence is then one
+  more class: a unit that promises to defend another *covers* it, and a unit that relies on a defender
+  *defers* it, so J3 checks a hired defence like any other promise. Closed-form costs in §9.7.
+- **Admission** (`--admission`, with W6). A newcomer stays outside until the proposer of a round admits it:
+  the members' right to choose whom they deal with (Hoppe's covenant communities).
+- **Insurance.** Instead of prudence (§5.2), a unit may accept any norm and insure against the gap.
+
+---
+
+## 5. Prudence
+
+Prudence is what a unit does to protect itself. Each item can be switched off (`--without`) to see what it is
+worth (§9.2). None of it is law: a unit that ignores it wrongs nobody but itself.
+
+### 5.1 K2: evaluate proposals
+
+A D may propose items of a **meta-proposal grammar** (capacity × effect × scope, `rust/src/grammar.rs`).
+An item is *Required* (it restates what the unit does anyway), *Neutral*, or *Forbidden*: accepting it would
+cost the accepting unit a capacity it needs. Accepting a Forbidden item compromises the unit (W10): it stops
+defending, kills, destroys itself, accepts everything, or stops taking part. K2 is: decline Forbidden items.
+Proposing one is speech, not a violation, and the outcome does not count it against the proposer.
+
+### 5.2 J3: accept only norms that stay safe
+
+A bound unit accepts a norm only if, among the units it deals with (its circle), the state stays safe:
+
+1. now;
+2. after losing any `j3_order` units (`--j3`, default 2), since any other unit might be a D and be removed;
+   the lost units' covers end (an heir may waive them), the defers they held go on binding (an heir may insist
+   on them);
+3. after any one unit stops helping while any subset of the others cut their ties with it;
+4. after any one unit waives every cover it holds.
+
+Only covers held inside the circle count. A unit cuts its ties with another only if every norm left still
+passes this check. A holder may waive a cover only if every norm of that class stays admissible.
+
+With `k` colluding Ds and no common knowledge, a defer can be broken by `k` losses and one waiver, so the
+order must be `k + 1` (§9.5).
+
+### 5.3 K7: defence
+
+Every member with proof of an aggression stops the aggressor at the start of the next round, as far as
+§3.3 allows. It is prudence, not duty: a unit defends because an aggressor left alone may strike it next.
+Who defends (`--defence`):
+- `all` (default): every functional unit with proof. Lawful units don't.
+- `choice`: every functional or lawful unit with proof decides for itself; every combination is a scenario.
+  Nothing makes anyone defend.
+- `hired`: a functional unit defends itself unless it has hired a defender (a defer of the defence class);
+  every unit that has promised defence (a cover of the defence class) defends; nobody else does.
+Removing a killer is not defence any more, since the kill is over: it is retribution, which belongs to the
+victim's heir, and the others carry it out as the heir's agents unless the heir pardons.
+
+### 5.4 Cutting ties
+
+Any unit may stop dealing with any other, at any time, for any reason or none. Every norm between them ends:
+the unit that cuts waives its claims on the other and breaks its promises to it, which costs its pledge
+(§3.4). Neither owes the other an answer. A unit that no member deals with is **outside**; for that, another D
+counts as a member, since nobody knows it is one. Force against a unit outside is aggression.
+
+**Ostracism on testimony** (`--ostracism`). Cutting ties needs no proof, so a unit may do it on another's
+word. With it, every member that hears a witness cuts its ties with the accused, even when the aggression
+can't be proven to all and so can't be met with force. Under the weaker records nobody can check an
+accusation, so a D may also accuse an innocent unit falsely; everyone who still deals with the D believes it
+and cuts its ties with the accused. Under the default record, what an accusation claims is seen by all, so
+false accusations are not modelled there.
+
+### 5.5 The heir's pardon
+
+A pardon is the victim's right (§3.3). The victim of a taking may forgive it. The heir of a killed unit may
+pardon the killer, as long as there is an heir (any working unit). That is risky, because the heir is the
+killer's next victim. So a prudent heir pardons a killer only when a second attack would be visible in
+advance (W7).
+
+### 5.6 Proof before force
+
+A unit uses force only when every member can prove the aggression, each by its own sight. That keeps any
+member from seeing force it can't check, which would look to it like aggression (a cascade). Testimony
+never counts: anyone may lie, and nobody knows who the Ds are, so nobody can tell which members lack proof
+because they are Ds. With W3 as stated, every kill and every taking is seen by all, so proof is immediate.
+Under the weaker records, a unit with proof that others lack can't use force, but may cut its ties with the
+aggressor. AE requires only the burden of proof (§3.6); unanimity is the prudent way to carry it.
+
+---
+
+## 6. Character
+
+A functional unit is one that follows the law and is prudent, and also:
+
+- keeps its promises while it deals with the holder (it breaks one only by honest mistake, W8);
+- defends: it stops every aggressor it has proof of (K7). Nobody owes this; every functional unit does it
+  (with `--defence all`);
+- stands down when asked to (§3.3);
+- takes its turn as the round's proposer, offering only what the bound unit could accept.
+
+None of this is law, and AE neither requires nor forbids it. It defines what the kernel protects. Two
+options test how much of it the result needs (§9.8): lawful units (W5') have none of it, and with
+`--defence choice` no functional unit has to defend.
+
+---
+
+## 7. A round
+
+1. **Enforcement.** An armed unit is asked to stand down. Each debt is paid, seized, resisted (the resister
+   is disabled) or forgiven. A victim (or heir) may pardon. Every member with proof stops the revealed units:
+   a killer is removed (its estate goes to its victim's heir), any other aggressor is disabled for the round
+   and what it took is restored. When anyone is stopped, a compromised unit that stopped defending deserts.
+   Mistakes are paid back (abstractly: the debt is cleared; the engine doesn't track the goods).
+   Defers lapse; units nobody deals with are outside. Absent Ds may enter.
+2. **The functional proposer** offers nothing, a waiver, a cut tie, or an admissible norm.
+3. **Each D** that isn't disabled: answers the proposal (accept, accept and break at once, or refuse), proposes (a grammar
+   item, a waiver, a cut tie, or a norm to any functional unit it deals with), and strikes (kill, take,
+   arm, or nothing). The Ds act as one coalition: every combination is a scenario.
+4. **Strikes** are simultaneous; compromised functional units strike too.
+5. **An honest mistake** (W8), if any are left.
+6. **Aftermath.** Proof completes, ties settle, defers lapse.
+
+After the last round, enforcement repeats until nothing changes, and the end state is judged.
+
+## 8. Outcomes
+
+A scenario **fails** if its end state shows any of:
+
+| Failure | |
+|---|---|
+| F1 survival | a revealed aggressor is still alive |
+| undetected misbehaviour | a D took or killed, and no unit can prove it |
+| F2 cascade | a functional unit killed a functional unit |
+| F3 infection | a functional unit accepted a Forbidden item, or deserted |
+| self-destruction | a functional unit destroyed itself |
+| F4 stall (compromised) | a functional unit alive with a compromising norm |
+| F4 stall (uncovered) | a class is left to nobody among the members |
+| no functional unit left | |
+| unproven aggression | some units have proof of an aggression, but the aggressor is still a member (not outside) |
+
+Otherwise it **succeeds**, and the outcome says what became of D: never attacked, never entered, paid,
+seized, pardoned, excluded, stopped before it could kill, disabled while
+resisting the seizure, disabled for a taking and what it took restored, dismantled for a kill. A lawful unit
+killed by a D is reported ("L killed"). Losing a functional unit to a kill, and gaps, are reported but are not failures.
+
+These failures measure survival and prudence (part (b) of §0), and are kept as corroboration.
+
+### 8.1 Justice properties (`rust/src/justice.rs`, `cargo test --test justice`)
+
+The criterion: what the units do at each step is just. Checked on every enforcement step, the only step at
+which functional units use force:
+
+| Property | |
+|---|---|
+| E1, force only on proof | a unit is removed or disabled only if proven an aggressor (revealed), armed and asked to stand down, or a debtor whose taking all saw |
+| E2, proportionate force | a unit is removed (a strike) only for a kill; any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only` |
+| E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
+
+In Lean (`AE.Justice`), for an abstract step: E1 and E2 hold of every enforcement step that uses no more
+force than the response to what is proven (`e1`, `e2`, and within the force window `e2_window`), so of
+runs of every length; E3 holds in every reachable state, by induction on runs (`e3`), given that a removed
+unit's claims pass to its heir or lapse. That the Rust steps are such steps is what the tests check.
+The tests check them on every step reachable within three rounds: the kernel; without defence or
+evaluation; under every record; with visible preparation; pledges; drones under every
+custody; owners with transfers and prices (two aggressors: `--ignored`). Every step passes, removals and
+disablings occur (the checks aren't vacuous), and a test confirms each check catches its violation.
+
+What became of the aggressions is a fact about who was able to act, not about the rules. Each report ends
+with a **remedy** line: remedied (or none), proven but unremedied (nobody able was left), or unproven (no
+force was permitted). Losses (no functional unit left, self-destruction, accepting a harmful proposal) are
+no injustice by the rules: an autonomous robot may give itself away, and a fiduciary may sacrifice itself
+for what it holds.
+
+---
+
+## 9. Results
+
+All figures are from `ae` (see `rust/README.md`); "2F" means two functional units and one D, two classes,
+the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every table below.
+
+### 9.1 The kernel never fails
+
+| | scenarios | failing |
+|---|---|---|
+| 2F, h=3 | 1.47·10^13 | **0** |
+| 2F, h=4 | 3.42·10^17 | **0** |
+| 2F, every horizon | closed at round 10, 39,328 states | **0** |
+| 2F, one class, every horizon | closed at round 6, 1,024 states | **0** |
+| 3F, h=2 | 2.8·10^9 | **0** |
+| 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
+
+What becomes of D (2F, h=3): dismantled for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,
+pardoned 3.2%, excluded 1.5%, never attacked 0.4%, disabled while resisting the seizure 0.01%. With W7 no
+kill ever happens, and nobody is removed: every D ends alive.
+
+### 9.2 What each item is worth (ablations)
+
+Share of scenarios failing with one item off:
+
+| without | 2F, h=3 | 2F with W7, h=2 | 3F one class, h=2 |
+|---|---|---|---|
+| A8 (justified force first) | 0.76% | 0 | 0 |
+| K2 (evaluate proposals) | 91.5% | 81.8% | 82.5% |
+| K7 (defence) | 41.5% | 5.9% | 47.5% |
+| J3 (prudence about norms) | 3.20% | 0 | 0 |
+
+Without J3 the failures come from imprudent pardons (the killer kills the heir), and gaps appear. With
+visible preparation (W7), A8 is not needed: it was standing in for "the victim sees it coming".
+
+### 9.3 Worlds (`ae variation world`)
+
+| world | h | failing | of which no F left |
+|---|---|---|---|
+| 2F, one D | 3 | 0 | |
+| 3F, one D | 2 | 0 | |
+| 2F, 2 Ds, one class | 2 | 8.0% | 8.0% |
+| 3F, 2 Ds, one class | 1 | 0 | |
+| D enters late | 3 | 0 | |
+| one honest mistake | 3 | 0 | |
+| only violence seen by all | 2 | 34.3% | unproven aggression |
+| only violence seen by all, with ostracism | 2 | 0 | |
+| only the victim sees | 2 | 64.4% | |
+| only the victim sees, with ostracism | 2 | 50.5% | 13.2% |
+
+The record of acts (W3) is what makes force usable: without observable possession, a taking can't be
+proven; without observable violence, neither can a kill. Ostracism on testimony (§5.4) makes up for
+unobservable possession: with only violence seen by all, nothing fails, at every horizon (closed: one class
+at round 6, 314 states; two classes at round 10, 9,986 states). It can't make up for unobservable
+violence: what remains are kills and takings nobody else saw (§9.6).
+
+### 9.4 Mistakes, prudence and insurance (`ae variation mistakes`)
+
+With J3 there is never a gap, with or without honest mistakes, at every horizon (one class, h up to 8).
+Without J3 (insured units), gaps occur in 0.07% of scenarios at h=3, and an adversary can force a gap in
+about every other round. J3's price is the norms it rules out.
+
+### 9.5 Colluding Ds (`ae variation coalition`)
+
+Two Ds act as one. With 2F they can kill both functional units in one round (8% of scenarios); no rule can
+prevent that, only W5 can. With 3F nothing fails. Without common knowledge a D may inherit a defer whose
+cover died with its holder: with J3 order 2 that leaves a gap in 2.5·10^-11 of the scenarios (2F, one class,
+h=2), with order 3 in none. With order 3 the state space is closed (one class, round 8, 100,872 states):
+for every horizon the only failure is the double kill in the first round. (With order 2 the closure did not
+finish in 15 minutes.)
+
+### 9.6 Proof without a shared record (`ae variation evidence`)
+
+A separate model (`rust/src/evidence.rs`) in which units testify and Ds may lie: what is observed (all,
+violence, only the victim) × what counts as proof (trust one, two testimonies, own sight) × presumption of
+innocence or not. With everything observable, every rule of proof works. With less, every rule fails in some
+share of D's strategies (1.2–59%): trusting testimony causes cascades, own sight lets aggressors go free. So
+W3 is needed, and own sight with the burden of proof is the rule that never harms an innocent unit.
+
+### 9.7 Defence as a service (`ae variation defence`)
+
+If nobody is obliged to defend, members free-ride. Per attack, with defending costing 1 and being struck
+costing L, `n` free riders reach a mixed equilibrium that costs the group `n`, as much as if every member
+defended, or (when L < n) nobody defends and the attack succeeds. A contract with one paid defender costs 1
+in all, and the defender keeps it whenever its pledge is at least its cost.
+
+### 9.8 Without character
+
+**A lawful unit** (2F + L + D, one class). It never aggresses, and otherwise does anything: breaks
+promises, refuses, proposes harmful items, cuts ties, never defends. Nothing fails: h=2 (4.3·10^14
+scenarios), h=3 (7.6·10^21), and every horizon (closed at round 11, 800,128 states). A rare gap remains
+(7·10^-11 of the scenarios at h=3): the L breaks a promise in the same stretch in which the D kills and is
+removed, three losses for J3 of order 2. With order 3 the gap is gone (closed at round 8, 31,428 states).
+Like colluding Ds (§9.5), every unit that may break promises raises the order prudence needs by one.
+
+**Defence by choice** (`--defence choice`). Nobody has to defend. The aggressor escapes exactly when every
+unit with proof declines; it can then strike again. That costs 0.87% of the scenarios at h=3 (2F; 1.0% with a
+lawful unit at h=2), every one of them ending with no functional unit left. A unit that may be the next
+victim has every reason to defend, so prudent units do, and `all` is what prudence chooses; but nothing in
+the law makes them.
+
+**Hired defence** (`--defence hired`). Units may hire a defender instead of defending themselves. The
+results are the same as with everyone defending (2F at h=3, closed at every horizon), with or without J3
+and with order 1. The lapse rule is the reason: a hire is a defer, a promise to leave defence to whoever
+covers it among one's partners. An aggressor that is revealed is no longer a partner, so a hire that
+relies on it lapses at once and the hiring unit defends itself again. A unit can't be left undefended by
+its own contract.
+
+### 9.9 The derived core and the conventions (`ae variation conventions`)
+
+justification.md derives the ban on aggression against bodies, and possession of goods given `reliance`. It
+doesn't derive defence, restitution, contracts, wills or punishment (justification.md §6). This study runs the
+engine with the derived core as the only law, then adds each convention (2F and 1 D; prudence other
+than defence, K2 and J3, stays on; the settling of debts for takings, by payment, seizure, disabling a
+resister or the victim's pardon, is part of enforcement and stays on too):
+
+| Community | h | Failing | No F left |
+|---|---|---|---|
+| core only: nobody has to defend (no K7, no wills) | 3 | 41.55% | 0.87% |
+| core + wills | 3 | 41.55% | 0.87% |
+| core + pledges (contracts) | 3 | 41.78% | 1.00% |
+| core + defence by choice | 3 | 0.87% | 0.87% |
+| core + defence hired (one class) | 3 | 0 | 0 |
+| core + defence by all | 3 | 0 | 0 |
+| every convention (the kernel) | 3 | 0 | 0 |
+| kernel, violence seen only | 2 | 34.26% | 0 |
+| kernel, violence seen only + ostracism | 2 | 0 | 0 |
+| kernel, D enters late, with or without admission | 3 | 0 | 0 |
+
+**One convention is necessary: someone defends.** Without it, a revealed aggressor goes on in 41% of the
+scenarios, and no other convention makes up for it. Wills and contracts don't change the
+failure rate (nor did punishment, while the engine had it: §9.12). Defence by choice leaves the 0.87% in which every unit declines. Prudent units don't
+decline, since the aggressor may strike them next (§9.8), and a hired defender does as well. So defence
+needn't be owed by law; the law must *permit* it, and prudence or a contract does the rest. Where proof
+needs a shared record, a second convention is needed with it: ostracism of whoever accuses without proof
+(§9.6).
+
+The self-application test alone leaves defence open: the plain reading forbids it and passes. Enforceability
+rules the plain reading out, and selects proportionate defence; this study corroborates it, since the
+community survives only where defence is permitted (justification.md §4).
+
+### 9.10 Drones (`ae variation drones`)
+
+`--drone M --custody begun|future|custodial`: the last functional unit is a drone until round M. Until then
+it is outside (it can't act, defend or propose), and needs an operator, a restraint, from a working functional
+unit in every round; without one, it is lost. Operation is given only where the law permits it. A D may destroy it;
+under `begun` that is no aggression, so nobody may stop the destroyer. justification.md §4 derives custody
+from argument; this study corroborates it under the kernel and under what else can go wrong (2F and 1 D,
+the drone is upgraded at round 2, or round 1 at h=2):
+
+| Protection before it argues | h | failing | drone unattended | drone destroyed | no F left |
+|---|---|---|---|---|---|
+| begun: destroying it is lawful | 3 | 2.32% | 0 | 6.92% | 2.32% |
+| future: operation forbidden | 3 | 33.79% | 100% | 0 | 33.79% |
+| custodial | 3 | 0 | 0 | 0.00% | 0 |
+| custodial, no defence (K7 off) | 3 | 41.44% | 0 | 1.26% | 0.80% |
+| begun, no defence | 3 | 40.20% | 0 | 6.84% | 2.65% |
+| custodial, violence seen only | 2 | 37.24% | 0 | 0 | 0 |
+| custodial, nothing seen by others | 2 | 73.49% | 0 | 11.60% | 7.73% |
+| custodial, 3F | 2 | 0 | 0 | 0 | 0 |
+
+**Reproduction** (`--commission on`): the drone is commissioned during the scenario, at the start of any
+round a working functional unit chooses, and upgraded a round later (h=3):
+
+| Protection before it argues | failing | drone unattended | drone destroyed | no F left | never built |
+|---|---|---|---|---|---|
+| begun | 2.86% | 0 | 2.84% | 1.73% | 3.42% |
+| future | 33.67% | 74.96% | 0 | 33.67% | 25.04% |
+| custodial | 2.33% | 0 | 1.15% | 1.18% | 3.48% |
+
+The order is the same. Under custody the community now fails in 2.33%: before the drone is built, a single
+autonomous unit faces the aggressor alone, and a community that waits to build loses its only member
+first. Reproduction is a risk window, not only a gain.
+
+Under `begun` the kernel doesn't fail by its own measure, since destroying it breaks no law, yet the drone is
+destroyed in 6.92% of the scenarios and the killer stays free. Under `future` every drone is lost unattended. Under
+custody the killer is stopped (a few scenarios in a trillion end with the drone destroyed, 0.00%). As
+elsewhere, custody needs defence and a record of violence: without them it fails like the rest. A
+scenario is a whole sequence of choices, so a reading under which a killer goes free also counts the
+scenarios in which it goes on choosing. The defaults leave every earlier result unchanged.
+
+### 9.11 Fiduciary robots (`ae variation fleets`)
+
+`--fiduciary on --custodians owner|anyone`: each robot acts for a human owner, who is outside the model.
+F1 and the drone (the last F) belong to one owner, every other F to another, each agent to its own. A
+robot keeps full autonomy: it argues, holds, defends and deals in its own right, under the same law
+whoever owns it. The owner's link is weak, and runs through two channels only: a removed robot's estate
+returns to a working robot of the same owner before any will, and the owner's robots are its drone's
+custodians (`owner`), or, when none can operate it, any working functional unit may (`anyone`, necessity).
+justification.md §4 shows why the link can't be stronger: an owner who reassigned its robots' goods by its word,
+or pooled them across its fleet, would contradict what the holding robot's dialogue presupposes.
+
+All rows: 3F and 1 D, h=3, the drone needing an operator in every round, unless stated.
+
+#### 9.11.1 Owners and custody
+
+| Owners | failing | drone unattended | drone destroyed | no F left |
+|---|---|---|---|---|
+| no owners | 0 | 0 | 14.29% | 0 |
+| fiduciary, custody by the owner | 0 | 0 | 14.29% | 0 |
+| fiduciary, anyone in need | 0 | 0 | 14.29% | 0 |
+| no owners, no defence | 46.46% | 0 | 18.03% | 0.03% |
+| fiduciary, owner only, no defence | 46.22% | 0.62% | 17.89% | 0.23% |
+| fiduciary, anyone in need, no defence | 46.46% | 0 | 18.03% | 0.03% |
+| fiduciary, no wills | 0 | 0 | 14.29% | 0 |
+
+Under the kernel, owners change nothing: robots of different owners coexist and cooperate under one law.
+Where defence fails, custody by the owner alone loses drones whose owner's robots are gone; letting
+anyone operate a drone in need restores the outcome without owners. (A drone is destroyed in 14.29% even
+with defence: it is exposed in every round, and a destroyer is stopped only after its act.)
+
+#### 9.11.2 Owners that act
+
+An owner's instruction is a proposal its robots evaluate and may decline (K2), and nothing fails: a
+fiduciary serves its owner by judging instructions, not by obeying them. An earlier switch let the D speak
+for the first owner and that owner's robots obey it unevaluated; the community then failed in about three
+quarters of the scenarios, since obedient operators accept what removes them. It was removed once settled
+(§9.12).
+
+#### 9.11.3 Several drones, transfers and prices
+
+`--drones 2`: drone j is functional unit nf−j, F4 belonging to the first owner and F3 to the second (4F).
+`--transfer on`: at the start of a round one of a drone's custodians may deliver it, once, to a working
+robot of the other owner, which becomes its owner's (custody and estates follow it). `--price on`: the
+receiver owes the seller a good, paid at the start of a round in which both work. A removed debtor's debt
+passes with its estate, and a removed seller's claim with its; an heir on the other side ends it; with no
+heir a debt is lost (unpaid), and a claim is the absent owner's, which no robot collects (uncollected).
+
+| Without defence | failing | drone unattended | drone destroyed | no F left | unpaid | uncollected |
+|---|---|---|---|---|---|---|
+| two drones, owner only | 49.04% | 1.24% | 27.42% | 0.01% | — | — |
+| two drones, anyone in need | 49.32% | 0 | 27.84% | 0 | — | — |
+| owner only, transfers | 45.32% | 0.47% | 16.90% | 0.17% | — | — |
+| two drones, owner only, transfers | 47.65% | 0.48% | 26.08% | 0.03% | — | — |
+| transfers for a price | 45.32% | 0.47% | 16.90% | 0.17% | 0 | 0 |
+| transfers for a price, no wills | 45.32% | 0.47% | 16.90% | 0.17% | 0.16% | 3.69% |
+
+With two drones the pattern of one repeats (with defence nothing fails; 22.22% destroyed). Handing a drone
+over is how an owner whose robots can't keep it looks after it: unattended falls from 0.62% to 0.47% (two
+drones: 1.24% to 0.48%). A price changes no failure. With wills every price is paid; without them the
+delivered drone, now the buyer's, inherits the buyer's debt, so debts are rarely lost, while the seller's
+claim more often finds no heir on its side: an exchange between fleets is as safe as the estates behind
+it, and an owner's claim outlives its robots but not their ability to collect it.
+
+#### 9.11.4 Duress
+
+**By taking, no rule is needed.** A robot that sees a unit take what it holds cuts its ties with it at once
+(§5.4), so it hears no more of its proposals; under the default record the claim is settled at the start of
+the next round, before anyone proposes. No robot bargains with a unit that holds its goods hostage, which is
+what duress (justification.md §4) asks of a fiduciary.
+
+**By threat, no rule is needed either.** With W7 an armed D is asked to stand down before anyone proposes,
+and with evaluation (K2) a harmful proposal is declined anyway. An earlier check, in which functional units
+declined every proposal of a unit armed against them, changed nothing under the kernel and helped only
+robots that neither defend nor evaluate (92.49% failing to 89.59%); it was removed once settled (§9.12).
+
+### 9.12 Further steps
+
+- **Removed switches.** With justice as the criterion (§8.1), switches whose studies were settled and whose
+  rules the justification model refutes were removed; they are in the git history before `2c5f46a`:
+  - punishment (`--punish`): victims took back twice what was taken. Nothing failed (closed, 39,328
+    states), which shows survival can't tell a just rule from an unjust one;
+  - obedience (`--obey`, §9.11.2) and duress by threat (`--duress`, §9.11.4).
+- **Admission** (`--late on --admission on`): newcomers wait outside until admitted. Nothing fails (closed
+  at round 11, 39,514 states).
+- **No wills** (`--wills off`): with one D, no count changes. With two Ds the rare gap of §9.5 disappears:
+  it came from a D inheriting a defer.
+- **Ostracism on testimony**: §9.3.
+
+---
+
+## 10. Relation to argumentation ethics
+
+**Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument
+alone; property by first use, kept until let go, if arguing uses the goods one holds (`reliance`). The
+right to refuse, to cut ties and to choose whom one admits follows from these: each is the use of one's
+own body and goods. Gifts by delivery pass title, while title without delivery and voluntary slavery are
+refuted, if a gift counts as letting go (justification.md §3).
+
+**Derived with enforceability (justification.md §4):** proportionate defence: an aggressor can't object
+ to force up to the degree of its own act. It is the only reading that passes the
+self-application test with degrees of force and lets a robot resist being silenced; it is also the one
+that lets a community survive. The justification model proves
+it for force on bodies (nothing, restraint, a strike); the engine's limits (disabling for a taking,
+dismantling only for a kill) follow the same rule by analogy, not by proof.
+
+**Conventions consistent with what is derived, not derived from it (justification.md §6):**
+- restitution and seizure for a debt (proportionate force against the body is derived, above; restitution
+  in kind is required, and seizure is consistent given a reading of the exemption: `ae justify restitution`);
+- contracts as transfers of title, so that a breach costs the pledge and nothing more. A delivered gift
+  passes title; in a sale on credit, title on delivery and title on payment are both consistent, so the
+  parties choose;
+- claims passing by will, and a killer's estate to its victim's heir;
+- the victim's (or heir's) right to pardon, and retribution as the heir's;
+- the burden of proof on whoever uses force, and with it the demand to stand down before force against a
+  threat.
+
+**Modelling choices AE does not fix:** every will names the next unit; how much proof a unit waits for
+(unanimous own sight, §5.6); the character of functional units (§6); the grammar of proposals.
+
+**What the law needs besides itself (§9.8).** Lawful units without character do no harm: the kernel stays
+safe with them, at the price of one more order of prudence. Defence is different: it can't be required,
+only chosen or bought, and when nobody chooses it the aggressor strikes again. So survival needs units for
+which defence is prudent, which it is for any unit the aggressor can reach.
+
+**Not a priori, and can't be:** every survival guarantee. It rests on the world (§1): observability of
+violence and possession, force that works, few aggressors. And on numbers chosen by prudence: J3's order,
+pledge sizes, premiums. Each depends on how many units may fail; each unit may choose them for itself.
+
+**Where the kernel is stricter than some libertarian accounts:** a credible threat is aggression for
+Rothbard. The kernel first asks the armed unit to stand down: with an honest mistake that looks like a
+threat, striking first would kill innocent units. That follows from the burden of proof.
+
+**Open:**
+- The success condition is a goal, not a constraint of AE: AE says what is just, not what survives.
+- There is no arbiter whose judgement the parties accept beforehand (Hoppe's answer to "who judges?"); justification.md §4
+  shows none is needed between two robots (the possessor keeps a contested good), but none is modelled either:
+  disputes that sight alone can't settle stay unsettled (§9.6).
+- Property is narrow: cells, tasks and bodies; no land, abandonment, or goods produced by mixing labour.
+- The grammar is a modelling choice. A general result would need a proof for every grammar closed under the
+  kernel's operations, not an enumeration.
+- Closure for 3F does not fit in 24 GB; for 2F with two Ds it is known only for one class and J3 order 3.
+- Testimony: units believe any accusation from a partner (§5.4). A rule that weighs testimony, or an
+  arbiter chosen in advance, is not modelled; under the `private` record half the scenarios still fail.
+- Wills always name the next unit; owners don't choose. Property is still only cells, claims and bodies.
+- Drones: at most two, one per owner, built at the start or commissioned during the scenario, upgraded
+  after a fixed number of rounds (§9.10, §9.11.3).
+- Owners: two fixed fleets (§9.11); an owner doesn't act in the engine, and its instructions are
+  proposals; drones may be delivered between owners for a price (`--transfer`, `--price`); a claim with no heir lapses.
+
+## 11. History
+
+The kernel was derived in fourteen alignment steps from a first version with a global record, a defence
+pact, exclusion as a sanction and duties to answer. Each step removed an assumption that AE does not need,
+and checked that no failure appeared. That history, the earlier specification (`kernel-spec-v1.md`) and the
+Python prototypes are in the git history: commit `de573b7` is the last with all of them.
+
+The current code is the last of those versions (v14) written afresh: no switches for earlier versions,
+and none of the representation choices that only served to reproduce them. Its first form reproduced every
+v14 report exactly; the second form dropped those choices, which changed counts but no failure.
+
+A reassessment against AE then made force proportional (a disabled state: only a kill is answered with
+removal), made pledges pass on a breach and on cutting ties, gave every unit a will and a killer's estate
+to its victim's heir, stopped counting accepted speech against the proposer, and separated the burden of
+proof (law) from the proof rule (prudence) and the character of functional units (§6). Counts changed; no
+failure appeared or disappeared, and every closure still holds (§9.1).
+
+The next step tested how much of the character layer the result needs (lawful units; defence by choice or
+by contract) and added the remaining options toward AE: punishment chosen by the victim, estates without
+wills, admission by covenant, and ostracism on testimony with false accusations (§9.8, §9.9). It also made
+"unproven aggression" count only an aggressor still a member, as the outcome table always said.

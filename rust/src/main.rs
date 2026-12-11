@@ -1,0 +1,80 @@
+//! ae: command line. Scenario options (all commands): --nf N --nd N --nl N --classes C --j3 J
+//! --without RULE (A8 K2 K7 J3) --record possession|violent|private --prepared on|off --late on|off
+//! --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --defence all|choice|hired --wills on|off --ostracism on|off
+//! --admission on|off
+//!
+//!   ae report  [options] [--ablations] H    every outcome with its count; --ablations adds each rule off
+//!   ae reach   [options] [--maxd D]         the states reachable in any number of rounds (closure)
+//!   ae example [options] H TEXT             one scenario whose conclusion contains TEXT
+//!   ae table   [options] H                  TSV: parameters, outcome, failure atoms, count
+//!   ae variation NAME                       world, mistakes, coalition, defence, evidence, conventions, drones, fleets
+//!   ae evidence NF ND H                     the rules of proof without a shared record
+//!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|promises|joint|labour|capability|parties|necessity|parts|premises]
+//!              [--rounds T --standard S --defence --copyable --gifts
+//!               --credit --retain --resets --lapse]
+//!                                           the justification model (../docs/justification.md)
+//!   ae write-golden DIR                     golden files not yet in DIR
+//! Threads: RAYON_NUM_THREADS.
+
+use ae::ctx::Ctx;
+use ae::params::Params;
+use ae::search::{reach, show_example, show_reach};
+use std::time::Instant;
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let t = Instant::now();
+    let cmd = args.first().map(String::as_str).unwrap_or("report");
+    let tail = &args[1.min(args.len())..];
+    if cmd == "justify" {
+        print!("{}", ae::justify::run(tail));
+        eprintln!("[{:.2}s]", t.elapsed().as_secs_f64());
+        return;
+    }
+    let (p, rest) = Params::parse(tail);
+    match cmd {
+        "report" => print!("{}", ae::report::report_from_args(tail)),
+        "reach" => {
+            let maxd = rest.iter().position(|a| a == "--maxd").map(|i| rest[i + 1].parse().unwrap());
+            print!("{}", show_reach(&format!("{p:?}"), &reach(&Ctx::new(p), maxd)));
+        }
+        "example" => print!("{}", show_example(&Ctx::new(p), rest[0].parse().unwrap(), &rest[1])),
+        "table" => {
+            println!("{}", ae::table::header());
+            for row in ae::table::rows(&p, rest[0].parse().unwrap()) {
+                println!("{row}");
+            }
+        }
+        "variation" => print!("{}", ae::experiments::by_name(&rest[0]).expect("variation: world mistakes coalition defence evidence conventions drones fleets")),
+        "evidence" => print!("{}", ae::evidence::table(rest[0].parse().unwrap(), rest[1].parse().unwrap(), rest[2].parse().unwrap())),
+        "write-golden" => {
+            let dir = std::path::Path::new(&rest[0]);
+            for (name, a) in ae::report::JOBS {
+                let path = dir.join(format!("engine_{name}.txt"));
+                if !path.exists() {
+                    std::fs::write(&path, ae::report::golden(a)).unwrap();
+                    eprintln!("wrote {}", path.display());
+                }
+            }
+            for (name, a) in ae::justify::JOBS {
+                let path = dir.join(format!("justify_{name}.txt"));
+                if !path.exists() {
+                    std::fs::write(&path, ae::justify::golden(a)).unwrap();
+                    eprintln!("wrote {}", path.display());
+                }
+            }
+            for name in ae::experiments::NAMES {
+                let path = dir.join(format!("variation_{name}.txt"));
+                if !path.exists() {
+                    std::fs::write(&path, ae::experiments::by_name(name).unwrap()).unwrap();
+                    eprintln!("wrote {}", path.display());
+                }
+            }
+        }
+        _ => {
+            eprintln!("unknown command {cmd}");
+            std::process::exit(2);
+        }
+    }
+    eprintln!("[{:.2}s]", t.elapsed().as_secs_f64());
+}

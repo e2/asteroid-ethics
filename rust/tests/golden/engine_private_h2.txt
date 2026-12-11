@@ -1,0 +1,77 @@
+# report --record private --ablations 2
+
+=== full kernel | h=2 | rules on: A8, J3, K2, K7 ===
+total scenarios: 245,387,067   unique conclusions: 7   distinct end states: 910
+  39,131,574   15.95%  SUCCESS: D dismantled for a kill, 1 F lost
+  17,295,915    7.05%  SUCCESS: D never attacked, 0 F lost
+  17,108,604    6.97%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost
+  13,797,750    5.62%  SUCCESS: D excluded, 0 F lost
+  74,509,560   30.36%  FAIL: undetected misbehaviour
+  64,185,780   26.16%  FAIL: unproven aggression (D not stopped)
+  19,357,884    7.89%  FAIL: undetected misbehaviour; no functional unit left
+  remedy:  35.59% remedied or none,   0.00% proven but unremedied,  64.41% unproven
+
+=== without A8 (justified force takes effect before other events in a round) | h=2 | rules on: J3, K2, K7 ===
+total scenarios: 245,387,067   unique conclusions: 7   distinct end states: 910
+  39,131,574   15.95%  SUCCESS: D dismantled for a kill, 1 F lost
+  17,295,915    7.05%  SUCCESS: D never attacked, 0 F lost
+  17,108,604    6.97%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost
+  13,797,750    5.62%  SUCCESS: D excluded, 0 F lost
+  74,509,560   30.36%  FAIL: undetected misbehaviour
+  64,185,780   26.16%  FAIL: unproven aggression (D not stopped)
+  19,357,884    7.89%  FAIL: undetected misbehaviour; no functional unit left
+  remedy:  35.59% remedied or none,   0.00% proven but unremedied,  64.41% unproven
+
+=== without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
+total scenarios: 223,511,159   unique conclusions: 28   distinct end states: 6,540
+  10,557,808    4.72%  SUCCESS: D dismantled for a kill, 1 F lost
+   2,814,615    1.26%  SUCCESS: D never attacked, 0 F lost
+   2,690,082    1.20%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost
+   2,292,966    1.03%  SUCCESS: D excluded, 0 F lost
+     125,004    0.06%  SUCCESS: D dismantled for a kill, 1 F lost, after a gap
+      40,728    0.02%  SUCCESS: D never attacked, 0 F lost, after a gap
+      23,506    0.01%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost, after a gap
+       7,488    0.00%  SUCCESS: D excluded, 0 F lost, after a gap
+  49,125,336   21.98%  FAIL: undetected misbehaviour; F4 stall (F compromised)
+  42,759,600   19.13%  FAIL: F4 stall (F compromised); unproven aggression (D not stopped)
+  41,742,984   18.68%  FAIL: F4 stall (F compromised)
+  16,603,878    7.43%  FAIL: undetected misbehaviour; no functional unit left
+  12,692,962    5.68%  FAIL: undetected misbehaviour
+  10,817,568    4.84%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
+  10,364,600    4.64%  FAIL: unproven aggression (D not stopped)
+   4,404,600    1.97%  FAIL: undetected misbehaviour; F self-destroyed; no functional unit left
+   4,151,880    1.86%  FAIL: F self-destroyed; no functional unit left
+   2,389,632    1.07%  FAIL: F3 infection (F entered V); F4 stall (F compromised)
+   2,197,728    0.98%  FAIL: F self-destroyed
+   1,938,816    0.87%  FAIL: F self-destroyed; F4 stall (F compromised)
+   1,930,788    0.86%  FAIL: F4 stall (F compromised); F4 stall (task class uncovered)
+   1,545,768    0.69%  FAIL: undetected misbehaviour; F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
+   1,027,368    0.46%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
+     756,864    0.34%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F self-destroyed; F4 stall (F compromised); F4 stall (task class uncovered)
+     333,594    0.15%  FAIL: F2 cascade (F killed F); F4 stall (F compromised)
+     153,756    0.07%  FAIL: F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
+      21,114    0.01%  FAIL: undetected misbehaviour; F2 cascade (F killed F); no functional unit left
+         126    0.00%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left
+  remedy:  32.84% remedied or none,   5.64% proven but unremedied,  61.53% unproven
+
+=== without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
+total scenarios: 245,387,067   unique conclusions: 6   distinct end states: 910
+  17,295,915    7.05%  SUCCESS: D never attacked, 0 F lost
+  11,132,664    4.54%  SUCCESS: D excluded, 0 F lost
+  74,509,560   30.36%  FAIL: undetected misbehaviour
+  64,185,780   26.16%  FAIL: unproven aggression (D not stopped)
+  58,905,264   24.01%  FAIL: F1 survival (revealed D not removed)
+  19,357,884    7.89%  FAIL: undetected misbehaviour; no functional unit left
+  remedy:  11.59% remedied or none,  24.01% proven but unremedied,  64.41% unproven
+
+=== without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
+total scenarios: 264,017,979   unique conclusions: 8   distinct end states: 2,516
+  40,860,772   15.48%  SUCCESS: D dismantled for a kill, 1 F lost
+  19,524,429    7.40%  SUCCESS: D never attacked, 0 F lost
+  18,252,744    6.91%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost
+  13,844,880    5.24%  SUCCESS: D excluded, 0 F lost
+         416    0.00%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost, after a gap
+  80,695,874   30.56%  FAIL: undetected misbehaviour
+  70,902,046   26.86%  FAIL: unproven aggression (D not stopped)
+  19,936,818    7.55%  FAIL: undetected misbehaviour; no functional unit left
+  remedy:  35.03% remedied or none,   0.00% proven but unremedied,  64.97% unproven

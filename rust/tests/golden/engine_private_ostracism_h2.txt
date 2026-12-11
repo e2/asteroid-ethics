@@ -1,0 +1,10 @@
+# report --record private --ostracism on 2
+
+=== full kernel | h=2 | rules on: A8, J3, K2, K7 ===
+total scenarios: 148,872,270   unique conclusions: 5   distinct end states: 600
+  36,407,625   24.46%  SUCCESS: D excluded, 0 F lost
+  19,674,090   13.22%  SUCCESS: D dismantled for a kill, 1 F lost
+  17,558,751   11.79%  SUCCESS: D never attacked, 0 F lost
+  55,589,034   37.34%  FAIL: undetected misbehaviour
+  19,642,770   13.19%  FAIL: undetected misbehaviour; no functional unit left
+  remedy:  49.47% remedied or none,   0.00% proven but unremedied,  50.53% unproven

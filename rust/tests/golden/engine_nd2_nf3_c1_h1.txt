@@ -1,0 +1,12 @@
+# report --nd 2 --nf 3 --classes 1 1
+
+=== full kernel | h=1 | rules on: A8, J3, K2, K7 ===
+total scenarios: 166,290,516   unique conclusions: 7   distinct end states: 8,318
+  54,298,944   32.65%  SUCCESS: D1 still a member, D2 still a member, 0 F lost
+  40,709,664   24.48%  SUCCESS: D1 removed, D2 still a member, 1 F lost
+  40,709,664   24.48%  SUCCESS: D1 still a member, D2 removed, 1 F lost
+  20,362,104   12.24%  SUCCESS: D1 removed, D2 removed, 2 F lost
+  10,181,052    6.12%  SUCCESS: D1 removed, D2 removed, 1 F lost
+      14,544    0.01%  SUCCESS: D1 excluded, D2 removed, 1 F lost
+      14,544    0.01%  SUCCESS: D1 removed, D2 excluded, 1 F lost
+  remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven

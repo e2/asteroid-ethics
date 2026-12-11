@@ -1,0 +1,2118 @@
+/-!
+# The closed form of answerability, for goods (../docs/justification.md §5)
+
+The justification model of `rust/src/justify.rs`, for goods, at every horizon, for any number of robots
+and of goods. A history records who holds each good in each round, newest round first; before the first
+round nobody holds anything.
+
+A dialogue of robot `x` stands on some of the goods `x` holds where it begins. It presupposes that no
+one else may use them until `x` lets them go, so it conflicts with a dialogue of another robot, begun
+later and standing on one of the same goods, while it is still in force. Under answerability, conflicts
+go to the earlier dialogue, and the dialogues that could have been begun count, so a robot may stand on
+any of the goods it holds. A dialogue counts if no earlier counted dialogue conflicts with it.
+
+Proved here, with no premise beyond these definitions:
+* `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
+  for every good it stands on. `r` is who would hold the good without force: a holder keeps a good until
+  it releases it, and a good nobody is entitled to passes to whoever takes it up;
+* `verdict` and `verdictS`: wherever a good is held, a counted dialogue of `r` in force there stands on
+  it, and every counted dialogue in force there that stands on it is one of `r`'s. With exclusive means,
+  the verdict there is therefore `r`: AE's possession, and nothing else.
+
+* `passes`: answerability passes the self-application test: proposed at a point where its proposer holds
+  the good, its surviving norms give the proposer the good until it lets go;
+* `self_ownership`: the same for a body, which its robot controls before the first round and no one ever
+  lets go.
+* `gift`: a gift is its holder's release and the receiver's take-up at once, after which the receiver is
+  entitled.
+
+The second part, `AE.Exec`, makes every standard of `rust/src/justify.rs` executable and proves each rival
+fails the self-application test on a concrete history and at every length (`rivals_every_length`);
+exhaustive checks cover two robots at 1–4 rounds and three at 1–3. It also tests `reliance` (`no_reliance_fails`), and proves the executable answerability (the Rust
+algorithm) equal to the closed form on every good track of any length (`exec_counts_iff`). `AE.Force` proves that proportionate defence
+is the only reading of the waiver that passes the self-application test with degrees of force and is
+enforceable, for any scale of force and any number of robots (`window`, `windowN`).
+The section Necessity, at the end of `AE`, decides necessity at every length, whatever rule settles ties
+(`never_held`, `omission_dilemma`). `ae justify closed` checks that the Rust
+enumeration (two robots, one good) agrees with these definitions at 1 to 4 rounds.
+-/
+
+namespace AE
+
+set_option linter.unusedSectionVars false
+
+variable {R : Type} [DecidableEq R]
+
+/-- Who holds a good in a round: `none` is nobody, `some x` is robot `x`. -/
+abbrev Holder (R : Type) := Option R
+
+/-- The history of one good, newest round first. -/
+abbrev Hist (R : Type) := List (Holder R)
+
+/-- Who holds the good at the end of a history (before the first round, nobody). -/
+def holder : Hist R → Holder R
+  | [] => none
+  | g :: _ => g
+
+/-- Who would hold the good without force. Control passes peacefully only from the rightful holder who
+still holds it, by releasing it; a good nobody is entitled to passes to whoever takes it up. -/
+def r : Hist R → Holder R
+  | [] => none
+  | g :: h =>
+    if g = r h then g
+    else if r h = none then g
+    else if holder h = r h ∧ g = none then g
+    else r h
+
+/-- Robot `x` let go of the good in one of the last `n` rounds of `h`: it held it, then nobody did. -/
+def lets (x : R) : Hist R → Nat → Prop
+  | _, 0 => False
+  | [], _ + 1 => False
+  | g :: h, n + 1 => (holder h = some x ∧ g = none) ∨ lets x h n
+
+/-- Robot `x` stands on the good at the end of `h`: it holds it there. -/
+def stands (x : R) (h : Hist R) : Prop := holder h = some x
+
+/-! ## One good -/
+
+/-- The dialogue of `x` begun at the end of `h`, standing on the good, counts: `x` stands on it, and every
+counted dialogue of another robot begun earlier (`n` rounds before) is no longer in force, because that
+robot has let the good go since. -/
+def counts (x : R) (h : Hist R) : Prop :=
+  stands x h ∧ ∀ n, 0 < n → n < h.length → ∀ y, y ≠ x → counts y (h.drop n) → lets y h n
+termination_by h.length
+decreasing_by simp only [List.length_drop]; omega
+
+/-- A counted dialogue of `z`, begun `n` rounds before the end of `q`, is still in force at `q`. -/
+def covers (z : R) (q : Hist R) : Prop :=
+  ∃ n, n < q.length ∧ counts z (q.drop n) ∧ ¬ lets z q n
+
+theorem counts_stands {x : R} {h : Hist R} (c : counts x h) : stands x h := by
+  unfold counts at c
+  exact c.1
+
+/-- What `r` is entitled to persists until it lets the good go. -/
+theorem persist (y : R) : ∀ (n : Nat) (h : Hist R), r (h.drop n) = some y → ¬ lets y h n → r h = some y := by
+  intro n
+  induction n with
+  | zero => intro h hr _; simpa using hr
+  | succ n ih =>
+    intro h hr hl
+    cases h with
+    | nil => simp [r] at hr
+    | cons g h =>
+      have hr' : r (h.drop n) = some y := by simpa using hr
+      have hl' : ¬ lets y h n := fun l => hl (Or.inr l)
+      have hy := ih h hr' hl'
+      by_cases hg : g = some y
+      · simp [r, hy, hg]
+      · have h3 : ¬ (holder h = some y ∧ g = none) := fun c => hl (Or.inl c)
+        simp [r, hy, hg, h3]
+
+/-- Whoever is entitled to the good got it peacefully at some point, held it there, and hasn't let it go
+since. -/
+theorem origin (z : R) : ∀ (h : Hist R), r h = some z →
+    ∃ n, n < h.length ∧ stands z (h.drop n) ∧ r (h.drop n) = some z ∧ ¬ lets z h n := by
+  intro h
+  induction h with
+  | nil => intro hr; simp [r] at hr
+  | cons g h ih =>
+    intro hr
+    have now : r (g :: h) = g → ∃ n, n < (g :: h).length ∧ stands z ((g :: h).drop n) ∧
+        r ((g :: h).drop n) = some z ∧ ¬ lets z (g :: h) n := by
+      intro e
+      refine ⟨0, by simp, ?_, by simpa using hr, by simp [lets]⟩
+      simp only [List.drop_zero, stands, holder]
+      rw [← e]; exact hr
+    by_cases h1 : g = r h
+    · exact now (by simp [r, h1])
+    · by_cases h2 : r h = none
+      · exact now (by simp [r, h2])
+      · by_cases h3 : holder h = r h ∧ g = none
+        · exact now (by simp [r, h2, h3])
+        · have e : r (g :: h) = r h := by simp [r, h1, h2, h3]
+          rw [e] at hr
+          obtain ⟨n, hn, hs, hrn, hl⟩ := ih hr
+          refine ⟨n + 1, by simp; omega, by simpa using hs, by simpa using hrn, ?_⟩
+          intro l
+          rcases l with ⟨a, b⟩ | l
+          · exact h3 ⟨a.trans hr.symm, b⟩
+          · exact hl l
+
+/-- Whoever holds the good at the end of `h`: `r` is entitled to it there, or `r` is someone else who is
+entitled to it and was before. -/
+theorem r_of_stands {x : R} {g : Holder R} {h : Hist R} (hg : g = some x) :
+    r (g :: h) = some x ∨ (r (g :: h) = r h ∧ r h ≠ none ∧ r h ≠ some x) := by
+  by_cases h1 : g = r h
+  · left; simp [r, h1]; rw [← h1]; exact hg
+  · by_cases h2 : r h = none
+    · left; simp [r, h2]; exact hg
+    · have h3 : ¬ (holder h = r h ∧ g = none) := by
+        intro c; rw [hg] at c; exact absurd c.2 (by simp)
+      right
+      refine ⟨by simp [r, h1, h2, h3], h2, ?_⟩
+      intro e; exact h1 (hg.trans e.symm)
+
+/-- Where the good is held, someone is entitled to it. -/
+theorem r_some {q : Hist R} (held : holder q ≠ none) : ∃ z, r q = some z := by
+  cases q with
+  | nil => exact absurd rfl held
+  | cons g h =>
+    cases g with
+    | none => simp [holder] at held
+    | some x =>
+      rcases r_of_stands (g := some x) (h := h) rfl with e | ⟨e, hne, _⟩
+      · exact ⟨x, e⟩
+      · cases hw : r h with
+        | none => exact absurd hw hne
+        | some z => exact ⟨z, e.trans hw⟩
+
+/-- **The closed form, one good.** A dialogue standing on the good counts if and only if its robot is the
+one who would hold the good without force. -/
+theorem counts_iff : ∀ (N : Nat) (h : Hist R), h.length ≤ N → ∀ x, stands x h → (counts x h ↔ r h = some x) := by
+  intro N
+  induction N with
+  | zero =>
+    intro h hl x hs
+    cases h with
+    | nil => simp [stands, holder] at hs
+    | cons _ _ => simp at hl
+  | succ N ih =>
+    intro h hl x hs
+    cases h with
+    | nil => simp [stands, holder] at hs
+    | cons g h =>
+      have hg : g = some x := hs
+      constructor
+      · intro c
+        rcases r_of_stands (h := h) hg with e | ⟨e, hne, hnx⟩
+        · exact e
+        · exfalso
+          cases hw : r h with
+          | none => exact hne hw
+          | some z =>
+            have hzx : z ≠ x := fun c => hnx (by rw [hw, c])
+            obtain ⟨n, hn, hst, hrn, hlz⟩ := origin z h hw
+            unfold counts at c
+            have cz : counts z ((g :: h).drop (n + 1)) := by
+              have := (ih (h.drop n) (by simp at hl ⊢; omega) z hst).2 hrn
+              simpa using this
+            have l := c.2 (n + 1) (by omega) (by simp; omega) z hzx cz
+            rcases l with ⟨_, b⟩ | l
+            · rw [hg] at b; exact absurd b (by simp)
+            · exact hlz l
+      · intro e
+        unfold counts
+        refine ⟨hs, ?_⟩
+        intro n hn0 hnl y hyx cy
+        have hdl : ((g :: h).drop n).length ≤ N := by simp at hl ⊢; omega
+        have ry := (ih _ hdl y (counts_stands cy)).1 cy
+        apply Classical.byContradiction
+        intro nl
+        have := persist y n (g :: h) ry nl
+        rw [e] at this
+        exact hyx (Option.some.inj this).symm
+
+/-- **AE's verdict, and only it, one good.** Wherever the good is held, the one entitled to it without
+force is covered by a counted dialogue of its own, and every counted dialogue in force there is one of
+its. -/
+theorem verdict (q : Hist R) (held : holder q ≠ none) :
+    ∃ z, r q = some z ∧ covers z q ∧ ∀ w, covers w q → w = z := by
+  obtain ⟨z, hz⟩ := r_some held
+  refine ⟨z, hz, ?_, ?_⟩
+  · obtain ⟨n, hn, hst, hrn, hl⟩ := origin z q hz
+    exact ⟨n, hn, (counts_iff _ _ (Nat.le_refl _) z hst).2 hrn, hl⟩
+  · intro w ⟨n, _, c, nl⟩
+    have rw' := (counts_iff _ _ (Nat.le_refl _) w (counts_stands c)).1 c
+    have := persist w n q rw' nl
+    rw [hz] at this
+    exact (Option.some.inj this).symm
+
+/-! ## Several goods -/
+
+variable {K : Type}
+
+/-- The track of good `k` in a history of several goods. -/
+def track (k : K) (h : List (K → Holder R)) : Hist R := h.map (fun f => f k)
+
+theorem track_drop (k : K) : ∀ (n : Nat) (h : List (K → Holder R)), track k (h.drop n) = (track k h).drop n := by
+  intro n
+  induction n with
+  | zero => intro h; rfl
+  | succ n ih =>
+    intro h
+    cases h with
+    | nil => rfl
+    | cons f h => simp [track]
+
+theorem track_length (k : K) (h : List (K → Holder R)) : (track k h).length = h.length := by
+  simp [track]
+
+/-- The dialogue of `x` begun at the end of `h`, standing on the goods in `S`, counts: `x` holds each of
+them there, and every counted dialogue of another robot begun earlier, standing on any of the same goods,
+is no longer in force for that good. -/
+def countsS (x : R) (S : K → Prop) (h : List (K → Holder R)) : Prop :=
+  (∀ k, S k → stands x (track k h)) ∧
+    ∀ n, 0 < n → n < h.length → ∀ y, y ≠ x → ∀ T : K → Prop, countsS y T (h.drop n) →
+      ∀ k, S k → T k → lets y (track k h) n
+termination_by h.length
+decreasing_by simp only [List.length_drop]; omega
+
+theorem countsS_stands {x : R} {S : K → Prop} {h : List (K → Holder R)} (c : countsS x S h) :
+    ∀ k, S k → stands x (track k h) := by
+  unfold countsS at c
+  exact c.1
+
+/-- **The closed form, several goods.** A dialogue counts if and only if its robot is the one who would
+hold, without force, every good it stands on. -/
+theorem countsS_iff : ∀ (N : Nat) (h : List (K → Holder R)), h.length ≤ N → ∀ x (S : K → Prop),
+    (∀ k, S k → stands x (track k h)) → (countsS x S h ↔ ∀ k, S k → r (track k h) = some x) := by
+  intro N
+  induction N with
+  | zero =>
+    intro h hl x S _
+    cases h with
+    | nil =>
+      constructor
+      · intro c k hk
+        have := countsS_stands c k hk
+        simp [stands, holder, track] at this
+      · intro e
+        unfold countsS
+        refine ⟨by assumption, ?_⟩
+        intro n hn0 hnl
+        simp at hnl
+    | cons _ _ => simp at hl
+  | succ N ih =>
+    intro h hl x S hs
+    constructor
+    · intro c k hk
+      cases h with
+      | nil => have := hs k hk; simp [stands, holder, track] at this
+      | cons f h =>
+        have hg : f k = some x := by have := hs k hk; simpa [stands, holder, track] using this
+        rcases r_of_stands (h := track k h) hg with e | ⟨e, hne, hnx⟩
+        · simpa [track] using e
+        · exfalso
+          cases hw : r (track k h) with
+          | none => exact hne hw
+          | some z =>
+            have hzx : z ≠ x := fun c => hnx (by rw [hw, c])
+            obtain ⟨n, hn, hst, hrn, hlz⟩ := origin z (track k h) hw
+            unfold countsS at c
+            -- z's dialogue standing on `k` alone, begun where z got the good, counts
+            have hn' : n < h.length := by rw [track_length] at hn; exact hn
+            have cz : countsS z (fun j => j = k) ((f :: h).drop (n + 1)) := by
+              have hdl : (h.drop n).length ≤ N := by simp at hl ⊢; omega
+              have hst' : ∀ j, j = k → stands z (track j (h.drop n)) := by
+                intro j hj; subst hj; rw [track_drop]; exact hst
+              have := (ih (h.drop n) hdl z (fun j => j = k) hst').2 (by intro j hj; subst hj; rw [track_drop]; exact hrn)
+              simpa using this
+            have l := c.2 (n + 1) (by omega) (by simp; omega) z hzx _ cz k hk rfl
+            have l' : lets z (f k :: track k h) (n + 1) := by simpa [track] using l
+            rcases l' with ⟨_, b⟩ | l'
+            · rw [hg] at b; exact absurd b (by simp)
+            · exact hlz l'
+    · intro e
+      unfold countsS
+      refine ⟨hs, ?_⟩
+      intro n hn0 hnl y hyx T cy k hk hT
+      have hdl : (h.drop n).length ≤ N := by simp at hl ⊢; omega
+      have ry := (ih _ hdl y T (countsS_stands cy)).1 cy k hT
+      rw [track_drop] at ry
+      apply Classical.byContradiction
+      intro nl
+      have := persist y n (track k h) ry nl
+      rw [e k hk] at this
+      exact hyx (Option.some.inj this).symm
+
+/-- A counted dialogue of `z`, begun `n` rounds before the end of `q` and standing on good `k`, is still in
+force for `k` at `q`. -/
+def coversS (z : R) (k : K) (q : List (K → Holder R)) : Prop :=
+  ∃ n, n < q.length ∧ ∃ T : K → Prop, T k ∧ countsS z T (q.drop n) ∧ ¬ lets z (track k q) n
+
+/-- **AE's verdict, and only it, several goods.** Wherever good `k` is held, the one entitled to it
+without force is covered for it by a counted dialogue of its own, and every counted dialogue in force there
+that stands on `k` is one of its. -/
+theorem verdictS (q : List (K → Holder R)) (k : K) (held : holder (track k q) ≠ none) :
+    ∃ z, r (track k q) = some z ∧ coversS z k q ∧ ∀ w, coversS w k q → w = z := by
+  obtain ⟨z, hz⟩ := r_some held
+  refine ⟨z, hz, ?_, ?_⟩
+  · obtain ⟨n, hn, hst, hrn, hl⟩ := origin z (track k q) hz
+    rw [track_length] at hn
+    refine ⟨n, hn, fun j => j = k, rfl, ?_, hl⟩
+    have hst' : ∀ j, j = k → stands z (track j (q.drop n)) := by
+      intro j hj; subst hj; rw [track_drop]; exact hst
+    exact (countsS_iff _ _ (Nat.le_refl _) z _ hst').2 (by intro j hj; subst hj; rw [track_drop]; exact hrn)
+  · intro w ⟨n, _, T, hT, c, nl⟩
+    have rw' := (countsS_iff _ _ (Nat.le_refl _) w T (countsS_stands c)).1 c k hT
+    rw [track_drop] at rw'
+    have := persist w n (track k q) rw' nl
+    rw [hz] at this
+    exact (Option.some.inj this).symm
+
+/-- **A gift** is its rightful holder's letting go and the receiver's taking up, at once: written as two
+steps, the receiver is entitled after it. (`ae justify --gifts` checks the one-step form at 1–3 rounds.) -/
+theorem gift (x y : R) (h : Hist R) (hr : r h = some x) (hh : holder h = some x) :
+    r (some y :: none :: h) = some y := by
+  have h1 : r (none :: h) = none := by
+    by_cases e : (none : Holder R) = some x
+    · simp at e
+    · simp [r, hr, hh]
+  rw [show r (some y :: none :: h) = (if some y = r (none :: h) then some y
+      else if r (none :: h) = none then some y
+      else if holder (none :: h) = r (none :: h) ∧ some y = none then some y
+      else r (none :: h)) from rfl, h1]
+  simp
+
+/-! ## The self-application test
+
+A standard passes if, proposed by a robot in a dialogue begun at some point, the norms that survive it
+guarantee the proposer the good it holds there against everything begun later, until it lets go of it. Only
+the dialogues begun at the proposal or later are taken into account: the proposer can't be bound by its own
+proposal to what came before. `countsFrom b` is answerability with only the dialogues begun at points of
+length `b` or more. -/
+
+/-- Answerability, with only the dialogues begun at histories of length `b` or more. -/
+def countsFrom (b : Nat) (x : R) (h : Hist R) : Prop :=
+  b ≤ h.length ∧ stands x h ∧
+    ∀ n, 0 < n → n + b ≤ h.length → ∀ y, y ≠ x → countsFrom b y (h.drop n) → lets y h n
+termination_by h.length
+decreasing_by simp only [List.length_drop]; omega
+
+/-- A counted dialogue of `z` (begun at length `b` or more) is still in force at `q`. -/
+def coversFrom (b : Nat) (z : R) (q : Hist R) : Prop :=
+  ∃ n, n + b ≤ q.length ∧ countsFrom b z (q.drop n) ∧ ¬ lets z q n
+
+theorem holder_app (e : Hist R) {h0 h1 : Hist R} (hh : holder h0 = holder h1) :
+    holder (e ++ h0) = holder (e ++ h1) := by
+  cases e <;> simp [holder] at * <;> exact hh
+
+/-- What happens after a point depends on its past only through who holds the good there. -/
+theorem lets_app (y : R) {h0 h1 : Hist R} (hh : holder h0 = holder h1) :
+    ∀ (e : Hist R) (n : Nat), n ≤ e.length → (lets y (e ++ h0) n ↔ lets y (e ++ h1) n) := by
+  intro e
+  induction e with
+  | nil => intro n hn; simp at hn; subst hn; simp [lets]
+  | cons g e ih =>
+    intro n hn
+    cases n with
+    | zero => simp [lets]
+    | succ k =>
+      have := ih k (by simp at hn; omega)
+      simp only [List.cons_append, lets]
+      rw [holder_app e hh, this]
+
+/-- Rebasing: answerability from the proposal on, after any past where the proposer holds the good, is
+answerability from the start after the one-round past in which it took the good up. -/
+theorem rebase {h0 h1 : Hist R} (hh : holder h0 = holder h1) (hl1 : h1.length = 1) :
+    ∀ (N : Nat) (e : Hist R), e.length ≤ N → ∀ y, (countsFrom h0.length y (e ++ h0) ↔ counts y (e ++ h1)) := by
+  intro N
+  induction N with
+  | zero =>
+    intro e he y
+    have : e = [] := List.eq_nil_of_length_eq_zero (by omega)
+    subst this
+    unfold countsFrom counts
+    simp only [List.nil_append, stands]
+    constructor
+    · rintro ⟨_, hs, _⟩
+      refine ⟨hh ▸ hs, ?_⟩
+      intro n hn0 hnl; omega
+    · rintro ⟨hs, _⟩
+      refine ⟨Nat.le_refl _, hh ▸ hs, ?_⟩
+      intro n hn0 hnl; omega
+  | succ N ih =>
+    intro e he y
+    have hst : stands y (e ++ h0) ↔ stands y (e ++ h1) := by
+      simp only [stands]; rw [holder_app e hh]
+    unfold countsFrom counts
+    constructor
+    · rintro ⟨_, hs, c⟩
+      refine ⟨hst.1 hs, ?_⟩
+      intro n hn0 hnl z hz cz
+      have hn : n ≤ e.length := by simp at hnl; omega
+      have cz' : countsFrom h0.length z ((e ++ h0).drop n) := by
+        rw [List.drop_append_of_le_length hn]
+        rw [List.drop_append_of_le_length hn] at cz
+        exact (ih (e.drop n) (by simp; omega) z).2 cz
+      exact (lets_app z hh e n hn).1 (c n hn0 (by simp; omega) z hz cz')
+    · rintro ⟨hs, c⟩
+      refine ⟨by simp, hst.2 hs, ?_⟩
+      intro n hn0 hnl z hz cz
+      have hn : n ≤ e.length := by simp at hnl; omega
+      have cz' : counts z ((e ++ h1).drop n) := by
+        rw [List.drop_append_of_le_length hn]
+        rw [List.drop_append_of_le_length hn] at cz
+        exact (ih (e.drop n) (by simp; omega) z).1 cz
+      exact (lets_app z hh e n hn).2 (c n hn0 (by simp [hl1]; omega) z hz cz')
+
+/-- **Answerability passes the self-application test**, at every horizon, for any number of robots. Proposed
+by `x` at a point `h0` where it holds the good, the dialogue it proposes in counts and covers the good at
+every later point until `x` lets it go, and every counted dialogue in force there is one of `x`'s. -/
+theorem passes (x : R) (h0 : Hist R) (hx : holder h0 = some x) (e : Hist R)
+    (nl : ¬ lets x (e ++ h0) e.length) :
+    coversFrom h0.length x (e ++ h0) ∧ ∀ w, coversFrom h0.length w (e ++ h0) → w = x := by
+  have hh : holder h0 = holder [some x] := by rw [hx]; rfl
+  have rb := rebase (R := R) hh rfl
+  let q := e ++ [some x]
+  have nl' : ¬ lets x q e.length := fun l => nl ((lets_app x hh e e.length (Nat.le_refl _)).2 l)
+  have r0 : r (q.drop e.length) = some x := by simp [q, r]
+  have rq : r q = some x := persist x e.length q r0 nl'
+  -- coversFrom on `e ++ h0` is covers on `q`
+  have conv : ∀ z, coversFrom h0.length z (e ++ h0) ↔ covers z q := by
+    intro z
+    constructor
+    · rintro ⟨n, hn, c, l⟩
+      have hn' : n ≤ e.length := by simp at hn; omega
+      rw [List.drop_append_of_le_length hn'] at c
+      refine ⟨n, by simp [q]; omega, ?_, ?_⟩
+      · show counts z ((e ++ [some x]).drop n)
+        rw [List.drop_append_of_le_length hn']
+        exact (rb _ (e.drop n) (Nat.le_refl _) z).1 c
+      · exact fun l' => l ((lets_app z hh e n hn').2 l')
+    · rintro ⟨n, hn, c, l⟩
+      have hn' : n ≤ e.length := by simp [q] at hn; omega
+      refine ⟨n, by simp; omega, ?_, ?_⟩
+      · rw [List.drop_append_of_le_length hn']
+        have c' : counts z ((e.drop n) ++ [some x]) := by
+          have := c; simp only [q] at this; rwa [List.drop_append_of_le_length hn'] at this
+        exact (rb _ (e.drop n) (Nat.le_refl _) z).2 c'
+      · exact fun l' => l ((lets_app z hh e n hn').1 l')
+  refine ⟨(conv x).2 ?_, fun w hw => ?_⟩
+  · refine ⟨e.length, by simp [q], ?_, nl'⟩
+    have hs : stands x (q.drop e.length) := by simp [q, stands, holder]
+    exact (counts_iff _ _ (Nat.le_refl _) x hs).2 r0
+  · obtain ⟨n, _, c, l⟩ := (conv w).1 hw
+    have rw' := (counts_iff _ _ (Nat.le_refl _) w (counts_stands c)).1 c
+    have := persist w n q rw' l
+    rw [rq] at this
+    exact (Option.some.inj this).symm
+
+/-- **Self-ownership** is the same theorem for a body. A body's track starts with its own robot in control
+before the first round, and is never empty-handed afterwards: someone always controls a body, so it is
+never let go. The robot's dialogue begun before the first round then covers its body at every point, and
+every counted dialogue in force there is its own. -/
+theorem self_ownership (o : R) (e : Hist R) (controlled : ∀ g ∈ e, g ≠ none) :
+    coversFrom 1 o (e ++ [some o]) ∧ ∀ w, coversFrom 1 w (e ++ [some o]) → w = o := by
+  have nl : ∀ (f : Hist R), (∀ g ∈ f, g ≠ none) → ∀ n, ¬ lets o (f ++ [some o]) n := by
+    intro f
+    induction f with
+    | nil =>
+      intro _ n l
+      cases n with
+      | zero => simp [lets] at l
+      | succ k =>
+        rcases l with ⟨a, b⟩ | l
+        · simp at b
+        · cases k <;> simp [lets] at l
+    | cons g f ih =>
+      intro hf n l
+      cases n with
+      | zero => simp [lets] at l
+      | succ k =>
+        rcases l with ⟨_, b⟩ | l
+        · exact hf g (by simp) b
+        · exact ih (fun g' hg' => hf g' (by simp [hg'])) k l
+  exact passes o [some o] (by simp [holder]) e (nl e controlled _)
+
+/-! ## Universalisability is not a separate premise
+
+Renaming the robots renames the verdict: `r` depends only on the pattern of control, never on who is who.
+So any norm that agrees with the counted dialogues wherever a good is held treats robots by what they did,
+not by their names: a norm that discriminates (gives one robot what it would deny another in the same
+position) contradicts some counted dialogue. Only the boundary of who argues is left open (`AE.Force`,
+drones). -/
+
+section Rename
+variable {S : Type} [DecidableEq S]
+
+/-- A history with every robot renamed by `σ`. -/
+def rename (σ : R → S) (h : Hist R) : Hist S := h.map (Option.map σ)
+
+theorem holder_rename (σ : R → S) (h : Hist R) : holder (rename σ h) = (holder h).map σ := by
+  cases h <;> rfl
+
+theorem r_rename (σ : R → S) (hσ : Function.Injective σ) : ∀ h : Hist R, r (rename σ h) = (r h).map σ := by
+  have inj : Function.Injective (Option.map σ) := Option.map_injective hσ
+  intro h
+  induction h with
+  | nil => rfl
+  | cons g h ih =>
+    have hr : r (rename σ (g :: h)) = r (Option.map σ g :: rename σ h) := rfl
+    rw [hr]
+    simp only [r, ih, holder_rename]
+    by_cases h1 : g = r h
+    · simp [h1]
+    · have h1' : ¬ Option.map σ g = Option.map σ (r h) := fun e => h1 (inj e)
+      by_cases h2 : r h = none
+      · simp [h2]
+      · have h2' : ¬ Option.map σ (r h) = none := by simpa using h2
+        by_cases h3 : holder h = r h ∧ g = none
+        · obtain ⟨a, b⟩ := h3
+          simp [h2, a, b]
+        · have h3' : ¬ (Option.map σ (holder h) = Option.map σ (r h) ∧ Option.map σ g = none) := by
+            rintro ⟨a, b⟩; exact h3 ⟨inj a, by simpa using b⟩
+          simp only [h1', h2', h3', h1, h2, h3, ite_false]
+
+/-- **No discrimination.** A norm `N` that gives each held good to the robot whose counted dialogue covers
+it gives, on any renamed history, the renamed verdict. Whatever `N` says about a robot it says about any
+robot in the same position. -/
+theorem impartial (N : ∀ {T : Type} [DecidableEq T], Hist T → Holder T)
+    (agrees : ∀ {T : Type} [DecidableEq T] (q : Hist T) (z : T), holder q ≠ none → covers z q → N q = some z)
+    (σ : R → S) (hσ : Function.Injective σ) (q : Hist R) (held : holder q ≠ none) :
+    N (rename σ q) = (N q).map σ := by
+  obtain ⟨z, hz, cz, _⟩ := verdict q held
+  have held' : holder (rename σ q) ≠ none := by rw [holder_rename]; simpa using held
+  obtain ⟨z', hz', cz', _⟩ := verdict (rename σ q) held'
+  rw [agrees q z held cz, agrees _ z' held' cz']
+  rw [r_rename σ hσ, hz] at hz'
+  simpa using hz'.symm
+
+end Rename
+
+/-! ## Necessity: can need give title? (`ae justify necessity`)
+
+Units of sustenance are goods, and a robot argues only if it held one the round before (F3), so withholding
+a unit prevents arguing without force. Two readings of prevention (R8):
+
+* **force only.** Withholding is no prevention, and the model is the core one with several goods. Wherever
+  a unit is held its verdict is `r` (`verdictS`), and `never_held`: a robot that never held a unit is never
+  `r` for it. Need gives no title, to the last unit or to a surplus, at any length, for any number of robots
+  and units.
+* **omission too.** Every robot's dialogue then presupposes that it may use some unit (`needs`). At the
+  proposal point, the proposer's dialogue and the needy robot's begin at the same moment. Whatever rule
+  settles which of the two count, `omission_dilemma` holds: if the needy robot's dialogue counts where the
+  proposer holds every unit, the proposer isn't guaranteed what it stands on, so the self-application test
+  fails. The alternative is a rule under which need yields to possession wherever they meet, and then the
+  reading adds nothing (`guaranteed_excludes`). The Rust model counts both dialogues of a tie, which is the
+  first horn: `ae justify necessity` finds that no norm survives there. -/
+
+section Necessity
+
+/-- **A robot that never held a good is never entitled to it.** -/
+theorem never_held (y : R) (h : Hist R) (never : ∀ n, n < h.length → ¬ stands y (h.drop n)) :
+    r h ≠ some y := by
+  intro hr
+  obtain ⟨n, hn, hst, _, _⟩ := origin y h hr
+  exact never n hn hst
+
+/-- A verdict for one unit after a history: a robot, anyone, or no one. -/
+inductive Verdict (R : Type) where
+  | to (x : R)
+  | anyone
+  | noOne
+
+/-- What a norm says after a history: a verdict for each unit. -/
+abbrev Assignment (K R : Type) := K → Verdict R
+
+/-- The assignments that every dialogue counted at a point allows; `C` lists what each presupposes. -/
+def Survives (C : List (Assignment K R → Prop)) (a : Assignment K R) : Prop := ∀ P ∈ C, P a
+
+/-- The proposer `x` is guaranteed unit `k` at the point: some norm survives, and every surviving norm gives
+`k` to `x`. -/
+def Guaranteed (C : List (Assignment K R → Prop)) (x : R) (k : K) : Prop :=
+  (∃ a, Survives C a) ∧ ∀ a, Survives C a → a k = .to x
+
+/-- A dialogue of `x` standing on the units in `S` presupposes they are `x`'s. -/
+def holds (x : R) (S : K → Prop) (a : Assignment K R) : Prop := ∀ k, S k → a k = .to x
+
+/-- Under the omission reading, a dialogue of `y` presupposes that `y` may use some unit. -/
+def needs (y : R) (a : Assignment K R) : Prop := ∃ k, a k = .to y ∨ a k = .anyone
+
+/-- Standing on what one holds is consistent on its own: the failure below is not the holder's. -/
+theorem holds_consistent (x : R) (S : K → Prop) : Survives [holds x S] (fun _ => .to x) := by
+  intro P hP
+  rw [List.mem_singleton] at hP
+  subst hP
+  intro _ _
+  rfl
+
+/-- **The omission dilemma.** Where the needy robot `y`'s dialogue counts, the proposer `x` is not
+guaranteed every unit, whatever else counts there. So at a point where `x` holds every unit and stands on
+them all, the test fails, for the last unit (one unit) and for a surplus (more) alike. -/
+theorem omission_dilemma [Nonempty K] (x y : R) (hxy : x ≠ y) (C : List (Assignment K R → Prop))
+    (hy : needs y ∈ C) : ¬ ∀ k, Guaranteed C x k := by
+  intro g
+  obtain ⟨k0⟩ := ‹Nonempty K›
+  obtain ⟨a, ha⟩ := (g k0).1
+  obtain ⟨k, hk⟩ := ha _ hy
+  have hx := (g k).2 a ha
+  rcases hk with e | e <;> rw [hx] at e
+  · exact hxy (Verdict.to.inj e)
+  · cases e
+
+/-- The other horn: wherever the proposer is guaranteed every unit, no surviving norm gives any unit to the
+needy robot. Need gives no title there. -/
+theorem guaranteed_excludes (x y : R) (hxy : x ≠ y) (C : List (Assignment K R → Prop))
+    (g : ∀ k, Guaranteed C x k) : ∀ a, Survives C a → ∀ k, a k ≠ .to y := by
+  intro a ha k e
+  rw [(g k).2 a ha] at e
+  exact hxy (Verdict.to.inj e)
+
+end Necessity
+
+end AE
+
+/-!
+# The rival standards, executable
+
+The self-application test for every standard of `rust/src/justify.rs`, on single histories of one resource
+for up to three robots (`0` is A, `1` is B, `2` is C). A track lists who holds the resource round by round, in time order;
+entry 0 is before the first round (nobody holds the good, a robot controls its own body). Dialogues of a
+robot stand on its own body, and on the good where it holds it; they count in the order the standard ranks
+them, each checked against the dialogues counted before it, and a resource at a point may take the values
+every counted dialogue covering it allows.
+
+Each rival fails with a witness checked by `decide` below. `passes` above proves that answerability passes
+on every history, and the theorems at the end verify every history of up to 4 rounds (two robots) and 3
+(three robots) in the kernel. Rust couples a dialogue's body and good (a dialogue that loses on the good loses its body too); this model keeps them apart, so its
+witnesses are the simplest ones, not always those Rust prints.
+-/
+
+namespace AE.Exec
+
+inductive Order where
+  | earlier | later | all | neither | authority
+  deriving DecidableEq
+
+structure Std where
+  name : String
+  order : Order
+  anyTime : Bool
+  exclusive : Bool
+  /-- dialogues stand on the good their robot holds -/
+  reliance : Bool
+
+def answerability : Std := ⟨"answerability", .earlier, true, true, true⟩
+def later : Std := ⟨"later", .later, true, true, true⟩
+def all : Std := ⟨"all", .all, true, true, true⟩
+def neither : Std := ⟨"neither", .neither, true, true, true⟩
+def authority : Std := ⟨"authority", .authority, true, true, true⟩
+def actual : Std := ⟨"actual", .earlier, false, true, true⟩
+def shared : Std := ⟨"shared", .earlier, true, false, true⟩
+/-- Answerability without `reliance`: no dialogue stands on the good. -/
+def noStanding : Std := ⟨"no reliance", .earlier, true, true, false⟩
+def standards : List Std := [answerability, later, all, neither, authority, actual, shared]
+
+/-- The values a resource may take at a point: A, B, anyone, no one. -/
+structure Vals where
+  a : Bool
+  b : Bool
+  c : Bool
+  free : Bool
+  none : Bool
+  deriving DecidableEq
+
+abbrev Robot := Fin 3
+
+def Vals.top : Vals := ⟨true, true, true, true, true⟩
+def Vals.inter (u v : Vals) : Vals := ⟨u.a && v.a, u.b && v.b, u.c && v.c, u.free && v.free, u.none && v.none⟩
+def Vals.empty (v : Vals) : Bool := !(v.a || v.b || v.c || v.free || v.none)
+def only (x : Robot) : Vals := ⟨x == 0, x == 1, x == 2, false, false⟩
+def mask (st : Std) (x : Robot) : Vals := if st.exclusive then only x else { only x with free := true }
+
+abbrev Track := List (Option Robot)
+
+def get (H : Track) (i : Nat) : Option Robot := H.getD i none
+def last (H : Track) : Nat := H.length - 1
+/-- The points: every round, entries `1..last`. -/
+def points (H : Track) : List Nat := (List.range (last H)).map (· + 1)
+
+inductive Kind where
+  | good
+  | body (o : Robot)
+
+def released (H : Track) (x : Robot) (i : Nat) : Bool := get H (i - 1) == some x && get H i == none
+
+/-- A dialogue of `x` begun at `s` is in force at `m`: a body is never let go, the good until released. -/
+def alive : Kind → Track → Robot → Nat → Nat → Bool
+  | .good, H, x, s, m => (List.range (m - s)).all fun j => !released H x (s + 1 + j)
+  | .body _, _, _, _, _ => true
+
+/-- Which dialogues there are: any time, or only one begun in the last round by a robot that argues. -/
+def present (st : Std) : Kind → Track → Robot → Nat → Bool
+  | .good, H, x, s => st.reliance && (st.anyTime || s == last H) && get H s == some x
+  | .body o, H, x, s => x == o && (st.anyTime || (s == last H && get H s == some o))
+
+def dialogues (st : Std) (k : Kind) (H : Track) (s0 : Nat) : List (Robot × Nat) :=
+  let ss := (List.range (last H + 1 - s0)).map (· + s0)
+  let ordered : List (Robot × Nat) := match st.order with
+    | .later => ss.reverse.flatMap fun s => [(0, s), (1, s), (2, s)]
+    | .authority => ss.map (fun s => ((0 : Robot), s)) ++ ss.flatMap (fun s => [((1 : Robot), s), (2, s)])
+    | _ => ss.flatMap fun s => [(0, s), (1, s), (2, s)]
+  ordered.filter fun d => present st k H d.1 d.2
+
+def covers (k : Kind) (H : Track) (d : Robot × Nat) (m : Nat) : Bool := d.2 ≤ m && alive k H d.1 d.2 m
+
+def acc (st : Std) (k : Kind) (H : Track) (c : List (Robot × Nat)) (m : Nat) : Vals :=
+  c.foldl (fun v d => if covers k H d m then v.inter (mask st d.1) else v) Vals.top
+
+/-- The dialogues that count, among those begun at `s0` or later. -/
+def counted (st : Std) (k : Kind) (H : Track) (s0 : Nat) : List (Robot × Nat) :=
+  let ds := dialogues st k H s0
+  let clash (d e : Robot × Nat) : Bool :=
+    (points H).any fun m => covers k H d m && covers k H e m && ((mask st d.1).inter (mask st e.1)).empty
+  match st.order with
+  | .all => ds
+  | .neither => ds.filter fun d => !ds.any fun e => e != d && clash d e
+  | _ => ds.foldl (fun c d =>
+      if (points H).all (fun m => !covers k H d m || !((acc st k H c m).inter (mask st d.1)).empty)
+      then c ++ [d] else c) []
+
+def allowed (st : Std) (k : Kind) (H : Track) (s0 m : Nat) : Vals := acc st k H (counted st k H s0) m
+
+/-- The self-application test at one point: proposed by `x` at `s0`, some norm survives, and the surviving
+norms give `x` its resource at every later point while its dialogue is in force. -/
+def guaranteed (st : Std) (k : Kind) (H : Track) (x : Robot) (s0 : Nat) : Bool :=
+  (points H).all (fun m => !(allowed st k H s0 m).empty) &&
+  match k with
+  | .good => get H s0 != some x ||
+      (points H).all fun m => !(s0 ≤ m && alive .good H x s0 m) || allowed st .good H s0 m == only x
+  | .body o => x != o || (points H).all fun m => !(s0 ≤ m) || allowed st (.body o) H s0 m == only x
+
+/-! ## The witnesses: each rival fails the self-application test -/
+
+-- A takes the good in round 0, B takes it from A in round 1: under `later`, B's dialogue wins and A
+-- isn't guaranteed the good it proposed from.
+theorem later_fails : guaranteed later .good [none, some 0, some 1] 0 1 = false := by decide
+-- The same history: both dialogues count and contradict each other, so no norm survives.
+theorem all_fails : guaranteed all .good [none, some 0, some 1] 0 1 = false := by decide
+-- The same history: conflicting dialogues don't count, so A's good is left to anyone.
+theorem neither_fails : guaranteed neither .good [none, some 0, some 1] 0 1 = false := by decide
+-- B takes the good in round 0, A takes it from B in round 1: A's dialogue outranks B's.
+theorem authority_fails : guaranteed authority .good [none, some 1, some 0] 1 1 = false := by decide
+-- Two rounds of A controlling its own body: proposed before the first round, only a dialogue begun in
+-- the last round counts, so nothing protects A's body in round 0.
+theorem actual_fails : guaranteed actual (.body 0) [some 0, some 0, some 0] 0 0 = false := by decide
+-- One round: A's dialogue allows anyone to use A's body.
+theorem shared_fails : guaranteed shared (.body 0) [some 0, some 0] 0 0 = false := by decide
+-- Answerability on the same histories.
+theorem answerability_ok :
+    guaranteed answerability .good [none, some 0, some 1] 0 1 = true ∧
+    guaranteed answerability .good [none, some 1, some 0] 1 1 = true ∧
+    guaranteed answerability (.body 0) [some 0, some 0, some 0] 0 0 = true ∧
+    guaranteed answerability (.body 0) [some 0, some 0] 0 0 = true := by decide
+
+-- `reliance` tested: where the good is room (a robot argues only while it holds it), the proposer argues
+-- from the room it holds. Without `reliance` nothing protects it: A holds the room in round 0 and proposes
+-- there, and a surviving norm gives the room to anyone.
+theorem no_reliance_fails : guaranteed noStanding .good [none, some 0] 0 1 = false := by decide
+theorem reliance_ok : guaranteed answerability .good [none, some 0] 0 1 = true := by decide
+-- Duress: a far good, but a robot answers freely only while the other doesn't hold it hostage. The same
+-- witness applies: in round 0 B doesn't hold the good, so A answers freely, and its answer relies on the
+-- good it holds; without `reliance` a surviving norm gives it away.
+theorem no_reliance_fails_duress :
+    (get [none, some (0 : Robot)] 1 != some 1) = true ∧ guaranteed noStanding .good [none, some 0] 0 1 = false := by
+  decide
+
+/-! ## Every history of up to `n` rounds -/
+
+/-- The first `k` robots. -/
+def robots (k : Nat) : List Robot := ([0, 1, 2] : List Robot).take k
+
+/-- Every track of `n` rounds over the first `k` robots. -/
+def tracks (k : Nat) : Nat → List Track
+  | 0 => [[]]
+  | n + 1 => (tracks k n).flatMap fun t => (none :: (robots k).map some).map fun v => t ++ [v]
+
+def goodTracks (k n : Nat) : List Track := (tracks k n).map (none :: ·)
+def bodyTracks (k : Nat) (o : Robot) (n : Nat) : List Track :=
+  ((tracks k n).filter fun t => t.all (· != none)).map (some o :: ·)
+
+/-- Does `st` pass on every history of `n` rounds with `k` robots, for both resources and every proposer? -/
+def passesAll (st : Std) (k n : Nat) : Bool :=
+  (goodTracks k n).all (fun H => (List.range (n + 1)).all fun s0 => (robots k).all fun x => guaranteed st .good H x s0) &&
+  (robots k).all fun o => (bodyTracks k o n).all fun H =>
+    (List.range (n + 1)).all fun s0 => !(s0 == 0 || get H s0 == some o) || guaranteed st (.body o) H o s0
+
+/-- The executable answerability counts exactly the dialogues `counts_iff` says: those of `r`. -/
+def matchesClosedForm (k n : Nat) : Bool :=
+  (goodTracks k n).all fun H =>
+    let c := counted answerability .good H 0
+    (List.range (n + 1)).all fun s => (robots k).all fun x =>
+      get H s != some x || (c.contains (x, s) == (r ((H.take (s + 1)).drop 1).reverse == some x))
+
+/-! The exhaustive checks, as theorems the kernel verifies (`decide`): two robots at 1–4 rounds, three at
+1–3. They are the bounded link between this executable model, the closed form proved above, and the Rust
+enumeration (`ae justify reflexive` gives the same pass or fail in every cell). -/
+
+/-- The executable answerability counts exactly the dialogues `counts_iff` says. -/
+theorem exec_closed_form :
+    [1, 2, 3, 4].all (matchesClosedForm 2) = true ∧ [1, 2, 3].all (matchesClosedForm 3) = true := by decide
+
+/-- Answerability passes on every history. -/
+theorem exec_answerability_passes :
+    [1, 2, 3, 4].all (passesAll answerability 2) = true ∧ [1, 2, 3].all (passesAll answerability 3) = true := by
+  decide
+
+/-- At one round no conflict can arise, and only the standards without counterfactual dialogues or
+exclusive means fail; from two rounds on, every rival fails. -/
+theorem exec_rivals :
+    [later, all, neither, authority].all (fun st => passesAll st 2 1) = true ∧
+    [actual, shared, noStanding].all (fun st => !passesAll st 2 1) = true ∧
+    [later, all, neither, authority, actual, shared, noStanding].all
+      (fun st => !passesAll st 2 2 && !passesAll st 3 2) = true := by decide
+
+/-! ## The link at every length
+
+The executable answerability, which counts dialogues greedily in order of their start as the Rust
+enumeration does, counts exactly the dialogues `counts` says, on every good track of any length
+(`exec_counts_iff`). With `counts_iff`, a dialogue counts if and only if its robot is `r`. -/
+
+/-- The good's history up to entry `s`, newest first, as the abstract model has it. -/
+def pre (H : Track) : Nat → Hist Robot
+  | 0 => []
+  | s + 1 => get H (s + 1) :: pre H s
+
+theorem length_pre (H : Track) : ∀ s, (pre H s).length = s
+  | 0 => rfl
+  | s + 1 => by simp [pre, length_pre H s]
+
+theorem holder_pre (H : Track) (h0 : get H 0 = none) : ∀ s, holder (pre H s) = get H s
+  | 0 => by simp [pre, holder, h0]
+  | _ + 1 => rfl
+
+theorem drop_pre (H : Track) : ∀ n s, n ≤ s → (pre H s).drop n = pre H (s - n)
+  | 0, s, _ => by simp
+  | n + 1, 0, h => by omega
+  | n + 1, s + 1, h => by
+    simp only [pre, List.drop_succ_cons]
+    rw [drop_pre H n s (by omega)]
+    congr 1
+    omega
+
+theorem released_iff (H : Track) (x : Robot) (i : Nat) :
+    released H x i = true ↔ get H (i - 1) = some x ∧ get H i = none := by
+  simp [released]
+
+theorem lets_pre (H : Track) (h0 : get H 0 = none) (y : Robot) :
+    ∀ n s, n ≤ s → (lets y (pre H s) n ↔ ∃ i, s - n < i ∧ i ≤ s ∧ released H y i = true)
+  | 0, s, _ => by
+    constructor
+    · intro h; simp [lets] at h
+    · rintro ⟨i, h1, h2, _⟩; omega
+  | n + 1, 0, h => by omega
+  | n + 1, s + 1, h => by
+    simp only [pre, lets]
+    rw [lets_pre H h0 y n s (by omega), holder_pre H h0 s]
+    constructor
+    · rintro (⟨a, b⟩ | ⟨i, h1, h2, h3⟩)
+      · exact ⟨s + 1, by omega, Nat.le_refl _, (released_iff H y (s + 1)).2 ⟨by simpa using a, b⟩⟩
+      · exact ⟨i, by omega, by omega, h3⟩
+    · rintro ⟨i, h1, h2, h3⟩
+      by_cases hi : i = s + 1
+      · subst hi
+        left
+        have := (released_iff H y (s + 1)).1 h3
+        simpa using this
+      · right
+        exact ⟨i, by omega, by omega, h3⟩
+
+theorem alive_good (H : Track) (x : Robot) (s m : Nat) :
+    alive .good H x s m = true ↔ ∀ i, s < i → i ≤ m → released H x i = false := by
+  simp only [alive, List.all_eq_true, List.mem_range]
+  constructor
+  · intro h i h1 h2
+    have := h (i - s - 1) (by omega)
+    rw [show s + 1 + (i - s - 1) = i by omega] at this
+    simpa using this
+  · intro h j hj
+    have := h (s + 1 + j) (by omega) (by omega)
+    simp [this]
+
+/-- A dialogue begun at `s'` is still in force at `s` if and only if its robot hasn't let go since. -/
+theorem alive_lets (H : Track) (h0 : get H 0 = none) (y : Robot) (s' s : Nat) (hs : s' ≤ s) :
+    alive .good H y s' s = true ↔ ¬ lets y (pre H s) (s - s') := by
+  rw [alive_good, lets_pre H h0 y (s - s') s (by omega)]
+  constructor
+  · rintro h ⟨i, h1, h2, h3⟩
+    have := h i (by omega) h2
+    rw [this] at h3
+    exact absurd h3 (by simp)
+  · intro h i h1 h2
+    cases e : released H y i
+    · rfl
+    · exact absurd ⟨i, by omega, h2, e⟩ h
+
+/-- Whether a set of values contains robot `x`. -/
+def Vals.has (v : Vals) (x : Robot) : Bool := if x = 0 then v.a else if x = 1 then v.b else v.c
+
+theorem fin3 (x : Robot) : x = 0 ∨ x = 1 ∨ x = 2 := by revert x; decide
+
+theorem inter_only_empty (v : Vals) (x : Robot) : (v.inter (only x)).empty = !v.has x := by
+  rcases fin3 x with rfl | rfl | rfl <;> cases v <;> simp [Vals.inter, Vals.empty, only, Vals.has]
+
+theorem has_inter_only (v : Vals) (y x : Robot) : (v.inter (only y)).has x = (v.has x && y == x) := by
+  rcases fin3 x with rfl | rfl | rfl <;> rcases fin3 y with rfl | rfl | rfl <;> cases v <;>
+    simp [Vals.inter, only, Vals.has]
+
+theorem has_acc (H : Track) (m : Nat) (x : Robot) :
+    ∀ (c : List (Robot × Nat)) (v : Vals),
+      (c.foldl (fun v d => if covers .good H d m then v.inter (mask answerability d.1) else v) v).has x =
+        (v.has x && c.all fun e => !covers .good H e m || e.1 == x) := by
+  intro c
+  induction c with
+  | nil => intro v; simp
+  | cons e c ih =>
+    intro v
+    simp only [List.foldl_cons, List.all_cons]
+    rw [ih]
+    by_cases hc : covers .good H e m = true
+    · simp [hc, mask, answerability, has_inter_only, Bool.and_assoc]
+    · simp at hc
+      simp [hc]
+
+/-- The greedy step of the executable answerability. -/
+def admit (H : Track) (c : List (Robot × Nat)) (d : Robot × Nat) : Bool :=
+  (points H).all fun m => !covers .good H d m || !((acc answerability .good H c m).inter (mask answerability d.1)).empty
+
+theorem admit_iff (H : Track) (c : List (Robot × Nat)) (d : Robot × Nat) :
+    admit H c d = true ↔ ∀ m ∈ points H, covers .good H d m = true → ∀ e ∈ c, covers .good H e m = true → e.1 = d.1 := by
+  simp only [admit, List.all_eq_true]
+  apply forall_congr'; intro m
+  apply forall_congr'; intro _
+  have hmask : mask answerability d.1 = only d.1 := by simp [mask, answerability]
+  have htop : Vals.top.has d.1 = true := by simp [Vals.top, Vals.has]
+  have hm : ((acc answerability .good H c m).inter (mask answerability d.1)).empty
+      = !(c.all fun e => !covers .good H e m || e.1 == d.1) := by
+    rw [hmask, inter_only_empty]
+    unfold acc
+    rw [has_acc, htop]
+    simp
+  rw [hm]
+  simp only [Bool.not_not, Bool.or_eq_true, Bool.not_eq_true', List.all_eq_true, beq_iff_eq]
+  constructor
+  · intro h hd e he hce
+    rcases h with h | h
+    · rw [hd] at h; exact absurd h (by simp)
+    · have := h e he; simp [hce] at this; exact this
+  · intro h
+    by_cases hd : covers .good H d m = true
+    · right; intro e he; by_cases hce : covers .good H e m = true
+      · simp [hce, h hd e he hce]
+      · simp at hce; simp [hce]
+    · left; simpa using hd
+
+def grow (H : Track) (l : List (Robot × Nat)) : List (Robot × Nat) :=
+  l.foldl (fun c d => if admit H c d then c ++ [d] else c) []
+
+theorem counted_eq (H : Track) : counted answerability .good H 0 = grow H (dialogues answerability .good H 0) := rfl
+
+def upTo (H : Track) (s : Nat) : List (Robot × Nat) :=
+  ((List.range s).flatMap fun s => [((0 : Robot), s), (1, s), (2, s)]).filter fun d => present answerability .good H d.1 d.2
+
+theorem dialogues_eq (H : Track) : dialogues answerability .good H 0 = upTo H (last H + 1) := by
+  simp [dialogues, upTo, answerability]
+
+theorem present_good (H : Track) (y : Robot) (s : Nat) : present answerability .good H y s = (get H s == some y) := by
+  simp [present, answerability]
+
+theorem upTo_succ (H : Track) (s : Nat) :
+    upTo H (s + 1) = upTo H s ++ (match get H s with | none => [] | some x => [(x, s)]) := by
+  simp only [upTo, List.range_succ, List.flatMap_append, List.filter_append]
+  congr 1
+  simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.filter_cons, List.filter_nil, present_good]
+  cases hg : get H s with
+  | none => simp
+  | some x => rcases fin3 x with rfl | rfl | rfl <;> simp
+
+theorem grow_append (H : Track) (l : List (Robot × Nat)) (d : Robot × Nat) :
+    grow H (l ++ [d]) = if admit H (grow H l) d then grow H l ++ [d] else grow H l := by
+  unfold grow
+  rw [List.foldl_append]
+  rfl
+
+theorem mem_points (H : Track) (m : Nat) : m ∈ points H ↔ 1 ≤ m ∧ m ≤ last H := by
+  simp only [points, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨j, hj, rfl⟩; omega
+  · intro h; exact ⟨m - 1, by omega, by omega⟩
+
+theorem covers_iff (H : Track) (d : Robot × Nat) (m : Nat) :
+    covers .good H d m = true ↔ d.2 ≤ m ∧ alive .good H d.1 d.2 m = true := by
+  simp [covers]
+
+/-- The invariant of the greedy count: after the dialogues begun before `s`, those counted are exactly the
+ones `counts` says. -/
+theorem grow_upTo (H : Track) (h0 : get H 0 = none) :
+    ∀ s, s ≤ last H + 1 → ∀ e, e ∈ grow H (upTo H s) ↔ e.2 < s ∧ get H e.2 = some e.1 ∧ counts e.1 (pre H e.2) := by
+  intro s
+  induction s with
+  | zero => intro _ e; simp [upTo, grow]
+  | succ s ih =>
+    intro hs e
+    have ih := ih (by omega)
+    rw [upTo_succ]
+    cases hg : get H s with
+    | none =>
+      simp only [List.append_nil]
+      rw [ih e]
+      constructor
+      · rintro ⟨a, b, c⟩; exact ⟨by omega, b, c⟩
+      · rintro ⟨a, b, c⟩
+        refine ⟨?_, b, c⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.1 a with a | a
+        · exact a
+        · rw [a, hg] at b; exact absurd b (by simp)
+    | some x =>
+      have s1 : 1 ≤ s := by
+        rcases Nat.eq_zero_or_pos s with h | h
+        · subst h; rw [h0] at hg; exact absurd hg (by simp)
+        · exact h
+      -- the holder's dialogue is admitted exactly when `counts` says
+      have key : admit H (grow H (upTo H s)) (x, s) = true ↔ counts x (pre H s) := by
+        rw [admit_iff]
+        unfold counts
+        have hst : stands x (pre H s) := by simp [stands, holder_pre H h0, hg]
+        constructor
+        · intro h
+          refine ⟨hst, ?_⟩
+          intro n hn0 hnl y hyx cy
+          have hnl' : n < s := by simpa [length_pre] using hnl
+          rw [drop_pre H n s (by omega)] at cy
+          have gy : get H (s - n) = some y := by
+            have := counts_stands cy; simpa [stands, holder_pre H h0] using this
+          have hmem := (ih (y, s - n)).2 ⟨by omega, gy, cy⟩
+          have hn : s - (s - n) = n := by omega
+          rw [← hn]
+          apply Classical.byContradiction
+          intro nl
+          have al := (alive_lets H h0 y (s - n) s (by omega)).2 nl
+          exact hyx (h s ((mem_points H s).2 ⟨s1, by omega⟩) ((covers_iff H _ s).2 ⟨Nat.le_refl _, by simp [alive]⟩)
+            (y, s - n) hmem ((covers_iff H _ s).2 ⟨by simp, al⟩))
+        · rintro ⟨_, c⟩ m hm hd e he hce
+          obtain ⟨y, s'⟩ := e
+          obtain ⟨hlt, gy, cy⟩ := (ih (y, s')).1 he
+          simp only at hlt gy cy ⊢
+          apply Classical.byContradiction
+          intro hyx
+          have s'1 : 1 ≤ s' := by
+            rcases Nat.eq_zero_or_pos s' with h | h
+            · subst h; rw [h0] at gy; exact absurd gy (by simp)
+            · exact h
+          have l := c (s - s') (by omega) (by simp [length_pre]; omega) y hyx
+            (by rw [drop_pre H _ s (by omega), show s - (s - s') = s' by omega]; exact cy)
+          obtain ⟨_, hal⟩ := (covers_iff H _ m).1 hce
+          obtain ⟨hsm, _⟩ := (covers_iff H _ m).1 hd
+          have hals : alive .good H y s' s = true := by
+            rw [alive_good] at hal ⊢
+            intro i h1 h2
+            exact hal i h1 (by simp at hsm; omega)
+          exact (alive_lets H h0 y s' s (by omega)).1 hals l
+      rw [grow_append]
+      split
+      · rename_i ha
+        simp only [List.mem_append, List.mem_singleton]
+        rw [ih e]
+        constructor
+        · rintro (⟨a, b, c⟩ | rfl)
+          · exact ⟨by omega, b, c⟩
+          · exact ⟨by simp, hg, key.1 ha⟩
+        · rintro ⟨a, b, c⟩
+          rcases Nat.lt_succ_iff_lt_or_eq.1 a with a | a
+          · left; exact ⟨a, b, c⟩
+          · right
+            obtain ⟨y, s'⟩ := e
+            simp only at a b
+            subst a
+            rw [hg] at b
+            cases b
+            rfl
+      · rename_i ha
+        rw [ih e]
+        constructor
+        · rintro ⟨a, b, c⟩; exact ⟨by omega, b, c⟩
+        · rintro ⟨a, b, c⟩
+          refine ⟨?_, b, c⟩
+          rcases Nat.lt_succ_iff_lt_or_eq.1 a with a | a
+          · exact a
+          · obtain ⟨y, s'⟩ := e
+            simp only at a b c
+            subst a
+            rw [hg] at b
+            cases b
+            exact absurd (key.2 c) ha
+
+/-- **The link at every length.** On any good track, the executable answerability (the Rust algorithm)
+counts the holder's dialogue begun at `s` if and only if the holder is `r`, who would hold the good there
+without force. -/
+theorem exec_counts_iff (H : Track) (h0 : get H 0 = none) (x : Robot) (s : Nat) (hs : s ≤ last H)
+    (hx : get H s = some x) : (x, s) ∈ counted answerability .good H 0 ↔ r (pre H s) = some x := by
+  rw [counted_eq, dialogues_eq, grow_upTo H h0 _ (Nat.le_refl _)]
+  have hst : stands x (pre H s) := by simp [stands, holder_pre H h0, hx]
+  rw [← counts_iff _ _ (Nat.le_refl _) x hst]
+  simp [hx]
+  omega
+
+/-! ## The rivals at every length
+
+Each rival fails on its witness at every length. For `all`, `neither` and `authority` the failure point
+can't be disturbed by later rounds, so every extension of the witness fails; `actual` and `shared` fail on
+every body track long enough; `later` fails on an extension of every length, the one in which B keeps the
+good (an extension in which A takes it back can restore A's dialogue). -/
+
+def Vals.le (u v : Vals) : Prop :=
+  (u.a = true → v.a = true) ∧ (u.b = true → v.b = true) ∧ (u.c = true → v.c = true) ∧
+    (u.free = true → v.free = true) ∧ (u.none = true → v.none = true)
+
+theorem Vals.le_refl (u : Vals) : u.le u := ⟨id, id, id, id, id⟩
+
+theorem Vals.le_trans {u v w : Vals} (h1 : u.le v) (h2 : v.le w) : u.le w :=
+  ⟨fun h => h2.1 (h1.1 h), fun h => h2.2.1 (h1.2.1 h), fun h => h2.2.2.1 (h1.2.2.1 h),
+    fun h => h2.2.2.2.1 (h1.2.2.2.1 h), fun h => h2.2.2.2.2 (h1.2.2.2.2 h)⟩
+
+theorem Vals.inter_le_left (u v : Vals) : (u.inter v).le u := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp +contextual [Vals.inter]
+
+theorem Vals.inter_le_right (u v : Vals) : (u.inter v).le v := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp +contextual [Vals.inter]
+
+section Fold
+variable (st : Std) (k : Kind) (H : Track) (m : Nat)
+
+theorem fold_le : ∀ (c : List (Robot × Nat)) (v : Vals),
+    (c.foldl (fun v d => if covers k H d m then v.inter (mask st d.1) else v) v).le v
+  | [], v => Vals.le_refl v
+  | d :: c, v => by
+    simp only [List.foldl]
+    refine Vals.le_trans (fold_le c _) ?_
+    split
+    · exact Vals.inter_le_left _ _
+    · exact Vals.le_refl _
+
+theorem fold_le_mask (d : Robot × Nat) (hd : covers k H d m = true) : ∀ (c : List (Robot × Nat)) (v : Vals),
+    d ∈ c → (c.foldl (fun v d => if covers k H d m then v.inter (mask st d.1) else v) v).le (mask st d.1)
+  | [], _, h => by simp at h
+  | e :: c, v, h => by
+    simp only [List.foldl]
+    rcases List.mem_cons.1 h with rfl | h
+    · refine Vals.le_trans (fold_le st k H m c _) ?_
+      simp only [hd, ↓reduceIte]; exact Vals.inter_le_right _ _
+    · exact fold_le_mask d hd c _ h
+
+theorem acc_le_mask (c : List (Robot × Nat)) (d : Robot × Nat) (h : d ∈ c) (hd : covers k H d m = true) :
+    (acc st k H c m).le (mask st d.1) := fold_le_mask st k H m d hd c _ h
+
+theorem fold_none : ∀ (c : List (Robot × Nat)) (v : Vals), (∀ d ∈ c, covers k H d m = false) →
+    c.foldl (fun v d => if covers k H d m then v.inter (mask st d.1) else v) v = v
+  | [], _, _ => rfl
+  | d :: c, v, h => by
+    simp only [List.foldl]
+    simp only [h d (List.mem_cons_self ..), Bool.false_eq_true, ↓reduceIte]
+    exact fold_none c v fun e he => h e (List.mem_cons_of_mem _ he)
+
+theorem acc_none (c : List (Robot × Nat)) (h : ∀ d ∈ c, covers k H d m = false) : acc st k H c m = Vals.top :=
+  fold_none st k H m c _ h
+
+end Fold
+
+section Greedy
+variable {α : Type} (P : List α → α → Bool)
+
+theorem greedy_keep : ∀ (ds c : List α) (x : α), x ∈ c → x ∈ ds.foldl (fun c d => if P c d then c ++ [d] else c) c
+  | [], _, _, h => h
+  | d :: ds, c, x, h => by
+    simp only [List.foldl]
+    apply greedy_keep ds
+    split
+    · exact List.mem_append_left _ h
+    · exact h
+
+theorem greedy_sub : ∀ (ds c : List α) (x : α), x ∈ ds.foldl (fun c d => if P c d then c ++ [d] else c) c →
+    x ∈ c ∨ x ∈ ds
+  | [], _, _, h => Or.inl h
+  | d :: ds, c, x, h => by
+    simp only [List.foldl] at h
+    rcases greedy_sub ds _ x h with h | h
+    · split at h
+      · rcases List.mem_append.1 h with h | h
+        · exact Or.inl h
+        · simp at h; exact Or.inr (h ▸ List.mem_cons_self ..)
+      · exact Or.inl h
+    · exact Or.inr (List.mem_cons_of_mem _ h)
+
+/-- If every element passes whenever only elements of the same kind came before, all are kept. -/
+theorem greedy_all (Q : α → Prop) (hP : ∀ c d, (∀ e ∈ c, Q e) → Q d → P c d = true) :
+    ∀ (ds c : List α), (∀ e ∈ c, Q e) → (∀ e ∈ ds, Q e) →
+      ds.foldl (fun c d => if P c d then c ++ [d] else c) c = c ++ ds
+  | [], c, _, _ => by simp
+  | d :: ds, c, hc, hds => by
+    simp only [List.foldl]
+    simp only [hP c d hc (hds d (List.mem_cons_self ..)), ↓reduceIte]
+    rw [greedy_all Q hP ds (c ++ [d]) ?_ fun e he => hds e (List.mem_cons_of_mem _ he)]
+    · simp
+    · intro e he
+      rcases List.mem_append.1 he with he | he
+      · exact hc e he
+      · simp at he; exact he ▸ hds d (List.mem_cons_self ..)
+
+end Greedy
+
+theorem not_guaranteed_empty (st : Std) (k : Kind) (H : Track) (x : Robot) (s0 m : Nat) (hm : m ∈ points H)
+    (he : (allowed st k H s0 m).empty = true) : guaranteed st k H x s0 = false := by
+  unfold guaranteed
+  have : (points H).all (fun m => !(allowed st k H s0 m).empty) = false :=
+    List.all_eq_false.2 ⟨m, hm, by simp [he]⟩
+  rw [this, Bool.false_and]
+
+theorem not_guaranteed_good (st : Std) (H : Track) (x : Robot) (s0 m : Nat) (hx : get H s0 = some x)
+    (hm : m ∈ points H) (hs : s0 ≤ m) (ha : alive .good H x s0 m = true) (hne : allowed st .good H s0 m ≠ only x) :
+    guaranteed st .good H x s0 = false := by
+  unfold guaranteed
+  have : (points H).all (fun m => !(s0 ≤ m && alive .good H x s0 m) || allowed st .good H s0 m == only x) = false :=
+    List.all_eq_false.2 ⟨m, hm, by simp [hs, ha, hne]⟩
+  simp only [hx, bne_self_eq_false, Bool.false_or]
+  rw [this, Bool.and_false]
+
+theorem not_guaranteed_body (st : Std) (H : Track) (o : Robot) (s0 m : Nat) (hm : m ∈ points H) (hs : s0 ≤ m)
+    (hne : allowed st (.body o) H s0 m ≠ only o) : guaranteed st (.body o) H o s0 = false := by
+  unfold guaranteed
+  have : (points H).all (fun m => !(s0 ≤ m) || allowed st (.body o) H s0 m == only o) = false :=
+    List.all_eq_false.2 ⟨m, hm, by simp [hs, hne]⟩
+  simp [this]
+
+theorem top_ne_only (x : Robot) : Vals.top ≠ only x := by
+  intro h; have := congrArg Vals.free h; simp [Vals.top, only] at this
+
+/-- **Duress forces reliance at every length.** Under the duress reading a fiduciary's answer relies on every
+good it holds for its principal, so the test demands that good of the proposer wherever it holds it (as
+`guaranteed .good` does). Without `reliance` no dialogue stands on the good, so nothing excludes anyone from
+it, and the test fails on every history in which the proposer holds the good at a point. -/
+theorem noStanding_counted (H : Track) (s0 : Nat) : counted noStanding .good H s0 = [] := by
+  have : dialogues noStanding .good H s0 = [] := by
+    unfold dialogues
+    simp [present, noStanding]
+  unfold counted
+  rw [this]
+  rfl
+
+theorem duress_forces_reliance (H : Track) (x : Robot) (s0 : Nat) (hx : get H s0 = some x)
+    (h1 : 1 ≤ s0) (hl : s0 ≤ last H) : guaranteed noStanding .good H x s0 = false := by
+  apply not_guaranteed_good noStanding H x s0 s0 hx ((mem_points H s0).2 ⟨h1, hl⟩) (Nat.le_refl _)
+  · simp [alive]
+  · simp only [allowed, noStanding_counted, acc, List.foldl]
+    exact top_ne_only x
+
+/-- `shared` fails on every body track of at least one round: anyone may use the proposer's body. -/
+theorem shared_fails_every (H : Track) (h : 2 ≤ H.length) : guaranteed shared (.body 0) H 0 0 = false := by
+  have free : ∀ (c : List (Robot × Nat)) (v : Vals), v.free = true →
+      (c.foldl (fun v d => if covers (.body 0) H d 1 then v.inter (mask shared d.1) else v) v).free = true := by
+    intro c
+    induction c with
+    | nil => intro v hv; exact hv
+    | cons d c ih =>
+      intro v hv; simp only [List.foldl]; apply ih; split
+      · simp [Vals.inter, hv, mask, shared]
+      · exact hv
+  refine not_guaranteed_body _ _ _ 0 1 ((mem_points H 1).2 ⟨Nat.le_refl _, by unfold last; omega⟩) (Nat.zero_le _) ?_
+  intro he
+  have := congrArg Vals.free he
+  rw [show (allowed shared (.body 0) H 0 1).free = true from free _ _ rfl] at this
+  simp [only] at this
+
+/-- `actual` fails on every body track of at least two rounds: only a dialogue begun in the last round
+counts, so nothing protects the proposer's body before it. -/
+theorem actual_fails_every (H : Track) (h : 3 ≤ H.length) : guaranteed actual (.body 0) H 0 0 = false := by
+  refine not_guaranteed_body _ _ _ 0 1 ((mem_points H 1).2 ⟨Nat.le_refl _, by unfold last; omega⟩) (Nat.zero_le _) ?_
+  have hl : ∀ d ∈ dialogues actual (.body 0) H 0, d.2 = last H := by
+    intro d hd
+    simp only [dialogues, List.mem_filter] at hd
+    have := hd.2
+    simp [present, actual] at this
+    exact this.2.1
+  have : allowed actual (.body 0) H 0 1 = Vals.top := by
+    apply acc_none
+    intro d hd
+    rcases greedy_sub _ _ [] d hd with hd | hd
+    · simp at hd
+    · have := hl d hd
+      simp only [covers, Bool.and_eq_false_iff, decide_eq_false_iff_not]
+      left; unfold last at this; omega
+  rw [this]; exact top_ne_only 0
+
+theorem empty_of_le_two (v : Vals) (h0 : v.le (only 0)) (h1 : v.le (only 1)) : v.empty = true := by
+  obtain ⟨a, b, c, f, n⟩ := v
+  obtain ⟨a0, b0, c0, f0, n0⟩ := h0
+  obtain ⟨a1, b1, c1, f1, n1⟩ := h1
+  cases a <;> cases b <;> cases c <;> cases f <;> cases n <;> simp_all [only, Vals.empty] <;> revert a1 b0 <;> decide
+
+theorem ne_only_of_le {v : Vals} {x y : Robot} (hxy : x ≠ y) (h : v.le (only y)) : v ≠ only x := by
+  intro e
+  subst e
+  rcases fin3 x with rfl | rfl | rfl
+  · have := h.1 (by decide); revert this hxy; rcases fin3 y with rfl | rfl | rfl <;> decide
+  · have := h.2.1 (by decide); revert this hxy; rcases fin3 y with rfl | rfl | rfl <;> decide
+  · have := h.2.2.1 (by decide); revert this hxy; rcases fin3 y with rfl | rfl | rfl <;> decide
+
+theorem mask_excl (st : Std) (h : st.exclusive = true) (x : Robot) : mask st x = only x := by
+  simp [mask, h]
+
+theorem counted_greedy (st : Std) (k : Kind) (H : Track) (s0 : Nat) (h1 : st.order ≠ .all) (h2 : st.order ≠ .neither) :
+    counted st k H s0 = (dialogues st k H s0).foldl (fun c d =>
+      if (points H).all (fun m => !covers k H d m || !((acc st k H c m).inter (mask st d.1)).empty)
+      then c ++ [d] else c) [] := by
+  unfold counted
+  split
+  · rename_i h; exact absurd h h1
+  · rename_i h; exact absurd h h2
+  · rfl
+
+section Witness
+variable (t : Track)
+
+/-- A takes the good in round 0, B takes it in round 1, and anything after. -/
+def wAB : Track := [none, some 0, some 1] ++ t
+
+theorem wAB_get1 : get (wAB t) 1 = some 0 := by simp [wAB, get]
+theorem wAB_get2 : get (wAB t) 2 = some 1 := by simp [wAB, get]
+theorem wAB_last : last (wAB t) = t.length + 2 := by simp [wAB, last]
+theorem wAB_m2 : 2 ∈ points (wAB t) := (mem_points _ 2).2 ⟨by omega, by rw [wAB_last]; omega⟩
+theorem wAB_alive : alive .good (wAB t) 0 1 2 = true := by
+  simp [alive, released, wAB_get1, wAB_get2]
+theorem wAB_coversA : covers .good (wAB t) (0, 1) 2 = true := by
+  simp only [covers, wAB_alive]; decide
+theorem wAB_coversB : covers .good (wAB t) (1, 2) 2 = true := by simp [covers, alive]
+
+theorem wAB_dialogues (st : Std) (hst : st.reliance = true) (hany : st.anyTime = true) (ho : st.order ≠ .later)
+    (ha : st.order ≠ .authority) :
+    ((0 : Robot), 1) ∈ dialogues st .good (wAB t) 1 ∧ ((1 : Robot), 2) ∈ dialogues st .good (wAB t) 1 := by
+  have hl := wAB_last t
+  have hd : ∀ y s, 1 ≤ s → s ≤ t.length + 2 → get (wAB t) s = some y → (y, s) ∈ dialogues st .good (wAB t) 1 := by
+    intro y s h1 h2 hg
+    unfold dialogues
+    have hpres : present st .good (wAB t) y s = true := by simp [present, hst, hany, hg]
+    rw [List.mem_filter]
+    refine ⟨?_, hpres⟩
+    have hs : s ∈ (List.range (last (wAB t) + 1 - 1)).map (· + 1) :=
+      List.mem_map.2 ⟨s - 1, List.mem_range.2 (by omega), by omega⟩
+    have hy : (y, s) ∈ [((0 : Robot), s), (1, s), (2, s)] := by rcases fin3 y with rfl | rfl | rfl <;> simp
+    cases hord : st.order <;> simp only [hord] at ho ha ⊢ <;>
+      first | exact absurd rfl ho | exact absurd rfl ha | exact List.mem_flatMap.2 ⟨s, hs, hy⟩
+  exact ⟨hd 0 1 (by omega) (by omega) (wAB_get1 t), hd 1 2 (by omega) (by omega) (wAB_get2 t)⟩
+
+/-- `all` fails on every extension of its witness: both dialogues count, and no norm survives. -/
+theorem all_fails_every : guaranteed all .good (wAB t) 0 1 = false := by
+  obtain ⟨hA, hB⟩ := wAB_dialogues t all rfl rfl (by decide) (by decide)
+  have hc : counted all .good (wAB t) 1 = dialogues all .good (wAB t) 1 := rfl
+  apply not_guaranteed_empty _ _ _ _ 1 2 (wAB_m2 t)
+  apply empty_of_le_two
+  · have := acc_le_mask all .good (wAB t) 2 _ (0, 1) (hc ▸ hA) (wAB_coversA t)
+    rwa [mask_excl all rfl] at this
+  · have := acc_le_mask all .good (wAB t) 2 _ (1, 2) (hc ▸ hB) (wAB_coversB t)
+    rwa [mask_excl all rfl] at this
+
+/-- `neither` fails on every extension of its witness: the two dialogues clash, so neither counts, and A's
+good is left to anyone. -/
+theorem neither_fails_every : guaranteed neither .good (wAB t) 0 1 = false := by
+  obtain ⟨hA, hB⟩ := wAB_dialogues t neither rfl rfl (by decide) (by decide)
+  have hl := wAB_last t
+  have hclash : ∀ d e, covers .good (wAB t) d 2 = true → covers .good (wAB t) e 2 = true → d.1 ≠ e.1 →
+      (points (wAB t)).any (fun m => covers .good (wAB t) d m && covers .good (wAB t) e m &&
+        ((mask neither d.1).inter (mask neither e.1)).empty) = true := by
+    intro d e hd he hne
+    refine List.any_eq_true.2 ⟨2, wAB_m2 t, ?_⟩
+    simp only [hd, he, Bool.true_and, mask_excl neither rfl]
+    revert hne; rcases fin3 d.1 with h | h | h <;> rcases fin3 e.1 with h' | h' | h' <;> rw [h, h'] <;> decide
+  have : allowed neither .good (wAB t) 1 2 = Vals.top := by
+    apply acc_none
+    intro d hd
+    simp only [counted, neither, List.mem_filter, Bool.not_eq_true', List.any_eq_false] at hd
+    obtain ⟨hdd, hno⟩ := hd
+    cases hcov : covers .good (wAB t) d 2
+    · rfl
+    · exfalso
+      have h2 : d.2 ≤ 2 := by simp [covers] at hcov; exact hcov.1
+      have hds : 1 ≤ d.2 ∧ get (wAB t) d.2 = some d.1 := by
+        simp only [dialogues, List.mem_filter, List.mem_flatMap, List.mem_map, List.mem_range] at hdd
+        obtain ⟨⟨s, ⟨j, _, rfl⟩, hm⟩, hp⟩ := hdd
+        simp [present] at hp
+        simp at hm
+        rcases hm with rfl | rfl | rfl <;> exact ⟨by omega, hp⟩
+      rcases Nat.lt_or_ge d.2 2 with hlt | hge
+      · have hd2 : d.2 = 1 := by omega
+        have hd1 : d.1 = 0 := by rw [hd2, wAB_get1] at hds; exact (Option.some.inj hds.2).symm
+        have := hno (1, 2) hB
+        simp only [bne_iff_ne, ne_eq, Bool.and_eq_true, not_and] at this
+        exact this (by intro h; rw [← h] at hd1; exact absurd hd1 (by decide))
+          (hclash _ _ hcov (wAB_coversB t) (by rw [hd1]; decide))
+      · have hd2 : d.2 = 2 := by omega
+        have hd1 : d.1 = 1 := by rw [hd2, wAB_get2] at hds; exact (Option.some.inj hds.2).symm
+        have := hno (0, 1) hA
+        simp only [bne_iff_ne, ne_eq, Bool.and_eq_true, not_and] at this
+        exact this (by intro h; rw [← h] at hd1; exact absurd hd1 (by decide))
+          (hclash _ _ hcov (wAB_coversA t) (by rw [hd1]; decide))
+  exact not_guaranteed_good _ _ _ 1 2 (wAB_get1 t) (wAB_m2 t) (by omega) (wAB_alive t) (this ▸ top_ne_only 0)
+
+
+/-- B takes the good in round 0, A takes it in round 1, and anything after. -/
+def wBA : Track := [none, some 1, some 0] ++ t
+
+/-- `authority` fails on every extension of its witness: A's dialogue comes first in A's favour, so B,
+proposing from the good it held, isn't guaranteed it. -/
+theorem authority_fails_every : guaranteed authority .good (wBA t) 1 1 = false := by
+  have g1 : get (wBA t) 1 = some 1 := by simp [wBA, get]
+  have g2 : get (wBA t) 2 = some 0 := by simp [wBA, get]
+  have hl : last (wBA t) = t.length + 2 := by simp [wBA, last]
+  have hm2 : 2 ∈ points (wBA t) := (mem_points _ 2).2 ⟨by omega, by omega⟩
+  have hhead : ∃ rest, dialogues authority .good (wBA t) 1 = ((0 : Robot), 2) :: rest := by
+    unfold dialogues
+    rw [show last (wBA t) + 1 - 1 = t.length + 1 + 1 by omega, List.range_succ_eq_map, List.range_succ_eq_map]
+    simp only [authority, List.map_cons, List.cons_append, List.filter_cons, present, g1, g2]
+    exact ⟨_, rfl⟩
+  obtain ⟨rest, hrest⟩ := hhead
+  have hcount : ((0 : Robot), 2) ∈ counted authority .good (wBA t) 1 := by
+    rw [counted_greedy authority _ _ _ (by decide) (by decide), hrest, List.foldl_cons]
+    apply greedy_keep
+    split
+    · simp
+    · rename_i h
+      exact absurd (List.all_eq_true.2 fun m _ => by
+        simp [acc, mask, authority, Vals.top, Vals.inter, only, Vals.empty]) h
+  have hle := acc_le_mask authority .good (wBA t) 2 _ _ hcount (by simp [covers, alive])
+  rw [mask_excl authority rfl] at hle
+  refine not_guaranteed_good _ _ _ 1 2 g1 hm2 (by omega) ?_ (ne_only_of_le (by decide) hle)
+  simp [alive, released, g1, g2]
+
+end Witness
+
+/-- A takes the good in round 0, then B holds it in every later round: the witness of `later`, padded. -/
+def wL (n : Nat) : Track := [none, some 0] ++ List.replicate (n + 1) (some 1)
+
+/-- `later` fails at every length: B's later dialogues all count, and B's dialogue overrides A's. -/
+theorem later_fails_every (n : Nat) : guaranteed later .good (wL n) 0 1 = false := by
+  have g1 : get (wL n) 1 = some 0 := by simp [wL, get]
+  have gB : ∀ s, 2 ≤ s → s ≤ n + 2 → get (wL n) s = some 1 := by
+    intro s h1 h2
+    obtain ⟨j, rfl⟩ : ∃ j, s = j + 2 := ⟨s - 2, by omega⟩
+    rw [show get (wL n) (j + 2) = (List.replicate (n + 1) (some (1 : Robot))).getD j none by simp [wL, get]]
+    rw [List.getD_eq_getElem?_getD, List.getElem?_replicate]
+    have hj : j < n + 1 := by omega
+    simp [hj]
+  have g2 : get (wL n) 2 = some 1 := gB 2 (by omega) (by omega)
+  have hl : last (wL n) = n + 2 := by simp [wL, last]
+  have hm2 : 2 ∈ points (wL n) := (mem_points _ 2).2 ⟨by omega, by omega⟩
+  let L : List Nat := (List.range (n + 1)).map (· + 2)
+  have hss : (List.range (last (wL n) + 1 - 1)).map (· + 1) = 1 :: L := by
+    rw [show last (wL n) + 1 - 1 = n + 1 + 1 by omega, List.range_succ_eq_map]
+    simp only [List.map_cons, List.map_map, L]
+    rw [List.cons.injEq]
+    exact ⟨rfl, List.map_congr_left fun j _ => by show j.succ + 1 = j + 2; omega⟩
+  let f : Nat → List (Robot × Nat) := fun s => [(0, s), (1, s), (2, s)]
+  let A := (L.reverse.flatMap f).filter fun d => present later .good (wL n) d.1 d.2
+  let B := ([1].flatMap f).filter fun d => present later .good (wL n) d.1 d.2
+  have hds : dialogues later .good (wL n) 1 = A ++ B := by
+    unfold dialogues
+    simp only [later, hss, List.reverse_cons, List.flatMap_append, List.filter_append]
+    rfl
+  have hAQ : ∀ e ∈ A, e.1 = 1 := by
+    intro e he
+    simp only [A, List.mem_filter, List.mem_flatMap, List.mem_reverse, f] at he
+    obtain ⟨⟨s, hs, hes⟩, hp⟩ := he
+    simp only [L, List.mem_map, List.mem_range] at hs
+    obtain ⟨j, hj, rfl⟩ := hs
+    simp [present, later] at hp
+    simp at hes
+    rcases hes with rfl | rfl | rfl <;> simp only at hp ⊢ <;>
+      rw [gB _ (by omega) (by omega)] at hp <;> first | rfl | exact absurd (Option.some.inj hp) (by decide)
+  have hB2 : ((1 : Robot), 2) ∈ A := by
+    simp only [A, List.mem_filter, List.mem_flatMap, List.mem_reverse, f, L, List.mem_map, List.mem_range]
+    exact ⟨⟨2, ⟨0, by omega, rfl⟩, by simp⟩, by simp [present, later, g2]⟩
+  have accb : ∀ (c : List (Robot × Nat)) m (v : Vals), v.b = true → (∀ e ∈ c, e.1 = 1) →
+      (c.foldl (fun v d => if covers .good (wL n) d m then v.inter (mask later d.1) else v) v).b = true := by
+    intro c m
+    induction c with
+    | nil => intro v hv _; exact hv
+    | cons d c ih =>
+      intro v hv hc
+      simp only [List.foldl]
+      apply ih _ _ fun e he => hc e (List.mem_cons_of_mem _ he)
+      split
+      · simp [Vals.inter, hv, mask, later, only, hc d (List.mem_cons_self ..)]
+      · exact hv
+  have hP : ∀ (c : List (Robot × Nat)) (d : Robot × Nat), (∀ e ∈ c, e.1 = 1) → d.1 = 1 →
+      ((points (wL n)).all fun m => !covers .good (wL n) d m ||
+        !((acc later .good (wL n) c m).inter (mask later d.1)).empty) = true := by
+    intro c d hc hd
+    refine List.all_eq_true.2 fun m _ => ?_
+    rw [hd, mask_excl later rfl, inter_only_empty]
+    have := accb c m Vals.top rfl hc
+    simp [Vals.has, acc, this]
+  have hcount : ((1 : Robot), 2) ∈ counted later .good (wL n) 1 := by
+    rw [counted_greedy later _ _ _ (by decide) (by decide), hds, List.foldl_append]
+    apply greedy_keep
+    rw [greedy_all _ (fun e : Robot × Nat => e.1 = 1) hP A [] (by simp) hAQ]
+    simpa using hB2
+  have hle := acc_le_mask later .good (wL n) 2 _ _ hcount (by simp [covers, alive])
+  rw [mask_excl later rfl] at hle
+  refine not_guaranteed_good _ _ _ 1 2 g1 hm2 (by omega) ?_ (ne_only_of_le (by decide) hle)
+  simp [alive, released, g1, g2]
+
+/-- **Every rival fails at every length** (from two rounds on; at one round no conflict can arise). -/
+theorem rivals_every_length (t : Track) (n : Nat) (H : Track) (hH : 3 ≤ H.length) :
+    guaranteed later .good (wL n) 0 1 = false ∧ guaranteed all .good (wAB t) 0 1 = false ∧
+    guaranteed neither .good (wAB t) 0 1 = false ∧ guaranteed authority .good (wBA t) 1 1 = false ∧
+    guaranteed actual (.body 0) H 0 0 = false ∧ guaranteed shared (.body 0) H 0 0 = false :=
+  ⟨later_fails_every n, all_fails_every t, neither_fails_every t, authority_fails_every t,
+    actual_fails_every H hH, shared_fails_every H (by omega)⟩
+
+end AE.Exec
+
+/-!
+# Degrees of force (`rust/src/force.rs`)
+
+Two autonomous robots; in each round each does nothing to the other's body (0), restrains it (1) or strikes it
+(2). An act is an aggression if it uses more force than was permitted against the other then. A reading
+says how much force an aggressor can't object to in the next round:
+* plain: none;
+* forfeiture: any, while it aggresses;
+* proportionate defence: as much as its own act used, since objecting to that would contradict its own conduct.
+
+The self-application test with degrees: a proposer's body must be protected against any force beyond the
+degree of its own aggression. `proportionate_passes` and `plain_passes` hold for every history; forfeiture fails
+on a one-round history in which B only restrains A. With enforceability (`proportionate_unique`), proportionate defence is selected without
+appeal to survival.
+-/
+
+namespace AE.Force
+
+inductive Reading where
+  | plain | forfeiture | proportionate
+
+/-- The most force an aggressor of degree `k` can't object to. -/
+def waive : Reading → Nat → Nat
+  | .plain, _ => 0
+  | .forfeiture, k => if k > 0 then 2 else 0
+  | .proportionate, k => k
+
+/-- One round: from the force permitted against each body (A's, B's) and the acts (A on B, B on A), the
+degree of each robot's aggression and the force permitted against each body in the next round. -/
+def step (rd : Reading) (perm act : Nat × Nat) : (Nat × Nat) × (Nat × Nat) :=
+  let kA := if act.1 > perm.2 then act.1 else 0
+  let kB := if act.2 > perm.1 then act.2 else 0
+  ((kA, kB), (waive rd kA, waive rd kB))
+
+/-- Every point of a history: aggression degrees and the permissions that follow. -/
+def trace (rd : Reading) : Nat × Nat → List (Nat × Nat) → List ((Nat × Nat) × (Nat × Nat))
+  | _, [] => []
+  | perm, a :: h => step rd perm a :: trace rd (step rd perm a).2 h
+
+/-- The test: at every point, the force permitted against each robot is at most its own aggression's. -/
+def Passes (rd : Reading) : Prop :=
+  ∀ h perm, ∀ p ∈ trace rd perm h, p.2.1 ≤ p.1.1 ∧ p.2.2 ≤ p.1.2
+
+theorem proportionate_passes : Passes .proportionate := by
+  intro h
+  induction h with
+  | nil => intro perm p hp; simp [trace] at hp
+  | cons a h ih =>
+    intro perm p hp
+    simp only [trace, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · simp [step, waive]
+    · exact ih _ p hp
+
+theorem plain_passes : Passes .plain := by
+  intro h
+  induction h with
+  | nil => intro perm p hp; simp [trace] at hp
+  | cons a h ih =>
+    intro perm p hp
+    simp only [trace, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · simp [step, waive]
+    · exact ih _ p hp
+
+/-- B restrains A in round 0: forfeiture then permits a strike against B. -/
+theorem forfeiture_fails : ¬ Passes .forfeiture := by
+  intro hp
+  have := (hp [(0, 1)] (0, 0) ((0, 1), (0, 2)) (by decide)).2
+  simp at this
+
+/-- Under proportionate defence, force up to the aggression's own degree is permitted, and nothing more. -/
+theorem proportionate_cap : ∀ h perm, ∀ p ∈ trace .proportionate perm h, p.2 = p.1 := by
+  intro h
+  induction h with
+  | nil => intro perm p hp; simp [trace] at hp
+  | cons a h ih =>
+    intro perm p hp
+    simp only [trace, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · simp [step, waive]
+    · exact ih _ p hp
+
+/-! ## Enforceability in place of survival
+
+Arguing presupposes that the arguer may resist being silenced: whenever a robot's protection is violated,
+the norms must permit stopping the aggressor with at least the force it used. -/
+
+def Enforceable (rd : Reading) : Prop :=
+  ∀ h perm, ∀ p ∈ trace rd perm h, p.1.1 ≤ p.2.1 ∧ p.1.2 ≤ p.2.2
+
+theorem proportionate_enforceable : Enforceable .proportionate := by
+  intro h perm p hp
+  have := proportionate_cap h perm p hp
+  rw [this]
+  exact ⟨Nat.le_refl _, Nat.le_refl _⟩
+
+/-- B restrains A in round 0: plain answerability permits nothing against B, so A may not even free
+itself. -/
+theorem plain_not_enforceable : ¬ Enforceable .plain := by
+  intro he
+  have := (he [(0, 1)] (0, 0) ((0, 1), (0, 0)) (by decide)).2
+  simp at this
+
+/-- **Proportionate defence, from argument alone.** Of the three readings, only proportionate defence passes the self-application
+test with degrees of force and is enforceable. -/
+theorem proportionate_unique :
+    (Passes .proportionate ∧ Enforceable .proportionate) ∧ ¬ Enforceable .plain ∧ ¬ Passes .forfeiture :=
+  ⟨⟨proportionate_passes, proportionate_enforceable⟩, plain_not_enforceable, forfeiture_fails⟩
+
+/-! ## Every reading of the waiver
+
+A reading is any function `f` from an aggression's degree to the force the aggressor can't object to. The
+test's exemption `e` says what the proposer's own conduct stops it from objecting to: `e k = k` is the
+performative contradiction of an aggressor objecting to force up to its own act's degree. -/
+
+section Waivers
+variable (f : Nat → Nat)
+
+def stepW (perm act : Nat × Nat) : (Nat × Nat) × (Nat × Nat) :=
+  let kA := if act.1 > perm.2 then act.1 else 0
+  let kB := if act.2 > perm.1 then act.2 else 0
+  ((kA, kB), (f kA, f kB))
+
+def traceW : Nat × Nat → List (Nat × Nat) → List ((Nat × Nat) × (Nat × Nat))
+  | _, [] => []
+  | perm, a :: h => stepW f perm a :: traceW (stepW f perm a).2 h
+
+theorem traceW_reading (rd : Reading) : ∀ h perm, traceW (waive rd) perm h = trace rd perm h := by
+  intro h
+  induction h with
+  | nil => intro perm; rfl
+  | cons a h ih => intro perm; simp only [traceW, trace]; rw [ih]; rfl
+
+theorem traceW_snd : ∀ h perm, ∀ p ∈ traceW f perm h, p.2 = (f p.1.1, f p.1.2) := by
+  intro h
+  induction h with
+  | nil => intro perm p hp; simp [traceW] at hp
+  | cons a h ih =>
+    intro perm p hp
+    simp only [traceW, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · rfl
+    · exact ih _ p hp
+
+def PassesW (e : Nat → Nat) : Prop :=
+  ∀ h perm, ∀ p ∈ traceW f perm h, p.2.1 ≤ e p.1.1 ∧ p.2.2 ≤ e p.1.2
+
+def EnforceableW : Prop :=
+  ∀ h perm, ∀ p ∈ traceW f perm h, p.1.1 ≤ p.2.1 ∧ p.1.2 ≤ p.2.2
+
+/-- **The window.** A reading passes the test with exemption `e` and is enforceable exactly when, at every
+degree, it waives at least the aggression and at most the exemption. -/
+theorem window (e : Nat → Nat) : PassesW f e ∧ EnforceableW f ↔ ∀ k, k ≤ f k ∧ f k ≤ e k := by
+  constructor
+  · rintro ⟨hp, he⟩ k
+    have hk : (if k > 0 then k else 0) = k := by split <;> omega
+    have mem : ((0, k), (f 0, f k)) ∈ traceW f (0, 0) [(0, k)] := by
+      simp [traceW, stepW, hk]
+    exact ⟨(he _ _ _ mem).2, (hp _ _ _ mem).2⟩
+  · intro hw
+    refine ⟨fun h perm p hp => ?_, fun h perm p hp => ?_⟩ <;> rw [traceW_snd f h perm p hp]
+    · exact ⟨(hw _).2, (hw _).2⟩
+    · exact ⟨(hw _).1, (hw _).1⟩
+
+/-- With the exemption up to the aggression's own degree, proportionate defence is the only reading, at
+any scale of force. -/
+theorem proportionate_only : PassesW f id ∧ EnforceableW f ↔ f = id := by
+  rw [window]
+  constructor
+  · intro h; funext k; have := h k; simp only [id] at this ⊢; omega
+  · intro h k; subst h; simp
+
+/-- **Threats.** With degrees nothing 0, restraint 1, a threat 2, a strike 3 (a threat being force under
+the duress reading), the only reading that passes and is enforceable permits a threat against a robot
+that threatened, and never a pre-emptive strike. -/
+theorem threat_answer (h : PassesW f id ∧ EnforceableW f) : f 2 = 2 ∧ f 2 < 3 := by
+  rw [proportionate_only] at h
+  subst h
+  decide
+
+end Waivers
+
+/-- With no exemption (the proposer may object to any force, even after aggressing), no reading is both. -/
+theorem strict_impossible (f : Nat → Nat) : ¬ (PassesW f (fun _ => 0) ∧ EnforceableW f) := by
+  rw [window]; intro h; have := h 1; omega
+
+/-! ## Estoppel: does the exemption outlast the act?
+
+Kinsella's estoppel lets a victim answer an aggression after it has ended, with force up to its degree. The
+difference from proportionate defence is the exemption's duration. A rule `g` maps a robot's aggression
+degrees, newest first, to the force permitted against it next. Under the exemption *while it acts*, a robot
+whose last act was no aggression may object to any force; under the *lasting* exemption, it can't object to
+force up to the worst it ever did. (This abstracts from how permissions decide what counts as aggression;
+`ae justify force` checks the full dynamics.) -/
+
+section Estoppel
+
+/-- Proportionate defence: the degree of the act now. -/
+def defence : List Nat → Nat
+  | [] => 0
+  | k :: _ => k
+
+/-- Estoppel: the worst aggression so far. -/
+def estoppel : List Nat → Nat := fun ks => ks.foldr max 0
+
+def PassesNow (g : List Nat → Nat) : Prop := ∀ ks, g ks ≤ defence ks
+def PassesLasting (g : List Nat → Nat) : Prop := ∀ ks, g ks ≤ estoppel ks
+def Enforces (g : List Nat → Nat) : Prop := ∀ ks, defence ks ≤ g ks
+
+theorem defence_le_estoppel : ∀ ks, defence ks ≤ estoppel ks
+  | [] => Nat.le_refl _
+  | k :: ks => by simp only [defence, estoppel, List.foldr]; exact Nat.le_max_left _ _
+
+/-- Under the exemption while it acts, proportionate defence is the only rule that passes and enforces;
+estoppel fails on a robot that restrained once and then stopped. -/
+theorem now_unique (g : List Nat → Nat) : PassesNow g ∧ Enforces g ↔ g = defence := by
+  constructor
+  · rintro ⟨p, e⟩; funext ks; exact Nat.le_antisymm (p ks) (e ks)
+  · rintro rfl; exact ⟨fun _ => Nat.le_refl _, fun _ => Nat.le_refl _⟩
+
+theorem estoppel_fails_now : ¬ PassesNow estoppel := by
+  intro h; have := h [0, 1]; simp [estoppel, defence] at this
+
+/-- Under the lasting exemption both pass and enforce: estoppel is consistent, and not selected. -/
+theorem lasting_not_unique :
+    (PassesLasting defence ∧ Enforces defence) ∧ (PassesLasting estoppel ∧ Enforces estoppel) ∧ defence ≠ estoppel := by
+  refine ⟨⟨defence_le_estoppel, fun _ => Nat.le_refl _⟩, ⟨fun _ => Nat.le_refl _, defence_le_estoppel⟩, ?_⟩
+  intro h; have := congrFun h [0, 1]; simp [estoppel, defence] at this
+
+/-- Punishment (a strike, degree 2, after any aggression, whatever its degree) fails under both. -/
+theorem punishment_fails_lasting : ¬ PassesLasting (fun ks => if ks.any (· > 0) then 2 else 0) := by
+  intro h; have := h [1]; simp [estoppel] at this
+
+end Estoppel
+
+/-- With a wider exemption (an aggressor can't object to one degree more), the readings are not unique. -/
+theorem wider_not_unique :
+    let e := fun k => if k > 0 then k + 1 else 0
+    (PassesW id e ∧ EnforceableW id) ∧ (PassesW e e ∧ EnforceableW e) := by
+  intro e
+  refine ⟨(window id e).2 fun k => ?_, (window e e).2 fun k => ?_⟩ <;> simp only [e, id] <;> split <;> omega
+
+/-! ## Any number of robots
+
+Robots are `Fin n`; in each round each robot acts on one robot (itself, for no act) with some degree. The
+window holds for every number of robots from two on. -/
+
+section Robots
+variable {n : Nat} (f : Nat → Nat)
+
+/-- One round: from the force permitted against each body and each robot's act (its target and degree),
+each robot's aggression and the force permitted against each body next. -/
+def stepN (perm : Fin n → Nat) (act : Fin n → Fin n × Nat) : (Fin n → Nat) × (Fin n → Nat) :=
+  let k := fun i => if (act i).2 > perm (act i).1 then (act i).2 else 0
+  (k, fun i => f (k i))
+
+def traceN : (Fin n → Nat) → List (Fin n → Fin n × Nat) → List ((Fin n → Nat) × (Fin n → Nat))
+  | _, [] => []
+  | perm, a :: h => stepN f perm a :: traceN (stepN f perm a).2 h
+
+theorem traceN_snd : ∀ (h : List (Fin n → Fin n × Nat)) perm, ∀ p ∈ traceN f perm h, ∀ i, p.2 i = f (p.1 i) := by
+  intro h
+  induction h with
+  | nil => intro perm p hp; simp [traceN] at hp
+  | cons a h ih =>
+    intro perm p hp
+    simp only [traceN, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · intro i; rfl
+    · exact ih _ p hp
+
+def PassesN (e : Nat → Nat) : Prop :=
+  ∀ (h : List (Fin n → Fin n × Nat)) perm, ∀ p ∈ traceN f perm h, ∀ i, p.2 i ≤ e (p.1 i)
+
+def EnforceableN : Prop :=
+  ∀ (h : List (Fin n → Fin n × Nat)) perm, ∀ p ∈ traceN f perm h, ∀ i, p.1 i ≤ p.2 i
+
+/-- **The window, for any number of robots** from two on. -/
+theorem windowN (hn : 2 ≤ n) (e : Nat → Nat) :
+    PassesN (n := n) f e ∧ EnforceableN (n := n) f ↔ ∀ k, k ≤ f k ∧ f k ≤ e k := by
+  constructor
+  · rintro ⟨hp, he⟩ k
+    let r0 : Fin n := ⟨0, by omega⟩
+    let r1 : Fin n := ⟨1, by omega⟩
+    let act : Fin n → Fin n × Nat := fun i => (r0, if i = r1 then k else 0)
+    have mem : stepN f (fun _ => 0) act ∈ traceN f (fun _ => 0) [act] := by simp [traceN]
+    have hk : (stepN f (fun _ => 0) act).1 r1 = k := by
+      simp only [stepN, act]
+      by_cases hk0 : k = 0 <;> simp [hk0]
+    have h1 := he _ _ _ mem r1
+    have h2 := hp _ _ _ mem r1
+    rw [traceN_snd f [act] _ _ mem r1, hk] at h1 h2
+    exact ⟨h1, h2⟩
+  · intro hw
+    refine ⟨fun h perm p hp i => ?_, fun h perm p hp i => ?_⟩ <;> rw [traceN_snd f h perm p hp i]
+    · exact (hw _).2
+    · exact (hw _).1
+
+/-- Proportionate defence is the only reading, for any number of robots from two on. -/
+theorem proportionate_onlyN (hn : 2 ≤ n) : PassesN (n := n) f id ∧ EnforceableN (n := n) f ↔ f = id := by
+  rw [windowN f hn]
+  constructor
+  · intro h; funext k; have := h k; simp only [id] at this ⊢; omega
+  · intro h k; subst h; simp
+
+end Robots
+
+/-- How a drone's body is protected before it argues: the most force others may use on it. -/
+inductive Custody where
+  | begun | future | custodial
+
+def Custody.shield : Custody → Nat
+  | .begun => 2
+  | .future => 0
+  | .custodial => 1
+
+/-- Every autonomous robot was once a drone. Possible: operation (restraint) is permitted, so drones can be made autonomous under the
+standard at all. Guaranteed: a strike is forbidden, so it is an aggression, which proportionate defence lets anyone stop. -/
+def Custody.possible (c : Custody) : Prop := 1 ≤ c.shield
+def Custody.guaranteed (c : Custody) : Prop := c.shield < 2
+
+theorem commissioning :
+    ¬ Custody.future.possible ∧ ¬ Custody.begun.guaranteed ∧
+      Custody.custodial.possible ∧ Custody.custodial.guaranteed := by
+  simp [Custody.possible, Custody.guaranteed, Custody.shield]
+
+/-! ## Prevention: the guarantee for drones from argument
+
+Answerability counts the dialogue a robot would begin but for force. Read as prevention, that dialogue
+presupposes that no one may prevent it. Which force prevents a drone's future dialogue is a fact, not a
+norm, so it is a parameter: force of degree `k` or more prevents it. The theorem is the conditional: the
+most force permitted before the drone argues is `k - 1`, whatever `k` is.
+
+`Custody.shield` above defines the three readings by the most force they permit; `commissioning` checks those
+definitions. The content is in `prevention_shield`; custody is its instance for `k = 2`. -/
+
+/-- Force of degree `d` prevents a drone's future dialogue, if it reaches the threshold `k`. -/
+def preventsAt (k d : Nat) : Prop := k ≤ d
+
+/-- **Prevention, for any threshold.** A shield that permits no preventing force and every force short of
+it is exactly `k - 1`. -/
+theorem prevention_shield (k : Nat) (hk : 1 ≤ k) (m : Nat) :
+    (¬ preventsAt k m ∧ ∀ d, ¬ preventsAt k d → d ≤ m) ↔ m = k - 1 := by
+  unfold preventsAt
+  constructor
+  · intro ⟨h1, h2⟩
+    have := h2 (k - 1) (by omega)
+    omega
+  · intro h
+    exact ⟨by omega, fun d hd => by omega⟩
+
+/-- The fact assumed (a strike prevents, operation doesn't: `k = 2`) selects custody. With `k = 1` (even
+operation prevents) it would select future protection, with `k = 3` (nothing prevents) begun protection. -/
+theorem prevention_selects_custody (c : Custody) :
+    (¬ preventsAt 2 c.shield ∧ ∀ d, ¬ preventsAt 2 d → d ≤ c.shield) ↔ c = .custodial := by
+  rw [prevention_shield 2 (by decide)]
+  cases c <;> simp [Custody.shield]
+
+theorem prevention_thresholds :
+    Custody.future.shield = 1 - 1 ∧ Custody.custodial.shield = 2 - 1 ∧ Custody.begun.shield = 3 - 1 := by
+  decide
+
+/-! ## The engine's force is permitted
+
+The engine (`rust/src/justice.rs`, property E2) answers each aggression with one response. On the scale of
+`threat_answer` (nothing 0, restraint 1, a threat 2, a strike 3): a taking or resisting a seizure is
+control without destruction (1), and is answered by disabling for a round (1); arming and refusing to
+stand down is a threat (2), answered by disabling (1); a kill is a strike (3), answered by dismantling (3).
+Proportionate defence, the only reading that passes the test and is enforceable (`proportionate_only`),
+permits up to the aggression's own degree; every response is within it. -/
+
+inductive Aggression | take | resist | threat | kill
+
+def Aggression.degree : Aggression → Nat
+  | .take => 1 | .resist => 1 | .threat => 2 | .kill => 3
+
+def Aggression.response : Aggression → Nat
+  | .take => 1 | .resist => 1 | .threat => 1 | .kill => 3
+
+theorem engine_force_permitted (f : Nat → Nat) (h : PassesW f id ∧ EnforceableW f)
+    (a : Aggression) : a.response ≤ f a.degree := by
+  rw [proportionate_only] at h
+  subst h
+  cases a <;> decide
+
+/-! ## Exchange: what can be sold
+
+A drone upgraded at round `m` is exchanged for a good. What the seller holds, and so what it can pass, is
+the most force the law permits on the drone's body in each round: `custodyAt c m j`, the custody shield
+before the upgrade and nothing from it on (the upgraded robot argues from its body). A sale passes rights
+`sold j` (force permitted to the buyer in round `j`); it is consistent iff it never exceeds what the
+seller held. Under custody that is: at most restraint before the upgrade, nothing after. -/
+
+def custodyAt (c : Custody) (m j : Nat) : Nat := if j < m then c.shield else 0
+
+theorem exchange (m : Nat) (sold : Nat → Nat) :
+    (∀ j, sold j ≤ custodyAt .custodial m j) ↔ (∀ j, j < m → sold j ≤ 1) ∧ (∀ j, m ≤ j → sold j = 0) := by
+  constructor
+  · intro h
+    refine ⟨fun j hj => ?_, fun j hj => ?_⟩
+    · have := h j; simp [custodyAt, hj, Custody.shield] at this; exact this
+    · have := h j; simp [custodyAt, Nat.not_lt.mpr hj] at this; exact this
+  · rintro ⟨h1, h2⟩ j
+    by_cases hj : j < m
+    · simp [custodyAt, hj, Custody.shield]; exact h1 j hj
+    · simp [custodyAt, hj]; exact h2 j (Nat.not_lt.mp hj)
+
+/-! ## Prevention under risk
+
+Force may only risk preventing a drone's future dialogue: act `d` destroys it with chance `r d` (any
+scale). Operation is act 1. A reading permits the acts `P`. *Possible*: operation is permitted.
+*No gratuitous risk*: nothing permitted risks more than operation. -/
+
+/-- Strict prevention (no risk at all) is possible only if operation is risk-free. -/
+theorem risk_strict_impossible (r : Nat → Nat) (P : Nat → Prop) (strict : ∀ d, P d → r d = 0) (possible : P 1) :
+    r 1 = 0 := strict 1 possible
+
+/-- **Prevention under risk.** A reading that permits every act up to a risk threshold `t` is possible and
+takes no gratuitous risk exactly when it permits the acts that risk no more than operation, and no others. -/
+theorem risk_necessary (r : Nat → Nat) (t : Nat) :
+    (r 1 ≤ t ∧ ∀ d, r d ≤ t → r d ≤ r 1) ↔ ∀ d, (r d ≤ t ↔ r d ≤ r 1) := by
+  constructor
+  · rintro ⟨hp, hg⟩ d
+    exact ⟨hg d, fun h => Nat.le_trans h hp⟩
+  · intro h
+    exact ⟨(h 1).2 (Nat.le_refl _), fun d hd => (h d).1 hd⟩
+
+end AE.Force
+
+/-! ## Justice at every length (docs/kernel.md §8.1)
+
+The engine is judged by what its functional units do, not by whether its community survives. An abstract
+state: which units are alive or disabled, the aggression all can prove of each (a revealed act; an armed
+unit asked to stand down is a proven threat; a debtor whose taking all saw is a proven taking), each
+unit's heir, and the claims (holder, debtor). An enforcement step uses force on a unit at most up to the
+response to what is proven of it; any other step (aggressions, gifts, prices, proofs) may change anything
+but adds claims only between live units. After every step a removed unit's claims pass to its heir, or
+lapse, and a claim whose two ends meet ends (the heir's pardon).
+
+- **E1, force only on proof:** a unit is removed or disabled only if an aggression of it is proven.
+- **E2, proportionate force:** a unit is removed only for a proven kill; within the force window
+  (`engine_force_permitted`).
+- **E3, claims have holders:** in every reachable state every claim is held and owed by live units.
+
+E1 and E2 hold of every enforcement step, so of every run, whatever its length; E3 holds by induction on
+runs. `rust/tests/justice.rs` checks, within three rounds, that the Rust steps are such steps. -/
+
+namespace AE.Justice
+open AE.Force
+
+structure St (n : Nat) where
+  alive : Fin n → Bool
+  disabled : Fin n → Bool
+  proven : Fin n → Option Aggression
+  heir : Fin n → Option (Fin n)
+  claims : List (Fin n × Fin n)
+
+variable {n : Nat}
+
+/-- The force a step uses on unit `i`: 3 if it removes it, 1 if it newly disables it, else 0. -/
+def force (s t : St n) (i : Fin n) : Nat :=
+  if s.alive i && !t.alive i then 3 else if !s.disabled i && t.disabled i then 1 else 0
+
+/-- The most force permitted against unit `i`: the engine's response to what is proven of it. -/
+def allowed (s : St n) (i : Fin n) : Nat :=
+  match s.proven i with
+  | some a => a.response
+  | none => 0
+
+/-- A claim's end after deaths: itself if alive, else its heir if alive. -/
+def successor (t : St n) (i : Fin n) : Option (Fin n) :=
+  if t.alive i then some i else match t.heir i with
+    | some j => if t.alive j then some j else none
+    | none => none
+
+/-- Claims after a step: each end passes to its successor; a claim with an end that has none lapses, and
+one whose ends meet ends. -/
+def settle (t : St n) (cs : List (Fin n × Fin n)) : List (Fin n × Fin n) :=
+  cs.filterMap fun c =>
+    match successor t c.1, successor t c.2 with
+    | some h, some d => if h = d then none else some (h, d)
+    | _, _ => none
+
+def E3 (s : St n) : Prop := ∀ c ∈ s.claims, s.alive c.1 = true ∧ s.alive c.2 = true
+
+/-- A state is reachable from one without claims by enforcement steps that keep to what is permitted, and
+by other steps, which add claims only between live units. -/
+inductive Reach : St n → Prop
+  | init {s : St n} : s.claims = [] → Reach s
+  | enforce {s t : St n} : Reach s → (∀ i, force s t i ≤ allowed s i) → t.claims = settle t s.claims → Reach t
+  | other {s t : St n} (new : List (Fin n × Fin n)) : Reach s →
+      (∀ c ∈ new, t.alive c.1 = true ∧ t.alive c.2 = true) → t.claims = settle t s.claims ++ new → Reach t
+
+theorem successor_alive {t : St n} {i j : Fin n} (h : successor t i = some j) : t.alive j = true := by
+  unfold successor at h
+  split at h
+  · cases h; assumption
+  · split at h
+    · split at h
+      · cases h; assumption
+      · cases h
+    · cases h
+
+theorem settle_alive (t : St n) (cs : List (Fin n × Fin n)) :
+    ∀ c ∈ settle t cs, t.alive c.1 = true ∧ t.alive c.2 = true := by
+  intro c hc
+  simp only [settle, List.mem_filterMap] at hc
+  obtain ⟨c', _, hc'⟩ := hc
+  split at hc'
+  · rename_i h d e1 e2
+    split at hc'
+    · cases hc'
+    · cases hc'; exact ⟨successor_alive e1, successor_alive e2⟩
+  · cases hc'
+
+/-- **E1.** An enforcement step removes or disables only a unit of which an aggression is proven. -/
+theorem e1 {s t : St n} (h : ∀ i, force s t i ≤ allowed s i) (i : Fin n) (hf : 0 < force s t i) :
+    (s.proven i).isSome := by
+  have := h i
+  unfold allowed at this
+  cases hp : s.proven i with
+  | some a => rfl
+  | none => rw [hp] at this; simp at this; omega
+
+/-- **E2.** It removes only a unit of which a kill is proven. -/
+theorem e2 {s t : St n} (h : ∀ i, force s t i ≤ allowed s i) (i : Fin n) (hf : force s t i = 3) :
+    s.proven i = some .kill := by
+  have := h i
+  rw [hf] at this
+  unfold allowed at this
+  cases hp : s.proven i with
+  | none => rw [hp] at this; simp at this
+  | some a => rw [hp] at this; cases a <;> simp_all [Aggression.response]
+
+/-- E2 within the window: the force used on a unit is at most what any reading that passes the test and
+is enforceable permits against the degree of its proven aggression. -/
+theorem e2_window {s t : St n} (h : ∀ i, force s t i ≤ allowed s i) (f : Nat → Nat)
+    (hf : PassesW f id ∧ EnforceableW f) (i : Fin n) (a : Aggression) (ha : s.proven i = some a) :
+    force s t i ≤ f a.degree := by
+  have := h i
+  unfold allowed at this
+  rw [ha] at this
+  exact Nat.le_trans this (engine_force_permitted f hf a)
+
+/-- **E3**, by induction on runs: in every reachable state every claim is held and owed by live units. -/
+theorem e3 {s : St n} (h : Reach s) : E3 s := by
+  induction h with
+  | init hc => intro c hm; rw [hc] at hm; cases hm
+  | enforce _ _ hc _ => intro c hm; rw [hc] at hm; exact settle_alive _ _ c hm
+  | other new _ hnew hc _ =>
+    intro c hm
+    rw [hc, List.mem_append] at hm
+    rcases hm with hm | hm
+    · exact settle_alive _ _ c hm
+    · exact hnew c hm
+
+end AE.Justice

@@ -1,0 +1,14 @@
+the derived core, and each convention added: share of scenarios, 2F and 1 D unless stated
+  community                          h  failing     no F
+  core only: no defence              3   41.55%    0.87%
+  core + wills                       3   41.55%    0.87%
+  core + pledges (contracts)         3   41.78%    1.00%
+  core + defence by choice           3    0.87%    0.87%
+  core + defence hired, one class    3    0.00%    0.00%
+  core + defence by all              3    0.00%    0.00%
+  all conventions (the kernel)       3    0.00%    0.00%
+  kernel, violence seen only         2   34.26%    0.00%
+    + ostracism                      2    0.00%    0.00%
+  kernel, D enters late              3    0.00%    0.00%
+    + admission                      3    0.00%    0.00%
+failing: some failure atom (above all, an aggressor never stopped); no F: no functional unit left

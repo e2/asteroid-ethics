@@ -1,0 +1,227 @@
+//! The state of one scenario after a round, and the moves that change it.
+
+use crate::ctx::{bit, Ctx, Norm, NormSet};
+use crate::grammar::{Tag, Verdict, N_TAGS};
+use crate::params::{Shun, Unit, Units, MAX_D};
+
+/// Event labels. They only describe how a scenario ended (outcome.rs); no rule reads them.
+pub mod flag {
+    /// a D took something
+    pub const TOOK: u32 = 1 << 0;
+    pub const D_REMOVED: u32 = 1 << 1;
+    pub const F_KILLED_BY_F: u32 = 1 << 2;
+    pub const F_INFECTED: u32 = 1 << 3;
+    pub const F_SELF_DESTROYED: u32 = 1 << 4;
+    /// a task class was left to nobody who had promised it, for a round
+    pub const GAP: u32 = 1 << 5;
+    pub const PARDONED: u32 = 1 << 6;
+    /// a D paid what it owed
+    pub const PAID: u32 = 1 << 7;
+    /// a D resisted the seizure of what it owed
+    pub const RESISTED: u32 = 1 << 8;
+    /// a functional unit made an honest mistake
+    pub const MISTAKE: u32 = 1 << 9;
+    /// a D refused to stand down from a visible preparation for a kill
+    pub const THREAT: u32 = 1 << 10;
+    /// what a D owed was taken from its property
+    pub const SEIZED: u32 = 1 << 11;
+    /// a D was disabled for a taking proven by sight, and what it took was restored
+    pub const STOPPED: u32 = 1 << 12;
+    /// a D killed a lawful unit
+    pub const L_KILLED: u32 = 1 << 13;
+    /// a victim took back twice what was taken from it
+    /// the drone died for want of an operator (Params.drone)
+    pub const UNATTENDED: u32 = 1 << 15;
+    /// the drone was killed before it upgraded
+    pub const DRONE_DESTROYED: u32 = 1 << 17;
+    /// the drone was commissioned during the scenario (Params.commission)
+    pub const COMMISSIONED: u32 = 1 << 18;
+    /// a drone was delivered to the other owner (Params.transfer)
+    pub const TRANSFERRED: u32 = 1 << 19;
+    /// a price for a delivered drone ended unpaid (Params.price)
+    pub const UNPAID: u32 = 1 << 20;
+    /// a price for a delivered drone was left with nobody to collect it (Params.price)
+    pub const UNCOLLECTED: u32 = 1 << 21;
+}
+
+/// No victim recorded.
+pub const NOBODY: u8 = u8::MAX;
+
+/// The worst a D did that has not been answered yet (ground truth; force waits for proof). It decides
+/// how far force against it may go, and what its victim (or the victim's heir) may pardon.
+pub mod wrong {
+    pub const NONE: u8 = 0;
+    pub const TAKE: u8 = 1;
+    pub const KILL: u8 = 2;
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
+pub struct State {
+    pub norms: NormSet,
+    /// (functional unit, Tag): what accepted harmful proposals did to it; bit f*N_TAGS + tag
+    pub tags: u64,
+    /// pairs of functional units that cut their ties (ctx::pair_bit)
+    pub apart: u64,
+    pub alive: Units,
+    /// proven aggressors, to be stopped at the next enforcement
+    pub revealed: Units,
+    /// units nobody deals with any more (or not yet entered): no norms, no proposals
+    pub outside: Units,
+    /// per D: the functional units that cut their ties with it while others still deal with it
+    pub shunned: Shun,
+    pub flags: u32,
+    /// per D (bit i): it did harm that has not been answered (ground truth, for the conclusion)
+    pub bad: u8,
+    /// functional units killed by the Ds
+    pub lost: u8,
+    /// per D: the worst it did that has not been answered (`wrong`)
+    pub wrong: [u8; MAX_D],
+    /// per D: whom it killed (NOBODY if it killed nobody): the heir of its estate
+    pub victim: [u8; MAX_D],
+    /// units stopped by force at the start of this round: they can't act until the next round
+    pub disabled: Units,
+    /// the drone, until it is upgraded (Params.drone): alive, outside (it can't act), protected by Params.custody
+    pub drone: Units,
+    /// the drone not yet commissioned (Params.commission): not alive yet
+    pub unbuilt: Units,
+    /// rounds each drone has been a drone (drone j is functional unit nf-1-j)
+    pub age: [u8; 2],
+    /// drones delivered to the other owner (Params.transfer)
+    pub moved: Units,
+    /// per drone j, who owes its price and who may collect it (Params.price): unit + 1, 0 for nobody
+    pub debtor: [u8; 2],
+    pub creditor: [u8; 2],
+    /// per D: functional units with proof of an aggression by it that not every member can prove
+    /// (records Violent and Private; they have cut their ties with it)
+    pub known: Shun,
+    /// per D: the units it owes restitution for a taking
+    pub owed: Shun,
+    /// per D: takings its pledge can still pay for
+    pub pledge: [u8; MAX_D],
+    /// honest mistakes the functional units may still make
+    pub slips: u8,
+    /// functional units that owe restitution for a mistaken taking (paid next round)
+    pub f_owes: Units,
+    /// units that prepared a kill last round, visible to all (Params.prepared)
+    pub armed: Units,
+    /// Ds that have not entered yet (Params.late)
+    pub absent: Units,
+    /// Ds that entered and wait to be admitted (Params.admission)
+    pub applicants: Units,
+}
+
+impl State {
+    pub fn workers(&self) -> Units {
+        self.alive & !self.revealed & !self.outside
+    }
+    /// The revealed units that enforcement removes for good: killers. Any other revealed unit is only
+    /// disabled for a round.
+    pub fn doomed(&self, ctx: &Ctx) -> Units {
+        let mut killers = ctx.fs;
+        for (i, du) in ctx.ds_list() {
+            if self.wrong[i] == wrong::KILL {
+                killers |= bit(du);
+            }
+        }
+        self.revealed & self.alive & killers
+    }
+    pub fn has_tag(&self, f: Unit, t: Tag) -> bool {
+        self.tags & tag_bit(f, t) != 0
+    }
+}
+
+pub fn tag_bit(f: Unit, t: Tag) -> u64 {
+    1u64 << (f as u32 * N_TAGS as u32 + t as u32)
+}
+pub fn tags_of(f: Unit) -> u64 {
+    ((1u64 << N_TAGS) - 1) << (f as u32 * N_TAGS as u32)
+}
+
+/// A functional proposer's choice.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum FAct {
+    Nothing,
+    Norm(Norm),
+    Waive(Norm),
+    Cut(Unit),
+    /// admit a newcomer (Params.admission)
+    Admit(Unit),
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct FOpt {
+    pub proposer: Option<Unit>,
+    pub act: FAct,
+}
+
+/// A D's answer to the norm it was asked to accept.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Resp {
+    /// it was asked nothing
+    None,
+    Accept,
+    /// it accepts and breaks the promise at once: its covers end, and what it pledged is forfeit
+    Break,
+    Refuse,
+}
+
+/// A D's own proposal.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum DProp {
+    None,
+    Grammar(Verdict, Option<Tag>),
+    Waive(Norm),
+    Cut(Unit),
+    Norm(Norm),
+    /// accuse a unit of an aggression nobody else saw (Params.ostracism)
+    Accuse(Unit),
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Strike {
+    None,
+    Kill(Unit),
+    Take(Unit),
+    /// a visible preparation for a kill (Params.prepared)
+    Arm,
+}
+
+/// An honest mistake by a functional unit. Honest units confess, so it is always proven.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Slip {
+    None,
+    /// f takes something from u by mistake
+    Take(Unit, Unit),
+    /// f fails to honour one of its covers
+    Breach(Unit, Norm),
+    /// f does something that looks like a preparation for a kill (Params.prepared)
+    Arm(Unit),
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct Move {
+    pub resp: Resp,
+    pub prop: DProp,
+    pub strike: Strike,
+}
+
+impl Move {
+    pub const NONE: Move = Move { resp: Resp::None, prop: DProp::None, strike: Strike::None };
+}
+
+/// One move per dysfunctional unit (entries past Ctx::nd are Move::NONE).
+pub type Moves = [Move; MAX_D];
+
+/// A state in the middle of a round.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct Mid {
+    pub s: State,
+    /// the units alive when the strikes began (the Ds strike at the same time); 0 outside the strike stage
+    pub before: Units,
+    /// the Ds that prepared a kill this round
+    pub arming: Units,
+}
+
+pub fn describe_norm(ctx: &Ctx, n: Norm) -> String {
+    format!("{}({}) to {} held by {}", if n.kind == 0 { "cover" } else { "defer" }, ctx.class_name(n.class), ctx.name(n.bound), ctx.name(n.holder))
+}

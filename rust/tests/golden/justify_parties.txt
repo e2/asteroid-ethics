@@ -1,0 +1,52 @@
+# justify parties
+three parties: robots A, B and C, one good; answerability with reliance
+a history records, each round, who controls A's, B's and C's body and who holds the good, e.g. [ABCA]
+
+goods, 3 rounds (22764 histories): a gift (`>`), C's ruling as arbiter (`=A`, `=B`), a majority's vote (`vA`, `vB`, `vC`):
+  + nemo dat: a good taken and passed on stays its owner's, whoever receives it (AE)
+  - good-faith purchase: whoever receives the good by gift owns it, whatever the giver's title
+      the good in round 2 after [ABCA ABCB >ABCC]: it says C; but A argues from round 0 after [ABCA], which presupposes that no one else may use the good while the dialogue goes on
+  + arbitration by escrow: the arbiter rules by delivering a good handed to it; title passes by the gifts (AE)
+  - the arbiter's ruling makes title: the robot last ruled owner owns the good
+      the good in round 0 after [=BABCA]: it says B; but A argues from round 0 after [=BABCA], which presupposes that no one else may use the good while the dialogue goes on
+  - majority makes title: the robot a majority last voted owner owns the good
+      the good in round 0 after [vBABCA]: it says B; but A argues from round 0 after [vBABCA], which presupposes that no one else may use the good while the dialogue goes on
+  - majority over the unowned: a vote on a good no one owns or holds gives it to the robot voted
+      the good in round 1 after [vAABC_ ABCB]: it says A; but B argues from round 1 after [vAABC_ ABCB], which presupposes that no one else may use the good while the dialogue goes on
+
+orders, 2 rounds, with bodies and defence; a round's changes may be made on a robot's order (`A:`, `B:`, `C:`);
+B is C's robot:
+  reading: the hand (an aggressor can't object to force while it uses another's means); 187056 histories
+    + the hand answers: the victim may use the body of the robot holding its good, and no other's (AE)
+    - the author answers too: and the body of the robot on whose order it was taken
+        C's body in round 1 after [ABCA C:ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
+    - the owner answers: and the body of the owner of the robot that took it (C, for B), order or not
+        C's body in round 1 after [ABCA ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
+  reading: the author too (nor can a robot whose order it carries out); 187056 histories
+    + the hand answers: the victim may use the body of the robot holding its good, and no other's (AE)
+    + the author answers too: and the body of the robot on whose order it was taken
+    - the owner answers: and the body of the owner of the robot that took it (C, for B), order or not
+        C's body in round 1 after [ABCA ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
+
+threats, 2 rounds, with bodies and defence; a round's changes may be made under a robot's threat to the
+robot making them (`A!`, `B!`, `C!`): the soldier who takes at gunpoint:
+  reading: the hand (a threat changes nothing about whose act it is); 187056 histories
+    + the hand answers, threatened or not
+    - the threatener answers instead: a robot threatened into a taking is excused
+        C's body in round 1 after [ABCA C!ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
+    - both answer: the hand and its threatener
+        C's body in round 1 after [ABCA C!ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
+  reading: duress (a threatened act is its threatener's: R10); 187056 histories
+    - the hand answers, threatened or not
+        B's body in round 1 after [ABCA A!ABCB]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+    + the threatener answers instead: a robot threatened into a taking is excused
+    - both answer: the hand and its threatener
+        B's body in round 1 after [ABCA A!ABCB]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
+
+a third party can't make title: not a buyer in good faith, not an arbiter's ruling, not a majority's vote.
+Arbitration binds by delivery (the good handed to the arbiter and passed on by it), and its rulings find
+facts. Who answers for a taking: the robot that took; the one that ordered it if an order carried out is
+its author's act, which is a reading, like the exemption; never an owner for an act it didn't order.
+Under threat, the hand answers unless duress holds; under duress the threatener answers and the hand is
+excused. The victim may take its good back from the hand either way: the good stays the victim's. The
+threat itself is force against the hand, which the hand may answer in kind (ae justify force: threats).

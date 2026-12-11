@@ -1,0 +1,6 @@
+prudence (J3) or insurance against gaps, 2F
+                   slips    gap h=2    gap h=3   fail h=3  defers/state, most gap rounds h=1..8 (one class)
+  prudent (J3)         0    0.0000%    0.0000%     0.000%  0.00, [0, 0, 0, 0, 0, 0, 0, 0]
+  prudent (J3)         1    0.0000%    0.0000%     0.000%  0.00, [0, 0, 0, 0, 0, 0, 0, 0]
+  insured (no J3)      0    0.0000%    0.0688%     3.199%  0.93, [0, 0, 1, 2, 2, 2, 3, 4]
+  insured (no J3)      1    0.0029%    0.1086%     1.449%  0.93, [0, 1, 1, 2, 2, 3, 3, 4]

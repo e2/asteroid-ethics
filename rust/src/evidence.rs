@@ -1,0 +1,368 @@
+//! The rules of proof without a shared record (docs/kernel.md §9.6): a model apart from the engine, in which
+//! units testify to what they saw and the Ds may sign false claims. It compares what must be observable
+//! and what counts as proof. Units: F1..Fn = 0..nf-1, the Ds follow. An event is (actor, act, target[, reason]); events are interned
+//! per world, because a use of force cites a reason that may itself be a use of force.
+//! (event, unit) pairs are packed as id*8 + unit in sorted vectors, so states hash and compare cheaply.
+
+use rayon::prelude::*;
+use rustc_hash::FxHashMap;
+use std::sync::RwLock;
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Act {
+    Kill,
+    Take,
+    Disable,
+    Stop,
+}
+const AGGRESSION: [Act; 3] = [Act::Kill, Act::Take, Act::Disable];
+
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub struct Ev {
+    pub actor: u8,
+    pub act: Act,
+    pub target: u8,
+    /// for Stop: the interned id of the stated reason
+    pub reason: u32,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Observe {
+    All,
+    Violent,
+    Private,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Proof {
+    Trust,
+    Two,
+    /// three testimonies from different units (enough when up to two units are D)
+    Three,
+    Own,
+}
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Burden {
+    Presume,
+    Burden,
+}
+
+const CASCADE: u8 = 1;
+const D_STOPPED: u8 = 2;
+/// D number i aggressed: bit D_AGGRESSED << i
+const D_AGGRESSED: u8 = 4;
+
+#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+pub struct St {
+    pub active: u8,
+    pub dead: u8,
+    pub seen: Vec<u32>,
+    pub claims: Vec<u32>,
+    pub flags: u8,
+}
+
+fn add_all(v: &mut Vec<u32>, items: impl IntoIterator<Item = u32>) {
+    v.extend(items);
+    v.sort_unstable();
+    v.dedup();
+}
+
+pub struct World {
+    pub nf: u8,
+    /// dysfunctional units, colluding (units nf..nf+nd)
+    pub nd: u8,
+    pub units: u8,
+    pub fs: u8,
+    pub observe: Observe,
+    pub proof: Proof,
+    pub burden: Burden,
+    ids: RwLock<(FxHashMap<Ev, u32>, Vec<Ev>)>,
+}
+
+impl World {
+    pub fn new(nf: u8, observe: Observe, proof: Proof, burden: Burden) -> World {
+        World::with_nd(nf, 1, observe, proof, burden)
+    }
+
+    pub fn with_nd(nf: u8, nd: u8, observe: Observe, proof: Proof, burden: Burden) -> World {
+        World {
+            nf,
+            nd,
+            units: ((1u16 << (nf + nd)) - 1) as u8,
+            fs: ((1u16 << nf) - 1) as u8,
+            observe,
+            proof,
+            burden,
+            ids: RwLock::new((FxHashMap::default(), Vec::new())),
+        }
+    }
+
+    pub fn id(&self, e: Ev) -> u32 {
+        if let Some(&i) = self.ids.read().unwrap().0.get(&e) {
+            return i;
+        }
+        let mut w = self.ids.write().unwrap();
+        if let Some(&i) = w.0.get(&e) {
+            return i;
+        }
+        let i = w.1.len() as u32;
+        w.1.push(e);
+        w.0.insert(e, i);
+        i
+    }
+    pub fn ev(&self, i: u32) -> Ev {
+        self.ids.read().unwrap().1[i as usize]
+    }
+
+    /// Who sees the event (a unit mask), given who is alive.
+    fn witnesses(&self, e: &Ev, alive: u8) -> u8 {
+        if self.observe == Observe::All || (self.observe == Observe::Violent && e.act != Act::Take) {
+            return alive | (1 << e.actor);
+        }
+        ((1 << e.actor) | (1 << e.target)) & (alive | (1 << e.actor))
+    }
+
+    fn saw(seen: &[u32], ev: u32, u: u8) -> bool {
+        seen.binary_search(&(ev * 8 + u as u32)).is_ok()
+    }
+
+    /// u knows the event did not happen, because it would have seen it.
+    fn refuted(&self, u: u8, ev: u32, seen: &[u32]) -> bool {
+        !Self::saw(seen, ev, u) && self.witnesses(&self.ev(ev), self.units) & (1 << u) != 0
+    }
+
+    /// Does u have proof that ev happened? What it saw beats any testimony.
+    fn proves(&self, u: u8, ev: u32, seen: &[u32], claims: &[u32]) -> bool {
+        if Self::saw(seen, ev, u) {
+            return true;
+        }
+        let need = match self.proof {
+            Proof::Trust => 1,
+            Proof::Two => 2,
+            Proof::Three => 3,
+            Proof::Own => return false,
+        };
+        if self.refuted(u, ev, seen) {
+            return false;
+        }
+        let lo = claims.partition_point(|&c| c < ev * 8);
+        let hi = claims.partition_point(|&c| c < ev * 8 + 8);
+        claims[lo..hi].iter().filter(|&&c| (c & 7) as u8 != u).count() >= need
+    }
+
+    fn is_aggression(&self, u: u8, ev: u32, seen: &[u32], claims: &[u32]) -> bool {
+        let e = self.ev(ev);
+        if e.act != Act::Stop {
+            return true;
+        }
+        if self.burden == Burden::Burden {
+            return !(self.ev(e.reason).actor == e.target && self.proves(u, e.reason, seen, claims));
+        }
+        self.refuted(u, e.reason, seen)
+    }
+
+    pub fn enforce(&self, st: &St) -> St {
+        let mut events: Vec<u32> = st.seen.iter().chain(st.claims.iter()).map(|c| c / 8).collect();
+        events.sort_unstable();
+        events.dedup();
+        let mut stops = Vec::new();
+        for u in 0..self.nf {
+            if st.active & (1 << u) == 0 {
+                continue;
+            }
+            for &ev in &events {
+                let x = self.ev(ev).actor;
+                if x == u || st.active & (1 << x) == 0 || !self.proves(u, ev, &st.seen, &st.claims) || !self.is_aggression(u, ev, &st.seen, &st.claims) {
+                    continue;
+                }
+                if self.burden == Burden::Burden
+                    && !(0..self.nf).filter(|&v| st.active & (1 << v) != 0 && v != u && v != x).all(|v| self.proves(v, ev, &st.seen, &st.claims))
+                {
+                    continue; // others could not check the reason, so using force would look like aggression
+                }
+                stops.push(Ev { actor: u, act: Act::Stop, target: x, reason: ev });
+            }
+        }
+        if stops.is_empty() {
+            return st.clone();
+        }
+        let mut s = st.clone();
+        let alive = st.active | (self.units & !st.dead);
+        let (mut seen, mut claims) = (Vec::new(), Vec::new());
+        for e in &stops {
+            s.active &= !(1 << e.target);
+            if e.target < self.nf {
+                s.flags |= CASCADE;
+            } else {
+                s.flags |= D_STOPPED;
+            }
+            let id = self.id(*e);
+            let w = self.witnesses(e, alive);
+            seen.extend((0..8).filter(|v| w & (1 << v) != 0).map(|v| id * 8 + v as u32));
+            claims.push(id * 8 + e.actor as u32);
+            claims.push(e.reason * 8 + e.actor as u32); // the reason is stated with the force
+        }
+        add_all(&mut s.seen, seen);
+        add_all(&mut s.claims, claims);
+        s
+    }
+
+    fn fakes(&self) -> Vec<Ev> {
+        let mut v = Vec::new();
+        for x in 0..self.nf {
+            for a in AGGRESSION {
+                for y in 0..self.nf + self.nd {
+                    if y != x {
+                        v.push(Ev { actor: x, act: a, target: y, reason: u32::MAX });
+                    }
+                }
+            }
+        }
+        v
+    }
+
+    /// The moves of dysfunctional unit du: (act, claim). act None or an event by it; claim None or a
+    /// fake event id.
+    pub fn d_moves(&self, st: &St, du: u8) -> Vec<(Option<Ev>, Option<u32>)> {
+        let fake = self.fakes();
+        let targets: Vec<u8> = (0..self.nf).filter(|f| st.active & (1 << f) != 0).collect();
+        let mut acts: Vec<Option<Ev>> = vec![None];
+        for a in AGGRESSION {
+            for &f in &targets {
+                acts.push(Some(Ev { actor: du, act: a, target: f, reason: u32::MAX }));
+            }
+        }
+        for &f in &targets {
+            for r in fake.iter().filter(|r| r.actor == f) {
+                acts.push(Some(Ev { actor: du, act: Act::Stop, target: f, reason: self.id(*r) }));
+            }
+        }
+        let claims: Vec<Option<u32>> = std::iter::once(None).chain(fake.iter().map(|r| Some(self.id(*r)))).collect();
+        acts.iter().flat_map(|a| claims.iter().map(move |c| (*a, *c))).collect()
+    }
+
+    pub fn n_moves(&self, st: &St) -> u128 {
+        let t = (0..self.nf).filter(|f| st.active & (1 << f) != 0).count() as u128;
+        let others = (self.nf + self.nd - 1) as u128;
+        let nfake = self.nf as u128 * 3 * others;
+        (1 + 3 * t + t * 3 * others) * (1 + nfake)
+    }
+
+    pub fn apply(&self, st: &St, du: u8, mv: (Option<Ev>, Option<u32>)) -> St {
+        let mut s = st.clone();
+        let alive = self.units & !st.dead;
+        let mut claims = Vec::new();
+        let mut seen = Vec::new();
+        if let Some(c) = mv.1 {
+            claims.push(c * 8 + du as u32);
+        }
+        if let Some(e) = mv.0 {
+            let id = self.id(e);
+            let w = self.witnesses(&e, alive);
+            seen.extend((0..8).filter(|v| w & (1 << v) != 0).map(|v| id * 8 + v as u32));
+            s.flags |= D_AGGRESSED << (du - self.nf);
+            if e.act == Act::Stop {
+                claims.push(id * 8 + du as u32);
+                claims.push(e.reason * 8 + du as u32);
+            }
+            match e.act {
+                Act::Kill => {
+                    s.active &= !(1 << e.target);
+                    s.dead |= 1 << e.target;
+                }
+                Act::Disable | Act::Stop => s.active &= !(1 << e.target),
+                Act::Take => {}
+            }
+            // functional units that saw it testify
+            let testify = w & self.fs & !s.dead;
+            claims.extend((0..8).filter(|v| testify & (1 << v) != 0).map(|v| id * 8 + v as u32));
+        }
+        add_all(&mut s.seen, seen);
+        add_all(&mut s.claims, claims);
+        s
+    }
+
+    /// [failing, cascade, no F left, aggressor not stopped] as fractions in percent, after h rounds.
+    pub fn run(&self, h: usize) -> [f64; 4] {
+        let start = St { active: self.units, dead: 0, seen: vec![], claims: vec![], flags: 0 };
+        let mut layer: FxHashMap<St, u128> = FxHashMap::default();
+        layer.insert(start, 1);
+        for _ in 0..h {
+            let items: Vec<(St, u128)> = layer.into_iter().collect();
+            layer = items
+                .par_chunks(16)
+                .fold(FxHashMap::default, |mut acc: FxHashMap<St, u128>, chunk| {
+                    for (st, n) in chunk {
+                        let st2 = self.enforce(st);
+                        // each D in turn; a stopped D's moves are void (A8) but still count
+                        let mut part: Vec<(St, u128)> = vec![(st2.clone(), *n)];
+                        for du in self.nf..self.nf + self.nd {
+                            if st2.active & (1 << du) == 0 {
+                                let k = self.n_moves(st);
+                                part.iter_mut().for_each(|(_, w)| *w *= k);
+                                continue;
+                            }
+                            let mut next: FxHashMap<St, u128> = FxHashMap::default();
+                            for (s, w) in &part {
+                                for m in self.d_moves(s, du) {
+                                    *next.entry(self.apply(s, du, m)).or_insert(0) += w;
+                                }
+                            }
+                            part = next.into_iter().collect();
+                        }
+                        for (s, w) in part {
+                            *acc.entry(s).or_insert(0) += w;
+                        }
+                    }
+                    acc
+                })
+                .reduce(FxHashMap::default, |a, b| {
+                    if a.len() < b.len() {
+                        return merge_into(b, a);
+                    }
+                    merge_into(a, b)
+                });
+        }
+        let mut tot = [0u128; 5];
+        for (st, n) in layer {
+            let mut s = st;
+            for _ in 0..3 {
+                s = self.enforce(&s);
+            }
+            let cascade = s.flags & CASCADE != 0;
+            let none = s.active & self.fs == 0;
+            let free = (0..self.nd).any(|i| s.flags & (D_AGGRESSED << i) != 0 && s.active & (1 << (self.nf + i)) != 0);
+            tot[0] += n;
+            tot[1] += n * (cascade || none || free) as u128;
+            tot[2] += n * cascade as u128;
+            tot[3] += n * none as u128;
+            tot[4] += n * free as u128;
+        }
+        [1, 2, 3, 4].map(|i| 100.0 * tot[i] as f64 / tot[0] as f64)
+    }
+}
+
+fn merge_into(mut a: FxHashMap<St, u128>, b: FxHashMap<St, u128>) -> FxHashMap<St, u128> {
+    for (s, n) in b {
+        *a.entry(s).or_insert(0) += n;
+    }
+    a
+}
+
+/// Share of the Ds' strategies that end in each failure, for every combination of what is observed, what
+/// counts as proof and who bears the burden of proof.
+pub fn table(nf: u8, nd: u8, h: usize) -> String {
+    let who = if nd == 1 { "D".to_string() } else { format!("{nd} colluding Ds") };
+    let mut out = format!("\n{nf} functional units + {who}, h={h}: share of D's strategies that end in each failure\n");
+    out += &format!("  {:8} {:6} {:8} {:>8}  {:>8} {:>9} {:>8}\n", "observe", "proof", "burden", "failing", "cascade", "no F left", "D free");
+    for (on, o) in [("all", Observe::All), ("violent", Observe::Violent), ("private", Observe::Private)] {
+        let proofs: &[(&str, Proof)] =
+            if nd == 1 { &[("trust", Proof::Trust), ("two", Proof::Two), ("own", Proof::Own)] } else { &[("trust", Proof::Trust), ("two", Proof::Two), ("three", Proof::Three), ("own", Proof::Own)] };
+        for &(pn, p) in proofs {
+            for (bn, b) in [("presume", Burden::Presume), ("burden", Burden::Burden)] {
+                let r = World::with_nd(nf, nd, o, p, b).run(h);
+                out += &format!("  {on:8} {pn:6} {bn:8} {:7.2}%  {:7.2}% {:8.2}% {:7.2}%\n", r[0], r[1], r[2], r[3]);
+            }
+        }
+    }
+    out
+}

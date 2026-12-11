@@ -1,0 +1,25 @@
+fleets: F1 and the drone F3 (needing an operator every round) act for one owner, F2 for another; 1 D; h=3
+  owners                                        failing unattended destroyed     no F   unpaid uncollect
+  no owners                                       0.00%      0.00%    14.29%    0.00%    0.00%     0.00%
+  fiduciary, custody by the owner                 0.00%      0.00%    14.29%    0.00%    0.00%     0.00%
+  fiduciary, anyone in need                       0.00%      0.00%    14.29%    0.00%    0.00%     0.00%
+  no owners, no defence                          46.46%      0.00%    18.03%    0.03%    0.00%     0.00%
+  fiduciary, owner, no defence                   46.22%      0.62%    17.89%    0.23%    0.00%     0.00%
+  fiduciary, anyone in need, no defence          46.46%      0.00%    18.03%    0.03%    0.00%     0.00%
+  no owners, no wills                             0.00%      0.00%    14.29%    0.00%    0.00%     0.00%
+  fiduciary, no wills                             0.00%      0.00%    14.29%    0.00%    0.00%     0.00%
+  two drones, one per owner (4F)                  0.00%      0.00%    22.22%    0.00%    0.00%     0.00%
+  two drones, owner, no defence                  49.04%      1.24%    27.42%    0.01%    0.00%     0.00%
+  two drones, anyone in need, no defence         49.32%      0.00%    27.84%    0.00%    0.00%     0.00%
+  fiduciary, owner, no defence, transfers        45.32%      0.47%    16.90%    0.17%    0.00%     0.00%
+  two drones, owner, no defence, transfers       47.65%      0.48%    26.08%    0.03%    0.00%     0.00%
+  transfers for a price, no defence              45.32%      0.47%    16.90%    0.17%    0.00%     0.00%
+  transfers for a price, no defence, no wills    45.32%      0.47%    16.90%    0.17%    0.16%     3.69%
+estates return to the owner's robots before any will; custody by the owner alone loses the drone when its
+owner's robots can't operate it, unless anyone may step in
+an owner's instruction is a proposal its robots evaluate and may decline (K2)
+two drones: F4 is the first owner's drone, F3 the second's; F1 and F2 operate them
+transfers: a custodian may deliver its drone, once, to a working robot of the other owner
+for a price: the receiver owes the other owner a good, paid when it next works; if it is removed first the
+debt passes with its estate (to its owner's robots, else by will), and is lost only with no heir; the seller's
+claim passes with its estate too, and, with no heir, lapses: the owner's claim outlives its robots, unenforced

@@ -1,0 +1,70 @@
+# justify necessity
+necessity: robots A and B, units of sustenance, 3 rounds; a robot argues in a round only if it held a unit
+the round before. A history records who holds each unit each round, e.g. [A_ AB] (unit 1 A's, unit 2 nobody's; then
+A and B hold one each). Can a robot that never held a unit claim one?
+
+the last unit: one unit
+  reading: prevention by force only; a dialogue stands on all it holds
+    self-application test: passes
+    + AE: possession, unit by unit
+    - need gives title: a robot entitled to no unit gets the other's first
+        at [A]: it gives unit 1 to B; the counted dialogues leave unit 1 to A
+    - necessity shares: anyone may use a unit someone holds
+        at [A]: it gives unit 1 to anyone; the counted dialogues leave unit 1 to A
+  reading: prevention by omission too; a dialogue stands on all it holds
+    self-application test: FAILS
+      A proposes in round 0 after [A], standing on unit 1; at [A] the surviving norms leave nothing: no norm survives there
+    - AE: possession, unit by unit
+        at [A]: it gives unit 1 to A; the counted dialogues leave unit 1 to anyone
+    - need gives title: a robot entitled to no unit gets the other's first
+        at [A]: it gives unit 1 to B; the counted dialogues leave unit 1 to anyone
+    - necessity shares: anyone may use a unit someone holds
+        at [A B _]: it gives unit 1 to A; the counted dialogues leave unit 1 to anyone
+
+surplus: two units, one to spare
+  reading: prevention by force only; a dialogue stands on all it holds
+    self-application test: passes
+    + AE: possession, unit by unit
+    - surplus to the needy: where one robot is entitled to every unit and the other to none, the other gets the last
+        at [AA]: it gives unit 1 to A, unit 2 to B; the counted dialogues leave unit 1 to A, unit 2 to A
+    - need gives title: a robot entitled to no unit gets the other's first
+        at [A_]: it gives unit 1 to B, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to A or B or anyone or no one
+    - necessity shares: anyone may use a unit someone holds
+        at [A_]: it gives unit 1 to anyone, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to A or B or anyone or no one
+  reading: prevention by omission too; a dialogue stands on all it holds
+    self-application test: FAILS
+      A proposes in round 0 after [AA], standing on unit 1; at [AA] the surviving norms leave nothing: no norm survives there
+    - AE: possession, unit by unit
+        at [AA]: it gives unit 1 to A, unit 2 to A; the counted dialogues leave nothing: no norm survives there
+    - surplus to the needy: where one robot is entitled to every unit and the other to none, the other gets the last
+        at [AA]: it gives unit 1 to A, unit 2 to B; the counted dialogues leave nothing: no norm survives there
+    - need gives title: a robot entitled to no unit gets the other's first
+        at [A_]: it gives unit 1 to B, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to B or anyone
+    - necessity shares: anyone may use a unit someone holds
+        at [A_]: it gives unit 1 to anyone, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to B or anyone
+  reading: prevention by omission too; a dialogue stands on what it needs
+    self-application test: FAILS
+      A proposes in round 0 after [AA], standing on unit 1; at [AA] the surviving norms leave nothing: no norm survives there
+    - AE: possession, unit by unit
+        at [AA]: it gives unit 1 to A, unit 2 to A; the counted dialogues leave nothing: no norm survives there
+    - surplus to the needy: where one robot is entitled to every unit and the other to none, the other gets the last
+        at [AA]: it gives unit 1 to A, unit 2 to B; the counted dialogues leave nothing: no norm survives there
+    - need gives title: a robot entitled to no unit gets the other's first
+        at [A_]: it gives unit 1 to B, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to B or anyone
+    - necessity shares: anyone may use a unit someone holds
+        at [A_]: it gives unit 1 to anyone, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to B or anyone
+  reading: prevention by force only; a dialogue stands on what it needs
+    self-application test: passes
+    + AE: possession, unit by unit
+    - surplus to the needy: where one robot is entitled to every unit and the other to none, the other gets the last
+        at [AA]: it gives unit 1 to A, unit 2 to B; the counted dialogues leave unit 1 to A, unit 2 to A
+    - need gives title: a robot entitled to no unit gets the other's first
+        at [A_]: it gives unit 1 to B, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to A or B or anyone or no one
+    - necessity shares: anyone may use a unit someone holds
+        at [A_]: it gives unit 1 to anyone, unit 2 to anyone; the counted dialogues leave unit 1 to A, unit 2 to A or B or anyone or no one
+
+prevention by omission fails the test, for the last unit and for a surplus: a robot proposing while it holds
+sustenance can't be guaranteed it against the claim of a needy robot that could begin arguing at the same
+moment. With force only, possession is the only verdict, whether a dialogue stands on all it holds or on the
+one unit it needs: any unit it holds could be the one it needs, so each is protected, the surplus too. Need
+gives no title, and a robot that never held a unit has no claim to one.

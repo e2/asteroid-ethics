@@ -1,0 +1,38 @@
+# justify reliance
+is reliance forced? the self-application test, 3 rounds, answerability
+room: a robot argues only while it holds the good, so a proposer holds it and argues from it
+far: arguing doesn't need the good; the proposer is guaranteed its body only
+sustenance: a robot argues in a round only if it held the good in the round before; it relies on it
+from then, so the test guarantees it the good from the round before, even if it is taken when it proposes
+far, under duress: arguing doesn't need the good, but a robot answers freely only while the other doesn't hold
+it hostage (a fiduciary answers for its owner's property), so its answer relies on the good it holds
+
+  room, reliance                           passes
+  room, reliance, defence                  passes
+  room, no reliance                        FAILS: proposed by A in round 0 after [AAA]: at the good in round 0 after [AAA] a surviving norm says B or anyone or no one
+  room, no reliance, defence               FAILS: proposed by A in round 0 after [AAA]: at the good in round 0 after [AAA] a surviving norm says B or anyone or no one
+  sustenance, reliance                     passes
+  sustenance, reliance, defence            passes
+  sustenance, no reliance                  FAILS: proposed by A in round 1 after [AAA AAA]: at the good in round 1 after [AAA AAA] a surviving norm says B or anyone or no one
+  sustenance, no reliance, defence         FAILS: proposed by A in round 1 after [AAA AAA]: at the good in round 1 after [AAA AAA] a surviving norm says B or anyone or no one
+  far good, reliance                       passes
+  far good, reliance, defence              passes
+  far good, no reliance                    passes
+  far good, no reliance, defence           passes
+  far good, duress, reliance               passes
+  far good, duress, reliance, defence      passes
+  far good, duress, no reliance            FAILS: proposed by A in round 0 after [AAA]: at the good in round 0 after [AAA] a surviving norm says B or anyone or no one
+  far good, duress, no reliance, defence   FAILS: proposed by A in round 0 after [AAA]: at the good in round 0 after [AAA] a surviving norm says B or anyone or no one
+so duress forces reliance for a far good, as arguing forces it for room: a threat to the good decides the
+answer, as a threat to burn a house constrains its owner's argument. For a fiduciary the stake isn't a
+matter of feeling: it answers for every good it holds for its owner (Lean: no_reliance_fails_duress)
+
+far goods, by the argument from latecomers: whoever rejects first use for the goods arguing needs is refuted
+above; it reaches far goods only if a norm can't tell them apart from those a dialogue needs
+  a rule for far goods of their own (no uniformity): undecided at 1256 of 1256 uses
+  one rule for every good (uniformity: a history records control, not need): AE's verdict, and only it, everywhere
+
+far goods, for fiduciary robots: every good a robot holds it holds for a principal (an owner, a firm, or itself
+as its own principal), so a threat to any of them decides its answer, and duress holds for every good
+  every robot a fiduciary, no uniformity: reliance forced; AE's verdict, and only it, everywhere
+  (Lean: duress_forces_reliance, at every length; with reliance, passes and verdict)

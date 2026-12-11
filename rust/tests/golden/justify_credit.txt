@@ -1,0 +1,17 @@
+# justify --credit
+gifts on credit, 3 rounds, standard: answerability, with reliance
+a holder may give the good on credit (`?`); the receiver may pay later (`$`)
+
+reading: delivery: a gift on credit lets the good go at once
+  the good: one verdict everywhere
+  self-application test: passes
+  + delivery: a good given on credit is the receiver's at once
+  - retention: it stays the giver's until paid for, so an unpaid giver may take it back
+      the good in round 1 after [AAA ?AAB]: it says A; but B argues from round 1 after [AAA ?AAB], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: retention: it is let go only when paid for
+  the good: one verdict everywhere
+  self-application test: passes
+  - delivery: a good given on credit is the receiver's at once
+      the good in round 1 after [AAA ?AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  + retention: it stays the giver's until paid for, so an unpaid giver may take it back
