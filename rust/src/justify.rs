@@ -143,6 +143,10 @@ pub struct Opts {
     /// a holder may work on the good (`w`); `labour`: a good its holder worked on isn't let go by dropping it
     work: bool,
     labour: bool,
+    /// a gift may be obtained by the receiver's false representation (`f>`); `informed`: a gift so obtained lets
+    /// nothing go
+    fraud: bool,
+    informed: bool,
     /// Duress: a far good, but a robot answers freely only while the other doesn't hold it hostage (a
     /// fiduciary must answer for its owner's property, so it can't bargain with the robot that holds it).
     duress: bool,
@@ -150,7 +154,7 @@ pub struct Opts {
 
 impl Default for Opts {
     fn default() -> Self {
-        Opts { rounds: 3, standard: Standard::Answerability, defence: false, reliance: true, copyable: false, gifts: false, credit: false, retain: false, resets: false, lapse: false, from: -1, guard_good: true, room: false, sustenance: false, duress: false, threats: false, owners: false, authority: false, disputes: false, promises: false, binding: false, keep_means: false, pool: false, joint: false, work: false, labour: false }
+        Opts { rounds: 3, standard: Standard::Answerability, defence: false, reliance: true, copyable: false, gifts: false, credit: false, retain: false, resets: false, lapse: false, from: -1, guard_good: true, room: false, sustenance: false, duress: false, threats: false, owners: false, authority: false, disputes: false, promises: false, binding: false, keep_means: false, pool: false, joint: false, work: false, labour: false, fraud: false, informed: false }
     }
 }
 
@@ -262,6 +266,9 @@ const EV_PROMISE: u8 = 11;
 const EV_POOL: u8 = 12;
 /// The holder works on the good (`w`): improves it, mixing its labour with it.
 const EV_WORK: u8 = 13;
+/// The round's changes of control were gifts the receiver obtained by a false representation (`f>`): the
+/// giver gave because of a statement of the receiver's that was false (fraud).
+const EV_FRAUD: u8 = 14;
 
 impl Sym {
     fn body(self, x: u8) -> u8 {
@@ -334,7 +341,7 @@ impl Space {
         self.points.iter().enumerate().filter(|(_, h)| h.len() as isize == s + 1).map(|(pi, h)| (h.as_slice(), self.below[pi].clone())).collect()
     }
     fn history(h: &[Sym]) -> String {
-        let round = |x: &Sym| format!("{}{}{}{}", ["", ">", "?", "$", "A~", "B~", "!>", "x>", "c", "#A", "#B", "p", "&", "w"][x.ev as usize], name(x.a), name(x.b), match x.g { 0 => '_', 3 => '*', g => name(g - 1) });
+        let round = |x: &Sym| format!("{}{}{}{}", ["", ">", "?", "$", "A~", "B~", "!>", "x>", "c", "#A", "#B", "p", "&", "w", "f>"][x.ev as usize], name(x.a), name(x.b), match x.g { 0 => '_', 3 => '*', g => name(g - 1) });
         format!("[{}]", h.iter().map(round).collect::<Vec<_>>().join(" "))
     }
     fn at(&self, v: usize) -> String {
@@ -379,12 +386,14 @@ struct Title {
     joint: bool,
     /// a good its holder worked on isn't let go by dropping it (labour-mixing)
     labour: bool,
+    /// informed consent: a gift obtained by a false representation passes nothing and lets nothing go
+    informed: bool,
 }
 
-const AE_TITLE: Title = Title { gifts: true, declare: false, retain: false, lapse: false, duress: false, authority: false, promise: false, abandon: false, keep_means: false, joint: false, labour: false };
+const AE_TITLE: Title = Title { gifts: true, declare: false, retain: false, lapse: false, duress: false, authority: false, promise: false, abandon: false, keep_means: false, joint: false, labour: false, informed: false };
 
 fn title_of(o: &Opts) -> Title {
-    Title { retain: o.retain, lapse: o.lapse, duress: o.duress, authority: o.authority, promise: o.binding, keep_means: o.keep_means, joint: o.joint, labour: o.labour, ..AE_TITLE }
+    Title { retain: o.retain, lapse: o.lapse, duress: o.duress, authority: o.authority, promise: o.binding, keep_means: o.keep_means, joint: o.joint, labour: o.labour, informed: o.informed, ..AE_TITLE }
 }
 
 fn rightful_with(h: &[Sym], t: Title) -> Vec<u8> {
@@ -432,9 +441,10 @@ fn rightful_with(h: &[Sym], t: Title) -> Vec<u8> {
 
 /// Whether a round's event, under a reading of title, is a gift that passes the good: a plain gift; one
 /// without its owner's authority unless only authorised gifts count; one under threat unless duress voids it
-/// or only authorised gifts count; one on credit unless title is retained.
+/// or only authorised gifts count; one on credit unless title is retained; one obtained by fraud unless
+/// consent must be informed.
 fn gives(ev: u8, t: Title) -> bool {
-    ev == EV_GIFT && !t.keep_means || ev == EV_UNAUTH && !t.authority || ev == EV_THREAT && !t.duress && !t.authority || ev == EV_CREDIT && !t.retain
+    ev == EV_FRAUD && !t.informed || ev == EV_GIFT && !t.keep_means || ev == EV_UNAUTH && !t.authority || ev == EV_THREAT && !t.duress && !t.authority || ev == EV_CREDIT && !t.retain
 }
 
 /// The giver x is restrained by the other in the round before a gift or in its round: a gift under duress.
@@ -526,6 +536,8 @@ fn build(o: &Opts) -> Problem {
         &[EV_NONE, EV_GIFT, EV_POOL]
     } else if o.work {
         &[EV_NONE, EV_WORK]
+    } else if o.fraud {
+        &[EV_NONE, EV_GIFT, EV_FRAUD]
     } else if o.disputes {
         &[EV_NONE, EV_CONTEST, EV_REG_A, EV_REG_B]
     } else if o.gifts && o.owners {
@@ -1054,6 +1066,31 @@ pub fn labour(o: &Opts) -> String {
     out += "\nboth readings pass the test, so whether labour keeps title to a dropped good is a convention, like credit\n";
     out += "terms. Working on a good uses it, so labour presupposes possession and acquires nothing first possession\n";
     out += "doesn't: the two differ only on abandonment, which R5 reads as dropping and labour as delivery alone.\n";
+    out
+}
+
+/// Fraud: a gift obtained by the receiver's false representation (`f>`).
+const FRAUD_RULES: [Rule; 2] = [
+    Rule { name: "delivery: a gift obtained by fraud is the receiver's, like any delivered gift", ae: true, f: ae },
+    Rule {
+        name: "informed consent: a gift obtained by fraud stays the giver's, so the giver may take it back",
+        ae: false,
+        f: |h, r| ae_with(h, r, Title { informed: true, ..AE_TITLE }),
+    },
+];
+
+/// `ae justify fraud`: does a gift obtained by a false representation let the good go (Rothbard and Kinsella:
+/// fraud is implicit theft)? The holder may give the good (`>`), or be deceived into giving it (`f>`).
+pub fn fraud(o: &Opts) -> String {
+    let o = Opts { gifts: true, fraud: true, rounds: o.rounds.min(3), ..*o };
+    let about = "a holder may give the good (`>`), or give it because of a false statement of the receiver's (`f>`)";
+    let readings = [("delivery (R5): a gift obtained by fraud lets go", Opts { informed: false, ..o }), ("informed consent: a gift obtained by fraud lets nothing go", Opts { informed: true, ..o })];
+    let mut out = format!("fraud, {}", readings_report(&o, about, readings, &FRAUD_RULES));
+    out += "\nboth readings pass the test, so whether fraud passes title is a convention, like credit terms. Deception\n";
+    out += "uses none of the giver's means: the giver delivers its own good, and arguing doesn't presuppose that what\n";
+    out += "others say is true. Fraud is a taking only where consent is read as conditional on the truth (informed\n";
+    out += "consent); then the giver may take the good back, and nothing more (restitution). Fraud about payment is\n";
+    out += "the credit convention: under retention an unpaid good was never let go (ae justify --credit)\n";
     out
 }
 
@@ -1627,17 +1664,18 @@ pub fn run(args: &[String]) -> String {
         Some("promises") => promises(&o),
         Some("joint") => joint(&o),
         Some("labour") => labour(&o),
+        Some("fraud") => fraud(&o),
         Some("capability") => capability(&o),
         Some("parties") => crate::parties::report(),
         Some("necessity") => crate::necessity::report(),
         Some("parts") => parts(&o),
         Some("premises") => premises(),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|promises|joint|labour|capability|parties|necessity|parts|premises] [options], not {x}"),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|promises|joint|labour|fraud|capability|parties|necessity|parts|premises] [options], not {x}"),
     }
 }
 
 /// Golden files `justify_NAME.txt`: (name, arguments of `ae justify`).
-pub const JOBS: [(&str, &str); 28] = [
+pub const JOBS: [(&str, &str); 29] = [
     ("default", ""),
     ("rounds4", "--rounds 4"),
     ("defence", "--defence"),
@@ -1666,6 +1704,7 @@ pub const JOBS: [(&str, &str); 28] = [
     ("parts", "parts"),
     ("joint", "joint"),
     ("labour", "labour"),
+    ("fraud", "fraud"),
 ];
 
 pub fn golden(args: &str) -> String {

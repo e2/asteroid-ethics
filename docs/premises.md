@@ -39,6 +39,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | C5 | authorship: an order carried out is, or isn't, its author's act | `ae justify parties` |
 | C6 | a robot's status: principal, or fiduciary of an owner | `ae justify fiduciary` |
 | C7 | abandonment: dropping a good lets it go, or, for a good one worked on, only delivery does (labour) | `ae justify labour` |
+| C8 | fraud: a gift obtained by a false statement lets go (delivery), or lets nothing go (informed consent) | `ae justify fraud` |
 
 ### Facts
 
@@ -99,6 +100,7 @@ engine studies (corroboration only).
 | 27 | Body parts: taking a part out uses the body, so self-ownership protects it with no premise about goods; a part taken out is a far good | R1–R5, F1 (and R10/R11 once out) | E `ae justify parts` | Murphy and Callahan (legs, kidneys); Eabrasu (definition) |
 | 28 | Joint ownership by agreement is no title: a co-owner's right to use, or take, the good its partner holds is refuted whether pooling lets the good go or not; sharing is delivery | R1–R5 | E `ae justify joint` (3 rounds) | Slenzok (kibbutz, marriage: joint ownership under harmony) |
 | 29 | Labour or first possession: both pass the test, and differ only on abandonment; labour acquires nothing first possession doesn't, since working a good uses it | R1–R4, R5 or C7 | E `ae justify labour` (3 rounds) | Locke and the early Hoppe (labour-mixing); Slenzok (the later Hoppe's first possession) |
+| 30 | Fraud: whether a gift obtained by a false statement lets go is a convention; both readings pass, and under informed consent the deceived giver may only take its good back. Fraud about payment is the credit convention | R1–R5, C8 (C1) | E `ae justify fraud` (3 rounds) | Rothbard and Kinsella (fraud as implicit theft); the Perimeter (fraud as predation) |
 
 ## 3. What rejecting a premise costs
 

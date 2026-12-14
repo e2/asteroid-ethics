@@ -1,0 +1,23 @@
+# justify fraud
+fraud, 3 rounds, standard: answerability, with reliance
+a holder may give the good (`>`), or give it because of a false statement of the receiver's (`f>`)
+
+reading: delivery (R5): a gift obtained by fraud lets go
+  the good: one verdict everywhere
+  self-application test: passes
+  + delivery: a gift obtained by fraud is the receiver's, like any delivered gift
+  - informed consent: a gift obtained by fraud stays the giver's, so the giver may take it back
+      the good in round 1 after [AAA f>AAB]: it says A; but B argues from round 1 after [AAA f>AAB], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: informed consent: a gift obtained by fraud lets nothing go
+  the good: one verdict everywhere
+  self-application test: passes
+  - delivery: a gift obtained by fraud is the receiver's, like any delivered gift
+      the good in round 1 after [AAA f>AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  + informed consent: a gift obtained by fraud stays the giver's, so the giver may take it back
+
+both readings pass the test, so whether fraud passes title is a convention, like credit terms. Deception
+uses none of the giver's means: the giver delivers its own good, and arguing doesn't presuppose that what
+others say is true. Fraud is a taking only where consent is read as conditional on the truth (informed
+consent); then the giver may take the good back, and nothing more (restitution). Fraud about payment is
+the credit convention: under retention an unpaid good was never let go (ae justify --credit)

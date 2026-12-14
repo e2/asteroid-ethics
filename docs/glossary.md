@@ -12,7 +12,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   checked against the dialogues a standard counts. "Might makes right" and "the majority decides" are
   rules, not standards, and are refuted with witnesses (`ae justify`, `ae justify parties`).
 - **Reading:** a premise about what arguing presupposes that the model names but doesn't settle (R1–R11
-  in premises.md). Where both readings pass the test, it is a **convention** the parties choose (C1–C7).
+  in premises.md). Where both readings pass the test, it is a **convention** the parties choose (C1–C8).
 - **Fact** (F1–F8): a premise about the world. **Design choice** (D1–D5): a premise about the model.
 
 ## "Norm" means two things
@@ -49,6 +49,7 @@ each body (`A` or `B`), and who holds the good (`A`, `B`, `_` nobody, `*` copied
 | `p` | the holder promises the good to the other, due next round | `[pAAA]` |
 | `&` | the holder pools the good with the other (joint ownership) | `[&AAA]` |
 | `w` | the holder works on the good (labour) | `[wAAA]` |
+| `f>` | a gift the receiver obtained by a false statement (fraud) | `[f>AAB]` |
 
 **`ae justify parties`** (three robots). A round is `[event] A's body, B's body, C's body, the good`.
 

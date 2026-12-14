@@ -133,6 +133,10 @@ aggressor's other goods while it withholds what it took is consistent if the exe
   letting go when due, a promise abandons the good, so the promisee gets it only by taking it up first. A
   contract binds through what was delivered and retained, never through a claim on what the promisor
   still holds.
+- **Fraud.** Whether a gift obtained by a false statement lets go is a convention: both readings pass the
+  test. Deception uses none of the giver's means, so fraud is implicit theft (Rothbard 1982; Kinsella
+  2003) only if the parties read consent as informed. Then the giver may take its good back, and nothing
+  more.
 - **Capability.** Whether consent can give away the means to argue (sustenance) is a convention; the body
   can never be given. Need gives no title against a holder.
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds

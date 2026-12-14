@@ -35,6 +35,7 @@ cargo build --release
 ./target/release/ae justify parts                  # a body part arguing doesn't need (a kidney): in the body, and taken out
 ./target/release/ae justify joint                  # joint ownership by agreement: pooling a good with the other
 ./target/release/ae justify labour                 # labour or first possession: does a worked good stay its worker's when dropped?
+./target/release/ae justify fraud                  # does a gift obtained by a false statement let the good go?
 ./target/release/ae justify premises                # the standards, world switches, readings and premises
 ./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text

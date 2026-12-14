@@ -52,7 +52,8 @@ And, unlike Asimov's, these come with proofs.
   - a promise doesn't transfer title;
   - limited liability is fine toward creditors and not toward victims;
   - a buyer in good faith of stolen goods gets nothing;
-  - selling yourself into slavery is impossible.
+  - selling yourself into slavery is impossible;
+  - fraud is theft only if the parties read consent as informed: both readings are consistent.
 - **It knows what it doesn't show.** Whether robot "dialogues" are really arguments, and why to argue at
   all, are outside it. Every result is tied to the assumptions it needs in
   [`docs/premises.md`](docs/premises.md).

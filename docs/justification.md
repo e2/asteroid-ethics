@@ -212,6 +212,24 @@ given on terms that retain it until paid (credit, above). For robots that means 
 what was delivered and retained (pledges, retention of title), never by a claim on what the promisor still
 holds.
 
+**Fraud** (`ae justify fraud`, gifts world, 3 rounds). A holder may give the good (`>`), or give it because
+the receiver said something false (`f>`). Two readings of a gift obtained that way:
+
+| Rule | delivery (a gift obtained by fraud lets go) | informed consent (it lets nothing go) |
+|---|---|---|
+| delivery: the receiver's, like any delivered gift | AE, test passes | refuted at `[AAA f>AAB]` (A argues from round 0) |
+| informed consent: the giver's, which may take it back | refuted at `[AAA f>AAB]` (B argues from round 1) | survives, test passes |
+
+Both readings pass the self-application test, so whether fraud passes title is a convention (C8), like
+credit terms. Deception uses none of the giver's means: the giver delivers its own good, and arguing
+doesn't presuppose that what others say is true. Duress is different. A threat to a held good decides the
+answer of a robot whose dialogue relies on that good (R10), so the speech reading of extortion is refuted
+(§4, threats). Rothbard and Kinsella treat fraud as implicit theft. Here it is a taking only under the informed
+reading, and then the giver may take its good back, nothing more (restitution, not punishment). Fraud about
+payment needs no new reading: under retention of title (credit, above) an unpaid good was never let go.
+Truthfulness, which Hoppe lists among the presuppositions of argument (Slenzok S4), would be a further
+reading. The model has no counterpart for it, since a history records control, not statements.
+
 **Capability** (`ae justify capability`, gifts world, 3 rounds). The good is sustenance: a robot argues in
 a round only if it held the good in the round before, so it is the means to argue (an asteroid miner's
 energy, or the tool that is its only source of it). May consent give it away? Two readings of a gift:
