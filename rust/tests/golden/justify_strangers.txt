@@ -65,9 +65,23 @@ world: C can't act (it argues, so it is protected, but can't answer an aggressio
     estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
     anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
 
+if force adds up (two restraints at once are a strike), the exemption against anyone while it acts (R7) bounds
+the force of all robots together:
+  world: every robot can act
+    defence by anyone: the aggression's degree, while it acts              refuted after [CrA]: together they may use a strike against C, which did restraint
+    defence by the victim only                                             passes the test and is enforceable
+    one responder: the victim, else the first robot that can act           passes the test and is enforceable
+  world: C can't act
+    defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
+    defence by the victim only                                             unenforceable after [BrC]: no one who can act may stop B
+    one responder: the victim, else the first robot that can act           passes the test and is enforceable
+
 while it acts, the exemption must be against anyone: where the victim can't answer, defence by the victim
 only is unenforceable, and only an exemption against anyone lets another robot stop the aggression. So R7
 reads impersonally, and anyone may stop an aggression in progress. After the act, whom a lasting exemption
 is against is a further reading. Against anyone (R7'), estoppel by strangers passes; against the victim only
 afterwards, it is refuted and the victim's alone passes (Rothbard). Both pass the test and are enforceable
-in both worlds, so nothing selects between them: who may punish is a convention of the lasting reading
+in both worlds, so nothing selects between them: who may punish is a convention of the lasting reading.
+If force adds up, defence by anyone lets several robots together exceed the act's degree; one responder
+at a time, the victim first, passes and is enforceable in both worlds. So anyone may stop an aggression,
+but not everyone at once: which robot answers is a rule of coordination the test requires

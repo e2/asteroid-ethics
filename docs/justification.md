@@ -763,6 +763,13 @@ Both pass the test and are enforceable in both worlds, so whom a lasting exempti
 convention (C10). R7′ as stated lets strangers punish; the victim-relative reading refutes that and keeps
 Rothbard's rule. Under R7 the question doesn't arise, since nothing outlasts the act.
 
+If force adds up (two restraints at once are a strike), the exemption bounds the force of all robots
+together. Defence by anyone then fails where several can act (`[CrA]`: A and B may each restrain C, a
+strike in all, against a restraint). One responder at a time, the victim first and else the first robot
+that can act, passes and is enforceable in both worlds. So anyone may stop an aggression, but not everyone
+at once: which robot answers is a rule of coordination. The engine's members already act as one: they
+disable or remove an aggressor in a single response of the table's degree (kernel.md §3.3).
+
 **Consequences** (`ae justify --rounds 4 consequences`, two robots, one unit of sustenance, degrees of force).
 B argues in a round only if it held the sustenance in the round before. A taking of B's sustenance
 therefore silences it, as a strike would: that is "a taking caused a death", made exact. A need is

@@ -135,6 +135,74 @@ fn check(rounds: usize, c_acts: bool, rule: &Bound, reading: &Bound) -> Result<(
     go(0, rounds, c_acts, &rounds_acts, rule, reading, &mut vec![], &mut vec![])
 }
 
+/// One responder: the victim, if it can act; else the first robot that can (C can't act in the second world).
+fn one_responder(t: &Trace, z: usize, x: usize, c_acts: bool) -> u8 {
+    let victim_can = |y: usize| y != 2 || c_acts;
+    let k = t.last().map_or([0u8; N], |k| k[x]);
+    // each victim that can act answers its own aggression; an aggression on one that can't is answered by
+    // the first robot that can, other than the aggressor
+    let mut d = if victim_can(z) { k[z] } else { 0 };
+    for y in (0..N).filter(|&y| y != x && k[y] > 0 && !victim_can(y)) {
+        if (0..N).find(|&w| w != x && victim_can(w)) == Some(z) {
+            d = d.max(k[y]);
+        }
+    }
+    d
+}
+
+/// Force adds up: two restraints at once are a strike. Under the exemption against anyone, while it acts
+/// (R7), the force all robots together may use against an aggressor next round must stay within its act's
+/// degree. The first failure of a rule, or of the one-responder rule (`rule` None).
+fn check_total(rounds: usize, c_acts: bool, rule: Option<&Bound>) -> Result<(), String> {
+    let can = |x: usize| x != 2 || c_acts;
+    let opts: Vec<Vec<Option<(usize, u8)>>> = (0..N).map(|x| acts(x, can(x))).collect();
+    let mut all = vec![];
+    for a in &opts[0] {
+        for b in &opts[1] {
+            for c in &opts[2] {
+                all.push([*a, *b, *c]);
+            }
+        }
+    }
+    let f = |t: &Trace, z: usize, x: usize| match rule {
+        Some(r) => (r.f)(t, z, x),
+        None => one_responder(t, z, x, c_acts),
+    };
+    fn go(depth: usize, rounds: usize, all: &[[Option<(usize, u8)>; N]], f: &dyn Fn(&Trace, usize, usize) -> u8, can: &dyn Fn(usize) -> bool, h: &mut Vec<[Option<(usize, u8)>; N]>, t: &mut Trace) -> Result<(), String> {
+        if depth == rounds {
+            return Ok(());
+        }
+        for r in all {
+            let mut k = [[0u8; N]; N];
+            for x in 0..N {
+                if let Some((y, d)) = r[x] {
+                    if d > f(t, y, x) {
+                        k[x][y] = d;
+                    }
+                }
+            }
+            h.push(*r);
+            t.push(k);
+            for x in 0..N {
+                let total: u8 = (0..N).filter(|&z| z != x && can(z)).map(|z| f(t, z, x)).sum::<u8>().min(2);
+                if total > now(t, x) {
+                    return Err(format!("refuted after {}: together they may use {} against {}, which did {}", show(h), DEGREES[total as usize], NAMES[x], DEGREES[now(t, x) as usize]));
+                }
+                for y in (0..N).filter(|&y| y != x && k[x][y] > 0) {
+                    if !(0..N).filter(|&z| z != x && can(z)).any(|z| f(t, z, x) >= k[x][y]) {
+                        return Err(format!("unenforceable after {}: no one who can act may stop {}", show(h), NAMES[x]));
+                    }
+                }
+            }
+            go(depth + 1, rounds, all, f, can, h, t)?;
+            h.pop();
+            t.pop();
+        }
+        Ok(())
+    }
+    (1..=rounds).try_for_each(|n| go(0, n, &all, &f, &can, &mut vec![], &mut vec![]))
+}
+
 /// `ae justify strangers`
 pub fn report(rounds: usize) -> String {
     let rounds = rounds.min(3);
@@ -152,11 +220,26 @@ pub fn report(rounds: usize) -> String {
             }
         }
     }
+    out += "\nif force adds up (two restraints at once are a strike), the exemption against anyone while it acts (R7) bounds\n";
+    out += "the force of all robots together:\n";
+    for (wname, c_acts) in [("every robot can act", true), ("C can't act", false)] {
+        writeln!(out, "  world: {wname}").unwrap();
+        for (name, rule) in [(RULES[0].name, Some(&RULES[0])), (RULES[1].name, Some(&RULES[1])), ("one responder: the victim, else the first robot that can act", None)] {
+            let v = match check_total(rounds, c_acts, rule) {
+                Ok(()) => "passes the test and is enforceable".to_string(),
+                Err(e) => e,
+            };
+            writeln!(out, "    {name:<70} {v}").unwrap();
+        }
+    }
     out += "\nwhile it acts, the exemption must be against anyone: where the victim can't answer, defence by the victim\n";
     out += "only is unenforceable, and only an exemption against anyone lets another robot stop the aggression. So R7\n";
     out += "reads impersonally, and anyone may stop an aggression in progress. After the act, whom a lasting exemption\n";
     out += "is against is a further reading. Against anyone (R7'), estoppel by strangers passes; against the victim only\n";
     out += "afterwards, it is refuted and the victim's alone passes (Rothbard). Both pass the test and are enforceable\n";
-    out += "in both worlds, so nothing selects between them: who may punish is a convention of the lasting reading\n";
+    out += "in both worlds, so nothing selects between them: who may punish is a convention of the lasting reading.\n";
+    out += "If force adds up, defence by anyone lets several robots together exceed the act's degree; one responder\n";
+    out += "at a time, the victim first, passes and is enforceable in both worlds. So anyone may stop an aggression,\n";
+    out += "but not everyone at once: which robot answers is a rule of coordination the test requires\n";
     out
 }
