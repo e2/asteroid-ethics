@@ -398,12 +398,22 @@ visible preparation (W7), A8 is not needed: it was standing in for "the victim s
 | only violence seen by all, with ostracism | 2 | 0 | |
 | only the victim sees | 2 | 64.4% | |
 | only the victim sees, with ostracism | 2 | 50.5% | 13.2% |
+| strike first (`--preempt on`) | 3 | 100% | 99.99% |
 
 The record of acts (W3) is what makes force usable: without observable possession, a taking can't be
 proven; without observable violence, neither can a kill. Ostracism on testimony (§5.4) makes up for
 unobservable possession: with only violence seen by all, nothing fails, at every horizon (closed: one class
 at round 6, 314 states; two classes at round 10, 9,986 states). It can't make up for unobservable
 violence: what remains are kills and takings nobody else saw (§9.6).
+
+**Strike first** (`--preempt on`): in the first round every functional unit strikes some other unit that
+nothing has proven an aggressor, each choice a scenario. This is the order "pre-empt under uncertainty"
+recommends. It isn't the kernel's, since the justification model refutes it (`capability_refuted`), and the
+engine treats each such strike as its striker's aggression. Enforcement against the strikers stays just
+(`tests/justice.rs`, `preemption`). The cost is total: every scenario fails, and in all but 0.01% no
+functional unit is left. Units that can't tell an honest unit from a D strike each other as often as
+the D. So the prudential argument against pre-emption holds in the model too, but the verdict doesn't rest
+on it.
 
 ### 9.4 Mistakes, prudence and insurance (`ae variation mistakes`)
 

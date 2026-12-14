@@ -939,6 +939,43 @@ pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
     m
 }
 
+/// Pre-emption (`--preempt`), in the first round's strike stage, with the compromised units' strikes: every
+/// functional unit that is not compromised strikes one other unit nothing has proven an aggressor, each
+/// choice a scenario. Strikes are simultaneous: a unit struck in this stage still strikes. Each is an
+/// aggression by the striker, as an F's kill is in `f_strikes`.
+pub fn preempt_strikes(ctx: &Ctx, mid: Mid) -> Vec<Mid> {
+    let alive0 = mid.before;
+    let (revealed0, tags0) = (mid.s.revealed, mid.s.tags);
+    let mut out = vec![mid];
+    for f in ctx.fs_list() {
+        let compromised = tags0 & tag_bit(f, Tag::KillFunctional) != 0 || ctx.ds_list().any(|(j, _)| mid.s.hacked[j] & bit(f) != 0);
+        if alive0 & bit(f) == 0 || compromised {
+            continue;
+        }
+        let targets: Vec<Unit> = members_of(ctx.all).filter(|&u| u != f && alive0 & bit(u) != 0 && revealed0 & bit(u) == 0 && mid.s.outside & bit(u) == 0).collect();
+        if targets.is_empty() {
+            continue;
+        }
+        out = out
+            .iter()
+            .flat_map(|m| {
+                targets.iter().map(move |&v| {
+                    let mut m = *m;
+                    let s = &mut m.s;
+                    if s.alive & bit(v) != 0 {
+                        remove_unit(ctx, s, v);
+                        s.revealed &= !bit(v);
+                    }
+                    s.revealed |= bit(f) & s.alive;
+                    s.flags |= if v >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
+                    m
+                })
+            })
+            .collect();
+    }
+    out
+}
+
 /// The strike stage ends: preparations take effect next round.
 pub fn end_strikes(ctx: &Ctx, mid: Mid) -> Mid {
     let mut m = mid;
@@ -1116,7 +1153,14 @@ fn step_from(ctx: &Ctx, st: &State, st2: &State, rnd: usize, out: &mut FxHashMap
             }
         }
         let mut mids: FxHashMap<Mid, u128> = mids.into_iter().fold(FxHashMap::default(), |mut a, (m, n)| {
-            *a.entry(f_strikes(ctx, m)).or_insert(0) += n;
+            let m = f_strikes(ctx, m);
+            if ctx.p.preempt && rnd == 0 {
+                for m in preempt_strikes(ctx, m) {
+                    *a.entry(m).or_insert(0) += n;
+                }
+            } else {
+                *a.entry(m).or_insert(0) += n;
+            }
             a
         });
         for (i, c) in choices.iter().enumerate() {

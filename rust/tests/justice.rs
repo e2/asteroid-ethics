@@ -75,6 +75,12 @@ fn disguises() {
     }
 }
 
+/// Pre-emption: the strikers are aggressors, and enforcement against them stays just.
+#[test]
+fn preemption() {
+    check(Params { preempt: true, ..Params::default() }, 3);
+}
+
 /// Honest mistakes (W8) are repaid and never punished (E5).
 #[test]
 fn mistakes() {

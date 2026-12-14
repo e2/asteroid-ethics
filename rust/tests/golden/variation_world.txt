@@ -24,3 +24,4 @@ the kernel in different worlds, share of scenarios
   disguise speech, staged    3       53,635,741,063,713   59.77%    1.66%   23.73%  0.0002%
   disguise aggr., staged     3       23,515,753,066,623    3.14%    1.13%   40.21%  0.0000%
   no wills                   3       14,745,908,856,477    0.00%    0.00%   40.00%  0.0000%
+  strike first               3              691,782,540  100.00%   99.99%    0.00%  0.0000%
