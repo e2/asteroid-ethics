@@ -109,6 +109,12 @@ answerability that passes the self-application test and is enforceable (justific
 (`ae justify restitution`), restitution in kind is required; seizing other property of the aggressor's while
 it withholds what it took (below) is consistent if an aggressor's exemption covers its goods while it
 aggresses, as it covers its body: a reading, like the exemption.
+The engine doesn't track goods, so a seizure from a D's pledge in the round after a taking covers two
+cases. If the D still holds what it took, the seizure answers an act in progress (substitute restitution,
+the reading just named). If the D consumed it, the seizure is compensation after the act, and needs
+liability (R7″: the exemption lasts for the aggressor's goods, up to the damage; `ae justify
+compensation`). E4 caps every settlement at what was taken, which is that bound. So the engine's
+settlements rest on R7″ for goods, never on the lasting exemption R7′, and they take nothing for punishment.
 The justification model refutes punishment of the body under every reading, and punishment in goods
 (punitive forfeiture, justification.md §4), so the kernel has no punishment; `--punish` adds it only to
 test whether survival notices (§9.12), and E4 rejects it (§8.1). Force goes no further:
