@@ -150,9 +150,25 @@ Done:
 
 1. **Outside review:** circulate the repository; encode each objection received as a rule or a reading
    (literature.md, "Adding a source"); read the sources in its queue.
-2. **The exemption's duration:** find a consideration, inside the test or outside it, that selects between
-   R7 and R7′ (it decides estoppel).
+2. **The exemption's duration:** compensation for a destroyed good separates R7 from liability (R7″) and
+   the lasting exemption (R7′) (#35); what is left is a consideration that selects between R7″ and R7′,
+   which is the dispute between restitution and retribution (it decides estoppel).
 3. **Lean coverage of the extensions:** gifts, credit, restitution and parties are checked within bounds
    only (necessity is proved: `never_held`, `omission_dilemma`).
 4. **An asteroid sandbox:** a visual, playable society of robots under the kernel, where people can try
    scenarios and submit the edge cases they find as golden files.
+5. **Burdens: goods that cost their holder** (issue 002; results 34 and 38 stop short of them). A design:
+   - *The good.* In the sustenance world of `ae justify consequences`, add a burden: a hazard that
+     silences whoever holds it in the next round, as lacking sustenance does. Dropping it takes a round, so
+     holding it always costs one round of arguing.
+   - *Imposed burdens.* Give the holder an imposed delivery (`i>`) of the burden and repeat the two
+     readings of `ae justify imposed`. Prediction: under delivery the receiver's counted dialogue is ended
+     by an act it didn't choose, a silencing like a strike, so delivery fails the test and acceptance
+     passes. For burdens the receiver's consent would then be selected, not a convention (unlike C9).
+   - *Negligence.* Let an uncontained hazard pass to a neighbour after a round unless its holder spends a
+     round containing it. A failure to contain is an omission whose consequence harms, and unlike need
+     (#26) the causal chain starts from the holder's own good. Grade it by consequence (C11) and test
+     whether counting it as an aggression passes, where counting need doesn't.
+   - *Risks.* The hazard's cost must stay a fact about the world, not a norm. Abandoning it must be
+     modelled (where does a dropped hazard go?), or dropping becomes a free exit and the question
+     disappears. Start with two robots and three rounds, then bring what survives to the engine.
