@@ -1,7 +1,11 @@
-# ae: exhaustive enumeration of the kernel
+# ae: the checks behind Asteroid Ethics
 
-Every strategy of the dysfunctional units, every option of the functional ones, counted exactly.
-The model is specified in `../docs/kernel.md`.
+One command-line tool, two models:
+- **`ae justify`**, the justification model (`../docs/justification.md`): every norm for two or three
+  robots over short histories, put to the self-application test, with a witness for every refutation;
+- **`ae report`** and its relatives, the kernel engine (`../docs/kernel.md`): robots, some of them
+  dysfunctional, coordinating under the derived rules. Every strategy of the dysfunctional units and every
+  option of the functional ones are counted exactly.
 
 ```
 cargo build --release

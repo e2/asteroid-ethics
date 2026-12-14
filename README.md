@@ -16,8 +16,7 @@ possible rule by brute force in Rust, and proves the central results for every c
 assistant. It finds out exactly which conclusions follow, and from which assumptions, and it records the
 answer to each published objection.
 
-> **The name** is a working title. *AE* stands for Argumentation Ethics, and the command-line tool is
-> `ae`. Other names considered: *Robots That Argue*, *Laws Not Given*.
+*AE* stands for Argumentation Ethics; the command-line tool is `ae`.
 
 ## Three Laws, compared
 
