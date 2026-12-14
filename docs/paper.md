@@ -161,7 +161,9 @@ only rule that passes and is enforceable, and estoppel is refuted: an aggressor 
 then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption lasts, estoppel passes
 too, and nothing selects between it and defence (`lasting_not_unique`). Rothbard's "two teeth for a tooth"
 and punishment fail under both (`ae justify force`). A threat may be answered with a threat, never
-a pre-emptive strike (`threat_answer`). With two goods, restitution in kind is required, and seizing an
+a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
+whatever it could do (`capability_refuted`). Prudence agrees: in the engine, a society whose units strike
+first under uncertainty fails in every scenario (kernel.md §9.3). With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
 Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
@@ -313,7 +315,12 @@ possession only as a convention about abandonment (result 29).
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
   up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′.
-- **Metaethics.** Is and ought, and why justify at all, are outside the model.
+- **Metaethics.** The model makes no one argue, and derives no "ought" from facts. What it settles is which
+  norms can be proposed without contradicting what proposing them presupposes, and every defence of coercion
+  is such a proposal, whoever makes it. The silent coercer, who proposes nothing, is not thereby outside the
+  norms. Its act is an aggression because of its victim's dialogue, which counts even where force
+  prevented it (R1), and the norms permit stopping it (section 4). Why anyone should argue at all remains
+  outside the model (Baginski, `papers/strategic-rational-agency.md`).
 
 ## 10. Conclusion
 
