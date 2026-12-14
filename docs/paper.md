@@ -162,6 +162,18 @@ and punishment fail under both (`ae justify force`). A threat may be answered wi
 a pre-emptive strike (`threat_answer`). With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
+Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
+ends with the act (`ae justify compensation`). It doesn't need the lasting exemption, though: a liability
+reading (R7″), under which the exemption lasts for the aggressor's goods up to the damage, permits
+compensation and still refutes punishment in goods. On a body that reading is R7, since force restores
+nothing. Whoever holds compensation owed gives up R7, and the choice left is the dispute between
+restitution and retribution. Whose force an aggressor can't object to is settled while it acts: anyone's,
+since otherwise an aggression on a robot that can't answer can't be stopped. After the act, whether a
+lasting exemption is against anyone (so strangers may punish) or the victim only (Rothbard) is a
+convention (`ae justify strangers`). An aggression's degree may count its consequences (a taking of
+sustenance that silences its victim graded as a strike) or not; a need can't count as an aggression
+(`ae justify consequences`).
+
 ## 5. Contracts
 
 - **Delivery.** A delivered gift passes title; title by declaration and voluntary slavery are refuted.
@@ -196,6 +208,13 @@ aggressor's other goods while it withholds what it took is consistent if the exe
   possession. The two differ only on abandonment: whether dropping a good one worked on lets it go. Both
   readings pass the test, so that is a convention (C7), and the premise that dropping lets go (R5) is a
   choice the test doesn't force.
+- **Imposed gifts.** Whether a gift needs its receiver's acceptance is a convention. Acceptance protects
+  the giver, which may recall the good, not the receiver, which under delivery simply drops an unwanted
+  good. The receiver's consent would matter for a good that costs its holder, which the model lacks.
+- **Forced sale.** A taking paid for is refuted, whatever the price: under R5 a holder lets a good go only
+  by dropping or delivering it. Its reading passes only by counting being paid as letting go, which gives
+  up R5, as title by declaration does. So a price for non-users instead of a veto (Steiner's equal shares,
+  a rent on held land) needs R5 rejected.
 
 ## 6. Institutions
 
@@ -288,8 +307,9 @@ possession only as a convention about abandonment (result 29).
   theorem is that the counted dialogues track it and the rivals track other functions or none.
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
   robots, one or two goods; the core is proved at every length.
-- **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7) or lasts (R7′):
-  both pass the test, and estoppel's standing depends on it.
+- **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
+  up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
+  from the other two; estoppel's standing depends on R7′.
 - **Metaethics.** Is and ought, and why justify at all, are outside the model.
 
 ## 10. Conclusion
