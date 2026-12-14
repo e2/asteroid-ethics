@@ -117,6 +117,31 @@ from Hoppe 2016b ("On the Ethics of Argumentation").
 | S15 | Hoppe moved from labour-mixing (1987) to first possession, meaning exclusive physical control (2016b, 2021) | 41–42 | A | **convention** (#29, C7, `ae justify labour`). Working on a good uses it, so labour presupposes possession and acquires nothing first possession doesn't. The two differ only on abandonment: does dropping a good one worked on let it go? Both readings pass the test, so R5's "dropping lets go" is a choice, not forced |
 | S16 | All potential arguers are subjects of identical rights | 55 | A | **discrepancy**. The model gives a potential arguer (a drone) custody, not self-ownership: restraint is permitted, harm forbidden (#11, R8). Identical rights for potential arguers would forbid restraint, which R9 rules out, since a drone could then never be operated and made autonomous |
 
+## "Hoppe's Argument, Checked by Machine" (2026)
+
+*Towards Liberty*, 1 December 2026, no author named
+(towardsliberty.com/articles/naddr1qvzqqqr4gupzpdlddzcx9hntfgfw28749pwpu8sw6rj39rx6jw43rdq4pd276vhuqqwxzun8w4kk2mn5v96xjmmw94jhg6rfvdej66tw94kx2ctwr5k5ac).
+A defender's reconstruction in Lean 4. It states eleven premises: A1–A5, appropriation conditions R1–R4
+(its R-numbers, not ours), and the logical rules L1–L2. It gives a model where all hold and, for each
+premise, a counter-world where the others hold and the conclusion fails. From them it derives self-ownership
+and homesteading. The prose and the start of the Lean file were read. The rest of the file was seen only in
+summary.
+
+The two projects have the same aim and reach the same conclusions by opposite routes. The article puts
+the conclusion's content into its premises and checks that the derivation is valid. This model keeps
+property out of its premises and selects the norms with a test, among every candidate (D3). So the
+article's premises are mostly this model's results.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| T1 | A2: arguing presupposes each person's right to exclusive use of their body | A | **derived** here: exclusivity is part of answerability, and its rival `shared` fails the test (R2, `shared_fails_every`). Answerability is itself derived from the test and fresh start among all standards (#32). Self-ownership follows (#1) |
+| T2 | A4 split into impartiality (across persons) and persistence (across time), after van Dun, against Frederick | A | **derived**: impartiality follows from renaming robots (#23); persistence follows from openness (#33, R13). Neither is a premise here |
+| T3 | R1–R4: use of an unowned good gives title; others' acts can't move an owned good; owners can give; a bare declaration gives nothing. Homesteading is the only rule that meets all four, for the acts of use, gift and declaration | A | **derived**: first possession survives (#1), title by declaration is refuted and transfer is by delivery (#8). The article's uniqueness theorem ranges over rules for three acts. Here the candidates are every assignment of who may use each resource after each history (D3) |
+| T4 | Aggression: a rule under which an owner can lose a good other than by a chosen gift. Physical harm that leaves title unchanged is outside the model | C | **answered**: force is a scale (D4), with defence (#5), prevention (R8) and the kernel's engine. Harm without a change of title is modelled |
+| T5 | Left in prose: survival before argument, a gift recipient's consent, abandonment, harm without a change of title | C | Survival: a counterfactual dialogue counts (R1). Abandonment: a convention (C7, #29). Harm: T4. A recipient's consent: **open** here too, since a gift is delivery and the recipient's choice isn't recorded |
+| T6 | Against Friedman (1988): a rival society either rejects a premise or governs property by acts outside the model, such as taxation | A | Same verdict, without A2. Rival standards fail their own test (#2), and a levy is refuted as a candidate norm (#27) |
+| T7 | Validity is settled by the checker: no `sorry`, no added axioms, only `propext` and `Quot.sound` | (method) | Same standard here, reported by `lean/axioms.sh`. Every theorem rests on at most `propext`, `Quot.sound` and `Classical.choice` |
+
 ## Not yet read
 
 Next to read and encode:
