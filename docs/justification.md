@@ -248,6 +248,21 @@ drops it, which lets it go (R5), so refusal costs nothing. That holds because ev
 of use. The receiver's consent would matter for a good that costs its holder (a hazard, a liability), and
 the model can't express one until harm is measured by its consequences, not only by an act's degree.
 
+**Forced sale** (`ae justify sale`, credit world, 3 rounds). Devrim (2026) leaves rules that give non-users a
+price instead of a veto (Steiner's equal shares, a rent on unimproved land) with the burden of proof. Here a
+robot may take the good from its holder and pay (`$`) in the same round; the payment's value isn't modelled.
+
+| Rule | delivery (R5) | forced sale (being paid is letting go) |
+|---|---|---|
+| a sale needs delivery: the holder keeps title | AE, test passes | refuted at `[AAA $AAB]` (B argues from round 1) |
+| forced sale: a taking paid for passes title | refuted at `[AAA $AAB]` (A argues from round 0) | survives, test passes |
+
+Under R5 a forced sale is refuted: a holder lets a good go only by dropping or delivering it, and a paid
+taking is neither. The forced-sale reading passes the test only because it counts being paid as letting
+go, which gives up R5, as title by declaration does (§3). So a price rule is refuted given R5, whatever
+the price, and whoever proposes one has to reject R5.
+
+
 **Capability** (`ae justify capability`, gifts world, 3 rounds). The good is sustenance: a robot argues in
 a round only if it held the good in the round before, so it is the means to argue (an asteroid miner's
 energy, or the tool that is its only source of it). May consent give it away? Two readings of a gift:

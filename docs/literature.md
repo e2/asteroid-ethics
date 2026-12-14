@@ -163,7 +163,7 @@ at once.
 | D7 | Agent-relative punishment: the victim and its agents may punish, a stranger may not, which needed reason-relative universalisation | C | **convention** after the act (C10, #36): against anyone, strangers may punish; against the victim only, Rothbard's rule passes. While the act lasts the exemption is against anyone, since otherwise an aggression on one who can't answer can't be stopped |
 | D8 | Fraud is a presumed objection to the use one's consent was tricked into | A | **convention** (C8, #30): both readings pass |
 | D9 | Abandonment is ceasing to object, not physical release | A | **convention**: close to the labour reading (C7, #29), which passes and isn't forced |
-| D10 | Rules giving non-users a price instead of a veto (Steiner's shares, land rent) are not refuted; the burden of proof is theirs | C | **open**: a forced sale fits the credit world (`?`, `$`) as a candidate norm, not yet run |
+| D10 | Rules giving non-users a price instead of a veto (Steiner's shares, land rent) are not refuted; the burden of proof is theirs | C | **answered**: a forced sale is refuted given R5, whatever the price; it passes only by counting being paid as letting go (#37) |
 | D11 | Two simultaneous first strikes are both aggression; "earlier" must be strict | C | **open**: not checked for the engine's rounds |
 
 ## Not yet read

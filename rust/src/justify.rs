@@ -151,6 +151,8 @@ pub struct Opts {
     /// if its receiver accepts it, so an imposed one lets nothing go
     impose: bool,
     accept: bool,
+    /// (`ae justify sale`) a taking paid for in its round passes title
+    forced: bool,
     /// Duress: a far good, but a robot answers freely only while the other doesn't hold it hostage (a
     /// fiduciary must answer for its owner's property, so it can't bargain with the robot that holds it).
     duress: bool,
@@ -158,7 +160,7 @@ pub struct Opts {
 
 impl Default for Opts {
     fn default() -> Self {
-        Opts { rounds: 3, standard: Standard::Answerability, defence: false, reliance: true, copyable: false, gifts: false, credit: false, retain: false, resets: false, lapse: false, from: -1, guard_good: true, room: false, sustenance: false, duress: false, threats: false, owners: false, authority: false, disputes: false, promises: false, binding: false, keep_means: false, pool: false, joint: false, work: false, labour: false, fraud: false, informed: false, impose: false, accept: false }
+        Opts { rounds: 3, standard: Standard::Answerability, defence: false, reliance: true, copyable: false, gifts: false, credit: false, retain: false, resets: false, lapse: false, from: -1, guard_good: true, room: false, sustenance: false, duress: false, threats: false, owners: false, authority: false, disputes: false, promises: false, binding: false, keep_means: false, pool: false, joint: false, work: false, labour: false, fraud: false, informed: false, impose: false, accept: false, forced: false }
     }
 }
 
@@ -397,12 +399,14 @@ struct Title {
     informed: bool,
     /// acceptance: an imposed gift, one its receiver didn't choose, passes nothing and lets nothing go
     accept: bool,
+    /// forced sale: a taking paid for in its round passes title, as a gift does
+    forced: bool,
 }
 
-const AE_TITLE: Title = Title { gifts: true, declare: false, retain: false, lapse: false, duress: false, authority: false, promise: false, abandon: false, keep_means: false, joint: false, labour: false, informed: false, accept: false };
+const AE_TITLE: Title = Title { gifts: true, declare: false, retain: false, lapse: false, duress: false, authority: false, promise: false, abandon: false, keep_means: false, joint: false, labour: false, informed: false, accept: false, forced: false };
 
 fn title_of(o: &Opts) -> Title {
-    Title { retain: o.retain, lapse: o.lapse, duress: o.duress, authority: o.authority, promise: o.binding, keep_means: o.keep_means, joint: o.joint, labour: o.labour, informed: o.informed, accept: o.accept, ..AE_TITLE }
+    Title { retain: o.retain, lapse: o.lapse, duress: o.duress, authority: o.authority, promise: o.binding, keep_means: o.keep_means, joint: o.joint, labour: o.labour, informed: o.informed, accept: o.accept, forced: o.forced, ..AE_TITLE }
 }
 
 fn rightful_with(h: &[Sym], t: Title) -> Vec<u8> {
@@ -453,7 +457,7 @@ fn rightful_with(h: &[Sym], t: Title) -> Vec<u8> {
 /// or only authorised gifts count; one on credit unless title is retained; one obtained by fraud unless
 /// consent must be informed; one imposed on its receiver unless the receiver must accept.
 fn gives(ev: u8, t: Title) -> bool {
-    ev == EV_IMPOSE && !t.accept || ev == EV_FRAUD && !t.informed || ev == EV_GIFT && !t.keep_means || ev == EV_UNAUTH && !t.authority || ev == EV_THREAT && !t.duress && !t.authority || ev == EV_CREDIT && !t.retain
+    ev == EV_PAY && t.forced || ev == EV_IMPOSE && !t.accept || ev == EV_FRAUD && !t.informed || ev == EV_GIFT && !t.keep_means || ev == EV_UNAUTH && !t.authority || ev == EV_THREAT && !t.duress && !t.authority || ev == EV_CREDIT && !t.retain
 }
 
 /// The giver x is restrained by the other in the round before a gift or in its round: a gift under duress.
@@ -1105,6 +1109,30 @@ pub fn fraud(o: &Opts) -> String {
     out
 }
 
+/// A forced sale: the non-holder takes the good and pays for it in the same round (`$`).
+const SALE_RULES: [Rule; 2] = [
+    Rule { name: "a sale needs delivery: a taking paid for passes nothing, the holder keeps title", ae: true, f: ae },
+    Rule {
+        name: "forced sale: a taking paid for passes title, so a price replaces the holder's veto",
+        ae: false,
+        f: |h, r| ae_with(h, r, Title { forced: true, ..AE_TITLE }),
+    },
+];
+
+/// `ae justify sale`: may a non-holder take a held good if it pays for it (Steiner's shares, a rent on land:
+/// a price for non-users instead of a veto)? In the credit world, a payment (`$`) in the round of a taking.
+pub fn sale(o: &Opts) -> String {
+    let o = Opts { credit: true, rounds: o.rounds.min(3), ..*o };
+    let about = "a robot may pay (`$`), here in the round it takes the good from its holder; the payment's value isn't modelled";
+    let readings = [("delivery: only the holder's delivery passes title", Opts { forced: false, ..o }), ("forced sale, not R5: being paid is letting go", Opts { forced: true, ..o })];
+    let mut out = format!("forced sale, {}", readings_report(&o, about, readings, &SALE_RULES));
+    out += "\nunder R5 a forced sale is refuted: a holder lets a good go only by dropping or delivering it, and a taking\n";
+    out += "is neither, paid for or not. Its reading passes the test only by counting being paid as letting go, which\n";
+    out += "gives up R5, as title by declaration does. A price for non-users instead of a veto (equal shares, a rent on\n";
+    out += "held land) needs that, whatever the price\n";
+    out
+}
+
 /// An imposed gift (`i>`): the holder delivers the good to a receiver that didn't choose it.
 const IMPOSED_RULES: [Rule; 2] = [
     Rule { name: "delivery: an imposed gift is the receiver's, like any delivered gift", ae: true, f: ae },
@@ -1705,6 +1733,7 @@ pub fn run(args: &[String]) -> String {
         Some("labour") => labour(&o),
         Some("fraud") => fraud(&o),
         Some("imposed") => imposed(&o),
+        Some("sale") => sale(&o),
         Some("capability") => capability(&o),
         Some("parties") => crate::parties::report(),
         Some("necessity") => crate::necessity::report(),
@@ -1712,12 +1741,12 @@ pub fn run(args: &[String]) -> String {
         Some("premises") => premises(),
         Some("characterise") => crate::characterise::report(o.rounds),
         Some("openness") => crate::openness::report(o.rounds),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|strangers|promises|joint|labour|fraud|imposed|capability|parties|necessity|parts|characterise|openness|premises] [options], not {x}"),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|strangers|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|premises] [options], not {x}"),
     }
 }
 
 /// Golden files `justify_NAME.txt`: (name, arguments of `ae justify`).
-pub const JOBS: [(&str, &str); 34] = [
+pub const JOBS: [(&str, &str); 35] = [
     ("default", ""),
     ("rounds4", "--rounds 4"),
     ("defence", "--defence"),
@@ -1750,6 +1779,7 @@ pub const JOBS: [(&str, &str); 34] = [
     ("labour", "labour"),
     ("fraud", "fraud"),
     ("imposed", "imposed"),
+    ("sale", "sale"),
     ("characterise", "--rounds 5 characterise"),
     ("openness", "--rounds 4 openness"),
 ];

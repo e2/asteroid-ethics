@@ -112,6 +112,7 @@ engine studies (corroboration only).
 | 34 | Imposed gifts: whether a gift needs its receiver's acceptance is a convention; both readings pass. Acceptance protects the giver, not the receiver: it lets the giver recall the good. Under delivery an unwanted good is dropped, which lets it go. The receiver's consent would matter for a good that costs its holder, and the model has none | R1–R5, C9 | E `ae justify imposed` (3 rounds) | a gift needs acceptance (Towards Liberty 2026, T5) |
 | 35 | Compensation for a destroyed good is refuted under R7, since the act is over and the aggressor argues anew from what it holds. It passes under liability (R7″), which still refutes punitive seizure, and under the lasting exemption (R7′), which permits both. So compensation doesn't select estoppel: holding it owed rejects R7, and leaves restitution against retribution open | R1–R5, R7, R7″ or R7′ | E `ae justify --rounds 4 compensation` (2 goods, no force on bodies) | Devrim 2026 (`criterion_clash`); restitution theories (Barnett) |
 | 36 | While it acts, an aggressor's exemption is against anyone: where the victim can't answer, defence by the victim only is unenforceable, so anyone may stop an aggression in progress. After the act, whom a lasting exemption is against is a convention: against anyone (R7′), strangers may punish; against the victim only, Rothbard's rule passes and theirs is refuted | R1–R4, R6, R7, C10 | E `ae justify strangers` (3 robots, 3 rounds, two worlds) | Rothbard (only the victim punishes); Devrim 2026 (agent-relative punishment) |
+| 37 | A forced sale (a taking paid for) is refuted given R5, whatever the price; its reading passes the test only by counting being paid as letting go, which gives up R5 | R1–R5 | E `ae justify sale` (3 rounds) | Steiner (equal shares), land rent; Devrim 2026 (price rules left to the burden of proof) |
 
 ## 3. What rejecting a premise costs
 
@@ -121,7 +122,7 @@ engine studies (corroboration only).
 | R4 (no lapse) | property over time; "only while arguing" returns. R4 is derived (#33), so rejecting it means rejecting R13 or R5 | self-ownership at each moment |
 | R12 (fresh start) | the uniqueness among all standards: "first then later" passes the test, and so does "only the first counts" (`fresh_start_needed`) | the result among the seven (#2) |
 | R13 (openness) | R4: the test then accepts every lapse rule, and property over time goes with it; possession as title meets every other condition (`openness_needed`) | self-ownership at each moment; R1 |
-| R5 (letting go) | transfers; title by declaration returns | self-ownership, first possession |
+| R5 (letting go) | transfers; title by declaration and forced sale return (#37) | self-ownership, first possession |
 | R6 or R7 | defence: no force passes (no exemption), or any within a window (wider) | the window theorem itself |
 | R7 for R7′ | the uniqueness of proportionate defence: estoppel becomes consistent | punishment beyond the act's degree stays refuted |
 | R7 for R7″ | nothing selects between them either; compensation for a destroyed good becomes consistent | punishment in goods stays refuted |
