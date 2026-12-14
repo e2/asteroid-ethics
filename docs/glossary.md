@@ -63,6 +63,7 @@ each body (`A` or `B`), and who holds the good (`A`, `B`, `_` nobody, `*` copied
 | `A!`, `B!`, `C!` | the round's changes were made under A's (B's, C's) threat |
 
 **`ae justify restitution`** (two goods). A round is `A's body, B's body, good 1, good 2`, e.g. `[ABA_]`.
+In `ae justify compensation` a good may also be destroyed: `x`, e.g. `[AB_x]`.
 
 **`ae justify necessity`** (units of sustenance). A round lists who holds each unit, e.g. `[A_ AB]`: unit 1
 A's and unit 2 nobody's, then A and B hold one each.

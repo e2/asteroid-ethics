@@ -28,6 +28,7 @@ cargo build --release
 ./target/release/ae justify disputes               # contests and registries without an arbiter
 ./target/release/ae justify firms                  # limited liability toward creditors, victims and officers
 ./target/release/ae justify restitution            # two goods: which of an aggressor's goods answer to its victim
+./target/release/ae justify --rounds 4 compensation # a destroyed good: is compensation owed, and under which reading?
 ./target/release/ae justify promises               # a promise of a future good under two readings of letting go
 ./target/release/ae justify capability             # giving away, or claiming by need, the means to argue
 ./target/release/ae justify parties                # three robots: good faith, arbiters, majorities, orders, threats
@@ -71,7 +72,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `evidence` | the rules of proof without a shared record (a separate model) |
 | `force` | degrees of force (../docs/justification.md §4): proportionality and agents who can't argue |
 | `justify` | the justification model (../docs/justification.md): two robots, every norm for both bodies and one good, answerability and its rivals, the self-application test, copyable goods, viability through the engine, and the check against ../lean/Justify.lean |
-| `restitution` | two goods: which of an aggressor's goods answer to its victim (`ae justify restitution`) |
+| `restitution` | two goods: which of an aggressor's goods answer to its victim (`ae justify restitution`), and compensation for a destroyed one (`ae justify compensation`) |
 | `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
 | `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |
 | `justice` | the justice properties E1–E4 the engine's steps must satisfy (docs/kernel.md §8.1) |

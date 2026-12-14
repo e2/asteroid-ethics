@@ -9,7 +9,7 @@
 //!   ae table   [options] H                  TSV: parameters, outcome, failure atoms, count
 //!   ae variation NAME                       world, mistakes, coalition, defence, evidence, conventions, drones, fleets
 //!   ae evidence NF ND H                     the rules of proof without a shared record
-//!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|promises|joint|labour|fraud|imposed|capability|parties|necessity|parts|characterise|openness|premises]
+//!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|promises|joint|labour|fraud|imposed|capability|parties|necessity|parts|characterise|openness|premises]
 //!              [--rounds T --standard S --defence --copyable --gifts
 //!               --credit --retain --resets --lapse]
 //!                                           the justification model (../docs/justification.md)

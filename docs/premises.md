@@ -23,6 +23,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | R6 | **Enforceability.** One may resist being silenced | a reading; with R7 it selects proportionate defence |
 | R7 | **The exemption.** An aggressor can't object to force up to its own act's degree, while it acts | a reading; no exemption: nothing passes; wider: not unique (`window`); while it acts: proportionate defence alone (`now_unique`) |
 | R7′ | **The lasting exemption.** … up to the degree of its worst act, at any later time | a rival reading of R7: estoppel then passes too, and nothing selects between them (`lasting_not_unique`) |
+| R7″ | **Liability.** … also, once it has destroyed a good its victim was entitled to, to the use of its goods at any later time, up to the damage | a rival reading of R7: compensation for a destroyed good passes, punishment in goods stays refuted (#35). Not tested against the force window |
 | R8 | **Prevention.** An argument not yet begun may not be prevented by force | a reading; selects custody of drones. Its extension to withholding the means to argue (omission) fails the test, or else yields to possession wherever they meet, whatever settles ties (`omission_dilemma`) |
 | R9 | **Possibility.** Making a drone autonomous must stay possible | a reading; rules out protection that forbids operation |
 | R10 | **Duress.** A threat to a good one holds decides one's answer, so a dialogue relies on every such good | a reading for humans; for a fiduciary robot it follows from F8. Hoppe (1987, quoted by Slenzok 2022, fn. 10) makes validity what one can agree to "not under threat of violence": support for it |
@@ -108,6 +109,7 @@ engine studies (corroboration only).
 | 32 | Answerability characterised: every standard (any function from a history to the dialogues that count; no order, no pairwise rule, no neutrality) that passes the self-application test and starts afresh covers each point with `r`'s robot, and answerability does both. Without R12 or without the test, other verdicts survive | the test, R12, F4 | L `characterise`, `answerability_axioms`, `answerability_unique` (any length, any number of robots), each condition needed (`fresh_start_needed`, `test_needed`); E `ae justify characterise` (every standard, 1–5 rounds, 2 and 3 robots) | "seven standards are a chosen family"; "R1 is assumed, not derived" |
 | 33 | Persistence from openness: for any lapse rule in force where it begins and lapsed by letting go (R5), openness and fresh start give R4's verdict. The test without openness accepts every local lapse rule | R13, R5, R12 | L `openness`, `r4_unique`, `r4_conditions` (any lapse rule, length, robots), openness needed (`openness_needed`); E `ae justify openness` (256 lapse rules with pauses: 2 robots 1–4 rounds, 3 robots 1–3) | Murphy and Callahan (only while arguing); "R4 is assumed"; possession as title |
 | 34 | Imposed gifts: whether a gift needs its receiver's acceptance is a convention; both readings pass. Acceptance protects the giver, not the receiver: it lets the giver recall the good. Under delivery an unwanted good is dropped, which lets it go. The receiver's consent would matter for a good that costs its holder, and the model has none | R1–R5, C9 | E `ae justify imposed` (3 rounds) | a gift needs acceptance (Towards Liberty 2026, T5) |
+| 35 | Compensation for a destroyed good is refuted under R7, since the act is over and the aggressor argues anew from what it holds. It passes under liability (R7″), which still refutes punitive seizure, and under the lasting exemption (R7′), which permits both. So compensation doesn't select estoppel: holding it owed rejects R7, and leaves restitution against retribution open | R1–R5, R7, R7″ or R7′ | E `ae justify --rounds 4 compensation` (2 goods, no force on bodies) | Devrim 2026 (`criterion_clash`); restitution theories (Barnett) |
 
 ## 3. What rejecting a premise costs
 
@@ -120,6 +122,7 @@ engine studies (corroboration only).
 | R5 (letting go) | transfers; title by declaration returns | self-ownership, first possession |
 | R6 or R7 | defence: no force passes (no exemption), or any within a window (wider) | the window theorem itself |
 | R7 for R7′ | the uniqueness of proportionate defence: estoppel becomes consistent | punishment beyond the act's degree stays refuted |
+| R7 for R7″ | nothing selects between them either; compensation for a destroyed good becomes consistent | punishment in goods stays refuted |
 | R8, R9 | custody of drones; never-arguers were unprotected anyway | autonomous robots' rights |
 | R10 and R11 | far goods: they become a convention | bodies, room, sustenance |
 | F5 | the IP result (for goods whose copying harms the holder) | everything else |

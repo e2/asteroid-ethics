@@ -694,6 +694,30 @@ substitute restitution: consistent exactly when the exemption covers an aggresso
 aggresses, as the force window's covers its body. That is a reading, like the exemption itself (§7, 4).
 Whether an owner who instructed a taking answers with its goods needs a third party, and stays argued.
 
+**Compensation** (`ae justify compensation`, the same world with no force on bodies, 4 rounds). A holder may
+destroy a good (`x`): no one holds it again. Taking back a good the aggressor still holds answers an act in
+progress. Compensation for a destroyed good comes after the act has ended, so it turns on how long the
+exemption lasts. Three readings of what an aggressor can't object to:
+- **while it acts** (R7): the use of its means while it uses the victim's;
+- **liability** (R7″): also, once it has destroyed a good the victim was entitled to, the use of its goods
+  for good, up to the damage (with two goods, the one left);
+- **lasting** (R7′): also, once it has aggressed, the use of its goods at any later time.
+
+| Rule | while it acts (R7) | liability (R7″) | lasting (R7′) |
+|---|---|---|---|
+| restitution in kind | AE | AE | AE |
+| substitute restitution | consistent | consistent | consistent |
+| punitive seizure | refuted at `[AB_A AB_B ABB_]` | refuted at `[AB_A AB_B ABB_]` | consistent |
+| compensation: once the aggressor destroyed the victim's good, its own good is the victim's for good | refuted at `[AB_A AB_B AB_x ABBx]` | consistent | consistent |
+
+In the witness, B takes A's good 2, destroys it, then takes up good 1, which nobody holds. The act is over,
+and B argues anew from good 1, so under R7 A gets nothing for the good B destroyed. Devrim (2026,
+`criterion_clash`) is right that an exemption ending with the act refuses compensation for a destroyed good.
+But compensation doesn't select estoppel: liability permits it and still refutes punishment in goods. Whoever
+holds that compensation is owed gives up R7. The choice left, liability or the lasting exemption, is the
+dispute between restitution and retribution, and the model doesn't settle it. At 3 rounds compensation
+passes even under R7, because taking and destroying use every round and nothing comes after the act.
+
 **In Lean.** `passes` proves that answerability passes for one good, at every horizon and for any number
 of robots: the proposer's dialogue counts and covers its good until it lets go, and every counted dialogue
 in force is the proposer's. Each rival fails on a concrete history, checked by `decide`, and at every
