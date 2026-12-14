@@ -8,7 +8,7 @@ use crate::params::{Params, RULES};
 use crate::search::run;
 
 pub fn header() -> String {
-    let mut h: Vec<String> = ["nf", "nd", "nl", "defence", "wills", "ostracism", "admission", "classes", "j3_order", "A8", "K2", "K7", "J3", "record", "prepared", "late", "slips", "pledge", "h", "outcome", "success", "lost", "gap", "mistake"]
+    let mut h: Vec<String> = ["nf", "nd", "nl", "defence", "punish", "wills", "ostracism", "admission", "classes", "j3_order", "A8", "K2", "K7", "J3", "record", "prepared", "late", "slips", "pledge", "h", "outcome", "success", "lost", "gap", "mistake"]
         .into_iter()
         .map(String::from)
         .collect();
@@ -28,7 +28,7 @@ pub fn rows(p: &Params, h: usize) -> Vec<String> {
     v.into_iter()
         .map(|(o, n)| {
             let mut cols: Vec<String> = vec![p.nf.to_string(), p.nd.to_string(), p.nl.to_string(), p.defence.name().to_string()];
-            cols.extend([b(p.wills), b(p.ostracism), b(p.admission), p.classes.to_string(), p.j3_order.to_string()]);
+            cols.extend([b(p.punish), b(p.wills), b(p.ostracism), b(p.admission), p.classes.to_string(), p.j3_order.to_string()]);
             cols.extend(RULES.iter().map(|r| b(p.rules.has(*r))));
             cols.extend([p.record.name().to_string(), b(p.prepared), b(p.late), p.slips.to_string(), p.pledge.to_string(), h.to_string()]);
             cols.extend([o.render(), o.success.map_or("-".into(), |s| format!("{s:?}")), o.lost.to_string(), b(o.gap), b(o.mistake)]);

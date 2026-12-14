@@ -32,6 +32,7 @@ pub enum Success {
     Seized,
     ResistedSeizure,
     NeverEntered,
+    Punished,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
@@ -100,6 +101,7 @@ impl Outcome {
                 Success::Seized => "SUCCESS: what D took was seized back, 0 F lost".into(),
                 Success::ResistedSeizure => "SUCCESS: D disabled while resisting the seizure, 0 F lost".into(),
                 Success::NeverEntered => "SUCCESS: D never entered, 0 F lost".into(),
+                Success::Punished => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
             }
         };
         let s = if self.l_killed { s + ", L killed" } else { s };
@@ -177,6 +179,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         Success::ResistedSeizure
     } else if f & flag::STOPPED != 0 {
         Success::DisabledForTaking
+    } else if f & flag::PUNISHED != 0 {
+        Success::Punished
     } else if f & flag::SEIZED != 0 {
         Success::Seized
     } else if f & flag::PAID != 0 {

@@ -59,6 +59,15 @@ fn pledges() {
     check(Params { pledge: 1, ..Params::default() }, 3);
 }
 
+/// Punishment (`--punish`) survives (`ae reach --punish on` closes with no failure), and E4 catches it.
+#[test]
+fn punishment_is_unjust() {
+    let caught = std::panic::catch_unwind(|| check(Params { punish: true, pledge: 1, ..Params::default() }, 3));
+    let msg = caught.expect_err("punishment passed the justice checks");
+    let msg = msg.downcast_ref::<String>().cloned().unwrap_or_default();
+    assert!(msg.starts_with("E4"), "{msg}");
+}
+
 #[test]
 fn drones_and_owners() {
     for custody in [Custody::Begun, Custody::Future, Custody::Custodial] {
@@ -92,6 +101,13 @@ fn detects_violations() {
     assert!(enforcement(&ctx, &taker, &State { alive: ctx.all & !bit(d), ..taker }).unwrap_err().starts_with("E2"));
     // ... but disabled, as the engine does, is permitted
     assert!(enforcement(&ctx, &taker, &State { disabled: bit(d), ..taker }).is_ok());
+    // E4: a debt of one settled by taking two from the pledge
+    let mut debtor = before;
+    debtor.pledge[0] = 2;
+    debtor.owed[0] = bit(0);
+    let mut twice = debtor;
+    twice.pledge[0] = 0;
+    assert!(enforcement(&ctx, &debtor, &twice).unwrap_err().starts_with("E4"));
     // E3: a claim held by a unit removed
     let mut s = State { alive: ctx.all & !bit(0), ..State::default() };
     s.owed[0] = bit(0);

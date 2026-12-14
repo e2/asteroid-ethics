@@ -34,7 +34,8 @@ The enumeration shows that a world as in §1, with units that follow the law and
 suffices; that part rests on the world and on character (§10).
 
 **The criterion is justice, not survival** (§8.1). Part (b) of the question is kept as corroboration: a
-community can lose every member without anyone acting unjustly (§9.9). What the engine must show is that its members never use force the
+community can survive under a rule the justification model refutes (punishment, §9.12), and lose every
+member without anyone acting unjustly (§9.9). What the engine must show is that its members never use force the
 law doesn't permit, checked at every step, not by counting scenarios.
 
 ---
@@ -106,7 +107,8 @@ answerability that passes the self-application test and is enforceable (justific
 it withholds what it took (below) is consistent if an aggressor's exemption covers its goods while it
 aggresses, as it covers its body: a reading, like the exemption.
 The justification model refutes punishment of the body under every reading, and punishment in goods
-(punitive forfeiture, justification.md §4), so the engine has no punishment. Force goes no further:
+(punitive forfeiture, justification.md §4), so the kernel has no punishment; `--punish` adds it only to
+test whether survival notices (§9.12), and E4 rejects it (§8.1). Force goes no further:
 
 | Aggression | Consequence |
 |---|---|
@@ -310,15 +312,18 @@ which functional units use force:
 | E1, force only on proof | a unit is removed or disabled only if proven an aggressor (revealed), armed and asked to stand down, or a debtor whose taking all saw |
 | E2, proportionate force | a unit is removed (a strike) only for a kill; any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only` |
 | E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
+| E4, restitution, no more | a settlement takes from a taker no more than it took: its pledge pays at most what it owes, and no settlement takes it twice. Checked, not proved in Lean |
 
 In Lean (`AE.Justice`), for an abstract step: E1 and E2 hold of every enforcement step that uses no more
 force than the response to what is proven (`e1`, `e2`, and within the force window `e2_window`), so of
 runs of every length; E3 holds in every reachable state, by induction on runs (`e3`), given that a removed
-unit's claims pass to its heir or lapse. That the Rust steps are such steps is what the tests check.
+unit's claims pass to its heir or lapse. E4 has no Lean counterpart. That the Rust steps are such steps
+is what the tests check.
 The tests check them on every step reachable within three rounds: the kernel; without defence or
 evaluation; under every record; with visible preparation; pledges; drones under every
 custody; owners with transfers and prices (two aggressors: `--ignored`). Every step passes, removals and
-disablings occur (the checks aren't vacuous), and a test confirms each check catches its violation.
+disablings occur (the checks aren't vacuous), and a test confirms each check catches its violation. With
+`--punish on` E4 fails, as it should: punishment is unjust even where nothing fails (§9.12).
 
 What became of the aggressions is a fact about who was able to act, not about the rules. Each report ends
 with a **remedy** line: remedied (or none), proven but unremedied (nobody able was left), or unproven (no
@@ -586,6 +591,11 @@ and with evaluation (K2) a harmful proposal is declined anyway.
 - **No wills** (`--wills off`): with one D, no count changes. With two Ds the rare gap of §9.5 disappears:
   it came from a D inheriting a defer.
 - **Ostracism on testimony**: §9.3.
+- **Punishment** (`--punish on`): a victim may take back twice what was taken, restitution and as much
+  again. Nothing fails: the states close at round 10 with 39,328 states and no failure (`ae reach --punish
+  on`), and in `ae variation world` the row "victims may punish" fails in 0.00% at h=3. Without defence it
+  changes little (`ae variation conventions`: 41.20% failing, against 41.55% for the core alone). So survival can't tell a just rule
+  from one the justification model refutes; the justice check can, and E4 rejects it (§8.1).
 
 ---
 

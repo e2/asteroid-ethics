@@ -34,7 +34,7 @@ fn share(res: &FxHashMap<Outcome, u128>, f: impl Fn(&Outcome) -> bool) -> f64 {
 /// The kernel in different worlds: what fails, what is lost, what is left undone.
 pub fn world() -> String {
     let base = Params::default();
-    let rows: [(&str, Params, usize); 18] = [
+    let rows: [(&str, Params, usize); 19] = [
         ("2F, 1 D", base, 3),
         ("2F, 1 D, one class", Params { classes: 1, ..base }, 3),
         ("3F, 1 D", Params { nf: 3, ..base }, 2),
@@ -52,6 +52,7 @@ pub fn world() -> String {
         ("defence by choice", Params { defence: Defence::Choice, ..base }, 3),
         ("defence hired, one class", Params { defence: Defence::Hired, classes: 1, ..base }, 3),
         ("late, admission", Params { late: true, admission: true, ..base }, 3),
+        ("victims may punish", Params { punish: true, ..base }, 3),
         ("no wills", Params { wills: false, ..base }, 3),
     ];
     let mut out = String::from("the kernel in different worlds, share of scenarios\n");
@@ -203,10 +204,11 @@ pub fn core(defence: bool) -> Params {
 pub fn conventions() -> String {
     let core = core(false);
     let all = Params { defence: Defence::All, ..Params::default() };
-    let rows: [(&str, Params, usize); 11] = [
+    let rows: [(&str, Params, usize); 12] = [
         ("core only: no defence", core, 3),
         ("core + wills", Params { wills: true, ..core }, 3),
         ("core + pledges (contracts)", Params { pledge: 1, ..core }, 3),
+        ("core + punishment", Params { punish: true, ..core }, 3),
         ("core + defence by choice", Params { rules: Rules::ALL, defence: Defence::Choice, ..core }, 3),
         ("core + defence hired, one class", Params { rules: Rules::ALL, defence: Defence::Hired, classes: 1, ..core }, 3),
         ("core + defence by all", Params { rules: Rules::ALL, defence: Defence::All, ..core }, 3),

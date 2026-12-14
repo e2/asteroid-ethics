@@ -208,6 +208,8 @@ enum Debt {
     Seize,
     /// D resists the seizure with force: a new aggression, overcome by disabling D for the round
     Resist,
+    /// the victim takes back twice what was taken (Params.punish): restitution and as much again
+    Punish,
     /// the victim forgives
     Forgive,
 }
@@ -225,6 +227,7 @@ fn settle_debt(ctx: &Ctx, st: &State, i: usize, how: Debt) -> State {
     let n = s.owed[i].count_ones() as u8;
     s.owed[i] = 0;
     if how != Debt::Forgive {
+        let n = if how == Debt::Punish { 2 * n } else { n };
         s.pledge[i] -= n.min(s.pledge[i]);
     }
     match how {
@@ -235,6 +238,7 @@ fn settle_debt(ctx: &Ctx, st: &State, i: usize, how: Debt) -> State {
             s.flags |= flag::RESISTED;
         }
         Debt::Forgive => s.flags |= flag::PARDONED,
+        Debt::Punish => s.flags |= flag::PUNISHED,
     }
     s
 }
@@ -417,6 +421,9 @@ fn enforce_options_after(ctx: &Ctx, st: &State) -> Vec<State> {
             hows.extend([Debt::Seize, Debt::Resist]);
         }
         hows.push(Debt::Forgive);
+        if ctx.p.punish {
+            hows.push(Debt::Punish);
+        }
         any = true;
         combos = combos.iter().flat_map(|s| hows.iter().map(move |h| (s, *h))).map(|(s, h)| settle_debt(ctx, s, i, h)).collect();
     }

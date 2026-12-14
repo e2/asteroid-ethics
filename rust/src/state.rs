@@ -29,6 +29,7 @@ pub mod flag {
     pub const STOPPED: u32 = 1 << 12;
     /// a D killed a lawful unit
     pub const L_KILLED: u32 = 1 << 13;
+    pub const PUNISHED: u32 = 1 << 14;
     /// a victim took back twice what was taken from it
     /// the drone died for want of an operator (Params.drone)
     pub const UNATTENDED: u32 = 1 << 15;

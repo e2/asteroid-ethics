@@ -50,7 +50,7 @@ cargo test --release --test justice -- --ignored    # justice properties with tw
 Options (every command): `--nf N --nd N --nl N --classes C --j3 ORDER --without A8|K2|K7|J3`
 `--record possession|violent|private --prepared on|off --late on|off --slips N --pledge N`
 `--drone M --custody begun|future|custodial --commission on|off --drones N --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off`
-`--defence all|choice|hired --wills on|off --ostracism on|off --admission on|off`.
+`--defence all|choice|hired --punish on|off --wills on|off --ostracism on|off --admission on|off`.
 Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ulimit -v`.
 
 ## Modules, in dependency order
@@ -72,7 +72,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `restitution` | two goods: which of an aggressor's goods answer to its victim (`ae justify restitution`) |
 | `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
 | `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |
-| `justice` | the justice properties E1–E3 the engine's steps must satisfy (docs/kernel.md §8.1) |
+| `justice` | the justice properties E1–E4 the engine's steps must satisfy (docs/kernel.md §8.1) |
 | `table` | TSV rows: every parameter as a column, every failure atom as a 0/1 column |
 
 ## Invariants the code relies on

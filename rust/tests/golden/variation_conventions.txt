@@ -3,6 +3,7 @@ the derived core, and each convention added: share of scenarios, 2F and 1 D unle
   core only: no defence              3   41.55%    0.87%
   core + wills                       3   41.55%    0.87%
   core + pledges (contracts)         3   41.78%    1.00%
+  core + punishment                  3   41.20%    0.67%
   core + defence by choice           3    0.87%    0.87%
   core + defence hired, one class    3    0.00%    0.00%
   core + defence by all              3    0.00%    0.00%

@@ -167,6 +167,9 @@ pub struct Params {
     /// lawful units: they never aggress, and otherwise do as they like (no character, docs/kernel.md §6)
     pub nl: u8,
     pub defence: Defence,
+    /// a victim may take back up to twice what was taken (restitution and as much again): punishment, which
+    /// the justification model refutes, kept to test whether survival can tell a just rule from an unjust one
+    pub punish: bool,
     /// estates pass by will (off: a dead unit's claims become unowned and end)
     pub wills: bool,
     /// members cut their ties with whoever is accused of an aggression they can't prove, and a D may
@@ -214,13 +217,13 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, punish: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
     }
 }
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
-    /// --nf N --nd N --nl N --defence all|choice|hired --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
+    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
     /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
@@ -241,6 +244,7 @@ impl Params {
                 "--nf" => p.nf = val(&mut i).parse().unwrap(),
                 "--nd" => p.nd = val(&mut i).parse().unwrap(),
                 "--nl" => p.nl = val(&mut i).parse().unwrap(),
+                "--punish" => p.punish = on(&val(&mut i)),
                 "--wills" => p.wills = on(&val(&mut i)),
                 "--ostracism" => p.ostracism = on(&val(&mut i)),
                 "--admission" => p.admission = on(&val(&mut i)),

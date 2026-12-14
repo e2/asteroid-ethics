@@ -6,6 +6,10 @@
 //! - **E2, proportionate force.** A unit is removed (a strike) only for a kill; any other aggressor is at most
 //!   disabled for a round (restraint). Lean: `engine_force_permitted`.
 //! - **E3, claims have holders.** Every claim is held by a unit alive, or has lapsed.
+//! - **E4, restitution, no more.** A settlement takes from a taker no more than it took: its pledge pays at
+//!   most what it owes, and no settlement takes it twice (`--punish`, which the justification model refutes:
+//!   punishment in goods, `ae justify restitution`). Goods are abstract in the engine, so a settlement that
+//!   exceeds the pledge shows only in its record (`flag::PUNISHED`).
 //!
 //! In Lean (`AE.Justice` in ../lean/Justify.lean) E1–E3 hold at every length for an abstract step; the tests
 //! check, within three rounds, that the engine's steps are such steps.
@@ -17,9 +21,9 @@
 use crate::ctx::Ctx;
 use crate::outcome::Outcome;
 use crate::ctx::bit;
-use crate::state::{wrong, State};
+use crate::state::{flag, wrong, State};
 
-/// Check E1 and E2 for an enforcement step: `before` is the state at the start of the round, `after` one of
+/// Check E1, E2 and E4 for an enforcement step: `before` is the state at the start of the round, `after` one of
 /// `engine::enforce_options(before)`.
 pub fn enforcement(ctx: &Ctx, before: &State, after: &State) -> Result<(), String> {
     let debtors = ctx.ds_list().filter(|&(i, _)| before.owed[i] != 0).fold(0, |m, (_, u)| m | bit(u));
@@ -36,6 +40,16 @@ pub fn enforcement(ctx: &Ctx, before: &State, after: &State) -> Result<(), Strin
         if removed & bit(du) != 0 && before.wrong[i] != wrong::KILL {
             return Err(format!("E2: D{} removed without a kill (wrong {})", i + 1, before.wrong[i]));
         }
+        // a revealed taker stopped in this step pays one taking from its pledge, besides what it owes
+        let stopped = (before.revealed & bit(du) != 0 && before.wrong[i] == wrong::TAKE) as u8;
+        let owed = before.owed[i].count_ones() as u8 + stopped;
+        let paid = before.pledge[i].saturating_sub(after.pledge[i]);
+        if paid > owed {
+            return Err(format!("E4: D{} paid {paid} from its pledge for {owed} owed", i + 1));
+        }
+    }
+    if after.flags & !before.flags & flag::PUNISHED != 0 {
+        return Err("E4: a settlement took back twice what was taken".into());
     }
     Ok(())
 }
