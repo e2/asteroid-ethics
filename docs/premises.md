@@ -42,6 +42,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | C6 | a robot's status: principal, or fiduciary of an owner | `ae justify fiduciary` |
 | C7 | abandonment: dropping a good lets it go, or, for a good one worked on, only delivery does (labour) | `ae justify labour` |
 | C8 | fraud: a gift obtained by a false statement lets go (delivery), or lets nothing go (informed consent) | `ae justify fraud` |
+| C9 | acceptance: a gift its receiver didn't choose lets go (delivery), or lets nothing go (acceptance) | `ae justify imposed` |
 
 ### Facts
 
@@ -106,6 +107,7 @@ engine studies (corroboration only).
 | 31 | Disguised proposals: the kernel's record of never failing needs transparency. Read as speech, a disguise defeats K2 (71.39% failing at h=3); read as its deceiver's act, failures fall to 11.87%, all of them a deceiver no member is left to stop | W9, W10, R10 or C5 | S `ae variation world`, `ae report --disguise speech\|author` | malware; "proposing is speech" |
 | 32 | Answerability characterised: every standard (any function from a history to the dialogues that count; no order, no pairwise rule, no neutrality) that passes the self-application test and starts afresh covers each point with `r`'s robot, and answerability does both. Without R12 or without the test, other verdicts survive | the test, R12, F4 | L `characterise`, `answerability_axioms`, `answerability_unique` (any length, any number of robots); E `ae justify characterise` (every standard, 1–5 rounds, 2 and 3 robots) | "seven standards are a chosen family"; "R1 is assumed, not derived" |
 | 33 | Persistence from openness: for any lapse rule in force where it begins and lapsed by letting go (R5), openness and fresh start give R4's verdict. The test without openness accepts every local lapse rule | R13, R5, R12 | L `openness`, `r4_unique`, `r4_conditions` (any lapse rule, length, robots); E `ae justify openness` (256 lapse rules with pauses: 2 robots 1–4 rounds, 3 robots 1–3) | Murphy and Callahan (only while arguing); "R4 is assumed"; possession as title |
+| 34 | Imposed gifts: whether a gift needs its receiver's acceptance is a convention; both readings pass. Acceptance protects the giver, not the receiver: it lets the giver recall the good. Under delivery an unwanted good is dropped, which lets it go. The receiver's consent would matter for a good that costs its holder, and the model has none | R1–R5, C9 | E `ae justify imposed` (3 rounds) | a gift needs acceptance (Towards Liberty 2026, T5) |
 
 ## 3. What rejecting a premise costs
 

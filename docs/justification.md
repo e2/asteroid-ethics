@@ -232,6 +232,22 @@ reading. The model has no counterpart for it, since a history records control, n
 deception that matters most is about a proposal itself, which the kernel tests separately (kernel.md
 §9.12).
 
+**Imposed gifts** (`ae justify imposed`, gifts world, 3 rounds). Fraud bypasses the giver's will. An imposed
+gift bypasses the receiver's: the holder may give the good (`>`), or put it in the hands of a receiver that
+didn't choose it (`i>`). Two readings:
+
+| Rule | delivery (an imposed gift lets go) | acceptance (it lets nothing go) |
+|---|---|---|
+| delivery: the receiver's, like any delivered gift | AE, test passes | refuted at `[AAA i>AAB]` (A argues from round 0) |
+| acceptance: the giver's, which may take it back | refuted at `[AAA i>AAB]` (B argues from round 1) | survives, test passes |
+
+Both readings pass the test, so whether a gift needs acceptance is a convention (C9). The result turns the
+usual motive around. Acceptance is meant to protect the receiver, but here it only lets the giver recall
+the good, and refutes the receiver's dialogue from it. Under delivery a receiver that doesn't want the good
+drops it, which lets it go (R5), so refusal costs nothing. That holds because every good in the model is
+of use. The receiver's consent would matter for a good that costs its holder (a hazard, a liability), and
+the model can't express one until harm is measured by its consequences, not only by an act's degree.
+
 **Capability** (`ae justify capability`, gifts world, 3 rounds). The good is sustenance: a robot argues in
 a round only if it held the good in the round before, so it is the means to argue (an asteroid miner's
 energy, or the tool that is its only source of it). May consent give it away? Two readings of a gift:

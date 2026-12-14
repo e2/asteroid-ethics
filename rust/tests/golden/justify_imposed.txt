@@ -1,0 +1,24 @@
+# justify imposed
+imposed gifts, 3 rounds, standard: answerability, with reliance
+a holder may give the good (`>`), or deliver it to a receiver that didn't choose it (`i>`)
+
+reading: delivery (R5): an imposed gift lets go
+  the good: one verdict everywhere
+  self-application test: passes
+  + delivery: an imposed gift is the receiver's, like any delivered gift
+  - acceptance: an imposed gift stays the giver's, so the giver may take it back
+      the good in round 1 after [AAA i>AAB]: it says A; but B argues from round 1 after [AAA i>AAB], which presupposes that no one else may use the good while the dialogue goes on
+
+reading: acceptance: an imposed gift lets nothing go
+  the good: one verdict everywhere
+  self-application test: passes
+  - delivery: an imposed gift is the receiver's, like any delivered gift
+      the good in round 1 after [AAA i>AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  + acceptance: an imposed gift stays the giver's, so the giver may take it back
+
+both readings pass the test, so whether a gift needs its receiver's acceptance is a convention, like
+fraud. Acceptance doesn't protect the receiver here: it lets the giver recall the good, and refutes the
+receiver's dialogue from it. Under delivery the receiver that doesn't want the good drops it, which lets
+it go (R5). Refusal costs nothing because every good here is of use. A good that costs its holder (a
+hazard, a liability) is where the receiver's consent would matter, and the model has no such goods:
+harm is measured by an act's degree, not its consequences

@@ -125,6 +125,9 @@ Done:
 - fraud: whether a gift obtained by a false statement lets go is a convention, both readings pass; under
   informed consent the giver may take its good back, nothing more (justification.md §3). Among robots the
   fraud that matters is a disguised proposal: the kernel's record needs transparency (kernel.md §9.12).
+- imposed gifts: whether a gift needs its receiver's acceptance is a convention, both readings pass.
+  Acceptance protects the giver, which may recall the good; a receiver's consent would matter only for a
+  good that costs its holder, which waits on harm through consequences.
 
 - capability: whether consent can give away the means to argue (sustenance) is a reading, both pass the
   test; the body never; need gives no title against a holder (justification.md §3).
