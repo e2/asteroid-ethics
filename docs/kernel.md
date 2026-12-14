@@ -629,8 +629,15 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   items don't reach, brings this to 6.65% at h=2. What still fails is the D killing that unit as well,
   or the unit having left the community first. So reading the deceiver as the author restores
   accountability, but not protection. A single disguised message is a strike on every unit at once, and
-  force can answer only after the act. Prevention would need more prudence, such as members that don't all adopt a new item in
-  the same round. The model doesn't encode that yet.
+  force can answer only after the act.
+
+  **Staged adoption** (`--staged on`) is the prudence that prevents it: a new item reaches every unit,
+  but only one adopts it in a round, and the others wait to see what it does. A disguise then compromises
+  at most one unit per round. Under `author` failures fall from 13.44% to 3.14% at h=3 ("disguise aggr.,
+  staged"). What is left is a deceiver that compromises one unit and kills the other in the same round.
+  Under `speech` they fall only from 71.42% to 59.77%: nobody answers for a disguise, so it compromises the
+  units one round after another. Staging is prudence, not justice, and it costs every honest new item a
+  round's delay; it helps only together with holding the deceiver to account.
 
 ---
 

@@ -231,7 +231,9 @@ exemption (section 4). The kernel's record also rests on proposals being transpa
 an item does before it accepts. A dysfunctional robot that disguises a harmful item defeats that
 evaluation. If the disguise is speech, most scenarios fail. If it is its author's act, as under duress,
 the deceiver is stopped and what can be undone is restored. Then failures remain only where one message
-disabled or destroyed every defender at once (kernel.md §9.12).
+disabled or destroyed every defender at once. Staged adoption, where one robot adopts a new item and the
+others wait a round, cuts those to 3.14% at h=3; it does little when nobody answers for the disguise
+(kernel.md §9.12).
 
 ## 8. Earlier replies, made exact
 

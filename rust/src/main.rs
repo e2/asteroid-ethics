@@ -1,6 +1,6 @@
 //! ae: command line. Scenario options (all commands): --nf N --nd N --nl N --classes C --j3 J
 //! --without RULE (A8 K2 K7 J3) --record possession|violent|private --prepared on|off --late on|off
-//! --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --defence all|choice|hired --punish on|off --disguise off|speech|author --wills on|off --ostracism on|off
+//! --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --wills on|off --ostracism on|off
 //! --admission on|off
 //!
 //!   ae report  [options] [--ablations] H    every outcome with its count; --ablations adds each rule off

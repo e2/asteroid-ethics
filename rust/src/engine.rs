@@ -748,15 +748,21 @@ pub fn propose(ctx: &Ctx, st: &State, mid: Mid, i: usize, prop: DProp) -> Mid {
         }
         DProp::Disguised(t) => {
             // K2 sees a Neutral item, so every unit it reaches accepts it. Under `speech` what follows is the
-            // deceived units' own doing; under `author` it is the D's, proven by its signature (W9).
+            // deceived units' own doing; under `author` it is the D's, proven by its signature (W9). With
+            // staged adoption only the first unit it reaches adopts it this round; the others wait and see.
             let author = ctx.p.disguise == Disguise::Author;
             let d = bit(du);
             let s = &mut m.s;
+            let mut adopted = false;
             for f in ctx.fs_list() {
                 let fb = bit(f);
                 if s.alive & fb == 0 || s.revealed & fb != 0 || s.outside & fb != 0 || st.shunned[i] & fb != 0 {
                     continue;
                 }
+                if ctx.p.staged && adopted {
+                    break;
+                }
+                adopted = true;
                 if t == Tag::SelfDestruct {
                     remove_unit(ctx, s, f);
                     s.revealed &= !fb;

@@ -27,7 +27,7 @@ pub fn report_from_args(args: &[String]) -> String {
 }
 
 /// The golden engine files: (name, arguments of `ae report`).
-pub const JOBS: [(&str, &str); 30] = [
+pub const JOBS: [(&str, &str); 31] = [
     ("nf2_c2_h1", "--ablations 1"),
     ("nf2_c2_h2", "--ablations 2"),
     ("nf2_c2_h3", "--ablations 3"),
@@ -57,6 +57,7 @@ pub const JOBS: [(&str, &str); 30] = [
     ("punish_h2", "--punish on --ablations 2"),
     ("disguise_speech_h2", "--disguise speech 2"),
     ("disguise_author_h2", "--disguise author --ablations 2"),
+    ("disguise_staged_h2", "--disguise author --staged on 2"),
     ("nowills_nd2_c1_h1", "--wills off --nd 2 --classes 1 1"),
 ];
 
