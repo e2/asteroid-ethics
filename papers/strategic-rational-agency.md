@@ -232,8 +232,12 @@ Freed from carrying the argument, the agency and escalation arguments become che
 prudence. The model can run both orders: a society whose functional robots strike every unproven unit
 first, and one that uses force only on proof. Pre-emption violates E1, which is the a priori verdict.
 Whether it also costs survival is a separate question, which the model measures (AE-M, `ae variation
-world`, the "strike first" world). The thesis doesn't depend on that measurement: it is corroboration, not
-proof.
+world`, the "strike first" world). In it, every functional robot in the first round strikes some unit that
+nothing has proven an aggressor. Two functional robots and one dysfunctional one are checked over three
+rounds, across every scenario. Every scenario fails, and in all but 0.01% no functional robot is left:
+robots that can't tell an honest unit from a hostile one strike each other as often as the hostile one.
+The order that uses force only on proof fails in none. The agency argument's prediction holds in the model.
+Still, the thesis doesn't depend on it: it is corroboration, not proof.
 
 ---
 

@@ -158,7 +158,11 @@ Done:
    in an abstract one-round form).
 4. **An asteroid sandbox:** a visual, playable society of robots under the kernel, where people can try
    scenarios and submit the edge cases they find as golden files.
-5. **Burdens: goods that cost their holder** (issue 002; results 34 and 38 stop short of them). A design:
+5. **Passive defence and deterrence** (Baginski 2026, B9): a wall that threatens no one uses only its
+   owner's means, and a standing threat is a prepared strike. Model a defence that raises the cost of a
+   taking without threatening, and the ongoing cost of mutual deterrence, and test whether a standing
+   counter-threat may outlast the threat it answers.
+6. **Burdens: goods that cost their holder** (issue 002; results 34 and 38 stop short of them). A design:
    - *The good.* In the sustenance world of `ae justify consequences`, add a burden: a hazard that
      silences whoever holds it in the next round, as lacking sustenance does. Dropping it takes a round, so
      holding it always costs one round of arguing.
