@@ -19,7 +19,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | R2 | **Exclusivity.** A participant's means are its alone while the dialogue goes on | part of R1; its rival `shared` fails the test (`shared_fails_every`) |
 | R3 | **Performative contradiction.** A norm that forbids what a counted dialogue presupposes is refuted | the method's definition of refutation |
 | R4 | **Dialogues don't lapse.** A dialogue goes on until its robot lets go | derived from R13 (openness) and R5, for every lapse rule (Lean: `openness`, `r4_unique`; #33). Without R13 the test leaves it open: all 256 local lapse rules pass it, "only while arguing" among them (`ae justify openness`) |
-| R5 | **Letting go.** A robot lets a good go by dropping it or delivering it (a gift); a body is never let go | assumed; title by declaration, voluntary slavery refuted given it. Its labour variant (dropping a good one worked on lets nothing go) passes the test too: a convention, C7 |
+| R5 | **Letting go.** A robot lets a good go by dropping it or delivering it (a gift); a body is never let go | assumed; title by declaration, voluntary slavery refuted given it. Its labour variant (dropping a good one worked on lets nothing go) passes the test too: a convention, C7. Read as losing hold, possession as title meets openness and the other conditions (Lean: `r5_needed`) |
 | R6 | **Enforceability.** One may resist being silenced | a reading; with R7 it selects proportionate defence |
 | R7 | **The exemption.** An aggressor can't object to force up to its own act's degree, while it acts | a reading; no exemption: nothing passes; wider: not unique (`window`); while it acts: proportionate defence alone (`now_unique`). Against anyone, not the victim only: where the victim can't answer, nothing else is enforceable (#36) |
 | R7′ | **The lasting exemption.** … up to the degree of its worst act, at any later time | a rival reading of R7: estoppel then passes too, and nothing selects between them (`lasting_not_unique`) |
@@ -124,7 +124,7 @@ engine studies (corroboration only).
 | R4 (no lapse) | property over time; "only while arguing" returns. R4 is derived (#33), so rejecting it means rejecting R13 or R5 | self-ownership at each moment |
 | R12 (fresh start) | the uniqueness among all standards: "first then later" passes the test, and so does "only the first counts" (`fresh_start_needed`) | the result among the seven (#2) |
 | R13 (openness) | R4: the test then accepts every lapse rule, and property over time goes with it; possession as title meets every other condition (`openness_needed`) | self-ownership at each moment; R1 |
-| R5 (letting go) | transfers; title by declaration and forced sale return (#37) | self-ownership, first possession |
+| R5 (letting go) | transfers; title by declaration and forced sale return (#37); read as losing hold, possession as title meets openness (Lean: `r5_needed`) | self-ownership, first possession |
 | R6 or R7 | defence: no force passes (no exemption), or any within a window (wider) | the window theorem itself |
 | R7 for R7′ | the uniqueness of proportionate defence: estoppel becomes consistent | punishment beyond the act's degree stays refuted |
 | R7 for R7″ | nothing selects between them either; compensation for a destroyed good becomes consistent | punishment in goods stays refuted |

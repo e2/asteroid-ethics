@@ -33,7 +33,8 @@ Proved here, with no premise beyond these definitions:
   anything a round records), if dialogues are in force where they begin and lapse by the time their robot
   lets go (R5), openness (the proposer keeps the good until it lets go) and fresh start give `r`'s verdict:
   answerability's with R4, which meets every condition (`r4_conditions`). Without openness, possession as
-  title meets the others (`openness_needed`).
+  title meets the others (`openness_needed`), and so it does if letting go is read as losing hold instead of
+  R5's release (`r5_needed`).
 
 The second part, `AE.Exec`, makes every standard of `rust/src/justify.rs` executable and proves each rival
 fails the self-application test on a concrete history and on a history of every length (`rivals_every_length`);
@@ -1296,6 +1297,60 @@ theorem openness_needed : Begins (R := Bool) id inNow ∧ EndsByR5 (R := Bool) i
       exact ⟨k, Nat.le_refl _, by simp; omega, by rw [← hd]; exact hh, rfl⟩
     · rintro ⟨n, hkn, -, hh, rfl⟩
       exact ⟨k, Nat.le_refl _, by simp; omega, by rw [hd]; exact hh, rfl⟩
+
+/-! ### R5 can't be dropped
+
+Openness ties the proposer to the good until it lets go, and R5 says what letting go is: a release (the
+holder held it, then nobody did). Read instead as *losing hold*, any change from the holder to someone
+else, openness no longer protects against a taking: possession as title ("in force only where it begins",
+every dialogue counted) meets openness so read, and differs from `r` (`r5_needed`). -/
+
+/-- Robot `x` lost hold of the good in one of the last `n` rounds of `h`: it held it, then didn't. -/
+def lost (x : R) : Hist R → Nat → Prop
+  | _, 0 => False
+  | [], _ + 1 => False
+  | g :: h, n + 1 => (holder h = some x ∧ g ≠ some x) ∨ lost x h n
+
+/-- Openness with letting go read as `rel`. -/
+def OpennessBy (rel : R → Hist R → Nat → Prop) (inF : Hist R → Nat → Nat → Prop) (sel : Hist R → Nat → Prop) :
+    Prop :=
+  ∀ (q : Hist R) (x : R), holder (q.drop (q.length - 1)) = some x → ∀ k, k < q.length →
+    ¬ rel x (q.drop k) (q.length - 1 - k) → ∀ y, (coversL id inF q (sel q) k y ↔ y = x)
+
+theorem holds_unless_lost (x : R) : ∀ (n : Nat) (h : Hist R), holder (h.drop n) = some x → ¬ lost x h n →
+    holder h = some x := by
+  intro n
+  induction n with
+  | zero => intro h hd _; simpa using hd
+  | succ n ih =>
+    intro h hd nl
+    cases h with
+    | nil => simp [holder] at hd
+    | cons g h =>
+      simp only [lost, not_or] at nl
+      simp only [List.drop_succ_cons] at hd
+      have hh := ih h hd nl.2
+      simp only [holder]
+      by_cases e : g = some x
+      · exact e
+      · exact absurd ⟨hh, e⟩ nl.1
+
+theorem r5_needed : OpennessBy (R := Bool) lost inNow selAll ∧
+    coversL id inNow [some true, some false] (selAll [some true, some false]) 0 true ∧
+    r [some true, some false] = some false := by
+  refine ⟨?_, ⟨0, trivial, Nat.le_refl _, by decide, rfl, rfl⟩, by decide⟩
+  intro q x hx k hk nl y
+  have hq : holder (q.drop k) = some x := by
+    apply holds_unless_lost x (q.length - 1 - k) (q.drop k) _ nl
+    rw [List.drop_drop, show k + (q.length - 1 - k) = q.length - 1 by omega]
+    exact hx
+  simp only [coversL, selAll, inNow, List.map_id, true_and]
+  constructor
+  · rintro ⟨n, -, -, hh, rfl⟩
+    rw [hq] at hh
+    exact (Option.some.inj hh).symm
+  · rintro rfl
+    exact ⟨k, Nat.le_refl _, hk, hq, rfl⟩
 
 end Openness
 
