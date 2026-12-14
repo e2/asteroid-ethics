@@ -14,6 +14,7 @@
 //! - `justify`: the justification model: two robots, both bodies and one good; which norms survive the
 //!   presuppositions of argumentation, its self-application test, and the closed form.
 //! - `table`: rows of (parameters, outcome, count) for analysis across parameters.
+pub mod characterise;
 pub mod ctx;
 pub mod engine;
 pub mod evidence;
@@ -25,6 +26,7 @@ pub mod restitution;
 pub mod force;
 pub mod justify;
 pub mod necessity;
+pub mod openness;
 pub mod outcome;
 pub mod params;
 pub mod report;

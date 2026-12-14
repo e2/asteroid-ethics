@@ -1670,12 +1670,14 @@ pub fn run(args: &[String]) -> String {
         Some("necessity") => crate::necessity::report(),
         Some("parts") => parts(&o),
         Some("premises") => premises(),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|promises|joint|labour|fraud|capability|parties|necessity|parts|premises] [options], not {x}"),
+        Some("characterise") => crate::characterise::report(o.rounds),
+        Some("openness") => crate::openness::report(o.rounds),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|promises|joint|labour|fraud|capability|parties|necessity|parts|characterise|openness|premises] [options], not {x}"),
     }
 }
 
 /// Golden files `justify_NAME.txt`: (name, arguments of `ae justify`).
-pub const JOBS: [(&str, &str); 29] = [
+pub const JOBS: [(&str, &str); 31] = [
     ("default", ""),
     ("rounds4", "--rounds 4"),
     ("defence", "--defence"),
@@ -1705,6 +1707,8 @@ pub const JOBS: [(&str, &str); 29] = [
     ("joint", "joint"),
     ("labour", "labour"),
     ("fraud", "fraud"),
+    ("characterise", "--rounds 5 characterise"),
+    ("openness", "--rounds 4 openness"),
 ];
 
 pub fn golden(args: &str) -> String {

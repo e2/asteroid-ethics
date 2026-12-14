@@ -1,0 +1,34 @@
+# justify --rounds 5 characterise
+Characterisation of answerability: every standard, as any function from a track to the dialogues that count
+(the good; tracks of 1 to 5 rounds; `[_AB]`: nobody holds it in round 1, A in round 2, B in round 3;
+ a verdict gives each round's value: A, B, C, `*` anyone, `!` no value).
+axioms: N every point keeps a value; T the self-application test (from every proposal on);
+        M fresh start: once every counted dialogue has lapsed, what counts next is what counts on the track from there
+
+2 robots:
+  the named standards, and the axioms each violates (first witness):
+    answerability     satisfies N, T, M
+    later             violates T at [AB]
+    all               violates N at [AB], T at [AB]
+    neither           violates T at [AB], M at [AB]
+    authority         violates T at [BA]
+    first then later  violates M at [A_AB]
+  every standard satisfying N, T, M: 363 tracks; answerability admissible on 363; one counted set on 155; one verdict on 363; none admissible on 0
+  every standard satisfying N, T: 363 tracks; answerability admissible on 363; one counted set on 45; one verdict on 147; none admissible on 0
+    first track with another verdict: [_A] answerability counts A@2 (*A); also admissible: none (**)
+  every standard satisfying N, M: 363 tracks; answerability admissible on 363; one counted set on 67; one verdict on 121; none admissible on 0 (M checked against answerability's verdict where a shorter track has several)
+    first track with another verdict: [A] answerability counts A@1 (A); also admissible: none (*)
+
+3 robots:
+  the named standards, and the axioms each violates (first witness):
+    answerability     satisfies N, T, M
+    later             violates T at [AB]
+    all               violates N at [AB], T at [AB]
+    neither           violates T at [AB], M at [AB]
+    authority         violates T at [BA]
+    first then later  violates M at [A_AB]
+  every standard satisfying N, T, M: 1364 tracks; answerability admissible on 1364; one counted set on 623; one verdict on 1364; none admissible on 0
+  every standard satisfying N, T: 1364 tracks; answerability admissible on 1364; one counted set on 260; one verdict on 704; none admissible on 0
+    first track with another verdict: [_A] answerability counts A@2 (*A); also admissible: none (**)
+  every standard satisfying N, M: 1364 tracks; answerability admissible on 1364; one counted set on 197; one verdict on 341; none admissible on 0 (M checked against answerability's verdict where a shorter track has several)
+    first track with another verdict: [A] answerability counts A@1 (A); also admissible: none (*)

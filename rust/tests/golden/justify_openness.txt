@@ -1,0 +1,47 @@
+# justify --rounds 4 openness
+Openness: which lapse rules survive, with pauses (`Ab`: A holds the good, B argues; `_`: nobody holds it)
+a lapse rule ends a dialogue in the rounds whose situation for its robot it lists (8 situations, 256 rules)
+(a) the self-application test: the proposer keeps the good while its dialogue is in force under the rule
+(b) openness: the proposer keeps the good until it lets go (a claim stays open until withdrawn, R5)
+
+2 robots, 1 to 4 rounds:
+  named rules:
+    R4                   (a) passes
+                         (b) passes
+    on pause             (a) passes
+                         (b) fails at [Aa A] (proposed in round 1, lost in round 2)
+    only while it holds  (a) passes
+                         (b) fails at [Aa B] (proposed in round 1, lost in round 2)
+    never                (a) passes
+                         (b) passes
+  every rule: 22620 tracks; 256 of 256 pass (a), 8 pass (b)
+    passes (b): never  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, paused  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing; lets go, paused  <- R4
+    passes (b): holds, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing; holds, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, paused; holds, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing; lets go, paused; holds, arguing  (its robot begins a new dialogue in the same round; verdict equal to R4's on every track)
+  of the 64 rules that end a dialogue when its robot lets go (R5): 64 pass (a), 2 pass (b)
+
+3 robots, 1 to 3 rounds:
+  named rules:
+    R4                   (a) passes
+                         (b) passes
+    on pause             (a) passes
+                         (b) fails at [Aa A] (proposed in round 1, lost in round 2)
+    only while it holds  (a) passes
+                         (b) fails at [Aa B] (proposed in round 1, lost in round 2)
+    never                (a) passes
+                         (b) passes
+  every rule: 33824 tracks; 256 of 256 pass (a), 8 pass (b)
+    passes (b): never  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, paused  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing; lets go, paused  <- R4
+    passes (b): holds, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing; holds, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, paused; holds, arguing  (in force past letting go: R5 excludes it)
+    passes (b): lets go, arguing; lets go, paused; holds, arguing  (its robot begins a new dialogue in the same round; verdict equal to R4's on every track)
+  of the 64 rules that end a dialogue when its robot lets go (R5): 64 pass (a), 2 pass (b)

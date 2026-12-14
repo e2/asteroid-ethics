@@ -25,6 +25,14 @@ Proved here, with no premise beyond these definitions:
   lets go.
 * `gift`: a gift is its holder's release and the receiver's take-up at once, after which the receiver is
   entitled.
+* `characterise`, `answerability_unique`: among *all* standards (any function from a history to the
+  dialogues that count), those that pass the self-application test and start afresh once every counted
+  dialogue has lapsed cover each point with `r`'s robot, and answerability is one of them
+  (`answerability_axioms`).
+* `openness`, `r4_unique`: R4 derived. Whatever the lapse rule (any predicate, which may depend on pauses or
+  anything a round records), if dialogues are in force where they begin and lapse by the time their robot
+  lets go (R5), openness (the proposer keeps the good until it lets go) and fresh start give `r`'s verdict:
+  answerability's with R4, which meets every condition (`r4_conditions`).
 
 The second part, `AE.Exec`, makes every standard of `rust/src/justify.rs` executable and proves each rival
 fails the self-application test on a concrete history and on a history of every length (`rivals_every_length`);
@@ -679,6 +687,540 @@ theorem guaranteed_excludes (x y : R) (hxy : x ≠ y) (C : List (Assignment K R 
   exact hxy (Verdict.to.inj e)
 
 end Necessity
+
+/-! ## Answerability, characterised (`ae justify characterise`)
+
+The seven standards of `rust/src/justify.rs` are a chosen family. Here a standard is *any* function from a
+history to the dialogues that count, a dialogue being named by how many rounds before the end it began
+(it stands on the good its robot holds there). No order, no pairwise rule, no neutrality between robots.
+Two axioms:
+* `SelfApplication`: proposed by the robot that holds the good in the first round, the standard leaves it
+  the good, alone, while its dialogue is in force. Applied from a proposal on, a standard is the same
+  standard on the history from the proposal on (as `countsFrom` and `rebase` have it for answerability),
+  so imposing this on every history is the self-application test at every point;
+* `FreshStart`: once no dialogue counted before some round is still in force, the counted dialogues cover
+  each later point as the standard does on the history from that round on.
+
+`characterise`: under both, at every point of every history, the robots whose counted dialogues cover it
+are exactly `r`'s: AE's possession, for any number of robots and at every length. `answerability_axioms`:
+answerability satisfies both, so they characterise it (`answerability_unique`). That the counted
+dialogues never conflict is a consequence, not an axiom. -/
+
+section Characterise
+
+/-- A counted dialogue of `y`, begun `n` rounds before the end of `q`, is in force at the point `k` rounds
+before the end. -/
+def coversAt (q : Hist R) (C : Nat → Prop) (k : Nat) (y : R) : Prop :=
+  ∃ n, C n ∧ k ≤ n ∧ n < q.length ∧ holder (q.drop n) = some y ∧ ¬ lets y (q.drop k) (n - k)
+
+/-- The self-application test, on every history. -/
+def SelfApplication (sel : Hist R → Nat → Prop) : Prop :=
+  ∀ (q : Hist R) (x : R), holder (q.drop (q.length - 1)) = some x → ∀ k, k < q.length →
+    ¬ lets x (q.drop k) (q.length - 1 - k) → ∀ y, (coversAt q (sel q) k y ↔ y = x)
+
+/-- Fresh start: split a history into the rounds from `c` on (`a ++ [c]`) and those before (`e`). If every
+counted dialogue begun before `c` has lapsed by `c`, the points from `c` on are covered as the standard
+covers them on the history from `c` on. -/
+def FreshStart (sel : Hist R → Nat → Prop) : Prop :=
+  ∀ (a : Hist R) (c : Holder R) (e : Hist R), e ≠ [] →
+    (∀ n, a.length < n → n < (a ++ c :: e).length → sel (a ++ c :: e) n → ∀ y,
+      holder ((a ++ c :: e).drop n) = some y → ∀ k, k ≤ a.length → lets y ((a ++ c :: e).drop k) (n - k)) →
+    ∀ k, k ≤ a.length → ∀ y,
+      (coversAt (a ++ c :: e) (sel (a ++ c :: e)) k y ↔ coversAt (a ++ [c]) (sel (a ++ [c])) k y)
+
+theorem r_single (c : Holder R) : r [c] = c := by
+  cases c <;> simp [r]
+
+theorem holder_append_cons (a e : Hist R) (c : Holder R) : holder (a ++ c :: e) = holder (a ++ [c]) := by
+  cases a <;> simp [holder]
+
+/-- If `r` agrees with the holder at `c`, what comes before `c` doesn't matter to `r` from `c` on. -/
+theorem r_append (e : Hist R) (c : Holder R) (hc : r (c :: e) = c) :
+    ∀ a : Hist R, r (a ++ c :: e) = r (a ++ [c]) := by
+  intro a
+  induction a with
+  | nil => simp [hc, r_single]
+  | cons g a ih =>
+    simp only [List.cons_append, r]
+    rw [ih, holder_append_cons]
+
+/-- A release `i` rounds back, within the last `n`, is a letting go. -/
+theorem lets_release (x : R) (h' : Hist R) (hx : holder h' = some x) :
+    ∀ (i : Nat) (h : Hist R) (n : Nat), i < n → h.drop i = none :: h' → lets x h n := by
+  intro i
+  induction i with
+  | zero =>
+    intro h n hn hd
+    simp at hd
+    subst hd
+    cases n with
+    | zero => omega
+    | succ n => simp [lets, hx]
+  | succ i ih =>
+    intro h n hn hd
+    cases h with
+    | nil => simp at hd
+    | cons g h =>
+      cases n with
+      | zero => omega
+      | succ n =>
+        simp only [List.drop_succ_cons] at hd
+        simp only [lets]
+        exact Or.inr (ih h n (by omega) hd)
+
+theorem drop_last (q : Hist R) (hq : 0 < q.length) : q.drop (q.length - 1) = [q[q.length - 1]] := by
+  rw [List.drop_eq_getElem_cons (by omega)]
+  have : q.length - 1 + 1 = q.length := by omega
+  rw [this, List.drop_length]
+
+/-- While the first holder's dialogue is in force, `r` is the first holder. -/
+theorem r_first (q : Hist R) (x : R) (hx : holder (q.drop (q.length - 1)) = some x) (k : Nat)
+    (hk : k < q.length) (nl : ¬ lets x (q.drop k) (q.length - 1 - k)) : r (q.drop k) = some x := by
+  apply persist x (q.length - 1 - k) (q.drop k) _ nl
+  rw [List.drop_drop]
+  have e : k + (q.length - 1 - k) = q.length - 1 := by omega
+  rw [e, drop_last q (by omega), r_single]
+  rw [drop_last q (by omega)] at hx
+  simpa [holder] using hx
+
+/-- **Answerability, characterised.** Under the self-application test and fresh start, the robots whose
+counted dialogues are in force at a point are exactly `r`'s there, at every length and for any number of
+robots. -/
+theorem characterise (sel : Hist R → Nat → Prop) (hT : SelfApplication sel) (hM : FreshStart sel) :
+    ∀ (N : Nat) (q : Hist R), q.length ≤ N → ∀ k, k < q.length → ∀ y,
+      (coversAt q (sel q) k y ↔ r (q.drop k) = some y) := by
+  intro N
+  induction N with
+  | zero => intro q hq k hk; omega
+  | succ N ih =>
+    intro q hq k hk y
+    have hl := drop_last q (by omega)
+    cases hg : q[q.length - 1] with
+    | none =>
+      rw [hg] at hl
+      by_cases hk1 : k = q.length - 1
+      · subst hk1
+        rw [hl, r_single]
+        constructor
+        · rintro ⟨n, _, hkn, hn, hh, _⟩
+          have : n = q.length - 1 := by omega
+          subst this
+          rw [hl] at hh
+          simp [holder] at hh
+        · intro h; simp at h
+      · -- the first round is empty: start afresh from the second
+        have h2 : q.drop (q.length - 2) = q[q.length - 2] :: [none] := by
+          rw [List.drop_eq_getElem_cons (by omega)]
+          have : q.length - 2 + 1 = q.length - 1 := by omega
+          rw [this, hl]
+        have hq' : q = q.take (q.length - 2) ++ q[q.length - 2] :: [none] := by
+          rw [← h2, List.take_append_drop]
+        generalize ha : q.take (q.length - 2) = a at hq'
+        generalize hc : q[q.length - 2] = c at hq'
+        have halen : a.length = q.length - 2 := by rw [← ha, List.length_take]; omega
+        have hrc : r (c :: [none]) = c := by cases c <;> simp [r]
+        have hm := hM a c [none] (by simp) (by
+          intro n hn1 hn2 _ y' hh
+          have : n = a.length + 1 := by simp at hn2; omega
+          subst this
+          rw [List.drop_append, List.drop_eq_nil_of_le (by omega)] at hh
+          simp [holder] at hh) k (by omega) y
+        rw [← hq'] at hm
+        rw [hm, ih (a ++ [c]) (by simp; omega) k (by simp; omega) y, hq',
+          List.drop_append_of_le_length (by omega), List.drop_append_of_le_length (by omega),
+          r_append [none] c hrc]
+    | some x =>
+      have hx : holder (q.drop (q.length - 1)) = some x := by rw [hl, hg]; rfl
+      let A := fun j => ¬ lets x (q.drop j) (q.length - 1 - j)
+      have up : ∀ j, j + 1 < q.length → A j → A (j + 1) := by
+        intro j hj aj l
+        apply aj
+        rw [List.drop_eq_getElem_cons (by omega)]
+        have : q.length - 1 - j = (q.length - 1 - (j + 1)) + 1 := by omega
+        rw [this]
+        simp only [lets]
+        exact Or.inr l
+      have tk : ∀ j, j < q.length → A j → ∀ y, (coversAt q (sel q) j y ↔ r (q.drop j) = some y) := by
+        intro j hj aj y
+        rw [hT q x hx j hj aj y, r_first q x hx j hj aj]
+        constructor
+        · intro e; rw [e]
+        · intro e; exact (Option.some.inj e).symm
+      by_cases hA : A k
+      · exact tk k hk hA y
+      -- the first holder let the good go: find the round it did
+      have ivt : ∀ d j0, j0 + d = q.length - 1 → ¬ A j0 →
+          ∃ j, j0 ≤ j ∧ j + 1 < q.length ∧ ¬ A j ∧ A (j + 1) := by
+        intro d
+        induction d with
+        | zero =>
+          intro j0 hj0 nA
+          apply absurd _ nA
+          show ¬ lets x _ _
+          have : q.length - 1 - j0 = 0 := by omega
+          rw [this]; simp [lets]
+        | succ d ihd =>
+          intro j0 hj0 nA
+          by_cases a1 : A (j0 + 1)
+          · exact ⟨j0, Nat.le_refl _, by omega, nA, a1⟩
+          · obtain ⟨j, h1, h2, h3, h4⟩ := ihd (j0 + 1) (by omega) a1
+            exact ⟨j, by omega, h2, h3, h4⟩
+      obtain ⟨j, hkj, hj, nAj, Aj1⟩ := ivt (q.length - 1 - k) k (by omega) hA
+      have hdj : q.drop j = q[j] :: q.drop (j + 1) := List.drop_eq_getElem_cons (by omega)
+      have rel : holder (q.drop (j + 1)) = some x ∧ q[j] = none := by
+        have l : lets x (q.drop j) (q.length - 1 - j) := Classical.byContradiction nAj
+        rw [hdj] at l
+        have : q.length - 1 - j = (q.length - 1 - (j + 1)) + 1 := by omega
+        rw [this] at l
+        simp only [lets] at l
+        rcases l with l | l
+        · exact l
+        · exact absurd l Aj1
+      have upAll : ∀ d n, n = j + 1 + d → n < q.length → A n := by
+        intro d
+        induction d with
+        | zero => intro n hn _; subst hn; exact Aj1
+        | succ d ihd =>
+          intro n hn hn'
+          subst hn
+          show A (j + 1 + d + 1)
+          exact up (j + 1 + d) (by omega) (ihd (j + 1 + d) rfl (by omega))
+      have hre : r (q.drop (j + 1)) = some x := r_first q x hx (j + 1) hj Aj1
+      have hc : r (none :: q.drop (j + 1)) = none := by simp [r, hre, rel.1]
+      have hq' : q = q.take j ++ none :: q.drop (j + 1) := by
+        rw [← rel.2, ← hdj, List.take_append_drop]
+      have hne : q.drop (j + 1) ≠ [] := by
+        intro e; have := congrArg List.length e; simp at this; omega
+      generalize ha : q.take j = a at hq'
+      generalize he : q.drop (j + 1) = e at hq' hc hne rel
+      have halen : a.length = j := by rw [← ha]; simp; omega
+      have hm := hM a none e hne (by
+        rw [← hq']
+        intro n hn1 hn2 hs y' hh k' hk'
+        have an := upAll (n - (j + 1)) n (by omega) hn2
+        have cv : coversAt q (sel q) n y' := ⟨n, hs, Nat.le_refl _, hn2, hh, by simp [lets]⟩
+        have yx := (hT q x hx n hn2 an y').1 cv
+        subst yx
+        apply lets_release y' e rel.1 (j - k') (q.drop k') (n - k') (by omega)
+        rw [List.drop_drop]
+        have : k' + (j - k') = j := by omega
+        rw [this, hdj, rel.2, ← he]) k (by omega) y
+      rw [← hq'] at hm
+      rw [hm, ih (a ++ [none]) (by simp; omega) k (by simp; omega) y, hq',
+        List.drop_append_of_le_length (by omega), List.drop_append_of_le_length (by omega),
+        r_append e none hc]
+
+/-- Answerability as a standard: the dialogues that `counts` counts. -/
+def selA (q : Hist R) (n : Nat) : Prop := ∃ y, counts y (q.drop n)
+
+theorem covers_iff (y : R) (h : Hist R) : covers y h ↔ r h = some y := by
+  constructor
+  · intro ⟨n, _, c, nl⟩
+    exact persist y n h ((counts_iff _ _ (Nat.le_refl _) y (counts_stands c)).1 c) nl
+  · intro hr
+    obtain ⟨n, hn, hst, hrn, hl⟩ := origin y h hr
+    exact ⟨n, hn, (counts_iff _ _ (Nat.le_refl _) y hst).2 hrn, hl⟩
+
+theorem coversAt_selA (q : Hist R) (k : Nat) (hk : k < q.length) (y : R) :
+    coversAt q (selA q) k y ↔ r (q.drop k) = some y := by
+  rw [← covers_iff]
+  constructor
+  · rintro ⟨n, ⟨y', c⟩, hkn, hn, hh, nl⟩
+    have s := counts_stands c
+    unfold stands at s
+    rw [hh] at s
+    cases s
+    refine ⟨n - k, by simp; omega, ?_, nl⟩
+    rw [List.drop_drop]
+    have : k + (n - k) = n := by omega
+    rwa [this]
+  · rintro ⟨n, hn, c, nl⟩
+    simp at hn
+    rw [List.drop_drop] at c
+    refine ⟨k + n, ⟨y, c⟩, by omega, by omega, counts_stands c, ?_⟩
+    simpa using nl
+
+/-- **Answerability satisfies both axioms**, so they characterise it. -/
+theorem answerability_axioms : SelfApplication (R := R) selA ∧ FreshStart (R := R) selA := by
+  constructor
+  · intro q x hx k hk nl y
+    rw [coversAt_selA q k hk y, r_first q x hx k hk nl]
+    constructor
+    · intro e; exact (Option.some.inj e).symm
+    · intro e; rw [e]
+  · intro a c e hne lapsed k hk y
+    have hrc : r (c :: e) = c := by
+      cases hre : r e with
+      | none => cases c <;> simp [r, hre]
+      | some z =>
+        obtain ⟨n', hn', hst, hrn, nl⟩ := origin z e hre
+        have hd : (a ++ c :: e).drop (a.length + 1 + n') = e.drop n' := by
+          rw [show a.length + 1 + n' = a.length + (n' + 1) by omega, List.drop_append]
+          simp
+        have l := lapsed (a.length + 1 + n') (by omega) (by simp; omega)
+          ⟨z, by rw [hd]; exact (counts_iff _ _ (Nat.le_refl _) z hst).2 hrn⟩ z
+          (by rw [hd]; exact hst) a.length (Nat.le_refl _)
+        rw [List.drop_append_of_le_length (Nat.le_refl _), List.drop_length,
+          show a.length + 1 + n' - a.length = n' + 1 by omega] at l
+        simp only [List.nil_append, lets] at l
+        rcases l with ⟨h1, h2⟩ | l
+        · subst h2; simp [r, hre, h1]
+        · exact absurd l nl
+    rw [coversAt_selA _ k (by simp; omega) y, coversAt_selA _ k (by simp; omega) y,
+      List.drop_append_of_le_length hk, List.drop_append_of_le_length hk, r_append e c hrc]
+
+/-- **Uniqueness**: every standard that passes the self-application test and starts afresh covers each point
+of each history with the robots answerability does. -/
+theorem answerability_unique (sel : Hist R → Nat → Prop) (hT : SelfApplication sel) (hM : FreshStart sel)
+    (q : Hist R) (k : Nat) (hk : k < q.length) (y : R) :
+    coversAt q (sel q) k y ↔ coversAt q (selA q) k y := by
+  rw [characterise sel hT hM q.length q (Nat.le_refl _) k hk y, coversAt_selA q k hk y]
+
+end Characterise
+
+/-! ## R4 from openness (`ae justify openness`)
+
+`characterise` takes R4 from `coversAt`: a dialogue is in force until its robot lets go. Here the lapse rule
+is *any* predicate `inF q n k`: the dialogue begun `n` rounds before the end of `q` is in force at the point
+`k` rounds before the end. A round is any type `ρ` that records who holds the good (`hold`), so a lapse rule
+may also depend on pauses or anything else a round records. Two conditions on the rule:
+* `Begins`: a dialogue is in force where it begins;
+* `EndsByR5`: a dialogue is no longer in force once its robot has let the good go (R5).
+
+The test is openness: proposed by the robot that holds the good in the first round, the standard leaves it
+the good, alone, at every point until it lets go: a claim stays open to criticism until withdrawn, and
+letting go is the withdrawal. `openness`: under it and fresh start, every lapse rule that meets both
+conditions covers each point with `r`'s robot, which is what answerability with R4 does
+(`r4_unique`). Lapsing earlier than letting go fails openness, and later fails R5. -/
+
+section Openness
+
+variable {ρ : Type} (hold : ρ → Holder R)
+
+/-- A counted dialogue of `y` is in force at the point `k` rounds before the end of `q`, under the lapse
+rule `inF`. -/
+def coversL (inF : List ρ → Nat → Nat → Prop) (q : List ρ) (C : Nat → Prop) (k : Nat) (y : R) : Prop :=
+  ∃ n, C n ∧ k ≤ n ∧ n < q.length ∧ holder ((q.map hold).drop n) = some y ∧ inF q n k
+
+def Begins (inF : List ρ → Nat → Nat → Prop) : Prop :=
+  ∀ (q : List ρ) n (y : R), n < q.length → holder ((q.map hold).drop n) = some y → inF q n n
+
+def EndsByR5 (inF : List ρ → Nat → Nat → Prop) : Prop :=
+  ∀ (q : List ρ) n k (y : R), k ≤ n → n < q.length → holder ((q.map hold).drop n) = some y →
+    inF q n k → ¬ lets y ((q.map hold).drop k) (n - k)
+
+/-- Openness: the first holder keeps the good, alone, at every point until it lets go. -/
+def Openness (inF : List ρ → Nat → Nat → Prop) (sel : List ρ → Nat → Prop) : Prop :=
+  ∀ (q : List ρ) (x : R), holder ((q.map hold).drop (q.length - 1)) = some x → ∀ k, k < q.length →
+    ¬ lets x ((q.map hold).drop k) (q.length - 1 - k) → ∀ y, (coversL hold inF q (sel q) k y ↔ y = x)
+
+/-- Fresh start, for any lapse rule: if no dialogue counted before `c` is in force from `c` on, the points
+from `c` on are covered as on the history from `c` on. -/
+def FreshStartL (inF : List ρ → Nat → Nat → Prop) (sel : List ρ → Nat → Prop) : Prop :=
+  ∀ (a : List ρ) (c : ρ) (e : List ρ), e ≠ [] →
+    (∀ n, a.length < n → n < (a ++ c :: e).length → sel (a ++ c :: e) n → ∀ (y : R),
+      holder (((a ++ c :: e).map hold).drop n) = some y → ∀ k, k ≤ a.length → ¬ inF (a ++ c :: e) n k) →
+    ∀ k, k ≤ a.length → ∀ y,
+      (coversL hold inF (a ++ c :: e) (sel (a ++ c :: e)) k y ↔ coversL hold inF (a ++ [c]) (sel (a ++ [c])) k y)
+
+/-- **R4 from openness.** Whatever the lapse rule, if dialogues are in force where they begin and lapse by
+the time their robot lets go (R5), openness and fresh start leave at every point exactly `r`'s robot: the
+verdict of answerability with R4. -/
+theorem openness (inF : List ρ → Nat → Nat → Prop) (sel : List ρ → Nat → Prop)
+    (hB : Begins hold inF) (h5 : EndsByR5 hold inF) (hT : Openness hold inF sel) (hM : FreshStartL hold inF sel) :
+    ∀ (N : Nat) (q : List ρ), q.length ≤ N → ∀ k, k < q.length → ∀ y,
+      (coversL hold inF q (sel q) k y ↔ r ((q.map hold).drop k) = some y) := by
+  intro N
+  induction N with
+  | zero => intro q hq k hk; omega
+  | succ N ih =>
+    intro q hq k hk y
+    have hlen : (q.map hold).length = q.length := List.length_map ..
+    have hl : (q.map hold).drop (q.length - 1) = [(q.map hold)[q.length - 1]'(by omega)] := by
+      rw [List.drop_eq_getElem_cons (by omega)]
+      have : q.length - 1 + 1 = (q.map hold).length := by omega
+      rw [this, List.drop_length]
+    cases hg : (q.map hold)[q.length - 1]'(by omega) with
+    | none =>
+      rw [hg] at hl
+      by_cases hk1 : k = q.length - 1
+      · subst hk1
+        rw [hl, r_single]
+        constructor
+        · rintro ⟨n, _, hkn, hn, hh, _⟩
+          have : n = q.length - 1 := by omega
+          subst this
+          rw [hl] at hh
+          simp [holder] at hh
+        · intro h; simp at h
+      · have hq' : q = q.take (q.length - 2) ++ q[q.length - 2]'(by omega) :: [q[q.length - 1]'(by omega)] := by
+          have h2 : q.drop (q.length - 2) = q[q.length - 2]'(by omega) :: [q[q.length - 1]'(by omega)] := by
+            rw [List.drop_eq_getElem_cons (by omega)]
+            have : q.length - 2 + 1 = q.length - 1 := by omega
+            rw [this, List.drop_eq_getElem_cons (by omega)]
+            have : q.length - 1 + 1 = q.length := by omega
+            rw [this, List.drop_length]
+          rw [← h2, List.take_append_drop]
+        have hlast : hold (q[q.length - 1]'(by omega)) = none := by
+          rw [← hg]; simp
+        generalize ha : q.take (q.length - 2) = a at hq'
+        generalize hc : q[q.length - 2]'(by omega) = c at hq'
+        generalize hd : q[q.length - 1]'(by omega) = d at hq' hlast
+        have halen : a.length = q.length - 2 := by rw [← ha, List.length_take]; omega
+        have hrc : r (hold c :: [hold d]) = hold c := by rw [hlast]; cases hold c <;> simp [r]
+        have hm := hM a c [d] (by simp) (by
+          intro n hn1 hn2 _ y' hh
+          have : n = a.length + 1 := by simp at hn2; omega
+          subst this
+          simp only [List.map_append, List.map_cons, List.map_nil] at hh
+          rw [List.drop_append, List.drop_eq_nil_of_le (by simp)] at hh
+          simp [holder, hlast] at hh) k (by omega) y
+        rw [← hq'] at hm
+        rw [hm, ih (a ++ [c]) (by simp; omega) k (by simp; omega) y, hq']
+        simp only [List.map_append, List.map_cons, List.map_nil]
+        rw [List.drop_append_of_le_length (by simp; omega), List.drop_append_of_le_length (by simp; omega),
+          r_append [hold d] (hold c) hrc]
+    | some x =>
+      have hx : holder ((q.map hold).drop (q.length - 1)) = some x := by rw [hl, hg]; rfl
+      let A := fun j => ¬ lets x ((q.map hold).drop j) (q.length - 1 - j)
+      have up : ∀ j, j + 1 < q.length → A j → A (j + 1) := by
+        intro j hj aj l
+        apply aj
+        rw [List.drop_eq_getElem_cons (by omega)]
+        have : q.length - 1 - j = (q.length - 1 - (j + 1)) + 1 := by omega
+        rw [this]
+        simp only [lets]
+        exact Or.inr l
+      have rf : ∀ j, j < q.length → A j → r ((q.map hold).drop j) = some x := by
+        intro j hj aj
+        have := r_first (q.map hold) x (by rw [hlen]; exact hx) j (by omega) (by rw [hlen]; exact aj)
+        exact this
+      have tk : ∀ j, j < q.length → A j → ∀ y, (coversL hold inF q (sel q) j y ↔ r ((q.map hold).drop j) = some y) := by
+        intro j hj aj y
+        rw [hT q x hx j hj aj y, rf j hj aj]
+        constructor
+        · intro e; rw [e]
+        · intro e; exact (Option.some.inj e).symm
+      by_cases hA : A k
+      · exact tk k hk hA y
+      have ivt : ∀ d j0, j0 + d = q.length - 1 → ¬ A j0 →
+          ∃ j, j0 ≤ j ∧ j + 1 < q.length ∧ ¬ A j ∧ A (j + 1) := by
+        intro d
+        induction d with
+        | zero =>
+          intro j0 hj0 nA
+          apply absurd _ nA
+          show ¬ lets x _ _
+          have : q.length - 1 - j0 = 0 := by omega
+          rw [this]; simp [lets]
+        | succ d ihd =>
+          intro j0 hj0 nA
+          by_cases a1 : A (j0 + 1)
+          · exact ⟨j0, Nat.le_refl _, by omega, nA, a1⟩
+          · obtain ⟨j, h1, h2, h3, h4⟩ := ihd (j0 + 1) (by omega) a1
+            exact ⟨j, by omega, h2, h3, h4⟩
+      obtain ⟨j, hkj, hj, nAj, Aj1⟩ := ivt (q.length - 1 - k) k (by omega) hA
+      have hdj : (q.map hold).drop j = (q.map hold)[j]'(by omega) :: (q.map hold).drop (j + 1) :=
+        List.drop_eq_getElem_cons (by omega)
+      have rel : holder ((q.map hold).drop (j + 1)) = some x ∧ (q.map hold)[j]'(by omega) = none := by
+        have l : lets x ((q.map hold).drop j) (q.length - 1 - j) := Classical.byContradiction nAj
+        rw [hdj] at l
+        have : q.length - 1 - j = (q.length - 1 - (j + 1)) + 1 := by omega
+        rw [this] at l
+        simp only [lets] at l
+        rcases l with l | l
+        · exact l
+        · exact absurd l Aj1
+      have upAll : ∀ d n, n = j + 1 + d → n < q.length → A n := by
+        intro d
+        induction d with
+        | zero => intro n hn _; subst hn; exact Aj1
+        | succ d ihd =>
+          intro n hn hn'
+          subst hn
+          show A (j + 1 + d + 1)
+          exact up (j + 1 + d) (by omega) (ihd (j + 1 + d) rfl (by omega))
+      have hre : r ((q.map hold).drop (j + 1)) = some x := rf (j + 1) hj Aj1
+      have hc : r (none :: (q.map hold).drop (j + 1)) = none := by simp [r, hre, rel.1]
+      have hq' : q = q.take j ++ q[j]'(by omega) :: q.drop (j + 1) := by
+        rw [← List.drop_eq_getElem_cons (by omega), List.take_append_drop]
+      have hcj : hold (q[j]'(by omega)) = none := by rw [← rel.2]; simp
+      have hne : q.drop (j + 1) ≠ [] := by
+        intro e; have := congrArg List.length e; simp at this; omega
+      have hme : (q.drop (j + 1)).map hold = (q.map hold).drop (j + 1) := by simp [List.map_drop]
+      generalize ha : q.take j = a at hq'
+      generalize hcc : q[j]'(by omega) = c at hq' hcj
+      generalize he : q.drop (j + 1) = e at hq' hne hme
+      rw [← hme] at hc rel
+      have halen : a.length = j := by rw [← ha, List.length_take]; omega
+      have hm := hM a c e hne (by
+        rw [← hq']
+        intro n hn1 hn2 hs y' hh k' hk' inf
+        have an := upAll (n - (j + 1)) n (by omega) hn2
+        have cv : coversL hold inF q (sel q) n y' := ⟨n, hs, Nat.le_refl _, hn2, hh, hB q n y' hn2 hh⟩
+        have yx := (hT q x hx n hn2 an y').1 cv
+        subst yx
+        apply h5 q n k' y' (by omega) hn2 hh inf
+        apply lets_release y' (e.map hold) rel.1 (j - k') ((q.map hold).drop k') (n - k') (by omega)
+        rw [List.drop_drop]
+        have : k' + (j - k') = j := by omega
+        rw [this, hq']
+        simp only [List.map_append, List.map_cons]
+        rw [List.drop_append_of_le_length (by simp; omega)]
+        simp [halen, hcj]) k (by omega) y
+      rw [← hq'] at hm
+      rw [hm, ih (a ++ [c]) (by simp; omega) k (by simp; omega) y, hq']
+      simp only [List.map_append, List.map_cons, List.map_nil]
+      rw [List.drop_append_of_le_length (by simp; omega), List.drop_append_of_le_length (by simp; omega),
+        hcj, r_append (e.map hold) none hc]
+
+/-- R4 as a lapse rule: in force until its robot lets go. -/
+def inR4 (q : Hist R) (n k : Nat) : Prop := ∀ y, holder (q.drop n) = some y → ¬ lets y (q.drop k) (n - k)
+
+theorem coversL_r4 (q : Hist R) (C : Nat → Prop) (k : Nat) (y : R) :
+    coversL id inR4 q C k y ↔ coversAt q C k y := by
+  simp only [coversL, coversAt, inR4, List.map_id]
+  constructor
+  · rintro ⟨n, c, hkn, hn, hh, inf⟩; exact ⟨n, c, hkn, hn, hh, inf y hh⟩
+  · rintro ⟨n, c, hkn, hn, hh, nl⟩
+    refine ⟨n, c, hkn, hn, hh, ?_⟩
+    intro y' hh'
+    rw [hh] at hh'
+    cases hh'
+    exact nl
+
+/-- **Answerability with R4 meets every condition**, so `openness` determines its verdict, and any lapse
+rule that meets them agrees with it at every point of every history. -/
+theorem r4_unique (inF : List ρ → Nat → Nat → Prop) (sel : List ρ → Nat → Prop)
+    (hB : Begins hold inF) (h5 : EndsByR5 hold inF) (hT : Openness hold inF sel) (hM : FreshStartL hold inF sel)
+    (q : List ρ) (k : Nat) (hk : k < q.length) (y : R) :
+    coversL hold inF q (sel q) k y ↔ coversL id inR4 (q.map hold) (selA (q.map hold)) k y := by
+  rw [openness hold inF sel hB h5 hT hM q.length q (Nat.le_refl _) k hk y, coversL_r4,
+    coversAt_selA _ k (by simp; omega) y]
+
+theorem r4_conditions : Begins (R := R) id inR4 ∧ EndsByR5 (R := R) id inR4 ∧
+    Openness (R := R) id inR4 selA ∧ FreshStartL (R := R) id inR4 selA := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro q n y _ _ y' _; simp [lets]
+  · intro q n k y _ _ hh inf
+    simp only [List.map_id] at hh inf ⊢
+    exact inf y hh
+  · intro q x hx k hk nl y
+    simp only [List.map_id] at hx nl
+    rw [coversL_r4]
+    exact answerability_axioms.1 q x hx k hk nl y
+  · intro a c e hne lapsed k hk y
+    rw [coversL_r4, coversL_r4]
+    apply answerability_axioms.2 a c e hne _ k hk y
+    intro n hn1 hn2 hs y' hh k' hk'
+    have := lapsed n hn1 hn2 hs y' (by simpa using hh) k' hk'
+    simp only [inR4] at this
+    exact Classical.byContradiction fun nl => this (fun y'' hh'' => by
+      rw [hh] at hh''
+      cases hh''
+      exact nl)
+
+end Openness
 
 end AE
 
