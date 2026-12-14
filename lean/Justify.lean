@@ -28,11 +28,12 @@ Proved here, with no premise beyond these definitions:
 * `characterise`, `answerability_unique`: among *all* standards (any function from a history to the
   dialogues that count), those that pass the self-application test and start afresh once every counted
   dialogue has lapsed cover each point with `r`'s robot, and answerability is one of them
-  (`answerability_axioms`).
+  (`answerability_axioms`). Neither condition can be dropped (`fresh_start_needed`, `test_needed`).
 * `openness`, `r4_unique`: R4 derived. Whatever the lapse rule (any predicate, which may depend on pauses or
   anything a round records), if dialogues are in force where they begin and lapse by the time their robot
   lets go (R5), openness (the proposer keeps the good until it lets go) and fresh start give `r`'s verdict:
-  answerability's with R4, which meets every condition (`r4_conditions`).
+  answerability's with R4, which meets every condition (`r4_conditions`). Without openness, possession as
+  title meets the others (`openness_needed`).
 
 The second part, `AE.Exec`, makes every standard of `rust/src/justify.rs` executable and proves each rival
 fails the self-application test on a concrete history and on a history of every length (`rivals_every_length`);
@@ -976,6 +977,49 @@ theorem answerability_unique (sel : Hist R → Nat → Prop) (hT : SelfApplicati
     coversAt q (sel q) k y ↔ coversAt q (selA q) k y := by
   rw [characterise sel hT hM q.length q (Nat.le_refl _) k hk y, coversAt_selA q k hk y]
 
+/-! ### Neither condition can be dropped
+
+Each condition has a standard that meets the other one and gives a different verdict. *Only the first
+dialogue counts* passes the self-application test, but after its robot drops the good and another takes it
+up, nobody is covered where `r` names the new holder (`fresh_start_needed`). *No dialogue counts* starts
+afresh trivially and covers nobody anywhere (`test_needed`). -/
+
+/-- Only the dialogue begun in the first round counts. -/
+def selFirst (q : Hist R) (n : Nat) : Prop := n = q.length - 1
+
+/-- No dialogue counts. -/
+def selNone (_ : Hist R) (_ : Nat) : Prop := False
+
+theorem selFirst_test : SelfApplication (R := R) selFirst := by
+  intro q x hx k hk nl y
+  constructor
+  · rintro ⟨n, hn, -, -, hh, -⟩
+    simp only [selFirst] at hn
+    subst hn
+    rw [hx] at hh
+    exact (Option.some.inj hh).symm
+  · rintro rfl
+    exact ⟨q.length - 1, rfl, by omega, by omega, hx, nl⟩
+
+/-- Without fresh start, the self-application test leaves other verdicts. -/
+theorem fresh_start_needed : SelfApplication (R := Bool) selFirst ∧
+    ¬ coversAt [some true, none, some false] (selFirst [some true, none, some false]) 0 true ∧
+    r [some true, none, some false] = some true := by
+  refine ⟨selFirst_test, ?_, by decide⟩
+  rintro ⟨n, hn, -, -, hh, -⟩
+  simp only [selFirst] at hn
+  subst hn
+  simp [holder] at hh
+
+/-- Without the self-application test, fresh start leaves other verdicts. -/
+theorem test_needed : FreshStart (R := Bool) selNone ∧
+    ¬ coversAt [some true] (selNone [some true]) 0 true ∧ r [some true] = some true := by
+  refine ⟨?_, ?_, by decide⟩
+  · intro a c e _ _ k _ y
+    simp [coversAt, selNone]
+  · rintro ⟨n, hn, -⟩
+    exact hn
+
 end Characterise
 
 /-! ## R4 from openness (`ae justify openness`)
@@ -1219,6 +1263,39 @@ theorem r4_conditions : Begins (R := R) id inR4 ∧ EndsByR5 (R := R) id inR4 �
       rw [hh] at hh''
       cases hh''
       exact nl)
+
+/-! ### Openness can't be dropped
+
+A lapse rule under which a dialogue is in force only where it begins ("only while arguing", at its
+narrowest) meets `Begins` and `EndsByR5`, and with every dialogue counted it starts afresh. Its verdict is
+whoever holds the good: possession as title. After a robot takes the good from its holder, it is covered
+where `r` names the holder (`openness_needed`). Openness is the condition it fails. -/
+
+/-- In force only in the round it begins. -/
+def inNow (_ : Hist R) (n k : Nat) : Prop := k = n
+
+/-- Every dialogue counts. -/
+def selAll (_ : Hist R) (_ : Nat) : Prop := True
+
+theorem openness_needed : Begins (R := Bool) id inNow ∧ EndsByR5 (R := Bool) id inNow ∧
+    FreshStartL (R := Bool) id inNow selAll ∧
+    coversL id inNow [some true, some false] (selAll [some true, some false]) 0 true ∧
+    r [some true, some false] = some false := by
+  refine ⟨?_, ?_, ?_, ⟨0, trivial, Nat.le_refl _, by decide, rfl, rfl⟩, by decide⟩
+  · intro q n y _ _; rfl
+  · intro q n k y _ _ _ inf
+    simp only [inNow] at inf
+    subst inf
+    simp [lets]
+  · intro a c e _ _ k hk y
+    simp only [coversL, selAll, inNow, List.map_id, true_and]
+    have hd : holder ((a ++ c :: e).drop k) = holder ((a ++ [c]).drop k) := by
+      rw [List.drop_append_of_le_length hk, List.drop_append_of_le_length hk, holder_append_cons]
+    constructor
+    · rintro ⟨n, hkn, -, hh, rfl⟩
+      exact ⟨k, Nat.le_refl _, by simp; omega, by rw [← hd]; exact hh, rfl⟩
+    · rintro ⟨n, hkn, -, hh, rfl⟩
+      exact ⟨k, Nat.le_refl _, by simp; omega, by rw [hd]; exact hh, rfl⟩
 
 end Openness
 

@@ -122,9 +122,10 @@ pass or fail of every cell agrees (justification.md §4).
    Every standard satisfying both covers each point of each history with `r`'s robot, and answerability
    satisfies both (`characterise`, `answerability_axioms`, `answerability_unique`). Neither condition can
    be dropped:
-   - without fresh start, "the first dialogue binds, then the later one wins" passes the test;
-   - without the test, other verdicts survive (`ae justify characterise`, every standard up to five
-     rounds).
+   - without fresh start, "the first dialogue binds, then the later one wins" passes the test, and so
+     does "only the first dialogue counts" (`fresh_start_needed`);
+   - without the test, other verdicts survive, "no dialogue counts" among them (`test_needed`;
+     `ae justify characterise`, every standard up to five rounds).
 
    Neutrality isn't needed: a privileged robot's standard already fails the test. So answerability (R1)
    is not a premise. The premises are the test and fresh start, and neither mentions property.
@@ -137,7 +138,9 @@ pass or fail of every cell agrees (justification.md §4).
    Lean, for any lapse rule in force where it begins and lapsed by letting go, openness and fresh start
    give `r`'s verdict (`openness`, `r4_unique`):
    - a lapse before letting go fails openness;
-   - a lapse after it fails R5.
+   - a lapse after it fails R5;
+   - without openness, "in force only where it begins" meets every other condition, and its verdict is
+     possession as title (`openness_needed`).
 
    Bodies don't need R4: a dialogue that could have begun at each round protects the body then. What
    depends on openness is property in goods over time.
