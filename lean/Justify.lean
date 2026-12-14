@@ -690,6 +690,40 @@ theorem guaranteed_excludes (x y : R) (hxy : x ≠ y) (C : List (Assignment K R 
 
 end Necessity
 
+/-! ## Copies (F5; `ae justify --copyable`, result 7)
+
+Given F5, copying a good takes nothing from its holder: a robot's dialogue standing on its copy
+presupposes only that it may use the copy, so the verdict gives the good to it or to anyone (`usesCopy`),
+not that no one else may. Wherever two robots hold copies, only "anyone" meets both (`copies_force_anyone`),
+and intellectual property, which gives every copy to the first holder, contradicts the counted dialogue of
+any other robot that holds a copy, at every length (`ip_refuted`). -/
+
+section Copies
+
+/-- A dialogue of `y` standing on its copy presupposes that `y` may use the good. -/
+def usesCopy (y : R) (v : Verdict R) : Prop := v = .to y ∨ v = .anyone
+
+theorem copies_force_anyone (x y : R) (hxy : x ≠ y) (v : Verdict R) (hx : usesCopy x v) (hy : usesCopy y v) :
+    v = .anyone := by
+  rcases hx with rfl | h
+  · rcases hy with e | e
+    · exact absurd (Verdict.to.inj e) hxy
+    · exact e
+  · exact h
+
+/-- A round records who holds a copy. Intellectual property: whoever first held a copy decides every use. -/
+def ip (first : R) : Verdict R := .to first
+
+theorem ip_refuted (h : List (R → Bool)) (first y : R) (hy : y ≠ first) (holds : ∃ f ∈ h, f y = true) :
+    ∃ f ∈ h, f y = true ∧ ¬ usesCopy y (ip first) := by
+  obtain ⟨f, hf, hfy⟩ := holds
+  refine ⟨f, hf, hfy, ?_⟩
+  rintro (e | e)
+  · exact hy (Verdict.to.inj e).symm
+  · cases e
+
+end Copies
+
 /-! ## Answerability, characterised (`ae justify characterise`)
 
 The seven standards of `rust/src/justify.rs` are a chosen family. Here a standard is *any* function from a
@@ -1352,7 +1386,76 @@ theorem r5_needed : OpennessBy (R := Bool) lost inNow selAll ∧
   · rintro rfl
     exact ⟨k, Nat.le_refl _, hk, hq, rfl⟩
 
+
+/-! ### Resets (F6; `ae justify --resets`, result 10)
+
+A round may also record a reset: the robot that lost the memory of its dialogues (`(holder, reset)`).
+Given F6, the test's proposer is the robot, which is its body, so it is the same proposer after a reset.
+Persistence: every lapse rule that meets the conditions has `r`'s verdict on the holder track alone, so a
+reset changes nothing (`resets_change_nothing`). Lapse: a rule under which a reset ends the robot's
+dialogues, as if it had let go, fails openness, whatever counts: A holds the good, then is reset as B takes
+it, and A, which never let go, is no longer covered (`reset_lapse_fails`). A memory view of identity
+escapes only by denying F6: then the reset robot is a new proposer. -/
+
+/-- The verdict ignores resets: two histories with the same holders are covered alike. -/
+theorem resets_change_nothing (inF : List (Holder R × Option R) → Nat → Nat → Prop)
+    (sel : List (Holder R × Option R) → Nat → Prop)
+    (hB : Begins Prod.fst inF) (h5 : EndsByR5 Prod.fst inF) (hT : Openness Prod.fst inF sel)
+    (hM : FreshStartL Prod.fst inF sel) (q q' : List (Holder R × Option R)) (e : q.map Prod.fst = q'.map Prod.fst)
+    (k : Nat) (hk : k < q.length) (y : R) :
+    coversL Prod.fst inF q (sel q) k y ↔ coversL Prod.fst inF q' (sel q') k y := by
+  have hl : q.length = q'.length := by simpa using congrArg List.length e
+  rw [openness Prod.fst inF sel hB h5 hT hM _ q (Nat.le_refl _) k hk y,
+    openness Prod.fst inF sel hB h5 hT hM _ q' (Nat.le_refl _) k (hl ▸ hk) y, e]
+
+/-- R4, and lapse at a reset of the dialogue's robot in a later round. -/
+def inLapse (q : List (Holder R × Option R)) (n k : Nat) : Prop :=
+  inR4 (q.map Prod.fst) n k ∧ ∀ i, k ≤ i → i < n → ∀ y, holder ((q.map Prod.fst).drop n) = some y →
+    (q.getD i (none, none)).2 ≠ some y
+
+theorem reset_lapse_fails (sel : List (Holder Bool × Option Bool) → Nat → Prop) :
+    ¬ Openness Prod.fst inLapse sel := by
+  intro hT
+  have := (hT [(some false, some true), (some true, none)] true rfl 0 (by decide) (by simp [lets, holder]) true).2 rfl
+  obtain ⟨n, -, -, hn, hh, -, hr⟩ := this
+  have : n = 1 := by
+    rcases (show n = 0 ∨ n = 1 by simp at hn; omega) with rfl | rfl
+    · simp [holder] at hh
+    · rfl
+  subst this
+  exact hr 0 (Nat.le_refl _) (by decide) true hh rfl
+
 end Openness
+
+/-! ## Forced sale (`ae justify sale`, result 37)
+
+A forced sale takes a good and pays for it with another. Under R5 a holder lets a good go only by
+releasing it, so the price never enters the verdict: whatever happens to every other good, an entitled
+holder that hasn't released the good keeps it (`forced_sale`). The reading that counts being paid as
+letting go says the seller let go where R5 says it didn't (`sale_not_r5`); it is a case of letting go read
+as losing hold (`r5_needed`). -/
+
+section Sale
+variable {K : Type}
+
+theorem forced_sale (k : K) (x : R) (n : Nat) (h : List (K → Holder R))
+    (hx : r (track k (h.drop n)) = some x) (hl : ¬ lets x (track k h) n) : r (track k h) = some x :=
+  persist x n (track k h) (by rw [← track_drop]; exact hx) hl
+
+/-- Robot `x` lost hold of good `k` in the last round of `h` and got hold of another good: it was paid. -/
+def soldBy (x : R) (k : K) : List (K → Holder R) → Prop
+  | f :: f' :: _ => f' k = some x ∧ f k ≠ some x ∧ ∃ m, m ≠ k ∧ f' m ≠ some x ∧ f m = some x
+  | _ => False
+
+/-- Goods `true` (taken) and `false` (the price); robots `true` (A, the holder) and `false` (B). A holds
+the good, B the price; then B takes the good and A gets the price. -/
+theorem sale_not_r5 :
+    let h : List (Bool → Holder Bool) := [fun k => some (!k), fun k => some k]
+    soldBy true true h ∧ ¬ lets true (track true h) 1 ∧ r (track true h) = some true := by
+  refine ⟨⟨rfl, by decide, false, by decide, by decide, rfl⟩, ?_, by decide⟩
+  simp [lets, track, holder]
+
+end Sale
 
 end AE
 
@@ -2698,6 +2801,102 @@ theorem risk_necessary (r : Nat → Nat) (t : Nat) :
     exact ⟨hg d, fun h => Nat.le_trans h hp⟩
   · intro h
     exact ⟨(h 1).2 (Nat.le_refl _), fun d hd => (h d).1 hd⟩
+
+
+/-! ## Strangers: who may stop an aggression (`ae justify strangers`, result 36)
+
+Any number of robots; some can act (`can`), some can't (a robot that is paused or restrained). A
+*responder rule* says, for an aggression by `x` on `z`, which robots `y` may use force against `x` up to the
+act's degree while it acts. It is enforceable if every aggression can be stopped: some robot other than
+the aggressor that can act may respond. Force adds up: two responders each using the act's degree use
+twice it, which exceeds the exemption, so the exemption bounds all responders together exactly when at
+most one robot that can act may respond. This is one round of `ae justify strangers`, at any number of
+robots. -/
+
+section Strangers
+variable {n : Nat} (can : Fin n → Prop)
+
+def EnforceableR (who : Fin n → Fin n → Fin n → Prop) : Prop :=
+  ∀ x z, x ≠ z → ∃ y, y ≠ x ∧ can y ∧ who x z y
+
+/-- All who may respond together stay within the act's degree: at most one that can act responds. -/
+def BoundedR (who : Fin n → Fin n → Fin n → Prop) : Prop :=
+  ∀ x z, x ≠ z → ∀ y y', can y → who x z y → can y' → who x z y' → y = y'
+
+def victimOnly (_ z y : Fin n) : Prop := y = z
+def anyone (x _ y : Fin n) : Prop := y ≠ x
+
+/-- Defence by the victim only is unenforceable where some victim can't act. -/
+theorem victim_only_unenforceable (hn : 2 ≤ n) (z : Fin n) (hz : ¬ can z) :
+    ¬ EnforceableR can victimOnly := by
+  intro he
+  have key : ∀ x : Fin n, x ≠ z → False := fun x hxz => by
+    obtain ⟨y, -, hy, e⟩ := he x z hxz
+    simp only [victimOnly] at e
+    exact hz (e ▸ hy)
+  by_cases h0 : z.val = 0
+  · exact key ⟨1, by omega⟩ (fun e => by rw [← e] at h0; simp at h0)
+  · exact key ⟨0, by omega⟩ (fun e => h0 (by rw [← e]))
+
+/-- Every enforceable rule lets a robot other than the victim stop an aggression on a victim that can't
+act: while it acts, the exemption is against anyone. -/
+theorem enforceable_strangers (who : Fin n → Fin n → Fin n → Prop) (he : EnforceableR can who)
+    (x z : Fin n) (hxz : x ≠ z) (hz : ¬ can z) : ∃ y, y ≠ x ∧ y ≠ z ∧ who x z y := by
+  obtain ⟨y, hyx, hy, hw⟩ := he x z hxz
+  exact ⟨y, hyx, fun e => hz (e ▸ hy), hw⟩
+
+/-- Defence by anyone exceeds the act's degree wherever two robots besides the aggressor can act. -/
+theorem anyone_unbounded (x z y y' : Fin n) (hxz : x ≠ z) (hy : y ≠ x) (hy' : y' ≠ x) (hyy : y ≠ y')
+    (cy : can y) (cy' : can y') : ¬ BoundedR can anyone :=
+  fun hb => hyy (hb x z hxz y y' cy hy cy' hy')
+
+/-- One responder: the victim if it can act, else a chosen robot (`other x`, not the aggressor). -/
+def oneResponder [DecidablePred can] (other : Fin n → Fin n) (x z y : Fin n) : Prop :=
+  y = if can z then z else other x
+
+/-- **One responder at a time.** If every aggressor has someone besides itself who can act, the rule "the
+victim, else that robot" is enforceable and bounded, at any number of robots: anyone may stop an
+aggression, but not everyone at once. Without such a robot no rule is enforceable. -/
+theorem one_responder [DecidablePred can] (other : Fin n → Fin n) (ho : ∀ x, other x ≠ x ∧ can (other x)) :
+    EnforceableR can (oneResponder can other) ∧ BoundedR can (oneResponder can other) := by
+  refine ⟨fun x z hxz => ?_, fun x z _ y y' _ hy _ hy' => ?_⟩
+  · by_cases hz : can z
+    · exact ⟨z, hxz.symm, hz, by simp [oneResponder, hz]⟩
+    · exact ⟨other x, (ho x).1, (ho x).2, by simp [oneResponder, hz]⟩
+  · simp only [oneResponder] at hy hy'
+    rw [hy, hy']
+
+theorem enforceable_needs_someone (who : Fin n → Fin n → Fin n → Prop) (he : EnforceableR can who)
+    (x z : Fin n) (hxz : x ≠ z) : ∃ y, y ≠ x ∧ can y :=
+  let ⟨y, h1, h2, _⟩ := he x z hxz; ⟨y, h1, h2⟩
+
+end Strangers
+
+/-! ## Consequences: may an aggression be graded by what it causes? (`ae justify consequences`, result 38)
+
+A *grading* gives an aggression's degree from its act's degree `a` (0: no aggression) and the degree of
+what it causes `c` (a taking of sustenance that silences its victim causes what a strike does). The test:
+a robot that committed no aggression, standing on what it holds, may not be met with force, so the grading
+of `a = 0` must be 0. Enforceable: an aggression may be met with at least its act's degree. -/
+
+def GradingPasses (g : Nat → Nat → Nat) : Prop := ∀ c, g 0 c = 0
+def GradingEnforceable (g : Nat → Nat → Nat) : Prop := ∀ a c, a ≤ g a c
+
+def byAct (a _ : Nat) : Nat := a
+def byConsequence (a c : Nat) : Nat := if a = 0 then 0 else max a c
+/-- Need as aggression: holding what another lacks is graded by what the lack causes. -/
+def byNeed (a c : Nat) : Nat := max a c
+
+/-- **Consequences are a convention; need is refuted.** Grading by the act and grading by consequences both
+pass and are enforceable; grading a holder by what another's lack causes fails (`c = 2`: the needy robot
+is silenced, as by a strike). Every grading that passes counts consequences only of an aggression. -/
+theorem consequences :
+    (GradingPasses byAct ∧ GradingEnforceable byAct) ∧
+    (GradingPasses byConsequence ∧ GradingEnforceable byConsequence) ∧ ¬ GradingPasses byNeed ∧
+    ∀ g, GradingPasses g → ∀ c, g 0 c = byAct 0 c := by
+  refine ⟨⟨fun _ => rfl, fun _ _ => Nat.le_refl _⟩, ⟨fun _ => rfl, fun a c => ?_⟩, fun h => ?_, fun g h c => h c⟩
+  · simp only [byConsequence]; split <;> omega
+  · have := h 2; simp [byNeed] at this
 
 end AE.Force
 

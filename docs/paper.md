@@ -308,7 +308,8 @@ possession only as a convention about abandonment (result 29).
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in; the
   theorem is that the counted dialogues track it and the rivals track other functions or none.
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
-  robots, one or two goods; the core is proved at every length.
+  robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets and
+  forced sale. Strangers and consequences are proved only in an abstract one-round form.
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
   up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′.
