@@ -142,6 +142,30 @@ article's premises are mostly this model's results.
 | T6 | Against Friedman (1988): a rival society either rejects a premise or governs property by acts outside the model, such as taxation | A | Same verdict, without A2. Rival standards fail their own test (#2), and a levy is refuted as a candidate norm (#27) |
 | T7 | Validity is settled by the checker: no `sorry`, no added axioms, only `propext` and `Quot.sound` | (method) | Same standard here, reported by `lean/axioms.sh`. Every theorem rests on at most `propext`, `Quot.sound` and `Classical.choice` |
 
+## Devrim, "Argumentation Ethics and Estoppel in Lean" (2026)
+
+gitlab.com/yusufdvrm/argumentation-ethics-lean, an essay and a Lean 4 file (30 November to 1 December 2026,
+formalised with Claude). Read in full. The Lean file was checked here: every theorem checks. A defender's
+reconstruction of AE and of Kinsella's estoppel. Premises are passed to the theorems as parameters with
+uninterpreted predicates, so each theorem is a valid step from premises that state most of its content. One
+countermodel per premise shows it is needed. There is no possession function, and no single model of all
+the premises (its open questions 7 and 8). Here `r` is that function (#32), and the engine runs every rule
+at once.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| D1 | V: a validity claim is open to every arguer's judgment at every time. Weak V (present judgment only) lets Murphy and Callahan's "only while arguing" through | A | Same move: openness (R13) derives R4 (#33), and without it possession as title passes (`openness_needed`) |
+| D2 | The permissive master ("I may impose", not "I will") still denies NoImpose | A | Agreed: master and sovereign rules are refuted with witnesses (#1, #23) |
+| D3 | Punishment: if the act was permitted, its principle permits the response (Reciprocity); if wrong, Enforce permits a response up to its degree | B | **reading**. Enforce states the conclusion. Impute (a completed act's maxim stays imputed) is R7′. Under R7′ estoppel is consistent but not selected; under R7 punishment is refuted (#24) |
+| D4 | `criterion_clash`: an exemption that ends with the act clashes with restitution taken afterwards | B | **partly answered**. Holding a taken good is use, by the essay's own definition, so taking it back answers an invasion in progress, and R7 permits it (#17). The clash survives only for compensation when nothing of the victim's is still held: a destroyed good, **open** |
+| D5 | `time_turnabout`: an exemption for the repentant turns back on the punisher who repents in turn | B | Doesn't reach R7, which ends the exemption with the act, not with a change of mind |
+| D6 | Fault: defence and restitution need none, retribution needs fault; an accident is not an act | C | **open** here (issues 007, 008). With punishment refuted, fault can matter only to compensation beyond return in kind |
+| D7 | Agent-relative punishment: the victim and its agents may punish, a stranger may not, which needed reason-relative universalisation | C | **open**: R7′ doesn't say whom the lasting exemption is against. If anyone, strangers may punish |
+| D8 | Fraud is a presumed objection to the use one's consent was tricked into | A | **convention** (C8, #30): both readings pass |
+| D9 | Abandonment is ceasing to object, not physical release | A | **convention**: close to the labour reading (C7, #29), which passes and isn't forced |
+| D10 | Rules giving non-users a price instead of a veto (Steiner's shares, land rent) are not refuted; the burden of proof is theirs | C | **open**: a forced sale fits the credit world (`?`, `$`) as a candidate norm, not yet run |
+| D11 | Two simultaneous first strikes are both aggression; "earlier" must be strict | C | **open**: not checked for the engine's rounds |
+
 ## Not yet read
 
 Next to read and encode:
