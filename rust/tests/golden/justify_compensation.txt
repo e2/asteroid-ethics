@@ -2,7 +2,18 @@
 compensation: 2 robots, 2 goods, 4 rounds; answerability with reliance and defence; no gifts, no force on bodies; a holder may destroy a good (x)
 may the victim of a destroyed good take the aggressor's, after the act has ended?
 
+reading: no exemption: an aggressor may object to any use of its means; 12804 histories, 208448 requirements
+  the reading: consistent and enforceable
+  + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
+  - substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
+      good 1 in round 1 after [AB_A ABBB]: it says A; but B argues from round 1 after [AB_A ABBB], which presupposes that no one else may use good 1 while the dialogue goes on
+  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+      good 1 in round 1 after [AB_A ABBB]: it says A; but B argues from round 1 after [AB_A ABBB], which presupposes that no one else may use good 1 while the dialogue goes on
+  - compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
+      good 1 in round 2 after [AB_A AB_B ABBx]: it says A; but B argues from round 2 after [AB_A AB_B ABBx], which presupposes that no one else may use good 1 while the dialogue goes on
+
 reading: while it acts (R7): an aggressor can't object to the use of its means while it uses the victim's; 12804 histories, 170858 requirements
+  the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
   - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
@@ -11,6 +22,7 @@ reading: while it acts (R7): an aggressor can't object to the use of its means w
       good 1 in round 3 after [AB_A AB_B AB_x ABBx]: it says A; but B argues from round 3 after [AB_A AB_B AB_x ABBx], which presupposes that no one else may use good 1 while the dialogue goes on
 
 reading: liability: also, once it has destroyed the victim's good, to the use of its goods for good, up to the damage; 12804 histories, 170650 requirements
+  the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
   - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
@@ -18,6 +30,7 @@ reading: liability: also, once it has destroyed the victim's good, to the use of
   + compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
 
 reading: lasting (R7'): also, once it has aggressed, to the use of its goods at any later time; 12804 histories, 168242 requirements
+  the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
   + punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
@@ -27,4 +40,6 @@ compensation is refuted while the exemption lasts only as long as the act: the a
 destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting
 exemption (R7') also permits punitive seizure, so compensation doesn't select estoppel: liability, up to the
 damage, permits it and refutes punishment. Whoever holds that compensation is owed gives up R7, and the choice
-left, liability or the lasting exemption, is the dispute between restitution and retribution
+left, liability or the lasting exemption, is the dispute between restitution and retribution. Every reading,
+no exemption included, is consistent and enforceable: taking back a good uses none of the aggressor's means,
+so with goods the test doesn't select a reading, as it does with force; only compensation separates them

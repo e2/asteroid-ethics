@@ -122,6 +122,8 @@ const COMPENSATION: Rule = Rule {
 /// What an aggressor can't object to: which of its requirements are waived, and for how long.
 #[derive(Clone, Copy, PartialEq)]
 enum Exempt {
+    /// nothing: an aggressor may object to any use of its body or goods
+    Nothing,
     /// force against its body, while it aggresses
     Body,
     /// the use of any of its means, while it aggresses (R7)
@@ -242,6 +244,7 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
     };
     let ever = |q: usize, x: u8, f: &dyn Fn(usize, u8) -> bool| std::iter::successors(Some(q), |&p| parent[p]).any(|p| f(p, x));
     let waived = |q: usize, r: usize, x: u8| match exempt {
+        Exempt::Nothing => false,
         Exempt::Body => r < 2 && aggresses(q, x),
         Exempt::Means => aggresses(q, x),
         Exempt::Liability => aggresses(q, x) || r >= 2 && ever(q, x, &destroys),
@@ -257,6 +260,25 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
         }
     }
     World { points, reqs, ds }
+}
+
+/// The reading itself, as the force window tests its readings: consistent (no two counted dialogues require
+/// one resource for different robots at one point, so some norm meets them all) and enforceable (the norm
+/// that returns what was taken, restitution in kind, meets them).
+fn reading_test(w: &World) -> String {
+    let mut need: std::collections::HashMap<(usize, usize), u8> = std::collections::HashMap::new();
+    for &(q, r, x, _) in &w.reqs {
+        if let Some(&y) = need.get(&(q, r)) {
+            if y != x {
+                return format!("inconsistent: {} in round {} after {} is required for both robots", RES_NAMES[r], w.points[q].len() - 1, show(&w.points[q]));
+            }
+        }
+        need.insert((q, r), x);
+    }
+    match check(w, &RULES[0]) {
+        Ok(()) => "consistent and enforceable".to_string(),
+        Err(e) => format!("unenforceable: restitution in kind is refuted ({e})"),
+    }
 }
 
 fn check(w: &World, rule: &Rule) -> Result<(), String> {
@@ -290,6 +312,7 @@ pub fn report(rounds: usize) -> String {
     for (label, means) in [("body (an aggressor can't object to force against its body)", false), ("means (nor to the use of its own goods while it uses the victim's)", true)] {
         let w = build(rounds, false, if means { Exempt::Means } else { Exempt::Body });
         writeln!(out, "\nreading: {label}; {} histories, {} requirements", w.points.len(), w.reqs.len()).unwrap();
+        writeln!(out, "  the reading: {}", reading_test(&w)).unwrap();
         for r in &RULES {
             let tag = if r.ae { " (AE)" } else { "" };
             match check(&w, r) {
@@ -312,6 +335,7 @@ pub fn compensation(rounds: usize) -> String {
     let mut out = format!("compensation: 2 robots, 2 goods, {rounds} rounds; answerability with reliance and defence; no gifts, no force on bodies; a holder may destroy a good (x)\n");
     out += "may the victim of a destroyed good take the aggressor's, after the act has ended?\n";
     let readings = [
+        ("no exemption: an aggressor may object to any use of its means", Exempt::Nothing),
         ("while it acts (R7): an aggressor can't object to the use of its means while it uses the victim's", Exempt::Means),
         ("liability: also, once it has destroyed the victim's good, to the use of its goods for good, up to the damage", Exempt::Liability),
         ("lasting (R7'): also, once it has aggressed, to the use of its goods at any later time", Exempt::Lasting),
@@ -319,6 +343,7 @@ pub fn compensation(rounds: usize) -> String {
     for (label, exempt) in readings {
         let w = build(rounds, true, exempt);
         writeln!(out, "\nreading: {label}; {} histories, {} requirements", w.points.len(), w.reqs.len()).unwrap();
+        writeln!(out, "  the reading: {}", reading_test(&w)).unwrap();
         for r in RULES.iter().chain([&COMPENSATION]) {
             let tag = if r.ae { " (AE)" } else { "" };
             match check(&w, r) {
@@ -331,6 +356,8 @@ pub fn compensation(rounds: usize) -> String {
     out += "destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting\n";
     out += "exemption (R7') also permits punitive seizure, so compensation doesn't select estoppel: liability, up to the\n";
     out += "damage, permits it and refutes punishment. Whoever holds that compensation is owed gives up R7, and the choice\n";
-    out += "left, liability or the lasting exemption, is the dispute between restitution and retribution\n";
+    out += "left, liability or the lasting exemption, is the dispute between restitution and retribution. Every reading,\n";
+    out += "no exemption included, is consistent and enforceable: taking back a good uses none of the aggressor's means,\n";
+    out += "so with goods the test doesn't select a reading, as it does with force; only compensation separates them\n";
     out
 }

@@ -738,6 +738,13 @@ bodies R7″ is therefore R7, and the force window's verdicts stand: proportiona
 refuted (`now_unique`, `estoppel_fails_now`). R7″ and R7′ are equally consistent, and compensation is the
 only thing that separates R7 from both.
 
+The readings themselves pass the goods analogue of the force window's test: each is consistent (no two
+counted dialogues require one good for different robots) and enforceable (restitution in kind meets every
+requirement). So does no exemption at all, since taking back a good uses none of the aggressor's means.
+With goods the test is a floor every reading clears, not a selector, unlike with force, where no exemption
+is unenforceable. Telling the readings apart with goods would need a degree bound in goods, which two goods
+can't express.
+
 **Strangers** (`ae justify strangers`, three robots, degrees of force, 3 rounds). R7 says an aggressor can't
 object to force up to its act's degree, but not whose. Five readings: while it acts or lasting, against
 anyone or against its victim only, and against anyone while it acts but only its victim afterwards. Two

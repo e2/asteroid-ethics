@@ -3,6 +3,7 @@ restitution: 2 robots, 2 goods, 3 rounds; answerability with reliance and defenc
 which of an aggressor's goods answer to its victim, under each reading of what an aggressor can't object to?
 
 reading: body (an aggressor can't object to force against its body); 47988 histories, 359988 requirements
+  the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   - substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
       good 1 in round 1 after [AA_A AABB]: it says A; but B argues from round 1 after [AA_A AABB], which presupposes that no one else may use good 1 while the dialogue goes on
@@ -10,6 +11,7 @@ reading: body (an aggressor can't object to force against its body); 47988 histo
       good 1 in round 1 after [AA_A AABB]: it says A; but B argues from round 1 after [AA_A AABB], which presupposes that no one else may use good 1 while the dialogue goes on
 
 reading: means (nor to the use of its own goods while it uses the victim's); 47988 histories, 287316 requirements
+  the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
   - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
