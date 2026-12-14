@@ -164,7 +164,7 @@ at once.
 | D8 | Fraud is a presumed objection to the use one's consent was tricked into | A | **convention** (C8, #30): both readings pass |
 | D9 | Abandonment is ceasing to object, not physical release | A | **convention**: close to the labour reading (C7, #29), which passes and isn't forced |
 | D10 | Rules giving non-users a price instead of a veto (Steiner's shares, land rent) are not refuted; the burden of proof is theirs | C | **answered**: a forced sale is refuted given R5, whatever the price; it passes only by counting being paid as letting go (#37) |
-| D11 | Two simultaneous first strikes are both aggression; "earlier" must be strict | C | **open**: not checked for the engine's rounds |
+| D11 | Two simultaneous first strikes are both aggression; "earlier" must be strict | C | **agreed**: the engine's strikes are simultaneous, so two units that strike each other in one round both fall and both are aggressors (kernel.md §7; test `simultaneous_strikes`) |
 
 ## Not yet read
 

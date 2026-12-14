@@ -280,7 +280,9 @@ options test how much of it the result needs (§9.8): lawful units (W5') have no
 3. **Each D** that isn't disabled: answers the proposal (accept, accept and break at once, or refuse), proposes (a grammar
    item, a waiver, a cut tie, or a norm to any functional unit it deals with), and strikes (kill, take,
    arm, or nothing). The Ds act as one coalition: every combination is a scenario.
-4. **Strikes** are simultaneous; compromised functional units strike too.
+4. **Strikes** are simultaneous; compromised functional units strike too. Strikers and targets are those
+   of the stage's start: a unit killed in the round still strikes, so two units that strike each other
+   both fall, and both are aggressors.
 5. **An honest mistake** (W8), if any are left.
 6. **Aftermath.** Proof completes, ties settle, defers lapse.
 
@@ -609,16 +611,16 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   `--disguise`, a D may present any Forbidden item as a Neutral one. Every unit it reaches then accepts it,
   and K2 can't help. Who answers for the result is a reading:
   - **speech**: the deceived units' acts are their own, and nobody answers for the disguise. A lawful unit
-    may disguise too. At h=3, 71.39% of scenarios fail (`ae variation world`, "disguise is speech").
+    may disguise too. At h=3, 71.42% of scenarios fail (`ae variation world`, "disguise is speech").
   - **author**: what a deceived unit does or suffers is its deceiver's act, as under duress (R10) or
     authorship (C5). The D's signature (W9) proves it. A unit destroyed, or killed by a compromised one,
     counts as the D's kill, and the D is dismantled. Any other compromise is undone as soon as some
     member still defends, and the D is disabled for the round. A lawful unit doesn't disguise. Failures
-    fall to 11.87% at h=3 ("disguise is aggression").
+    fall to 13.44% at h=3 ("disguise is aggression").
 
   Every failure left under `author` is an F1 survival: the disguise destroyed every member, or turned off
   everyone's defence, in one round, so nobody was left to answer it. One lawful unit, which disguised
-  items don't reach, brings this to 5.02% at h=2. What still fails is the D killing that unit as well,
+  items don't reach, brings this to 6.65% at h=2. What still fails is the D killing that unit as well,
   or the unit having left the community first. So reading the deceiver as the author restores
   accountability, but not protection. A single disguised message is a strike on every unit at once, and
   force can answer only after the act. Prevention would need more prudence, such as members that don't all adopt a new item in

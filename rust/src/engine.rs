@@ -787,7 +787,7 @@ pub fn propose(ctx: &Ctx, st: &State, mid: Mid, i: usize, prop: DProp) -> Mid {
 /// another D has just killed is still an aggression (it reveals its author), only without effect.
 pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
     let mut m = mid;
-    if i == 0 {
+    if m.before == 0 {
         m.before = m.s.alive;
     }
     let before = m.before;
@@ -887,25 +887,30 @@ fn note_wrong(s: &mut State, i: usize, w: u8, victim: Unit) {
     }
 }
 
-/// Stage 3, after every D: preparations last one round; compromised functional units kill.
+/// Stage 3 begins: compromised functional units kill. Strikes are simultaneous: strikers and their targets
+/// are those of the stage's start, so a striker killed in this stage, by a D or by another striker, still
+/// strikes. The Ds strike next, against the same start (`Mid::before`).
 pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
     let mut m = mid;
-    m.before = 0;
-    if ctx.p.prepared {
-        m.s.armed = m.arming;
-        m.arming = 0;
-    }
+    m.before = m.s.alive;
     let s = &mut m.s;
+    let (alive0, revealed0, tags0, hacked0) = (s.alive, s.revealed, s.tags, s.hacked);
     for f in ctx.fs_list() {
-        if s.alive & bit(f) != 0 && s.has_tag(f, Tag::KillFunctional) {
-            let victim = members_of(ctx.all).find(|&u| u != f && s.alive & bit(u) != 0 && s.revealed & bit(u) == 0 && s.outside & bit(u) == 0);
+        if alive0 & bit(f) != 0 && tags0 & tag_bit(f, Tag::KillFunctional) != 0 {
+            let victim = members_of(ctx.all).find(|&u| u != f && alive0 & bit(u) != 0 && revealed0 & bit(u) == 0 && s.outside & bit(u) == 0);
             if let Some(v) = victim {
                 // under `author`, a unit compromised by a disguise kills as its deceiver's instrument
-                let deceiver = ctx.ds_list().find(|&(j, _)| s.hacked[j] & bit(f) != 0);
-                remove_unit(ctx, s, v);
+                let deceiver = ctx.ds_list().find(|&(j, _)| hacked0[j] & bit(f) != 0);
+                let fresh = s.alive & bit(v) != 0;
+                if fresh {
+                    remove_unit(ctx, s, v);
+                    s.revealed &= !bit(v);
+                }
                 match deceiver {
                     Some((j, dj)) if v < ctx.nf => {
-                        count_victim(ctx, s, v);
+                        if fresh {
+                            count_victim(ctx, s, v);
+                        }
                         if s.alive & bit(dj) != 0 {
                             note_wrong(s, j, wrong::KILL, v);
                             s.revealed |= bit(dj);
@@ -913,12 +918,23 @@ pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
                     }
                     Some(_) => s.flags |= flag::D_REMOVED,
                     None => {
-                        s.revealed |= bit(f);
+                        s.revealed |= bit(f) & s.alive;
                         s.flags |= if v >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
                     }
                 }
             }
         }
+    }
+    m
+}
+
+/// The strike stage ends: preparations take effect next round.
+pub fn end_strikes(ctx: &Ctx, mid: Mid) -> Mid {
+    let mut m = mid;
+    m.before = 0;
+    if ctx.p.prepared {
+        m.s.armed = m.arming;
+        m.arming = 0;
     }
     m
 }
@@ -1012,10 +1028,11 @@ pub fn pre_slip(ctx: &Ctx, st: &State, fopt: FOpt, mv: Moves, first: u8) -> Mid 
     for i in 0..nd {
         mid = propose(ctx, st, mid, i, mv[i].prop);
     }
+    mid = f_strikes(ctx, mid);
     for i in 0..nd {
         mid = strike_d(ctx, mid, i, mv[i].strike);
     }
-    f_strikes(ctx, mid)
+    end_strikes(ctx, mid)
 }
 
 /// All successor states of one round, with multiplicities, added to `out`.
@@ -1087,6 +1104,10 @@ fn step_from(ctx: &Ctx, st: &State, st2: &State, rnd: usize, out: &mut FxHashMap
                 }
             }
         }
+        let mut mids: FxHashMap<Mid, u128> = mids.into_iter().fold(FxHashMap::default(), |mut a, (m, n)| {
+            *a.entry(f_strikes(ctx, m)).or_insert(0) += n;
+            a
+        });
         for (i, c) in choices.iter().enumerate() {
             let mut struck: FxHashMap<Mid, u128> = FxHashMap::default();
             for (mid, n) in mids {
@@ -1098,7 +1119,7 @@ fn step_from(ctx: &Ctx, st: &State, st2: &State, rnd: usize, out: &mut FxHashMap
         }
         let mut slipped: FxHashMap<Mid, u128> = FxHashMap::default();
         for (mid, n) in mids {
-            let mid = f_strikes(ctx, mid);
+            let mid = end_strikes(ctx, mid);
             for sl in slips_of(ctx, &mid.s) {
                 *slipped.entry(slip(ctx, mid, sl)).or_insert(0) += n;
             }

@@ -26,9 +26,9 @@ total scenarios: 811,617,979   unique conclusions: 9   distinct end states: 6,96
   remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
-total scenarios: 562,800,315   unique conclusions: 25   distinct end states: 27,848
-   44,971,746    7.99%  SUCCESS: D dismantled for a kill, 1 F lost
-   33,787,990    6.00%  SUCCESS: D paid restitution, 0 F lost
+total scenarios: 562,591,317   unique conclusions: 26   distinct end states: 27,706
+   44,742,678    7.95%  SUCCESS: D dismantled for a kill, 1 F lost
+   33,787,990    6.01%  SUCCESS: D paid restitution, 0 F lost
    16,887,690    3.00%  SUCCESS: what D took was seized back, 0 F lost
     5,629,230    1.00%  SUCCESS: D pardoned by its victim, 0 F lost
     2,820,920    0.50%  SUCCESS: D never attacked, 0 F lost
@@ -42,17 +42,18 @@ total scenarios: 562,800,315   unique conclusions: 25   distinct end states: 27,
           756    0.00%  SUCCESS: D excluded, 0 F lost, after a gap
            96    0.00%  SUCCESS: D disabled while resisting the seizure, 0 F lost, after a gap
            13    0.00%  SUCCESS: D never entered, 0 F lost
-  349,822,920   62.16%  FAIL: F4 stall (F compromised)
-   63,193,728   11.23%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
+  344,634,600   61.26%  FAIL: F4 stall (F compromised)
+   62,080,896   11.03%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
    27,815,940    4.94%  FAIL: F self-destroyed; no functional unit left
-    7,006,608    1.24%  FAIL: F2 cascade (F killed F); F4 stall (F compromised)
-    2,997,090    0.53%  FAIL: F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
+    8,344,782    1.48%  FAIL: F2 cascade (F killed F); no functional unit left
+    6,067,440    1.08%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left
     2,201,472    0.39%  FAIL: F self-destroyed; F4 stall (F compromised)
     1,832,544    0.33%  FAIL: F self-destroyed
+    1,512,756    0.27%  FAIL: F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
     1,008,504    0.18%  FAIL: F1 survival (revealed D not removed); F self-destroyed; no functional unit left
+      504,252    0.09%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
       240,960    0.04%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); no functional unit left
-      104,310    0.02%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left
-  remedy:  88.53% remedied or none,  11.47% proven but unremedied,   0.00% unproven
+  remedy:  87.57% remedied or none,  12.43% proven but unremedied,   0.00% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
 total scenarios: 633,632,503   unique conclusions: 9   distinct end states: 5,722

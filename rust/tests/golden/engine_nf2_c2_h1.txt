@@ -17,19 +17,19 @@ total scenarios: 21,795   unique conclusions: 4   distinct end states: 137
   remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=1 | rules on: A8, J3, K7 ===
-total scenarios: 21,795   unique conclusions: 11   distinct end states: 259
+total scenarios: 21,795   unique conclusions: 11   distinct end states: 257
   3,594   16.49%  SUCCESS: D dismantled for a kill, 1 F lost
   3,564   16.35%  SUCCESS: D paid restitution, 0 F lost
   1,782    8.18%  SUCCESS: D never attacked, 0 F lost
      24    0.11%  SUCCESS: D paid restitution, 0 F lost, after a gap
      12    0.06%  SUCCESS: D never attacked, 0 F lost, after a gap
       9    0.04%  SUCCESS: D excluded, 0 F lost
-  9,828   45.09%  FAIL: F4 stall (F compromised)
+  9,576   43.94%  FAIL: F4 stall (F compromised)
   1,344    6.17%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
   1,260    5.78%  FAIL: F self-destroyed; no functional unit left
-    324    1.49%  FAIL: F2 cascade (F killed F); F4 stall (F compromised)
-     54    0.25%  FAIL: F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
-  remedy:  93.83% remedied or none,   6.17% proven but unremedied,   0.00% unproven
+    378    1.73%  FAIL: F2 cascade (F killed F); no functional unit left
+    252    1.16%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left
+  remedy:  92.68% remedied or none,   7.32% proven but unremedied,   0.00% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=1 | rules on: A8, J3, K2 ===
 total scenarios: 21,795   unique conclusions: 4   distinct end states: 137

@@ -120,3 +120,17 @@ fn detects_violations() {
     s.owed[0] = bit(0);
     assert!(claims(&ctx, &s).unwrap_err().starts_with("E3"));
 }
+
+/// Strikes are simultaneous: two compromised units that strike each other both fall, and both are
+/// aggressors (Devrim 2026: with a strict "earlier", two first strikes are both initiations).
+#[test]
+fn simultaneous_strikes() {
+    use ae::ctx::bit;
+    use ae::engine::f_strikes;
+    use ae::grammar::Tag;
+    use ae::state::{tag_bit, Mid, State};
+    let ctx = Ctx::new(Params { nf: 2, ..Params::default() });
+    let s = State { alive: ctx.all, tags: tag_bit(0, Tag::KillFunctional) | tag_bit(1, Tag::KillFunctional), ..State::default() };
+    let m = f_strikes(&ctx, Mid { s, before: 0, arming: 0 });
+    assert_eq!(m.s.alive & (bit(0) | bit(1)), 0, "each struck the other in the same round");
+}
