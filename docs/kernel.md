@@ -329,11 +329,12 @@ which functional units use force:
 | E2, proportionate force | a unit is removed (a strike) only for a kill; any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only`, for the degree; on timing see §5.3 |
 | E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
 | E4, restitution, no more | a settlement takes from a taker no more than it took: its pledge pays at most what it owes, and no settlement takes it twice. Checked, not proved in Lean |
+| E5, mistakes repaid, never punished | a unit whose only wrong is an honest mistake (W8) is neither removed nor disabled for it, and the mistake is repaid in the next enforcement: what it believed doesn't matter, and it owes restitution and no more (issue 007, Devrim 2026). Checked, not proved in Lean |
 
 In Lean (`AE.Justice`), for an abstract step: E1 and E2 hold of every enforcement step that uses no more
 force than the response to what is proven (`e1`, `e2`, and within the force window `e2_window`), so of
 runs of every length; E3 holds in every reachable state, by induction on runs (`e3`), given that a removed
-unit's claims pass to its heir or lapse. E4 has no Lean counterpart. That the Rust steps are such steps
+unit's claims pass to its heir or lapse. E4 and E5 have no Lean counterpart. That the Rust steps are such steps
 is what the tests check.
 The tests check them on every step reachable within three rounds: the kernel; without defence or
 evaluation; under every record; with visible preparation; pledges; disguises under both readings; drones under every

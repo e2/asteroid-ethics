@@ -79,7 +79,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `strangers` | three robots, degrees of force: whom an aggressor's exemption is against (`ae justify strangers`) |
 | `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
 | `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |
-| `justice` | the justice properties E1–E4 the engine's steps must satisfy (docs/kernel.md §8.1) |
+| `justice` | the justice properties E1–E5 the engine's steps must satisfy (docs/kernel.md §8.1) |
 | `table` | TSV rows: every parameter as a column, every failure atom as a 0/1 column |
 
 ## Invariants the code relies on

@@ -33,6 +33,15 @@ pub fn enforcement(ctx: &Ctx, before: &State, after: &State) -> Result<(), Strin
         return Err(format!("E1: removed {removed:#b} without proof (proven {proven:#b})"));
     }
     let disabled = after.disabled & !before.disabled;
+    // E5: an honest mistake is repaid, never punished: whatever the unit believed, it owes restitution, and
+    // that is all (issue 007)
+    let mistaken = before.f_owes & !proven;
+    if mistaken & (removed | disabled) != 0 {
+        return Err(format!("E5: a unit that only made a mistake ({mistaken:#b}) was removed or disabled"));
+    }
+    if mistaken & after.f_owes & after.alive != 0 {
+        return Err(format!("E5: a mistake ({mistaken:#b}) was not repaid"));
+    }
     if disabled & !(proven | debtors) != 0 {
         return Err(format!("E1: disabled {disabled:#b} without proof or debt"));
     }

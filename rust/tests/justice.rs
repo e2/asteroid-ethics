@@ -75,6 +75,12 @@ fn disguises() {
     }
 }
 
+/// Honest mistakes (W8) are repaid and never punished (E5).
+#[test]
+fn mistakes() {
+    check(Params { slips: 1, ..Params::default() }, 2);
+}
+
 #[test]
 fn drones_and_owners() {
     for custody in [Custody::Begun, Custody::Future, Custody::Custodial] {
@@ -115,6 +121,11 @@ fn detects_violations() {
     let mut twice = debtor;
     twice.pledge[0] = 0;
     assert!(enforcement(&ctx, &debtor, &twice).unwrap_err().starts_with("E4"));
+    // E5: a functional unit that only made a mistake, disabled for it
+    let slipped = State { f_owes: bit(0), ..before };
+    assert!(enforcement(&ctx, &slipped, &State { disabled: bit(0), f_owes: 0, ..slipped }).unwrap_err().starts_with("E5"));
+    // ... or left owing
+    assert!(enforcement(&ctx, &slipped, &slipped).unwrap_err().starts_with("E5"));
     // E3: a claim held by a unit removed
     let mut s = State { alive: ctx.all & !bit(0), ..State::default() };
     s.owed[0] = bit(0);
