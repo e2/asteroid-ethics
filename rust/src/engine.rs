@@ -855,6 +855,11 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
         }
         _ => {}
     }
+    // a D killed in this stage still struck, but answers for nothing now: its claims and records went with it
+    if before & d != 0 && s.alive & d == 0 {
+        (s.wrong[i], s.victim[i], s.known[i], s.owed[i], s.hacked[i]) = (wrong::NONE, NOBODY, 0, 0, 0);
+        s.revealed &= !d;
+    }
     m
 }
 

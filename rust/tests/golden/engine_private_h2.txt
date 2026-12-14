@@ -23,7 +23,7 @@ total scenarios: 245,387,067   unique conclusions: 7   distinct end states: 910
   remedy:  35.59% remedied or none,   0.00% proven but unremedied,  64.41% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
-total scenarios: 223,551,497   unique conclusions: 28   distinct end states: 6,499
+total scenarios: 223,551,497   unique conclusions: 28   distinct end states: 6,495
   10,316,284    4.61%  SUCCESS: D dismantled for a kill, 1 F lost
    2,814,615    1.26%  SUCCESS: D never attacked, 0 F lost
    2,690,082    1.20%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost
