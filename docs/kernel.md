@@ -71,6 +71,7 @@ difference between F and D: inheritance, proof and the count of members all trea
 - **Member** (working unit): alive, not revealed, not outside.
 - **Tasks** come in `classes` (`--classes`). Each class of tasks must be handled by someone.
 - A **norm** is a directed promise `(holder, bound, kind, class)`: the bound unit promised it to the holder.
+  (In the justification model, justification.md §2, a norm is a verdict on who may use each resource.)
   - `cover`: the bound unit will handle the class for the holder;
   - `defer`: the bound unit will leave the class to whoever covers it, and not work on it itself.
 
@@ -114,7 +115,7 @@ test whether survival notices (§9.12), and E4 rejects it (§8.1). Force goes no
 |---|---|
 | Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
 | Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
-| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. That is the heir's retribution; the others act for the heir, who may pardon instead (§5.5). |
+| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
 | A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is disabled for the round, which disarms it. An honest unit always complies, so nobody is stopped for a mistake. |
 
 Force is used only against an act that already happened, or a threat whose author refused to withdraw it,
@@ -210,8 +211,12 @@ Who defends (`--defence`):
   Nothing makes anyone defend.
 - `hired`: a functional unit defends itself unless it has hired a defender (a defer of the defence class);
   every unit that has promised defence (a cover of the defence class) defends; nobody else does.
-Removing a killer is not defence any more, since the kill is over: it is retribution, which belongs to the
-victim's heir, and the others carry it out as the heir's agents unless the heir pardons.
+Removing a killer answers the kill with force of the kill's degree (a strike, §3.3). In the round right
+after the kill, as here, that is proportionate defence (justification.md §4). Where proof completes later
+(the weaker records, §5.6), the removal comes after the act is over, and is permitted only under the
+lasting exemption (R7′, under which estoppel passes: premises result 24), a reading the test doesn't
+select. Either way it belongs to the victim's heir, and the others carry it out as the heir's agents unless
+the heir pardons.
 
 ### 5.4 Cutting ties
 
@@ -310,7 +315,7 @@ which functional units use force:
 | Property | |
 |---|---|
 | E1, force only on proof | a unit is removed or disabled only if proven an aggressor (revealed), armed and asked to stand down, or a debtor whose taking all saw |
-| E2, proportionate force | a unit is removed (a strike) only for a kill; any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only` |
+| E2, proportionate force | a unit is removed (a strike) only for a kill; any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only`, for the degree; on timing see §5.3 |
 | E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
 | E4, restitution, no more | a settlement takes from a taker no more than it took: its pledge pays at most what it owes, and no settlement takes it twice. Checked, not proved in Lean |
 
@@ -328,7 +333,7 @@ disablings occur (the checks aren't vacuous), and a test confirms each check cat
 What became of the aggressions is a fact about who was able to act, not about the rules. Each report ends
 with a **remedy** line: remedied (or none), proven but unremedied (nobody able was left), or unproven (no
 force was permitted). Losses (no functional unit left, self-destruction, accepting a harmful proposal) are
-no injustice by the rules: an autonomous robot may give itself away, and a fiduciary may sacrifice itself
+no injustice by the rules: an autonomous robot may compromise or destroy itself, and a fiduciary may sacrifice itself
 for what it holds.
 
 ---
@@ -361,7 +366,7 @@ Share of scenarios failing with one item off:
 |---|---|---|---|
 | A8 (justified force first) | 0.76% | 0 | 0 |
 | K2 (evaluate proposals) | 91.5% | 81.8% | 82.5% |
-| K7 (defence) | 41.5% | 5.9% | 47.5% |
+| K7 (defence) | 41.55% | 5.9% | 47.5% |
 | J3 (prudence about norms) | 3.20% | 0 | 0 |
 
 Without J3 the failures come from imprudent pardons (the killer kills the heir), and gaps appear. With
@@ -612,7 +617,9 @@ refuted, if a gift counts as letting go (justification.md §3).
 self-application test with degrees of force and lets a robot resist being silenced; it is also the one
 that lets a community survive. The justification model proves
 it for force on bodies (nothing, restraint, a strike); the engine's limits (disabling for a taking,
-dismantling only for a kill) follow the same rule by analogy, not by proof.
+dismantling only for a kill) follow it in degree, proved for the engine's response table
+(`engine_force_permitted`). In timing, an answer in the round after the act is defence; a later one, such
+as dismantling a killer once proof completes, rests on the lasting exemption (R7′, §5.3).
 
 **Conventions consistent with what is derived, not derived from it (justification.md §6):**
 - restitution and seizure for a debt (proportionate force against the body is derived, above; restitution
@@ -621,7 +628,8 @@ dismantling only for a kill) follow the same rule by analogy, not by proof.
   passes title; in a sale on credit, title on delivery and title on payment are both consistent, so the
   parties choose;
 - claims passing by will, and a killer's estate to its victim's heir;
-- the victim's (or heir's) right to pardon, and retribution as the heir's;
+- the victim's (or heir's) right to pardon, and a killer's removal after the round following the kill,
+  consistent under the lasting exemption (R7′) and not derived (§5.3);
 - the burden of proof on whoever uses force, and with it the demand to stand down before force against a
   threat.
 

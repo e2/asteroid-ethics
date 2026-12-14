@@ -1,0 +1,84 @@
+# Glossary
+
+Words the project uses in a narrow sense, how to read a witness, and which command checks what.
+
+## Standards, rules and readings
+
+- **Standard:** a rule for *which dialogues count*, and which wins when two conflict. There are seven:
+  `answerability` (an earlier dialogue binds every later one), `later`, `all`, `neither`, `authority`,
+  `actual` and `shared`. Each is put to the self-application test. Only answerability passes
+  (premises.md, results 1–2; `ae justify reflexive`).
+- **Rule** (or norm): a candidate answer to *who may use each resource after each history*. Rules are
+  checked against the dialogues a standard counts. "Might makes right" and "the majority decides" are
+  rules, not standards, and are refuted with witnesses (`ae justify`, `ae justify parties`).
+- **Reading:** a premise about what arguing presupposes that the model names but doesn't settle (R1–R11
+  in premises.md). Where both readings pass the test, it is a **convention** the parties choose (C1–C7).
+- **Fact** (F1–F8): a premise about the world. **Design choice** (D1–D5): a premise about the model.
+
+## "Norm" means two things
+
+- In the **justification model** (`ae justify`, justification.md §2), a norm says who may use each
+  resource after each history: a robot, anyone, or no one.
+- In the **kernel engine** (`ae report`, kernel.md §2), a norm is a directed promise between units:
+  `cover` or `defer`, of some class.
+
+## Evidence
+
+- **L:** proved in Lean (`lean/Justify.lean`), for every length unless the theorem says otherwise.
+- **E:** checked exhaustively in Rust, within the stated bounds (robots, goods, rounds).
+- **S:** an engine study, corroboration only.
+
+## Reading a witness
+
+A witness is a history: one bracketed group per round, oldest first.
+
+**`ae justify`** (two robots, one good). A round is `[event] A's body, B's body, the good`: who controls
+each body (`A` or `B`), and who holds the good (`A`, `B`, `_` nobody, `*` copied, both hold it).
+
+| Marker | Meaning | Example |
+|---|---|---|
+| (none) | changes of control are plain takings or drops | `[AAB]`: B holds the good |
+| `>` | the round's changes are gifts of whoever had control | `[>AA_]`: B gave its body to A |
+| `?` | a gift on credit | `[?AAB]` |
+| `$` | the receiver pays for a gift on credit | `[$AAB]` |
+| `A~`, `B~` | A (B) is reset and forgets its dialogues | `[A~AAA]` |
+| `!>` | a gift made under a threat to the good itself | `[!>AAB]` |
+| `x>` | a gift made without its owner's authority | `[x>AAB]` |
+| `c` | the robot not holding the good contests the holder's title | `[cAAA]` |
+| `#A`, `#B` | a registry records A (B) as the owner | `[#BAAA]` |
+| `p` | the holder promises the good to the other, due next round | `[pAAA]` |
+| `&` | the holder pools the good with the other (joint ownership) | `[&AAA]` |
+| `w` | the holder works on the good (labour) | `[wAAA]` |
+
+**`ae justify parties`** (three robots). A round is `[event] A's body, B's body, C's body, the good`.
+
+| Marker | Meaning |
+|---|---|
+| `>` | gifts |
+| `=A`, `=B` | C, the arbiter, rules that A (B) owns the good |
+| `vA`, `vB`, `vC` | a majority votes that A (B, C) owns the good |
+| `A:`, `B:`, `C:` | the round's changes were made on A's (B's, C's) order |
+| `A!`, `B!`, `C!` | the round's changes were made under A's (B's, C's) threat |
+
+**`ae justify restitution`** (two goods). A round is `A's body, B's body, good 1, good 2`, e.g. `[ABA_]`.
+
+**`ae justify necessity`** (units of sustenance). A round lists who holds each unit, e.g. `[A_ AB]`: unit 1
+A's and unit 2 nobody's, then A and B hold one each.
+
+**`ae justify force`**. A round is two acts, A's on B and B's on A: `-` nothing, `r` restraint, `t` a
+threat (with four degrees), `S` a strike. `[-r --]`: B restrained A, then nothing.
+
+## List order
+
+- Rust histories and retaliation vectors are **oldest first**: "now" is the last entry.
+- Lean lists of degrees (`defence`, `estoppel`) are **newest first**: "now" is the head. The witness `[0, 1]`
+  of `estoppel_fails_now` means: restrained (1), then stopped (0).
+- Lean histories of control (`Hist`) are newest first too; the executable tracks of `AE.Exec` (`Track`) are
+  oldest first.
+
+## Which command checks a sentence
+
+Every result in premises.md names its evidence: a theorem, or a command whose output is pinned by a golden
+file in `rust/tests/golden/`. The README's scenarios (the fuel cell, the drill, the vote) are
+`ae justify` commands. `ae report` and `ae variation` run the kernel engine, which models units, claims and
+force, not individual goods.

@@ -27,7 +27,7 @@ Proved here, with no premise beyond these definitions:
   entitled.
 
 The second part, `AE.Exec`, makes every standard of `rust/src/justify.rs` executable and proves each rival
-fails the self-application test on a concrete history and at every length (`rivals_every_length`);
+fails the self-application test on a concrete history and on a history of every length (`rivals_every_length`);
 exhaustive checks cover two robots at 1–4 rounds and three at 1–3. It also tests `reliance` (`no_reliance_fails`), and proves the executable answerability (the Rust
 algorithm) equal to the closed form on every good track of any length (`exec_counts_iff`). `AE.Force` proves that proportionate defence
 is the only reading of the waiver that passes the self-application test with degrees of force and is
@@ -568,6 +568,34 @@ theorem impartial (N : ∀ {T : Type} [DecidableEq T], Hist T → Holder T)
   rw [agrees q z held cz, agrees _ z' held' cz']
   rw [r_rename σ hσ, hz] at hz'
   simpa using hz'.symm
+
+/-- **No discrimination, among a fixed set of robots.** The same for a norm over one type of robots, such
+as a caste rule that names robot A: if it agrees with the counted dialogues wherever a good is held, it
+commutes with every renaming. -/
+theorem impartial_fixed (N : Hist R → Holder R)
+    (agrees : ∀ (q : Hist R) (z : R), holder q ≠ none → covers z q → N q = some z)
+    (σ : R → R) (hσ : Function.Injective σ) (q : Hist R) (held : holder q ≠ none) :
+    N (rename σ q) = (N q).map σ := by
+  obtain ⟨z, hz, cz, _⟩ := verdict q held
+  have held' : holder (rename σ q) ≠ none := by rw [holder_rename]; simpa using held
+  obtain ⟨z', hz', cz', _⟩ := verdict (rename σ q) held'
+  rw [agrees q z held cz, agrees _ z' held' cz']
+  rw [r_rename σ hσ, hz] at hz'
+  simpa using hz'.symm
+
+/-- **A discriminating rule is refuted.** A norm that treats some renaming of the robots differently on a
+history where the good is held disagrees, somewhere a good is held, with a counted dialogue covering it. -/
+theorem discrimination_refuted (N : Hist R → Holder R) (σ : R → R) (hσ : Function.Injective σ)
+    (q : Hist R) (held : holder q ≠ none) (d : N (rename σ q) ≠ (N q).map σ) :
+    ∃ q' z, holder q' ≠ none ∧ covers z q' ∧ N q' ≠ some z := by
+  apply Classical.byContradiction
+  intro h
+  apply d
+  apply impartial_fixed N _ σ hσ q held
+  intro q' z hq cz
+  apply Classical.byContradiction
+  intro ne
+  exact h ⟨q', z, hq, cz, ne⟩
 
 end Rename
 
@@ -1275,10 +1303,7 @@ theorem not_guaranteed_body (st : Std) (H : Track) (o : Robot) (s0 m : Nat) (hm 
 theorem top_ne_only (x : Robot) : Vals.top ≠ only x := by
   intro h; have := congrArg Vals.free h; simp [Vals.top, only] at this
 
-/-- **Duress forces reliance at every length.** Under the duress reading a fiduciary's answer relies on every
-good it holds for its principal, so the test demands that good of the proposer wherever it holds it (as
-`guaranteed .good` does). Without `reliance` no dialogue stands on the good, so nothing excludes anyone from
-it, and the test fails on every history in which the proposer holds the good at a point. -/
+/-- Without `reliance` no dialogue stands on the good, so none counts for it. -/
 theorem noStanding_counted (H : Track) (s0 : Nat) : counted noStanding .good H s0 = [] := by
   have : dialogues noStanding .good H s0 = [] := by
     unfold dialogues
@@ -1287,6 +1312,12 @@ theorem noStanding_counted (H : Track) (s0 : Nat) : counted noStanding .good H s
   rw [this]
   rfl
 
+/-- **Reliance is forced wherever the test demands the held good.** If the self-application test demands
+the good of a proposer that holds it (as `guaranteed .good` does), the standard without `reliance` fails
+on every history in which the proposer holds the good at a point: no dialogue stands on it, so nothing
+excludes anyone from it. The theorem says nothing about owners. That the test demands every good a
+fiduciary holds is the premise: F8 (it holds every good for a principal) with R10 (a threat to a held good
+decides one's answer). Given it, `passes` and `verdict` give possession of far goods at every length. -/
 theorem duress_forces_reliance (H : Track) (x : Robot) (s0 : Nat) (hx : get H s0 = some x)
     (h1 : 1 ≤ s0) (hl : s0 ≤ last H) : guaranteed noStanding .good H x s0 = false := by
   apply not_guaranteed_good noStanding H x s0 s0 hx ((mem_points H s0).2 ⟨h1, hl⟩) (Nat.le_refl _)
@@ -1548,7 +1579,9 @@ theorem later_fails_every (n : Nat) : guaranteed later .good (wL n) 0 1 = false 
   refine not_guaranteed_good _ _ _ 1 2 g1 hm2 (by omega) ?_ (ne_only_of_le (by decide) hle)
   simp [alive, released, g1, g2]
 
-/-- **Every rival fails at every length** (from two rounds on; at one round no conflict can arise). -/
+/-- **Every rival fails on a history of every length** (from two rounds on; at one round no conflict can
+arise). Not on every history: for `later`, an extension in which the proposer takes the good back can
+restore its dialogue. -/
 theorem rivals_every_length (t : Track) (n : Nat) (H : Track) (hH : 3 ≤ H.length) :
     guaranteed later .good (wL n) 0 1 = false ∧ guaranteed all .good (wAB t) 0 1 = false ∧
     guaranteed neither .good (wAB t) 0 1 = false ∧ guaranteed authority .good (wBA t) 1 1 = false ∧
@@ -1756,7 +1789,8 @@ force up to the worst it ever did. (This abstracts from how permissions decide w
 
 section Estoppel
 
-/-- Proportionate defence: the degree of the act now. -/
+/-- Proportionate defence: the degree of the act now. Lists are newest first: the head is the latest
+round's degree (in `rust/src/force.rs` retaliation vectors are oldest first, and "now" is the last entry). -/
 def defence : List Nat → Nat
   | [] => 0
   | k :: _ => k
@@ -1779,6 +1813,8 @@ theorem now_unique (g : List Nat → Nat) : PassesNow g ∧ Enforces g ↔ g = d
   · rintro ⟨p, e⟩; funext ks; exact Nat.le_antisymm (p ks) (e ks)
   · rintro rfl; exact ⟨fun _ => Nat.le_refl _, fun _ => Nat.le_refl _⟩
 
+/-- The witness `[0, 1]`, newest first: the robot restrained (1), then stopped (0). Estoppel still permits
+force of degree 1 against it; defence permits none. -/
 theorem estoppel_fails_now : ¬ PassesNow estoppel := by
   intro h; have := h [0, 1]; simp [estoppel, defence] at this
 
@@ -1928,7 +1964,10 @@ The engine (`rust/src/justice.rs`, property E2) answers each aggression with one
 control without destruction (1), and is answered by disabling for a round (1); arming and refusing to
 stand down is a threat (2), answered by disabling (1); a kill is a strike (3), answered by dismantling (3).
 Proportionate defence, the only reading that passes the test and is enforceable (`proportionate_only`),
-permits up to the aggression's own degree; every response is within it. -/
+permits up to the aggression's own degree; every response is within it. This bounds the degree only. The
+timing is `step`'s: an act permits force in the round after it. A response delayed further, such as
+dismantling a killer once proof completes, comes after the act is over, and is permitted only under the
+lasting exemption (`lasting_not_unique`), a reading the test passes but doesn't select. -/
 
 inductive Aggression | take | resist | threat | kill
 
@@ -2004,7 +2043,9 @@ lapse, and a claim whose two ends meet ends (the heir's pardon).
 - **E3, claims have holders:** in every reachable state every claim is held and owed by live units.
 
 E1 and E2 hold of every enforcement step, so of every run, whatever its length; E3 holds by induction on
-runs. `rust/tests/justice.rs` checks, within three rounds, that the Rust steps are such steps. -/
+runs. The object proved is any step that respects the response table (`allowed`), not the Rust engine:
+nothing here inspects `rust/src/engine.rs`. `rust/tests/justice.rs` checks, within three rounds, that the
+Rust steps are such steps, and also checks E4 (restitution, no more), which has no counterpart here. -/
 
 namespace AE.Justice
 open AE.Force

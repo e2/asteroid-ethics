@@ -7,9 +7,9 @@ rules can be proposed at all without contradicting what proposing them presuppos
 
 **Names.** *Reliance*: a dialogue relies on the goods it argues from (earlier: `standing`). *Forfeiture*:
 an aggressor loses its body's protection while it aggresses (earlier: clean hands). *Proportionate
-defence*: an aggressor can't object to force up to the degree of its own act (earlier: estoppel). It
-differs from Kinsella's estoppel, which also justifies proportionate punishment after the act; here
-punishment is refuted (§4). *Drones* play the part human infants play in argumentation ethics: a drone
+defence*: an aggressor can't object to force up to the degree of its own act, while it acts. It differs
+from Kinsella's estoppel, which permits such force after the act too: estoppel passes the test only under
+the lasting exemption (R7′), and isn't selected there (§4). *Drones* play the part human infants play in argumentation ethics: a drone
 isn't autonomous, so it can't argue, but it will be upgraded to an autonomous robot that can. *Operating*
 a drone (controlling its body) is a restraint; destroying it is a strike. A drone never upgraded plays the
 part of an agent that never argues. Readings of a drone's protection: *begun*, *future* and *custodial*
@@ -77,7 +77,8 @@ They are consistent with the claim (§6), and kernel.md treats them as conventio
 controls A's body, who controls B's body and who holds the good. `[AB_ BBA]` means: first each robot
 controls its own body and nobody holds the good; then B controls both bodies and A holds the good.
 
-**Norms.** A norm says who may use each resource after each history: A, B, anyone, or no one. Every
+**Norms.** A norm says who may use each resource after each history: A, B, anyone, or no one. (In the
+kernel engine, kernel.md §2, a "norm" is something else: a directed promise between units.) Every
 such norm is a candidate. With 3 rounds there are 1,884 histories and 4^5652 norms.
 
 **Dialogues.**
@@ -345,8 +346,9 @@ holds one of them hostage. Fiduciary duty turns duress from a psychological fact
 one, and with it `reliance` covers every good a fiduciary holds. Where nothing is held for anyone, far
 goods still rest on uniformity.
 
-In Lean this holds at every length: `duress_forces_reliance` proves that without `reliance` the test
-fails on every history in which the proposer holds the good at a point, and with it answerability passes
+In Lean, given that premise (F8 with R10: the test demands every good a fiduciary holds), this holds at
+every length: `duress_forces_reliance` proves that where the test demands the held good, the standard
+without `reliance` fails on every history in which the proposer holds it at a point, and with it answerability passes
 (`passes`) and the good's verdict is first use and delivery (`verdict`). So in an economy where every
 robot holds what it holds for a principal (an owner, a firm, investors who sent it), possession of far
 goods follows without uniformity (`ae justify reliance`: "every robot a fiduciary, no uniformity: AE's
@@ -410,7 +412,7 @@ Future protection forbids operation itself; begun protection leaves the drone to
 Custody, restraint permitted and harm forbidden, is the only reading under which a community
 outlives its first generation. Like proportionate defence, it is selected by argument and survival
 together. This is a small dedicated model: it assumes F is never attacked itself, and operates I and
-stops an illegal strike at no cost. SPEC's engine, with a drone among everything else that can go wrong
+stops an illegal strike at no cost. The kernel engine (kernel.md), with a drone among everything else that can go wrong
 (kernel.md §9.10), gives the same order: under `begun` 6.92% of the scenarios end with the drone destroyed and
 its destroyer free, under `future` all with it unattended, under custody almost none.
 
@@ -785,8 +787,8 @@ testing:
    only: the model now proves the "standing room" part and confirms the objection for everything else,
    unless uniformity is granted, or the good is one whose threat would decide an answer (duress), which
    for a fiduciary robot is every good it holds for its owner (§4). For an economy of fiduciary robots
-   this is proved at every length (`duress_forces_reliance`): the objection stands only where goods are
-   held for no one.
+   it follows at every length from that premise (F8 with R10) and `duress_forces_reliance`: the objection
+   stands only where goods are held for no one.
 2. **The test helps "the earlier dialogue counts" for goods.** The test guarantees the proposer only
    against what is begun later. Bodies don't depend on this (§3).
 3. **r is AE's possession written as a function of history.** The theorem shows that the counted

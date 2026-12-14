@@ -16,7 +16,7 @@
 //!
 //! Whether an aggression is remedied is a fact about who is able to act, not about the rules: `remedy`
 //! classifies end states by it, and a community wiped out, a self-destruction or an acceptance of a harmful
-//! proposal is no injustice by the rules (an autonomous robot may give itself away to such a proposal).
+//! proposal is no injustice by the rules (an autonomous robot may compromise or destroy itself).
 
 use crate::ctx::Ctx;
 use crate::outcome::Outcome;

@@ -15,16 +15,18 @@ counted dialogue presupposes. Seven standards for which dialogues count are put 
 test: proposed in a dialogue, a standard must guarantee the proposer what proposing presupposes. Only
 answerability, under which an earlier dialogue, actual or prevented by force, binds every later one,
 passes, and under it self-ownership and first possession are the only surviving norms. The central
-results are proved in Lean for every horizon and any number of robots and goods; the extensions are
-checked exhaustively within stated bounds. The model confirms one classic objection precisely: possession
+results (self-ownership, the counted dialogues' closed form, and the self-application test for
+answerability) are proved in Lean for every horizon and any number of robots and goods; that the executable
+model equals the closed form is proved for up to three robots; the extensions are checked exhaustively
+within stated bounds. The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
-principal, as in an economy of fiduciary robots, where it is proved. It settles several disputes inside
+principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
 consistent and enforceable, punishment is refuted, and Kinsella's estoppel holds only under a reading of
 the exemption that nothing selects; a promise, even read as a title transfer, abandons
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
-victims; an arbiter's ruling and a majority's vote make no title; need gives no title, and reading
-withholding as prevention fails the test. Universalisability needs no separate premise: renaming robots
+victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
+withholding as prevention fails the test (positive duties to provide are not modelled). Universalisability needs no separate premise: renaming robots
 renames the verdict. We give a premise ledger mapping every result to what it rests on, and a catalogue
 mapping published objections and replies, with page numbers, to the results.
 
@@ -75,7 +77,9 @@ from until it lets them go.
 
 **Evidence.** The model is enumerated in Rust (`ae justify`); its central theorems, and the failure of
 every rival, are proved in Lean (`lean/Justify.lean`), including that the executable model equals a closed
-form at every length.
+form at every length for up to three robots. The Rust enumeration couples a dialogue's body and good (losing
+the good loses the body in the report) while Lean keeps the tracks apart; the witnesses can differ, and the
+pass or fail of every cell agrees (justification.md §4).
 
 ## 3. Core results
 
@@ -93,11 +97,15 @@ form at every length.
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides
    one's answer (duress), so a dialogue relies on every such good. For humans this depends on what they
-   care about; for a robot that holds every good for a principal it is a duty, and then possession of far
-   goods follows at every length without uniformity (`duress_forces_reliance`).
+   care about; for a robot that holds every good for a principal it is a duty. Given that premise (F8 with
+   R10), possession of far goods follows at every length without uniformity: `duress_forces_reliance`
+   shows the test then forces reliance, and `passes` and `verdict` give possession.
 5. **Impartiality.** Renaming the robots renames the verdict (`r_rename`), so every norm that agrees with
-   the counted dialogues treats robots by what they did, never by who they are (`impartial`). Caste,
-   privilege and sovereign rules are refuted with witnesses. Universalisability is a consequence, not a premise.
+   the counted dialogues treats robots by what they did, never by who they are (`impartial`). The theorem
+   covers rules that name a robot too: over a fixed set of robots, a norm that treats some renaming
+   differently on a history where a good is held disagrees with a counted dialogue there or elsewhere
+   (`impartial_fixed`, `discrimination_refuted`). Caste, privilege and sovereign rules are also refuted
+   with explicit witnesses. Universalisability is a consequence, not a premise.
 
 ## 4. Force
 
@@ -106,7 +114,7 @@ can object to. Under the reading that it can't object to force up to its own act
 that one may resist being silenced (enforceability), proportionate defence is the unique standard that
 passes the test and is enforceable, at any scale of force and for any number of robots (`window`,
 `proportionate_onlyN`). Forfeiture of all protection fails the test; no force at all is unenforceable.
-Punishment, of the body or in goods, is refuted. Kinsella's estoppel (1996b) licenses force proportionate
+Punishment, of the body or in goods, is refuted. Kinsella's estoppel (1996b, known here through Eabrasu 2009; the attribution is provisional) licenses force proportionate
 to the act after it has ended; whether that is consistent turns on how long the exemption lasts. If an
 aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
 only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
@@ -172,8 +180,12 @@ The second model (kernel.md) is an engine in which functional and dysfunctional 
 kernel of rules the first model justifies. Survival turned out to be the wrong criterion: a community
 survives under a rule the first model refutes (punishment) and may die under just ones. The kernel is
 instead judged by justice at every step: force only on proof, proportionate force, and claims with living
-holders. These are proved in Lean for an abstract enforcement step at every length (`e1`, `e2`, `e3`), and
-the engine is checked to take such steps on every state reachable within three rounds.
+holders. These are proved in Lean for an abstract enforcement step at every length (`e1`, `e2`, `e3`): the object
+proved is any step that respects the engine's response table, not the Rust engine itself, which is checked
+to take such steps on every state reachable within three rounds. A fourth property, restitution and no more
+(E4), is checked only; it rejects punishment, which the community survives. Dismantling a killer matches
+the kill's degree; it is defence in the round after the kill, and a later one rests on the lasting
+exemption (section 4).
 
 ## 8. Earlier replies, made exact
 

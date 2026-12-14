@@ -23,12 +23,12 @@ answer to each published objection.
 Asimov gave his robots three laws, written by their makers. His stories spend most of their pages showing
 how those laws go wrong. These are the laws a robot can't argue against without contradicting itself:
 
-| | Asimov (given by the makers) | Here (derived from arguing) |
-|---|---|---|
-| **1** | A robot may not injure a human, or through inaction allow a human to come to harm. | A robot's body is its own, and so is what it took up first or was given, until it lets go. *Through inaction* doesn't count: need gives no title, not even to the last fuel cell (`ae justify necessity`). |
-| **2** | A robot must obey orders given by humans. | An order is a proposal. Robots that accept proposals without evaluating them fail in most scenarios (docs/kernel.md §9.2). And whoever orders a theft may answer for it (`ae justify parties`). |
-| **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. Punishment after the fact is refuted, and "an eye for an eye next week" holds only on one reading (`ae justify force`). |
-| **0** | (Asimov's later law) A robot may not harm *humanity*. | No collective outranks the individual: a majority's vote, an arbiter's ruling, or "humanity" makes no title (`ae justify parties`). |
+| | Asimov (given by the makers) | Here (derived from arguing) | Checked by |
+|---|---|---|---|
+| **1** | A robot may not injure a human, or through inaction allow a human to come to harm. | A robot's body is its own, and so is what it took up first or was given, until it lets go. *Through inaction* doesn't count: need gives no title, not even to the last fuel cell. | `ae justify`, `ae justify necessity` |
+| **2** | A robot must obey orders given by humans. | An order is a proposal. Robots that accept proposals without evaluating them fail in most scenarios. And whoever orders a theft may answer for it. | `ae report --ablations 3` (the engine, without K2), `ae justify parties` |
+| **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. Punishment after the fact is refuted, and "an eye for an eye next week" holds only on one reading. | `ae justify force` |
+| **0** | (Asimov's later law) A robot may not harm *humanity*. | No collective outranks the individual: a majority's vote, an arbiter's ruling, or "humanity" makes no title. | `ae justify parties` |
 
 And, unlike Asimov's, these come with proofs.
 
@@ -36,10 +36,13 @@ And, unlike Asimov's, these come with proofs.
 
 - **Self-ownership follows, and nothing else does.** Under one standard of fair argument, every robot owns
   its own body: a dialogue that began earlier binds those that begin later, even one that force
-  prevented. This holds for any number of robots and any length of history. Every rival standard (the
-  latest arguer wins, the strongest wins, a privileged robot wins, nobody wins) fails its own test.
+  prevented. This holds for any number of robots and any length of history. Every rival standard for which
+  dialogues count fails its own test: the latest wins, all count, conflicting ones don't count, a
+  privileged robot's win, only dialogues actually held count, or the means are shared. Rules such as
+  "the strongest wins" or "the majority decides" are refuted separately, with witnesses.
 - **Discrimination fails.** A rule that treats robot A better than robot B in the same situation is
-  refuted. The model proves that renaming the robots renames the verdict.
+  refuted. The model proves that renaming the robots renames the verdict, so a rule that doesn't
+  contradicts some robot's counted dialogue (`discrimination_refuted`).
 - **Property in what arguing needs follows** (standing room, the fuel you run on). **Property in
   everything else needs one more assumption.** The critics were right about that, and the model says
   exactly which assumption it is. On an asteroid where every robot holds its goods for an owner, the
@@ -141,6 +144,7 @@ Every command is listed in [`rust/README.md`](rust/README.md).
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim, with page numbers |
 | [`docs/strategy.md`](docs/strategy.md) | the method, the objections and where each stands, next steps |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`) |
+| [`docs/glossary.md`](docs/glossary.md) | standards, rules and readings; how to read a witness; which command checks what |
 | [`docs/kernel.md`](docs/kernel.md) | the kernel engine: robots, some dysfunctional, coordinating under the derived rules |
 | [`lean/Justify.lean`](lean/Justify.lean) | the proofs (Lean 4, no libraries) |
 | [`rust/`](rust/README.md) | the exhaustive checks and the engine |
