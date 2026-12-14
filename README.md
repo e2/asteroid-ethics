@@ -72,7 +72,7 @@ good. B's own earlier dialogue refutes the rule that the gift sticks.)
 You don't have to read Rust or Lean. An AI assistant that can read files and run commands can do that for
 you, for example [Claude Code](https://claude.com/claude-code), Cursor or Copilot.
 
-1. Get the code: `git clone <this repository's URL>`, then open the folder in your assistant. With Claude
+1. Get the code: `git clone https://github.com/e2/asteroid-ethics`, then open the folder in your assistant. With Claude
    Code, run `claude` inside the folder.
 2. Paste any of the prompts below.
 
