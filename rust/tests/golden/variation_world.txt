@@ -18,4 +18,7 @@ the kernel in different worlds, share of scenarios
   defence hired, one class   3       14,745,908,856,477    0.00%    0.00%   40.00%  0.0000%
   late, admission            3            4,339,065,858    0.00%    0.00%   40.00%  0.0000%
   victims may punish         3       24,374,627,559,981    0.00%    0.00%   40.00%  0.0000%
+  disguise is speech         3       52,765,671,685,899   71.39%    3.31%   11.84%  0.0000%
+  disguise is aggression     3       23,602,465,694,043   11.87%    3.19%   36.45%  0.0000%
+  disguise is aggr., an L    2      687,550,810,060,233    5.02%    3.26%   28.89%  0.0000%
   no wills                   3       14,745,908,856,477    0.00%    0.00%   40.00%  0.0000%

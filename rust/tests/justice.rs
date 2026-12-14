@@ -4,7 +4,7 @@
 use ae::ctx::Ctx;
 use ae::engine::{drone_options, enforce_options, initial_states, step};
 use ae::justice::{claims, enforcement};
-use ae::params::{Custody, Params, Record, Rule, Rules};
+use ae::params::{Custody, Disguise, Params, Record, Rule, Rules};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Every state reachable within `h` rounds; on each, every enforcement step and every claim is checked.
@@ -66,6 +66,13 @@ fn punishment_is_unjust() {
     let msg = caught.expect_err("punishment passed the justice checks");
     let msg = msg.downcast_ref::<String>().cloned().unwrap_or_default();
     assert!(msg.starts_with("E4"), "{msg}");
+}
+
+#[test]
+fn disguises() {
+    for disguise in [Disguise::Speech, Disguise::Author] {
+        check(Params { disguise, ..Params::default() }, 3);
+    }
 }
 
 #[test]

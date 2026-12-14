@@ -119,6 +119,30 @@ impl Defence {
     }
 }
 
+/// Disguised proposals (docs/kernel.md §9.12): a D may present a Forbidden item as a Neutral one, so K2
+/// can't see what it does and every unit it reaches accepts it.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Disguise {
+    /// proposals are what they say (W10's transparency)
+    Off,
+    /// a disguise is speech: what the deceived units do is their own act, and nobody answers for it
+    Speech,
+    /// the deceiver answers: what a deceived unit does or suffers is its deceiver's act (as under duress,
+    /// R10, or authorship, C5); the D is revealed by its signature (W9), and what can be undone is restored
+    Author,
+}
+
+impl Disguise {
+    pub fn parse(s: &str) -> Option<Disguise> {
+        Some(match s {
+            "off" => Disguise::Off,
+            "speech" => Disguise::Speech,
+            "author" => Disguise::Author,
+            _ => return None,
+        })
+    }
+}
+
 /// How the law protects a drone's body before it argues (../docs/justification.md §4, `ae justify drones`).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Custody {
@@ -170,6 +194,8 @@ pub struct Params {
     /// a victim may take back up to twice what was taken (restitution and as much again): punishment, which
     /// the justification model refutes, kept to test whether survival can tell a just rule from an unjust one
     pub punish: bool,
+    /// a D may disguise a Forbidden proposal as a Neutral one, and who answers for it (Disguise)
+    pub disguise: Disguise,
     /// estates pass by will (off: a dead unit's claims become unowned and end)
     pub wills: bool,
     /// members cut their ties with whoever is accused of an aggression they can't prove, and a D may
@@ -217,13 +243,13 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, punish: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, punish: false, disguise: Disguise::Off, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
     }
 }
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
-    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
+    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --disguise off|speech|author --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
     /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
@@ -245,6 +271,7 @@ impl Params {
                 "--nd" => p.nd = val(&mut i).parse().unwrap(),
                 "--nl" => p.nl = val(&mut i).parse().unwrap(),
                 "--punish" => p.punish = on(&val(&mut i)),
+                "--disguise" => p.disguise = Disguise::parse(&val(&mut i)).expect("disguise: off speech author"),
                 "--wills" => p.wills = on(&val(&mut i)),
                 "--ostracism" => p.ostracism = on(&val(&mut i)),
                 "--admission" => p.admission = on(&val(&mut i)),

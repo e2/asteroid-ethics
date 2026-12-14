@@ -37,6 +37,8 @@ pub mod flag {
     pub const DRONE_DESTROYED: u32 = 1 << 17;
     /// the drone was commissioned during the scenario (Params.commission)
     pub const COMMISSIONED: u32 = 1 << 18;
+    /// functional units a D compromised by a disguised proposal were restored when it was stopped
+    pub const RESTORED: u32 = 1 << 16;
     /// a drone was delivered to the other owner (Params.transfer)
     pub const TRANSFERRED: u32 = 1 << 19;
     /// a price for a delivered drone ended unpaid (Params.price)
@@ -54,6 +56,12 @@ pub mod wrong {
     pub const NONE: u8 = 0;
     pub const TAKE: u8 = 1;
     pub const KILL: u8 = 2;
+    /// it compromised units by a disguised proposal (Params.disguise: author), and killed nobody by it
+    pub const HACK: u8 = 3;
+    /// How grave a wrong is: a kill outweighs a compromise, which outweighs a taking.
+    pub fn rank(w: u8) -> u8 {
+        [0, 1, 3, 2][w as usize]
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, Default)]
@@ -97,6 +105,9 @@ pub struct State {
     pub known: Shun,
     /// per D: the units it owes restitution for a taking
     pub owed: Shun,
+    /// per D: the functional units it compromised by a disguised proposal, until they are restored
+    /// (Params.disguise: author)
+    pub hacked: Shun,
     /// per D: takings its pledge can still pay for
     pub pledge: [u8; MAX_D],
     /// honest mistakes the functional units may still make
@@ -176,6 +187,8 @@ pub enum DProp {
     Norm(Norm),
     /// accuse a unit of an aggression nobody else saw (Params.ostracism)
     Accuse(Unit),
+    /// a Forbidden item disguised as a Neutral one (Params.disguise)
+    Disguised(Tag),
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]

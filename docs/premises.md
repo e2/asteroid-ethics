@@ -101,6 +101,7 @@ engine studies (corroboration only).
 | 28 | Joint ownership by agreement is no title: a co-owner's right to use, or take, the good its partner holds is refuted whether pooling lets the good go or not; sharing is delivery | R1–R5 | E `ae justify joint` (3 rounds) | Slenzok (kibbutz, marriage: joint ownership under harmony) |
 | 29 | Labour or first possession: both pass the test, and differ only on abandonment; labour acquires nothing first possession doesn't, since working a good uses it | R1–R4, R5 or C7 | E `ae justify labour` (3 rounds) | Locke and the early Hoppe (labour-mixing); Slenzok (the later Hoppe's first possession) |
 | 30 | Fraud: whether a gift obtained by a false statement lets go is a convention; both readings pass, and under informed consent the deceived giver may only take its good back. Fraud about payment is the credit convention | R1–R5, C8 (C1) | E `ae justify fraud` (3 rounds) | Rothbard and Kinsella (fraud as implicit theft); the Perimeter (fraud as predation) |
+| 31 | Disguised proposals: the kernel's record of never failing needs transparency. Read as speech, a disguise defeats K2 (71.39% failing at h=3); read as its deceiver's act, failures fall to 11.87%, all of them a deceiver no member is left to stop | W9, W10, R10 or C5 | S `ae variation world`, `ae report --disguise speech\|author` | malware; "proposing is speech" |
 
 ## 3. What rejecting a premise costs
 

@@ -33,6 +33,8 @@ pub enum Success {
     ResistedSeizure,
     NeverEntered,
     Punished,
+    /// a D that compromised units by a disguised proposal was disabled, and they were restored
+    Restored,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
@@ -102,6 +104,7 @@ impl Outcome {
                 Success::ResistedSeizure => "SUCCESS: D disabled while resisting the seizure, 0 F lost".into(),
                 Success::NeverEntered => "SUCCESS: D never entered, 0 F lost".into(),
                 Success::Punished => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
+                Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
             }
         };
         let s = if self.l_killed { s + ", L killed" } else { s };
@@ -177,6 +180,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         Success::StoppedThreat
     } else if f & flag::RESISTED != 0 {
         Success::ResistedSeizure
+    } else if f & flag::RESTORED != 0 {
+        Success::Restored
     } else if f & flag::STOPPED != 0 {
         Success::DisabledForTaking
     } else if f & flag::PUNISHED != 0 {

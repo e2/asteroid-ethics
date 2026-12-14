@@ -123,7 +123,8 @@ Done:
   contracts bind through what was delivered and retained (justification.md §3).
 
 - fraud: whether a gift obtained by a false statement lets go is a convention, both readings pass; under
-  informed consent the giver may take its good back, nothing more (justification.md §3).
+  informed consent the giver may take its good back, nothing more (justification.md §3). Among robots the
+  fraud that matters is a disguised proposal: the kernel's record needs transparency (kernel.md §9.12).
 
 - capability: whether consent can give away the means to argue (sustenance) is a reading, both pass the
   test; the body never; need gives no title against a holder (justification.md §3).

@@ -228,7 +228,9 @@ answer of a robot whose dialogue relies on that good (R10), so the speech readin
 reading, and then the giver may take its good back, nothing more (restitution, not punishment). Fraud about
 payment needs no new reading: under retention of title (credit, above) an unpaid good was never let go.
 Truthfulness, which Hoppe lists among the presuppositions of argument (Slenzok S4), would be a further
-reading. The model has no counterpart for it, since a history records control, not statements.
+reading. The model has no counterpart for it, since a history records control, not statements. For robots,
+deception that matters most is about a proposal itself, which the kernel tests separately (kernel.md
+§9.12).
 
 **Capability** (`ae justify capability`, gifts world, 3 rounds). The good is sustenance: a robot argues in
 a round only if it held the good in the round before, so it is the means to argue (an asteroid miner's

@@ -3,7 +3,7 @@
 use crate::ctx::{bit, Ctx, DEFER};
 use crate::engine::{f_options, step};
 use crate::outcome::Outcome;
-use crate::params::{Custodians, Custody, Defence, Params, Record, Rule, Rules};
+use crate::params::{Custodians, Custody, Defence, Disguise, Params, Record, Rule, Rules};
 use crate::search::{commas, key_of, period, reach, run, Counts, Key, Reach};
 use crate::state::{flag, FAct, State};
 use rayon::prelude::*;
@@ -34,7 +34,7 @@ fn share(res: &FxHashMap<Outcome, u128>, f: impl Fn(&Outcome) -> bool) -> f64 {
 /// The kernel in different worlds: what fails, what is lost, what is left undone.
 pub fn world() -> String {
     let base = Params::default();
-    let rows: [(&str, Params, usize); 19] = [
+    let rows: [(&str, Params, usize); 22] = [
         ("2F, 1 D", base, 3),
         ("2F, 1 D, one class", Params { classes: 1, ..base }, 3),
         ("3F, 1 D", Params { nf: 3, ..base }, 2),
@@ -53,6 +53,9 @@ pub fn world() -> String {
         ("defence hired, one class", Params { defence: Defence::Hired, classes: 1, ..base }, 3),
         ("late, admission", Params { late: true, admission: true, ..base }, 3),
         ("victims may punish", Params { punish: true, ..base }, 3),
+        ("disguise is speech", Params { disguise: Disguise::Speech, ..base }, 3),
+        ("disguise is aggression", Params { disguise: Disguise::Author, ..base }, 3),
+        ("disguise is aggr., an L", Params { disguise: Disguise::Author, nl: 1, classes: 1, ..base }, 2),
         ("no wills", Params { wills: false, ..base }, 3),
     ];
     let mut out = String::from("the kernel in different worlds, share of scenarios\n");

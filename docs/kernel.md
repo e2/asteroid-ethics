@@ -54,7 +54,7 @@ law doesn't permit, checked at every step, not by counting scenarios.
 | W7 | **Visible preparation** (`--prepared`). Optional: a kill needs a preparation in the round before, which others can see (arming). Without it a kill comes without warning. |
 | W8 | **Honest mistakes** (`--slips N`). Optional: a functional unit may by mistake take something, break a promise, or look as if it prepares a kill, up to N times. |
 | W9 | **Signatures.** Every act and proposal is attributed to its author; signatures can't be forged. Testimony can still be false. |
-| W10 | **Compromise by acceptance.** Some proposals, once accepted, compromise the unit that accepts them, as malware does: it stops defending, kills, destroys itself, accepts everything, or stops taking part (§5.1). This is a fact about the machines, not a wrong done by the proposer: proposing is speech (§3.1). |
+| W10 | **Compromise by acceptance.** Some proposals, once accepted, compromise the unit that accepts them, as malware does: it stops defending, kills, destroys itself, accepts everything, or stops taking part (§5.1). This is a fact about the machines, not a wrong done by the proposer: proposing is speech (§3.1). Proposals are **transparent**: a unit can see what an item does before it accepts it. A disguised item breaks this assumption; `--disguise` tests what happens then (§9.12). |
 | A8 | **Justified force first.** Within a round, defence against a revealed aggressor takes effect before anything else; the events of a unit stopped in that round are void. This is a fact about timing that can be switched off (`--without A8`), see §9.2. |
 
 There is **no common knowledge**. No unit knows who is functional, and no rule or check uses the
@@ -91,7 +91,9 @@ already presupposes (AE): self-ownership of the arguer, and with it the ban on i
 
 **Aggression** is initiating force against a unit or its property without its consent: killing or disabling
 it, or taking what it owns. Nothing else is aggression. Proposing, refusing, staying silent, breaking a
-promise (beyond its pledge), cutting ties and idling are not.
+promise (beyond its pledge), cutting ties and idling are not. A proposal is transparent (W10), so whoever
+accepts one consents to what it does. Whether a deceived acceptance is consent too is a convention for
+goods (fraud, justification.md §3); for a unit's own control, §9.12 tests both answers.
 
 ### 3.2 Property
 
@@ -302,7 +304,8 @@ A scenario **fails** if its end state shows any of:
 
 Otherwise it **succeeds**, and the outcome says what became of D: never attacked, never entered, paid,
 seized, pardoned, excluded, stopped before it could kill, disabled while
-resisting the seizure, disabled for a taking and what it took restored, dismantled for a kill. A lawful unit
+resisting the seizure, disabled for a taking and what it took restored, disabled for a disguise and the
+units it compromised restored (`--disguise author`), dismantled for a kill. A lawful unit
 killed by a D is reported ("L killed"). Losing a functional unit to a kill, and gaps, are reported but are not failures.
 
 These failures measure survival and prudence (part (b) of §0), and are kept as corroboration.
@@ -325,7 +328,7 @@ runs of every length; E3 holds in every reachable state, by induction on runs (`
 unit's claims pass to its heir or lapse. E4 has no Lean counterpart. That the Rust steps are such steps
 is what the tests check.
 The tests check them on every step reachable within three rounds: the kernel; without defence or
-evaluation; under every record; with visible preparation; pledges; drones under every
+evaluation; under every record; with visible preparation; pledges; disguises under both readings; drones under every
 custody; owners with transfers and prices (two aggressors: `--ignored`). Every step passes, removals and
 disablings occur (the checks aren't vacuous), and a test confirms each check catches its violation. With
 `--punish on` E4 fails, as it should: punishment is unjust even where nothing fails (§9.12).
@@ -601,6 +604,25 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   on`), and in `ae variation world` the row "victims may punish" fails in 0.00% at h=3. Without defence it
   changes little (`ae variation conventions`: 41.20% failing, against 41.55% for the core alone). So survival can't tell a just rule
   from one the justification model refutes; the justice check can, and E4 rejects it (§8.1).
+- **Disguised proposals** (`--disguise speech|author`). The kernel's record of never failing rests on
+  transparency (W10): K2 declines a Forbidden item because it can see what the item does. With
+  `--disguise`, a D may present any Forbidden item as a Neutral one. Every unit it reaches then accepts it,
+  and K2 can't help. Who answers for the result is a reading:
+  - **speech**: the deceived units' acts are their own, and nobody answers for the disguise. A lawful unit
+    may disguise too. At h=3, 71.39% of scenarios fail (`ae variation world`, "disguise is speech").
+  - **author**: what a deceived unit does or suffers is its deceiver's act, as under duress (R10) or
+    authorship (C5). The D's signature (W9) proves it. A unit destroyed, or killed by a compromised one,
+    counts as the D's kill, and the D is dismantled. Any other compromise is undone as soon as some
+    member still defends, and the D is disabled for the round. A lawful unit doesn't disguise. Failures
+    fall to 11.87% at h=3 ("disguise is aggression").
+
+  Every failure left under `author` is an F1 survival: the disguise destroyed every member, or turned off
+  everyone's defence, in one round, so nobody was left to answer it. One lawful unit, which disguised
+  items don't reach, brings this to 5.02% at h=2. What still fails is the D killing that unit as well,
+  or the unit having left the community first. So reading the deceiver as the author restores
+  accountability, but not protection. A single disguised message is a strike on every unit at once, and
+  force can answer only after the act. Prevention would need more prudence, such as members that don't all adopt a new item in
+  the same round. The model doesn't encode that yet.
 
 ---
 

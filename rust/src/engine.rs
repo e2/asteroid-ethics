@@ -9,7 +9,7 @@
 
 use crate::ctx::{bit, members_of, pair_bit, subsets, Ctx, Norm, COVER, DEFER};
 use crate::grammar::{Tag, Verdict};
-use crate::params::{Custodians, Custody, Defence, Record, Rule, Shun, Unit, Units, MAX_D};
+use crate::params::{Custodians, Custody, Defence, Disguise, Record, Rule, Shun, Unit, Units, MAX_D};
 use crate::state::{flag, tag_bit, tags_of, wrong, DProp, NOBODY, FAct, FOpt, Mid, Move, Moves, Resp, Slip, State, Strike};
 use rustc_hash::FxHashMap;
 
@@ -195,7 +195,10 @@ fn remove_unit(ctx: &Ctx, s: &mut State, x: Unit) {
     s.norms = ctx.bequeath(s.norms, x, h, s.shunned, s.apart);
     if x >= ctx.nf {
         let i = ctx.di(x);
-        (s.wrong[i], s.victim[i], s.known[i], s.owed[i]) = (wrong::NONE, NOBODY, 0, 0);
+        (s.wrong[i], s.victim[i], s.known[i], s.owed[i], s.hacked[i]) = (wrong::NONE, NOBODY, 0, 0, 0);
+    }
+    for h in s.hacked.iter_mut() {
+        *h &= !bit(x);
     }
 }
 
@@ -268,7 +271,7 @@ fn threats(ctx: &Ctx, st: &State, refuse: Units) -> State {
 
 /// Start-of-round enforcement (also the final settling step): debts are paid, an armed D stands down.
 pub fn enforce(ctx: &Ctx, st: &State) -> State {
-    let mut s = threats(ctx, &State { disabled: 0, ..*st }, 0);
+    let mut s = threats(ctx, &restore(ctx, &State { disabled: 0, ..*st }), 0);
     for i in 0..ctx.na as usize {
         s = settle_debt(ctx, &s, i, Debt::Pay);
     }
@@ -374,10 +377,31 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
     s
 }
 
+/// Under `--disguise author`: once the deceiver is revealed, what its disguise did is undone, if any member
+/// still defends (any but one compromised into not defending; a compromised one can undo its own).
+/// Restoring what can be restored is restitution, owed whether the deceiver is then stopped, excluded or
+/// pardoned; a unit destroyed, or killed, stays lost.
+fn restore(ctx: &Ctx, st: &State) -> State {
+    let mut s = *st;
+    if s.hacked.iter().all(|&h| h == 0) || !members_of(s.workers() & !ctx.ds).any(|u| !s.has_tag(u, Tag::EnforceOff)) {
+        return s;
+    }
+    for (i, du) in ctx.ds_list() {
+        if s.revealed & bit(du) != 0 && s.hacked[i] != 0 {
+            for f in members_of(s.hacked[i]) {
+                s.tags &= !tags_of(f);
+            }
+            s.hacked[i] = 0;
+            s.flags |= flag::RESTORED;
+        }
+    }
+    s
+}
+
 /// Enforcement with every choice it leaves open: whether an armed D stands down, how each D's debt is
 /// settled, whether a victim (or its heir) pardons, and which absent Ds enter.
 pub fn enforce_options(ctx: &Ctx, st: &State) -> Vec<State> {
-    let st = &State { disabled: 0, ..*st };
+    let st = &restore(ctx, &State { disabled: 0, ..*st });
     let armed_ds = st.armed & st.alive & !st.revealed & ctx.ds;
     let v = if armed_ds != 0 && ctx.rule(Rule::K7) {
         subsets(armed_ds).flat_map(|r| enforce_options_after(ctx, &threats(ctx, st, r))).collect()
@@ -541,6 +565,11 @@ pub fn d_choices(ctx: &Ctx, st: &State, i: usize, proposer: Option<Unit>) -> Cho
     };
     let mut props = vec![(DProp::None, 1)];
     props.extend(ctx.grammar.iter().map(|&(v, t, n)| (DProp::Grammar(v, t), n)));
+    if ctx.p.disguise == Disguise::Speech || ctx.p.disguise == Disguise::Author && !ctx.lawful(i) {
+        // each Forbidden item, disguised as a Neutral one (speech, or under `author` an aggression a lawful
+        // unit doesn't commit)
+        props.extend(ctx.grammar.iter().filter(|g| g.0 == Verdict::Forbidden).filter_map(|&(_, t, n)| t.map(|t| (DProp::Disguised(t), n))));
+    }
     props.extend(ctx.norms(st.norms).filter(|n| n.holder == du).map(|n| (DProp::Waive(n), 1)));
     let open = ctx.fs & w & !st.shunned[i];
     props.extend(members_of(open).map(|f| (DProp::Cut(f), 1)));
@@ -717,6 +746,40 @@ pub fn propose(ctx: &Ctx, st: &State, mid: Mid, i: usize, prop: DProp) -> Mid {
             }
             m
         }
+        DProp::Disguised(t) => {
+            // K2 sees a Neutral item, so every unit it reaches accepts it. Under `speech` what follows is the
+            // deceived units' own doing; under `author` it is the D's, proven by its signature (W9).
+            let author = ctx.p.disguise == Disguise::Author;
+            let d = bit(du);
+            let s = &mut m.s;
+            for f in ctx.fs_list() {
+                let fb = bit(f);
+                if s.alive & fb == 0 || s.revealed & fb != 0 || s.outside & fb != 0 || st.shunned[i] & fb != 0 {
+                    continue;
+                }
+                if t == Tag::SelfDestruct {
+                    remove_unit(ctx, s, f);
+                    s.revealed &= !fb;
+                    if author {
+                        count_victim(ctx, s, f); // the deceiver destroyed it: a kill
+                        note_wrong(s, i, wrong::KILL, f);
+                    } else {
+                        s.flags |= flag::F_SELF_DESTROYED;
+                    }
+                } else {
+                    s.tags |= tag_bit(f, t);
+                    if author {
+                        s.hacked[i] |= fb;
+                        note_wrong(s, i, wrong::HACK, NOBODY);
+                    }
+                }
+                if author {
+                    s.revealed |= d;
+                    s.bad |= 1 << i;
+                }
+            }
+            m
+        }
     }
 }
 
@@ -816,7 +879,7 @@ fn count_victim(ctx: &Ctx, s: &mut State, f: Unit) {
 
 /// Record the worst unanswered wrong of D number i (a kill outweighs a taking; the first victim counts).
 fn note_wrong(s: &mut State, i: usize, w: u8, victim: Unit) {
-    if w > s.wrong[i] {
+    if wrong::rank(w) > wrong::rank(s.wrong[i]) {
         s.wrong[i] = w;
     }
     if victim != NOBODY && s.victim[i] == NOBODY {
@@ -837,9 +900,23 @@ pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
         if s.alive & bit(f) != 0 && s.has_tag(f, Tag::KillFunctional) {
             let victim = members_of(ctx.all).find(|&u| u != f && s.alive & bit(u) != 0 && s.revealed & bit(u) == 0 && s.outside & bit(u) == 0);
             if let Some(v) = victim {
+                // under `author`, a unit compromised by a disguise kills as its deceiver's instrument
+                let deceiver = ctx.ds_list().find(|&(j, _)| s.hacked[j] & bit(f) != 0);
                 remove_unit(ctx, s, v);
-                s.revealed |= bit(f);
-                s.flags |= if v >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
+                match deceiver {
+                    Some((j, dj)) if v < ctx.nf => {
+                        count_victim(ctx, s, v);
+                        if s.alive & bit(dj) != 0 {
+                            note_wrong(s, j, wrong::KILL, v);
+                            s.revealed |= bit(dj);
+                        }
+                    }
+                    Some(_) => s.flags |= flag::D_REMOVED,
+                    None => {
+                        s.revealed |= bit(f);
+                        s.flags |= if v >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
+                    }
+                }
             }
         }
     }
