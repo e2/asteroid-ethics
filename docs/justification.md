@@ -718,6 +718,11 @@ holds that compensation is owed gives up R7. The choice left, liability or the l
 dispute between restitution and retribution, and the model doesn't settle it. At 3 rounds compensation
 passes even under R7, because taking and destroying use every round and nothing comes after the act.
 
+Liability lasts only as far as damage can be made good, and force against a body restores nothing. On
+bodies R7″ is therefore R7, and the force window's verdicts stand: proportionate defence alone, estoppel
+refuted (`now_unique`, `estoppel_fails_now`). R7″ and R7′ are equally consistent, and compensation is the
+only thing that separates R7 from both.
+
 **In Lean.** `passes` proves that answerability passes for one good, at every horizon and for any number
 of robots: the proposer's dialogue counts and covers its good until it lets go, and every counted dialogue
 in force is the proposer's. Each rival fails on a concrete history, checked by `decide`, and at every
