@@ -10,65 +10,279 @@ date: \today
 
 **Abstract**
 
-Critics of Hans-Hermann Hoppe’s Argumentation Ethics frequently contend that the framework fails to bridge Hume’s is–ought divide because it establishes no pre-argumentative obligation to engage in justification, leaving the "silent coercer" untouched by performative contradiction. This paper resolves that objection by integrating transcendental pragmatics with game-theoretic reciprocity. First, it clarifies that normative justification applies specifically to interpersonal conflict over scarce resources, rather than solitary acts or routine assertions, and demonstrates that while silent aggression avoids a performative contradiction, any attempt to normatively *defend* or *permit* unprovoked coercion re-enters discourse and becomes self-refuting. Second, it models non-coercive interaction as a symmetric `justify-first → respond` strategy. Under conditions of radical uncertainty, instrumental rationality may appear to favor preemptive strikes; however, universalizing preemptive force threatens the biological and cognitive faculties required for rational agency itself. Consequently, non-coercive reciprocity is established not merely as a contingent Schelling point, but as the sole *a priori* condition of possibility for resolving interpersonal uncertainty without destroying the preconditions of agency.
+Critics of Hans-Hermann Hoppe's argumentation ethics (AE) contend that it fails to bridge Hume's is–ought
+divide: it establishes no obligation to argue before acting, so the "silent coercer", who uses force and
+offers no reasons, is untouched by any performative contradiction. This paper accepts the premise and
+rejects the conclusion. AE does not need an obligation to argue. What it tests are *norms*, and a norm
+permitting unprovoked coercion is refuted whoever proposes it (the coercer, a third party or a sceptic),
+and whether or not the coercer ever speaks. The coercer's silence doesn't help it either: what makes its
+act an aggression is the victim's presupposition, which counts even when force prevented the victim from
+arguing. Justification is needed only in conflicts over scarce means. Within them, non-coercive interaction
+takes the form of a symmetric `justify-first → respond` strategy whose response is bounded: force up to the
+aggression's degree, while the aggression lasts. Radical uncertainty about others' intentions seems to
+favour pre-emptive strikes. It doesn't. A rule permitting force against someone who has done nothing fails
+the self-application test, whatever its consequences. Uncertainty is answered by proof, not by certainty:
+a prepared strike (a threat) is itself an aggression, and may be met with a counter-threat or a demand to
+stand down, never with a strike. Arguments from the preservation of agency and from escalation
+corroborate this but can't carry it, since they tell equally against defensive force. Every step is
+checked in a machine model of arguing robots (Asteroid Ethics), by proofs or exhaustive checks. The claim
+of a priori necessity is narrowed to what that model supports: excluding unprovoked force, and bounding the
+response. How long an aggressor's exemption lasts, and who may punish, remain conventions.
 
 ---
 
 ## 1. Introduction: The Metaethical Boundary Problem
 
-A persistent critique leveled against Hans-Hermann Hoppe’s Argumentation Ethics (AE) is that it leaves foundational metaethical questions unresolved—specifically, Hume’s is–ought problem and the antecedent question of *why* an agent ought to justify actions or truth claims in the first place. According to this objection, demonstrating that certain norms are presupposed *during* argumentation establishes at most a hypothetical imperative: *if* one chooses to argue, one must respect the non-coercive presuppositions of discourse. It does not establish a categorical obligation to argue rather than act unilaterally, nor does it require an agent to justify every truth claim across all contexts.
+A persistent critique of argumentation ethics (Hoppe 1988, 1989) is that it leaves the foundational
+metaethical questions unresolved: Hume's is–ought problem, and the prior question of *why* an agent ought
+to justify its actions at all. On this objection, showing that certain norms are presupposed *during*
+argumentation yields at most a hypothetical imperative: *if* one argues, one must respect the
+presuppositions of discourse. It yields no categorical obligation to argue rather than act unilaterally.
 
-This paper argues that treating this boundary as a theoretical failure misconstrues the structure of normative validity. Argumentation Ethics does not attempt to bridge the is–ought gap by deriving a free-floating moral duty from descriptive facts. Instead, it demonstrates that normativity is incoherent outside the practice of justification, and that any attempt to weaponize the is–ought gap to legitimize coercion collapses into performative contradiction. By combining this transcendental boundary defense with a symmetric, game-theoretic model of interaction (`justify-first → respond`), the framework resolves the problem of the "silent coercer" and rules out preemptive violence on *a priori* grounds.
+This paper grants the point and denies that it matters. AE needs no obligation to argue, because its
+object is not the agent but the norm. It answers one question: which norms can be proposed without
+contradicting what proposing them presupposes? A norm is proposed whenever anyone claims that an act is
+permitted, required or forbidden. So the answer binds every norm ever advanced, even though no one is
+obliged to argue. In that sense the is–ought gap is not bridged but bounded. AE derives no "ought" from
+facts. It shows that a certain class of "oughts" can't be consistently asserted, and that the class
+includes every permission of unprovoked coercion.
 
----
+Sections 2 and 3 delimit the scope of justification and answer the silent coercer. Sections 4 and 5 state
+the strategy `justify-first → respond`, with its response bounded, and argue that symmetry needs no
+equality of power. Section 6 takes up pre-emption under uncertainty. It replaces two arguments from
+consequences with one that doesn't depend on them, and keeps the former as corroboration. Section 7 states
+what is not shown.
 
-## 2. Scope of Justification and the Silent Coercer
-
-To evaluate the metaethical objection accurately, the domain of normative justification must be precisely delimited. A common misreading assumes that AE requires agents to justify every truth claim or solitary action in every circumstance. In reality, routine assertions, private evaluations, and non-interfering actions generate no normative friction and require no intersubjective validation. The demand for justification arises exclusively under conditions of **interpersonal conflict**—specifically, when an agent’s action interferes with another’s physical agency, excludes another from scarce resources, or imposes an enforceable rule requiring compliance.
-
-Within conflictual interactions, agents face an exhaustive trilemma of resolution mechanisms:
-
-1. **Unilateral Coercion:** Resolving conflict through physical force or the credible threat thereof.
-2. **Costly Stalemate:** Mutual deterrence (exemplified by fortified borders) that avoids active violence but incurs ongoing resource expenditure and latent risk.
-3. **Argumentation:** Resolving conflict through intersubjective exchange of reasons without physical interference.
-
-Critics rightly observe that between unequal agents, a dominant party may decree a rule and enforce compliance solely through superior force, without offering—or needing to offer—a rational justification. Between symmetrical, equal agents, however, unilateral coercion lacks any logical basis: if two identical rational actors simultaneously demand the other's submission under identical conditions, neither can articulate a universalizable principle warranting unilateral force.
-
-Crucially, an aggressor who acts silently—using force while refusing to offer reasons—avoids a **performative contradiction** precisely because they have exited the normative domain altogether. Their action operates purely as a brute physical event, devoid of any claim to legitimacy or rightness. Yet this silence provides no refuge for the critic of AE. The moment *any* agent—whether the aggressor, a third-party observer, or a philosophical skeptic—asserts that unprovoked coercion is permissible, valid, or exempt from justification, they re-enter the space of reasons. In advancing that claim, they presuppose the very non-coercive standard of intersubjective validity their thesis denies. Thus, AE does not need to prove that discourse is intrinsically morally superior to violence in a pre-argumentative vacuum; it proves that any normative defense of violence is self-refuting.
-
----
-
-## 3. From Strategic Vulnerability to the `Justify-First → Respond` Equilibrium
-
-While performative contradiction refutes any *defense* of coercion, a deeper strategic challenge remains: why should rational agents adopt non-coercive justification as a baseline rule when encountering others whose intentions are unknown?
-
-In strategic terms, Argumentation Ethics governs agents who adopt a **`justify-first`** opening move—choosing to precede conflictual action with normative discourse rather than initiating a preemptive strike. Whether initially motivated by prudential calculation or a mutual Schelling point to avoid escalatory retaliation, initiating interaction with justification incurs a real strategic vulnerability: it forfeits the tactical advantage of surprise and leaves the speaker exposed to a **`strike-first`** defector.
-
-If an agent adopts a conditional `justify-first → respond → maybe-attack` posture—treating discourse merely as a temporary prelude to violence should persuasion fail—argumentation collapses into a fragile truce rather than an ethical constraint. To preserve the non-coercive core of AE, the strategy must be strictly symmetric and non-escalatory: **`justify-first → respond`**.
-
-Under this equilibrium:
-
-* **Opening Move (`Justify-First`):** Agent $A$ initiates conflict resolution by offering reasons, voluntarily absorbing first-mover exposure to establish non-violent terms of engagement.
-* **Reciprocal Move (`Respond`):** Agent $B$ matches the non-coercive opening with counter-justification, locking both parties into a symmetric discursive loop.
-* **Boundary Condition:** If discourse fails to yield consensus, neither party acquires a normative license to initiate force; the options remain continued argumentation or peaceful disengagement. Physical force is excluded from the strategy space except as a strictly defensive response to an opponent's defection into violence.
+Throughout, claims are tied to a machine model, Asteroid Ethics, cited as AE-M with the result's number or
+the proof's name. In it, robots' dialogues are uses of means, norms are assignments of who may use each
+resource after each history, and a norm is refuted when it forbids what a counted dialogue presupposes. The
+central results are proved in Lean for every history length and any number of robots, and the others are
+checked exhaustively within stated bounds.
 
 ---
 
-## 4. Transcendental Closure: The Preemptive Strike Paradox
+## 2. Scope of Justification
 
-The decisive philosophical question is whether `justify-first → respond` remains merely a contingent *modus vivendi*—a club rule binding only those who happen to value peaceful coordination—or whether it possesses **transcendental *a priori* necessity**.
+A common misreading takes AE to require that every truth claim or solitary act be justified. Routine
+assertions, private evaluations and acts that interfere with no one create no normative friction and need
+no validation by others. Justification is needed only in **interpersonal conflict**: when an agent's act
+interferes with another's body, excludes another from a scarce means, or imposes an enforceable rule.
 
-Under conditions of radical uncertainty, no agent can ever be certain that another actor will *never* aggress in the future. Because every other agent remains a permanent latent threat, purely instrumental or survivalist reasoning can always rationalize a **preemptive strike** as prudent self-preservation. If preemptive aggression were metaethically sound, non-coercive norms would always be vulnerable to overriding by survival imperatives.
+Scarcity is essential, not incidental. Where a means can be copied without taking anything from its holder
+(information, designs), one agent's use excludes no other's, and argument yields no right to exclude. In
+the model, wherever two robots hold copies only "anyone may use it" meets both their dialogues. A rule
+giving the first holder control of every copy (intellectual property) is refuted (AE-M #7,
+`copies_force_anyone`, `ip_refuted`). The scope of AE is exactly the scope of rivalrous control.
 
-However, universalizing a `strike-first` strategy generates two fatal contradictions that elevate `justify-first → respond` from a strategic preference to a transcendental requirement:
+Within a conflict, three ways of settling it are available:
 
-1. **Destruction of the Preconditions of Agency:** Rational normativity depends upon intact biological and cognitive capacities—specifically, the reasoning faculties required to evaluate threats, formulate propositions, and coordinate action. Indiscriminate or preemptive physical violence directly threatens to impair or destroy those faculties in both the target and, via retaliation, the initiator. A rule that authorizes the destruction of reasoning faculties undermines the very substrate required for agency and normative evaluation to exist.
-2. **Failure of Universalizability under Symmetry:** Because rational agents occupy symmetrical positions under radical uncertainty, any principle authorizing Agent $A$ to launch a preemptive strike simultaneously authorizes Agent $B$ to do the same. Universalizing `strike-first` therefore guarantees mutual vulnerability and escalatory collapse rather than security.
+1. **Unilateral coercion:** settling the conflict by force or a credible threat of it.
+2. **Stalemate:** mutual deterrence, such as fortified positions or standing threats, which avoids active
+   violence at an ongoing cost and with latent risk.
+3. **Argumentation:** settling the conflict by an exchange of reasons, without physical interference.
 
-Consequently, `justify-first → respond` is the unique *a priori* framework capable of resolving interpersonal uncertainty while preserving the rational agency of both participants. While an agent who refuses all discourse cannot be reached by logical persuasion, no agent can coherently *advocate* a `strike-first` rule or reject the `justify-first` standard without enacting the non-coercive exchange they seek to deny.
+These are not equally open to justification. Coercion, as a *permission*, is the subject of section 3.
+Stalemate divides in two. A standing threat is a prepared strike, and so an aggression (section 6.3).
+Passive defence that threatens no one, such as a wall around what one holds, uses only one's own means and
+is not a threat. Argumentation is the only way of settling a conflict that takes from neither side
+anything its dialogue presupposes.
 
 ---
 
-## 5. Conclusion
+## 3. The Silent Coercer
 
-The metaethical critique that Argumentation Ethics fails to establish an external obligation to justify actions overlooks how normativity operates under conditions of interpersonal conflict. AE neither requires every solitary claim to be justified nor attempts to conjure a moral "ought" out of brute facts prior to discourse. Rather, it demonstrates that normative validity exists exclusively within intersubjective justification, that defending silent coercion is performatively self-contradictory, and that a symmetric `justify-first → respond` strategy is transcendentally necessary to preserve the reasoning faculties upon which all agency depends. Once unilateral and preemptive force are eliminated by the dual constraints of universalizability and agency preservation, non-coercive reciprocity remains the sole logically consistent foundation for resolving human conflict.
+### 3.1 The concession, and why it is harmless
+
+An aggressor who acts silently, using force while offering no reasons, commits no performative
+contradiction, because it makes no claim. Considered alone, its act is a physical event without any claim
+to legitimacy. The critic concludes that AE can't reach it.
+
+The conclusion doesn't follow, for two reasons.
+
+**First, any defence of the act is a proposal.** The moment anyone asserts that unprovoked coercion is
+permissible, valid or exempt from justification, the assertion is a norm. It is tested like any other, and
+the verdict doesn't depend on who asserts it: the aggressor afterwards, an observer, or a philosopher. The
+model's standard is answerability: a dialogue binds every dialogue begun after it, including one that force
+prevented. Under it, a norm letting another use a robot's body contradicts that robot's counted dialogue,
+and only self-ownership and first possession survive (AE-M #1, `passes`, `self_ownership`).
+
+**Second, and more strongly, the aggression doesn't need the aggressor's speech to be identified.** What
+makes the silent act an aggression is nothing the aggressor said. It is the victim's presupposition. The
+victim's dialogue counts even if the aggressor's force prevented it from ever being held. A standard that
+counted only dialogues actually held would leave bodies open to whoever strikes first, and that standard
+fails its own test (AE-M #2, `actual_fails_every`). So the silent act is the use of a means that a counted
+dialogue reserves to another. Whether others may stop it is settled by the norms, which permit force
+against the aggressor up to its act's degree, while it acts (section 5). The silent coercer is not refuted,
+because coercers aren't the kind of thing that is refuted. Its act is *classified* and *answerable*, and
+that is all a normative order needs.
+
+### 3.2 Third parties
+
+A third party C who asserts that A may coerce B is also making a proposal. C's own body is not at stake,
+so the self-application test doesn't refute the proposal through C's presupposition. Two other things
+refute it:
+- B's counted dialogue presupposes that no one else may use B's body.
+- A norm that treats A and B differently in the same situation is discriminatory. Renaming the robots
+  renames the verdict, so any rule that isn't impartial contradicts some robot's counted dialogue (AE-M
+  #23, `discrimination_refuted`).
+
+The impartial version, "anyone may coerce anyone", fails C's own test as well. An arbiter's ruling and a
+majority's vote are refuted the same way when they claim to make title (AE-M #20).
+
+---
+
+## 4. Symmetry Without Equality
+
+It is sometimes conceded that a dominant party can decree a rule and enforce it without offering a reason,
+and that AE's universalisability argument holds only between agents of equal power. The concession is
+unnecessary. Universalisability concerns the norm's indifference to *who* is in a position, not the
+agents' strength. Strength is a fact about a situation, and a rule that gives the stronger party the right
+("might makes right") is a rule like any other. It is refuted with a concrete witness: a history in which
+the stronger robot's use contradicts the weaker robot's counted dialogue (AE-M, the named rule "might makes
+right" in `ae justify`). Inequality of power changes who *can* coerce, not what can be *justified*. A
+dominant party that decrees without reasons is a silent coercer at scale (section 3). The moment its decree
+claims validity, it is tested.
+
+---
+
+## 5. The `Justify-First → Respond` Strategy
+
+Why should agents adopt non-coercive justification as their baseline when they face others whose
+intentions are unknown?
+
+An agent that opens with **`justify-first`**, offering reasons before acting in a conflict, accepts a real
+exposure. It forgoes surprise and is open to a **`strike-first`** defector. A *conditional* posture,
+`justify-first → respond → maybe-attack`, treats discourse as a prelude to violence if persuasion fails.
+That makes it a truce, not an ethical constraint. The strategy that keeps AE's core is
+`justify-first → respond`, and its terms can be stated exactly:
+
+* **Opening (`justify-first`):** an agent settles a conflict by offering reasons, without interference.
+* **Reciprocal move (`respond`):** the other answers with reasons, and both remain in a symmetric
+  exchange.
+* **Failure of discourse:** if no agreement is reached, neither side acquires a licence to initiate force.
+  Disagreement is not a ground. Whoever holds a contested good keeps it, because a contest is a claim, and
+  acting on a claim against the holder is a taking (AE-M #15). Disengagement remains available.
+* **Defection:** force is permitted only in response to an aggression, and it is bounded. The responder may
+  use force **up to the aggression's degree, while the aggression lasts**. Among all readings of how much
+  force an aggressor can't object to, this proportionate defence is the only one that both passes the
+  self-application test and is enforceable, for any scale of force and any number of agents (AE-M
+  `windowN`, `proportionate_onlyN`). Unlimited response (forfeiture) fails the test, and no response at all
+  leaves aggression unstoppable. Punishment after the act has ended is refuted under the reading that the
+  exemption ends with the act (AE-M #24, `now_unique`, `estoppel_fails_now`).
+* **Who responds:** while an aggression lasts, anyone may stop it. If only the victim could respond, an
+  aggression against a victim that can't act would be unstoppable (AE-M #36, `victim_only_unenforceable`).
+  But force adds up: several responders, each using the aggression's degree, together exceed it. So the
+  response comes from one at a time, the victim first, otherwise another (AE-M `anyone_unbounded`,
+  `one_responder`).
+
+---
+
+## 6. Pre-emption Under Uncertainty
+
+### 6.1 The challenge
+
+Under radical uncertainty no agent can be certain that another will never aggress. Every other agent
+remains a latent threat, so purely instrumental reasoning can always present a pre-emptive strike as
+prudent. If pre-emption could be justified, non-coercive norms would always yield to survival.
+
+### 6.2 Two arguments that can't carry the conclusion
+
+Two arguments are commonly offered, and both are weaker than they look.
+
+1. **The preservation of agency.** Violence impairs or destroys the faculties rational agency needs: in
+   the target, and through retaliation in the initiator. A rule authorising it undermines the substrate of
+   normative evaluation. But a *defensive* strike against an aggressor that is killing does the same, so
+   the argument alone forbids defence as well as pre-emption. It also rests on an outcome, survival. A
+   sceptic can deny that survival matters, or predict a world in which pre-emption preserves more agency
+   than it destroys.
+2. **Escalation under symmetry.** Positions are symmetric, so a principle authorising A to strike first
+   authorises B too, and universal pre-emption brings mutual vulnerability and escalation. The symmetry is
+   real, but "escalation" is an empirical prediction, not an a priori truth.
+
+Both point in the right direction. Neither separates pre-emption from defence without appeal to outcomes.
+
+### 6.3 The argument that does
+
+The decisive argument concerns the norm, not its consequences. A rule permitting force against an agent
+*that has done nothing* permits force against the rule's proposer at a point where the proposer has done
+nothing. The proposer's own dialogue presupposes that no one else may use its body while it argues. So the
+rule fails the self-application test for every proposer, on every history, whatever its effects. The test
+draws exactly the line the agency argument couldn't:
+
+* force against an aggressor up to its act's degree, while it acts, contradicts nothing the aggressor's
+  dialogue may presuppose, because the aggressor is already using another's means;
+* force against one that merely has the *capacity* to strike contradicts the dialogue of one that has done
+  nothing (AE-M, the rule "strike whoever could strike" in `ae justify force`).
+
+**Uncertainty is answered by proof, not by certainty.** Pre-emption looks prudent only when the choice
+seems to lie between certainty and nothing. There is a middle case. An agent that *prepares* a strike, by
+arming, aiming or threatening, is already using force against its target: a threat is a prepared strike,
+an aggression between restraint and a strike. It may be met with a counter-threat, or with anything less,
+never with a pre-emptive strike. A rule permitting the strike is refuted, and a rule permitting nothing
+until the blow falls is unenforceable (AE-M #6, `threat_answer`).
+
+In practice, the threatened party asks the armed one to stand down, and restrains it if it refuses. Force
+is used only on proof: a unit is removed or disabled only if it is proven an aggressor, is armed and
+refuses to stand down, or owes what it took (AE-M, justice property E1). An honest unit that complies is
+never stopped, and one that made a mistake repays it and is never punished (E5).
+
+### 6.4 What the consequences add
+
+Freed from carrying the argument, the agency and escalation arguments become checkable claims about
+prudence. The model can run both orders: a society whose functional robots strike every unproven unit
+first, and one that uses force only on proof. Pre-emption violates E1, which is the a priori verdict.
+Whether it also costs survival is a separate question, which the model measures (AE-M, `ae variation
+world`, the "strike first" world). The thesis doesn't depend on that measurement: it is corroboration, not
+proof.
+
+---
+
+## 7. What Is Not Shown
+
+* **No obligation to argue.** Nothing here makes anyone argue. The result binds norms, not agents.
+* **Fit.** Whether the model's dialogues are argumentation is a judgment about the model. The model can
+  only show that its conclusions don't depend on the details a critic targets.
+* **Conventions remain.** Whether an aggressor's exemption ends with its act or lasts (so that punishment
+  or estoppel is consistent), and who may punish after the act (the victim only, or anyone): both readings
+  of each pass the test. The necessity claimed here covers excluding unprovoked force and bounding the
+  response, not these.
+* **Passive defence and stalemate.** Walls and other defences that threaten no one are not modelled, and
+  neither is the ongoing cost of deterrence.
+* **Fault.** Honest mistakes are repaid and never punished. Negligence, and harm beyond the good itself,
+  wait on a model of goods that cost their holder.
+
+---
+
+## 8. Conclusion
+
+The metaethical critique is right that argumentation ethics establishes no obligation to argue, and wrong
+that this leaves coercion untouched:
+- AE tests norms, and every norm permitting unprovoked coercion fails the test, whoever asserts it.
+- The silent coercer's act counts as aggression because of its victim's presupposition, which counts even
+  when force prevented the victim from arguing.
+- Within conflicts over scarce means, `justify-first → respond` is the strategy that respects this. Its
+  response is bounded to the aggression's degree while the aggression lasts, comes from one responder at a
+  time, and is never triggered by mere capacity: a threat may be answered with a threat, a capacity with
+  nothing.
+- Pre-emption is excluded by the self-application test, not by its consequences. Uncertainty is met by
+  proof and by the demand to stand down.
+
+Arguments from the preservation of agency and from escalation corroborate this but can't carry it. What
+remains open is stated, along with what it would take to settle it.
+
+---
+
+## References (to verify)
+
+* Apel, K.-O. (1973). *Transformation der Philosophie*. Suhrkamp.
+* Habermas, J. (1983). *Moralbewußtsein und kommunikatives Handeln*. Suhrkamp.
+* Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
+* Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism*. Kluwer.
+* Kinsella, N. S. (1996). "Punishment and Proportionality: The Estoppel Approach." *Journal of
+  Libertarian Studies* 12(1).
+* Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
+  of Libertarian Studies* 20(2).
+* Rothbard, M. N. (1982). *The Ethics of Liberty*. Humanities Press.
+* Schelling, T. C. (1960). *The Strategy of Conflict*. Harvard University Press.
+* Asteroid Ethics (AE-M): github.com/e2/asteroid-ethics. Results are cited by their number in
+  `docs/premises.md`, or by the name of the Lean theorem in `lean/Justify.lean`.
