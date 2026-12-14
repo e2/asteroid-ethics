@@ -723,6 +723,24 @@ bodies R7″ is therefore R7, and the force window's verdicts stand: proportiona
 refuted (`now_unique`, `estoppel_fails_now`). R7″ and R7′ are equally consistent, and compensation is the
 only thing that separates R7 from both.
 
+**Strangers** (`ae justify strangers`, three robots, degrees of force, 3 rounds). R7 says an aggressor can't
+object to force up to its act's degree, but not whose. Five readings: while it acts or lasting, against
+anyone or against its victim only, and against anyone while it acts but only its victim afterwards. Two
+worlds: every robot can act, or C can't (it argues, so it is protected, but never uses force). In the
+second, defence by the victim only is unenforceable (`[- - BrC]`: no one who can act may stop B), and
+under an exemption against the victim only, nobody else may stop B either. So while it acts the exemption
+is against anyone, and anyone may stop an aggression in progress, as Rothbard and Devrim hold. After the
+act it is open:
+
+| Rule | lasting, against anyone (R7′) | anyone while it acts, the victim afterwards |
+|---|---|---|
+| estoppel by anyone (strangers may punish) | passes | refuted at `[- BrA -]` |
+| anyone stops it, the victim punishes (Rothbard) | passes | passes |
+
+Both pass the test and are enforceable in both worlds, so whom a lasting exemption is against is a
+convention (C10). R7′ as stated lets strangers punish; the victim-relative reading refutes that and keeps
+Rothbard's rule. Under R7 the question doesn't arise, since nothing outlasts the act.
+
 **In Lean.** `passes` proves that answerability passes for one good, at every horizon and for any number
 of robots: the proposer's dialogue counts and covers its good until it lets go, and every counted dialogue
 in force is the proposer's. Each rival fails on a concrete history, checked by `decide`, and at every

@@ -1,0 +1,73 @@
+# justify strangers
+strangers: who may answer an aggression? 3 robots, 3 rounds, degrees of force
+
+world: every robot can act
+  exemption while it acts, against anyone (R7):
+    defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
+    defence by the victim only                                             passes the test and is enforceable
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
+    estoppel by the victim only                                            refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
+    anyone stops it, the victim punishes (Rothbard)                        refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
+  exemption while it acts, against its victim only:
+    defence by anyone: the aggression's degree, while it acts              refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+    defence by the victim only                                             passes the test and is enforceable
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+    estoppel by the victim only                                            refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
+    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+  exemption lasting, against anyone (R7′):
+    defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
+    defence by the victim only                                             passes the test and is enforceable
+    estoppel by anyone: the worst aggression's degree, at any later time   passes the test and is enforceable
+    estoppel by the victim only                                            passes the test and is enforceable
+    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+  exemption lasting, against its victim only:
+    defence by anyone: the aggression's degree, while it acts              refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+    defence by the victim only                                             passes the test and is enforceable
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+    estoppel by the victim only                                            passes the test and is enforceable
+    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+  exemption against anyone while it acts, its victim afterwards:
+    defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
+    defence by the victim only                                             passes the test and is enforceable
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- CrA -]: it permits restraint by B against C, which can object to more than nothing
+    estoppel by the victim only                                            passes the test and is enforceable
+    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+
+world: C can't act (it argues, so it is protected, but can't answer an aggression)
+  exemption while it acts, against anyone (R7):
+    defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
+    defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- BrA -]: it permits restraint by A against B, which can object to more than nothing
+    estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
+    anyone stops it, the victim punishes (Rothbard)                        refuted after [- BrA -]: it permits restraint by A against B, which can object to more than nothing
+  exemption while it acts, against its victim only:
+    defence by anyone: the aggression's degree, while it acts              refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+    defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+    estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
+    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+  exemption lasting, against anyone (R7′):
+    defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
+    defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
+    estoppel by anyone: the worst aggression's degree, at any later time   passes the test and is enforceable
+    estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
+    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+  exemption lasting, against its victim only:
+    defence by anyone: the aggression's degree, while it acts              refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+    defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+    estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
+    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+  exemption against anyone while it acts, its victim afterwards:
+    defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
+    defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
+    estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- BrA -]: it permits restraint by C against B, which can object to more than nothing
+    estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
+    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+
+while it acts, the exemption must be against anyone: where the victim can't answer, defence by the victim
+only is unenforceable, and only an exemption against anyone lets another robot stop the aggression. So R7
+reads impersonally, and anyone may stop an aggression in progress. After the act, whom a lasting exemption
+is against is a further reading. Against anyone (R7'), estoppel by strangers passes; against the victim only
+afterwards, it is refuted and the victim's alone passes (Rothbard). Both pass the test and are enforceable
+in both worlds, so nothing selects between them: who may punish is a convention of the lasting reading
