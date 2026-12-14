@@ -1,3 +1,11 @@
+---
+title: "Strategic Reciprocity and the Transcendental Preservation of Rational Agency"
+subtitle: "Reconstructing Argumentation Ethics Beyond the Is–Ought Divide"
+author: "Cezary Baginski"
+date: \today
+---
+
+
 # Strategic Reciprocity and the Transcendental Preservation of Rational Agency: Reconstructing Argumentation Ethics Beyond the Is–Ought Divide
 
 **Abstract**
