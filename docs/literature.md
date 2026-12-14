@@ -166,6 +166,28 @@ at once.
 | D10 | Rules giving non-users a price instead of a veto (Steiner's shares, land rent) are not refuted; the burden of proof is theirs | C | **answered**: a forced sale is refuted given R5, whatever the price; it passes only by counting being paid as letting go (#37) |
 | D11 | Two simultaneous first strikes are both aggression; "earlier" must be strict | C | **agreed**: the engine's strikes are simultaneous, so two units that strike each other in one round both fall and both are aggressors (kernel.md §7; test `simultaneous_strikes`) |
 
+## Baginski, "Strategic Reciprocity and the Transcendental Preservation of Rational Agency" (2026)
+
+Draft, `papers/strategic-rational-agency.md`, by this project's author. Read in full. A defence of AE
+against the is–ought objection: it argues that AE tests norms, not agents, so no obligation to argue is
+needed, and that pre-emption under uncertainty is excluded by the test, not by its consequences. Its first
+version argued from the preservation of agency and from escalation. This review found that the first
+argument forbids defence too, and that the second is empirical. The revised draft keeps both as
+corroboration and rests on the test; rows refer to the revised draft.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| B1 | Justification is needed only in conflicts over scarce means | A | **agreed**: dialogues are uses of means; with copyable goods nothing excludes (#7, `copies_force_anyone`, `ip_refuted`) |
+| B2 | The silent coercer commits no performative contradiction, but its act is still an aggression, because of the victim's dialogue, which counts even where force prevented it | E, B | **answered**: R1 counts prevented dialogues; the rival `actual` fails (#2, `actual_fails_every`); the norms permit stopping the act (#5). Why anyone should argue stays outside (kind E) |
+| B3 | A third party's permission of coercion is refuted by the victim's dialogue and by renaming | B | **answered** (#1, #23, `discrimination_refuted`); arbiters and majorities likewise (#20) |
+| B4 | Symmetry needs no equality of power: "might makes right" is a rule like any other | B | **answered**: refuted with a witness (`ae justify`) |
+| B5 | `justify-first → respond`: failure of discourse licenses no force, and the response is bounded | A | **answered**: the possessor keeps a contested good (#15); proportionate defence alone (#5, `proportionate_onlyN`); one responder at a time (#36, `one_responder`) |
+| B6 | Pre-emption against one who merely could strike fails the self-application test, whatever its consequences | B | **answered**: `capability_refuted`, `ae justify force` (threats, after `[--]`) |
+| B7 | Uncertainty is answered by proof: a threat is a prepared strike, met by a counter-threat or a demand to stand down | A | **answered** (#6, `threat_answer`; kernel W7, E1) |
+| B8 | The arguments from agency and escalation corroborate but can't carry the result | (method) | **agreed**: in the engine a strike-first society fails in every scenario (kernel.md §9.3), but the verdict rests on the test |
+| B9 | Passive defence (walls) and the cost of deterrence | C | **open**: not modelled |
+| B10 | Necessity is claimed for excluding unprovoked force and bounding the response, not for the exemption's duration or who punishes | (method) | **agreed**: both are conventions (R7/R7″/R7′, C10) |
+
 ## Not yet read
 
 Next to read and encode:

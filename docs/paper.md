@@ -343,6 +343,9 @@ switches.
 
 ## References (to verify)
 
+- Baginski, C. (2026). "Strategic Reciprocity and the Transcendental Preservation of Rational Agency:
+  Reconstructing Argumentation Ethics Beyond the Is–Ought Divide." Draft, `papers/strategic-rational-agency.md`.
+  (read)
 - Eabrasu, M. (2009). "A Reply to the Current Critiques Formulated Against Hoppe's Argumentation Ethics."
   *Libertarian Papers* 1, art. 20. (read)
 - Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale."
