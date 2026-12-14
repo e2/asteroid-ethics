@@ -132,7 +132,13 @@ cargo test --release                      # every report against its golden file
 
 cd ../lean
 lean Justify.lean                         # no output means every proof checks (about 15 s)
+./axioms.sh                               # the axioms each theorem rests on (about a minute)
 ```
+
+The proofs use no `sorry`, declare no axioms of their own and don't use `native_decide`, so nothing rests
+on trusting compiled code. Lean's kernel reports that every theorem depends on at most its three standard
+axioms: propositional extensionality, quotient soundness and choice. Choice enters only through proofs
+by contradiction (`Classical.byContradiction`).
 
 Every command is listed in [`rust/README.md`](rust/README.md).
 
