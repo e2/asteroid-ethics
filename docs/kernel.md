@@ -634,10 +634,13 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   **Staged adoption** (`--staged on`) is the prudence that prevents it: a new item reaches every unit,
   but only one adopts it in a round, and the others wait to see what it does. A disguise then compromises
   at most one unit per round. Under `author` failures fall from 13.44% to 3.14% at h=3 ("disguise aggr.,
-  staged"). What is left is a deceiver that compromises one unit and kills the other in the same round.
+  staged"). What is left, checked at h=3 (`ae report --disguise author --staged on 3`, every failure an F1
+  survival; `ae example ... "task class uncovered"`), is a deceiver that compromises one unit and kills
+  the other in the same round, so no member is left who still defends.
   Under `speech` they fall only from 71.42% to 59.77%: nobody answers for a disguise, so it compromises the
-  units one round after another. Staging is prudence, not justice, and it costs every honest new item a
-  round's delay; it helps only together with holding the deceiver to account.
+  units one round after another. Staging is prudence, not justice, and it helps only together with holding
+  the deceiver to account. In the model it applies only to what a D sends every unit at once; a real rule
+  would also delay honest new items by a round, a cost the model doesn't measure.
 
 ---
 
