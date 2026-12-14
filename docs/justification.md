@@ -507,9 +507,11 @@ the test and is enforceable (3 rounds), and against a robot that threatened:
 | restraint only | unenforceable after `[-t]`: the threat may be stopped only with less |
 | a pre-emptive strike | refuted after `[-t]`: at most a threat survives |
 | nothing until it strikes (threats are speech) | unenforceable |
+| a strike against whoever could strike (pre-emption on capability), against a robot that did nothing | refuted after `[--]`: nothing survives |
 
 A threat may be met with a threat, or with anything less the defender chooses, never with a pre-emptive
-strike (Lean: `threat_answer`). The engine stays within it: an armed D is asked to stand down, and one
+strike (Lean: `threat_answer`). Against a robot that has done nothing, no force survives, whatever it could
+do (Lean: `capability_refuted`, for every exemption that leaves the innocent nothing). The engine stays within it: an armed D is asked to stand down, and one
 that refuses is disabled for the round (kernel.md §5.3). Without the duress reading a threat is speech: it
 violates nothing, and nothing may answer it before the strike. So whether threats may be answered at all
 is the duress reading's consequence, not a separate premise.

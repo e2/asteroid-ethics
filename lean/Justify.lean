@@ -2549,6 +2549,14 @@ theorem threat_answer (h : PassesW f id ∧ EnforceableW f) : f 2 = 2 ∧ f 2 < 
   subst h
   decide
 
+/-- **Pre-emption on capability.** Every reading that passes permits nothing against a robot that did
+nothing: no force at all against one that merely could strike. -/
+theorem capability_refuted (e : Nat → Nat) (he : e 0 = 0) (h : PassesW f e) : f 0 = 0 := by
+  have mem : ((0, 0), (f 0, f 0)) ∈ traceW f (0, 0) [(0, 0)] := by simp [traceW, stepW]
+  have := (h _ _ _ mem).1
+  simp only [he] at this
+  omega
+
 end Waivers
 
 /-- With no exemption (the proposer may object to any force, even after aggressing), no reading is both. -/

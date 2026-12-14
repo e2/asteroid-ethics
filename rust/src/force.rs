@@ -606,6 +606,14 @@ pub fn threats(rounds: usize) -> String {
         };
         writeln!(out, "    {name:<46} {}: {verdict}", DEGREES4[v as usize]).unwrap();
     }
+    // pre-emption on capability: every robot could strike, so the rule permits a strike against one that did
+    // nothing, and the test permits nothing against it
+    let (h, x, m) = hs.iter().find_map(|h| {
+        let (k, m) = *trace4(prop, h).last().unwrap();
+        (0..2).find(|&x| k[x] == 0).map(|x| (h, x, m[x]))
+    }).unwrap();
+    writeln!(out, "  the most force a rule permits against a robot that did nothing:").unwrap();
+    writeln!(out, "    {:<46} {}: refuted after {}: at most {} survives against {}", "strike whoever could strike (capability)", DEGREES4[3], show4(h), DEGREES4[m as usize], ['A', 'B'][x]).unwrap();
     out += "  a threat may be met with a threat, or with anything less the defender chooses, never a pre-emptive strike\n";
     out += "  (Lean: threat_answer). The engine stays within it: an armed D is asked to stand down, and one that refuses is\n";
     out += "  disabled for the round. Without the duress reading a threat is speech: it violates nothing, and nothing may\n";

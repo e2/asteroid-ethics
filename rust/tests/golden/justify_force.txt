@@ -44,6 +44,8 @@ threats: under duress a threat (a prepared strike) is force, between restraint a
     restraint only                                 restraint: unenforceable after [-t]: B used a threat and may be stopped only with less
     pre-emption: a strike against the threat       a strike: refuted after [-t]: at most a threat survives against B
     threats are speech: nothing until it strikes   nothing: unenforceable after [-t]: B used a threat and may be stopped only with less
+  the most force a rule permits against a robot that did nothing:
+    strike whoever could strike (capability)       a strike: refuted after [--]: at most nothing survives against A
   a threat may be met with a threat, or with anything less the defender chooses, never a pre-emptive strike
   (Lean: threat_answer). The engine stays within it: an armed D is asked to stand down, and one that refuses is
   disabled for the round. Without the duress reading a threat is speech: it violates nothing, and nothing may
