@@ -1,0 +1,12 @@
+# justify --rounds 4 consequences
+consequences: 2 robots, one unit of sustenance B needs to argue, degrees of force, 4 rounds
+a round is: who holds the sustenance (_ A B), then what A does to B and B to A (- r S)
+  act: a taking is restraint                                         passes the test and is enforceable
+  consequence: a taking that silences its victim is a strike         passes the test and is enforceable
+  need: also, holding the sustenance while B lacks it is a strike    refuted after [A--]: it permits a strike against A, which took nothing and used no force beyond what was permitted
+
+an aggression's degree may count what it causes: grading a taking that silences its victim as a strike
+passes, and so does grading it as a taking, so proportion by consequences is a convention. A need may not
+count: holding the sustenance B lacks is no aggression where the holder is entitled to it, and a reading
+that strikes it is refuted (result 26: withholding is not prevention). A taking that caused a death is one
+that ended its victim's holding of what it needed to argue; a need is a lack no one's taking caused

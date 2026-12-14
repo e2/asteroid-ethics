@@ -45,6 +45,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | C8 | fraud: a gift obtained by a false statement lets go (delivery), or lets nothing go (informed consent) | `ae justify fraud` |
 | C9 | acceptance: a gift its receiver didn't choose lets go (delivery), or lets nothing go (acceptance) | `ae justify imposed` |
 | C10 | after the act, a lasting exemption (R7′, R7″) is against anyone, or against the victim only | `ae justify strangers` |
+| C11 | an aggression's degree: its act's, or its consequences' (a taking that silences its victim is a strike) | `ae justify consequences` |
 
 ### Facts
 
@@ -113,6 +114,7 @@ engine studies (corroboration only).
 | 35 | Compensation for a destroyed good is refuted under R7, since the act is over and the aggressor argues anew from what it holds. It passes under liability (R7″), which still refutes punitive seizure, and under the lasting exemption (R7′), which permits both. So compensation doesn't select estoppel: holding it owed rejects R7, and leaves restitution against retribution open | R1–R5, R7, R7″ or R7′ | E `ae justify --rounds 4 compensation` (2 goods, no force on bodies) | Devrim 2026 (`criterion_clash`); restitution theories (Barnett). The engine's seizure of a pledge for a consumed good is this compensation, capped by E4 (kernel.md §3.3) |
 | 36 | While it acts, an aggressor's exemption is against anyone: where the victim can't answer, defence by the victim only is unenforceable, so anyone may stop an aggression in progress. After the act, whom a lasting exemption is against is a convention: against anyone (R7′), strangers may punish; against the victim only, Rothbard's rule passes and theirs is refuted | R1–R4, R6, R7, C10 | E `ae justify strangers` (3 robots, 3 rounds, two worlds) | Rothbard (only the victim punishes); Devrim 2026 (agent-relative punishment) |
 | 37 | A forced sale (a taking paid for) is refuted given R5, whatever the price; its reading passes the test only by counting being paid as letting go, which gives up R5 | R1–R5 | E `ae justify sale` (3 rounds) | Steiner (equal shares), land rent; Devrim 2026 (price rules left to the burden of proof) |
+| 38 | Harm through consequences: an aggression's degree may count what it causes (a taking that silences its victim graded as a strike) or not; both pass. A need can't count: grading the entitled holder of what another lacks as an aggressor is refuted | R1–R5, R7, C11, #26 | E `ae justify --rounds 4 consequences` | the Ultimate Law (proportion with consequences included); issue 002 |
 
 ## 3. What rejecting a premise costs
 

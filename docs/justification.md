@@ -756,6 +756,22 @@ Both pass the test and are enforceable in both worlds, so whom a lasting exempti
 convention (C10). R7′ as stated lets strangers punish; the victim-relative reading refutes that and keeps
 Rothbard's rule. Under R7 the question doesn't arise, since nothing outlasts the act.
 
+**Consequences** (`ae justify --rounds 4 consequences`, two robots, one unit of sustenance, degrees of force).
+B argues in a round only if it held the sustenance in the round before. A taking of B's sustenance
+therefore silences it, as a strike would: that is "a taking caused a death", made exact. A need is
+different: B lacks the sustenance and no one's taking caused it. Three readings of an aggression's degree:
+
+| Reading | Verdict |
+|---|---|
+| act: a taking is restraint | passes, enforceable |
+| consequence: a taking that silences its victim is a strike | passes, enforceable |
+| need: also, holding the sustenance while B lacks it is a strike | refuted at `[A--]`: A took up a unit no one held, and is struck for it |
+
+A reading may grade aggressions, but whether a robot aggresses is possession's verdict. So proportion by
+consequences is a convention (C11): the Ultimate Law's "consequences included" is consistent for takings.
+It can't reach a need, which result 26 already excludes: withholding is not prevention. Harm to goods
+that cost their holder, and negligence (an omission whose consequence harms), are still not modelled.
+
 **In Lean.** `passes` proves that answerability passes for one good, at every horizon and for any number
 of robots: the proposer's dialogue counts and covers its good until it lets go, and every counted dialogue
 in force is the proposer's. Each rival fails on a concrete history, checked by `decide`, and at every

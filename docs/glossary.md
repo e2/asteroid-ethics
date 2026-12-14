@@ -65,6 +65,9 @@ each body (`A` or `B`), and who holds the good (`A`, `B`, `_` nobody, `*` copied
 **`ae justify restitution`** (two goods). A round is `A's body, B's body, good 1, good 2`, e.g. `[ABA_]`.
 In `ae justify compensation` a good may also be destroyed: `x`, e.g. `[AB_x]`.
 
+**`ae justify consequences`** (sustenance, degrees of force). A round is who holds the sustenance (`_`, `A`,
+`B`), then what A does to B and B to A (`-`, `r`, `S`), e.g. `[A--]`.
+
 **`ae justify strangers`** (three robots, degrees of force). A round lists each act as actor, degree (`r`
 restraint, `S` strike), target; `-` is a round with no force. E.g. `[- BrC]`: nothing, then B restrains C.
 

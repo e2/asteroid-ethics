@@ -30,6 +30,7 @@ cargo build --release
 ./target/release/ae justify restitution            # two goods: which of an aggressor's goods answer to its victim
 ./target/release/ae justify --rounds 4 compensation # a destroyed good: is compensation owed, and under which reading?
 ./target/release/ae justify strangers              # three robots: who may stop an aggression, and who may punish it?
+./target/release/ae justify --rounds 4 consequences # may an aggression's degree count what it causes?
 ./target/release/ae justify promises               # a promise of a future good under two readings of letting go
 ./target/release/ae justify capability             # giving away, or claiming by need, the means to argue
 ./target/release/ae justify parties                # three robots: good faith, arbiters, majorities, orders, threats
