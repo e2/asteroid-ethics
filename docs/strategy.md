@@ -4,7 +4,7 @@ The project tests argumentation ethics (AE) by exhaustive enumeration and proof,
 - **M1, justification** (justification.md, `ae justify`, `lean/Justify.lean`): which norms can be proposed
   without contradicting what proposing them presupposes.
 - **M2, viability** (kernel.md, the engine): whether a group of robots, some of them dysfunctional, stays
-  safe under a kernel of rules AE can justify; it is now judged by justice at every step (kernel.md §8.1).
+  safe under a kernel of rules AE can justify; it is judged by justice at every step (kernel.md §8.1).
 
 Every result, its premises and evidence: premises.md. The literature, claim by claim: literature.md. A
 paper draft: paper.md.
@@ -15,7 +15,7 @@ paper draft: paper.md.
 |---|---|---|
 | **T1 Consistency** | AE's rules are consistent with the presuppositions of every dialogue in which they can be proposed | shown in M1 (justification.md §3) |
 | **T2 Uniqueness** | every other rule contradicts the presuppositions of some dialogue | for bodies, shown; for goods, shown if `reliance` holds, and proved for every horizon, number of robots and number of goods (justification.md §5) |
-| **T3 Justice** | under the kernel, what units do with aggressors is just at every step: force only on proof, proportionate force, claims with holders | proved in Lean for an abstract step at every length, and checked for the engine's steps within three rounds (kernel.md §8.1). Viability (survival), the former target, is kept as corroboration: the derived core fails in 41% at h=3 if it forbids defence (kernel.md §9.9) |
+| **T3 Justice** | under the kernel, what units do with aggressors is just at every step: force only on proof, proportionate force, claims with holders | proved in Lean for an abstract step at every length, and checked for the engine's steps within three rounds (kernel.md §8.1). Viability (survival) is kept as corroboration: the derived core fails in 41% at h=3 if it forbids defence (kernel.md §9.9) |
 
 Two things enumeration can't settle: whether the model captures argumentation (adequacy), and whether
 the results extend beyond its finite bounds (generalisation). In Lean, `countsS_iff` and `verdictS` are
@@ -39,7 +39,7 @@ Relative to a formal model, every objection falls into one of five kinds:
 
 | Objection | Kind | Where it stands |
 |---|---|---|
-| Arguing presupposes non-interference only *during* the argument (Murphy and Callahan) | A | Refuted: the `actual` standard fails the self-application test, in Rust and in Lean (`actual_fails`, justification.md §4). An earlier version refuted it with records of who argues (`b13450f`, removed in `63a9844`); the present model assumes dialogues don't lapse |
+| Arguing presupposes non-interference only *during* the argument (Murphy and Callahan) | A | Refuted: the `actual` standard fails the self-application test, in Rust and in Lean (`actual_fails`, justification.md §4). The model assumes dialogues don't lapse (R4) |
 | A slave can argue, so self-ownership isn't presupposed | A/B | Answered by counterfactual dialogues: the dialogue a robot could have begun but for force counts. Without them (`actual`), bodies are open. Whether a robot coerced into an act is its author is a reading: under duress its threatener answers and it is excused (`ae justify parties`, threats) |
 | Voluntary slavery | B/C | Refuted with `--gifts` (witness `[>AA_]`, justification.md §3), given that dialogues don't lapse; in Lean a body is never let go (`self_ownership`) |
 | Control is not ownership | A | Separated: norms are about entitlement (r), histories about control |
@@ -89,17 +89,17 @@ Done:
 - `reliance` is forced for room and sustenance (justification.md §4);
 - property persists through resets; credit terms are a convention (justification.md §3);
 - enforceability selects proportionate defence; possibility and prevention select custody of drones:
-  survival is no longer a premise (justification.md §4); the engine with a drone corroborates custody
+  survival is not a premise (justification.md §4); the engine with a drone corroborates custody
   (kernel.md §9.10);
 - under risk, custody permits exactly the risk operation needs (justification.md §4);
 - drones commissioned in play keep the order (kernel.md §9.10); fiduciary robots keep their autonomy, and
   their owners' link is weak (justification.md §4, kernel.md §9.11);
 - duress forces reliance for far goods held in trust; an owner's instructions are proposals, and robots
-  that obey them unevaluated fail (justification.md §4, kernel.md §9.11);
+  that evaluate nothing fail (justification.md §4, kernel.md §9.2);
 - a ransom passes nothing: a restrained robot doesn't argue, so it can't consent; delivering drones
   between owners helps custody (justification.md §4, kernel.md §9.11);
-- only custody of a drone can be sold, never the drone (Lean: `exchange`); duress by threat helps only
-  robots that neither defend nor evaluate (kernel.md §9.11);
+- only custody of a drone can be sold, never the drone (Lean: `exchange`); duress needs no rule of its
+  own in the engine (kernel.md §9.11.4);
 - a threat may be met with a threat, never a pre-emptive strike (Lean: `threat_answer`); prices for
   drones stay collectable through estates (justification.md §4, kernel.md §9.11.3);
 - extortion passes nothing to a fiduciary's extorter: it may release only with its owner's authority
@@ -118,9 +118,6 @@ Done:
 - restitution across two goods: in kind is required; substitute restitution (the engine's seizure) is
   consistent exactly when an aggressor's exemption covers its goods; punishment in goods is refuted
   (justification.md §4).
-
-- a smaller engine: `--punish`, `--obey` and `--duress`, settled and refuted or redundant, removed
-  (kernel.md §9.12).
 
 - promises: a binding promise is refuted under both readings; read as letting go it abandons the good;
   contracts bind through what was delivered and retained (justification.md §3).

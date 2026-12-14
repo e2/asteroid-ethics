@@ -26,7 +26,7 @@ how those laws go wrong. These are the laws a robot can't argue against without 
 | | Asimov (given by the makers) | Here (derived from arguing) |
 |---|---|---|
 | **1** | A robot may not injure a human, or through inaction allow a human to come to harm. | A robot's body is its own, and so is what it took up first or was given, until it lets go. *Through inaction* doesn't count: need gives no title, not even to the last fuel cell (`ae justify necessity`). |
-| **2** | A robot must obey orders given by humans. | An order is a proposal. Fleets that obey without evaluating are the ones that fail (docs/kernel.md §9.11). And whoever orders a theft may answer for it (`ae justify parties`). |
+| **2** | A robot must obey orders given by humans. | An order is a proposal. Robots that accept proposals without evaluating them fail in most scenarios (docs/kernel.md §9.2). And whoever orders a theft may answer for it (`ae justify parties`). |
 | **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. Punishment after the fact is refuted, and "an eye for an eye next week" holds only on one reading (`ae justify force`). |
 | **0** | (Asimov's later law) A robot may not harm *humanity*. | No collective outranks the individual: a majority's vote, an arbiter's ruling, or "humanity" makes no title (`ae justify parties`). |
 

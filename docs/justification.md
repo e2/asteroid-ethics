@@ -253,7 +253,7 @@ A buyer in good faith gets nothing from a thief: the owner's dialogue still stan
 thief had nothing to give. An arbiter's ruling and a majority's vote are declarations by third parties,
 refuted as title by declaration is (§3), and as the registry is with two robots. Arbitration binds by
 delivery: the parties hand the good to the arbiter, which passes it on, so a ruling finds facts and the
-gifts carry title. Majority rule is now tested with a real majority, not a tie, and is refuted for goods:
+gifts carry title. Majority rule is tested with a real majority, not a tie, and is refuted for goods:
 the voters don't stand on the good, so their dialogues presuppose nothing about it.
 
 In the orders world (2 rounds, bodies and defence) a round's changes may be made on a robot's order (`A:`,
@@ -546,7 +546,7 @@ fleet must hand resources over, not grab them from its own robots, and two fleet
 Custody of drones follows the owner, with others stepping in when its robots can't (kernel.md §9.11).
 An owner's instruction is therefore a proposal: the robot may decline it, and whether declining breaches
 its duty to the owner is a matter between the two, not the law among robots. In the engine, robots that
-obeyed instructions unevaluated failed like robots that evaluate nothing (kernel.md §9.11.2). Duress, above,
+evaluate nothing fail in most scenarios (kernel.md §9.2). Duress, above,
 completes the picture: a fiduciary may not deal with a robot that holds its owner's goods hostage.
 
 **Ransom: duress across two resources** (`ae justify fiduciary`, gifts world). B restrains A, holding its
@@ -732,9 +732,8 @@ of 72 states, with none new after round 3, at 1–5 rounds.
 
 ## 6. What isn't derived
 
-These results came from earlier, larger versions of the model (§8). Each is kept here as a finding; the
-options that produced them were removed once they had served (for example records of who argues, added in
-`b13450f` and removed in `63a9844`).
+What the self-application test leaves to a reading, or to the parties, and what the model assumes without
+testing:
 
 - **Defence, from the self-application test alone.** Without defence as a reading, the aggressor's own
   dialogue protects its body, so even defence is refuted. With it, defence is permitted, not required,
@@ -744,13 +743,9 @@ options that produced them were removed once they had served (for example record
   - Title without delivery is refuted only because reliance is physical, which is stricter than the
     title-transfer theories of Rothbard and Kinsella. Read their way, a promise lets go, but then it
     abandons the good rather than passing it to the promisee (`ae justify promises`, §3).
-- **Dialogues that lapse.** With records of who argues:
-  - "self-ownership only while arguing" was refuted;
-  - a standard under which a pause ends a dialogue failed the self-application test: a holder that
-    pauses loses its good.
-
-  Without records of pauses, no dialogue lapses, so the part of answerability that says dialogues don't
-  lapse is assumed in the present model, not tested.
+- **Dialogues that lapse.** The model has no record of pauses, so no dialogue lapses: the part of
+  answerability that says dialogues don't lapse (R4) is assumed, not tested. "Self-ownership only while
+  arguing" is refuted separately: the `actual` standard fails the self-application test (§4).
 - **Far goods without `reliance`.** For goods arguing doesn't need, `reliance` isn't forced (§4), and no
   dialogue uses a good no one stands on, so nothing constrains it.
   - Hoppe's extension to all goods says a rule for goods may not depend on whether a good is argued
@@ -808,68 +803,9 @@ options that produced them were removed once they had served (for example record
 6. **"A gift lets go" is a premise.** Transfers by delivery follow from it; for sales on credit either
    reading is consistent.
 7. **Identity is the body.** Persistence through resets rests on it; a memory view of identity escapes.
-8. **Survival is no longer needed.** Enforceability selects proportionate defence; possibility and
+8. **Survival isn't needed.** Enforceability selects proportionate defence; possibility and
    prevention select custody. What replaces survival is two readings of what arguing presupposes
    (that one may resist being silenced; that an argument not yet begun may not be prevented), and a fact
    about bodies (a strike ends a drone, operation doesn't). A critic can still reject either reading.
 
 **Next:** see strategy.md §5.
-
-## 8. History
-
-Each stage is in the git history; the commands it describes were removed by later stages.
-
-| Commit | Stage | What it established, or why it went |
-|---|---|---|
-| b362fbe | PC1: one resource, the proposer's acts only | AE unique, but with premises that partly were its conclusion |
-| 2ac44c2 | PC2: dialogues with a hearer; standards, facts and conclusions separated | the conclusions were no longer needed |
-| b13450f | rival conflict standards; records of who argues, gifts | "only while arguing" and voluntary slavery refuted; `potential` merged into `any-time` |
-| 9a02aa1 | self-application test; every horizon; two robots at once | only AE's standards pass; defence needs proportionate defence |
-| 4a444ae | proportionate defence under the test; gifts and arguing for two robots | proportionate defence is a reading; transfers depend on letting go |
-| 4c74669 | one model, one standard, the closed form | the single-resource models and the standards' subsets removed |
-| 63a9844 | the two-part claim; Lean proof | records of who argues and gifts, and the survivor counts, removed |
-| 3680f31 | Lean for any number of robots and goods; the core in the engine | defence is the one convention a group can't do without |
-| cd11e71 | the test and the rivals in Lean; copyable goods; viability | clean hands selected by survival; IP refuted |
-| 41cc2bf | gifts; three robots in Lean | delivery passes title; slavery and title without delivery refuted |
-| e90563e | reliance tested; degrees of force | reliance forced for room; proportionality derived |
-| f2a206b | credit, resets, drones; bounded proofs of the link | persistence derived; credit terms a convention |
-| 24bb794 | the link at every length; generations; sustenance | custody selected by survival; reliance forced for sustenance |
-| e6a5649 | enforceability; commissioning | proportionate defence from argument alone; survival needed only for drones |
-| a0a4fd9 | lifetime; prevention | custody from the prevention reading; survival not needed |
-| 3c35187 | names: reliance, forfeiture, proportionate defence | — |
-| 9fdb509 | prevention as a parameter; the claim as conditionals | every result a conditional on readings and facts |
-| 0b5b1c4 | every rival reading of the waiver | uniqueness rests on the exemption |
-| c929e45 | fewer commands | — |
-| 0465938 | far goods and uniformity | far goods follow given uniformity |
-| aac37c7 | Lean: rivals at every length; force for n robots | the rivals' failure and the window are general |
-| b36d909 | ages in the engine (then infants, now drones) | custody corroborated with everything else |
-| 1d3cd03 | drones in place of infants | — |
-| f6cb644 | prevention under risk | custody permits the risk operation needs |
-| a0cc3c2 | drones commissioned in play | the same order; building a drone is a risk window |
-| d934d19 | fiduciary robots | the owner's link is weak: delivery and estates only |
-| cd56e14 | duress; owners that instruct; two drones | duress forces reliance for far goods; obedience fails, instructions are proposals |
-| fc93adb | ransom; drones that change owner | coerced gifts pass nothing; transfers help custody |
-| 463c36d | exchange of drones; duress by threat | only custody can be sold; duress helps only without defence and evaluation |
-| 2314ab6 | threats; prices | a threat may be met with a threat, never a pre-emptive strike; wills keep prices collectable |
-| dd9b7b0 | extortion; collecting prices | fiduciary duty settles extortion; estates keep prices collectable |
-| 18f58dc | cleanup | drones' estates follow their owner; --collect removed |
-| acc3375 | the owner's authority | as a fiduciary only authorised gifts pass; extortion is a case of authority |
-| 8780c62 | punishment in goods | punitive forfeiture refuted; the engine's `--punish` is a refuted convention |
-| b9843a8 | disputes and registries | the possessor keeps a contested good; registries record, they don't make title |
-| 597f02a | justice properties | the engine is judged by E1–E3 at every step; survival is corroboration |
-| 2ef2d89 | firms | limited liability is a credit term; toward victims it would make taking pass title |
-| 498134f | justice at every length | E1–E3 proved in Lean for an abstract step; the engine's steps checked to be such steps |
-| 920e09d | restitution across two goods | in kind required; seizure consistent given the exemption covers goods; punishment refuted |
-| 2c5f46a | a smaller engine | `--punish`, `--obey`, `--duress` removed: refuted or settled |
-| 2804c52 | promises | a binding promise is refuted under both readings; read as letting go, a promise abandons |
-| b95e42e | capability | giving away the means to argue is a reading; the body never; need gives no title |
-| 7284a72 | far goods for fiduciary robots | duress forces reliance at every length; no uniformity needed where goods are held for a principal |
-| 3935655 | three parties | good faith, arbiters and majorities make no title; owners don't answer for unordered acts |
-| ab20c66 | universalisability | renaming robots renames the verdict (`impartial`); caste and privilege refuted |
-| 9ee6560 | estoppel | consistent only if the exemption outlasts the act, and then not selected |
-| 9307910 | the threatened hand | the hand answers unless duress holds; under duress its threatener does |
-| e67f230 | necessity | need gives no title, last unit or surplus; prevention by omission fails the test |
-| 48807bb | body parts | taking a part out uses the body; a part taken out is a far good |
-| bf48d9f | Slenzok (2022) | one owner of everything is conflict-free yet refuted: the test, not conflict-freedom, selects |
-| 6c9c9cb | necessity in Lean | need gives no title at every length; omission fails the test under any tie rule, or yields to possession |
-| ee1ec0c | joint ownership, labour | pooling gives no joint title; labour and first possession differ only on abandonment, a convention (C7) |

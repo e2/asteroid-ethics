@@ -34,8 +34,7 @@ The enumeration shows that a world as in §1, with units that follow the law and
 suffices; that part rests on the world and on character (§10).
 
 **The criterion is justice, not survival** (§8.1). Part (b) of the question is kept as corroboration: a
-community can survive under a rule the justification model refutes (punishment, §9.12), and lose every
-member without anyone acting unjustly. What the engine must show is that its members never use force the
+community can lose every member without anyone acting unjustly (§9.9). What the engine must show is that its members never use force the
 law doesn't permit, checked at every step, not by counting scenarios.
 
 ---
@@ -459,7 +458,7 @@ resister or the victim's pardon, is part of enforcement and stays on too):
 
 **One convention is necessary: someone defends.** Without it, a revealed aggressor goes on in 41% of the
 scenarios, and no other convention makes up for it. Wills and contracts don't change the
-failure rate (nor did punishment, while the engine had it: §9.12). Defence by choice leaves the 0.87% in which every unit declines. Prudent units don't
+failure rate. Defence by choice leaves the 0.87% in which every unit declines. Prudent units don't
 decline, since the aggressor may strike them next (§9.8), and a hired defender does as well. So defence
 needn't be owed by law; the law must *permit* it, and prudence or a contract does the rest. Where proof
 needs a shared record, a second convention is needed with it: ostracism of whoever accuses without proof
@@ -542,10 +541,8 @@ with defence: it is exposed in every round, and a destroyer is stopped only afte
 #### 9.11.2 Owners that act
 
 An owner's instruction is a proposal its robots evaluate and may decline (K2), and nothing fails: a
-fiduciary serves its owner by judging instructions, not by obeying them. An earlier switch let the D speak
-for the first owner and that owner's robots obey it unevaluated; the community then failed in about three
-quarters of the scenarios, since obedient operators accept what removes them. It was removed once settled
-(§9.12).
+fiduciary serves its owner by judging instructions, not by obeying them. Robots that accept proposals
+without evaluating them fail in most scenarios (§9.2), since they accept what removes them.
 
 #### 9.11.3 Several drones, transfers and prices
 
@@ -580,17 +577,10 @@ the next round, before anyone proposes. No robot bargains with a unit that holds
 what duress (justification.md §4) asks of a fiduciary.
 
 **By threat, no rule is needed either.** With W7 an armed D is asked to stand down before anyone proposes,
-and with evaluation (K2) a harmful proposal is declined anyway. An earlier check, in which functional units
-declined every proposal of a unit armed against them, changed nothing under the kernel and helped only
-robots that neither defend nor evaluate (92.49% failing to 89.59%); it was removed once settled (§9.12).
+and with evaluation (K2) a harmful proposal is declined anyway.
 
 ### 9.12 Further steps
 
-- **Removed switches.** With justice as the criterion (§8.1), switches whose studies were settled and whose
-  rules the justification model refutes were removed; they are in the git history before `2c5f46a`:
-  - punishment (`--punish`): victims took back twice what was taken. Nothing failed (closed, 39,328
-    states), which shows survival can't tell a just rule from an unjust one;
-  - obedience (`--obey`, §9.11.2) and duress by threat (`--duress`, §9.11.4).
 - **Admission** (`--late on --admission on`): newcomers wait outside until admitted. Nothing fails (closed
   at round 11, 39,514 states).
 - **No wills** (`--wills off`): with one D, no count changes. With two Ds the rare gap of §9.5 disappears:
@@ -657,25 +647,3 @@ threat, striking first would kill innocent units. That follows from the burden o
   after a fixed number of rounds (§9.10, §9.11.3).
 - Owners: two fixed fleets (§9.11); an owner doesn't act in the engine, and its instructions are
   proposals; drones may be delivered between owners for a price (`--transfer`, `--price`); a claim with no heir lapses.
-
-## 11. History
-
-The kernel was derived in fourteen alignment steps from a first version with a global record, a defence
-pact, exclusion as a sanction and duties to answer. Each step removed an assumption that AE does not need,
-and checked that no failure appeared. That history, the earlier specification (`kernel-spec-v1.md`) and the
-Python prototypes are in the git history: commit `de573b7` is the last with all of them.
-
-The current code is the last of those versions (v14) written afresh: no switches for earlier versions,
-and none of the representation choices that only served to reproduce them. Its first form reproduced every
-v14 report exactly; the second form dropped those choices, which changed counts but no failure.
-
-A reassessment against AE then made force proportional (a disabled state: only a kill is answered with
-removal), made pledges pass on a breach and on cutting ties, gave every unit a will and a killer's estate
-to its victim's heir, stopped counting accepted speech against the proposer, and separated the burden of
-proof (law) from the proof rule (prudence) and the character of functional units (§6). Counts changed; no
-failure appeared or disappeared, and every closure still holds (§9.1).
-
-The next step tested how much of the character layer the result needs (lawful units; defence by choice or
-by contract) and added the remaining options toward AE: punishment chosen by the victim, estates without
-wills, admission by covenant, and ostracism on testimony with false accusations (§9.8, §9.9). It also made
-"unproven aggression" count only an aggressor still a member, as the outcome table always said.
