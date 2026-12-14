@@ -765,9 +765,15 @@ testing:
   - Title without delivery is refuted only because reliance is physical, which is stricter than the
     title-transfer theories of Rothbard and Kinsella. Read their way, a promise lets go, but then it
     abandons the good rather than passing it to the promisee (`ae justify promises`, §3).
-- **Dialogues that lapse.** The model has no record of pauses, so no dialogue lapses: the part of
-  answerability that says dialogues don't lapse (R4) is assumed, not tested. "Self-ownership only while
-  arguing" is refuted separately: the `actual` standard fails the self-application test (§4).
+- **Dialogues that lapse.** This model has no record of pauses, so no dialogue lapses here. That
+  dialogues don't lapse (R4) is derived elsewhere, from openness and R5 (`ae justify openness`; Lean
+  `openness`, `r4_unique`; premises.md #33):
+  - with pauses, the self-application test as it stands accepts every local lapse rule;
+  - openness (a claim stays open to criticism until withdrawn) leaves R4 alone among rules that end at
+    letting go.
+
+  "Self-ownership only while arguing" is also refuted separately: the `actual` standard fails the
+  self-application test (§4).
 - **Far goods without `reliance`.** For goods arguing doesn't need, `reliance` isn't forced (§4), and no
   dialogue uses a good no one stands on, so nothing constrains it.
   - Hoppe's extension to all goods says a rule for goods may not depend on whether a good is argued

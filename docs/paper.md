@@ -14,9 +14,14 @@ assignments of who may use each resource after each history, and refutation as a
 counted dialogue presupposes. Seven standards for which dialogues count are put to a self-application
 test: proposed in a dialogue, a standard must guarantee the proposer what proposing presupposes. Only
 answerability, under which an earlier dialogue, actual or prevented by force, binds every later one,
-passes, and under it self-ownership and first possession are the only surviving norms. The central
-results (self-ownership, the counted dialogues' closed form, and the self-application test for
-answerability) are proved in Lean for every horizon and any number of robots and goods; that the executable
+passes, and under it self-ownership and first possession are the only surviving norms. The seven are
+illustrations, not the space: among all standards, any function from a history to the dialogues that
+count, those that pass the test and start afresh once their counted dialogues have lapsed have
+answerability's verdict. That a dialogue stays in force until its robot lets go, which the test as it
+stands leaves open, follows from openness: a claim stays open to criticism until it is withdrawn. The
+central results (self-ownership, the counted dialogues' closed form, the self-application test for
+answerability, its characterisation and its persistence from openness) are proved in Lean for every
+horizon and any number of robots and goods; that the executable
 model equals the closed form is proved for up to three robots; the extensions are checked exhaustively
 within stated bounds. The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
@@ -69,7 +74,8 @@ force.
 
 **Standards.** Which dialogues count when two conflict: the earlier (answerability), the later, both,
 neither, the one a privileged robot takes part in, only actual ones begun last, or every one with shared
-means. A norm is refuted if it forbids, at some history, what a counted dialogue presupposes there.
+means. A norm is refuted if it forbids, at some history, what a counted dialogue presupposes there. The
+seven are examples; result 6 characterises answerability among all standards.
 
 **The self-application test.** A standard is itself proposed in a dialogue. It passes if the norms
 surviving under it guarantee the proposer what proposing presupposes: its body always, the goods it argues
@@ -106,6 +112,35 @@ pass or fail of every cell agrees (justification.md §4).
    differently on a history where a good is held disagrees with a counted dialogue there or elsewhere
    (`impartial_fixed`, `discrimination_refuted`). Caste, privilege and sovereign rules are also refuted
    with explicit witnesses. Universalisability is a consequence, not a premise.
+6. **Answerability, characterised.** A standard is now any function from a history to the dialogues that
+   count: no order, no pairwise rule, no neutrality between robots. Two conditions:
+   - the self-application test: applied from a proposal on, a standard is the same standard on the
+     history from the proposal on;
+   - fresh start: once no dialogue counted before some round is in force, what counts from that round on
+     is what the standard counts on the history from there.
+
+   Every standard satisfying both covers each point of each history with `r`'s robot, and answerability
+   satisfies both (`characterise`, `answerability_axioms`, `answerability_unique`). Neither condition can
+   be dropped:
+   - without fresh start, "the first dialogue binds, then the later one wins" passes the test;
+   - without the test, other verdicts survive (`ae justify characterise`, every standard up to five
+     rounds).
+
+   Neutrality isn't needed: a privileged robot's standard already fails the test. So answerability (R1)
+   is not a premise. The premises are the test and fresh start, and neither mentions property.
+7. **Persistence, from openness.** That a dialogue stays in force until its robot lets go (R4) is not
+   settled by the test as it stands. With pauses in the model, all 256 local lapse rules pass it, among
+   them lapse when the robot stops arguing (Murphy and Callahan's "only while arguing") and lapse when
+   another takes the good (possession as title) (`ae justify openness`). Openness is the reading that a
+   claim stays open to criticism until withdrawn, and that its proposer answers with the means it argued
+   from. With letting go as the withdrawal (R5), the proposer must keep the good until it lets go. In
+   Lean, for any lapse rule in force where it begins and lapsed by letting go, openness and fresh start
+   give `r`'s verdict (`openness`, `r4_unique`):
+   - a lapse before letting go fails openness;
+   - a lapse after it fails R5.
+
+   Bodies don't need R4: a dialogue that could have begun at each round protects the body then. What
+   depends on openness is property in goods over time.
 
 ## 4. Force
 
@@ -237,9 +272,13 @@ possession only as a convention about abandonment (result 29).
 
 - **Fit.** Whether dialogues as modelled are argumentation. The model can only show that results don't
   depend on the details a critic targets.
-- **Readings.** Enforceability, the exemption, prevention, duress, and the letting-go readings are readings
-  of the presupposition, stated as premises (premises.md); the model shows what follows from each, not
-  which is the concept of arguing.
+- **Readings.** Enforceability, the exemption, prevention, duress, the letting-go readings, fresh start and
+  openness are readings of the presupposition, stated as premises (premises.md); the model shows what
+  follows from each, not which is the concept of arguing.
+- **The bridge.** Answerability and its persistence are derived (results 6 and 7). What they rest on
+  isn't: the self-application test, fresh start and openness. Openness fixes the proposer's horizon at
+  "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
+  shares with discourse ethics (Apel, Habermas).
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in; the
   theorem is that the counted dialogues track it and the rivals track other functions or none.
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
@@ -252,7 +291,8 @@ possession only as a convention about abandonment (result 29).
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its core, self-ownership and
 first possession of what arguing uses, follows from one standard of rational criticism, the only one of
-seven that survives its own test, and the facts of arguing. Its extension to all goods rests on a premise
+all standards that survives its own test and starts afresh, and the facts of arguing. Its persistence
+over time follows from openness. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
 theorists disagree among themselves, on punishment, title transfer, limited liability and arbitration, the
 model takes sides, with witnesses. Every result is tied to its premises in a ledger, so a critic knows

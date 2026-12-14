@@ -15,10 +15,10 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 
 | Id | Reading | Status |
 |---|---|---|
-| R1 | **Answerability.** A dialogue binds every dialogue begun later, actual or counterfactual (one that force prevented counts) | the only standard of seven that passes the self-application test (Lean: `passes`, rivals: `rivals_every_length`) |
+| R1 | **Answerability.** A dialogue binds every dialogue begun later, actual or counterfactual (one that force prevented counts) | derived: the only standard of seven that passes the self-application test (Lean: `passes`, rivals: `rivals_every_length`), and among all standards the only verdict that passes it and starts afresh (R12) (Lean: `characterise`, `answerability_unique`; #32) |
 | R2 | **Exclusivity.** A participant's means are its alone while the dialogue goes on | part of R1; its rival `shared` fails the test (`shared_fails_every`) |
 | R3 | **Performative contradiction.** A norm that forbids what a counted dialogue presupposes is refuted | the method's definition of refutation |
-| R4 | **Dialogues don't lapse.** A dialogue goes on until its robot lets go | assumed: the model has no record of pauses, so it isn't tested (justification.md §6) |
+| R4 | **Dialogues don't lapse.** A dialogue goes on until its robot lets go | derived from R13 (openness) and R5, for every lapse rule (Lean: `openness`, `r4_unique`; #33). Without R13 the test leaves it open: all 256 local lapse rules pass it, "only while arguing" among them (`ae justify openness`) |
 | R5 | **Letting go.** A robot lets a good go by dropping it or delivering it (a gift); a body is never let go | assumed; title by declaration, voluntary slavery refuted given it. Its labour variant (dropping a good one worked on lets nothing go) passes the test too: a convention, C7 |
 | R6 | **Enforceability.** One may resist being silenced | a reading; with R7 it selects proportionate defence |
 | R7 | **The exemption.** An aggressor can't object to force up to its own act's degree, while it acts | a reading; no exemption: nothing passes; wider: not unique (`window`); while it acts: proportionate defence alone (`now_unique`) |
@@ -27,6 +27,8 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | R9 | **Possibility.** Making a drone autonomous must stay possible | a reading; rules out protection that forbids operation |
 | R10 | **Duress.** A threat to a good one holds decides one's answer, so a dialogue relies on every such good | a reading for humans; for a fiduciary robot it follows from F8. Hoppe (1987, quoted by Slenzok 2022, fn. 10) makes validity what one can agree to "not under threat of violence": support for it |
 | R11 | **Uniformity.** One rule covers every good, since a history records control, not need | a premise (Hoppe's universalisability applied to goods) |
+| R12 | **Fresh start.** Once no dialogue counted before some round is in force, what counts from that round on is what the standard counts on the history from there: lapsed claims leave no trace | a premise. With the test it derives R1 among all standards (#32). Without it, "the first dialogue binds, then the later one wins" passes the test (`ae justify characterise`) |
+| R13 | **Openness.** A claim stays open to criticism until its proposer withdraws it, and the proposer answers with the means it argued from; with R5, letting go is the withdrawal | a premise, shared with discourse ethics (Apel, Habermas). With R5 it derives R4 (#33) |
 
 ### Readings that are conventions (both pass the test; the parties choose)
 
@@ -102,13 +104,17 @@ engine studies (corroboration only).
 | 29 | Labour or first possession: both pass the test, and differ only on abandonment; labour acquires nothing first possession doesn't, since working a good uses it | R1–R4, R5 or C7 | E `ae justify labour` (3 rounds) | Locke and the early Hoppe (labour-mixing); Slenzok (the later Hoppe's first possession) |
 | 30 | Fraud: whether a gift obtained by a false statement lets go is a convention; both readings pass, and under informed consent the deceived giver may only take its good back. Fraud about payment is the credit convention | R1–R5, C8 (C1) | E `ae justify fraud` (3 rounds) | Rothbard and Kinsella (fraud as implicit theft); the Perimeter (fraud as predation) |
 | 31 | Disguised proposals: the kernel's record of never failing needs transparency. Read as speech, a disguise defeats K2 (71.39% failing at h=3); read as its deceiver's act, failures fall to 11.87%, all of them a deceiver no member is left to stop | W9, W10, R10 or C5 | S `ae variation world`, `ae report --disguise speech\|author` | malware; "proposing is speech" |
+| 32 | Answerability characterised: every standard (any function from a history to the dialogues that count; no order, no pairwise rule, no neutrality) that passes the self-application test and starts afresh covers each point with `r`'s robot, and answerability does both. Without R12 or without the test, other verdicts survive | the test, R12, F4 | L `characterise`, `answerability_axioms`, `answerability_unique` (any length, any number of robots); E `ae justify characterise` (every standard, 1–5 rounds, 2 and 3 robots) | "seven standards are a chosen family"; "R1 is assumed, not derived" |
+| 33 | Persistence from openness: for any lapse rule in force where it begins and lapsed by letting go (R5), openness and fresh start give R4's verdict. The test without openness accepts every local lapse rule | R13, R5, R12 | L `openness`, `r4_unique`, `r4_conditions` (any lapse rule, length, robots); E `ae justify openness` (256 lapse rules with pauses: 2 robots 1–4 rounds, 3 robots 1–3) | Murphy and Callahan (only while arguing); "R4 is assumed"; possession as title |
 
 ## 3. What rejecting a premise costs
 
 | Rejected | Lost | Kept |
 |---|---|---|
-| R1 (answerability) | everything: some rival standard decides instead, and it fails its own test | — |
-| R4 (no lapse) | property over time; "only while arguing" returns | self-ownership at each moment |
+| R1 (answerability) | everything: some rival standard decides instead, and it fails its own test. R1 is derived (#32), so rejecting it means rejecting the test or R12 | — |
+| R4 (no lapse) | property over time; "only while arguing" returns. R4 is derived (#33), so rejecting it means rejecting R13 or R5 | self-ownership at each moment |
+| R12 (fresh start) | the uniqueness among all standards: "first then later" passes the test | the result among the seven (#2) |
+| R13 (openness) | R4: the test then accepts every lapse rule, and property over time goes with it | self-ownership at each moment; R1 |
 | R5 (letting go) | transfers; title by declaration returns | self-ownership, first possession |
 | R6 or R7 | defence: no force passes (no exemption), or any within a window (wider) | the window theorem itself |
 | R7 for R7′ | the uniqueness of proportionate defence: estoppel becomes consistent | punishment beyond the act's degree stays refuted |
@@ -122,6 +128,9 @@ engine studies (corroboration only).
 ## 4. What no premise here reaches
 
 - **Is and ought, and why justify at all** (kind E): outside the model.
+- **The bridge itself:** R1 and R4 are derived (#32, #33). What they rest on, the self-application test,
+  R12 and R13, isn't. R13 fixes the proposer's horizon at "until it lets go", so the defence of
+  persistence is a defence of openness.
 - **Adequacy:** whether robot dialogue as modelled is argumentation; the model shows only that results
   don't depend on the details a critic targets.
 - **Which reading of the exemption's duration** (R7 or R7′) is the concept of arguing: the test passes both.
