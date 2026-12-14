@@ -27,7 +27,7 @@ how those laws go wrong. These are the laws a robot can't argue against without 
 |---|---|---|---|
 | **1** | A robot may not injure a human, or through inaction allow a human to come to harm. | A robot's body is its own, and so is what it took up first or was given, until it lets go. *Through inaction* doesn't count: need gives no title, not even to the last fuel cell. | `ae justify`, `ae justify necessity` |
 | **2** | A robot must obey orders given by humans. | An order is a proposal. Robots that accept proposals without evaluating them fail in most scenarios. And whoever orders a theft may answer for it. | `ae report --ablations 3` (the engine, without K2), `ae justify parties` |
-| **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. Punishment after the fact is refuted, and "an eye for an eye next week" holds only on one reading. | `ae justify force` |
+| **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. Punishment after the fact is refuted, and "an eye for an eye next week" holds only on one reading. | `ae justify force`, `ae justify compensation`, `ae justify strangers` |
 | **0** | (Asimov's later law) A robot may not harm *humanity*. | No collective outranks the individual: a majority's vote, an arbiter's ruling, or "humanity" makes no title. | `ae justify parties` |
 
 And, unlike Asimov's, these come with proofs.
@@ -41,19 +41,24 @@ And, unlike Asimov's, these come with proofs.
   privileged robot's win, only dialogues actually held count, or the means are shared. Rules such as
   "the strongest wins" or "the majority decides" are refuted separately, with witnesses.
 - **Discrimination fails.** A rule that treats robot A better than robot B in the same situation is
-  refuted. The model proves that renaming the robots renames the verdict, so a rule that doesn't
-  contradicts some robot's counted dialogue (`discrimination_refuted`).
+  refuted. The model proves that renaming the robots renames the verdict, so a rule that treats them
+  differently contradicts some robot's counted dialogue (`discrimination_refuted`).
 - **Property in what arguing needs follows** (standing room, the fuel you run on). **Property in
   everything else needs one more assumption.** The critics were right about that, and the model says
   exactly which assumption it is. On an asteroid where every robot holds its goods for an owner, the
   gap closes: there it follows from the robots' duty to their owners, at every length.
 - **It takes sides in disputes among libertarians, with evidence:**
   - punishment is refuted;
+  - compensation for a destroyed good holds without licensing punishment, on a liability reading;
+  - anyone may stop an aggression in progress, one responder at a time, since force adds up;
+  - a forced sale (a taking paid for) is refuted, whatever the price;
   - a promise doesn't transfer title;
   - limited liability is fine toward creditors and not toward victims;
   - a buyer in good faith of stolen goods gets nothing;
   - selling yourself into slavery is impossible;
-  - fraud is theft only if the parties read consent as informed: both readings are consistent.
+  - fraud is theft only if the parties read consent as informed: both readings are consistent;
+  - whether a gift needs the receiver's acceptance, and whether an aggression is graded by its
+    consequences, are conventions too; a need never counts as an aggression.
 - **It knows what it doesn't show.** Whether robot "dialogues" are really arguments, and why to argue at
   all, are outside it. Every result is tied to the assumptions it needs in
   [`docs/premises.md`](docs/premises.md).

@@ -28,7 +28,9 @@ of goods that arguing doesn't need rests on a premise (uniformity), unless every
 principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
 consistent and enforceable, punishment is refuted, and Kinsella's estoppel holds only under a reading of
-the exemption that nothing selects; a promise, even read as a title transfer, abandons
+the exemption that nothing selects; compensation for a destroyed good needs a weaker reading (liability)
+that still refutes punishment; anyone may stop an aggression, but force adds up, so only one at a time; a
+forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
 withholding as prevention fails the test (positive duties to provide are not modelled). Universalisability needs no separate premise: renaming robots
@@ -319,8 +321,10 @@ first possession of what arguing uses, follows from one standard of rational cri
 all standards that survives its own test and starts afresh, and the facts of arguing. Its persistence
 over time follows from openness. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
-theorists disagree among themselves, on punishment, title transfer, limited liability and arbitration, the
-model takes sides, with witnesses. Every result is tied to its premises in a ledger, so a critic knows
+theorists disagree among themselves, on punishment, compensation, who may defend, title transfer, forced
+sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take
+sides (credit, fraud, acceptance of gifts, labour and abandonment, whether a lasting exemption is against
+anyone, whether consequences grade an aggression), it says so, and the choice is a convention. Every result is tied to its premises in a ledger, so a critic knows
 exactly where to aim.
 
 ## Reproducibility
