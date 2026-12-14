@@ -261,6 +261,7 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
 
 The metaethical critique is right that argumentation ethics establishes no obligation to argue, and wrong
 that this leaves coercion untouched:
+
 - AE tests norms, and every norm permitting unprovoked coercion fails the test, whoever asserts it.
 - The silent coercer's act counts as aggression because of its victim's presupposition, which counts even
   when force prevented the victim from arguing.
