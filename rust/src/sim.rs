@@ -357,6 +357,9 @@ fn verdict(o: &Outcome) -> String {
 fn frame(ctx: &Ctx, s: &State, ore: &Ore, rnd: usize, h: usize, header: &str, tally: &str, log: &[String]) -> String {
     let mut out = String::new();
     writeln!(out, "{BOLD}ASTEROID ETHICS{OFF}  {header}  shift {rnd}/{h}").unwrap();
+    for l in card_lines(&ctx.p, 100) {
+        writeln!(out, "{l}").unwrap();
+    }
     let rock = asteroid(h - rnd, h);
     let units: Vec<Unit> = ctx.fs_list().chain(ctx.ds_list().map(|(_, u)| u)).collect();
     for (y, line) in rock.iter().enumerate() {
@@ -599,9 +602,12 @@ fn hunt(ctx: &Ctx, h: usize, pick: Pick, want: &str, from: u64, tries: u64, max:
 }
 
 /// A narrow frame for one half of a split screen, as lines of at most `w` visible characters.
-fn pane(ctx: &Ctx, sn: &Snap, h: usize, title: &str, log: &[String], w: usize) -> Vec<String> {
+#[allow(clippy::too_many_arguments)]
+fn pane(ctx: &Ctx, sn: &Snap, h: usize, title: &str, log: &[String], w: usize, card_rows: usize) -> Vec<String> {
     let s = &sn.s;
     let mut out = vec![fit(&format!("{BOLD}{title}{OFF}  shift {}/{h}", sn.rnd), w)];
+    let c = card_lines(&ctx.p, w - 7);
+    out.extend((0..card_rows).map(|i| fit(c.get(i).map_or("", |l| l.as_str()), w)));
     let rock = asteroid(h - sn.rnd, h);
     let units: Vec<Unit> = ctx.fs_list().chain(ctx.ds_list().map(|(_, u)| u)).collect();
     for (y, line) in rock.iter().enumerate() {
@@ -652,11 +658,12 @@ fn fit(line: &str, w: usize) -> String {
 fn split(ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: Pick, vs: &str, speed: u64, plain: bool) -> String {
     let (a, b) = (play(ctx, h, seed, pick), play(ctx2, h, seed, pick));
     let w = 74;
+    let rows = card_lines(&ctx.p, w - 7).len().max(card_lines(&ctx2.p, w - 7).len());
     let n = a.snaps.len().max(b.snaps.len());
     for i in 0..n {
         let (sa, sb) = (&a.snaps[i.min(a.snaps.len() - 1)], &b.snaps[i.min(b.snaps.len() - 1)]);
-        let left = pane(ctx, sa, h, "these rules", &a.log[..sa.log_len], w);
-        let right = pane(ctx2, sb, h, &format!("with {vs}"), &b.log[..sb.log_len], w);
+        let left = pane(ctx, sa, h, "these rules", &a.log[..sa.log_len], w, rows);
+        let right = pane(ctx2, sb, h, &format!("with {vs}"), &b.log[..sb.log_len], w, rows);
         let mut f = format!("{BOLD}ASTEROID ETHICS{OFF}  seed {seed}  {} miners, {} rogue{}\n", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
         for k in 0..left.len().max(right.len()) {
             let l = left.get(k).cloned().unwrap_or_else(|| " ".repeat(w));
@@ -679,6 +686,78 @@ fn split(ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: Pick, vs: &str, speed
     } else {
         out
     }
+}
+
+/// The rules in force, in plain words, for the header.
+fn card(p: &Params) -> Vec<String> {
+    use crate::params::{Defence, Disguise, Preempt, Record, Rule};
+    let mut v: Vec<String> = vec![];
+    v.push(match p.preempt {
+        Preempt::Off => "force only on proof",
+        Preempt::First => "everyone strikes first in shift 1",
+        Preempt::Always => "everyone strikes first, every shift",
+        Preempt::Armed => "anyone seen arming is struck at once",
+    }
+    .into());
+    if p.prepared && p.preempt != Preempt::Armed {
+        v.push("anyone arming is asked to stand down first".into());
+    }
+    if p.rules.has(Rule::K7) {
+        v.push(
+            match p.defence {
+                Defence::All => "all with proof stop an aggressor",
+                Defence::Choice => "each decides whether to defend",
+                Defence::Hired => "only hired guards defend",
+            }
+            .into(),
+        );
+    } else {
+        v.push("nobody defends".into());
+    }
+    v.push(
+        match p.record {
+            Record::Possession => "every theft is seen by all",
+            Record::Violent => "thefts are seen only by their victims",
+            Record::Private => "every act is seen only by its victim",
+        }
+        .into(),
+    );
+    if p.delay {
+        v.push("the court sits every other shift".into());
+    }
+    if p.strength > 0 {
+        v.push(format!("rogues start at strength {} and grow by stealing", p.strength));
+    }
+    if p.punish {
+        v.push("victims take back double".into());
+    }
+    match p.disguise {
+        Disguise::Off => {}
+        Disguise::Speech => v.push("a harmful patch is just talk".into()),
+        Disguise::Author => v.push("a harmful patch is its author's act".into()),
+    }
+    if !p.rules.has(Rule::K2) {
+        v.push("harmful updates are accepted".into());
+    }
+    if p.slips > 0 {
+        v.push(format!("up to {} radiation faults", p.slips));
+    }
+    v
+}
+
+/// The card as lines of at most `w` characters, joined by " · ".
+fn card_lines(p: &Params, w: usize) -> Vec<String> {
+    let mut lines: Vec<String> = vec![];
+    for item in card(p) {
+        match lines.last_mut() {
+            Some(l) if l.chars().count() + 3 + item.chars().count() <= w => {
+                l.push_str(" · ");
+                l.push_str(&item);
+            }
+            _ => lines.push(item),
+        }
+    }
+    lines.into_iter().enumerate().map(|(i, l)| format!("{DIM}{}{OFF}{l}", if i == 0 { "rules: " } else { "       " })).collect()
 }
 
 fn pct(n: u128, total: u128) -> String {
