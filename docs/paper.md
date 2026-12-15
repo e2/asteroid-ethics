@@ -163,7 +163,9 @@ too, and nothing selects between it and defence (`lasting_not_unique`). Rothbard
 and punishment fail under both (`ae justify force`). A threat may be answered with a threat, never
 a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
 whatever it could do (`capability_refuted`). Prudence agrees: in the engine, a society whose units strike
-first under uncertainty fails in every scenario (kernel.md §9.3). With two goods, restitution in kind is required, and seizing an
+first under uncertainty fails in every scenario (kernel.md §9.3). A wall that threatens no one is never
+an aggression. A counter-threat kept up after the threat ends is one under R7, so an armed peace that never
+stands down is just only under the lasting exemption (`ae justify force`, deterrence). With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
 Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
@@ -214,7 +216,9 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   choice the test doesn't force.
 - **Imposed gifts.** Whether a gift needs its receiver's acceptance is a convention. Acceptance protects
   the giver, which may recall the good, not the receiver, which under delivery simply drops an unwanted
-  good. The receiver's consent would matter for a good that costs its holder, which the model lacks.
+  good. For a burden, a good that costs its holder, the receiver's consent is required if an act that
+  leaves another's body unable to argue uses that body (R14). Then an imposed burden may be returned to its
+  imposer. Whether a holder answers for a hazard it didn't contain is a convention (`ae justify burdens`).
 - **Forced sale.** A taking paid for is refuted, whatever the price: under R5 a holder lets a good go only
   by dropping or delivering it. Its reading passes only by counting being paid as letting go, which gives
   up R5, as title by declaration does. So a price for non-users instead of a veto (Steiner's equal shares,
