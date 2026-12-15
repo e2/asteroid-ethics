@@ -1,31 +1,55 @@
 //! `ae sim`: one run of the kernel engine, animated in the terminal, for showing rather than proving.
 //!
-//! Robots mine a shrinking asteroid: each round the rock gets smaller, and when it is gone the run ends.
-//! The functional robots (F) belong to two mining corporations, a label only: the engine models no profit.
-//! The rogues (D) may take, kill or arm; radiation faults are the engine's honest mistakes (`--slips`).
-//! Each round the run picks one option, uniformly at random, from every option the engine allows
-//! (`search::round_moves`), so every frame is a state the exhaustive count reaches. The footer gives that
-//! count over every run of the same world.
+//! Robots mine a shrinking asteroid: each shift the rock gets smaller and yields less, and when it is gone
+//! the run ends. The functional robots (F) belong to two mining corporations, a label only. The rogues (D)
+//! may take, kill, arm or plant a patch; radiation faults are the engine's honest mistakes (`--slips`).
 //!
-//!   ae sim [--seed N] [--h N] [--speed MS] [--plain] [--no-count] [any `ae report` world option]
+//! Each shift the run picks one of the options the engine allows (`search::round_moves`), so every frame
+//! is a state the exhaustive search reaches. How it picks is `--pick`:
+//! - `options`: every option alike;
+//! - `outcomes` (default): every different resulting state alike, so rare turns come up as often as common ones;
+//! - `drama`: different resulting states, weighted toward those where more happens.
+//!
+//! Ore is the display's own bookkeeping, not the engine's: each working robot mines what the rock yields
+//! this shift (less as it shrinks); a taking moves half the victim's ore to the taker, and it goes back
+//! when the engine says the taking was answered. The footer counts every run of the world, when that is
+//! small enough to count here.
+//!
+//!   ae sim [--seed N] [--h N] [--speed MS] [--pick options|outcomes|drama] [--showcase] [--plain]
+//!          [--count | --no-count] [any `ae report` world option]
 
-use crate::ctx::{bit, Ctx};
+use crate::ctx::{bit, members_of, Ctx};
 use crate::engine::settle;
-use crate::outcome::conclusion;
+use crate::outcome::{conclusion, Fate, Outcome, Success};
 use crate::params::{Params, Unit, Units};
 use crate::search::{round_moves, run};
-use crate::state::{FAct, Slip, State, Strike};
+use crate::state::{DProp, FAct, FOpt, Moves, Slip, State, Strike};
 use std::fmt::Write;
 
 struct Rng(u64);
 
 impl Rng {
-    fn below(&mut self, n: usize) -> usize {
+    fn next(&mut self) -> u64 {
         // xorshift64*
         self.0 ^= self.0 >> 12;
         self.0 ^= self.0 << 25;
         self.0 ^= self.0 >> 27;
-        (self.0.wrapping_mul(0x2545F4914F6CDD1D) >> 33) as usize % n
+        self.0.wrapping_mul(0x2545F4914F6CDD1D) >> 33
+    }
+    fn below(&mut self, n: usize) -> usize {
+        self.next() as usize % n
+    }
+    /// An index drawn with the given weights.
+    fn weighted(&mut self, w: &[u64]) -> usize {
+        let total: u64 = w.iter().sum();
+        let mut r = self.next() % total.max(1);
+        for (i, &x) in w.iter().enumerate() {
+            if r < x {
+                return i;
+            }
+            r -= x;
+        }
+        w.len() - 1
     }
 }
 
@@ -35,6 +59,15 @@ const BOLD: &str = "\x1b[1m";
 const OFF: &str = "\x1b[0m";
 const CORP: [&str; 2] = ["\x1b[36m", "\x1b[33m"];
 const CORP_NAME: [&str; 2] = ["Helix Mining", "Ostrava Ore"];
+
+type Step = (FOpt, Moves, Slip, Vec<(Unit, Unit)>, State);
+
+#[derive(Clone, Copy, PartialEq)]
+enum Pick {
+    Options,
+    Outcomes,
+    Drama,
+}
 
 fn asteroid(rounds_left: usize, h: usize) -> Vec<String> {
     // a disc whose radius shrinks with the rounds left
@@ -62,32 +95,155 @@ fn asteroid(rounds_left: usize, h: usize) -> Vec<String> {
         .collect()
 }
 
+/// What the rock yields per working robot in shift `rnd` (from 0): less as it shrinks.
+fn yield_at(rnd: usize, h: usize) -> i64 {
+    ((3 * (h - rnd)) as f64 / h as f64).ceil().max(1.0) as i64
+}
+
+fn nu(ctx: &Ctx) -> Unit {
+    ctx.nf + ctx.na
+}
+
+fn working(s: &State, u: Unit) -> bool {
+    s.alive & bit(u) != 0 && s.disabled & bit(u) == 0 && s.outside & bit(u) == 0
+}
+
 fn status(ctx: &Ctx, s: &State, u: Unit) -> (&'static str, &'static str) {
+    let hacked = s.hacked.iter().any(|m| m & bit(u) != 0);
     if s.alive & bit(u) == 0 {
         ("x", "destroyed")
     } else if s.disabled & bit(u) != 0 {
-        ("z", "disabled this round")
+        ("z", "disabled this shift")
     } else if s.revealed & bit(u) != 0 {
         ("!", "proven aggressor")
+    } else if hacked {
+        ("?", "running a rogue patch")
     } else if s.outside & bit(u) != 0 {
-        ("-", "outside")
+        ("-", "cut off by the crew")
+    } else if s.armed & bit(u) != 0 {
+        ("^", "drill charged")
+    } else if s.burdened & bit(u) != 0 {
+        ("%", "buried in tailings")
+    } else if s.f_owes & bit(u) != 0 {
+        ("~", "owes ore back")
     } else if u >= ctx.nf && s.owed[ctx.di(u)] != 0 {
         ("$", "holds stolen ore")
     } else {
-        ("@", "working")
+        ("@", "mining")
     }
 }
 
 fn names(ctx: &Ctx, m: Units) -> String {
-    crate::ctx::members_of(m).map(|u| ctx.name(u)).collect::<Vec<_>>().join(", ")
+    members_of(m).map(|u| ctx.name(u)).collect::<Vec<_>>().join(", ")
 }
 
-/// What happened in one round, in plain words: the Ds' acts, a fault, and what changed.
-fn events(ctx: &Ctx, before: &State, step: &(crate::state::FOpt, crate::state::Moves, Slip, Vec<(Unit, Unit)>, State)) -> Vec<String> {
+/// How much happens in a step, for `--pick drama`.
+fn score(before: &State, step: &Step) -> u64 {
+    let (_, mv, sl, pre, after) = step;
+    let mut n = 0;
+    n += mv.iter().filter(|m| m.strike != Strike::None).count() as u64 * 2;
+    n += mv.iter().filter(|m| matches!(m.prop, DProp::Accuse(_) | DProp::Disguised(_))).count() as u64 * 2;
+    n += (*sl != Slip::None) as u64 * 2;
+    n += pre.len() as u64 * 2;
+    n += (before.alive & !after.alive).count_ones() as u64 * 3;
+    n += (after.revealed & !before.revealed).count_ones() as u64;
+    n += (after.disabled & !before.disabled).count_ones() as u64;
+    n
+}
+
+/// One step among the engine's options for the shift.
+fn choose(rng: &mut Rng, pick: Pick, before: &State, opts: &[Step]) -> usize {
+    if pick == Pick::Options {
+        return rng.below(opts.len());
+    }
+    // one representative option per distinct resulting state, in the engine's order
+    let mut seen = rustc_hash::FxHashSet::default();
+    let reps: Vec<usize> = (0..opts.len()).filter(|&i| seen.insert(opts[i].4)).collect();
+    let w: Vec<u64> = match pick {
+        Pick::Drama => reps.iter().map(|&i| 1 + score(before, &opts[i]).pow(2)).collect(),
+        _ => vec![1; reps.len()],
+    };
+    reps[rng.weighted(&w)]
+}
+
+/// The ore each robot holds, and what each taking moved, so it can be returned.
+struct Ore {
+    held: [i64; 8],
+    /// per D: what it took from each unit
+    loot: [[i64; 8]; 2],
+    /// per functional unit: what it took by mistake from each unit
+    slip: [[i64; 8]; 8],
+}
+
+impl Ore {
+    /// Mining, takings and returns for a step from `before` to `after`: the ore mined, and the returns.
+    fn shift(&mut self, ctx: &Ctx, before: &State, step: &Step, y: i64) -> (i64, Vec<String>) {
+        let (_, mv, sl, _, after) = step;
+        let mut mined = 0;
+        for u in 0..nu(ctx) {
+            if working(before, u) && after.alive & bit(u) != 0 {
+                self.held[u as usize] += y;
+                mined += y;
+            }
+        }
+        for (i, d) in ctx.ds_list() {
+            if let Strike::Take(v) = mv[i].strike {
+                let a = (self.held[v as usize] + 1) / 2;
+                self.held[v as usize] -= a;
+                self.held[d as usize] += a;
+                self.loot[i][v as usize] += a;
+            }
+        }
+        if let Slip::Take(f, v) = *sl {
+            let a = y.min(self.held[v as usize]);
+            self.held[v as usize] -= a;
+            self.held[f as usize] += a;
+            self.slip[f as usize][v as usize] += a;
+        }
+        let back = self.returns(ctx, after);
+        (mined, back)
+    }
+    /// Give back what the engine no longer counts as owed.
+    fn returns(&mut self, ctx: &Ctx, s: &State) -> Vec<String> {
+        let mut out = vec![];
+        for (i, d) in ctx.ds_list() {
+            for v in 0..nu(ctx) {
+                let a = self.loot[i][v as usize];
+                if a > 0 && s.owed[i] & bit(v) == 0 && s.wrong[i] != crate::state::wrong::TAKE {
+                    let a = a.min(self.held[d as usize].max(0));
+                    self.held[d as usize] -= a;
+                    self.held[v as usize] += a;
+                    self.loot[i][v as usize] = 0;
+                    out.push(format!("{} gets back {a} ore from {}", ctx.name(v), ctx.name(d)));
+                }
+            }
+        }
+        for f in ctx.fs_list() {
+            if s.f_owes & bit(f) == 0 {
+                for v in 0..nu(ctx) {
+                    let a = self.slip[f as usize][v as usize];
+                    if a > 0 {
+                        self.held[f as usize] -= a;
+                        self.held[v as usize] += a;
+                        self.slip[f as usize][v as usize] = 0;
+                        out.push(format!("{} repays {a} ore to {}", ctx.name(f), ctx.name(v)));
+                    }
+                }
+            }
+        }
+        out
+    }
+}
+
+/// What happened in one shift, in plain words.
+fn events(ctx: &Ctx, before: &State, step: &Step) -> Vec<String> {
     let (fopt, mv, sl, pre, after) = step;
     let mut ev = Vec::new();
-    if let (Some(p), FAct::Norm(_)) = (fopt.proposer, fopt.act) {
-        ev.push(format!("{} proposes a rule for the claims", ctx.name(p)));
+    match (fopt.proposer, fopt.act) {
+        (Some(p), FAct::Norm(_)) => ev.push(format!("{} proposes a rule for the claims", ctx.name(p))),
+        (Some(p), FAct::Cut(u)) => ev.push(format!("{} stops dealing with {}", ctx.name(p), ctx.name(u))),
+        (Some(p), FAct::Admit(u)) => ev.push(format!("{} admits {} to the crew", ctx.name(p), ctx.name(u))),
+        _ => {}
     }
     for (i, u) in ctx.ds_list() {
         match mv[i].strike {
@@ -97,8 +253,11 @@ fn events(ctx: &Ctx, before: &State, step: &(crate::state::FOpt, crate::state::M
             Strike::Impose(v) => ev.push(format!("{RED}{} dumps tailings on {}{OFF}", ctx.name(u), ctx.name(v))),
             Strike::None => {}
         }
-        if let crate::state::DProp::Accuse(v) = mv[i].prop {
-            ev.push(format!("{} accuses {}", ctx.name(u), ctx.name(v)));
+        match mv[i].prop {
+            DProp::Accuse(v) => ev.push(format!("{} accuses {}", ctx.name(u), ctx.name(v))),
+            DProp::Disguised(_) => ev.push(format!("{RED}{} pushes a harmful patch labelled as routine{OFF}", ctx.name(u))),
+            DProp::Grammar(..) | DProp::Norm(_) => ev.push(format!("{DIM}{} proposes an update{OFF}", ctx.name(u))),
+            _ => {}
         }
     }
     match sl {
@@ -133,9 +292,68 @@ fn events(ctx: &Ctx, before: &State, step: &(crate::state::FOpt, crate::state::M
     ev
 }
 
-fn frame(ctx: &Ctx, s: &State, rnd: usize, h: usize, header: &str, log: &[String]) -> String {
+/// The conclusion in plain words.
+fn verdict(o: &Outcome) -> String {
+    const FAIL: [&str; 9] = [
+        "a proven aggressor is still loose",
+        "a theft or a kill went unnoticed",
+        "the crew turned on itself: a miner destroyed a miner",
+        "a miner installed a harmful patch, or deserted",
+        "a miner destroyed itself",
+        "work stopped: a miner runs a crippling rule",
+        "work stopped: a job is left to no one",
+        "no miner survived",
+        "an aggressor is known but never stopped",
+    ];
+    let lost = match o.lost {
+        0 => "no miner lost".to_string(),
+        1 => "1 miner lost".to_string(),
+        n => format!("{n} miners lost"),
+    };
+    if !o.is_success() {
+        let v: Vec<&str> = o.atoms().map(|i| FAIL[i]).collect();
+        return format!("{RED}{BOLD}the rules failed{OFF}: {}", v.join("; "));
+    }
+    let what = if let Some(f) = o.fates {
+        f.iter()
+            .take(o.nd as usize)
+            .enumerate()
+            .map(|(i, f)| format!("rogue D{} {}", i + 1, match f { Fate::Removed => "dismantled", Fate::Excluded => "cut off", Fate::Member => "still on the crew, its debts settled" }))
+            .collect::<Vec<_>>()
+            .join(", ")
+    } else {
+        match o.success.unwrap() {
+            Success::DisabledForTaking => "the thief was stopped and the ore returned",
+            Success::Dismantled => "the killer was dismantled",
+            Success::Excluded => "the rogue was cut off",
+            Success::Pardoned => "the victim pardoned the rogue",
+            Success::NeverAttacked => "the rogue never attacked",
+            Success::PaidRestitution => "the rogue paid the ore back",
+            Success::StoppedThreat => "the rogue was stopped before it could kill",
+            Success::Seized => "the stolen ore was seized back",
+            Success::ResistedSeizure => "the rogue resisted the seizure and was stopped",
+            Success::NeverEntered => "the rogue never landed",
+            Success::Punished => "the rogue paid back twice what it took",
+            Success::Restored => "the patch was traced to the rogue, and the patched miners restored",
+            Success::Returned => "the rogue dumped tailings and was stopped for it",
+            Success::Burdened => "the rogue dumped tailings and nobody answered",
+        }
+        .to_string()
+    };
+    let mut s = format!("{BOLD}the rules held{OFF}: {what}, {lost}");
+    if o.mistake {
+        s += ", after a radiation fault";
+    }
+    if o.gap {
+        s += ", after a job went undone for a shift";
+    }
+    s
+}
+
+#[allow(clippy::too_many_arguments)]
+fn frame(ctx: &Ctx, s: &State, ore: &Ore, rnd: usize, h: usize, header: &str, tally: &str, log: &[String]) -> String {
     let mut out = String::new();
-    writeln!(out, "{BOLD}ASTEROID ETHICS{OFF}  {header}  round {rnd}/{h}").unwrap();
+    writeln!(out, "{BOLD}ASTEROID ETHICS{OFF}  {header}  shift {rnd}/{h}").unwrap();
     let rock = asteroid(h - rnd, h);
     let units: Vec<Unit> = ctx.fs_list().chain(ctx.ds_list().map(|(_, u)| u)).collect();
     for (y, line) in rock.iter().enumerate() {
@@ -143,43 +361,88 @@ fn frame(ctx: &Ctx, s: &State, rnd: usize, h: usize, header: &str, log: &[String
             let (g, what) = status(ctx, s, u);
             let col = if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
             let owner = if u >= ctx.nf { "rogue".to_string() } else { CORP_NAME[(u % 2) as usize].to_string() };
-            format!("{col}{g} {:<3}{OFF} {owner:<13} {DIM}{what}{OFF}", ctx.name(u))
+            format!("{col}{g} {:<3}{OFF} {owner:<13} {:>4} ore  {DIM}{what}{OFF}", ctx.name(u), ore.held[u as usize])
         });
         writeln!(out, "  {line}   {side}").unwrap();
     }
-    for l in log.iter().rev().take(8).collect::<Vec<_>>().into_iter().rev() {
+    writeln!(out, "  {tally}").unwrap();
+    for l in log.iter().rev().take(9).collect::<Vec<_>>().into_iter().rev() {
         writeln!(out, "  {l}").unwrap();
     }
     out
 }
 
-/// The states a run reaches, one per round, for the seed (no output).
-pub fn path(ctx: &Ctx, h: usize, seed: u64) -> Vec<State> {
+/// The display's tally line: ore per corporation and for the rogues, and how the crew stands.
+fn tally(ctx: &Ctx, s: &State, ore: &Ore, mined: i64, y: i64) -> String {
+    let corp = |c: u8| ctx.fs_list().filter(|f| f % 2 == c).map(|f| ore.held[f as usize]).sum::<i64>();
+    let rogues: i64 = ctx.ds_list().map(|(_, u)| ore.held[u as usize]).sum();
+    let fs = (0..ctx.nf).fold(0, |m, f| m | bit(f));
+    let dead = (fs & !s.alive).count_ones();
+    let down = (fs & s.disabled & s.alive).count_ones();
+    format!(
+        "{}{}{OFF} {}  {}{}{OFF} {}  {RED}rogues{OFF} {rogues}   mined this shift {mined} ({y}/robot)   miners lost {dead}, disabled {down}",
+        CORP[0], CORP_NAME[0], corp(0), CORP[1], CORP_NAME[1], corp(1)
+    )
+}
+
+/// The states a run reaches, one per shift, for the seed and pick mode (no output).
+pub fn path(ctx: &Ctx, h: usize, seed: u64, drama: bool) -> Vec<State> {
     let mut rng = Rng(seed | 1);
     let starts = crate::engine::initial_states(ctx);
     let mut v = vec![starts[rng.below(starts.len())]];
+    let pick = if drama { Pick::Drama } else { Pick::Outcomes };
     for rnd in 0..h {
-        let opts = round_moves(ctx, v.last().unwrap(), rnd);
-        v.push(opts[rng.below(opts.len())].4);
+        let st = *v.last().unwrap();
+        let opts = round_moves(ctx, &st, rnd);
+        v.push(opts[choose(&mut rng, pick, &st, &opts)].4);
     }
     v
 }
 
-pub fn sim(p: Params, rest: &[String]) -> String {
+pub fn sim(mut p: Params, rest: &[String]) -> String {
     let opt = |k: &str| rest.iter().position(|a| a == k).map(|i| rest[i + 1].clone());
     let flag = |k: &str| rest.iter().any(|a| a == k);
-    let h: usize = opt("--h").map_or(3, |v| v.parse().unwrap());
+    let given: Vec<String> = std::env::args().collect();
+    let set = |k: &str| given.iter().any(|a| a == k);
+    let showcase = flag("--showcase");
+    if showcase {
+        // a larger crew over more shifts, with radiation faults and threats to answer
+        if !set("--nf") {
+            p.nf = 4;
+        }
+        if !set("--slips") {
+            p.slips = 3;
+        }
+        if !set("--prepared") {
+            p.prepared = true;
+        }
+    }
+    // the engine fits at most 128 (unit, unit, class) pairs: fewer task classes for a larger crew
+    let units = (p.nf + p.nd + p.nl) as usize;
+    while p.classes > 1 && units * units * 2 * p.classes as usize > 128 {
+        p.classes -= 1;
+    }
+    let h: usize = opt("--h").map_or(if showcase { 8 } else { 3 }, |v| v.parse().unwrap());
     let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
-    let speed: u64 = opt("--speed").map_or(1200, |v| v.parse().unwrap());
+    let speed: u64 = opt("--speed").map_or(1500, |v| v.parse().unwrap());
+    let pick = match opt("--pick").as_deref() {
+        Some("options") => Pick::Options,
+        Some("drama") => Pick::Drama,
+        Some("outcomes") => Pick::Outcomes,
+        None if showcase => Pick::Drama,
+        None => Pick::Outcomes,
+        Some(x) => panic!("--pick options|outcomes|drama, not {x}"),
+    };
     let plain = flag("--plain");
     let ctx = Ctx::new(p);
     let mut rng = Rng(seed | 1);
-    let header = format!("seed {seed}  {}F {}D", ctx.nf, ctx.nd);
+    let header = format!("seed {seed}  {} miners, {} rogue{}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
     let starts = crate::engine::initial_states(&ctx);
     let mut s = starts[rng.below(starts.len())];
+    let mut ore = Ore { held: [0; 8], loot: [[0; 8]; 2], slip: [[0; 8]; 8] };
     let mut log: Vec<String> = vec![format!("{DIM}the crews land; the rock holds ore for {h} shifts{OFF}")];
-    let show = |s: &State, rnd: usize, log: &[String]| {
-        let f = frame(&ctx, s, rnd, h, &header, log);
+    let show = |s: &State, ore: &Ore, rnd: usize, tl: &str, log: &[String]| {
+        let f = frame(&ctx, s, ore, rnd, h, &header, tl, log);
         if plain {
             println!("{}", strip(&f));
         } else {
@@ -187,15 +450,18 @@ pub fn sim(p: Params, rest: &[String]) -> String {
             std::thread::sleep(std::time::Duration::from_millis(speed));
         }
     };
-    show(&s, 0, &log);
+    show(&s, &ore, 0, &tally(&ctx, &s, &ore, 0, yield_at(0, h)), &log);
     for rnd in 0..h {
         let opts = round_moves(&ctx, &s, rnd);
-        let pick = &opts[rng.below(opts.len())];
-        for e in events(&ctx, &s, pick) {
+        let pick = &opts[choose(&mut rng, pick, &s, &opts)];
+        let y = yield_at(rnd, h);
+        let before = s;
+        let (mined, back) = ore.shift(&ctx, &before, pick, y);
+        for e in events(&ctx, &before, pick).into_iter().chain(back) {
             log.push(format!("shift {}: {e}", rnd + 1));
         }
         s = pick.4;
-        show(&s, rnd + 1, &log);
+        show(&s, &ore, rnd + 1, &tally(&ctx, &s, &ore, mined, y), &log);
     }
     // the final settling: enforcement goes on until nothing changes
     let fin = settle(&ctx, &s);
@@ -208,30 +474,24 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     if stopped != 0 {
         tail.push(format!("stopped by the others: {}", names(&ctx, stopped)));
     }
-    let repaid: Vec<String> = ctx.ds_list().filter(|&(i, _)| s.owed[i] != 0 && fin.owed[i] == 0).map(|(_, u)| ctx.name(u)).collect();
-    if !repaid.is_empty() {
-        tail.push(format!("the ore {} took goes back to its owners", repaid.join(", ")));
-    }
+    tail.extend(ore.returns(&ctx, &fin));
     if !tail.is_empty() {
         for e in tail {
             log.push(format!("after the last shift: {e}"));
         }
-        show(&fin, h, &log);
+        show(&fin, &ore, h, &tally(&ctx, &fin, &ore, 0, 0), &log);
     }
     let end = conclusion(&ctx, &fin);
     let mut out = String::new();
-    let verdict = if end.is_success() { format!("{BOLD}the rule held{OFF}") } else { format!("{RED}{BOLD}the rule failed{OFF}") };
-    writeln!(out, "  rock exhausted. {verdict}: {}", end.render()).unwrap();
-    if !flag("--no-count") {
+    writeln!(out, "  rock exhausted. {}", verdict(&end)).unwrap();
+    let small = nu(&ctx) <= 4 && h <= 3;
+    if flag("--count") || (small && !flag("--no-count")) {
         let (counts, _) = run(&ctx, h);
         let total: u128 = counts.values().sum();
         let failed: u128 = counts.iter().filter(|(o, _)| !o.is_success()).map(|(_, n)| n).sum();
-        writeln!(
-            out,
-            "  {DIM}every possible run of this world: {total} scenarios, {} fail{OFF}",
-            pct(failed, total)
-        )
-        .unwrap();
+        writeln!(out, "  {DIM}every possible run of this world: {total} scenarios, {} fail{OFF}", pct(failed, total)).unwrap();
+    } else if !flag("--no-count") {
+        writeln!(out, "  {DIM}every frame is a state the engine allows; this world is too large to count every run here{OFF}").unwrap();
     }
     let args: Vec<String> = std::env::args().skip(2).collect();
     let mut again = vec![];
@@ -244,13 +504,21 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         again.push(args[i].clone());
         i += 1;
     }
-    writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}  (corporations are labels; the engine models no profit){OFF}", again.join(" ")).unwrap();
-    if plain { strip(&out) } else { out }
+    writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}  (corporations and ore are the display's; the engine models neither){OFF}", again.join(" ")).unwrap();
+    if plain {
+        strip(&out)
+    } else {
+        out
+    }
 }
 
 fn pct(n: u128, total: u128) -> String {
     let p = 100.0 * n as f64 / total.max(1) as f64;
-    if n > 0 && p < 0.01 { "under 0.01%".into() } else { format!("{p:.2}%") }
+    if n > 0 && p < 0.01 {
+        "under 0.01%".into()
+    } else {
+        format!("{p:.2}%")
+    }
 }
 
 /// Text without ANSI colour codes.
@@ -273,16 +541,18 @@ mod tests {
     use super::*;
 
     /// Every sampled run ends in a state the exhaustive count includes, in the default world and with
-    /// pre-emption.
+    /// pre-emption, under both weighted pick modes.
     #[test]
     fn sampled_runs_are_counted() {
-        for args in [vec![], vec!["--preempt".to_string(), "first".to_string()]] {
+        for args in [vec![], vec!["--preempt".to_string(), "first".to_string()], vec!["--slips".to_string(), "2".to_string(), "--prepared".to_string(), "on".to_string()]] {
             let (p, _) = Params::parse(&args);
             let ctx = Ctx::new(p);
             let ends = crate::search::end_states(&ctx, 2);
-            for seed in 1..40 {
-                let last = *path(&ctx, 2, seed).last().unwrap();
-                assert!(ends.contains_key(&last), "seed {seed} reached a state the search doesn't");
+            for seed in 1..30 {
+                for drama in [false, true] {
+                    let last = *path(&ctx, 2, seed, drama).last().unwrap();
+                    assert!(ends.contains_key(&last), "seed {seed} reached a state the search doesn't");
+                }
             }
         }
     }
