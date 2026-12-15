@@ -638,7 +638,9 @@ pub fn deterrence() -> String {
     out += "  a cost can't make a reading inconsistent: R7' permits an armed peace, it doesn't require one, and either\n";
     out += "  side may stand down. Read as a bound over time, proportion refutes a standing response to one act, and\n";
     out += "  leaves R7 and estoppel used once. So the cost of deterrence selects against an armed peace kept up for one\n";
-    out += "  past act, not against estoppel\n";
+    out += "  past act, not against estoppel. Proportion over time is a reading the test doesn't force (R7' passes it\n";
+    out += "  as a degree); given it, with enforceability, defence alone is left and estoppel used once is defence\n";
+    out += "  deferred (Lean sum_unique, estoppel_fails_sum)\n";
     out
 }
 

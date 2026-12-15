@@ -2613,7 +2613,55 @@ theorem lasting_not_unique :
 theorem punishment_fails_lasting : ¬ PassesLasting (fun ks => if ks.any (· > 0) then 2 else 0) := by
   intro h; have := h [1]; simp [estoppel] at this
 
+/-! ### Proportion over time (`ae justify force`, deterrence's cost; premises.md #39)
+
+A further reading of the exemption: an aggressor can't object to force up to what it used, *summed over
+time*. `total g ks` is the force `g` permits over a whole history (every prefix, newest first), and
+`PassesSum` bounds it by the history's summed aggression. With enforceability this selects proportionate
+defence uniquely, as the exemption while it acts does (`now_unique`): a standing licence (estoppel as a
+permission that never runs out) fails it. -/
+
+def total (g : List Nat → Nat) : List Nat → Nat
+  | [] => g []
+  | k :: ks => g (k :: ks) + total g ks
+
+def PassesSum (g : List Nat → Nat) : Prop := ∀ ks, total g ks ≤ ks.sum
+
+theorem total_ge (g : List Nat → Nat) (he : Enforces g) : ∀ ks, ks.sum ≤ total g ks
+  | [] => by simp [total]
+  | k :: ks => by
+    have h1 := he (k :: ks)
+    have h2 := total_ge g he ks
+    simp only [defence] at h1
+    simp only [total, List.sum_cons]
+    omega
+
+theorem sum_unique (g : List Nat → Nat) : PassesSum g ∧ Enforces g ↔ g = defence := by
+  constructor
+  · rintro ⟨p, e⟩
+    funext ks
+    cases ks with
+    | nil => have := p []; simp only [total, List.sum_nil] at this; simp only [defence]; omega
+    | cons k ks =>
+      have h1 := p (k :: ks)
+      have h2 := total_ge g e ks
+      have h3 := e (k :: ks)
+      simp only [total, List.sum_cons, defence] at h1 h3 ⊢
+      omega
+  · rintro rfl
+    refine ⟨?_, fun _ => Nat.le_refl _⟩
+    intro ks
+    induction ks with
+    | nil => simp [total, defence]
+    | cons k ks ih => simp only [total, defence, List.sum_cons]; omega
+
+/-- A robot restrained once, then stopped (`[0, 1]`, newest first): a standing licence permits restraint in
+both rounds, two degree-rounds for one. -/
+theorem estoppel_fails_sum : ¬ PassesSum estoppel := by
+  intro h; have := h [0, 1]; simp [total, estoppel] at this
+
 end Estoppel
+
 
 /-- With a wider exemption (an aggressor can't object to one degree more), the readings are not unique. -/
 theorem wider_not_unique :

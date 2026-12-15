@@ -158,8 +158,8 @@ Done:
 4. **An asteroid sandbox:** a visual, playable society of robots under the kernel, where people can try
    scenarios and submit the edge cases they find as golden files.
 5. **Deterrence, its cost** (Baginski 2026, B9): settled within its reach (#39). Cost selects no reading.
-   Proportion over time refutes a standing licence and leaves estoppel used once. Whether proportion over
-   time is itself forced by the test is open.
+   Proportion over time refutes a standing licence and leaves estoppel used once. It isn't forced by the
+   test: it is a reading, and given it with enforceability, defence is unique (`sum_unique`).
 6. **Authority's roles** (kernel.md §11): an arbiter and Nozick's agency are measured (#41). Next: Kant's
    and Locke's arguments as rules, and an arbiter in the engine itself.
 7. **Gewirth** (justification.md §8): read Gewirth (1978) and Beyleveld (1991), check §8 against them,

@@ -556,6 +556,14 @@ doesn't: after `[-r r- r-]` B is met with two rounds of restraint for one. So pr
 refutes an armed peace kept up for one past act, and leaves estoppel standing. Kinsella's estoppel is a
 single response, not a standing licence.
 
+Proportion over time is not forced by the test: the lasting exemption passes it, and proportion over time is
+a stricter reading of what the aggressor can't object to (the force it used, as a quantity, not a degree).
+Given it, enforceability selects proportionate defence alone, at every length (Lean `sum_unique`:
+a rule permitting at least defence in every round, and in total no more than the aggression, *is*
+defence). A standing licence fails it (`estoppel_fails_sum`). Estoppel used once survives only as defence
+deferred: the same permission, taken later instead of now. So under this reading the duration question is
+settled for R7, and what remains of R7′ is when the response is taken, a convention.
+
 For drones, two
 internal premises, since every autonomous robot was once a drone:
 - *possible*: a standard under which no robot could be made autonomous can't be proposed by any robot made autonomous under it,
