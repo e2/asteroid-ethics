@@ -159,10 +159,8 @@ Done:
    scenarios and submit the edge cases they find as golden files.
 5. **Deterrence, its cost** (Baginski 2026, B9): which acts of deterrence are aggressions is settled (#39);
    what an armed peace costs, and whether that cost selects R7 over R7′, is not modelled.
-6. **Authority's roles** (kernel.md §11): read Locke, Kant and Nozick on the state and encode each argument
-   as a rule. First, Nozick's agency, which forbids enforcement by procedures less reliable than its own:
-   under each W3 coverage variant, does the prohibition pass the test, or is it an aggression against
-   independents whose proof is as good?
+6. **Authority's roles** (kernel.md §11): an arbiter and Nozick's agency are measured (#41). Next: Kant's
+   and Locke's arguments as rules, and an arbiter in the engine itself.
 7. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
    is required under the instrument reading (R14), and negligence is a convention (C12). Next: bring burdens
    to the engine, and grade a spread by its consequence (C11). The original design:

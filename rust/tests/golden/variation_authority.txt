@@ -1,0 +1,35 @@
+authority: 2 functional units + D, h=3, burden of proof: share of D's strategies that end in each failure
+  observe  who judges                            failing   cascade no F left   D free
+  all      unit: one testimony                     0.00%     0.00%     0.00%    0.00%
+  all      unit: two testimonies                   0.00%     0.00%     0.00%    0.00%
+  all      unit: own sight                         0.00%     0.00%     0.00%    0.00%
+  all      arbiter, no sight: two testimonies      3.26%     0.00%     2.67%    3.26%
+  all      arbiter that sees every act             0.00%     0.00%     0.00%    0.00%
+  violent  unit: one testimony                     5.19%     3.00%     2.12%    2.34%
+  violent  unit: two testimonies                   1.16%     0.00%     0.00%    1.16%
+  violent  unit: own sight                         1.16%     0.00%     0.00%    1.16%
+  violent  arbiter, no sight: two testimonies      7.59%     0.00%     4.56%    7.59%
+  violent  arbiter that sees every act             0.00%     0.00%     0.00%    0.00%
+  private  unit: one testimony                    22.02%    11.69%    10.02%   10.87%
+  private  unit: two testimonies                   9.27%     0.00%     6.52%    9.27%
+  private  unit: own sight                        59.14%     0.00%    46.59%   59.14%
+  private  arbiter, no sight: two testimonies     14.98%     0.00%     9.78%   14.98%
+  private  arbiter that sees every act             0.00%     0.00%     0.00%    0.00%
+
+Nozick's dominant agency: it may forbid independents' procedures that are riskier for innocents than its own
+  all      never stop an innocent: unit: one testimony, unit: two testimonies, unit: own sight, arbiter, no sight: two testimonies
+           sometimes do: none
+  violent  never stop an innocent: unit: two testimonies, unit: own sight, arbiter, no sight: two testimonies
+           sometimes do: unit: one testimony
+  private  never stop an innocent: unit: two testimonies, unit: own sight, arbiter, no sight: two testimonies
+           sometimes do: unit: one testimony
+
+an arbiter with no sight of its own adds no evidence. With everything observed it does worse than each
+unit's own sight: a D that kills one of two units leaves one testimony, and the arbiter needs two. With only
+the victim seeing it does better than own sight, by pooling testimony, but no better than each unit counting
+two testimonies itself. An arbiter that sees every act is a complete record, and nothing fails with it. So
+an authority helps exactly as far as it is a better witness (§11: coverage).
+Nozick's prohibition has a ground only against procedures that stop innocent units, where E1 already
+forbids their force, so it needs no dominant agency: anyone may stop force used without proof, while it
+acts. Against procedures that never stop an innocent it forbids the proven defence of a victim: enforcing
+that ban is force against an independent that did nothing wrong, which E1 forbids

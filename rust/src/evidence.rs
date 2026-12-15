@@ -39,6 +39,12 @@ pub enum Proof {
     /// three testimonies from different units (enough when up to two units are D)
     Three,
     Own,
+    /// an arbiter chosen in advance, with no sight of its own: it rules that an event happened if two units
+    /// testify to it, and every unit acts on its ruling (no unit's own sight overrules it)
+    Arbiter,
+    /// an arbiter that observes every act (a complete record held by no party): it rules that an event
+    /// happened exactly when it did
+    Witness,
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Burden {
@@ -132,7 +138,7 @@ impl World {
 
     /// Does u have proof that ev happened? What it saw beats any testimony.
     fn proves(&self, u: u8, ev: u32, seen: &[u32], claims: &[u32]) -> bool {
-        if Self::saw(seen, ev, u) {
+        if Self::saw(seen, ev, u) && self.proof != Proof::Arbiter {
             return true;
         }
         let need = match self.proof {
@@ -140,6 +146,15 @@ impl World {
             Proof::Two => 2,
             Proof::Three => 3,
             Proof::Own => return false,
+            Proof::Arbiter => {
+                let lo = claims.partition_point(|&c| c < ev * 8);
+                let hi = claims.partition_point(|&c| c < ev * 8 + 8);
+                return claims[lo..hi].len() >= 2;
+            }
+            Proof::Witness => {
+                let lo = seen.partition_point(|&c| c < ev * 8);
+                return seen.get(lo).is_some_and(|&c| c / 8 == ev);
+            }
         };
         if self.refuted(u, ev, seen) {
             return false;
@@ -364,5 +379,51 @@ pub fn table(nf: u8, nd: u8, h: usize) -> String {
             }
         }
     }
+    out
+}
+
+/// Authority's roles in the evidence model (docs/kernel.md §11): an arbiter chosen in advance, with no sight
+/// of its own or with complete sight, against each unit's own proof; and Nozick's dominant agency, which
+/// forbids enforcement by procedures less reliable than its own. Burden of proof throughout.
+pub fn authority(nf: u8, h: usize) -> String {
+    let mut out = format!("authority: {nf} functional units + D, h={h}, burden of proof: share of D's strategies that end in each failure\n");
+    out += &format!("  {:8} {:36} {:>8}  {:>8} {:>9} {:>8}\n", "observe", "who judges", "failing", "cascade", "no F left", "D free");
+    let rules: [(&str, Proof); 6] = [
+        ("unit: one testimony", Proof::Trust),
+        ("unit: two testimonies", Proof::Two),
+        ("unit: own sight", Proof::Own),
+        ("arbiter, no sight: two testimonies", Proof::Arbiter),
+        ("arbiter that sees every act", Proof::Witness),
+        ("", Proof::Trust),
+    ];
+    let mut nozick = String::new();
+    for (on, o) in [("all", Observe::All), ("violent", Observe::Violent), ("private", Observe::Private)] {
+        let mut harmless = vec![];
+        let mut harmful = vec![];
+        for &(rn, p) in rules.iter().filter(|r| !r.0.is_empty()) {
+            let r = World::with_nd(nf, 1, o, p, Burden::Burden).run(h);
+            out += &format!("  {on:8} {rn:36} {:7.2}%  {:7.2}% {:8.2}% {:7.2}%\n", r[0], r[1], r[2], r[3]);
+            if p != Proof::Witness {
+                if r[1] > 0.0 { harmful.push(rn) } else { harmless.push(rn) }
+            }
+        }
+        nozick += &format!(
+            "  {on:8} never stop an innocent: {}\n  {:8} sometimes do: {}\n",
+            if harmless.is_empty() { "none".to_string() } else { harmless.join(", ") },
+            "",
+            if harmful.is_empty() { "none".to_string() } else { harmful.join(", ") }
+        );
+    }
+    out += "\nNozick's dominant agency: it may forbid independents' procedures that are riskier for innocents than its own\n";
+    out += &nozick;
+    out += "\nan arbiter with no sight of its own adds no evidence. With everything observed it does worse than each\n";
+    out += "unit's own sight: a D that kills one of two units leaves one testimony, and the arbiter needs two. With only\n";
+    out += "the victim seeing it does better than own sight, by pooling testimony, but no better than each unit counting\n";
+    out += "two testimonies itself. An arbiter that sees every act is a complete record, and nothing fails with it. So\n";
+    out += "an authority helps exactly as far as it is a better witness (§11: coverage).\n";
+    out += "Nozick's prohibition has a ground only against procedures that stop innocent units, where E1 already\n";
+    out += "forbids their force, so it needs no dominant agency: anyone may stop force used without proof, while it\n";
+    out += "acts. Against procedures that never stop an innocent it forbids the proven defence of a victim: enforcing\n";
+    out += "that ban is force against an independent that did nothing wrong, which E1 forbids\n";
     out
 }

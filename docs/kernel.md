@@ -734,7 +734,7 @@ assumes).
 | Law: settled, known rules (Locke's first inconvenience; Kant's unilateral will) | the derived norms (§10) and the conventions the parties choose; no unit wills them, since they are what any proposer presupposes | derived or chosen; no legislator |
 | Witness: a record of what happened | W3: integrity (no entry altered or forged, with W9) and coverage (which acts are recorded) | a fact of the world, not a norm |
 | Judge: settling disputes (Locke's second; Kant's "no judge in his own case") | proof from the record (E1, the burden on whoever uses force); between two robots without proof, the possessor keeps a contested good (#15) | derived, given the witness |
-| Arbiter chosen in advance | binds by agreement, makes no title (#20); not modelled in the engine (§10, open) | a convention |
+| Arbiter chosen in advance | binds by agreement, makes no title (#20). In the evidence model (`ae variation authority`): with no sight of its own it is worse than own sight when everything is observed, and no better than units counting testimony when nothing is; with complete sight it is a complete record | a convention; worth what it sees |
 | Enforcement (Locke's third; Kant's assurance) | defence by the members, proportionate (K7, #5); anyone may stop an aggression, one at a time (#36) | derived; who does it is prudence (§9.7, §9.8) |
 | Emergency powers ("stricter rules until the killer is found") | force needs proof (E1): no force against suspects. Prudence with one's own means stays open: cutting ties (ostracism, §5.4), admission, pledges, staged adoption | force: refuted; prudence: chosen |
 
@@ -761,6 +761,19 @@ acquisition is a unilateral will, but here first possession is what every counte
 others' "unreliable" procedures, has nothing to forbid while proof comes from a shared record that every
 party reads alike. The argument revives only with the coverage gap, where it is an argument about evidence,
 not about authority.
+
+`ae variation authority` (2 functional units and a D, 3 rounds, burden of proof) measures both claims.
+- *The arbiter.* One chosen in advance, with no sight of its own and ruling on two testimonies, fails in
+  3.26% of the D's strategies even with everything observed. A D that kills one of two units leaves a single
+  testimony, which each unit's own sight doesn't need. With only the victim seeing, it fails in 14.98%:
+  better than own sight (59.14%), worse than each unit counting two testimonies itself (9.27%). An arbiter
+  that sees every act fails in none, since it is the complete record.
+- *Nozick.* Of the procedures, only trusting one testimony ever stops an innocent unit, under partial
+  coverage. Against it a prohibition has a ground, but E1 already forbids its force, and anyone may stop that
+  force while it acts. Against the others a prohibition forbids the proven defence of a victim, and
+  enforcing it is force against an independent that did nothing wrong.
+
+An authority is worth exactly what it adds as a witness.
 
 For robots, then, the witness can be assumed as infrastructure (W3 integrity), and the model's scope stays
 inside argumentation ethics. Coverage is the one human-world "workaround" that technology doesn't remove.
