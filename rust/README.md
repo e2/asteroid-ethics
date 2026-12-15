@@ -46,7 +46,7 @@ cargo build --release
 ./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text
 ./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
-./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, authority, coverage, conventions, drones, fleets
+./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, conventions, drones, fleets
 ./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
 cargo test --release                                # justice properties (src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)

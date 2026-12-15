@@ -1,0 +1,20 @@
+deterrable D: 2 functional units + D, h=3, burden of proof. p: share of D's aggressing strategies
+that end with it free. A D that weighs gain G against an act cost c is deterred under the just response
+(restitution, no punishment) iff p < c/G. s: the punishment, in multiples of G, that would deter a D whose act
+costs nothing (p/(1-p)); it is refuted (#24), so it is shown only for comparison
+  missed proof                  p    s needed
+      0% two testimonies    0.00%       0.000
+      0% own sight          0.00%       0.000
+     10% two testimonies    0.48%       0.005
+     10% own sight          1.91%       0.019
+     20% two testimonies    1.04%       0.010
+     20% own sight          4.24%       0.044
+     50% two testimonies    3.22%       0.033
+     50% own sight         14.80%       0.174
+    100% two testimonies    9.28%       0.102
+    100% own sight         59.20%       1.451
+
+under the just response a D is deterred exactly when the chance it goes free is below what acting costs it,
+relative to the gain: certainty is the only lever. Severity would also deter, but every degree of it beyond
+return is punishment, which the test refutes. So the just order deters through certainty alone. That is what
+criminology finds works best (Nagin 2013), here for a different reason: severity is excluded, not weak

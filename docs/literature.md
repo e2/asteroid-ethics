@@ -245,7 +245,7 @@ On deterrence: NIJ, "Five Things About Deterrence" (2016), summarising Nagin (20
 Twenty-First Century" (in Tonry, ed., *Crime and Justice in America 1975–2025*), and Nagin, Cullen and
 Johnson (2009). Their findings: certainty of apprehension deters, severity hardly does; imprisonment is null
 or mildly criminogenic; a few offenders commit most crime and can't be identified in advance. Read in
-summary only. They bear on #24 (punishment refuted), #42 (coverage), kernel.md §9.3 (pre-emption fails),
+summary only. They bear on #24 (punishment refuted), #42 (coverage), #43 (a deterrable D), kernel.md §9.3 (pre-emption fails),
 and W5 (few aggressors).
 
 On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three inconveniences); Kant,

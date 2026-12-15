@@ -309,6 +309,13 @@ impl World {
 
     /// [failing, cascade, no F left, aggressor not stopped] as fractions in percent, after h rounds.
     pub fn run(&self, h: usize) -> [f64; 4] {
+        let r = self.run6(h);
+        [r[0], r[1], r[2], r[3]]
+    }
+
+    /// `run`, then: the share of strategies in which a D aggresses, and the share of those that end with it
+    /// free, in percent.
+    pub fn run6(&self, h: usize) -> [f64; 6] {
         let start = St { active: self.units, dead: 0, seen: vec![], claims: vec![], flags: 0 };
         let mut layer: FxHashMap<St, u128> = FxHashMap::default();
         layer.insert(start, 1);
@@ -355,7 +362,7 @@ impl World {
                     merge_into(a, b)
                 });
         }
-        let mut tot = [0u128; 5];
+        let mut tot = [0u128; 7];
         for (st, n) in layer {
             let mut s = st;
             for _ in 0..3 {
@@ -369,8 +376,12 @@ impl World {
             tot[2] += n * cascade as u128;
             tot[3] += n * none as u128;
             tot[4] += n * free as u128;
+            let aggressed = (0..self.nd).any(|i| s.flags & (D_AGGRESSED << i) != 0);
+            tot[5] += n * aggressed as u128;
+            tot[6] += n * free as u128;
         }
-        [1, 2, 3, 4].map(|i| 100.0 * tot[i] as f64 / tot[0] as f64)
+        let pct = |a: u128, b: u128| if b == 0 { 0.0 } else { 100.0 * a as f64 / b as f64 };
+        [pct(tot[1], tot[0]), pct(tot[2], tot[0]), pct(tot[3], tot[0]), pct(tot[4], tot[0]), pct(tot[5], tot[0]), pct(tot[6], tot[5])]
     }
 }
 
@@ -462,5 +473,32 @@ pub fn coverage(nf: u8, h: usize) -> String {
     out += "its victim's word alone, or nothing if the victim is dead. Missing a tenth of acts already lets the D go\n";
     out += "free in 0.5-1.9% of its strategies. Nothing here is deterred (every strategy of D counts), so what coverage\n";
     out += "buys is that aggression can be stopped: the certainty of detection, not the severity of the response\n";
+    out
+}
+
+
+/// A deterrable D (docs/kernel.md §11): the kernel's D tries every strategy, so nothing in the kernel is
+/// deterred. Here a D that chooses weighs what an aggression gains it (G, kept if it goes free) against what it
+/// costs to act (c) and what it loses if stopped: the gain itself (returned, the just response) and, under a
+/// punishment the model refutes (#24), s times the gain more. It aggresses iff p G - (1 - p) s G > c, with p the
+/// chance an aggression goes free, measured as the share of D's aggressing strategies that end free.
+pub fn deterrable(nf: u8, h: usize) -> String {
+    let mut out = format!("deterrable D: {nf} functional units + D, h={h}, burden of proof. p: share of D's aggressing strategies\n");
+    out += "that end with it free. A D that weighs gain G against an act cost c is deterred under the just response\n";
+    out += "(restitution, no punishment) iff p < c/G. s: the punishment, in multiples of G, that would deter a D whose act\n";
+    out += "costs nothing (p/(1-p)); it is refuted (#24), so it is shown only for comparison\n";
+    out += &format!("  {:>6} {:16} {:>7}  {:>10}\n", "missed", "proof", "p", "s needed");
+    for k in [0u8, 1, 2, 5, 10] {
+        for (pn, pr) in [("two testimonies", Proof::Two), ("own sight", Proof::Own)] {
+            let r = World::with_nd(nf, 1, Observe::Partial(k), pr, Burden::Burden).run6(h);
+            let p = r[5] / 100.0;
+            let s = if p >= 1.0 { "none".to_string() } else { format!("{:.3}", p / (1.0 - p)) };
+            out += &format!("  {:>5}% {pn:16} {:6.2}%  {:>10}\n", k as u32 * 10, r[5], s);
+        }
+    }
+    out += "\nunder the just response a D is deterred exactly when the chance it goes free is below what acting costs it,\n";
+    out += "relative to the gain: certainty is the only lever. Severity would also deter, but every degree of it beyond\n";
+    out += "return is punishment, which the test refutes. So the just order deters through certainty alone. That is what\n";
+    out += "criminology finds works best (Nagin 2013), here for a different reason: severity is excluded, not weak\n";
     out
 }

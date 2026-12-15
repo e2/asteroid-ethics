@@ -817,6 +817,18 @@ deter most as visible sentinels. The kernel's design matches it. Punishment is r
 nothing that is just), and everything rests on the record (certainty). The kernel's removal of killers is
 incapacitation, not deterrence: E2 allows it only for a kill.
 
+**A deterrable D** (`ae variation deterrable`). This D chooses its strategy instead of trying every one. It
+weighs a gain G, kept if it goes free, against a cost c of acting. If stopped, it loses the gain (the just
+response) and, under a punishment the model refutes, s·G more. Let p be the measured share of aggressing
+strategies that end free: 0.48% (two testimonies) to 1.91% (own sight) with a tenth of acts missed, and
+9.28% to 59.20% with all of them missed. Under the just response the D is deterred exactly when p < c/G, so
+certainty is the only lever. Severity would add one, but every degree of it beyond return is punishment.
+The punishment that would deter a D that acts for free, p/(1−p), is small where coverage is high (0.005–0.02
+at a tenth missed) and above 1 where a private act goes unseen and only one's own sight counts. So the just
+order deters through certainty alone, which is what criminology finds works best (Nagin 2013). Here the
+reason is different: severity is excluded, not weak. This is a study of a chooser placed in the kernel's
+world, not a kernel premise: the kernel still assumes the worst D (W5).
+
 For robots, then, the witness can be assumed as infrastructure (W3 integrity), and the model's scope stays
 inside argumentation ethics. Coverage is the one human-world "workaround" that technology doesn't remove.
 The model names it a premise (W3 coverage) and measures what failing it costs (§9.6). Fiduciary robots that
