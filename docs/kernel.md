@@ -510,17 +510,17 @@ W3 is needed, and own sight with the burden of proof is the rule that never harm
 **Larger worlds.** The search merges states that differ only by a renaming of the functional units, which
 every rule treats alike (a unit test checks that no share changes, with and without revision;
 `AE_EVIDENCE_NOSYM=1` turns it off). The Ds can't be merged so: they move in turn, each seeing what the one
-before did. That makes 2F at h=3 1.5 times faster and 3F at h=2 five times, and opens two worlds that were
-out of reach. With observed violence (V) and private acts (P), failing shares:
+before did. That makes 2F at h=3 1.5 times faster and 3F at h=2 five times, and opens three worlds that were
+out of reach (3F at h=4 takes 12.5 minutes and 3.6 GB). With observed violence (V) and private acts (P), failing shares:
 
-| Proof, burden | 2F, h=3 (V / P) | 2F, h=4 (V / P) | 3F, h=3 (V / P) |
-|---|---|---|---|
-| trust, presume | 5.19% / 22.02% | 2.66% / 11.55% | 11.78% / 46.45% |
-| trust, burden | 5.19% / 22.02% | 2.66% / 11.55% | 8.96% / 33.77% |
-| two, presume | 2.25% / 14.84% | 0.34% / 2.27% | 0.71% / 15.66% |
-| two, burden | 1.16% / 9.27% | 0.35% / 2.63% | 0.26% / 3.02% |
-| own, presume | 2.25% / 31.15% | 0.34% / 4.81% | 0.71% / 60.40% |
-| own, burden | 1.16% / 59.14% | 0.35% / 26.08% | 0.26% / 86.21% |
+| Proof, burden | 2F, h=3 (V / P) | 2F, h=4 (V / P) | 3F, h=3 (V / P) | 3F, h=4 (V / P) |
+|---|---|---|---|---|
+| trust, presume | 5.19% / 22.02% | 2.66% / 11.55% | 11.78% / 46.45% | 6.55% / 30.64% |
+| trust, burden | 5.19% / 22.02% | 2.66% / 11.55% | 8.96% / 33.77% | 4.90% / 18.66% |
+| two, presume | 2.25% / 14.84% | 0.34% / 2.27% | 0.71% / 15.66% | 0.09% / 2.40% |
+| two, burden | 1.16% / 9.27% | 0.35% / 2.63% | 0.26% / 3.02% | 0.04% / 0.70% |
+| own, presume | 2.25% / 31.15% | 0.34% / 4.81% | 0.71% / 60.40% | 0.09% / 14.63% |
+| own, burden | 1.16% / 59.14% | 0.35% / 26.08% | 0.26% / 86.21% | 0.04% / 63.65% |
 
 With everything observed nothing fails in any of them. The ranking holds. Two testimonies never cascade, and
 it is the best rule in every world with private acts. The burden of proof helps it except at 2F, h=4,
