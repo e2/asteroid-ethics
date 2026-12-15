@@ -3559,3 +3559,53 @@ theorem victim_alone (v d : Int) :
   by_cases h : v < d <;> simp [h] <;> omega
 
 end AE.Dominance
+
+/-!
+# Revision of findings (result #45, `evidence.rs`, `World::revise`)
+
+A stopper proves a reason by its own sight, or by enough testimony from units not excluded. Revision
+excludes the testimony of every unit currently stopped, and undoes a stop whose stopper can then no longer
+prove its reason. Undoing stops only restores units, so the excluded set only shrinks as revision goes on.
+-/
+namespace AE.Revision
+
+/-- Proof of a reason: sight, or at least `need` witnesses among those not excluded. -/
+def proves (saw : Bool) (need : Nat) (ws : List Nat) (ex : Nat → Bool) : Prop :=
+  saw = true ∨ need ≤ (ws.filter (fun w => !ex w)).length
+
+theorem filter_mono (ws : List Nat) (p q : Nat → Bool) (h : ∀ w, p w = true → q w = true) :
+    (ws.filter p).length ≤ (ws.filter q).length := by
+  induction ws with
+  | nil => simp
+  | cons w ws ih =>
+    by_cases hp : p w = true
+    · have hq := h w hp; simp [hp, hq]; omega
+    · by_cases hq : q w = true
+      · simp [hp, hq]; omega
+      · simp [hp, hq]; omega
+
+/-- What a unit saw proves it whatever testimony is excluded: revision never undoes a stop made on sight. -/
+theorem sight_kept (need : Nat) (ws : List Nat) (ex : Nat → Bool) : proves true need ws ex :=
+  Or.inl rfl
+
+/-- Excluding fewer witnesses never loses proof. -/
+theorem proves_antitone (saw : Bool) (need : Nat) (ws : List Nat) (ex ex' : Nat → Bool)
+    (h : ∀ u, ex' u = true → ex u = true) : proves saw need ws ex → proves saw need ws ex' := by
+  rintro (hs | hn)
+  · exact Or.inl hs
+  · refine Or.inr (Nat.le_trans hn (filter_mono ws _ _ ?_))
+    intro w hw; cases hx : ex' w <;> simp_all
+
+/-- Revision frees no aggressor proven at its start: if the reason is proven with the testimony of every unit
+stopped at the start excluded, it stays proven at every later step, since the excluded set only shrinks. -/
+theorem never_undone (saw : Bool) (need : Nat) (ws : List Nat) (ex : Nat → Nat → Bool)
+    (shrinks : ∀ k u, ex k u = true → ex 0 u = true) (h0 : proves saw need ws (ex 0)) :
+    ∀ k, proves saw need ws (ex k) :=
+  fun k => proves_antitone saw need ws (ex 0) (ex k) (shrinks k) h0
+
+/-- And what revision can undo: a stop proven only by the testimony of units that are themselves stopped. -/
+theorem undone_only_on_testimony (saw : Bool) (need : Nat) (ws : List Nat) (ex : Nat → Bool)
+    (h : ¬ proves saw need ws ex) : saw = false ∧ (ws.filter (fun w => !ex w)).length < need := by
+  unfold proves at h; cases saw <;> simp_all
+
+end AE.Revision

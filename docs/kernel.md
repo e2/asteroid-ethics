@@ -516,6 +516,12 @@ functional units, one D and 3 rounds:
 - It changes nothing about which Ds go free (2.34% and 10.87%), because it restores innocents and convicts
   no one.
 
+Why it changes nothing about which Ds go free is proved in Lean (`AE.Revision`): excluding testimony can't
+add proof (`proves_antitone`), what a stopper saw proves it whatever is excluded (`sight_kept`), and since
+undoing stops only shrinks the excluded set, a reason proven when revision starts stays proven to the end
+(`never_undone`). Only a stop proven by the testimony of stopped units can be undone
+(`undone_only_on_testimony`).
+
 So revision repairs the harm that trusting testimony does to innocents, but not the aggressors that go free
 when acts are private. Only coverage (W3, #42) reduces that. With two colluding Ds, where two false
 testimonies defeat "two testimonies", the search doesn't fit in 12 GB even at 2 rounds, so the case
