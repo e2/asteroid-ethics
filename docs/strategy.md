@@ -171,8 +171,8 @@ Done:
 8. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
    is required under the instrument reading (R14), and negligence is a convention (C12). In the engine with
    imposition and spreading (kernel.md §9.3): nothing fails under either reading, because the kernel counts
-   lives and just treatment, not lost dialogue. Grading by consequence (C11) is what separates the readings,
-   and it belongs to the justification model. The original design:
+   lives and just treatment, not lost dialogue. With grading by consequence (C11, `--consequence on`) contact
+   becomes identical to instrument: for burdens, C11 and R14 are one premise. The original design:
    - *The good.* In the sustenance world of `ae justify consequences`, add a burden: a hazard that
      silences whoever holds it in the next round, as lacking sustenance does. Dropping it takes a round, so
      holding it always costs one round of arguing.

@@ -426,6 +426,7 @@ visible preparation (W7), A8 is not needed: it was standing in for "the victim s
 | burdens, instrument (`--burdens instrument`) | 3 | 0 | |
 | burdens, contact (`--burdens contact`) | 3 | 0 | |
 | the same, burdens spread (`--spread on`) | 3 | 0 | |
+| contact, graded by consequence (`--consequence on`) | 3 | 0 | identical to instrument |
 
 The record of acts (W3) is what makes force usable: without observable possession, a taking can't be
 proven; without observable violence, neither can a kill. Ostracism on testimony (§5.4) makes up for
@@ -468,7 +469,15 @@ act. A D can then keep every proposer silenced in turn. Still nothing fails, at 
 instrument. The reason is structural. The kernel counts lives and just treatment, not lost rounds of
 arguing, and a silenced unit is neither dead nor wronged by the order. So the engine can't tell the
 readings apart. What separates them is a measure of the dialogue lost, which is exactly what grading by
-consequence (C11, #38) supplies in the justification model. Whether a spread is the holder's act
+consequence (C11, #38) supplies in the justification model.
+
+With `--consequence on`, an act is graded by what it causes, so an imposed burden that silences its receiver
+is an aggression even under contact. The engine's report is then identical to the instrument reading's,
+scenario for scenario. The 4.41% of contact scenarios in which a burden silences a unit and nothing answers
+become impositions that are answered. So the two readings differ in exactly one thing: whether a
+silencing counts as an act by what it causes. Grading by consequence (C11) and the instrument reading (R14)
+are the same premise seen from the act and from the body. Choosing either answers the burden, and choosing
+neither leaves silencing unanswered without any scenario failing. Whether a spread is the holder's act
 (negligence, C12) stays in the justification model: in the engine it would make an honest holder
 answerable for what it never chose, which E1 forbids unless the reading says otherwise. So the prudential argument against pre-emption holds in the model too, but the verdict doesn't rest
 on it.

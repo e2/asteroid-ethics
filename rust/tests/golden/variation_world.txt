@@ -32,3 +32,4 @@ the kernel in different worlds, share of scenarios
   burdens, instrument        3       20,646,320,359,605    0.00%    0.00%   28.57%  0.0000%
   burdens, contact           3       33,640,694,330,991    0.00%    0.00%   28.57%  0.0000%
     + spreading              3       33,428,639,750,223    0.00%    0.00%   28.57%  0.0000%
+    graded by consequence    3       20,646,320,359,605    0.00%    0.00%   28.57%  0.0000%

@@ -878,7 +878,8 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
         Strike::Impose(f) if s.alive & bit(f) != 0 => {
             s.burdened |= bit(f);
             s.flags |= flag::IMPOSED;
-            if ctx.p.burdens == Burdens::Instrument {
+            // under contact, grading by consequence (C11) makes the imposition what it causes: a silencing
+            if ctx.p.burdens == Burdens::Instrument || ctx.p.consequence {
                 note_wrong(s, i, wrong::IMPOSE, NOBODY);
                 s.revealed |= d;
             }
