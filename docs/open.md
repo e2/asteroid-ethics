@@ -20,5 +20,5 @@ Also open, from the strategy (strategy.md):
 - Gewirth (1978) and Beyleveld (1991), to check justification.md §8 against the texts (the step summary is
   checked via Fuenmayor and Benzmüller 2018, including their 2019 strong variant); Beyleveld (2012) is open
   access but its host refuses automated download;
-- whether the bridge belongs in the logic of justification, as ought-implies-can belongs in deontic logic
-  (justification.md §9), or stays a premise: the one place left for a metaethical critic.
+- the bridge is decided (justification.md §9): it stays a premise, the one place left for a metaethical
+  critic; the analogy with ought-implies-can is the case for accepting it, not a reason to call it logic.

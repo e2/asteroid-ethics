@@ -1255,3 +1255,18 @@ land, kind E:
 - Gewirth's step from what one needs to what one may claim (§8).
 
 An objection anywhere else has to name a premise of premises.md or a step of a proof.
+
+**Decided: the bridge stays a premise.** The two statements carry the same commitment. Building
+"justified implies passes" into the logic restricts which assignments of "justified" are admissible, and
+that restriction is the bridge, so the logic route only moves it out of sight. The model states it as a
+premise, for three reasons:
+- **Auditability.** A premise is listed, named and cited by every result that uses it (`AE.Form.refuted`);
+  a constraint of the semantics is easy to forget and hard to point at.
+- **Nothing is gained.** Ought-implies-can is accepted as logic because almost everyone accepts it; the
+  bridge has no such standing yet, and claiming it would invite the charge of begging the question.
+- **It is where the critics stand.** Dominiak's moral ought (DO5), Stayton's P1 (ST1–ST9) and Ashbach's
+  moral-person patch (AS1–AS12) all aim at this step. As a premise it gives them one target, which they can
+  deny without disputing any result.
+
+The analogy with ought-implies-can stays as the case for accepting the premise, not as a reason to call it
+logic.
