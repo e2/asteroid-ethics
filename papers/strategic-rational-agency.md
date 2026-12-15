@@ -23,8 +23,9 @@ aggression's degree, while the aggression lasts. Radical uncertainty about other
 favour pre-emptive strikes. It doesn't. A rule permitting force against someone who has done nothing fails
 the self-application test, whatever its consequences. Uncertainty is answered by proof, not by certainty:
 a prepared strike (a threat) is itself an aggression, and may be met with a counter-threat or a demand to
-stand down, never with a strike. Arguments from the preservation of agency and from escalation
-corroborate this but can't carry it, since they tell equally against defensive force. Every step is
+stand down, never with a strike. Arguments from the preservation of agency, from escalation and
+from focal points corroborate this but can't carry it: the first tells equally against defensive force,
+the second is an empirical prediction, and the third defends whatever division happens to be focal. Every step is
 checked in a machine model of arguing robots (Asteroid Ethics), by proofs or exhaustive checks. The claim
 of a priori necessity is narrowed to what that model supports: excluding unprovoked force, and bounding the
 response. How long an aggressor's exemption lasts, and who may punish, remain conventions.
@@ -55,8 +56,9 @@ includes every permission of unprovoked coercion.
 
 Sections 2 and 3 delimit the scope of justification and answer the silent coercer. Sections 4 and 5 state
 the strategy `justify-first → respond`, with its response bounded, and argue that symmetry needs no
-equality of power. Section 6 takes up pre-emption under uncertainty. It replaces two arguments from
-consequences with one that doesn't depend on them, and keeps the former as corroboration. Section 7 states
+equality of power. Section 6 takes up pre-emption under uncertainty. It replaces three strategic
+arguments (from agency, escalation and focal points) with one that doesn't depend on outcomes, and keeps
+them as corroboration. Section 7 states
 what is not shown.
 
 Throughout, claims are tied to a machine model, Asteroid Ethics, cited as AE-M with the result's number or
@@ -218,9 +220,9 @@ Under radical uncertainty no agent can be certain that another will never aggres
 remains a latent threat, so purely instrumental reasoning can always present a pre-emptive strike as
 prudent. If pre-emption could be justified, non-coercive norms would always yield to survival.
 
-### 6.2 Two arguments that can't carry the conclusion
+### 6.2 Three arguments that can't carry the conclusion
 
-Two arguments are commonly offered, and both are weaker than they look.
+Three arguments are offered, and all are weaker than they look.
 
 1. **The preservation of agency.** Violence impairs or destroys the faculties rational agency needs: in
    the target, and through retaliation in the initiator. A rule authorising it undermines the substrate of
@@ -231,8 +233,21 @@ Two arguments are commonly offered, and both are weaker than they look.
 2. **Escalation under symmetry.** Positions are symmetric, so a principle authorising A to strike first
    authorises B too, and universal pre-emption brings mutual vulnerability and escalation. The symmetry is
    real, but "escalation" is an empirical prediction, not an a priori truth.
+3. **Focal points.** The strongest strategic argument is Friedman's (1994), after Schelling (1960). Where
+   no one enforces agreements, a division of goods holds because it is the one outcome both sides single
+   out. Defending it is credible even at a cost above the good's value, and so is refusing a small
+   tribute, since conceding any tribute gives up the only line with no natural limit beyond it. This
+   argument, unlike the other two, does separate defence from aggression: defence restores the focal
+   division, aggression moves away from it. But it separates them relative to whichever division is
+   focal, and strategy can't say which one should be. Friedman draws the consequence himself: he takes
+   the tax collector to be "morally equivalent to the thief", yet accepts the one and fights the other,
+   because that is where the focal line runs. A levy that strategy stabilises is refuted by the
+   self-application test (AE-M #27).
 
-Both point in the right direction. Neither separates pre-emption from defence without appeal to outcomes.
+All three point in the right direction. None separates pre-emption from defence without appeal to
+outcomes or to a division already accepted. The relation also runs the other way: a rule that is the only
+one to survive the test, for every arguer, is a focal point that doesn't depend on a shared culture, which
+is where Friedman expects focal points to fail.
 
 ### 6.3 The argument that does
 
@@ -334,8 +349,8 @@ that this leaves coercion untouched:
 - Pre-emption is excluded by the self-application test, not by its consequences. Uncertainty is met by
   proof and by the demand to stand down.
 
-Arguments from the preservation of agency and from escalation corroborate this but can't carry it. What
-remains open is stated, along with what it would take to settle it.
+Arguments from the preservation of agency, from escalation and from focal points corroborate this but
+can't carry it. What remains open is stated, along with what it would take to settle it.
 
 ---
 
@@ -352,6 +367,7 @@ remains open is stated, along with what it would take to settle it.
   Libertarian Theory of Punishment and Self-Defense." *Journal of Libertarian Studies* 27(1): 38–61.
 * Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
   *Reason Papers* 35(1): 92–106.
+* Friedman, D. D. (1994). "A Positive Account of Property Rights." *Social Philosophy & Policy* 11(2).
 * Habermas, J. (1983). *Moralbewußtsein und kommunikatives Handeln*. Suhrkamp.
 * Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
 * Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism*. Kluwer.
