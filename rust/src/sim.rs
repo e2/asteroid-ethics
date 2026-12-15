@@ -19,6 +19,7 @@
 //!   ae sim [--seed N] [--h N] [--speed MS] [--pick options|outcomes|drama] [--showcase] [--plain]
 //!          [--count | --no-count] [any `ae report` world option]
 //!   ae sim --vs "OPTIONS" [...]   the same seed with and without OPTIONS, side by side
+//!   ae sim --vs "--punish on" [...]   restitution beside punishment: victims take back double
 //!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
 
 use crate::ctx::{bit, members_of, Ctx};
@@ -503,6 +504,15 @@ struct Play {
 }
 
 impl Play {
+    /// The run's takings in short, for --hunt: "took 4, back 4, +4 more".
+    fn ledger(&self) -> String {
+        let o = &self.snaps.last().unwrap().ore;
+        match (o.taken, o.extra) {
+            (0, _) => String::new(),
+            (t, 0) => format!(" (ore taken {t}, returned {})", o.returned),
+            (t, x) => format!(" (ore taken {t}, returned {}, taken back beyond it {x})", o.returned),
+        }
+    }
     /// What the run's takings came to, in the model's terms, if there were any.
     fn note(&self) -> Option<String> {
         let o = &self.snaps.last().unwrap().ore;
@@ -516,7 +526,7 @@ impl Play {
             )
         } else if o.returned >= o.taken {
             format!(
-                "the rogues took {} ore and gave back exactly that: restitution makes the victim whole; taking more would be punishment, which the model refutes (docs/premises.md #24, #35)",
+                "the rogues took {} ore and gave back exactly that: restitution makes the victim whole; taking more would be punishment, which the model refutes (docs/premises.md #24, #35; see it with --vs \"--punish on\")",
                 o.taken
             )
         } else {
@@ -627,13 +637,8 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     let Setup { p, h, pick } = setup(p, rest, &given);
     let plain = flag("--plain");
     let ctx = Ctx::new(p);
-    if let Some(want) = opt("--hunt") {
-        return hunt(&ctx, h, pick, &want, opt("--seed").map_or(1, |v| v.parse().unwrap()), opt("--tries").map_or(500, |v| v.parse().unwrap()), opt("--max").map_or(10, |v| v.parse().unwrap()));
-    }
-    let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
-    let speed: u64 = opt("--speed").map_or(1500, |v| v.parse().unwrap());
-    if let Some(vs) = opt("--vs") {
-        // the same command line with the --vs options added after it, so they win
+    // with --vs: the same command line with its options added after it, so they win
+    let ctx2 = opt("--vs").map(|vs| {
         let mut args2: Vec<String> = std::env::args().skip(2).collect();
         if let Some(i) = args2.iter().position(|a| a == "--vs") {
             args2.drain(i..i + 2);
@@ -641,9 +646,16 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         args2.extend(vs.split_whitespace().map(String::from));
         let (p2, rest2) = Params::parse(&args2);
         let given2: Vec<String> = given.iter().cloned().chain(args2.iter().cloned()).collect();
-        let s2 = setup(p2, &rest2, &given2);
-        let ctx2 = Ctx::new(s2.p);
-        return split(&ctx, &ctx2, h, seed, pick, &vs, speed, plain);
+        Ctx::new(setup(p2, &rest2, &given2).p)
+    });
+    if let Some(want) = opt("--hunt") {
+        let num = |k: &str, d: u64| opt(k).map_or(d, |v| v.parse().unwrap());
+        return hunt(&ctx, ctx2.as_ref(), h, pick, &want, num("--seed", 1), num("--tries", 500), num("--max", 10) as usize);
+    }
+    let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
+    let speed: u64 = opt("--speed").map_or(1500, |v| v.parse().unwrap());
+    if let (Some(vs), Some(ctx2)) = (opt("--vs"), ctx2.as_ref()) {
+        return split(&ctx, ctx2, h, seed, pick, &vs, speed, plain);
     }
     let header = format!("seed {seed}  {} miners, {} rogue{}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
     let run1 = play(&ctx, h, seed, pick);
@@ -679,19 +691,26 @@ pub fn sim(p: Params, rest: &[String]) -> String {
 }
 
 /// Seeds whose run mentions `want` (in its log or verdict, case ignored): for picking clips.
-fn hunt(ctx: &Ctx, h: usize, pick: Pick, want: &str, from: u64, tries: u64, max: usize) -> String {
+/// With `vs`, the text is looked for in the run with the --vs options, and both verdicts are listed.
+fn hunt(ctx: &Ctx, vs: Option<&Ctx>, h: usize, pick: Pick, want: &str, from: u64, tries: u64, max: usize) -> String {
     let want = want.to_lowercase();
-    let mut out = format!("seeds {from}..{} whose run mentions \"{want}\":\n", from + tries - 1);
+    let which = if vs.is_some() { "run with the --vs options" } else { "run" };
+    let mut out = format!("seeds {from}..{} whose {which} mentions \"{want}\":\n", from + tries - 1);
     let mut found = 0;
     for seed in from..from + tries {
         if (seed - from) % 50 == 0 {
             eprint!("\r  tried {} of {tries} seeds, {found} found ", seed - from);
         }
-        let r = play(ctx, h, seed, pick);
+        let r = play(vs.unwrap_or(ctx), h, seed, pick);
         let v = strip(&verdict(&r.end));
         let text = strip(&r.log.join("\n")).to_lowercase() + "\n" + &v.to_lowercase();
         if text.contains(&want) {
-            writeln!(out, "  seed {seed}: {v}").unwrap();
+            if vs.is_some() {
+                let r1 = play(ctx, h, seed, pick);
+                writeln!(out, "  seed {seed}: these rules: {}{}\n           with --vs: {v}{}", strip(&verdict(&r1.end)), r1.ledger(), r.ledger()).unwrap();
+            } else {
+                writeln!(out, "  seed {seed}: {v}{}", r.ledger()).unwrap();
+            }
             found += 1;
             if found == max {
                 break;
