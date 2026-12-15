@@ -277,6 +277,32 @@ his primary text. Rows already covered elsewhere are cited, not repeated.
 | HO10 | A master who argues with his slave about slavery, recognising him as a person, must let him go; otherwise the debate is a mock one | VI | B | **answered without recognition** (S9, B2): the slave's counted dialogue refutes the master's norm whatever the master concedes |
 | HO11 | A jailer must prove a prior crime, or he is the criminal; a taxman has no prior contract, so he is "an outlaw" | VI | A | **agreed**: force needs proof (E1), and force without it is aggression (#36); a levy is refuted (#27). "Outlaw" in the model is #44 |
 
+## Graf, "Action-Based Jurisprudence" (2011)
+
+"Action-Based Jurisprudence: Praxeological Legal Theory in Relation to Economic Theory, Ethics, and Legal
+Practice." *Libertarian Papers* 3, 19. Read: Part I (§§ on the APoA, natural law and the is/ought gap,
+communicative acts), Part II (rights and actions, examples from Kinsella's course) and Part IV (law and
+morality, rights for other species). Parts III and the applications to legal practice were skimmed. This is
+the "nonethical", legal reading of AE that Avalos sets aside (his fn. 5). Pages are the article's own.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| GR1 | AE's conclusions are a priori *is* statements about norms: the NAP *can* be justified and no rival can. Nothing has derived an *ought*; ethics is left only "a simple yea-or-nay task", to respect it or not | 23–26 | E | **the model's own stance**, stated earlier. Every theorem says that a norm passes or fails the test (AV1, AV9), and none says one ought to follow what passes. Graf names the gap (justifiable versus justified) that justification.md §9 calls the bridge |
+| GR2 | A further step, that the only justifiable norm *is* justified, needs further criteria: universalisability, conflict-avoidance, wealth, peace | 24 | E | **outside**, and the model uses none of them (HO1, S10). It takes the step with one premise, the test as the bridge, and keeps it separate from the results |
+| GR3 | A "norm of following no norm" fails by being stated; every alternative to the NAP is some property norm | 26 | C | **made exact**: the model's rivals are functions of every history, so "no norm" is one of them (every good to whoever holds it, possession as title), and it fails as #33 and `openness_needed` say |
+| GR4 | Appropriation needs a communicative act of embordering, a socially ascertainable action; talk is cheap | 27 | A | **agreed** (HO5): `r` needs a take-up, title by declaration is refuted (#8). The model needs no signal beyond the act, since its history records it |
+| GR5 | Consent distinguishes exchange from theft; consent under aggression is no consent ("Hands up!" is a threat, not a statement) | 27–28, 67 | A | **agreed and derived** (#8, #14): only delivery passes title, and a gift under threat is void under duress (R10) |
+| GR6 | Rights are absolute; only actions are limited. Who owns the bat doesn't matter to the injustice of hitting with it; look to actions, not titles, for liability | 35–38 | A | **agreed**: aggression is the use of another's means, whatever the instrument's owner (R14). Liability follows the act, not shares (`ae justify firms`), and an order carried out is its author's (C5, #20) |
+| GR7 | A defaulting debtor commits no aggression: the debt is owed, but nothing was stolen, so no force against him and no debtors' prison | 38–39 | A | **agreed**: unlimited liability (a creditor's use of its debtor's body until paid) is refuted (`ae justify firms`), and a creditor reaches only what its terms retain |
+| GR8 | Members of a group crime are jointly and severally liable for the acts of the others in the project | 39 | C | **reading**: under C5 each author answers for the acts it ordered (#20). Liability for a partner's unordered act is not modelled (open.md) |
+| GR9 | Kinsella's estoppel justifies punishment, but in practice it would mostly be bargained down to restitution | 39 | (reply) | **sharper in the model**: estoppel passes only under the lasting exemption (R7′, E8, #44). Restitution is derived independently (#24, #36) |
+| GR10 | Rights extend to whoever engages in propositional argument: an alien that argues is a person; animals that can't aren't. Children and those who lost the ability are presumed to want guardians | 66–68 | D | **agreed in structure, sharper in the model**: protection follows the counted dialogue (R1), actual or counterfactual. A drone, which will argue, is protected under the readings *begun*, *future* and *custodial* (justification.md, names). Graf's guardianship is the custodial reading, and a guardian holds custody, not title (`exchange`) |
+| GR11 | Van Dun: an official who hangs a man without hearing his defence contradicts himself only if he claims to have done justice | 65, fn. 56 | B | **agreed, and stronger**: force needs proof (E1), and force without it is aggression (#36), whatever the official claims. The record decides, not the claim (#41) |
+
+What it adds: GR1 is the cleanest statement in the literature of what the model claims and doesn't. It
+predates Russell's barrier and agrees with it: AE delimits what can be justified, and the step to what is
+justified is separate. No result moves. GR8 is the one gap: joint liability for a partner's unordered act.
+
 ## Not yet read
 
 Next to read and encode:

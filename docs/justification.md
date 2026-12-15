@@ -1133,7 +1133,8 @@ norm as made true by an act's presuppositions. In the model the clause is met in
 of that clause: the bridge is the one thing a metaethical critic has to deny. Formal deontic logic routinely takes this route: in
 Carmo and Jones's logic "ought implies can" is a theorem of the semantics, and Fuenmayor and Benzmüller add
 "ought implies ought-to-can" as an axiom to make Gewirth's proof go through (§8). The bridge isn't the conclusion
-in disguise. It mentions no aggression, property or body, and holds for any rule. It selects self-ownership
+in disguise. Graf (2011, GR1) draws the same line inside the tradition: AE's results are *is* statements about
+what can be justified, and the step to what is justified needs something further. It mentions no aggression, property or body, and holds for any rule. It selects self-ownership
 and possession among rivals stated in the same terms (#1–2). So every metaethical objection has one place to
 land, kind E:
 - the is–ought objection (Avalos AV1, AV9);
