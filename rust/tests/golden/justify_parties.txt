@@ -43,6 +43,19 @@ robot making them (`A!`, `B!`, `C!`): the soldier who takes at gunpoint:
     - both answer: the hand and its threatener
         B's body in round 1 after [ABCA A!ABCB]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on
 
+deceptions, 2 rounds, with bodies and defence; a round's changes may be made on a robot's lie to the robot
+making them (`A?`, `B?`, `C?`): the robot told the good is its own, or that its owner gave it away:
+  reading: the hand (a lie uses none of the deceived robot's means); 187056 histories
+    + the hand answers, deceived or not (AE)
+    - the deceiver answers instead: a robot deceived into a taking is excused
+        C's body in round 1 after [ABCA C?ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
+    - both answer: the hand and its deceiver
+        C's body in round 1 after [ABCA C?ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
+  reading: the deceiver too (an act done on a lie is its author's too); 187056 histories
+    + the hand answers, deceived or not (AE)
+    + the deceiver answers instead: a robot deceived into a taking is excused
+    + both answer: the hand and its deceiver
+
 projects, 2 rounds, with bodies and defence; a round's changes may be made in a common project of two robots
 (`AB+`, `AC+`, `BC+`): the bank robbery, where one partner takes and the other didn't order it:
   reading: the hand (only the robot that uses another's means); 187056 histories
@@ -64,6 +77,10 @@ its author's act, which is a reading, like the exemption; never an owner for an 
 Under threat, the hand answers unless duress holds; under duress the threatener answers and the hand is
 excused. The victim may take its good back from the hand either way: the good stays the victim's. The
 threat itself is force against the hand, which the hand may answer in kind (ae justify force: threats).
+Deceived, the hand answers: it used another's means, and aggression doesn't depend on belief (#36), so
+no reading forbids answering it (a rule excusing it permits less defence, which violates nothing). The
+deceiver answers too only if an act done on a lie is its author's, a reading like authorship (C5): a lie
+uses none of the deceived robot's means, so unlike duress (R10) nothing in the test moves the act to it.
 A partner answers for a taking it didn't make only if a common project's acts are each partner's, a
 reading like authorship (C5); and only for the round of the project: a standing partnership never makes
 one robot answer for another's later act.

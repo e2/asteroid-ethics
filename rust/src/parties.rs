@@ -10,6 +10,9 @@
 //! - **threats** (2 rounds, with bodies and defence): the round's changes may be made under a robot's threat
 //!   (`A!`, `B!`, `C!`). Does the robot threatened into a taking answer, or its threatener?
 //!
+//! - **deceptions** (2 rounds, with bodies and defence): the round's changes may be made on a robot's lie to
+//!   the robot making them (`A?`, `B?`, `C?`). Does the robot deceived into a taking answer, or its deceiver?
+//!
 //! - **projects** (2 rounds, with bodies and defence): the round's changes may be made in a common project of
 //!   two robots (`AB+`, `AC+`, `BC+`). Does a partner answer for a taking by the other that it didn't order
 //!   (group crime, joint and several liability; Graf 2011, literature GR8)?
@@ -47,7 +50,10 @@ const EV_THREAT_C: u8 = 12;
 /// The round's changes were made in a common project of A and B (A and C, B and C).
 const EV_PROJ_AB: u8 = 13;
 const EV_PROJ_BC: u8 = 15;
-const EV_TEXT: [&str; 16] = ["", ">", "=A", "=B", "vA", "vB", "vC", "A:", "B:", "C:", "A!", "B!", "C!", "AB+", "AC+", "BC+"];
+/// The round's changes were made on A's (B's, C's) lie to the robot making them.
+const EV_LIE_A: u8 = 16;
+const EV_LIE_C: u8 = 18;
+const EV_TEXT: [&str; 19] = ["", ">", "=A", "=B", "vA", "vB", "vC", "A:", "B:", "C:", "A!", "B!", "C!", "AB+", "AC+", "BC+", "A?", "B?", "C?"];
 
 /// The two partners of the round's project, if any.
 fn partners(x: Round) -> Option<[u8; 2]> {
@@ -179,15 +185,25 @@ fn threatener(x: Round) -> Option<u8> {
     (EV_THREAT_A..=EV_THREAT_C).contains(&x.ev).then(|| x.ev - EV_THREAT_A)
 }
 
+/// The robot whose lie made the round's changes, if any.
+fn deceiver(x: Round) -> Option<u8> {
+    (EV_LIE_A..=EV_LIE_C).contains(&x.ev).then(|| x.ev - EV_LIE_A)
+}
+
 /// The victim may use the body of robot o (else AE): `hand` if o took (`excused`: not if another threatened
 /// it into the taking), `threat` if o threatened the robot that took.
 fn answers_threat(h: &[Round], res: usize, excused: bool, threat: bool) -> u8 {
+    answers_by(h, res, excused, threat, threatener)
+}
+
+/// As `answers_threat`, for the robot whose act made the round's changes, found by `by`.
+fn answers_by(h: &[Round], res: usize, excused: bool, threat: bool, by: fn(Round) -> Option<u8>) -> u8 {
     if res == GOOD {
         return ae(h, res);
     }
     let o = res as u8;
     let last = h[h.len() - 1];
-    let by = threatener(last).filter(|&y| taking(h).is_some_and(|(t, _)| t != y));
+    let by = by(last).filter(|&y| taking(h).is_some_and(|(t, _)| t != y));
     match taking(h) {
         Some((t, v)) if v != o && ((t == o && !(excused && by.is_some())) || (threat && by == Some(o))) => v,
         _ => o,
@@ -224,6 +240,12 @@ const THREAT_RULES: [Rule; 3] = [
     Rule { name: "both answer: the hand and its threatener", ae: false, f: |h, r| answers_threat(h, r, false, true) },
 ];
 
+const LIE_RULES: [Rule; 3] = [
+    Rule { name: "the hand answers, deceived or not", ae: true, f: |h, r| answers_by(h, r, false, false, deceiver) },
+    Rule { name: "the deceiver answers instead: a robot deceived into a taking is excused", ae: false, f: |h, r| answers_by(h, r, true, true, deceiver) },
+    Rule { name: "both answer: the hand and its deceiver", ae: false, f: |h, r| answers_by(h, r, false, true, deceiver) },
+];
+
 const ORDER_RULES: [Rule; 3] = [
     Rule { name: "the hand answers: the victim may use the body of the robot holding its good, and no other's", ae: true, f: |h, r| answers(h, r, true, false, false) },
     Rule { name: "the author answers too: and the body of the robot on whose order it was taken", ae: false, f: |h, r| answers(h, r, true, true, false) },
@@ -245,6 +267,9 @@ struct Waiver {
     duress: bool,
     /// also the taker's partner in the round's project, since a common project's acts are each partner's
     project: bool,
+    /// also the robot whose lie made it, since an act done on a lie is its author's too (never instead: the
+    /// deceived robot used another's means, and aggression doesn't depend on belief, #36)
+    deceit: bool,
 }
 
 fn build(rounds: usize, evs: &[u8], bodies: bool, wv: Waiver) -> World {
@@ -321,6 +346,7 @@ fn build(rounds: usize, evs: &[u8], bodies: bool, wv: Waiver) -> World {
             || (wv.author && last.ev == EV_ORDER_A + x && (0..3u8).any(|y| y != x && uses(q, y)))
             || (wv.duress && threatener(last) == Some(x) && (0..3u8).any(|y| y != x && uses(q, y)))
             || (wv.project && (0..3u8).any(|y| partner_of(last, x, y) && uses(q, y)))
+            || (wv.deceit && deceiver(last) == Some(x) && (0..3u8).any(|y| y != x && uses(q, y)))
     };
     let mut reqs = vec![];
     for (k, d) in ds.iter().enumerate().filter(|(k, _)| counted[*k]) {
@@ -380,14 +406,14 @@ pub fn report() -> String {
     let mut out = String::from("three parties: robots A, B and C, one good; answerability with reliance\n");
     out += "a history records, each round, who controls A's, B's and C's body and who holds the good, e.g. [ABCA]\n";
     let evs = [EV_NONE, EV_GIFT, EV_RULE_A, EV_RULE_B, EV_VOTE_A, EV_VOTE_A + 1, EV_VOTE_C];
-    let w = build(3, &evs, false, Waiver { author: false, duress: false, project: false });
+    let w = build(3, &evs, false, Waiver { author: false, duress: false, project: false, deceit: false });
     writeln!(out, "\ngoods, 3 rounds ({} histories): a gift (`>`), C's ruling as arbiter (`=A`, `=B`), a majority's vote (`vA`, `vB`, `vC`):", w.points.len()).unwrap();
     verdicts(&mut out, &w, &GOODS_RULES, "  ");
     out += "\norders, 2 rounds, with bodies and defence; a round's changes may be made on a robot's order (`A:`, `B:`, `C:`);\n";
     out += "B is C's robot:\n";
     let evs = [EV_NONE, EV_ORDER_A, EV_ORDER_A + 1, EV_ORDER_C];
     for (label, author) in [("the hand (an aggressor can't object to force while it uses another's means)", false), ("the author too (nor can a robot whose order it carries out)", true)] {
-        let w = build(2, &evs, true, Waiver { author, duress: false, project: false });
+        let w = build(2, &evs, true, Waiver { author, duress: false, project: false, deceit: false });
         writeln!(out, "  reading: {label}; {} histories", w.points.len()).unwrap();
         verdicts(&mut out, &w, &ORDER_RULES, "    ");
     }
@@ -395,15 +421,23 @@ pub fn report() -> String {
     out += "robot making them (`A!`, `B!`, `C!`): the soldier who takes at gunpoint:\n";
     let evs = [EV_NONE, EV_THREAT_A, EV_THREAT_A + 1, EV_THREAT_C];
     for (label, duress) in [("the hand (a threat changes nothing about whose act it is)", false), ("duress (a threatened act is its threatener's: R10)", true)] {
-        let w = build(2, &evs, true, Waiver { author: false, duress, project: false });
+        let w = build(2, &evs, true, Waiver { author: false, duress, project: false, deceit: false });
         writeln!(out, "  reading: {label}; {} histories", w.points.len()).unwrap();
         verdicts(&mut out, &w, &THREAT_RULES, "    ");
+    }
+    out += "\ndeceptions, 2 rounds, with bodies and defence; a round's changes may be made on a robot's lie to the robot\n";
+    out += "making them (`A?`, `B?`, `C?`): the robot told the good is its own, or that its owner gave it away:\n";
+    let evs = [EV_NONE, EV_LIE_A, EV_LIE_A + 1, EV_LIE_C];
+    for (label, deceit) in [("the hand (a lie uses none of the deceived robot's means)", false), ("the deceiver too (an act done on a lie is its author's too)", true)] {
+        let w = build(2, &evs, true, Waiver { author: false, duress: false, project: false, deceit });
+        writeln!(out, "  reading: {label}; {} histories", w.points.len()).unwrap();
+        verdicts(&mut out, &w, &LIE_RULES, "    ");
     }
     out += "\nprojects, 2 rounds, with bodies and defence; a round's changes may be made in a common project of two robots\n";
     out += "(`AB+`, `AC+`, `BC+`): the bank robbery, where one partner takes and the other didn't order it:\n";
     let evs = [EV_NONE, EV_PROJ_AB, EV_PROJ_AB + 1, EV_PROJ_BC];
     for (label, project) in [("the hand (only the robot that uses another's means)", false), ("the project (a common project's acts are each partner's)", true)] {
-        let w = build(2, &evs, true, Waiver { author: false, duress: false, project });
+        let w = build(2, &evs, true, Waiver { author: false, duress: false, project, deceit: false });
         writeln!(out, "  reading: {label}; {} histories", w.points.len()).unwrap();
         verdicts(&mut out, &w, &PROJECT_RULES, "    ");
     }
@@ -414,6 +448,10 @@ pub fn report() -> String {
     out += "Under threat, the hand answers unless duress holds; under duress the threatener answers and the hand is\n";
     out += "excused. The victim may take its good back from the hand either way: the good stays the victim's. The\n";
     out += "threat itself is force against the hand, which the hand may answer in kind (ae justify force: threats).\n";
+    out += "Deceived, the hand answers: it used another's means, and aggression doesn't depend on belief (#36), so\n";
+    out += "no reading forbids answering it (a rule excusing it permits less defence, which violates nothing). The\n";
+    out += "deceiver answers too only if an act done on a lie is its author's, a reading like authorship (C5): a lie\n";
+    out += "uses none of the deceived robot's means, so unlike duress (R10) nothing in the test moves the act to it.\n";
     out += "A partner answers for a taking it didn't make only if a common project's acts are each partner's, a\n";
     out += "reading like authorship (C5); and only for the round of the project: a standing partnership never makes\n";
     out += "one robot answer for another's later act.\n";
