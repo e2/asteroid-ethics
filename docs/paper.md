@@ -35,7 +35,8 @@ the good rather than passing it; limited liability is a credit term toward credi
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
 withholding as prevention fails the test (positive duties to provide are not modelled). Universalisability needs no separate premise: renaming robots
 renames the verdict. Every result is a fact about a rule; the one normative premise, that a justified rule
-passes the test, is stated, and its role is proved, so Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
+passes the test, is stated, and its role is proved. Read as a constraint on admissible norms, it meets the
+unless clause of Russell's barrier the way "ought implies can" does, so Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
 mapping published objections and replies, with page numbers, to the results.
 
 ## 1. Introduction
@@ -385,7 +386,7 @@ switches.
   Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. (read)
 - Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. (via
   NIJ 2016)
-- Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. (via Avalos)
+- Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. (read)
 - Avalos, T. (2026). "Dissecting Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 30(1):
   155–75. doi:10.35297/001c.164811. (read)
 - Baginski, C. (2026). "Strategic Reciprocity and the Transcendental Preservation of Rational Agency:

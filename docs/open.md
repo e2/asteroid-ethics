@@ -18,4 +18,5 @@ as in premises.md.
 Also open, from the strategy (strategy.md):
 - whether proportion over time is forced by anything beyond the test (#39: it isn't by the test);
 - Gewirth (1978) and Beyleveld (1991), to check justification.md §8 against the texts;
-- Russell (2022), to check justification.md §9 against her statement of Hume's law (read via Avalos only).
+- whether the bridge belongs in the logic of justification, as ought-implies-can belongs in deontic logic
+  (justification.md §9), or stays a premise: the one place left for a metaethical critic.

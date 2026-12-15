@@ -3428,4 +3428,35 @@ theorem forfeiture_unjustified (Justified : AE.Force.Reading → Prop)
     (bridge : ∀ rd, Justified rd → AE.Force.Passes rd) : ¬ Justified .forfeiture :=
   refuted _ _ bridge _ AE.Force.forfeiture_fails
 
+/-! ## Russell's barrier, for this model
+
+Russell (2022, Theorem 2, p. 614; the Limited Normative Barrier, p. 626): a sentence is normative if its
+truth can change when only the norms change (an *S-shift*: the same worlds, other ideal ones). Premises that
+survive every such shift entail a normative conclusion only if every shift of every model of the premises
+satisfies it, the *unless* clause. Here a model holds the facts about rules (which rules pass the test) and
+an assignment of which are justified; a shift changes the assignment only. -/
+
+structure Model (N : Type) where
+  passes : N → Prop
+  just : N → Prop
+
+/-- `M'` is a shift of `M`: the same facts, possibly other norms. -/
+def Shift {N : Type} (M M' : Model N) : Prop := M'.passes = M.passes
+
+/-- The barrier: from premises about the facts alone, "rule `n` is unjustified" never follows, because a
+shift that counts `n` justified keeps every premise true. -/
+theorem barrier {N : Type} (Γ : Model N → Prop) (hΓ : ∀ M M', Shift M M' → Γ M → Γ M') (n : N)
+    (M : Model N) (hM : Γ M) : ¬ (∀ M, Γ M → ¬ M.just n) := by
+  intro h
+  let M' : Model N := ⟨M.passes, fun _ => True⟩
+  exact h M' (hΓ M M' rfl hM) trivial
+
+/-- The unless clause, met as "ought implies can" meets it (Russell §5.5, p. 627): if the logic admits only models
+whose justified rules pass the test (the bridge, read as a constraint on admissible norms, as DML's ideal
+worlds are a subset of the possible ones), then "fails the test" entails "unjustified" in every admissible
+model, and in every admissible shift. -/
+theorem unless_met {N : Type} (n : N) (M : Model N) (adm : ∀ m, M.just m → M.passes m)
+    (fails : ¬ M.passes n) : ¬ M.just n :=
+  fun j => fails (adm n j)
+
 end AE.Form

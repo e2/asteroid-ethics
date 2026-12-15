@@ -1062,14 +1062,33 @@ steps:
 Each result is a fact about a rule, a function from histories to verdicts: that it passes or fails the
 self-application test, or that it is enforceable. None says what is justified. The normative step is one
 premise, the **bridge**: a justified rule passes the test. Lean `AE.Form.refuted` is that step.
-`bridge_needed` shows it is a premise: counting every rule justified contradicts none of the facts, so
-without the bridge nothing normative follows. That is Hume's law, in the limited form Avalos (2026) takes
-from Russell (2022). The model meets it by stating its normative premise, not by escaping it. In this
-repository "refuted" means "fails the test", and "unjustified" means "refuted, given the bridge".
 
-The bridge isn't the conclusion in disguise. It mentions no aggression, property or body, and holds for any
-rule. It selects self-ownership and possession among rivals stated in the same terms (#1–2). So every
-metaethical objection has one place to land, kind E:
+**Russell's barrier.** Russell (2022) proves Hume's law in a limited form. A sentence is *normative* if its
+truth can change when only the norms change: the same worlds, other ideal ones (an S-shift, p. 625). Premises
+no such shift can falsify entail a normative conclusion only if every shift of every model of the premises
+satisfies it (the Limited Normative Barrier, p. 626, an instance of her Theorem 2, p. 614). Lean states the
+barrier for this model. A model holds the facts about rules and an assignment of which are justified, and a
+shift changes the assignment only. From facts alone, "this rule is unjustified" never follows, because a
+shift that counts the rule justified keeps every fact (`barrier`, and `bridge_needed`).
+
+**The unless clause, and ought implies can.** Russell's own example of an argument that meets the clause is
+Mavrodes' "ought implies can": ¬◇p ⊢ ¬Op (§2.1, p. 605; §5.5, p. 627). It is valid in her deontic logic
+because the logic admits only models whose ideal worlds are possible ones. Then no shift can make an
+impossible act obligatory. The bridge has exactly this form: "justified implies passes the test". Read as a
+constraint on which assignments of "justified" are admissible, as "ideal worlds are possible" is in her
+logic, it makes "fails the test ⊢ unjustified" valid. It meets the clause in every admissible model and
+every admissible shift (`unless_met`). So there are two ways to state the model's normative step, and both
+are honest about Hume's law:
+- as a premise, the bridge, which the barrier shows can't be dropped;
+- as part of the logic of justification, where it has the standing of ought-implies-can. Russell notes that
+  principle is widely held, but a critic may still reject it.
+
+Avalos (2026, AV1) says AE doesn't meet the unless clause. That holds of Hoppe's statement, which treats a
+norm as made true by an act's presuppositions. In the model the clause is met in the second way, at the price
+of that clause: the bridge is the one thing a metaethical critic has to deny. The bridge isn't the conclusion
+in disguise. It mentions no aggression, property or body, and holds for any rule. It selects self-ownership
+and possession among rivals stated in the same terms (#1–2). So every metaethical objection has one place to
+land, kind E:
 - the is–ought objection (Avalos AV1, AV9);
 - the duty to argue (Slenzok S1);
 - Gewirth's step from what one needs to what one may claim (§8).

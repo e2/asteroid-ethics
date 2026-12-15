@@ -200,7 +200,7 @@ boundary sharper.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| AV1 | Hume's law holds in Russell's (2022) limited form: no norm follows from descriptive premises unless it holds whatever counts as ideal, and AE doesn't meet that clause | 156–57 | E | **agreed**. The model derives no norm from facts. Each theorem says that a given rule, a function from histories to holders, fails or passes the test: that is a fact about the rule. The normative step is one premise, that only norms which pass the test are justified. It is named as a premise (premises.md, kind E; paper §9, "The bridge"), and the form is proved: Lean `AE.Form.refuted`, `bridge_needed` (justification.md §9) |
+| AV1 | Hume's law holds in Russell's (2022) limited form: no norm follows from descriptive premises unless it holds whatever counts as ideal, and AE doesn't meet that clause | 156–57 | E | **agreed**. The model derives no norm from facts. Each theorem says that a given rule, a function from histories to holders, fails or passes the test: that is a fact about the rule. The normative step is one premise, that only norms which pass the test are justified. It is named as a premise (premises.md, kind E; paper §9, "The bridge"), and the form is proved: Lean `AE.Form.refuted`, `bridge_needed`, `barrier` (justification.md §9). **Partly disputed**: read as a constraint on admissible norms, the bridge meets Russell's unless clause the way "ought implies can" does (her §5.5; Lean `unless_met`). AE as Hoppe states it doesn't, but the model can |
 | AV2 | Hoppe equivocates: either the NAP exists in reality (a), or it is uniquely justifiable in discourse under a consensus theory of truth (b) | 157–58 | E | The model is (b) in form, without the theory of truth: "justifiable" means "passes the self-application test", and R1 is selected by that test, not taken from Apel (S5). Whether a norm that passes it exists mind-independently is not asked |
 | AV3 | A performative contradiction falsifies only by modus tollens: the act proves something that contradicts the statement. No norm is a precondition of any act, so no norm is refuted this way | 158–60 | B | **agreed, and it is how the model works**. Norms are entitlements, not conditions (D2, #1). What a witness history refutes by modus tollens is a descriptive claim: "this rule guarantees its proposer what proposing it uses". That claim is false of every rival, in a history where the proposing happens (`ae justify`, Lean `guaranteed_excludes`). Rejecting the rule then takes the test as a premise (AV1) |
 | AV4 | A presupposition is a belief, and "one believes A" doesn't imply A | 160 | A | **not used**. "Presupposes" in the model means "uses": the body and room a dialogue runs on (F1, F3), plus the readings, each named as a premise (R1–R14). No step goes from what a robot believes to what is true |
@@ -251,9 +251,12 @@ Next to read and encode:
   1996);
 - van Dun's comment on Murphy and Callahan;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
-- From Avalos (2026): Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32,
-  2022; open access, but its hosts refused automated download here; justification.md §9 follows Avalos's
-  summary of it); Long (2004) and Brennan (2013).
+- From Avalos (2026): Long (2004) and Brennan (2013).
+
+Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32, 2022), read in full: the
+Limited General Barrier (Theorem 2, p. 614); normative as S-shift-breakable (p. 625); the Limited
+Normative Barrier (p. 626); ought implies can meets its unless clause (§§2.1, 5.5). Used in
+justification.md §9 and Lean `AE.Form`.
 - Hoppe, "On the Ethics of Argumentation" (2016), read in part (sections I–VI, to the start of VI, via the
   Libertarian Alliance's posting). It confirms the passages Avalos quotes: argument's "very purpose" is to
   overcome disagreement or conflict (IV), refusing to argue forfeits only an argument in return (IV), and
