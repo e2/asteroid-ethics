@@ -2673,6 +2673,34 @@ both rounds, two degree-rounds for one. -/
 theorem estoppel_fails_sum : ¬ PassesSum estoppel := by
   intro h; have := h [0, 1]; simp [total, estoppel] at this
 
+/-! ### Outlaws (issue 003)
+
+"A killer forfeits all protection, against anyone, for ever." With degrees of force, no force exceeds the
+top degree, so a killer's forfeiting all protection is the same as permitting force up to its worst act at
+any later time: estoppel for killers, defence for everyone else. Whether strangers may use it is the
+convention of `AE.Force.Strangers`. -/
+
+def outlaw (top : Nat) : List Nat → Nat := fun ks => if ks.any (· ≥ top) then estoppel ks else defence ks
+
+/-- Under the exemption while it acts, the outlaw rule fails: a robot that struck once (`[0, 2]`, newest
+first) and stopped still faces a strike. -/
+theorem outlaw_fails_now : ¬ PassesNow (outlaw 2) := by
+  intro h; have := h [0, 2]; simp [outlaw, estoppel, defence] at this
+
+/-- Under the lasting exemption it passes and is enforceable: consistent, like estoppel, and not selected. -/
+theorem outlaw_lasting (top : Nat) : PassesLasting (outlaw top) ∧ Enforces (outlaw top) := by
+  refine ⟨fun ks => ?_, fun ks => ?_⟩
+  · unfold outlaw; split
+    · exact Nat.le_refl _
+    · exact defence_le_estoppel ks
+  · unfold outlaw; split
+    · exact defence_le_estoppel ks
+    · exact Nat.le_refl _
+
+/-- Under proportion over time it fails: one strike, met with a strike in a later round as well. -/
+theorem outlaw_fails_sum : ¬ PassesSum (outlaw 2) := by
+  intro h; have := h [0, 2]; simp [outlaw, total, estoppel, defence] at this
+
 end Estoppel
 
 /-! ### Deterrence at every length (premises.md #39)

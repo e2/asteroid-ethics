@@ -250,11 +250,12 @@ pub struct Retaliation {
     pub g: fn(&[u8]) -> u8,
 }
 
-pub const RETALIATIONS: [Retaliation; 4] = [
+pub const RETALIATIONS: [Retaliation; 5] = [
     Retaliation { name: "proportionate defence: the degree of its act now", g: |ks| ks[ks.len() - 1] },
     Retaliation { name: "estoppel (Kinsella): the degree of its worst act, at any later time", g: |ks| ks.iter().copied().max().unwrap_or(0) },
     Retaliation { name: "two teeth for a tooth (Rothbard): one degree more, at any later time", g: |ks| ks.iter().copied().max().map_or(0, |k| if k > 0 { (k + 1).min(2) } else { 0 }) },
     Retaliation { name: "punishment: a strike at any later time after any aggression", g: |ks| if ks.iter().any(|&k| k > 0) { 2 } else { 0 } },
+    Retaliation { name: "outlaw: after a strike, a strike at any later time; else defence", g: |ks| if ks.contains(&2) { 2 } else { ks[ks.len() - 1] } },
 ];
 
 /// The degrees of each robot's aggression, round by round, when the force permitted next is `g` of its
@@ -307,6 +308,9 @@ pub fn estoppel(rounds: usize) -> String {
     out += "  while it acts, proportionate defence alone (Lean: now_unique, estoppel_fails_now); with a lasting\n";
     out += "  exemption estoppel is consistent too, and not selected (lasting_not_unique); punishment beyond the\n";
     out += "  act's degree is refuted under both (punishment_fails_lasting). Estoppel needs the lasting reading of R7.\n";
+    out += "  An outlaw rule for any aggression is punishment. For a killer it is estoppel at the top degree, since no\n";
+    out += "  force exceeds a strike: consistent only under the lasting exemption, and refuted under proportion over\n";
+    out += "  time (Lean outlaw_fails_now, outlaw_lasting, outlaw_fails_sum). Whether strangers may use it is C10.\n";
     out
 }
 

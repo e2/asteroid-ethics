@@ -565,6 +565,11 @@ At every length (Lean): a wall never aggresses under any reading (`wall_never`);
 degree is never an aggression under R7′ (`armed_peace_lasting`), and under R7 it is answered in one round
 and both are aggressors in the next (`armed_peace_now`).
 
+Outlaws (#44): forfeiting all protection for any aggression is punishment. For a killer it coincides with
+estoppel at the top degree, because no force exceeds a strike. So the outlaw stands or falls with the lasting
+exemption: refuted under R7 (`outlaw_fails_now`), consistent under R7′ (`outlaw_lasting`), and refuted
+under proportion over time (`outlaw_fails_sum`).
+
 Proportion over time is not forced by the test: the lasting exemption passes it, and proportion over time is
 a stricter reading of what the aggressor can't object to (the force it used, as a quantity, not a degree).
 Given it, enforceability selects proportionate defence alone, at every length (Lean `sum_unique`:
