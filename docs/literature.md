@@ -80,16 +80,47 @@ hold until rebutted.
 Read only in part, through reprints on the author's site; page numbers unavailable:
 - "Defending Argumentation Ethics: Reply to Murphy & Callahan" (2002), reprinted as chapter 7 of *Legal
   Foundations of a Free Society* (2023);
-- "Argumentation Ethics and Liberty: A Concise Guide" (*Mises Daily*, 2011).
+- "Argumentation Ethics and Liberty: A Concise Guide" (*Mises Daily*, 2011; read again as updated through
+  2026, which lists this project).
 
-The estoppel claim (K4) is quoted through Eabrasu (2009, 19).
+K4 was first quoted through Eabrasu (2009, 19); the text itself is read below (KP1–KP14).
 
 | | Claim | Kind | Where it stands |
 |---|---|---|---|
 | K1 | Universalisability is "a purely formal criterion" (quoting Hoppe), a first filter only | (reply) | Not needed as a separate filter: it follows (#23) |
 | K2 | An objective link between owner and resource is required: first use, not verbal decree | (reply) | Agreed: title by declaration is refuted (#8) |
 | K3 | Aristotle granting rights to Greeks only would be particularistic | (reply) | Agreed (#23) |
-| K4 | Estoppel: an aggressor can't object to punishment proportionate to his act (Kinsella 1996b) | B | **reading**: consistent if the exemption lasts (R7′), refuted if it lasts only while he acts (#24) |
+| K4 | Estoppel: an aggressor can't object to punishment proportionate to his act (Kinsella 1996, 1997; KP1) | B | **reading**: consistent if the exemption lasts (R7′), refuted if it lasts only while he acts (#24) |
+
+### "A Libertarian Theory of Punishment and Rights" (1997)
+
+*Loyola of Los Angeles Law Review* 30(2): 607–45 (1997), read as revised for chapter 5 of *Legal Foundations
+of a Free Society* (Papinian Press, 2023), reposted on the author's site (2021). Read in full, notes
+included; sections are the chapter's, pages its own (66–109). "Punishment and Proportionality: The Estoppel
+Approach" (*Journal of Libertarian Studies* 12(1), 1996) is the expanded version of the same argument and
+was not reachable. Rows are KP1–KP14.
+
+| | Claim | § (p.) | Kind | Where it stands |
+|---|---|---|---|---|
+| KP1 | Society may punish those who initiate force, proportionately: the aggressor is estopped from objecting | Intro (66) | B | **reading** (#24): consistent only if the exemption outlasts the act (R7′), and not selected there; refuted under R7 (`estoppel_fails_now`) |
+| KP2 | The effects of punishment (deterrence, restitution, revenge) don't justify it | Intro | (reply) | **agreed**: no result rests on an effect. The engine's finding that a just order deters through certainty alone (#43) is a consequence, not a ground |
+| KP3 | Estoppel is a rule of discourse: a claim inconsistent with what the arguer necessarily maintains or presupposes is excluded | III.B (75) | B | **the same form as the test** (R3): a norm is refuted if it contradicts what proposing it presupposes. The difference is what is presupposed (KP4) |
+| KP4 | A murderer's act manifests the view that aggression isn't wrong, so objecting to punishment contradicts it | III.C (79) | B | **not used**: an act states no view (AV8). The model gets the exemption from the victim's counted dialogue (R1) and enforceability, not from what the act manifests. So it agrees on defence while the act lasts and stays neutral after it |
+| KP5 | If the aggressor can't object to being killed, a fortiori not to lesser force; self-defence follows | III.C (79), n. 43 | (reply) | **agreed within the degree**: any force up to the act's degree passes (the window, `windowN`) |
+| KP6 | Time makes no difference: responsibility for an act stays imputed, so the estoppel lasts | III.D.3 | A | **this is R7′, argued for**. Imputing the act forever isn't the same as an exemption lasting forever: under R7 the act stays the aggressor's (restitution, #24), while force against its body ends with the act. The test passes both readings and doesn't select. Read proportion as a bound over time (#39, `sum_unique`) and estoppel survives only as defence deferred |
+| KP7 | Only initiated force estops: retaliation and consented force don't | III.E (88) | (reply) | **agreed**: defence is no aggression (#36), and consent is delivery (#8) |
+| KP8 | Proportion is measured by the consequences, enhanced for fear, uncertainty, interest and prevention costs; a permanent arm injury may warrant both arms or all limbs; theft that endangers life may be punished by death | IV.A–C (93–99), n. 71–76 | C | **split**: grading an act by its consequences is a convention (C11, #38). Enhancements beyond the act's degree are force beyond it, refuted under every duration (#5, #24) |
+| KP9 | The victim chooses among kinds of punishment: retaliation in kind, flogging, enslavement, sale for medical testing of a poor aggressor | IV.B (95), IV.G | B | **refuted beyond the degree**: enslavement takes the body for good, which no act's degree reaches; under the sum bound any lasting licence fails (`sum_unique`). Substitute restitution in goods is consistent (#35) |
+| KP10 | Once aggression is proven, the burden of proof shifts to the aggressor, and gray areas are resolved in the victim's favour | IV.G (104) | B | **discrepancy**: force needs proof of its degree too (E1, E2). Force beyond what is proven is an aggression, and an honest one is repaid (E5), not excused |
+| KP11 | The victim's right may be delegated to heirs or a defence agency; strangers are not mentioned | n. 38, 84 | C | **a convention after the act** (C10, `ae justify strangers`): victim only or anyone. During the act anyone may stop it (#36). Heirs inherit the claim (kernel.md §3.5) |
+| KP12 | A slapper who causes an unintended death is liable for it, the battery being intentional or negligent | n. 63, 78 | C | **conventions**: consequences (C11) and negligence (C12) |
+| KP13 | Refusing to engage in moral argument forfeits morality's protection (Hare) | n. 34 | A | **discrepancy**, as HO2 and S2: a robot that won't argue keeps its body, since its counterfactual dialogue counts (R1) |
+| KP14 | Delay doesn't affect guilt; stale evidence is procedural | III.D.3, n. 50 | A | **the two clocks** (kernel.md §5.3): removal in the round after the act is defence; removal once a slower proof completes rests on R7′ |
+
+What it adds: the attribution is now from the text. Kinsella's own defence against the time objection (KP6)
+is R7′ argued for, and the model's answer is that imputing an act and exempting its author are different
+things. Two discrepancies are new: the burden of proof shifting to the proven aggressor (KP10) and
+enhancements beyond the act's degree (KP8, KP9).
 
 ## Slenzok (2022)
 
@@ -224,19 +255,19 @@ burden stays where premises.md puts it: on the test as the bridge (AV1, AV9).
 *Journal of Libertarian Studies* 27(1), 115–34. Read in full. A defender's critique and reformulation.
 Argumentation shows that homesteading is the only principle *of ownership* consistent with arguing, not
 that ownership is needed at all. A use-only ethic, where a right lapses when possession does, isn't refuted.
-His bridge is a narrower act, arbitration, which he argues presupposes that future use can be controlled.
+His bridge is a narrower act, arbitration, which he argues presupposes that future use can be controlled. Rows are KH1–KH9.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| K1 | The use–ownership gap: Hoppe and Kinsella show only which principle of ownership is consistent with arguing, not why there is ownership. A right to use that ends when possession ends satisfies their conditions | 119–22 | A | **located exactly**: the use-only ethic is the lapse rule that reads letting go as *losing hold*. With R5 (letting go is a release) and openness (R13), a holder keeps a good until it releases it (#33, Lean `openness`, `r4_unique`). Read as losing hold, possession as title passes (`r5_needed`). So the gap is one reading, R5, and Kheir's objection is its rival |
-| K2 | Alice leaves her house on a trip, Bob moves in: Bob is the new first-comer, and Alice the late-comer | 121–22 | A | The witness for K1. Under R5 leaving is not releasing, Bob takes from the holder, and his rule is refuted by Alice's counted dialogue. Under "losing hold" Bob wins. The model decides the case by that reading alone |
-| K3 | Eabrasu's reply (land can be lent for an argument) concedes the gap: one needs to use land, not own it | 122 | A | **partly answered**: `reliance` is forced for the goods arguing needs (#4), so the room one argues from is held, not just used. Use by delivery passes without title (#28). For goods not argued from the gap stands, as kind A in §7 of justification.md |
-| K4 | Self-ownership has no gap: interfering with another's control of its body violates the presupposition, and the body is first-used by its agent "not because of a temporal arrival" | 122–23, 127 | A | **agreed**: `self_ownership` needs no letting-go reading, because a body is controlled before the first round and never let go |
-| K5 | Arbitration presupposes no force, impartiality, objectivity (inter-subjectively verifiable facts) and adjudication between the parties only | 124–26 | A | **in the model**: an arbiter's verdict as a standard fails its test (#20); impartiality is renaming (#23); objectivity is the record (W3, kernel §11); an arbiter is worth what it sees (#41) |
-| K6 | The metaprinciple: an arbiter's substantive rule must be conflict-resolving a priori, so it must favour the first user | 126–27 | B | **discrepancy**, as with Slenzok S10: conflict-freedom neither selects nor excludes rules here, the test does. First possession is selected (`verdict`), by the test, not by conflict-freedom |
-| K7 | First user or first possessor: a debate that doesn't affect the argument | 128 | A | **agreed: a convention** (C7, #29): labour and first possession both pass and differ only on abandonment |
-| K8 | Adverse possession is excluded (it favours later users); ad coelum too (no objective connection) | 128–29 | B | **agreed**: a later possessor's title is the rival `later` or "might makes right", refuted (#2, `ae justify`). Nothing is held that was never taken up: `r` needs a take-up |
-| K9 | Arbitration presupposes that every good may be controlled by someone, including its future use; denying it "excludes everyone without giving anyone the right to exclude" | 130–32 | A | **the same work as openness**. Kheir's premise that future use is controllable plays the role of R13 (a claim stays open until withdrawn). The model derives persistence from openness and R5 for argument in general, so it needs no narrower act. His "exclusion requires an excluder" matches the model's refutation of a "no one" verdict where a robot holds the good: the holder's counted dialogue refutes it |
+| KH1 | The use–ownership gap: Hoppe and Kinsella show only which principle of ownership is consistent with arguing, not why there is ownership. A right to use that ends when possession ends satisfies their conditions | 119–22 | A | **located exactly**: the use-only ethic is the lapse rule that reads letting go as *losing hold*. With R5 (letting go is a release) and openness (R13), a holder keeps a good until it releases it (#33, Lean `openness`, `r4_unique`). Read as losing hold, possession as title passes (`r5_needed`). So the gap is one reading, R5, and Kheir's objection is its rival |
+| KH2 | Alice leaves her house on a trip, Bob moves in: Bob is the new first-comer, and Alice the late-comer | 121–22 | A | The witness for KH1. Under R5 leaving is not releasing, Bob takes from the holder, and his rule is refuted by Alice's counted dialogue. Under "losing hold" Bob wins. The model decides the case by that reading alone |
+| KH3 | Eabrasu's reply (land can be lent for an argument) concedes the gap: one needs to use land, not own it | 122 | A | **partly answered**: `reliance` is forced for the goods arguing needs (#4), so the room one argues from is held, not just used. Use by delivery passes without title (#28). For goods not argued from the gap stands, as kind A in §7 of justification.md |
+| KH4 | Self-ownership has no gap: interfering with another's control of its body violates the presupposition, and the body is first-used by its agent "not because of a temporal arrival" | 122–23, 127 | A | **agreed**: `self_ownership` needs no letting-go reading, because a body is controlled before the first round and never let go |
+| KH5 | Arbitration presupposes no force, impartiality, objectivity (inter-subjectively verifiable facts) and adjudication between the parties only | 124–26 | A | **in the model**: an arbiter's verdict as a standard fails its test (#20); impartiality is renaming (#23); objectivity is the record (W3, kernel §11); an arbiter is worth what it sees (#41) |
+| KH6 | The metaprinciple: an arbiter's substantive rule must be conflict-resolving a priori, so it must favour the first user | 126–27 | B | **discrepancy**, as with Slenzok S10: conflict-freedom neither selects nor excludes rules here, the test does. First possession is selected (`verdict`), by the test, not by conflict-freedom |
+| KH7 | First user or first possessor: a debate that doesn't affect the argument | 128 | A | **agreed: a convention** (C7, #29): labour and first possession both pass and differ only on abandonment |
+| KH8 | Adverse possession is excluded (it favours later users); ad coelum too (no objective connection) | 128–29 | B | **agreed**: a later possessor's title is the rival `later` or "might makes right", refuted (#2, `ae justify`). Nothing is held that was never taken up: `r` needs a take-up |
+| KH9 | Arbitration presupposes that every good may be controlled by someone, including its future use; denying it "excludes everyone without giving anyone the right to exclude" | 130–32 | A | **the same work as openness**. Kheir's premise that future use is controllable plays the role of R13 (a claim stays open until withdrawn). The model derives persistence from openness and R5 for argument in general, so it needs no narrower act. His "exclusion requires an excluder" matches the model's refutation of a "no one" verdict where a robot holds the good: the holder's counted dialogue refutes it |
 
 What it adds: the clearest statement of the objection that R5 answers. Kheir's way out (arbitration) supplies
 a premise equivalent to openness, the one the model already names.
@@ -269,9 +300,9 @@ his primary text. Rows already covered elsewhere are cited, not repeated.
 | HO1 | Arguing demonstrates the purpose of resolving conflict peacefully and of accepting the outcome; "let us argue, but I will fight you anyway" contradicts that purpose | IV–VI | A | **not used** (AV7, AV10): no result depends on a purpose |
 | HO2 | Whoever refuses to argue is owed no argument and isn't treated as a person in the matter | IV | A | **discrepancy**, as in S2: a robot that can argue but refuses keeps its body, because its counterfactual dialogue counts (R1) |
 | HO3 | Critics who say the norms bind only during argument claim their own claims hold outside it | IV | (reply) | **made exact**: the standard that counts only dialogues in progress fails its own test (`actual_fails_every`, MC2) |
-| HO4 | Avoiding all future conflict needs every good owned privately and recognisably | VI | A | Conflict-freedom isn't what selects (S10, K6). "Every good" is uniformity, a premise for goods arguing doesn't need (#4) |
+| HO4 | Avoiding all future conflict needs every good owned privately and recognisably | VI | A | Conflict-freedom isn't what selects (S10, KH6). "Every good" is uniformity, a premise for goods arguing doesn't need (#4) |
 | HO5 | Appropriation is by action, not by words or decrees: only action links a person to a thing objectively | VI | A | **agreed**: title by declaration is refuted (#8), and `r` needs a take-up |
-| HO6 | The first appropriator owns; a late-comer gets the thing only by consent, as owner (transfer) or as "rightful possessor" (conditional use-rights). Title is "prior and un-relinquished" | VI | A | **agreed, and the last word is R5**: a title lasts until it is relinquished, which the model derives from openness with R5 (#33). Kheir's gap (K1) is whether losing hold relinquishes. Use-rights are use by delivery (#28) |
+| HO6 | The first appropriator owns; a late-comer gets the thing only by consent, as owner (transfer) or as "rightful possessor" (conditional use-rights). Title is "prior and un-relinquished" | VI | A | **agreed, and the last word is R5**: a title lasts until it is relinquished, which the model derives from openness with R5 (#33). Kheir's gap (KH1) is whether losing hold relinquishes. Use-rights are use by delivery (#28) |
 | HO7 | The present possessor is presumed the owner; the burden of proof is on the opponent of the status quo | VI | A | **agreed**: the possessor keeps a contested good (#15), and force needs proof (E1) |
 | HO8 | An opponent who fails to prove his claim owes the proponent compensation for the time spent defending | VI | C | **answered by cases** (#48): a bare accusation is speech, uses none of the defendant's means, and owes nothing under any reading. One backed by a threat is force (#6, R10), the time it compels is a destroyed good, and compensation for it is #35: refuted under R7, consistent under R7″ and R7′. Deterring frivolous claims needs no severity, since a groundless accusation carries no force (E1) |
 | HO9 | One owns one's whole nature-given body, not just the parts arguing needs: physiology is not the logic of action. An implanted part taken from another is open to dispute, with the burden on its claimant | VI | A | **same verdict, other reason**: taking any part uses the body (#27). A part taken by force never passes title, since there is no release (R5), so the implant case is a claim of the person it was taken from, with the burden of proof as HO7 |
@@ -312,7 +343,7 @@ Next to read and encode:
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
 - Block's rejoinder to Murphy and Callahan (*Journal of Libertarian Studies* 22, 2011);
 - Kinsella, "Punishment and Proportionality: the Estoppel Approach" (*Journal of Libertarian Studies* 12(1),
-  1996);
+  1996): the same argument as KP1–KP14, expanded; its host refused the download;
 - van Dun's comment on Murphy and Callahan;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
 - From Avalos (2026): Long (2004) and Brennan (2013).

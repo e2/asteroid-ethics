@@ -182,7 +182,7 @@ that one may resist being silenced (enforceability), proportionate defence is th
 passes the test and is enforceable, at any scale of force and for any number of robots (`window`,
 `proportionate_onlyN`). Forfeiture of all protection fails the test; no force at all is unenforceable.
 Punishment beyond the act's degree, of the body or in goods, is refuted under every duration of the
-exemption; force after the act up to its degree turns on that duration, as follows. Kinsella's estoppel (1996b, known here through Eabrasu 2009; the attribution is provisional) licenses force proportionate
+exemption; force after the act up to its degree turns on that duration, as follows. Kinsella's estoppel (1996b, 1997) licenses force proportionate
 to the act after it has ended; whether that is consistent turns on how long the exemption lasts. If an
 aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
 only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
@@ -448,6 +448,8 @@ switches.
   *Libertarian Papers* 1, art. 20. (read)
 - Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale."
   *Le Banquet* 21. (via Eabrasu)
+- Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
+  30: 607–45; rev. as ch. 5 of *Legal Foundations of a Free Society* (2023). (read)
 - Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
   Studies* 12(1): 51–74. (via Eabrasu)
 - Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language,
