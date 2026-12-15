@@ -756,6 +756,13 @@ rounds are enumerated, for 2–4 units with 1–2 goods each.
 - **Answered by the victim only**: a D stronger than any one unit picks them off one by one. With 4 units
   of strength 3, a D of 4 becomes dominant in 44.54% and one of 8 in 97.23%.
 
+Lean proves the threshold for any strengths, any number of units and any delay (`AE.Dominance`): each
+taking moves the margin by two (`run_margin`); answered after at most k attempts, the coalition stops the
+D whatever it attempts iff it starts 2k ahead (`held`, and `dominant` for the converse, when every attempt
+succeeds); at once, the threshold is two (`at_once`); and the victim alone stops the D exactly when its
+taking failed (`victim_alone`). The enumeration adds only that, at these sizes, the D can find victims it
+outweighs.
+
 So W4 and W5 are one condition: the defenders together outweigh the D by more than it can take before they
 answer. Two things the model justifies are what keep it: anyone may defend (#36), and the record answers in
 time (W3 coverage and speed, #42). A D that starts stronger than everyone together is beyond any rule, as

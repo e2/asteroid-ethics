@@ -293,7 +293,8 @@ Two more concern the limits of defence (kernel.md §9.6, §9.13):
   once, exactly when it starts no more than two below their joint strength. Each taking moves the margin by
   two. Each round of delay costs two more, and defence by the victim alone loses to any aggressor stronger
   than one unit. So the assumptions that force works and that aggressors are few are one condition: the
-  defenders together outweigh the aggressor by more than it can take before they answer. Anyone may defend
+  defenders together outweigh the aggressor by more than it can take before they answer. Lean proves the
+  threshold for any strengths and any delay (`AE.Dominance`). Anyone may defend
   (section 4), and that is what keeps it.
 
 ## 8. Earlier replies, made exact

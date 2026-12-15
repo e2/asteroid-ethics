@@ -3501,3 +3501,61 @@ theorem unless_met {N : Type} (n : N) (M : Model N) (adm : ∀ m, M.just m → M
   fun j => fails (adm n j)
 
 end AE.Form
+
+/-!
+# A dominant aggressor (result #46, `ae variation dominance`, kernel.md §9.13)
+
+Strength is abstract here: `t` is the defenders' joint strength, `d` the aggressor's. A successful taking
+moves one unit of strength from the defenders to the aggressor; a failed one moves nothing. The engine's
+enumeration covers 2–4 units; these theorems hold for any strengths, any number of takings and any delay.
+-/
+namespace AE.Dominance
+
+/-- The defenders' joint strength and the aggressor's, after a sequence of attempts (`true`: it took). -/
+def run : List Bool → Int × Int → Int × Int
+  | [], s => s
+  | b :: bs, (t, d) => run bs (if b then (t - 1, d + 1) else (t, d))
+
+/-- Each taking moves the margin by two: the aggressor gains what the defenders lose. -/
+theorem run_margin (bs : List Bool) (s : Int × Int) :
+    (run bs s).1 - (run bs s).2 = s.1 - s.2 - 2 * bs.count true := by
+  induction bs generalizing s with
+  | nil => simp [run]
+  | cons b bs ih =>
+    obtain ⟨t, d⟩ := s
+    cases b <;> simp [run, ih] <;> omega
+
+/-- The coalition stops the aggressor (is at least as strong) exactly when it started two ahead per taking. -/
+theorem stopped_iff (bs : List Bool) (s : Int × Int) :
+    (run bs s).2 ≤ (run bs s).1 ↔ s.2 + 2 * bs.count true ≤ s.1 := by
+  have := run_margin bs s; omega
+
+/-- Answered by all after at most `k` attempts (`k` = the delay plus one), the aggressor is stopped whatever
+it attempts, if the coalition starts `2k` ahead. -/
+theorem held (k : Nat) (bs : List Bool) (hk : bs.length ≤ k) (s : Int × Int) (h : s.2 + 2 * k ≤ s.1) :
+    (run bs s).2 ≤ (run bs s).1 := by
+  have hc : bs.count true ≤ bs.length := List.count_le_length
+  rw [stopped_iff]; omega
+
+/-- And not otherwise: if the coalition starts less than `2k` ahead, `k` successful takings leave the
+aggressor stronger than all of them, so nothing can stop it. Each round of delay costs two more. -/
+theorem dominant (k : Nat) (s : Int × Int) (h : s.1 < s.2 + 2 * k) :
+    (run (List.replicate k true) s).1 < (run (List.replicate k true) s).2 := by
+  have := run_margin (List.replicate k true) s
+  simp at this; omega
+
+/-- Answered at once (`k = 1`): the threshold is two. -/
+theorem at_once (s : Int × Int) :
+    (∀ b, (run [b] s).2 ≤ (run [b] s).1) ↔ s.2 + 2 ≤ s.1 := by
+  constructor
+  · intro h; have := (stopped_iff [true] s).1 (h true); simpa using this
+  · intro h b; exact held 1 [b] (by simp) s (by omega)
+
+/-- Defence by the victim only: with strength `v`, a taking succeeds when the aggressor is stronger
+(`v < d`), and the victim alone stops the aggressor afterwards exactly when the taking failed. So the victim
+alone can answer only attempts that fail, and an aggressor stronger than any one unit picks them off. -/
+theorem victim_alone (v d : Int) :
+    (let a := if v < d then (v - 1, d + 1) else (v, d); a.2 ≤ a.1) ↔ ¬ v < d := by
+  by_cases h : v < d <;> simp [h] <;> omega
+
+end AE.Dominance
