@@ -236,6 +236,7 @@ world`, the "strike first" world). In it, every functional robot in the first ro
 nothing has proven an aggressor. Two functional robots and one dysfunctional one are checked over three
 rounds, across every scenario. Every scenario fails, and in all but 0.01% no functional robot is left:
 robots that can't tell an honest unit from a hostile one strike each other as often as the hostile one.
+With three functional robots every scenario still fails, and 41% leave none.
 The order that uses force only on proof fails in none. The agency argument's prediction holds in the model.
 Still, the thesis doesn't depend on it: it is corroboration, not proof.
 

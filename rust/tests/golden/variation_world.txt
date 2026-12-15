@@ -25,3 +25,5 @@ the kernel in different worlds, share of scenarios
   disguise aggr., staged     3       23,515,753,066,623    3.14%    1.13%   40.21%  0.0000%
   no wills                   3       14,745,908,856,477    0.00%    0.00%   40.00%  0.0000%
   strike first               3              691,782,540  100.00%   99.99%    0.00%  0.0000%
+  strike first, 3F           2              183,043,656  100.00%   41.29%    0.00%  0.0000%
+  strike first, each round   3              691,782,540  100.00%   99.99%    0.00%  0.0000%

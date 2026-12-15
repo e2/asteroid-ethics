@@ -4,7 +4,7 @@
 use ae::ctx::Ctx;
 use ae::engine::{drone_options, enforce_options, initial_states, step};
 use ae::justice::{claims, enforcement};
-use ae::params::{Custody, Disguise, Params, Record, Rule, Rules};
+use ae::params::{Custody, Disguise, Params, Preempt, Record, Rule, Rules};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Every state reachable within `h` rounds; on each, every enforcement step and every claim is checked.
@@ -78,7 +78,8 @@ fn disguises() {
 /// Pre-emption: the strikers are aggressors, and enforcement against them stays just.
 #[test]
 fn preemption() {
-    check(Params { preempt: true, ..Params::default() }, 3);
+    check(Params { preempt: Preempt::First, ..Params::default() }, 3);
+    check(Params { preempt: Preempt::Always, ..Params::default() }, 3);
 }
 
 /// Honest mistakes (W8) are repaid and never punished (E5).

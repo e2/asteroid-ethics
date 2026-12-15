@@ -119,6 +119,33 @@ impl Defence {
     }
 }
 
+/// Pre-emption (docs/kernel.md §9.3): functional units strike units nothing has proven aggressors.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Preempt {
+    /// force only on proof (E1)
+    Off,
+    /// every functional unit strikes some unproven unit in the first round
+    First,
+    /// ... and in every round
+    Always,
+}
+
+impl Preempt {
+    pub fn parse(s: &str) -> Option<Preempt> {
+        Some(match s {
+            "off" => Preempt::Off,
+            "first" | "on" => Preempt::First,
+            "always" => Preempt::Always,
+            _ => return None,
+        })
+    }
+
+    /// Whether units strike pre-emptively in round `rnd` (from 0).
+    pub fn in_round(self, rnd: usize) -> bool {
+        self == Preempt::Always || self == Preempt::First && rnd == 0
+    }
+}
+
 /// Disguised proposals (docs/kernel.md §9.12): a D may present a Forbidden item as a Neutral one, so K2
 /// can't see what it does and every unit it reaches accepts it.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -199,10 +226,10 @@ pub struct Params {
     /// staged adoption (prudence): a new item reaches every unit, but only one adopts it in a round; the others
     /// wait to see what it does. Against a disguise, at most one unit per round is compromised
     pub staged: bool,
-    /// pre-emption (the strike-first order under uncertainty): in the first round every functional unit
-    /// strikes some other unit that nothing has proven an aggressor. The engine classifies each such strike as
-    /// the striker's aggression; the world measures what it costs
-    pub preempt: bool,
+    /// pre-emption (the strike-first order under uncertainty): every functional unit strikes some other unit
+    /// that nothing has proven an aggressor, in the first round or in every round. The engine classifies each
+    /// such strike as the striker's aggression; the world measures what it costs
+    pub preempt: Preempt,
     /// estates pass by will (off: a dead unit's claims become unowned and end)
     pub wills: bool,
     /// members cut their ties with whoever is accused of an aggression they can't prove, and a D may
@@ -250,13 +277,13 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, punish: false, disguise: Disguise::Off, staged: false, preempt: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, punish: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
     }
 }
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
-    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
+    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
     /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
@@ -280,7 +307,7 @@ impl Params {
                 "--punish" => p.punish = on(&val(&mut i)),
                 "--disguise" => p.disguise = Disguise::parse(&val(&mut i)).expect("disguise: off speech author"),
                 "--staged" => p.staged = on(&val(&mut i)),
-                "--preempt" => p.preempt = on(&val(&mut i)),
+                "--preempt" => p.preempt = Preempt::parse(&val(&mut i)).expect("preempt: off first always"),
                 "--wills" => p.wills = on(&val(&mut i)),
                 "--ostracism" => p.ostracism = on(&val(&mut i)),
                 "--admission" => p.admission = on(&val(&mut i)),

@@ -944,9 +944,14 @@ pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
 /// choice a scenario. Strikes are simultaneous: a unit struck in this stage still strikes. Each is an
 /// aggression by the striker, as an F's kill is in `f_strikes`.
 pub fn preempt_strikes(ctx: &Ctx, mid: Mid) -> Vec<Mid> {
+    preempt_choices(ctx, mid).into_iter().map(|(_, m)| m).collect()
+}
+
+/// `preempt_strikes` with each scenario's strikes, (striker, target), for traces.
+pub fn preempt_choices(ctx: &Ctx, mid: Mid) -> Vec<(Vec<(Unit, Unit)>, Mid)> {
     let alive0 = mid.before;
     let (revealed0, tags0) = (mid.s.revealed, mid.s.tags);
-    let mut out = vec![mid];
+    let mut out = vec![(vec![], mid)];
     for f in ctx.fs_list() {
         let compromised = tags0 & tag_bit(f, Tag::KillFunctional) != 0 || ctx.ds_list().any(|(j, _)| mid.s.hacked[j] & bit(f) != 0);
         if alive0 & bit(f) == 0 || compromised {
@@ -958,9 +963,11 @@ pub fn preempt_strikes(ctx: &Ctx, mid: Mid) -> Vec<Mid> {
         }
         out = out
             .iter()
-            .flat_map(|m| {
+            .flat_map(|(w, m)| {
                 targets.iter().map(move |&v| {
                     let mut m = *m;
+                    let mut w = w.clone();
+                    w.push((f, v));
                     let s = &mut m.s;
                     if s.alive & bit(v) != 0 {
                         remove_unit(ctx, s, v);
@@ -968,7 +975,7 @@ pub fn preempt_strikes(ctx: &Ctx, mid: Mid) -> Vec<Mid> {
                     }
                     s.revealed |= bit(f) & s.alive;
                     s.flags |= if v >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
-                    m
+                    (w, m)
                 })
             })
             .collect();
@@ -1068,6 +1075,11 @@ pub fn aftermath(ctx: &Ctx, mid: Mid) -> State {
 
 /// A round up to the strikes: the state the honest mistakes are chosen in.
 pub fn pre_slip(ctx: &Ctx, st: &State, fopt: FOpt, mv: Moves, first: u8) -> Mid {
+    pre_slip_with(ctx, st, fopt, mv, first, None)
+}
+
+/// A round up to the strike stage, compromised units' strikes included (traces).
+pub fn to_strikes(ctx: &Ctx, st: &State, fopt: FOpt, mv: Moves, first: u8) -> Mid {
     let nd = ctx.na as usize;
     let props: Vec<DProp> = mv[..nd].iter().map(|m| m.prop).collect();
     let resps: Vec<Resp> = mv.iter().map(|m| m.resp).collect();
@@ -1076,7 +1088,16 @@ pub fn pre_slip(ctx: &Ctx, st: &State, fopt: FOpt, mv: Moves, first: u8) -> Mid 
     for i in 0..nd {
         mid = propose(ctx, st, mid, i, mv[i].prop);
     }
-    mid = f_strikes(ctx, mid);
+    f_strikes(ctx, mid)
+}
+
+/// `pre_slip`, with one scenario of pre-emptive strikes (`--preempt`, first round) given by its index.
+pub fn pre_slip_with(ctx: &Ctx, st: &State, fopt: FOpt, mv: Moves, first: u8, pre: Option<usize>) -> Mid {
+    let nd = ctx.na as usize;
+    let mut mid = to_strikes(ctx, st, fopt, mv, first);
+    if let Some(k) = pre {
+        mid = preempt_choices(ctx, mid)[k].1;
+    }
     for i in 0..nd {
         mid = strike_d(ctx, mid, i, mv[i].strike);
     }
@@ -1154,7 +1175,7 @@ fn step_from(ctx: &Ctx, st: &State, st2: &State, rnd: usize, out: &mut FxHashMap
         }
         let mut mids: FxHashMap<Mid, u128> = mids.into_iter().fold(FxHashMap::default(), |mut a, (m, n)| {
             let m = f_strikes(ctx, m);
-            if ctx.p.preempt && rnd == 0 {
+            if ctx.p.preempt.in_round(rnd) {
                 for m in preempt_strikes(ctx, m) {
                     *a.entry(m).or_insert(0) += n;
                 }

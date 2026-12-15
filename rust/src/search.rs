@@ -2,7 +2,8 @@
 //! unbounded-horizon closure (`reach`), and single traces (`example`).
 
 use crate::ctx::Ctx;
-use crate::engine::{aftermath, all_choices, enforce_options, f_options, initial_states, lot_orders, pre_slip, settle, slip, slips_of, step};
+use crate::params::Unit;
+use crate::engine::{aftermath, all_choices, enforce_options, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, step};
 use crate::outcome::{conclusion, Outcome, FAIL_TEXT};
 use crate::params::Units;
 use crate::state::{DProp, FAct, FOpt, Move, Moves, Slip, State, Strike};
@@ -193,11 +194,13 @@ pub struct TraceStep {
     pub fopt: FOpt,
     pub mv: Moves,
     pub slip: Slip,
+    /// pre-emptive strikes (striker, target), `--preempt` in the first round
+    pub pre: Vec<(Unit, Unit)>,
     pub state: State,
 }
 
 /// Every (F option, Ds' moves, lot, mistake) of one round with the state it leads to.
-pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<(FOpt, Moves, Slip, State)> {
+pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<(FOpt, Moves, Slip, Vec<(Unit, Unit)>, State)> {
     let mut out = Vec::new();
     let nd = ctx.na as usize;
     for st in &crate::engine::drone_options(ctx, st) {
@@ -224,11 +227,19 @@ pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<(FOpt, Moves, Slip,
                 for mv in all {
                     let props: Vec<DProp> = mv[..nd].iter().map(|m| m.prop).collect();
                     for first in lot_orders(fopt.act, &props) {
-                        let pre = pre_slip(ctx, &st2, fopt, mv, first);
-                        for sl in slips_of(ctx, &pre.s) {
-                            let mut s = aftermath(ctx, slip(ctx, pre, sl));
-                            s.alive &= !strip;
-                            out.push((fopt, mv, sl, s));
+                        let picks: Vec<(Option<usize>, Vec<(Unit, Unit)>)> = if ctx.p.preempt.in_round(rnd) {
+                            let mid = crate::engine::to_strikes(ctx, &st2, fopt, mv, first);
+                            preempt_choices(ctx, mid).into_iter().enumerate().map(|(k, (w, _))| (Some(k), w)).collect()
+                        } else {
+                            vec![(None, vec![])]
+                        };
+                        for (k, w) in picks {
+                            let pre = pre_slip_with(ctx, &st2, fopt, mv, first, k);
+                            for sl in slips_of(ctx, &pre.s) {
+                                let mut s = aftermath(ctx, slip(ctx, pre, sl));
+                                s.alive &= !strip;
+                                out.push((fopt, mv, sl, w.clone(), s));
+                            }
                         }
                     }
                 }
@@ -295,8 +306,8 @@ pub fn example(ctx: &Ctx, h: usize, want: &str) -> Option<Vec<TraceStep>> {
     path.reverse();
     let mut trace = Vec::new();
     for rnd in 0..h {
-        let (fopt, mv, slip, s) = round_moves(ctx, &path[rnd], rnd).into_iter().find(|x| x.3 == path[rnd + 1])?;
-        trace.push(TraceStep { round: rnd + 1, fopt, mv, slip, state: s });
+        let (fopt, mv, slip, pre, s) = round_moves(ctx, &path[rnd], rnd).into_iter().find(|x| x.4 == path[rnd + 1])?;
+        trace.push(TraceStep { round: rnd + 1, fopt, mv, slip, pre, state: s });
     }
     Some(trace)
 }
@@ -348,7 +359,8 @@ pub fn show_example(ctx: &Ctx, h: usize, want: &str) -> String {
             Slip::Breach(f, n) => format!("; by mistake {} breaks {}", ctx.name(f), crate::state::describe_norm(ctx, n)),
             Slip::Arm(f) => format!("; {} does something that looks like preparing a kill", ctx.name(f)),
         };
-        out += &format!("  round {}: {fdesc}; {ddesc}{sdesc}\n", t.round);
+        let pdesc: String = t.pre.iter().map(|&(f, v)| format!("; {} strikes {} pre-emptively", ctx.name(f), ctx.name(v))).collect();
+        out += &format!("  round {}: {fdesc}; {ddesc}{sdesc}{pdesc}\n", t.round);
         let norms: Vec<String> = ctx.norms(s.norms).map(|n| crate::state::describe_norm(ctx, n)).collect();
         out += &format!(
             "     -> alive {}, revealed {}, outside {}, shunned by {}, norms [{}]\n",
