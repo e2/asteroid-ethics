@@ -1180,18 +1180,29 @@ premise, the **bridge**: a justified rule passes the test. Lean `AE.Form.refuted
 **Russell's barrier.** Russell (2022) proves Hume's law in a limited form. A sentence is *normative* if its
 truth can change when only the norms change: the same worlds, other ideal ones (an S-shift, p. 625). Premises
 no such shift can falsify entail a normative conclusion only if every shift of every model of the premises
-satisfies it (the Limited Normative Barrier, p. 626, an instance of her Theorem 2, p. 614). Lean states the
-barrier for this model. A model holds the facts about rules and an assignment of which are justified, and a
-shift changes the assignment only. From facts alone, "this rule is unjustified" never follows, because a
-shift that counts the rule justified keeps every fact (`barrier`, and `bridge_needed`).
+satisfies it (the Limited Normative Barrier, p. 626, an instance of her Theorem 2, p. 614).
+
+What Lean proves (`AE.Form`) is a two-field version of that idea, an analogue, not her theorem. A `Model`
+has two fields: `passes`, the facts about rules, and `just`, an assignment of which rules are justified. A
+`Shift` keeps `passes` and may change `just`, for instance to true everywhere. Then:
+- `barrier`: a premise closed under shifts can't entail "this rule is unjustified", because the
+  constant-true assignment is a shift;
+- `bridge_needed`: such an assignment exists that ignores every failure;
+- `unless_met`: given "justified implies passes", failing implies unjustified, which is modus tollens;
+- `forfeiture_unjustified`: that modus tollens applied to one failing reading.
+
+None of this is deep. Its use is to make the shape of the step exact: from facts alone no verdict of
+"unjustified" follows, and with the bridge it follows at once. That Russell's Theorem 2, over her full
+semantics of worlds and ideal worlds, has the same shape is an analogy the two-field model illustrates,
+not something Lean proves.
 
 **The unless clause, and ought implies can.** Russell's own example of an argument that meets the clause is
 Mavrodes' "ought implies can": ¬◇p ⊢ ¬Op (§2.1, p. 605; §5.5, p. 627). It is valid in her deontic logic
 because the logic admits only models whose ideal worlds are possible ones. Then no shift can make an
 impossible act obligatory. The bridge has exactly this form: "justified implies passes the test". Read as a
 constraint on which assignments of "justified" are admissible, as "ideal worlds are possible" is in her
-logic, it makes "fails the test ⊢ unjustified" valid. It meets the clause in every admissible model and
-every admissible shift (`unless_met`). So there are two ways to state the model's normative step, and both
+logic, it makes "fails the test ⊢ unjustified" valid. In the two-field model it holds in every admissible model and
+every admissible shift (`unless_met`), which by the analogy above is how it would meet the clause. So there are two ways to state the model's normative step, and both
 are honest about Hume's law:
 - as a premise, the bridge, which the barrier shows can't be dropped;
 - as part of the logic of justification, where it has the standing of ought-implies-can. Russell notes that

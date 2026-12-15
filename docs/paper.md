@@ -36,8 +36,9 @@ the good rather than passing it; limited liability is a credit term toward credi
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
 withholding as prevention fails the test (positive duties to provide are not modelled). Universalisability needs no separate premise: renaming robots
 renames the verdict. Every result is a fact about a rule; the one normative premise, that a justified rule
-passes the test, is stated, and its role is proved. Read as a constraint on admissible norms, it meets the
-unless clause of Russell's barrier the way "ought implies can" does, so Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
+passes the test, is stated, and its role is proved. Read as a constraint on admissible norms, it plays the part "ought implies can" plays for the
+unless clause of Russell's barrier; Lean checks a two-field analogue of that barrier (facts about rules,
+and an assignment of which are justified), not her theorem. So Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
 mapping published objections and replies, with page numbers, to the results.
 
 ## 1. Introduction
