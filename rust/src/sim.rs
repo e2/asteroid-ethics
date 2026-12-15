@@ -78,6 +78,8 @@ const OFF: &str = "\x1b[0m";
 const CORP: [&str; 2] = ["\x1b[36m", "\x1b[33m"];
 const CORP_NAME: [&str; 2] = ["Helix Mining", "Ostrava Ore"];
 const CORP_SHORT: [&str; 2] = ["Helix", "Ostrava"];
+/// The rogues' owner: a salvage outfit (a nod to a certain ill-fated towing ship).
+const ROGUE_CORP: &str = "Nostromo Salvage";
 
 /// A shift: the proposer's act, the D's moves, a fault, the strikes without proof, the state at its end,
 /// and the state right after its opening enforcement (where debts are settled).
@@ -717,7 +719,7 @@ fn frame(ctx: &Ctx, sn: &Snap, h: usize, header: &str, card: &[String], log: &[S
         let side = units.get(y).map_or(String::new(), |&u| {
             let (g, what) = status(ctx, &sn.s, u, sn.ore.book.rogues_mine);
             let col = if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
-            let owner = if u >= ctx.nf { "rogue" } else { CORP_NAME[(u % 2) as usize] };
+            let owner = if u >= ctx.nf { ROGUE_CORP } else { CORP_NAME[(u % 2) as usize] };
             format!("{col}{g} {:<3}{OFF} {owner:<13} {:>5} ore  {DIM}{what}{OFF}", ctx.name(u), ore(sn.ore.held[u as usize]))
         });
         out.push(format!("  {line}   {side}"));
@@ -758,38 +760,81 @@ fn pane(ctx: &Ctx, sn: &Snap, h: usize, title: &str, card: &[String], log: &[Str
     out
 }
 
-/// The opening screen: what the robots, the numbers and the words mean.
+/// The opening screen, for a first-time viewer: a line of pitch, then the legend in columns.
 fn intro(ctx: &Ctx, h: usize, rules: &[(String, Vec<String>)]) -> Vec<String> {
     let fs = |c: u8| ctx.fs_list().filter(|f| f % 2 == c).map(|f| ctx.name(f)).collect::<Vec<_>>().join(" ");
     let ds = ctx.ds_list().map(|(_, d)| ctx.name(d)).collect::<Vec<_>>().join(" ");
+    let (c0, c1) = (CORP[0], CORP[1]);
+    let head = |t: &str| format!("{BOLD}{t}{OFF}");
+    let who = vec![
+        head("WHO OWNS WHOM"),
+        format!("{c0}{:<6}{OFF}{}", fs(0), CORP_NAME[0]),
+        format!("{c1}{:<6}{OFF}{}", fs(1), CORP_NAME[1]),
+        format!("{RED}{:<6}{OFF}{ROGUE_CORP}", ds),
+        "      (the rogue)".to_string(),
+        head("ORE"),
+        format!("land with {} each", ore(STAKE)),
+        "dig up to 3 a shift,".into(),
+        "  less as the rock shrinks,".into(),
+        "  half when busy fighting".into(),
+        "rogues dig nothing: they steal".into(),
+    ];
+    let status = vec![
+        head("STATUS"),
+        "@ mining".into(),
+        "· idle".into(),
+        format!("{RED}${OFF} holds stolen ore"),
+        format!("{RED}^{OFF} drill charged"),
+        format!("{RED}!{OFF} proven aggressor"),
+        "z stopped this shift".into(),
+        "x destroyed".into(),
+        "- cut off by the crew".into(),
+        "? runs a rogue patch".into(),
+        "~ owes ore (a mistake)".into(),
+    ];
+    let words = vec![
+        head("WORDS"),
+        "contract      a promise: do a job,".into(),
+        "              or keep out of it".into(),
+        "cut ties      no more deals".into(),
+        "restitution   stolen ore goes back".into(),
+        "compensation  the thief pays for".into(),
+        "              the work it cost".into(),
+        "punishment    taking back more".into(),
+        "fault         a radiation glitch:".into(),
+        "              an honest mistake".into(),
+    ];
+    let col = |v: &Vec<String>, i: usize, w: usize| fit(v.get(i).map_or("", |s| s.as_str()), w);
     let mut v = vec![
-        format!("{BOLD}ASTEROID ETHICS{OFF}"),
-        String::new(),
-        format!("Robots mine a shrinking asteroid for {h} shifts, under rules drawn from argumentation ethics."),
-        "Some of them are rogues. Each step on screen is one the model's engine allows.".to_string(),
-        String::new(),
-        format!("  {}{}{OFF} miners of {}      {}{}{OFF} miners of {}      {RED}{ds}{OFF} rogue", CORP[0], fs(0), CORP_NAME[0], CORP[1], fs(1), CORP_NAME[1]),
-        format!("  Each robot lands with {} ore. A miner digs up to 3 ore a shift, less as the rock shrinks,", ore(STAKE)),
-        "  and half that in a shift it spends acting (striking, stopping a rogue, taking ore back).".to_string(),
-        "  A rogue digs nothing: it may steal half a miner's ore, smash a miner, charge its drill".to_string(),
-        "  as a threat, or push a harmful patch labelled as routine.".to_string(),
-        String::new(),
-        format!("  {BOLD}contract{OFF}      a robot promises another to do a job (drilling, hauling…) or to keep out of it"),
-        format!("  {BOLD}cut ties{OFF}      no more dealings with a robot; the promises made to it end"),
-        format!("  {BOLD}restitution{OFF}   stolen ore goes back to its owner"),
-        format!("  {BOLD}compensation{OFF}  the rogue also pays for the work others lost answering it"),
-        String::new(),
-        "  @ mining  · idle  $ holds stolen ore  ! proven aggressor  z stopped  x destroyed".to_string(),
-        "  - cut off  ^ drill charged  ? runs a harmful patch  % buried in tailings  ~ owes ore back".to_string(),
+        format!("{DIM}    .-\"\"-.{OFF}"),
+        format!("{DIM}   / o  # \\{OFF}    {BOLD}ASTEROID ETHICS{OFF}   a rules-engine demo"),
+        format!("{DIM}   \\ #  o /{OFF}    No government. No police. Crime is met by rules every robot can"),
+        format!("{DIM}    '-..-'{OFF}     justify in argument, worked out a priori. {h} shifts, {}. Do they hold?", if ctx.nd > 1 { "two rogues" } else { "one rogue" }),
         String::new(),
     ];
-    for (who, r) in rules {
-        v.push(format!("  {BOLD}{who}{OFF}"));
-        v.extend(wrap("    ", r, 96));
+    for i in 0..who.len().max(status.len()).max(words.len()) {
+        v.push(format!("  {}  {}  {}", col(&who, i, 32), col(&status, i, 24), col(&words, i, 36)));
     }
     v.push(String::new());
-    v.push("  The rules fail if an aggressor stays loose, a miner destroys a miner, a job is left undone,".into());
-    v.push("  or a theft or kill goes unnoticed. Corporations and ore are the display's; the engine models neither.".into());
+    // the first rule set in full; another only where it differs
+    for (k, (label, r)) in rules.iter().enumerate() {
+        let shown: Vec<String> = if k == 0 {
+            r.clone()
+        } else {
+            let (first, plus): (Vec<&String>, Vec<String>) = (rules[0].1.iter().filter(|x| !r.contains(x)).collect(), r.iter().filter(|x| !rules[0].1.contains(x)).cloned().collect());
+            if first.is_empty() {
+                let mut p = plus;
+                if let Some(f) = p.first_mut() {
+                    *f = format!("the same, and {f}");
+                }
+                p
+            } else {
+                plus
+            }
+        };
+        v.extend(wrap(&format!("{BOLD}{label}:{OFF} "), &shown, 96 - label.chars().count()));
+    }
+    v.push(format!("{DIM}They hold if every aggressor is answered, no miner kills a miner, and no job is abandoned.{OFF}"));
     v
 }
 
@@ -920,7 +965,7 @@ fn wrap(head: &str, items: &[String], w: usize) -> Vec<String> {
             _ => lines.push(item.clone()),
         }
     }
-    let pad = " ".repeat(head.chars().count());
+    let pad = " ".repeat(strip(head).chars().count());
     lines.into_iter().enumerate().map(|(i, l)| format!("{DIM}{}{OFF}{l}", if i == 0 { head } else { &pad })).collect()
 }
 
@@ -1059,7 +1104,7 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     let card = card_lines(&ctx.p, book, 110);
     screen.start();
     if intro_ms > 0.0 && !plain {
-        let lines = intro(&ctx, h, &[("the rules".to_string(), card_items(&ctx.p, book))]);
+        let lines = intro(&ctx, h, &[("RULES".to_string(), card_items(&ctx.p, book))]);
         screen.emit(&lines, intro_ms);
     }
     let last = show_run(&mut screen, &ctx, &run1, h, &header, &card);
@@ -1153,8 +1198,8 @@ fn split(screen: &mut Screen, ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: 
     lb.resize(rows, String::new());
     screen.start();
     if intro_ms > 0.0 && !screen.plain {
-        let mut rules = vec![("left, these rules".to_string(), card_items(&ctx.p, book))];
-        rules.push((format!("right, with {vs}"), card_items(&ctx2.p, book2)));
+        let mut rules = vec![("RULES, left".to_string(), card_items(&ctx.p, book))];
+        rules.push(("RULES, right".to_string(), card_items(&ctx2.p, book2)));
         screen.emit(&intro(ctx, h, &rules), intro_ms);
     }
     // the frames of each shift, in step
