@@ -350,6 +350,21 @@ author's act if an agent executing it is the author's means. That is the reading
 force (§4), and with it a firm's officer, or an owner, who orders a taking answers as its author, and a
 shareholder who doesn't, doesn't (firms, above).
 
+In the projects world (2 rounds, bodies and defence) a round's changes may be made in a common project of
+two robots (`AB+`, `AC+`, `BC+`): the bank robbery, where one partner takes and the other didn't order it
+(Graf 2011, literature GR8).
+
+| Rule | the hand | the project (a common project's acts are each partner's) |
+|---|---|---|
+| the hand answers | AE | AE |
+| joint and several: the taker's partner in that round's project answers too | refuted at `[ABCA BC+ABCB]` | consistent |
+| standing partnership: anyone ever the taker's partner answers | refuted at `[ABCA BC+ABCB]` | refuted at `[BC+ABCA ABCB]` |
+
+So joint liability for a partner's unordered act is a reading, C13, the same in kind as authorship (C5):
+consistent if a common project's acts are each partner's, refuted if only the hand acts. Neither reading
+lets it outlast the project. A robot that was once the taker's partner doesn't answer for a taking made
+outside their project.
+
 **Resets** (`ae justify --resets`, 3 rounds):
 
 | Reading | Test | Surviving rule |

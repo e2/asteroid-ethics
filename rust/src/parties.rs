@@ -10,6 +10,10 @@
 //! - **threats** (2 rounds, with bodies and defence): the round's changes may be made under a robot's threat
 //!   (`A!`, `B!`, `C!`). Does the robot threatened into a taking answer, or its threatener?
 //!
+//! - **projects** (2 rounds, with bodies and defence): the round's changes may be made in a common project of
+//!   two robots (`AB+`, `AC+`, `BC+`). Does a partner answer for a taking by the other that it didn't order
+//!   (group crime, joint and several liability; Graf 2011, literature GR8)?
+//!
 //! Dialogues count as in `justify`: robot x arguing from round s presupposes that no one else may use its
 //! body, nor the good it held at s until it lets it go (drops it, or gives it); one begun earlier binds those
 //! begun later, actual or counterfactual. Defence, in the orders world: where a robot uses means the counted
@@ -40,7 +44,25 @@ const EV_ORDER_C: u8 = 9;
 /// The round's changes were made under A's (B's, C's) threat to the robot making them.
 const EV_THREAT_A: u8 = 10;
 const EV_THREAT_C: u8 = 12;
-const EV_TEXT: [&str; 13] = ["", ">", "=A", "=B", "vA", "vB", "vC", "A:", "B:", "C:", "A!", "B!", "C!"];
+/// The round's changes were made in a common project of A and B (A and C, B and C).
+const EV_PROJ_AB: u8 = 13;
+const EV_PROJ_BC: u8 = 15;
+const EV_TEXT: [&str; 16] = ["", ">", "=A", "=B", "vA", "vB", "vC", "A:", "B:", "C:", "A!", "B!", "C!", "AB+", "AC+", "BC+"];
+
+/// The two partners of the round's project, if any.
+fn partners(x: Round) -> Option<[u8; 2]> {
+    match x.ev {
+        EV_PROJ_AB => Some([0, 1]),
+        14 => Some([0, 2]),
+        EV_PROJ_BC => Some([1, 2]),
+        _ => None,
+    }
+}
+
+/// x and y are partners in the project of round x.
+fn partner_of(r: Round, x: u8, y: u8) -> bool {
+    x != y && partners(r).is_some_and(|p| p.contains(&x) && p.contains(&y))
+}
 
 /// One round: who controls each body (0 A, 1 B, 2 C), who holds the good (0 nobody, 1 A, 2 B, 3 C), and what
 /// happened besides.
@@ -172,6 +194,30 @@ fn answers_threat(h: &[Round], res: usize, excused: bool, threat: bool) -> u8 {
     }
 }
 
+/// The victim may use the body of robot o (else AE): if o took, or if o is the taker's partner in the project
+/// of the round of the taking (`standing`: in the project of any round so far).
+fn answers_joint(h: &[Round], res: usize, standing: bool) -> u8 {
+    if res == GOOD {
+        return ae(h, res);
+    }
+    let o = res as u8;
+    let last = h[h.len() - 1];
+    match taking(h) {
+        Some((t, v)) if v != o && (t == o || partner_of(last, o, t) || (standing && h.iter().any(|&x| partner_of(x, o, t)))) => v,
+        _ => o,
+    }
+}
+
+const PROJECT_RULES: [Rule; 3] = [
+    Rule { name: "the hand answers: a partner doesn't answer for a taking it didn't make", ae: true, f: |h, r| answers(h, r, true, false, false) },
+    Rule {
+        name: "joint and several: the victim may also use the body of the taker's partner in the project of that round",
+        ae: false,
+        f: |h, r| answers_joint(h, r, false),
+    },
+    Rule { name: "standing partnership: and of a robot that was ever the taker's partner, in any round's project", ae: false, f: |h, r| answers_joint(h, r, true) },
+];
+
 const THREAT_RULES: [Rule; 3] = [
     Rule { name: "the hand answers, threatened or not", ae: false, f: |h, r| answers_threat(h, r, false, false) },
     Rule { name: "the threatener answers instead: a robot threatened into a taking is excused", ae: false, f: |h, r| answers_threat(h, r, true, true) },
@@ -197,6 +243,8 @@ struct World {
 struct Waiver {
     author: bool,
     duress: bool,
+    /// also the taker's partner in the round's project, since a common project's acts are each partner's
+    project: bool,
 }
 
 fn build(rounds: usize, evs: &[u8], bodies: bool, wv: Waiver) -> World {
@@ -272,6 +320,7 @@ fn build(rounds: usize, evs: &[u8], bodies: bool, wv: Waiver) -> World {
         (uses(q, x) && !forced)
             || (wv.author && last.ev == EV_ORDER_A + x && (0..3u8).any(|y| y != x && uses(q, y)))
             || (wv.duress && threatener(last) == Some(x) && (0..3u8).any(|y| y != x && uses(q, y)))
+            || (wv.project && (0..3u8).any(|y| partner_of(last, x, y) && uses(q, y)))
     };
     let mut reqs = vec![];
     for (k, d) in ds.iter().enumerate().filter(|(k, _)| counted[*k]) {
@@ -331,14 +380,14 @@ pub fn report() -> String {
     let mut out = String::from("three parties: robots A, B and C, one good; answerability with reliance\n");
     out += "a history records, each round, who controls A's, B's and C's body and who holds the good, e.g. [ABCA]\n";
     let evs = [EV_NONE, EV_GIFT, EV_RULE_A, EV_RULE_B, EV_VOTE_A, EV_VOTE_A + 1, EV_VOTE_C];
-    let w = build(3, &evs, false, Waiver { author: false, duress: false });
+    let w = build(3, &evs, false, Waiver { author: false, duress: false, project: false });
     writeln!(out, "\ngoods, 3 rounds ({} histories): a gift (`>`), C's ruling as arbiter (`=A`, `=B`), a majority's vote (`vA`, `vB`, `vC`):", w.points.len()).unwrap();
     verdicts(&mut out, &w, &GOODS_RULES, "  ");
     out += "\norders, 2 rounds, with bodies and defence; a round's changes may be made on a robot's order (`A:`, `B:`, `C:`);\n";
     out += "B is C's robot:\n";
     let evs = [EV_NONE, EV_ORDER_A, EV_ORDER_A + 1, EV_ORDER_C];
     for (label, author) in [("the hand (an aggressor can't object to force while it uses another's means)", false), ("the author too (nor can a robot whose order it carries out)", true)] {
-        let w = build(2, &evs, true, Waiver { author, duress: false });
+        let w = build(2, &evs, true, Waiver { author, duress: false, project: false });
         writeln!(out, "  reading: {label}; {} histories", w.points.len()).unwrap();
         verdicts(&mut out, &w, &ORDER_RULES, "    ");
     }
@@ -346,9 +395,17 @@ pub fn report() -> String {
     out += "robot making them (`A!`, `B!`, `C!`): the soldier who takes at gunpoint:\n";
     let evs = [EV_NONE, EV_THREAT_A, EV_THREAT_A + 1, EV_THREAT_C];
     for (label, duress) in [("the hand (a threat changes nothing about whose act it is)", false), ("duress (a threatened act is its threatener's: R10)", true)] {
-        let w = build(2, &evs, true, Waiver { author: false, duress });
+        let w = build(2, &evs, true, Waiver { author: false, duress, project: false });
         writeln!(out, "  reading: {label}; {} histories", w.points.len()).unwrap();
         verdicts(&mut out, &w, &THREAT_RULES, "    ");
+    }
+    out += "\nprojects, 2 rounds, with bodies and defence; a round's changes may be made in a common project of two robots\n";
+    out += "(`AB+`, `AC+`, `BC+`): the bank robbery, where one partner takes and the other didn't order it:\n";
+    let evs = [EV_NONE, EV_PROJ_AB, EV_PROJ_AB + 1, EV_PROJ_BC];
+    for (label, project) in [("the hand (only the robot that uses another's means)", false), ("the project (a common project's acts are each partner's)", true)] {
+        let w = build(2, &evs, true, Waiver { author: false, duress: false, project });
+        writeln!(out, "  reading: {label}; {} histories", w.points.len()).unwrap();
+        verdicts(&mut out, &w, &PROJECT_RULES, "    ");
     }
     out += "\na third party can't make title: not a buyer in good faith, not an arbiter's ruling, not a majority's vote.\n";
     out += "Arbitration binds by delivery (the good handed to the arbiter and passed on by it), and its rulings find\n";
@@ -357,5 +414,8 @@ pub fn report() -> String {
     out += "Under threat, the hand answers unless duress holds; under duress the threatener answers and the hand is\n";
     out += "excused. The victim may take its good back from the hand either way: the good stays the victim's. The\n";
     out += "threat itself is force against the hand, which the hand may answer in kind (ae justify force: threats).\n";
+    out += "A partner answers for a taking it didn't make only if a common project's acts are each partner's, a\n";
+    out += "reading like authorship (C5); and only for the round of the project: a standing partnership never makes\n";
+    out += "one robot answer for another's later act.\n";
     out
 }

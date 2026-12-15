@@ -294,14 +294,14 @@ the "nonethical", legal reading of AE that Avalos sets aside (his fn. 5). Pages 
 | GR5 | Consent distinguishes exchange from theft; consent under aggression is no consent ("Hands up!" is a threat, not a statement) | 27–28, 67 | A | **agreed and derived** (#8, #14): only delivery passes title, and a gift under threat is void under duress (R10) |
 | GR6 | Rights are absolute; only actions are limited. Who owns the bat doesn't matter to the injustice of hitting with it; look to actions, not titles, for liability | 35–38 | A | **agreed**: aggression is the use of another's means, whatever the instrument's owner (R14). Liability follows the act, not shares (`ae justify firms`), and an order carried out is its author's (C5, #20) |
 | GR7 | A defaulting debtor commits no aggression: the debt is owed, but nothing was stolen, so no force against him and no debtors' prison | 38–39 | A | **agreed**: unlimited liability (a creditor's use of its debtor's body until paid) is refuted (`ae justify firms`), and a creditor reaches only what its terms retain |
-| GR8 | Members of a group crime are jointly and severally liable for the acts of the others in the project | 39 | C | **reading**: under C5 each author answers for the acts it ordered (#20). Liability for a partner's unordered act is not modelled (open.md) |
+| GR8 | Members of a group crime are jointly and severally liable for the acts of the others in the project | 39 | C | **reading** (#47, C13): consistent if a common project's acts are each partner's, refuted if only the hand acts (`[ABCA BC+ABCB]`). Under either, liability ends with the project: a standing partnership is refuted |
 | GR9 | Kinsella's estoppel justifies punishment, but in practice it would mostly be bargained down to restitution | 39 | (reply) | **sharper in the model**: estoppel passes only under the lasting exemption (R7′, E8, #44). Restitution is derived independently (#24, #36) |
 | GR10 | Rights extend to whoever engages in propositional argument: an alien that argues is a person; animals that can't aren't. Children and those who lost the ability are presumed to want guardians | 66–68 | D | **agreed in structure, sharper in the model**: protection follows the counted dialogue (R1), actual or counterfactual. A drone, which will argue, is protected under the readings *begun*, *future* and *custodial* (justification.md, names). Graf's guardianship is the custodial reading, and a guardian holds custody, not title (`exchange`) |
 | GR11 | Van Dun: an official who hangs a man without hearing his defence contradicts himself only if he claims to have done justice | 65, fn. 56 | B | **agreed, and stronger**: force needs proof (E1), and force without it is aggression (#36), whatever the official claims. The record decides, not the claim (#41) |
 
 What it adds: GR1 is the cleanest statement in the literature of what the model claims and doesn't. It
 predates Russell's barrier and agrees with it: AE delimits what can be justified, and the step to what is
-justified is separate. No result moves. GR8 is the one gap: joint liability for a partner's unordered act.
+justified is separate. No result moves. GR8 was the one gap, joint liability for a partner's unordered act. It is now a reading, C13 (#47).
 
 ## Not yet read
 

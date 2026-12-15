@@ -20,8 +20,6 @@ Also open, from the strategy (strategy.md):
 - Gewirth (1978) and Beyleveld (1991), to check justification.md §8 against the texts (the step summary is
   checked via Fuenmayor and Benzmüller 2018, including their 2019 strong variant); Beyleveld (2012) is open
   access but its host refuses automated download;
-- joint liability in a group crime (literature GR8): whether a partner answers for another's unordered
-  act in a common project; the model has authorship (C5) only;
 - Hoppe 2016's claim that a failed accuser owes compensation for the defendant's time (literature HO8):
   the model owes nothing for speech, and would need time as a means to say otherwise;
 - whether the bridge belongs in the logic of justification, as ought-implies-can belongs in deontic logic

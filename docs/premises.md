@@ -48,6 +48,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | C10 | after the act, a lasting exemption (R7′, R7″) is against anyone, or against the victim only | `ae justify strangers` |
 | C11 | an aggression's degree: its act's, or its consequences' (a taking that silences its victim is a strike) | `ae justify consequences` |
 | C12 | negligence: a hazard its holder didn't contain spreads by its holder's act, or by no one's | `ae justify burdens` |
+| C13 | partnership: a common project's acts are, or aren't, each partner's | `ae justify parties` (projects) |
 
 ### Facts
 
@@ -125,6 +126,7 @@ engine studies (corroboration only).
 | 44 | Outlaws: forfeiting all protection for any aggression is punishment, refuted. For a killer it is estoppel at the top degree, since no force exceeds a strike: refuted under R7 (`[-S --]`), consistent under R7′ and not selected, refuted under proportion over time. Whether strangers may use it is C10 | R1–R4, R6, R7 or R7′, C10 | E `ae justify force` (estoppel); L `outlaw_fails_now`, `outlaw_lasting`, `outlaw_fails_sum` (every length) | the outlaw (Ultimate Law; issue 003); Rothbard |
 | 45 | Revision: undoing a finding whose support fails (testimony of a stopped unit discounted, the stop an honest mistake) leaves an innocent still stopped at the end in 0.17–0.60% of D's strategies instead of 3.00–11.69%, and changes no D-free rate. It repairs harm to innocents, not the aggressors private acts let go | W3, W8, E1, E5 | L `AE.Revision` (`sight_kept`, `proves_antitone`, `never_undone`, `undone_only_on_testimony`: no aggressor proven at the start is freed, a stop on sight is never undone); S `ae variation revision` (2F + D, h=3; two colluding Ds don't fit in 12 GB) | a judgment holds only while its facts stay proven (Ultimate Law; issue 006) |
 | 46 | A dominant aggressor: with strength from goods, a D answered at once by all units is stopped in every scenario in which it acts iff it starts at most two below their joint strength (a taking moves the margin by two); each round of delay costs two more; defence by the victim only lets any D stronger than one unit pick them off. W4 and W5 are one condition: the defenders outweigh the D by more than it can take before they answer | W3, W4, W5, #36 | L `AE.Dominance` (`run_margin`, `held`, `dominant`, `at_once`, `victim_alone`; any strengths, takings and delay); S `ae variation dominance` (2–4 units, 1–2 goods, 6 rounds, every D strategy) | the singleton and the perimeter (Ultimate Law; issue 005); decentralised defence |
+| 47 | Joint liability: a partner answers for a taking by the other that it didn't order only under C13 (a common project's acts are each partner's), and only for the round of the project; a standing partnership is refuted under both readings | R1–R5, R7, C13 | E `ae justify parties` (projects, 2 rounds) | group crime, joint and several liability (Graf 2011, GR8; Kinsella and Tinsley) |
 
 ## 3. What rejecting a premise costs
 

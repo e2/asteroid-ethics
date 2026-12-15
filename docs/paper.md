@@ -247,7 +247,9 @@ at every length, `consent_test`, `consent_enf`).
   victim may take its good back from the hand.
 - **Firms.** Limited liability is a credit term toward creditors and refuted toward victims, where it would
   make taking pass title. An owner never answers for its robot's unordered act; the author of an order
-  answers under the reading that an order carried out is its act. A firm outlives its officers.
+  answers under the reading that an order carried out is its act. A partner in a common project answers
+  for the other's unordered act under the like reading that the project's acts are each partner's, and
+  never once the project is over. A firm outlives its officers.
 - **Fiduciary robots.** A robot acting for an owner keeps its autonomy; the owner's link runs through
   delivery and estates only. Its instructions are proposals; gifts without its authority pass nothing,
   and extortion is a case of that.
@@ -388,7 +390,7 @@ its critics were right to point at, which an economy of fiduciary robots supplie
 theorists disagree among themselves, on punishment, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take
 sides (credit, fraud, acceptance of gifts, labour and abandonment, whether a lasting exemption is against
-anyone, whether consequences grade an aggression), it says so, and the choice is a convention. Each
+anyone, whether consequences grade an aggression, whether partners answer for each other), it says so, and the choice is a convention. Each
 result is a fact about a rule, and the step to what is justified is one premise, stated as such. In the
 engine the same order deters only through the certainty of detection, since severity beyond return is
 punishment. Every result is tied to its premises in a ledger, so a critic knows exactly where to aim.
