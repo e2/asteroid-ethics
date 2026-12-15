@@ -1109,7 +1109,8 @@ It goes through only with premises they had to add, and each has a counterpart i
 - *Ought implies ought-to-can* (`OIOAC`), in Gewirth's words: if I ought to do X, I ought "not to be
   prevented from doing X". This is the model's prevention reading. R1 counts a dialogue that force
   prevented, and such a dialogue presupposes that no one may prevent it. What they postulate, the model
-  takes as a reading, and the test selects answerability, the standard that contains it, among seven (#2).
+  takes as a reading, and the test selects answerability, the standard that contains it: among seven
+  (#2), and for goods among all standards, given the test as formalised (#32, §5).
 - *Being an agent is essential* (`essentialPPA`): one is an agent even when not acting. Without it a right
   would last only while one acts, which is Murphy and Callahan's objection (MC2) in Gewirth's setting. The
   model derives the same persistence: the standard counting only dialogues in progress fails its own test
@@ -1124,19 +1125,26 @@ stronger theorem added in 2019 (`PGC_strong`) proves it: from every standpoint, 
 goes through because the a priori premises hold of every individual, not only of the speaker. So the step
 Gewirth calls purely logical rests on how widely its premises are quantified. The model is in the same
 position, and says so. A proposer's norm is tested against every robot's counted dialogue, its victim's
-included (R1 counts them all), and renaming the robots renames the verdict (#23). In both, regard for others
-is a universally quantified premise in plain view: there the explications, here R1. Lean `regard_for_others` states
-it: whoever proposes a norm, a norm that gives another robot's body to the proposer contradicts that robot's
-counted dialogue at every point of its life. The proposer's standpoint doesn't enter.
+included, and renaming the robots renames the verdict (#23). In both, regard for others is a universally
+quantified premise in plain view: there the explications, here the body argument, under which every
+robot's dialogue counts, the one force prevented included. That argument is `self_ownership`, and the
+counterfactual dialogue in it is part of its definitions, not the R1 that #32 derives for goods (premises.md
+R1). Lean `regard_for_others` is a corollary of `self_ownership`: whoever proposes a norm, a norm that gives
+another robot's body to the proposer contradicts that robot's counted dialogue at every point of its life.
+The proposer's standpoint doesn't enter.
 
 **The self-application test is a dialectically necessary method.** It asks what a proposer must be
 guaranteed from its own standpoint, given what its proposing presupposes (§4). It doesn't ask what is true
 of the world. So the model makes Beyleveld's method exact for one kind of act. Impartiality needs no
-premise (renaming, #23), and regard for others comes from R1, as above.
+premise beyond agreeing with the counted dialogues (renaming, #23), and regard for others comes from the
+body argument, as above.
 
 **From argument to action changes nothing formal.** The model's dialogue is a use of means by a robot for a
-purpose; nothing in it depends on the content of speech. Read "dialogue" as "purposive action" and every
-result stands. That narrows the "why argue at all?" gap: any agent that acts uses means, as any arguer does.
+purpose; nothing in it depends on the content of speech. Read "dialogue" as "purposive action" and the
+results about which dialogues count stand: self-ownership, the rivals' failure, the closed form and the
+characterisation. Results that use more than counting don't carry over unchanged: reliance and the goods
+an act needs, fiduciary far goods (F8 with R10), and the force clocks, which turn on degrees of force and
+how long an exemption lasts. That narrows the "why argue at all?" gap: any agent that acts uses means, as any arguer does.
 It doesn't close it. Gewirth still needs the step from "I need my freedom" to "I must claim a right to it",
 and the model has the same step in the test itself: a proposer must be guaranteed what proposing
 presupposes. That shared step is where both arguments meet the is–ought objection (§9 of paper.md;
