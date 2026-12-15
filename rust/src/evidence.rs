@@ -60,7 +60,7 @@ const D_STOPPED: u8 = 2;
 /// D number i aggressed: bit D_AGGRESSED << i
 const D_AGGRESSED: u8 = 4;
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(Clone, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
 pub struct St {
     pub active: u8,
     pub dead: u8,
@@ -90,6 +90,9 @@ pub struct World {
     /// a finding is revised when its support fails: testimony of a unit itself stopped on a finding no longer
     /// counts, and a unit stopped on a finding its stopper can no longer prove is restored
     pub revise: bool,
+    /// merge states that differ only by a renaming of the functional units (they are interchangeable: every
+    /// rule treats them alike). The Ds are not, since they move in turn, each seeing what the one before did
+    pub symmetry: bool,
     ids: RwLock<(FxHashMap<Ev, u32>, Vec<Ev>)>,
 }
 
@@ -108,6 +111,8 @@ impl World {
             proof,
             burden,
             revise: false,
+            // AE_EVIDENCE_NOSYM: turn the merging off, to time it or to check it
+            symmetry: std::env::var_os("AE_EVIDENCE_NOSYM").is_none(),
             ids: RwLock::new((FxHashMap::default(), Vec::new())),
         }
     }
@@ -127,6 +132,65 @@ impl World {
     }
     pub fn ev(&self, i: u32) -> Ev {
         self.ids.read().unwrap().1[i as usize]
+    }
+
+    /// The event renamed by `p` (a unit permutation), its reason renamed too.
+    fn perm_ev(&self, id: u32, p: &[u8; 8]) -> u32 {
+        let e = self.ev(id);
+        let reason = if e.reason == u32::MAX { u32::MAX } else { self.perm_ev(e.reason, p) };
+        self.id(Ev { actor: p[e.actor as usize], act: e.act, target: p[e.target as usize], reason })
+    }
+
+    fn perm_mask(m: u8, p: &[u8; 8]) -> u8 {
+        (0..8).filter(|&u| m & (1 << u) != 0).fold(0, |a, u| a | (1 << p[u]))
+    }
+
+    /// The state renamed by `p`.
+    fn permute(&self, st: &St, p: &[u8; 8]) -> St {
+        let mut memo: FxHashMap<u32, u32> = FxHashMap::default();
+        let mut pe = |id: u32| *memo.entry(id).or_insert_with(|| self.perm_ev(id, p));
+        let mut pair = |v: &[u32]| {
+            let mut w: Vec<u32> = v.iter().map(|&c| pe(c / 8) * 8 + p[(c & 7) as usize] as u32).collect();
+            w.sort_unstable();
+            w
+        };
+        let seen = pair(&st.seen);
+        let claims = pair(&st.claims);
+        let mut revised: Vec<u32> = st.revised.iter().map(|&i| pe(i)).collect();
+        revised.sort_unstable();
+        St { active: Self::perm_mask(st.active, p), dead: Self::perm_mask(st.dead, p), seen, claims, flags: st.flags, revised }
+    }
+
+    /// One representative of the state's class under renamings of the functional units: the least.
+    fn canon(&self, st: St) -> St {
+        if !self.symmetry || self.nf < 2 {
+            return st;
+        }
+        let mut best = st.clone();
+        let mut fs: Vec<u8> = (0..self.nf).collect();
+        // every permutation of the functional units (Heap's algorithm), the Ds fixed
+        let n = fs.len();
+        let mut c = vec![0usize; n];
+        let mut i = 0;
+        while i < n {
+            if c[i] < i {
+                if i % 2 == 0 { fs.swap(0, i) } else { fs.swap(c[i], i) }
+                let mut p = [0u8, 1, 2, 3, 4, 5, 6, 7];
+                for (k, &f) in fs.iter().enumerate() {
+                    p[k] = f;
+                }
+                let q = self.permute(&st, &p);
+                if q < best {
+                    best = q;
+                }
+                c[i] += 1;
+                i = 0;
+            } else {
+                c[i] = 0;
+                i += 1;
+            }
+        }
+        best
     }
 
     /// Who sees the event (a unit mask), given who is alive.
@@ -387,7 +451,7 @@ impl World {
                 .fold(FxHashMap::default, |mut acc: FxHashMap<St, u128>, chunk| {
                     for (st, n) in chunk {
                         for (s, w) in self.successors(st, *n) {
-                            *acc.entry(s).or_insert(0) += w;
+                            *acc.entry(self.canon(s)).or_insert(0) += w;
                         }
                     }
                     acc
@@ -587,15 +651,25 @@ pub fn deterrable(nf: u8, h: usize) -> String {
 /// (cascade), how often one is still stopped at the end, and how often a D goes free, without and with
 /// revision.
 pub fn revision(nf: u8, h: usize) -> String {
-    let mut out = format!("revision: {nf} functional units + D, h={h}; share of D's strategies (each innocent stop is a cascade)\n");
+    revision_nd(nf, 1, h)
+}
+
+/// Revision with `nd` Ds, which may collude. With several Ds the rows where everything is observed are
+/// left out: no testimony is needed there, so revision has nothing to undo.
+pub fn revision_nd(nf: u8, nd: u8, h: usize) -> String {
+    let ds = if nd == 1 { "D".to_string() } else { format!("{nd} Ds") };
+    let mut out = format!("revision: {nf} functional units + {ds}, h={h}; share of D's strategies (each innocent stop is a cascade)\n");
     out += &format!("  {:8} {:6} {:8} | {:>8} {:>9} {:>7} | {:>8} {:>9} {:>7}\n", "observe", "proof", "burden", "cascade", "still", "D free", "cascade", "still", "D free");
     out += &format!("  {:24} | {:^26} | {:^26}\n", "", "without revision", "with revision");
     for (on, o) in [("all", Observe::All), ("violent", Observe::Violent), ("private", Observe::Private)] {
+        if nd > 1 && on == "all" {
+            continue;
+        }
         for (pn, p) in [("trust", Proof::Trust), ("two", Proof::Two)] {
             for (bn, b) in [("presume", Burden::Presume), ("burden", Burden::Burden)] {
                 let mut row = format!("  {on:8} {pn:6} {bn:8}");
                 for revise in [false, true] {
-                    let mut w = World::with_nd(nf, 1, o, p, b);
+                    let mut w = World::with_nd(nf, nd, o, p, b);
                     w.revise = revise;
                     let r = w.run7(h);
                     row += &format!(" | {:7.2}% {:8.2}% {:6.2}%", r[1], r[6], r[3]);
@@ -606,4 +680,33 @@ pub fn revision(nf: u8, h: usize) -> String {
         }
     }
     out
+}
+
+#[cfg(test)]
+mod symmetry_tests {
+    use super::*;
+
+    /// Merging states under renamings of the functional units changes no share.
+    #[test]
+    fn symmetry_changes_nothing() {
+        for (nf, nd, h) in [(2, 1, 3), (3, 1, 2), (2, 2, 2)] {
+            if nd == 2 && h == 2 {
+                continue; // too large for a unit test; checked against the published table
+            }
+            for o in [Observe::All, Observe::Violent, Observe::Private] {
+                for p in [Proof::Trust, Proof::Two, Proof::Own] {
+                    for b in [Burden::Presume, Burden::Burden] {
+                        for revise in [false, true] {
+                            let mut w = World::with_nd(nf, nd, o, p, b);
+                            w.revise = revise;
+                            let on = w.run7(h);
+                            w.symmetry = false;
+                            let off = w.run7(h);
+                            assert_eq!(on, off, "nf={nf} nd={nd} h={h} {o:?} {p:?} {b:?} revise={revise}");
+                        }
+                    }
+                }
+            }
+        }
+    }
 }

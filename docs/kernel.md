@@ -507,6 +507,29 @@ innocence or not. With everything observable, every rule of proof works. With le
 share of D's strategies (1.2–59%): trusting testimony causes cascades, own sight lets aggressors go free. So
 W3 is needed, and own sight with the burden of proof is the rule that never harms an innocent unit.
 
+**Larger worlds.** The search merges states that differ only by a renaming of the functional units, which
+every rule treats alike (a unit test checks that no share changes, with and without revision;
+`AE_EVIDENCE_NOSYM=1` turns it off). The Ds can't be merged so: they move in turn, each seeing what the one
+before did. That makes 2F at h=3 1.5 times faster and 3F at h=2 five times, and opens two worlds that were
+out of reach. With observed violence (V) and private acts (P), failing shares:
+
+| Proof, burden | 2F, h=3 (V / P) | 2F, h=4 (V / P) | 3F, h=3 (V / P) |
+|---|---|---|---|
+| trust, presume | 5.19% / 22.02% | 2.66% / 11.55% | 11.78% / 46.45% |
+| trust, burden | 5.19% / 22.02% | 2.66% / 11.55% | 8.96% / 33.77% |
+| two, presume | 2.25% / 14.84% | 0.34% / 2.27% | 0.71% / 15.66% |
+| two, burden | 1.16% / 9.27% | 0.35% / 2.63% | 0.26% / 3.02% |
+| own, presume | 2.25% / 31.15% | 0.34% / 4.81% | 0.71% / 60.40% |
+| own, burden | 1.16% / 59.14% | 0.35% / 26.08% | 0.26% / 86.21% |
+
+With everything observed nothing fails in any of them. The ranking holds. Two testimonies never cascade, and
+it is the best rule in every world with private acts. The burden of proof helps it except at 2F, h=4,
+where it costs a little (2.27% to 2.63%). Trusting one
+testimony cascades more with a third unit (8.33–38.98%), since there are more units to accuse. Own sight
+with the burden fails most when acts are private, because the honest units can rarely all check a reason.
+The shares fall from h=3 to h=4 because a longer horizon adds strategies in which the D acts late or not at
+all, not because later rounds are safer.
+
 **Revision** (`ae variation revision`, issue 006). A finding is revised when its support fails. Testimony
 from a unit itself stopped on a finding no longer counts, and a unit stopped on a finding its stopper can no
 longer prove is restored. The stop then counts as an honest mistake, not an aggression (E5). Measured with 2
