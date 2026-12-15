@@ -824,6 +824,24 @@ With goods the test is a floor every reading clears, not a selector, unlike with
 is unenforceable. Telling the readings apart with goods would need a degree bound in goods, which two goods
 can't express.
 
+**The cost of a failed accusation** (Hoppe 2016, literature HO8). Hoppe holds that an accuser who can't
+prove a claim owes the accused compensation for the time spent defending. In the model, time is a means
+only through the body that spends it, so the question is whether the accuser used that body. Two cases:
+- **A bare accusation** is speech. The accused may ignore it, since force needs proof (E1) and the
+  accusation proves nothing. Answering is the accused's own act, so the accuser uses none of its means and
+  nothing is owed under any reading. A new reading that counted speech as use would make every proposal an
+  aggression, and the kernel's K2 (evaluating proposals) would be aggression throughout.
+- **An accusation backed by a threat** ("answer, or be stopped") is a threat, an act of force (#6), and
+  under duress (R10) the accused's answer is decided by it, so its dialogue relies on what is threatened.
+  The time spent answering is then a good the threat destroyed: nothing returns it. Compensation for it is
+  #35 again: refuted under R7, consistent under liability (R7″) and the lasting exemption (R7′).
+
+So no new reading is needed. Time spent defending counts as a means used only when the accusation
+compelled the defence, which R10 and the threat already make an aggression, and then compensation stands
+or falls with compensation for any destroyed good. Hoppe's further reason, to make frivolous accusations
+rarer, is deterrence by severity, which the model doesn't need: a groundless accusation carries no force
+in the first place (#36, E1).
+
 **Strangers** (`ae justify strangers`, three robots, degrees of force, 3 rounds). R7 says an aggressor can't
 object to force up to its act's degree, but not whose. Five readings: while it acts or lasting, against
 anyone or against its victim only, and against anyone while it acts but only its victim afterwards. Two
