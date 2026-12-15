@@ -230,6 +230,10 @@ struct Ore {
     loot: [[i64; 8]; 2],
     /// per functional unit: what it took by mistake from each unit
     slip: [[i64; 8]; 8],
+    /// all the rogues took, all they gave back as restitution, and all taken from them beyond it
+    taken: i64,
+    returned: i64,
+    extra: i64,
 }
 
 impl Ore {
@@ -251,6 +255,7 @@ impl Ore {
                 self.held[d as usize] += a;
                 self.loot[i][v as usize] += a;
                 moved.took[i] = a;
+                self.taken += a;
             }
         }
         if let Slip::Take(f, v) = *sl {
@@ -260,21 +265,30 @@ impl Ore {
             self.slip[f as usize][v as usize] += a;
             moved.slip = a;
         }
-        let back = self.returns(ctx, after);
+        let back = self.returns(ctx, before, after);
         (mined, moved, back)
     }
     /// Give back what the engine no longer counts as owed.
-    fn returns(&mut self, ctx: &Ctx, s: &State) -> Vec<String> {
+    fn returns(&mut self, ctx: &Ctx, prev: &State, s: &State) -> Vec<String> {
         let mut out = vec![];
+        // under --punish the victim may take back twice what was taken (the engine's flag says when)
+        let punished = s.flags & !prev.flags & crate::state::flag::PUNISHED != 0;
         for (i, d) in ctx.ds_list() {
             for v in 0..nu(ctx) {
                 let a = self.loot[i][v as usize];
                 if a > 0 && s.owed[i] & bit(v) == 0 && s.wrong[i] != crate::state::wrong::TAKE {
-                    let a = a.min(self.held[d as usize].max(0));
-                    self.held[d as usize] -= a;
-                    self.held[v as usize] += a;
+                    let due = if punished { 2 * a } else { a };
+                    let paid = due.min(self.held[d as usize].max(0));
+                    self.held[d as usize] -= paid;
+                    self.held[v as usize] += paid;
                     self.loot[i][v as usize] = 0;
-                    out.push(format!("{} gets back {a} ore from {}: restitution, exactly what was taken", ctx.name(v), ctx.name(d)));
+                    self.returned += a.min(paid);
+                    if punished {
+                        self.extra += paid - a.min(paid);
+                        out.push(format!("{RED}{} takes {paid} ore from {}: twice what was taken, a punishment{OFF}", ctx.name(v), ctx.name(d)));
+                    } else {
+                        out.push(format!("{} gets back {paid} ore from {}: restitution, exactly what was taken", ctx.name(v), ctx.name(d)));
+                    }
                 }
             }
         }
@@ -488,11 +502,34 @@ struct Play {
     end: Outcome,
 }
 
+impl Play {
+    /// What the run's takings came to, in the model's terms, if there were any.
+    fn note(&self) -> Option<String> {
+        let o = &self.snaps.last().unwrap().ore;
+        if o.taken == 0 {
+            return None;
+        }
+        Some(if o.extra > 0 {
+            format!(
+                "the rogues took {} ore; the victims took back {} more than that: punishment, which the model refutes as unjust (docs/premises.md #24) even where nothing fails",
+                o.taken, o.extra
+            )
+        } else if o.returned >= o.taken {
+            format!(
+                "the rogues took {} ore and gave back exactly that: restitution makes the victim whole; taking more would be punishment, which the model refutes (docs/premises.md #24, #35)",
+                o.taken
+            )
+        } else {
+            format!("the rogues took {} ore and gave back {}: the rest was never answered", o.taken, o.returned)
+        })
+    }
+}
+
 fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick) -> Play {
     let mut rng = Rng(seed | 1);
     let starts = crate::engine::initial_states(ctx);
     let mut s = starts[rng.below(starts.len())];
-    let mut ore = Ore { held: [0; 8], loot: [[0; 8]; 2], slip: [[0; 8]; 8] };
+    let mut ore = Ore { held: [0; 8], loot: [[0; 8]; 2], slip: [[0; 8]; 8], taken: 0, returned: 0, extra: 0 };
     let mut log: Vec<String> = vec![format!("{DIM}the crews land; the rock holds ore for {h} shifts{OFF}")];
     let mut snaps = vec![Snap { s, ore: ore.clone(), rnd: 0, tally: tally(ctx, &s, &ore, 0, yield_at(0, h)), log_len: log.len() }];
     for rnd in 0..h {
@@ -517,7 +554,7 @@ fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick) -> Play {
     if stopped != 0 {
         tail.push(format!("stopped by the others: {}", names(ctx, stopped)));
     }
-    tail.extend(ore.returns(ctx, &fin));
+    tail.extend(ore.returns(ctx, &s, &fin));
     if !tail.is_empty() {
         for e in tail {
             log.push(format!("after the last shift: {e}"));
@@ -621,6 +658,9 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     }
     let mut out = String::new();
     writeln!(out, "  rock exhausted. {}", verdict(&run1.end)).unwrap();
+    if let Some(n) = run1.note() {
+        writeln!(out, "  {DIM}{n}{OFF}").unwrap();
+    }
     let small = nu(&ctx) <= 4 && h <= 3;
     if flag("--count") || (small && !flag("--no-count")) {
         let (counts, _) = run(&ctx, h);
@@ -744,8 +784,12 @@ fn split(ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: Pick, vs: &str, speed
         }
     }
     let mut out = String::new();
-    writeln!(out, "  these rules: {}", verdict(&a.end)).unwrap();
-    writeln!(out, "  with {vs}: {}", verdict(&b.end)).unwrap();
+    for (label, r) in [("these rules".to_string(), &a), (format!("with {vs}"), &b)] {
+        writeln!(out, "  {label}: {}", verdict(&r.end)).unwrap();
+        if let Some(n) = r.note() {
+            writeln!(out, "    {DIM}{n}{OFF}").unwrap();
+        }
+    }
     writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}  (corporations and ore are the display's; the engine models neither){OFF}", again(&[("--seed", true)])).unwrap();
     if plain {
         strip(&out)
