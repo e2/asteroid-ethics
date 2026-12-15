@@ -433,6 +433,8 @@ switches.
   Principle of Generic Consistency in Isabelle/HOL." *Archive of Formal Proofs*, `GewirthPGCProof`. (read)
 - Graf, K. (2011). "Action-Based Jurisprudence: Praxeological Legal Theory in Relation to Economic Theory,
   Ethics, and Legal Practice." *Libertarian Papers* 3, 19. (read)
+- Theodoro, J. M. (2026). "Metaethics: Reconstructing Hoppean Argumentation Ethics." *Journal of
+  Libertarian Studies* 30(1): 16–23. (read)
 - Hoppe, H.-H. (2016). "On the Ethics of Argumentation." Lecture, Property and Freedom Society, Bodrum. (read)
 - Kheir, H. (2023). "Bridging the Use-Ownership Gap: A Reformulation of Hoppe's Argumentation Ethics on
   Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. (read)

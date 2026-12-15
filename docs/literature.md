@@ -335,6 +335,33 @@ What it adds: GR1 is the cleanest statement in the literature of what the model 
 predates Russell's barrier and agrees with it: AE delimits what can be justified, and the step to what is
 justified is separate. No result moves. GR8 was the one gap, joint liability for a partner's unordered act. It is now a reading, C13 (#47).
 
+## Theodoro, "Metaethics: Reconstructing Hoppean Argumentation Ethics" (2026)
+
+*Journal of Libertarian Studies* 30(1): 16–23 (doi 10.35297/001c.158282). Read in full, from the journal's
+HTML, which has no page breaks, so rows cite sections: the introduction (I), "Monstration of the
+Transcendental Norm of Self-Ownership" (M) and "Proof of Property Rights" (P). A defender's reconstruction
+in Apel's transcendental pragmatics with Kelsen's theory of validity. It names no critic. Rows are TH1–TH12.
+
+| | Claim | § | Kind | Where it stands |
+|---|---|---|---|---|
+| TH1 | Some propositions are shown (monstrated), not deduced, since grounding them deductively would presuppose them (Apel) | I | E | **not used**: every result here is a deduction from named premises, and what isn't deduced is a premise, stated as one (premises.md §4) |
+| TH2 | Argumentation ethics doesn't derive a norm from a fact, which would be the naturalistic fallacy | I | E | **agreed** (AV1, GR1): each result is a fact about a rule, and the step to "justified" is one premise, the bridge (justification.md §9) |
+| TH3 | Prescriptions are neither true nor false (Bobbio); rights are the correlatives of duties (Kelsen; Dominiak 2023) | I | E | **compatible**: the model's verdicts are facts about rules, which are true or false; whether a norm is justified is the bridge's question. The verdict's form, "no robot but x may use x's body", is a duty on all with x's right as its correlative (as FB, `RightTo`) |
+| TH4 | An axiom is a proposition that can't be denied without being presupposed in the denial | I | E | **not claimed**: the model claims no undeniability (AV12). Its test asks what proposing a norm uses, not what denying a proposition presupposes |
+| TH5 | Every action expresses a decision, and every decision is a normative judgment | M | A | **not used** (AV7, AV8): no step depends on what an act expresses or what an agent judges |
+| TH6 | Justifying X requires arguing, so whoever ought to justify X ought to argue; the major premise is "the agent's value or preference" | M | E | **the bridge in another place**. His normative premise is a duty to argue given an end (Slenzok's S1); the model's is that a justified rule passes the test. The paper also says it proves rights without value judgments, which this premise contradicts; the model states its premise as one |
+| TH7 | Argument is bilateral, so it presupposes that each ought to decide for himself; self-ownership is that norm's correlative | M | A | **same content, other route**: "each decides for himself" is exclusivity (R2) of the body. The model reaches it from the counted dialogues (R1), not from bilaterality, and the counterfactual dialogue covers robots that aren't arguing |
+| TH8 | Norms not founded on self-ownership may be effective, but are invalid; a legal order whose basic norm isn't justified is arbitrary | P | E | **agreed on efficacy**: survival is not the criterion (kernel.md §1; the engine survives under refuted punishment). Validity in Kelsen's sense is outside the model |
+| TH9 | The body, being matter, acts only on matter, so deciding for oneself means deciding over external resources | P | B | **only for the goods an act uses**: `reliance` is forced for them (#3). For other goods it isn't (#4), and every good needs uniformity or duress with a fiduciary duty (R10, F8). His step is uniformity stated as a fact about bodies |
+| TH10 | Of the rules of title, declaration fails (it would give title over another by words) and rules favouring later users are absurd, leaving the first user | P | B | **agreed, made exhaustive**: title by declaration refuted (#8), the rival `later` fails the test (#2), and among all standards answerability's verdict is the only one (#32, given the test as formalised). First user or first possessor is a convention (C7, #29) |
+| TH11 | Non-rival goods can't be property without contradiction | P | A | **agreed** (#7): for goods whose copying takes nothing (F5), an exclusive right to every copy is refuted |
+| TH12 | Transcendental norms are prior to every positive basic norm; the structure proves Reale's theory of law | P, n. 1 | E | **outside**: the model says nothing about legal orders' validity |
+
+What it adds: a second defender's reconstruction that, like Graf (GR1), keeps one normative premise. Its
+premise is a duty to argue given the end of justifying, where the model's is the bridge, and it sits
+openly in the major premise. The one substantive gap is TH9: the step to external goods is uniformity,
+which the model shows is a premise (#4).
+
 ## Not yet read
 
 Next to read and encode:
