@@ -77,7 +77,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `engine` | one round: `enforce_options`, `f_options`, `d_choices`, the stages `answer` → `propose` → `strike_d` → `f_strikes` → `slip` → `aftermath`, and `step` |
 | `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
 | `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
-| `sim` | `ae sim`: one random run through `round_moves`, drawn in the terminal with plain-word events and verdict, an ore ledger kept by the display, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--plain`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; a rules card in plain words heads every frame) |
+| `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal with plain-word events and verdict, an ore ledger kept by the display, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--plain`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; a rules card in plain words heads every frame) |
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |

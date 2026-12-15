@@ -4,11 +4,12 @@
 //! the run ends. The functional robots (F) belong to two mining corporations, a label only. The rogues (D)
 //! may take, kill, arm or plant a patch; radiation faults are the engine's honest mistakes (`--slips`).
 //!
-//! Each shift the run picks one of the options the engine allows (`search::round_moves`), so every frame
-//! is a state the exhaustive search reaches. How it picks is `--pick`:
-//! - `options`: every option alike;
-//! - `outcomes` (default): every different resulting state alike, so rare turns come up as often as common ones;
-//! - `drama`: different resulting states, weighted toward those where more happens.
+//! Each shift the run draws options the engine allows (those `search::round_moves` lists), a level at a
+//! time, so every frame is a state the exhaustive search reaches. How it picks is `--pick`:
+//! - `options`: one draw, each level's choices alike;
+//! - `outcomes` (default): 200 draws, and every different resulting state among them alike, so rare turns
+//!   come up about as often as common ones;
+//! - `drama`: the same draws, weighted toward the states where more happens.
 //!
 //! Ore is the display's own bookkeeping, not the engine's: each working robot mines what the rock yields
 //! this shift (less as it shrinks); a taking moves half the victim's ore to the taker, and it goes back
@@ -24,7 +25,7 @@ use crate::ctx::{bit, members_of, Ctx};
 use crate::engine::settle;
 use crate::outcome::{conclusion, Fate, Outcome, Success};
 use crate::params::{Params, Unit, Units};
-use crate::search::{round_moves, run};
+use crate::search::run;
 use crate::state::{DProp, FAct, FOpt, Moves, Slip, State, Strike};
 use std::fmt::Write;
 
@@ -153,19 +154,66 @@ fn score(before: &State, step: &Step) -> u64 {
     n
 }
 
-/// One step among the engine's options for the shift.
-fn choose(rng: &mut Rng, pick: Pick, before: &State, opts: &[Step]) -> usize {
-    if pick == Pick::Options {
-        return rng.below(opts.len());
+/// One of the engine's options for the shift, drawn a level at a time (drones, enforcement, the
+/// functional units' act, each D's response, proposal and strike, the lot, the pre-emptive strikes, the
+/// slip), as `search::round_moves` enumerates them, without listing them all: a world where every
+/// functional unit may strike first has tens of thousands of options a shift.
+fn sample_step(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> Step {
+    use crate::engine::*;
+    use crate::state::Move;
+    let mut one = |n: usize| rng.below(n);
+    let ds = drone_options(ctx, st);
+    let st = ds[one(ds.len())];
+    let es = enforce_options_at(ctx, &st, rnd);
+    let st2 = es[one(es.len())];
+    let strip = ctx.agents & !st2.alive;
+    let fs = f_options(ctx, &st2, rnd);
+    let fopt = fs[one(fs.len())];
+    let mut mv: Moves = [Move::NONE; crate::params::MAX_D];
+    for (i, (rs, ps, ks)) in all_choices(ctx, &st, &st2, fopt.proposer).iter().enumerate() {
+        mv[i] = Move { resp: rs[one(rs.len())].0, prop: ps[one(ps.len())].0, strike: ks[one(ks.len())] };
     }
-    // one representative option per distinct resulting state, in the engine's order
+    let props: Vec<DProp> = mv[..ctx.na as usize].iter().map(|m| m.prop).collect();
+    let lots = lot_orders(fopt.act, &props);
+    let first = lots[one(lots.len())];
+    let (k, w) = if ctx.p.preempt.in_round(rnd) {
+        let pc = preempt_choices(ctx, to_strikes(ctx, &st2, fopt, mv, first));
+        let k = one(pc.len());
+        (Some(k), pc[k].0.clone())
+    } else {
+        (None, vec![])
+    };
+    let pre = pre_slip_with(ctx, &st2, fopt, mv, first, k);
+    let sls = slips_of(ctx, &pre.s);
+    let sl = sls[one(sls.len())];
+    let mut s = aftermath(ctx, slip(ctx, pre, sl));
+    s.alive &= !strip;
+    (fopt, mv, sl, w, s)
+}
+
+/// How many candidate steps a shift draws before `--pick outcomes` or `drama` chooses among them.
+const DRAWS: usize = 200;
+
+/// One step for the shift: `options` takes the first draw; `outcomes` and `drama` draw `DRAWS` steps
+/// and choose among their different resulting states, alike or weighted toward what happens.
+fn choose(rng: &mut Rng, pick: Pick, ctx: &Ctx, before: &State, rnd: usize) -> Step {
+    if pick == Pick::Options {
+        return sample_step(ctx, before, rnd, rng);
+    }
+    let mut opts: Vec<Step> = Vec::new();
     let mut seen = rustc_hash::FxHashSet::default();
-    let reps: Vec<usize> = (0..opts.len()).filter(|&i| seen.insert(opts[i].4)).collect();
+    for _ in 0..DRAWS {
+        let o = sample_step(ctx, before, rnd, rng);
+        if seen.insert(o.4) {
+            opts.push(o);
+        }
+    }
+    let reps: Vec<usize> = (0..opts.len()).collect();
     let w: Vec<u64> = match pick {
         Pick::Drama => reps.iter().map(|&i| 1 + score(before, &opts[i]).pow(2)).collect(),
         _ => vec![1; reps.len()],
     };
-    reps[rng.weighted(&w)]
+    opts.swap_remove(reps[rng.weighted(&w)])
 }
 
 /// The ore each robot holds, and what each taking moved, so it can be returned.
@@ -399,8 +447,7 @@ pub fn path(ctx: &Ctx, h: usize, seed: u64, drama: bool) -> Vec<State> {
     let pick = if drama { Pick::Drama } else { Pick::Outcomes };
     for rnd in 0..h {
         let st = *v.last().unwrap();
-        let opts = round_moves(ctx, &st, rnd);
-        v.push(opts[choose(&mut rng, pick, &st, &opts)].4);
+        v.push(choose(&mut rng, pick, ctx, &st, rnd).4);
     }
     v
 }
@@ -430,8 +477,7 @@ fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick) -> Play {
     let mut log: Vec<String> = vec![format!("{DIM}the crews land; the rock holds ore for {h} shifts{OFF}")];
     let mut snaps = vec![Snap { s, ore: ore.clone(), rnd: 0, tally: tally(ctx, &s, &ore, 0, yield_at(0, h)), log_len: log.len() }];
     for rnd in 0..h {
-        let opts = round_moves(ctx, &s, rnd);
-        let pick = &opts[choose(&mut rng, pick, &s, &opts)];
+        let pick = &choose(&mut rng, pick, ctx, &s, rnd);
         let y = yield_at(rnd, h);
         let before = s;
         let (mined, back) = ore.shift(ctx, &before, pick, y);
@@ -787,6 +833,27 @@ fn strip(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Every drawn step is one of the engine's options for the shift, in worlds with pre-emption, slips,
+    /// threats and two Ds.
+    #[test]
+    fn drawn_steps_are_options() {
+        for args in ["", "--preempt first", "--slips 2 --prepared on", "--nd 2 --classes 1", "--disguise author --delay on --strength 2"] {
+            let args: Vec<String> = args.split_whitespace().map(String::from).collect();
+            let (p, _) = Params::parse(&args);
+            let ctx = Ctx::new(p);
+            let mut rng = Rng(7);
+            let mut st = crate::engine::initial_states(&ctx)[0];
+            for rnd in 0..3 {
+                let all: rustc_hash::FxHashSet<State> = crate::search::round_moves(&ctx, &st, rnd).into_iter().map(|o| o.4).collect();
+                for _ in 0..50 {
+                    let o = sample_step(&ctx, &st, rnd, &mut rng);
+                    assert!(all.contains(&o.4), "{args:?}, shift {rnd}: a drawn step the engine doesn't list");
+                }
+                st = sample_step(&ctx, &st, rnd, &mut rng).4;
+            }
+        }
+    }
 
     /// Every sampled run ends in a state the exhaustive count includes, in the default world and with
     /// pre-emption, under both weighted pick modes.
