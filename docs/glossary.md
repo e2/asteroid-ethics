@@ -13,6 +13,8 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   rules, not standards, and are refuted with witnesses (`ae justify`, `ae justify parties`).
 - **Reading:** a premise about what arguing presupposes that the model names but doesn't settle (R1–R11
   in premises.md). Where both readings pass the test, it is a **convention** the parties choose (C1–C9).
+- **Dialectically necessary** (Beyleveld): what an agent must accept from within its own standpoint,
+  not what is asserted about the world. The self-application test is such a method (justification.md §8).
 - **Fact** (F1–F8): a premise about the world. **Design choice** (D1–D5): a premise about the model.
 
 ## "Norm" means two things

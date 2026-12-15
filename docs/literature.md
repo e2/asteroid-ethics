@@ -203,6 +203,11 @@ Next to read and encode:
   Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
+On dialectical necessity: Gewirth, *Reason and Morality* (1978), the Principle of Generic Consistency;
+Beyleveld, *The Dialectical Necessity of Morality* (1991), its defence against objections; Beyleveld and
+Pattinson on precautionary reasoning about agency. Compared from the standard statement of the argument
+in justification.md §8, to be checked against the texts.
+
 On deterrence: NIJ, "Five Things About Deterrence" (2016), summarising Nagin (2013), "Deterrence in the
 Twenty-First Century" (in Tonry, ed., *Crime and Justice in America 1975–2025*), and Nagin, Cullen and
 Johnson (2009). Their findings: certainty of apprehension deters, severity hardly does; imprisonment is null

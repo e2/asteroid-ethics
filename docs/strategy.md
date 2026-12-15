@@ -162,7 +162,10 @@ Done:
    time is itself forced by the test is open.
 6. **Authority's roles** (kernel.md §11): an arbiter and Nozick's agency are measured (#41). Next: Kant's
    and Locke's arguments as rules, and an arbiter in the engine itself.
-7. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
+7. **Gewirth** (justification.md §8): read Gewirth (1978) and Beyleveld (1991), check §8 against them,
+   and encode the PGC's duty of assistance "at no comparable cost" as a rule in `ae justify necessity`
+   (the surplus case predicts it fails), and precaution about agency as a custody graded by probability.
+8. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
    is required under the instrument reading (R14), and negligence is a convention (C12). In the engine with
    imposition (kernel.md §9.3). Next: spreading (negligence) in the engine, and a spread graded by its
    consequence (C11). The original design:

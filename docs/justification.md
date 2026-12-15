@@ -987,3 +987,55 @@ testing:
    about bodies (a strike ends a drone, operation doesn't). A critic can still reject either reading.
 
 **Next:** see strategy.md §5.
+
+## 8. Gewirth and dialectical necessity
+
+Gewirth (1978) argues from action, not from argument. Every agent acts for purposes it regards as good, so
+from its own standpoint it must regard its freedom and well-being, the generic features of agency, as
+necessary goods. So it must claim rights to them. The sufficient reason for its claim is that it is a
+prospective purposive agent, so it must grant the same rights to every such agent: the Principle of Generic
+Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
+*dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
+assertion about the world. (This account follows the standard statement of the argument; the texts are in
+the reading queue, literature.md, and the comparison below is to be checked against them.)
+
+**The self-application test is a dialectically necessary method.** It asks what a proposer must be
+guaranteed from its own standpoint, given what its proposing presupposes (§4). It doesn't ask what is true
+of the world. So the model makes Beyleveld's method exact for one kind of act, and Gewirth's universalising
+step needs no premise here: renaming the robots renames the verdict (#23).
+
+**From argument to action changes nothing formal.** The model's dialogue is a use of means by a robot for a
+purpose; nothing in it depends on the content of speech. Read "dialogue" as "purposive action" and every
+result stands. That narrows the "why argue at all?" gap: any agent that acts uses means, as any arguer does.
+It doesn't close it. Gewirth still needs the step from "I need my freedom" to "I must claim a right to it",
+and the model has the same step in the test itself: a proposer must be guaranteed what proposing
+presupposes. That shared step is where both arguments meet the is–ought objection (§9 of paper.md;
+premises.md R1, kind E).
+
+**Where they part: positive rights.** For Gewirth, well-being includes basic goods, and the PGC requires
+assisting others to them when one can at no comparable cost. In the model that is the omission reading of
+prevention: withholding what another needs to argue prevents its argument. It fails the self-application
+test, whatever settles which simultaneous dialogues count. Where the needy robot's claim counts at a point
+where the proposer holds every unit, the proposer isn't guaranteed what it stands on, for the last unit
+and for a surplus alike. The only escape is a rule under which need yields to possession, and then the duty
+adds nothing (#26, Lean `omission_dilemma`, `guaranteed_excludes`). "At no comparable cost" doesn't help:
+the surplus case is the cost-free case, and it fails too. So the model takes Hoppe's side against Gewirth on
+positive rights, and the reason is exact. Gewirth's test checks a claim against the claimant's own
+standpoint, one agent at a time. The model's test also counts the dialogues of others begun at the same
+moment, and these conflict over the same unit.
+
+**Precaution about agency.** Beyleveld and Pattinson argue that a being that may be an agent should be
+treated with a protection proportional to the chance that it is one. The model's drones are the case: a
+robot that isn't yet autonomous is protected by custody (F7, R8). Under risk, custody permits exactly the
+risk operation needs (`risk_necessary`). Both are precautionary in structure, though the model grounds them
+in possibility and prevention, not probability of agency. Grading protection by the probability that a
+being is a robot that argues is not modelled.
+
+**Scrutiny that carries over.** The standard objections to Gewirth bear on the model where it shares his
+steps:
+- from "I need X" to "others ought not interfere with X", the prudential-to-moral step: here, the test as a
+  premise (kind E);
+- whether the generic features are what every agent must value: here, whether every proposer relies on
+  its body and the means it argues from, F1 and F3, facts of the model;
+- whether a conflict of claims can be settled from one agent's standpoint: here the model's answer is that
+  it can't, and why positive duties fail.
