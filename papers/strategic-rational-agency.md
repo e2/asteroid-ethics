@@ -263,6 +263,11 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   If proportion is read as a bound over time, so that the force an aggressor meets, summed, is at most what
   it used, a standing licence fails and proportionate defence is again unique. That reading is a further
   premise, which the test doesn't force (AE-M #39, `sum_unique`).
+* **The margin of strength.** Defence by all, which the test permits, is what keeps an aggressor that grows
+  by taking from dominating. In the engine such an aggressor is stopped, when everyone answers at once,
+  exactly when it starts no more than two below their joint strength, and each round of delay costs two more
+  (AE-M #46). So a stalemate is stable only while the defenders outweigh the aggressor by more than it can
+  take before they answer. No argument secures that margin. It is a fact about a society, not a norm.
 * **Fault.** Honest mistakes are repaid and never punished. A burden imposed on another must be accepted,
   if an act that leaves another unable to argue uses its body. Whether a holder answers for a hazard it
   didn't contain is a convention (AE-M #40).

@@ -154,4 +154,7 @@ engine studies (corroboration only).
 - **Adequacy:** whether robot dialogue as modelled is argumentation; the model shows only that results
   don't depend on the details a critic targets.
 - **Which reading of the exemption's duration** (R7 or R7′) is the concept of arguing: the test passes both.
+- **The engine's world** (kernel.md W1–W5): its assumptions that force works (W4) and that aggressors
+  are few (W5) are one condition, a margin of joint strength over what an aggressor can take before the
+  answer comes (#46). The model doesn't show that any society keeps that margin.
 - **The Rust engine itself:** tested, not proved, against the Lean step.

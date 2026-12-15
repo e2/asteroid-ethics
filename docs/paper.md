@@ -162,7 +162,9 @@ aggressor can't object to force up to its act's degree only while it acts, propo
 only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
 then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption lasts, estoppel passes
 too, and nothing selects between it and defence (`lasting_not_unique`). Rothbard's "two teeth for a tooth"
-and punishment fail under both (`ae justify force`). A threat may be answered with a threat, never
+and punishment fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
+struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
+only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never
 a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
 whatever it could do (`capability_refuted`). Prudence agrees: in the engine, a society whose units strike
 first under uncertainty fails in every scenario (kernel.md §9.3). A wall that threatens no one is never
@@ -273,13 +275,26 @@ Four further studies bear on deterrence and authority (kernel.md §9.3, §11):
 - Striking units seen arming, instead of asking them to stand down, costs nothing where nobody errs. With
   one honest mistake it fails in 12.69% of scenarios.
 - Burdens, imposed or spreading, make nothing fail. The kernel counts lives and just treatment, not lost
-  dialogue, so only grading by consequence separates their readings.
+  dialogue. Graded by consequence, the contact reading gives the same report as the instrument reading,
+  scenario for scenario, so for burdens the two premises (C11, R14) are one.
 - Failure grows from the first act the record misses. With a tenth missed, 0.48–1.91% of an aggressor's
   strategies go free.
 - A D that chooses, weighing gain against the cost of acting, is deterred under the just response exactly
   when its chance of going free is below that cost relative to its gain. Severity, the other lever, is
   punishment, which is refuted. So the just order deters through certainty alone, which is what criminology
   finds works best (Nagin 2013), here because severity is excluded rather than weak.
+
+Two more concern the limits of defence (kernel.md §9.6, §9.13):
+- A unit that stopped another on evidence it can no longer prove lets it go. Innocents still stopped at
+  the end fall from 3.00% to 0.17% of scenarios where violence is observed, and from 11.69% to 0.60%
+  where observation is private. Missed aggressors don't change: revision repairs harm to innocents, not
+  what the record never saw.
+- An aggressor that grows by taking what others hold is stopped in every scenario, if all units answer at
+  once, exactly when it starts no more than two below their joint strength. Each taking moves the margin by
+  two. Each round of delay costs two more, and defence by the victim alone loses to any aggressor stronger
+  than one unit. So the assumptions that force works and that aggressors are few are one condition: the
+  defenders together outweigh the aggressor by more than it can take before they answer. Anyone may defend
+  (section 4), and that is what keeps it.
 
 ## 8. Earlier replies, made exact
 
@@ -341,7 +356,10 @@ controlled. That premise does the work openness does here, for argument in gener
   theorem is that the counted dialogues track it and the rivals track other functions or none.
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
   robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets,
-  forced sale, who may stop an aggression, and grading by consequences.
+  forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
+  too: three units over three rounds, and two to four units with one or two goods each for dominance.
+  Aggressors that collude are not measured, since the smallest such run needs more memory than was
+  available.
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
   up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′.

@@ -59,6 +59,12 @@ And, unlike Asimov's, these come with proofs.
   - fraud is theft only if the parties read consent as informed: both readings are consistent;
   - whether a gift needs the receiver's acceptance, and whether an aggression is graded by its
     consequences, are conventions too; a need never counts as an aggression.
+- **In a running community of robots** (the engine), the same rules hold up:
+  - a just community deters only through the certainty of being caught, since severity beyond return is
+    punishment;
+  - a unit that can no longer prove why it stopped another lets it go, which frees almost every innocent
+    wrongly stopped;
+  - an aggressor that grows by taking is stopped exactly when everyone answers it together, and in time.
 - **It knows what it doesn't show.** Whether robot "dialogues" are really arguments, and why to argue at
   all, are outside it. Every result is tied to the assumptions it needs in
   [`docs/premises.md`](docs/premises.md).
