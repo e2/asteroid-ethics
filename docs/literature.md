@@ -346,7 +346,7 @@ in Apel's transcendental pragmatics with Kelsen's theory of validity. It names n
 |---|---|---|---|---|
 | TH1 | Some propositions are shown (monstrated), not deduced, since grounding them deductively would presuppose them (Apel) | I | E | **not used**: every result here is a deduction from named premises, and what isn't deduced is a premise, stated as one (premises.md §4) |
 | TH2 | Argumentation ethics doesn't derive a norm from a fact, which would be the naturalistic fallacy | I | E | **agreed** (AV1, GR1): each result is a fact about a rule, and the step to "justified" is one premise, the bridge (justification.md §9) |
-| TH3 | Prescriptions are neither true nor false (Bobbio); rights are the correlatives of duties (Kelsen; Dominiak 2023) | I | E | **compatible**: the model's verdicts are facts about rules, which are true or false; whether a norm is justified is the bridge's question. The verdict's form, "no robot but x may use x's body", is a duty on all with x's right as its correlative (as FB, `RightTo`) |
+| TH3 | Prescriptions are neither true nor false (Bobbio); rights are the correlatives of duties (Kelsen; Dominiak 2023, DO1) | I | E | **compatible**: the model's verdicts are facts about rules, which are true or false; whether a norm is justified is the bridge's question. The verdict's form, "no robot but x may use x's body", is a duty on all with x's right as its correlative (as FB, `RightTo`) |
 | TH4 | An axiom is a proposition that can't be denied without being presupposed in the denial | I | E | **not claimed**: the model claims no undeniability (AV12). Its test asks what proposing a norm uses, not what denying a proposition presupposes |
 | TH5 | Every action expresses a decision, and every decision is a normative judgment | M | A | **not used** (AV7, AV8): no step depends on what an act expresses or what an agent judges |
 | TH6 | Justifying X requires arguing, so whoever ought to justify X ought to argue; the major premise is "the agent's value or preference" | M | E | **the bridge in another place**. His normative premise is a duty to argue given an end (Slenzok's S1); the model's is that a justified rule passes the test. The paper also says it proves rights without value judgments, which this premise contradicts; the model states its premise as one |
@@ -386,6 +386,29 @@ side. Its Steinhoff case is the model's defence by anyone while the act lasts, r
 After the act the model doesn't select a scope. The referee's fork is the summing problem of #36, where one
 responder at a time passes. Two discrepancies: preemptive confinement of someone who did nothing (DW9), and
 forfeiture for breach of contract (DW10).
+
+## Dominiak, "Argumentation Ethics, Self-Ownership, and Hohfeldian Analysis of Rights" (2023)
+
+*Journal of Libertarian Studies* 27(1): 19–37. Read in full. A defender's analysis of one premise, read
+from Hoppe (2016): denying an interlocutor's self-ownership in argument is a performative contradiction.
+It puts the contradiction in Hohfeld's terms: between what the act presupposes and what the denial says.
+Rows are DO1–DO9.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| DO1 | Hohfeld: a claim correlates with another's duty; a liberty is the absence of one's own duty and correlates with another's no-claim | 21–22 | (method) | **the model's verdict form**: "no robot but x may use x's body" denies every other robot the liberty, which is a duty on each with x's claim as its correlative (TH3, FB3) |
+| DO2 | Self-ownership is an erga omnes claim to non-interference with one's body. A liberty to control it isn't enough, since others would be at liberty to interfere | 23–24 | A | **agreed**: a norm that leaves a body to anyone (`all`) is a candidate, and it fails the test (#2) |
+| DO3 | The denial is logically consistent: its content gives the opponent a no-claim and the proponent a liberty to interfere. The contradiction has to be with the act | 24–25 | B | **agreed**: refutation is performative (R3), and a refuted norm's content is consistent (MC4) |
+| DO4 | Argument is conflict-free (Hoppe 2016; Perelman), so to settle anything by argument one ought to abstain from interfering with the opponent's body | 25–26 | A | **not used as a purpose** (HO1, AV7). The model's version is a fact: a dialogue uses its robot's body (F1), and R3 refutes a norm that forbids what a counted dialogue uses |
+| DO5 | That "ought" yields a duty only if it is moral; a prudential ought leaves a liberty (submitting to this journal). It is moral because its grounds (not harming, not overriding autonomy) are moral | 27–28 | E | **the bridge, in another place**. The grounds he cites are the conclusion's content, so the moral reading is assumed, not shown. The model states its normative step as one premise: a justified rule passes the test (justification.md §9; S1, TH6) |
+| DO6 | Objection: an author who would defeat his own goal by assaulting the editors presupposes no claim of theirs to read his paper. Reply: their no-claim to reading doesn't entail a no-claim to their bodies | 28–30 | (reply) | **agreed**: what a dialogue uses is bodies and the goods it runs on (F1, F3), not another's activity. An activity isn't a resource in D3, so no norm gives a claim to it |
+| DO7 | The premise in six steps: the denial's content entails the opponent's no-claim and the proponent's liberty; the act presupposes the proponent's duty and so the opponent's claim; these are contradictories | 30–31 | B | **the same structure, given the bridge**: content is the norm, the act is a counted dialogue, refutation is R3. One difference: his duty is the proponent's, while it argues. The model's verdict also counts the dialogue force prevented (R1), so it covers a body no one is arguing with |
+| DO8 | Is the opponent the right's holder, or only the duty's beneficiary? On the will theory (holders have powers of waiver) the argument proves duties but not to whom; on the interest theory the opponent holds the right | 31–32 | A | **answered without choosing**: the holder is the robot whose counted dialogue refutes the rival norm. It also has the powers the will theory asks for: to pardon an aggression against it (kernel.md §5.5) and to let its goods go (R5). Its body it can't let go (#8): that is inalienability, not the absence of a holder |
+| DO9 | The argument proves only the proponent's duty, not a claim against everyone. Reply: a right in rem is a rope whose threads each bearer holds; no bearer can deny its own thread, and any other bearer who comes within reach (by assault) can't deny its own | 32–34, fn. 7 | B | **closed by R1**: a verdict is a norm over every history, and the counted dialogues include those of robots no one is arguing with. So the duty falls on every robot at once, for any number of robots (#1), and the same for each (#23). His rope reaches that verdict thread by thread; the model's step is R1's counterfactual clause |
+
+What it adds: Hohfeld's vocabulary for the model's verdict, which is a claim with a duty on every other
+robot. Two of its steps are named premises here: the moral "ought" (DO5) is the bridge, and the step to
+every duty bearer (DO9) is R1. On holders (DO8) the model needs neither theory of rights.
 
 ## Not yet read
 
