@@ -216,7 +216,7 @@ corroboration and rests on the test; rows refer to the revised draft.
 | B5 | `justify-first → respond`: failure of discourse licenses no force, and the response is bounded | A | **answered**: the possessor keeps a contested good (#15); proportionate defence alone (#5, `proportionate_onlyN`); one responder at a time (#36, `one_responder`) |
 | B6 | Pre-emption against one who merely could strike fails the self-application test, whatever its consequences | B | **answered**: `capability_refuted`, `ae justify force` (threats, after `[--]`) |
 | B7 | Uncertainty is answered by proof: a threat is a prepared strike, met by a counter-threat or a demand to stand down | A | **answered** (#6, `threat_answer`; kernel W7, E1) |
-| B8 | The arguments from agency and escalation corroborate but can't carry the result | (method) | **agreed**: in the engine a strike-first society fails in every scenario (kernel.md §9.3), but the verdict rests on the test |
+| B8 | The arguments from agency, escalation and focal points (Friedman 1994) corroborate but can't carry the result | (method) | **agreed**: in the engine a strike-first society fails in every scenario (kernel.md §9.3), but the verdict rests on the test; focal points defend whatever division is accepted (DF12) |
 | B9 | Passive defence (walls) and the cost of deterrence | C | **answered in part**: a wall is never an aggression; a standing counter-threat outlasting the threat, and an armed peace, are just only under R7′ (#39). The cost of deterrence is not modelled |
 | B10 | Necessity is claimed for excluding unprovoked force and bounding the response, not for the exemption's duration or who punishes | (method) | **agreed**: both are conventions (R7/R7″/R7′, C10) |
 
@@ -589,6 +589,29 @@ the other doesn't. Rows are WO1–WO4.
 
 What it adds: an honest limit. The model assumes one holder at a time (F4), and a shared organ used by two
 wills at once is exactly what that excludes.
+
+## Friedman, "A Positive Account of Property Rights" (1994)
+
+*Social Philosophy & Policy* 11(2). Read in full in the author's final draft on his site, which lacks the
+footnotes and the journal's page numbers, so rows cite parts. It is not an objection to AE: it explains
+why people respect rights, not which rights can be justified, and calls its account "both amoral and
+alegal". It matters here as the strongest strategic account of property without a state. Rows are
+DF1–DF12.
+
+| | Claim | Part | Kind | Where it stands |
+|---|---|---|---|---|
+| DF1 | Rights are a consequence of strategic behaviour, with no moral or legal support; the essay answers "why do people (often) not steal?", and its "ought" is the author's intuitions | intro, III, IV | E | **outside**: the model asks which norm can be proposed consistently, not why a norm is respected. The two answer different questions |
+| DF2 | A Schelling point: an outcome chosen because both sides see it as unique. Which outcome is unique depends on the players' categories; "to a mind of sufficient scope every number is unique" | I.A | (method) | **a conjecture the model supports**: first possession is the only standard among all that passes the test (#32, T2), found by exhaustive enumeration, not by shared categories. So it is unique for every arguer. That this makes it focal in practice is Friedman's mechanism, not a model result |
+| DF3 | Refusing even a small tribute is credible: conceding any gives up the only focal line, and nothing limits what follows | I.B | B | **agreed, by another route**: a levy is refuted (#27), and so is "might makes right" (#1) |
+| DF4 | An agreement is a new focal point, so "the contract enforces itself". The axe and the orchard: the axeman cut the tree and wasn't paid, so his threat to cut down the orchard is credible | I.B | B/C | **split**. Whether the promise binds is a convention (C2): on the physical reading nothing is owed; on the title-transfer reading the apples are the axeman's when due, withholding them is a continuing taking, and he may seize them (C4). Cutting down the orchard is punitive seizure, refuted under R7 and R7″ (#24, #35). Ending dealings, the engine's cut ties, is the response no reading forbids |
+| DF5 | "Always enforce" is credible because it is focal, not because it is more consistent than enforcing every other time | I.B | (reply) | **compatible**: the kernel's enforcement is one rule applied to every aggressor (K7) |
+| DF6 | Being tough pays even when backing down would, if people can't fake what sort they are (Frank) | I.B | A | **assumed, then relaxed**: functional robots defend by character (kernel.md §6). With defence by choice (§9.8) any unit with proof may decline, so a unit that weighs its cost is covered, and the aggressor escapes in 0.87% of scenarios at h=3. Commitment is a premise, and its absence is measured |
+| DF7 | A defender fights even when the fight costs more than the good (the Falklands, a burglar) | I.B | (reply) | **compatible**: proportion bounds the force used on the aggressor by its act's degree, not what the defender spends. That spending is the defender's own (prudence); `ae sim` charges the rogue only for its victims' lost work, and calls that a convention |
+| DF8 | Initial acquisition can't justify existing titles, since nearly every good was seized at least once; people respect them anyway | intro | A | **the records premise**: the model returns a good to its first possessor however long ago, and the later possessor's rival (adverse possession) fails the test (#2, KH8). That needs the history: acts are recorded (W3), and what missed acts cost is measured (kernel.md §9.6) |
+| DF9 | Focal points need shared categories, so violence is likeliest where cultures that classify differently meet | I.A | (prediction) | **open**: the model leaves thirteen classifications to convention (C1–C13), one per world. A world whose robots hold different conventions would test it (open.md 009) |
+| DF10 | Norms evolve between pairs and in small groups, so they are locally efficient; a norm that pays only if almost all follow it (a whaling quota) doesn't arise | II | (reply) | **compatible**: the test is run dialogue by dialogue, and a duty to conserve is a positive duty, outside D3. `ae sim`'s shrinking rock is that commons |
+| DF11 | Natural property: what its holder controls more cheaply than others (its body, a hidden gun) is the base of bargaining and of efficient rules; self-ownership is "both a moral axiom and a technological fact" | III | A | **separated**: histories record control, norms entitlement (D2), and a body another controls is still its own (#1, MC12). For goods the model follows first possession, not cheaper control |
+| DF12 | Strategy stabilises a tax: "I may (indeed do) believe that the tax collector is morally equivalent to the thief. I accept one and fight the other" | I.B | B | **the gap the test fills**: a strategic argument defends whatever division is focal, and can't say which should be; the levy is refuted (#27). Baginski's paper uses this (§6.2) |
 
 ## Not yet read
 
