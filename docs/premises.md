@@ -129,6 +129,21 @@ engine studies (corroboration only).
 | 47 | Joint liability: a partner answers for a taking by the other that it didn't order only under C13 (a common project's acts are each partner's), and only for the round of the project; a standing partnership is refuted under both readings | R1–R5, R7, C13 | E `ae justify parties` (projects, 2 rounds) | group crime, joint and several liability (Graf 2011, GR8; Kinsella and Tinsley) |
 | 48 | A failed accusation: a bare accusation is speech and nothing is owed for the time spent answering it, under every reading. One backed by a threat is force; the time it compels is a destroyed good, so compensation for it passes or fails as #35 (refuted under R7, consistent under R7″ and R7′) | #6, #35, R7, R7′, R7″, R10, E1 | follows from #6 and #35 (no new check) | Hoppe 2016 (HO8): the failed accuser owes compensation for the defendant's time |
 
+### 2.1 The paper's items and the ledger
+
+The paper (paper.md §3) numbers its core results 1–7; the ledger numbers every result. They differ, so the
+paper cites its own items as §3.n and ledger results as #n.
+
+| Paper | Ledger |
+|---|---|
+| §3.1 Self-ownership | #1 |
+| §3.2 The rivals fail | #2 |
+| §3.3 Possession | #3 |
+| §3.4 Far goods | #4 |
+| §3.5 Impartiality | #23 |
+| §3.6 Answerability, characterised | #32 |
+| §3.7 Persistence, from openness | #33 |
+
 ## 3. What rejecting a premise costs
 
 | Rejected | Lost | Kept |

@@ -79,7 +79,7 @@ force.
 **Standards.** Which dialogues count when two conflict: the earlier (answerability), the later, both,
 neither, the one a privileged robot takes part in, only actual ones begun last, or every one with shared
 means. A norm is refuted if it forbids, at some history, what a counted dialogue presupposes there. The
-seven are examples; result 6 characterises answerability among all standards.
+seven are examples; §3.6 (ledger #32) characterises answerability among all standards.
 
 **The self-application test.** A standard is itself proposed in a dialogue. It passes if the norms
 surviving under it guarantee the proposer what proposing presupposes: its body always, the goods it argues
@@ -92,6 +92,9 @@ the good loses the body in the report) while Lean keeps the tracks apart; the wi
 pass or fail of every cell agrees (justification.md §4).
 
 ## 3. Core results
+
+Items here are cited as §3.n. The premise ledger (premises.md §2) numbers results separately, as #n; its
+§2.1 maps one onto the other.
 
 1. **Self-ownership.** Under answerability, each body is its robot's, and no other verdict survives, for
    every horizon and any number of robots (`self_ownership`, `passes`).
@@ -220,7 +223,7 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   is proved at every length too (`never_held`). Because any unit a robot holds could be the one it needs,
   every unit is protected, the surplus with the last.
 - **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership
-  forbids it with no premise about goods; a part already out is a far good (section 3, result 4).
+  forbids it with no premise about goods; a part already out is a far good (§3.4, ledger #4).
 - **Joint ownership.** Two robots that agree to own a good jointly gain no joint title. A co-owner's right
   to use or take the good its partner holds is refuted, whether the agreement lets the good go or not: the
   holder can argue from it anew, as with a binding promise. What they can share is use by delivery.
@@ -315,7 +318,7 @@ name (literature.md):
   covered: this holds given that counterfactual dialogues count and that dialogues don't lapse (R1, R4);
 - against "faith, not logic": the uniqueness is proved, but from R1–R3;
 - against the slave who argues: his reply turns on whether a coerced act is its author's, which the model
-  finds to be a reading (duress) and not something arguing forces (result 25);
+  finds to be a reading (duress) and not something arguing forces (ledger #25);
 - that universality and the criterion of membership are separate questions: for beings that can argue,
   the model needs no criterion. A norm that treats one robot worse than another in the same position is
   refuted, because the verdict commutes with every renaming of the robots (`impartial`). Only the boundary
@@ -333,20 +336,20 @@ theory of truth. His "indefinite community of arguers" is what the model calls R
 count. In the model, R1 is not taken from a theory of truth; it is the only standard that passes its own
 test. The model also separates two things Slenzok joins. A norm with one decision-maker for everything is
 conflict-free, and Slenzok concedes it is consistent; the test refutes it all the same ("sovereign",
-result 23). AE itself leaves an unheld good to anyone, and a fact, not the norm, settles who takes it first.
+ledger #23). AE itself leaves an unheld good to anyone, and a fact, not the norm, settles who takes it first.
 So the test, not conflict-freedom, does the selecting. His ventilator example, a right to care for two
 patients with one ventilator, is incompossible, and the model can't state it: a norm gives each resource
 one verdict (D3). The test finds the same failure from the reading behind such rights: when withholding
-counts as prevention, no norm survives (result 26). His reply to the slave who argues, by way of Hohfeld's
+counts as prevention, no norm survives (ledger #26). His reply to the slave who argues, by way of Hohfeld's
 correlates, leaves two cases open: a right that is no one's, and one that is everyone's. The model makes
 that step exhaustive. Freeing the slave after the debate also needs R1 and R4. His two further questions
-are encoded: joint ownership by agreement gives no title (result 28), and labour differs from first
-possession only as a convention about abandonment (result 29).
+are encoded: joint ownership by agreement gives no title (ledger #28), and labour differs from first
+possession only as a convention about abandonment (ledger #29).
 
 Kheir (2023) states the use–ownership gap most sharply. A right to use that lapses when possession does
 (Bob moves into Alice's house while she travels) meets every condition Hoppe and Kinsella name. In the model
 that rule is one reading of letting go: losing hold, not releasing. With release (R5) and openness, a
-holder keeps a good until it lets go (result 7); with losing hold, possession as title passes. So the gap is
+holder keeps a good until it lets go (§3.7, ledger #33); with losing hold, possession as title passes. So the gap is
 exactly R5. Kheir bridges it through arbitration, which he argues presupposes that future use can be
 controlled. That premise does the work openness does here, for argument in general.
 
@@ -357,7 +360,7 @@ controlled. That premise does the work openness does here, for argument in gener
 - **Readings.** Enforceability, the exemption, prevention, duress, the letting-go readings, fresh start and
   openness are readings of the presupposition, stated as premises (premises.md); the model shows what
   follows from each, not which is the concept of arguing.
-- **The bridge.** Answerability and its persistence are derived (results 6 and 7). What they rest on
+- **The bridge.** Answerability and its persistence are derived, given the test as formalised (§3.6–3.7, ledger #32–33). What they rest on
   isn't: the self-application test, fresh start and openness. Openness fixes the proposer's horizon at
   "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
   shares with discourse ethics (Apel, Habermas).
@@ -384,7 +387,7 @@ controlled. That premise does the work openness does here, for argument in gener
   `AE.Form.refuted`, `bridge_needed`; justification.md §9). The model claims no
   undeniability, so his case from private judgment doesn't reach it, and it uses no purpose of arguing.
   His reductio, that a permission to stop arguing would make nonaggression temporary, is answered by a
-  result: protection outlasts the dialogue (results 6–7) (literature.md, AV1–AV13).
+  result: protection outlasts the dialogue (§3.6–3.7, ledger #32–33) (literature.md, AV1–AV13).
 
 ## 10. Conclusion
 
