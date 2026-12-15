@@ -957,6 +957,37 @@ The link to Rust is checked, not proved; a proof would need a verified Rust. In 
 It agrees at 1–4 rounds (45,242 dialogues at 4). `ae justify horizon` shows the verdict is a function
 of 72 states, with none new after round 3, at 1–5 rounds.
 
+**The characterisation, as stated.** The prose calls R1 and R4 derived. What Lean proves is uniqueness
+under two hypotheses, and a reader should see them as formulas, not only as glosses:
+
+```lean
+def SelfApplication (sel : Hist R → Nat → Prop) : Prop :=
+  ∀ (q : Hist R) (x : R), holder (q.drop (q.length - 1)) = some x → ∀ k, k < q.length →
+    ¬ lets x (q.drop k) (q.length - 1 - k) → ∀ y, (coversAt q (sel q) k y ↔ y = x)
+
+def Openness (inF : List ρ → Nat → Nat → Prop) (sel : List ρ → Nat → Prop) : Prop :=
+  ∀ (q : List ρ) (x : R), holder ((q.map hold).drop (q.length - 1)) = some x → ∀ k, k < q.length →
+    ¬ lets x ((q.map hold).drop k) (q.length - 1 - k) → ∀ y, (coversL hold inF q (sel q) k y ↔ y = x)
+```
+
+`SelfApplication` says: on every history, the robot that holds the good in the first round is covered,
+alone, by the counted dialogues at every later point until it lets go. That is the possession verdict at
+the first holder, and it is how the test is formalised: the proposer stands on the good and must be left
+it. The universal quantifier applies it to every history, suffixes included, which is what "applied from a
+proposal on" amounts to. There is no separate conjunct that the standard on the whole history equals the
+standard on a suffix. `FreshStart` is the structural half: once earlier dialogues have lapsed, counting
+starts afresh, a time-invariance of when counting begins. `Openness` is the same exclusive cover for any
+lapse rule, with `Begins` and `EndsByR5`.
+
+So the claim is conditional, and should be read so. Given exclusive first-holder cover until letting go,
+propagated by fresh start, answerability's verdict is the only one (`characterise`, `answerability_unique`),
+and R4 is the only lapse rule (`openness`, `r4_unique`). Each hypothesis is needed (`fresh_start_needed`,
+`test_needed`, `openness_needed`). What is derived is that nothing beyond these hypotheses is needed: no
+order of standards, no pairwise rule, no neutrality between robots. What is not derived is the hypothesis
+itself, which states, for the first holder, what the proposer's dialogue presupposes. "Neither mentions
+property" is true of the words "property" and "title", not of the content: the hypothesis mentions holding
+and letting go.
+
 ## 6. What isn't derived
 
 What the self-application test leaves to a reading, or to the parties, and what the model assumes without
@@ -971,8 +1002,9 @@ testing:
     title-transfer theories of Rothbard and Kinsella. Read their way, a promise lets go, but then it
     abandons the good rather than passing it to the promisee (`ae justify promises`, §3).
 - **Dialogues that lapse.** This model has no record of pauses, so no dialogue lapses here. That
-  dialogues don't lapse (R4) is derived elsewhere, from openness and R5 (`ae justify openness`; Lean
-  `openness`, `r4_unique`; premises.md #33):
+  dialogues don't lapse (R4) is derived elsewhere, from openness and R5, given openness as formalised
+  (§5, "The characterisation, as stated"; `ae justify openness`; Lean `openness`, `r4_unique`; premises.md
+  #33):
   - with pauses, the self-application test as it stands accepts every local lapse rule;
   - openness (a claim stays open to criticism until withdrawn) leaves R4 alone among rules that end at
     letting go.

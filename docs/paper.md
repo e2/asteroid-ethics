@@ -132,7 +132,10 @@ pass or fail of every cell agrees (justification.md §4).
      `ae justify characterise`, every standard up to five rounds).
 
    Neutrality isn't needed: a privileged robot's standard already fails the test. So answerability (R1)
-   is not a premise. The premises are the test and fresh start, and neither mentions property.
+   is not a separate premise, given the test as formalised: on every history, the first holder's
+   dialogue alone covers the good until it lets go (`SelfApplication`). That hypothesis is the
+   possession verdict at the first holder, which is what the proposer's dialogue presupposes; the
+   theorem shows nothing further is needed, not that the hypothesis is free (justification.md §5).
 7. **Persistence, from openness.** That a dialogue stays in force until its robot lets go (R4) is not
    settled by the test as it stands. With pauses in the model, all 256 local lapse rules pass it, among
    them lapse when the robot stops arguing (Murphy and Callahan's "only while arguing") and lapse when
@@ -140,7 +143,8 @@ pass or fail of every cell agrees (justification.md §4).
    claim stays open to criticism until withdrawn, and that its proposer answers with the means it argued
    from. With letting go as the withdrawal (R5), the proposer must keep the good until it lets go. In
    Lean, for any lapse rule in force where it begins and lapsed by letting go, openness and fresh start
-   give `r`'s verdict (`openness`, `r4_unique`):
+   give `r`'s verdict (`openness`, `r4_unique`). As formalised, openness is exclusive cover of the first
+   holder until it lets go, for the lapse rule in question; the gloss above is a reading of that formula:
    - a lapse before letting go fails openness;
    - a lapse after it fails R5;
    - without openness, "in force only where it begins" meets every other condition, and its verdict is
