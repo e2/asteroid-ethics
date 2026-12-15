@@ -170,6 +170,9 @@ paper cites its own items as §3.n and ledger results as #n.
 - **The bridge itself:** R1 and R4 are derived (#32, #33). What they rest on, the self-application test,
   R12 and R13, isn't. R13 fixes the proposer's horizon at "until it lets go", so the defence of
   persistence is a defence of openness.
+- **Splits by kind of use** (D3): a norm gives each resource one verdict per history, so a right split by
+  use (one robot may read a book, another may burn it) can't be stated. Splits by time and situation can
+  (Ashbach, AS1).
 - **Adequacy:** whether robot dialogue as modelled is argumentation; the model shows only that results
   don't depend on the details a critic targets.
 - **Which reading of the exemption's duration** (R7 or R7′) is the concept of arguing: the test passes both.

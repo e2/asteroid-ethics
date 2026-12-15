@@ -433,6 +433,33 @@ Stayton's strong principle matches, and its normative step is the bridge, which 
 undefended and which the model states as a premise. R1 is the part the model derives (#32), so the strong
 principle is not chosen ad hoc.
 
+## Ashbach, "Limited Self-Ownership: The Failure of Argumentation Ethics" (2021)
+
+*Journal of Libertarian Studies* 25(1): 272–96. Read in full. A critic's systematisation. Hoppe's argument,
+read as charitably as possible, has two principled flaws. Its method assumes a moral person may never take
+part in another's use of stolen goods, and it assumes property is all-or-nothing. Rows are AS1–AS12.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| AS1 | Property is the moral right to control a thing, and it may be split: one person controls it in some ways or times, another in others | 275–77, 290 | C | **partly expressible**. A norm is a function of the whole history (D3), so splits by time or situation are candidates. Splits by kind of use are not: a norm gives one verdict per resource and history. That is a limit of D3, named here |
+| AS2 | The charitable reading: drop "every truth claim is argued" and aim the argument at an actual person arguing against self-ownership | 281 | (method) | **the model's scope**: the test is applied to a norm proposed. It claims no undeniability (AV12, TH4) |
+| AS3 | Hoppe slides from control to the right to control. Patch: the arguer is a moral person, committed to moral law, so she uses her body and lets the listener use his only if each has the right | 282 | E | **the bridge** (DO5, TH6, ST7): the model's normative step is one stated premise. No step rests on what a robot recognises (AV6) |
+| AS4 | A nihilist or an immoralist argues without assuming any right, simply because arguing is useful | 283–84 | E | **outside, agreed**: the verdicts are facts about rules, and the bridge binds only one who accepts that a justified rule passes the test (justification.md §9) |
+| AS5 | The listener argument assumes one may never take part in another's use of stolen goods. A guard may order an intruder off a private telephone line, speaking over the line the intruder has no right to use | 284–86 | B | **not used**. The model refutes a norm through the counted dialogue of the robot it strikes (R1, R3), not through the speaker's complicity. The analogy also breaks where the model's premises sit: a robot argues with its own body and is that body (F1, F6), while the line is a far good, whose reliance needs R10 or R11 (#4). For the line the model agrees: its holder may order the intruder off, and anyone may stop a taking in progress (#36) |
+| AS6 | At most the argument shows ownership of the parts needed to argue, while arguing, and only a controlling share (Murphy and Callahan; Young's shares overridden by enough others) | 287–88 | A | **answered**: a part in the body is protected without a premise about goods (#27, MC1); for the body at each round (#1, MC2); a majority's vote makes no title (#20), and `shared` fails the test (#2) |
+| AS7 | Defenders misread the temporal critique: it concerns temporary self-ownership, not a temporary concession. One may coherently grant the listener control now and deny it later | 289 | A | **made exact**. For bodies it is answered given R1: "its robot's now, another's later" is a candidate, refuted by the dialogue that could begin later (#1, at every round without R4). For goods the critique holds without openness: every local lapse rule passes the test, "only while arguing" among them, and R13 is what refutes them (#33) |
+| AS8 | Rights are situational: an ethic with fixed higher ends (love of neighbour, the greatest good) assigns different uses in different situations, coherently | 290–91 | C | **as rules of who may use, refuted**: a norm giving a body to another robot in some situation is refuted by that robot's counted dialogue there (#1). Situations are histories, which D3 covers |
+| AS9 | Any teleological ethic is a counterexample: each must use body and goods for the end, and argues because arguing serves it. God may own all and lease us limited control (Murphy and Callahan, Terrell) | 291–92 | C | **split**. Assigning a body or a good to God, a steward or the community is a candidate, and refuted: an owner outside every dialogue gets nothing (`authority`, #2, MC8), and an owner's command over a robot's body is refuted (#13). Duties on how a robot uses what is its own are not verdicts about who may use it, so they are outside D3, and the model neither refutes them nor conflicts with them. Positive duties toward others are refuted (#26, FB5) |
+| AS10 | AE assumes that to own is to control in every way, at all times, for any end | 293 | A | **the model claims less**: its self-ownership is exclusivity against other robots (R2). It doesn't say a robot may do anything with its body, and a body can't be let go (#8) |
+| AS11 | Defenders let aggressors forfeit some self-ownership, so it isn't absolute; whether non-aggression is its only limit is then open | 293 | B | **answered within D3**: the limit is the exemption, derived exactly. Proportionate defence is unique while the act lasts (#5, `now_unique`); forfeiting all protection (#44) and punishment beyond the degree (#24) are refuted. Other limits are candidates and fail |
+| AS12 | Homesteading must be the only way to acquire, and Rothbard's three options (self-ownership, everyone owning a share of everyone, some owning others) are a false trichotomy | 294–95 | B | **made exhaustive**: every norm over every history is a candidate (D3, V2), not three. For goods, first possession is the only verdict among all standards that passes the test and starts afresh (#32, one good). Far goods still need uniformity or duress (#4), conceded |
+
+What it adds: the strongest point lands where the model already concedes. Its moral person is the bridge
+(AS3), and its self-ownership is only exclusivity against others, so duties on how one uses one's own body
+are outside the model rather than refuted (AS9, AS10). The time objection is answered for bodies given R1.
+For goods it is conceded without openness (AS7). New: splits of a right by kind of use, which the model
+can't express (AS1, D3).
+
 ## Not yet read
 
 Next to read and encode:
