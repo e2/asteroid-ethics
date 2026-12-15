@@ -1,0 +1,21 @@
+# Open questions
+
+What the model doesn't decide yet, one entry per question, with what has narrowed it. The working notes are
+kept locally in `issues/`, which isn't versioned; this file is their tracked summary. Results are numbered
+as in premises.md.
+
+| # | Question | Kind | Where it stands |
+|---|---|---|---|
+| 001 | Who answers for an act done under deception? Duress moves responsibility to the threatener (#25); deception has no counterpart | gap | **open**. Fraud passing title is a convention (C8), since deception uses none of the deceived robot's means. In the engine, a disguise read as its author's act makes the deceiver answer (`--disguise author`, kernel.md §9.12); in the justification model it is not encoded |
+| 002 | Is harm graded by its consequences, not only by the act's degree? | gap | **mostly done**. Grading a taking that silences its victim as a strike is a convention, and counting a need as an aggression is refuted (#38, C11). Burdens: the receiver's consent is required under R14, and whether a holder answers for a spread is a convention (#40, C12). In the engine, burdens imposed or spreading make nothing fail, because the kernel counts no lost dialogue (kernel.md §9.3). **Open:** grading by consequence in the engine |
+| 003 | Outlaw rules: a killer forfeits all protection permanently, or anyone may strike it at any later time | unchecked | **open**. Expected from `forfeiture_fails` and `lasting_not_unique`: the first fails, the second passes only under R7′. No witness yet |
+| 004 | What happens to a claim when no heir is left? | design choice | **open**. The engine abandons it, and kernel.md doesn't argue that this is the only consistent choice, or what R1 (the dead's counterfactual dialogues) implies |
+| 005 | A dominant aggressor: one that grows by taking what others hold | limit of the evidence | **open**. The engine assumes few aggressors (W5) and that force works (W4). Where defence stops working is not known. Coverage and deterrability (#42, #43) measure the record, not strength |
+| 006 | Revision of a finding when it is later disproved | gap | **open**. Whether revision with restitution repairs the cascades of trusting testimony, and so lets weaker records do without own sight |
+| 007 | Liability for force on a mistaken target | unstated property | **done for the engine**: E5 (an honest mistake is repaid, never punished; `tests/justice.rs`). Aggression doesn't depend on belief (#36), and punishment is refuted (#24). Harm beyond the good itself waits on 002 |
+| 008 | Negligence | gap | **reduced to 002**: fault decides nothing once punishment is refuted. Whether a holder answers for a hazard it didn't contain is a convention (C12); strict liability is refuted under omission (`strict_refuted_omission`, every length) |
+
+Also open, from the strategy (strategy.md):
+- whether proportion over time is forced by anything beyond the test (#39: it isn't by the test);
+- Gewirth (1978) and Beyleveld (1991), to check justification.md §8 against the texts;
+- Russell (2022), to check justification.md §9 against her statement of Hume's law (read via Avalos only).

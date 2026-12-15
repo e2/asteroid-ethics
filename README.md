@@ -155,6 +155,7 @@ Every command is listed in [`rust/README.md`](rust/README.md).
 | [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, and the criticisms it answers |
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim, with page numbers |
 | [`docs/strategy.md`](docs/strategy.md) | the method, the objections and where each stands, next steps |
+| [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`) |
 | [`docs/glossary.md`](docs/glossary.md) | standards, rules and readings; how to read a witness; which command checks what |
 | [`docs/kernel.md`](docs/kernel.md) | the kernel engine: robots, some dysfunctional, coordinating under the derived rules |
