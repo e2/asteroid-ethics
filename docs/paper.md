@@ -34,7 +34,8 @@ forced sale is refuted whatever the price; a promise, even read as a title trans
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
 withholding as prevention fails the test (positive duties to provide are not modelled). Universalisability needs no separate premise: renaming robots
-renames the verdict. We give a premise ledger mapping every result to what it rests on, and a catalogue
+renames the verdict. Every result is a fact about a rule; the one normative premise, that a justified rule
+passes the test, is stated, and its role is proved, so Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
 mapping published objections and replies, with page numbers, to the results.
 
 ## 1. Introduction
@@ -165,7 +166,11 @@ a pre-emptive strike (`threat_answer`), and against a robot that has done nothin
 whatever it could do (`capability_refuted`). Prudence agrees: in the engine, a society whose units strike
 first under uncertainty fails in every scenario (kernel.md §9.3). A wall that threatens no one is never
 an aggression. A counter-threat kept up after the threat ends is one under R7, so an armed peace that never
-stands down is just only under the lasting exemption (`ae justify force`, deterrence). With two goods, restitution in kind is required, and seizing an
+stands down is just only under the lasting exemption (`ae justify force`, deterrence; `armed_peace_lasting`,
+`armed_peace_now`, every length). Read proportion as a bound over time, so that the force an aggressor
+meets, summed, is at most what it used. Then, with enforceability, proportionate defence is again unique,
+and estoppel survives only as defence deferred (`sum_unique`, `estoppel_fails_sum`). That reading is not
+forced by the test, so it narrows the duration convention without settling it. With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
 Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
@@ -218,7 +223,8 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   the giver, which may recall the good, not the receiver, which under delivery simply drops an unwanted
   good. For a burden, a good that costs its holder, the receiver's consent is required if an act that
   leaves another's body unable to argue uses that body (R14). Then an imposed burden may be returned to its
-  imposer. Whether a holder answers for a hazard it didn't contain is a convention (`ae justify burdens`).
+  imposer. Whether a holder answers for a hazard it didn't contain is a convention (`ae justify burdens`;
+at every length, `consent_test`, `consent_enf`).
 - **Forced sale.** A taking paid for is refuted, whatever the price: under R5 a holder lets a good go only
   by dropping or delivering it. Its reading passes only by counting being paid as letting go, which gives
   up R5, as title by declaration does. So a price for non-users instead of a veto (Steiner's equal shares,
@@ -262,6 +268,18 @@ disabled or destroyed every defender at once. Staged adoption, where one robot a
 others wait a round, cuts those to 3.14% at h=3; it does little when nobody answers for the disguise
 (kernel.md §9.12).
 
+Four further studies bear on deterrence and authority (kernel.md §9.3, §11):
+- Striking units seen arming, instead of asking them to stand down, costs nothing where nobody errs. With
+  one honest mistake it fails in 12.69% of scenarios.
+- Burdens, imposed or spreading, make nothing fail. The kernel counts lives and just treatment, not lost
+  dialogue, so only grading by consequence separates their readings.
+- Failure grows from the first act the record misses. With a tenth missed, 0.48–1.91% of an aggressor's
+  strategies go free.
+- A D that chooses, weighing gain against the cost of acting, is deterred under the just response exactly
+  when its chance of going free is below that cost relative to its gain. Severity, the other lever, is
+  punishment, which is refuted. So the just order deters through certainty alone, which is what criminology
+  finds works best (Nagin 2013), here because severity is excluded rather than weak.
+
 ## 8. Earlier replies, made exact
 
 The model doesn't only answer critics; it also shows what earlier defences of argumentation ethics
@@ -299,6 +317,13 @@ correlates, leaves two cases open: a right that is no one's, and one that is eve
 that step exhaustive. Freeing the slave after the debate also needs R1 and R4. His two further questions
 are encoded: joint ownership by agreement gives no title (result 28), and labour differs from first
 possession only as a convention about abandonment (result 29).
+
+Kheir (2023) states the use–ownership gap most sharply. A right to use that lapses when possession does
+(Bob moves into Alice's house while she travels) meets every condition Hoppe and Kinsella name. In the model
+that rule is one reading of letting go: losing hold, not releasing. With release (R5) and openness, a
+holder keeps a good until it lets go (result 7); with losing hold, possession as title passes. So the gap is
+exactly R5. Kheir bridges it through arbitration, which he argues presupposes that future use can be
+controlled. That premise does the work openness does here, for argument in general.
 
 ## 9. What is not shown
 
@@ -343,8 +368,10 @@ its critics were right to point at, which an economy of fiduciary robots supplie
 theorists disagree among themselves, on punishment, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take
 sides (credit, fraud, acceptance of gifts, labour and abandonment, whether a lasting exemption is against
-anyone, whether consequences grade an aggression), it says so, and the choice is a convention. Every result is tied to its premises in a ledger, so a critic knows
-exactly where to aim.
+anyone, whether consequences grade an aggression), it says so, and the choice is a convention. Each
+result is a fact about a rule, and the step to what is justified is one premise, stated as such. In the
+engine the same order deters only through the certainty of detection, since severity beyond return is
+punishment. Every result is tied to its premises in a ledger, so a critic knows exactly where to aim.
 
 ## Reproducibility
 
@@ -354,6 +381,11 @@ switches.
 
 ## References (to verify)
 
+- Kheir, H. (2023). "Bridging the Use-Ownership Gap: A Reformulation of Hoppe's Argumentation Ethics on
+  Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. (read)
+- Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. (via
+  NIJ 2016)
+- Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. (via Avalos)
 - Avalos, T. (2026). "Dissecting Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 30(1):
   155–75. doi:10.35297/001c.164811. (read)
 - Baginski, C. (2026). "Strategic Reciprocity and the Transcendental Preservation of Rational Agency:

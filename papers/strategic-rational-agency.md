@@ -39,7 +39,9 @@ to justify its actions at all. On this objection, showing that certain norms are
 argumentation yields at most a hypothetical imperative: *if* one argues, one must respect the
 presuppositions of discourse. It yields no categorical obligation to argue rather than act unilaterally.
 
-This paper grants the point and denies that it matters. AE needs no obligation to argue, because its
+This paper grants the point and denies that it matters. Every result in the model this paper draws on is a
+fact about a norm: that it passes or fails a test. The step from "fails" to "unjustified" is one premise,
+stated as such (AE-M justification.md §9). AE needs no obligation to argue, because its
 object is not the agent but the norm. It answers one question: which norms can be proposed without
 contradicting what proposing them presupposes? A norm is proposed whenever anyone claims that an act is
 permitted, required or forbidden. So the answer binds every norm ever advanced, even though no one is
@@ -256,10 +258,14 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   or estoppel is consistent), and who may punish after the act (the victim only, or anyone): both readings
   of each pass the test. The necessity claimed here covers excluding unprovoked force and bounding the
   response, not these.
-* **The cost of stalemate.** Which acts of deterrence are aggressions is settled (section 2), but the
-  ongoing cost of an armed peace is not modelled.
-* **Fault.** Honest mistakes are repaid and never punished. Negligence, and harm beyond the good itself,
-  wait on a model of goods that cost their holder.
+* **The cost of stalemate.** Which acts of deterrence are aggressions is settled (section 2). Its cost
+  makes no reading inconsistent, since the lasting exemption permits an armed peace without requiring one.
+  If proportion is read as a bound over time, so that the force an aggressor meets, summed, is at most what
+  it used, a standing licence fails and proportionate defence is again unique. That reading is a further
+  premise, which the test doesn't force (AE-M #39, `sum_unique`).
+* **Fault.** Honest mistakes are repaid and never punished. A burden imposed on another must be accepted,
+  if an act that leaves another unable to argue uses its body. Whether a holder answers for a hazard it
+  didn't contain is a convention (AE-M #40).
 
 ---
 
