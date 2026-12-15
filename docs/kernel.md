@@ -405,6 +405,7 @@ visible preparation (W7), A8 is not needed: it was standing in for "the victim s
 | the same, armed units struck down (`--preempt armed`) | 3 | 12.69% | an honest unit killed for a mistake |
 | burdens, instrument (`--burdens instrument`) | 3 | 0 | |
 | burdens, contact (`--burdens contact`) | 3 | 0 | |
+| the same, burdens spread (`--spread on`) | 3 | 0 | |
 
 The record of acts (W3) is what makes force usable: without observable possession, a taking can't be
 proven; without observable violence, neither can a kill. Ostracism on testimony (§5.4) makes up for
@@ -439,7 +440,17 @@ round, which returns the burden in kind. That ends 27.88% of the scenarios, and 
 `burdens`). Under the contact reading nobody answers, and in 4.41% that is the D's only act. Neither reading
 makes the kernel fail: a silenced proposer is replaced by the next, so a burden costs a round of proposals,
 not survival. So the kernel's record doesn't select between the readings; the justification model does,
-given R14. So the prudential argument against pre-emption holds in the model too, but the verdict doesn't rest
+given R14.
+
+With `--spread on` a burden isn't contained: each round it passes to the next functional unit, by no one's
+act. A D can then keep every proposer silenced in turn. Still nothing fails, at three rounds or at four
+(contact, 4 rounds: 9.5·10¹⁷ scenarios, 0.96% ending in an unanswered burden), and E1–E5 hold under
+instrument. The reason is structural. The kernel counts lives and just treatment, not lost rounds of
+arguing, and a silenced unit is neither dead nor wronged by the order. So the engine can't tell the
+readings apart. What separates them is a measure of the dialogue lost, which is exactly what grading by
+consequence (C11, #38) supplies in the justification model. Whether a spread is the holder's act
+(negligence, C12) stays in the justification model: in the engine it would make an honest holder
+answerable for what it never chose, which E1 forbids unless the reading says otherwise. So the prudential argument against pre-emption holds in the model too, but the verdict doesn't rest
 on it.
 
 ### 9.4 Mistakes, prudence and insurance (`ae variation mistakes`)

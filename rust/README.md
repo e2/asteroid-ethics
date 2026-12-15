@@ -57,7 +57,7 @@ cargo test --release --test justice -- --ignored    # justice properties with tw
 Options (every command): `--nf N --nd N --nl N --classes C --j3 ORDER --without A8|K2|K7|J3`
 `--record possession|violent|private --prepared on|off --late on|off --slips N --pledge N`
 `--drone M --custody begun|future|custodial --commission on|off --drones N --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off`
-`--defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --wills on|off --ostracism on|off --admission on|off`.
+`--defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --spread on|off --wills on|off --ostracism on|off --admission on|off`.
 Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ulimit -v`.
 
 ## Modules, in dependency order

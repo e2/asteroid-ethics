@@ -928,7 +928,18 @@ fn note_wrong(s: &mut State, i: usize, w: u8, victim: Unit) {
 pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
     let mut m = mid;
     m.before = m.s.alive;
-    m.s.burdened = 0; // last round's burdens were held through this round's proposals, and are dropped
+    // last round's burdens were held through this round's proposals; contained, they are dropped, and
+    // uncontained (`--spread on`) each passes to the next functional unit alive, by no one's act
+    let held = m.s.burdened & m.s.alive;
+    m.s.burdened = 0;
+    if ctx.p.spread {
+        let fs: Vec<Unit> = ctx.fs_list().filter(|f| m.s.alive & bit(*f) != 0).collect();
+        for (i, f) in fs.iter().enumerate() {
+            if held & bit(*f) != 0 && fs.len() > 1 {
+                m.s.burdened |= bit(fs[(i + 1) % fs.len()]);
+            }
+        }
+    }
     let s = &mut m.s;
     let (alive0, revealed0, tags0, hacked0) = (s.alive, s.revealed, s.tags, s.hacked);
     for f in ctx.fs_list() {

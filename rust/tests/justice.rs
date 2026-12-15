@@ -87,6 +87,7 @@ fn preemption() {
 fn burdens() {
     check(Params { burdens: Burdens::Instrument, ..Params::default() }, 3);
     check(Params { burdens: Burdens::Contact, ..Params::default() }, 3);
+    check(Params { burdens: Burdens::Instrument, spread: true, ..Params::default() }, 3);
 }
 
 /// Honest mistakes (W8) are repaid and never punished (E5).

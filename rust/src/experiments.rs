@@ -37,7 +37,7 @@ fn share(res: &FxHashMap<Outcome, u128>, f: impl Fn(&Outcome) -> bool) -> f64 {
 /// The kernel in different worlds: what fails, what is lost, what is left undone.
 pub fn world() -> String {
     let base = Params::default();
-    let rows: [(&str, Params, usize); 31] = [
+    let rows: [(&str, Params, usize); 32] = [
         ("2F, 1 D", base, 3),
         ("2F, 1 D, one class", Params { classes: 1, ..base }, 3),
         ("3F, 1 D", Params { nf: 3, ..base }, 2),
@@ -69,6 +69,7 @@ pub fn world() -> String {
         ("  + strike the armed", Params { prepared: true, slips: 1, preempt: Preempt::Armed, ..base }, 3),
         ("burdens, instrument", Params { burdens: Burdens::Instrument, ..base }, 3),
         ("burdens, contact", Params { burdens: Burdens::Contact, ..base }, 3),
+        ("  + spreading", Params { burdens: Burdens::Contact, spread: true, ..base }, 3),
     ];
     let mut out = String::from("the kernel in different worlds, share of scenarios\n");
     out += &format!("  {:24} {:>3} {:>24} {:>8} {:>8} {:>8} {:>8}\n", "world", "h", "scenarios", "failing", "no F", "F lost", "gap");
