@@ -130,8 +130,9 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    Every standard satisfying both covers each point of each history with `r`'s robot, and answerability
    satisfies both (`characterise`, `answerability_axioms`, `answerability_unique`). Neither condition can
    be dropped:
-   - without fresh start, "the first dialogue binds, then the later one wins" passes the test, and so
-     does "only the first dialogue counts" (`fresh_start_needed`);
+   - without fresh start, "only the first dialogue counts" passes the test (Lean `fresh_start_needed`),
+     and so does "the first dialogue binds, then the later one wins" (Rust `first_then_later`, checked by
+     `ae justify characterise`);
    - without the test, other verdicts survive, "no dialogue counts" among them (`test_needed`;
      `ae justify characterise`, every standard up to five rounds).
 

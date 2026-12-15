@@ -150,7 +150,7 @@ paper cites its own items as §3.n and ledger results as #n.
 |---|---|---|
 | R1 (answerability) | for goods: some rival standard decides instead, and it fails its own test; R1 is derived there (#32, one good), so rejecting it means rejecting the test as formalised or R12. For bodies: the counterfactual dialogue, which is definitional, so rejecting it loses self-ownership against force (`actual` fails, #2) | — |
 | R4 (no lapse) | property in goods over time; "only while arguing" returns for goods. R4 is derived (#33), so rejecting it means rejecting R13 or R5 | self-ownership at each moment |
-| R12 (fresh start) | the uniqueness among all standards: "first then later" passes the test, and so does "only the first counts" (`fresh_start_needed`) | the result among the seven (#2) |
+| R12 (fresh start) | the uniqueness among all standards: "only the first counts" passes the test (Lean `fresh_start_needed`), and so does "first then later" (Rust `first_then_later`, `ae justify characterise`) | the result among the seven (#2) |
 | R13 (openness) | R4: the test then accepts every lapse rule, and property over time goes with it; possession as title meets every other condition (`openness_needed`) | self-ownership at each moment; R1 |
 | R5 (letting go) | transfers; title by declaration and forced sale return (#37); read as losing hold, possession as title meets openness (Lean: `r5_needed`) | self-ownership, first possession |
 | R6 or R7 | defence: no force passes (no exemption), or any within a window (wider) | the window theorem itself |
