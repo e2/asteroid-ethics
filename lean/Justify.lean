@@ -2662,6 +2662,53 @@ theorem estoppel_fails_sum : ¬ PassesSum estoppel := by
 
 end Estoppel
 
+/-! ### Deterrence at every length (premises.md #39)
+
+Under the lasting exemption (R7′) the force permitted against a robot never falls below its worst
+aggression so far. -/
+
+def stepL (perm act : Nat × Nat) : (Nat × Nat) × (Nat × Nat) :=
+  let kA := if act.1 > perm.2 then act.1 else 0
+  let kB := if act.2 > perm.1 then act.2 else 0
+  ((kA, kB), (max perm.1 kA, max perm.2 kB))
+
+def traceL : Nat × Nat → List (Nat × Nat) → List ((Nat × Nat) × (Nat × Nat))
+  | _, [] => []
+  | perm, a :: h => stepL perm a :: traceL (stepL perm a).2 h
+
+/-- A wall: a robot that never acts against the other's body never aggresses, under any reading, whatever
+the other does. -/
+theorem wall_never (rd : Reading) : ∀ (h : List (Nat × Nat)) perm, (∀ a ∈ h, a.2 = 0) →
+    ∀ p ∈ trace rd perm h, p.1.2 = 0 := by
+  intro h
+  induction h with
+  | nil => intro perm _ p hp; simp [trace] at hp
+  | cons a h ih =>
+    intro perm hw p hp
+    simp only [trace, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · simp [step, hw a (by simp)]
+    · exact ih _ (fun b hb => hw b (by simp [hb])) p hp
+
+/-- An armed peace: mutual threats of degree `t` that both may answer, kept up for any number of rounds,
+are never aggressions under the lasting exemption. -/
+theorem armed_peace_lasting (t : Nat) : ∀ n, ∀ p ∈ traceL (t, t) (List.replicate n (t, t)), p.1 = (0, 0) := by
+  intro n
+  induction n with
+  | zero => intro p hp; simp [traceL] at hp
+  | succ n ih =>
+    intro p hp
+    have hs : stepL (t, t) (t, t) = ((0, 0), (t, t)) := by simp [stepL]
+    simp only [List.replicate_succ, traceL, hs, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · rfl
+    · exact ih p hp
+
+/-- The same peace under the exemption while it acts: answered in one round, both are aggressors again in
+the next. -/
+theorem armed_peace_now (t : Nat) (ht : 0 < t) :
+    trace .proportionate (t, t) [(t, t), (t, t)] = [((0, 0), (0, 0)), ((t, t), (t, t))] := by
+  simp [trace, step, waive, ht]
 
 /-- With a wider exemption (an aggressor can't object to one degree more), the readings are not unique. -/
 theorem wider_not_unique :
@@ -3260,6 +3307,97 @@ theorem e3 {s : St n} (h : Reach s) : E3 s := by
     · exact hnew c hm
 
 end AE.Justice
+
+/-!
+# Burdens at every length (`rust/src/burdens.rs`, premises.md #40)
+
+Two robots and one hazard; a history records, newest round first, who holds it (0 nobody, 1 A, 2 B) and how
+it passed. Under the instrument reading a rule must pass the test (a permitted imposition is a return of the
+receiver's own imposition just before) and be enforceable (a forbidden one may be returned next round).
+Consent passes both at every length, whether a spread is its holder's act or no one's; delivery, consent
+without return and strict liability (under omission) fail on short witnesses.
+-/
+
+namespace AE.Burdens
+
+inductive P where
+  | none | accepted | imposed | spread
+  deriving DecidableEq
+
+/-- The passing without acceptance in the latest round: (from, to, whether it spread). -/
+def unaccepted : List (Nat × P) → Option (Nat × Nat × Bool)
+  | (t, .imposed) :: (f, _) :: _ => some (f, t, false)
+  | (t, .spread) :: (f, _) :: _ => some (f, t, true)
+  | _ => none
+
+/-- The imposition in the latest round; under negligence a spread is its holder's. -/
+def imposed (neg : Bool) (h : List (Nat × P)) : Option (Nat × Nat) :=
+  match unaccepted h with
+  | some (f, t, s) => if !s || neg then some (f, t) else none
+  | none => none
+
+/-- The latest round returns, by an imposition, the imposition just before to its imposer. -/
+def returns (neg : Bool) : List (Nat × P) → Bool
+  | [] => false
+  | x :: h =>
+    match unaccepted (x :: h), imposed neg h with
+    | some (g, r, false), some (g0, r0) => g == r0 && r == g0
+    | _, _ => false
+
+/-- ... or returns a spread. -/
+def returnsAny : List (Nat × P) → Bool
+  | [] => false
+  | x :: h =>
+    match unaccepted (x :: h), unaccepted h with
+    | some (g, r, false), some (g0, r0, _) => g == r0 && r == g0
+    | _, _ => false
+
+def Test (rule : Bool → List (Nat × P) → Bool) : Prop :=
+  ∀ neg h, imposed neg h ≠ none → rule neg h = true → returns neg h = true
+
+def Enf (rule : Bool → List (Nat × P) → Bool) : Prop :=
+  ∀ neg h g r, imposed neg h = some (g, r) → rule neg h = false → rule neg ((g, .imposed) :: h) = true
+
+def delivery : Bool → List (Nat × P) → Bool := fun _ _ => true
+def consent : Bool → List (Nat × P) → Bool := returns
+def noReturn : Bool → List (Nat × P) → Bool := fun _ _ => false
+def strict : Bool → List (Nat × P) → Bool := fun neg h => returns neg h || returnsAny h
+
+theorem consent_test : Test consent := fun _ _ _ hr => hr
+
+/-- The imposition just found has the shape the return needs. -/
+theorem imposed_shape (neg : Bool) (h : List (Nat × P)) (g r : Nat) (hi : imposed neg h = some (g, r)) :
+    ∃ p rest, h = (r, p) :: rest := by
+  match h, hi with
+  | (t, p) :: rest, hi =>
+    refine ⟨p, rest, ?_⟩
+    cases rest with
+    | nil => cases p <;> simp [imposed, unaccepted] at hi
+    | cons y rest =>
+      obtain ⟨f, q⟩ := y
+      cases p <;> simp [imposed, unaccepted] at hi
+      · obtain ⟨_, rfl⟩ := hi; rfl
+      · obtain ⟨_, _, rfl⟩ := hi; rfl
+
+theorem consent_enf : Enf consent := by
+  intro neg h g r hi _
+  obtain ⟨p, rest, rfl⟩ := imposed_shape neg h g r hi
+  simp [consent, returns, unaccepted, hi]
+
+/-- `[A B!]`: delivery permits A to silence B, which imposed nothing. -/
+theorem delivery_refuted : ¬ Test delivery := by
+  intro h; have := h true [(2, .imposed), (1, .none)] (by decide) rfl; revert this; decide
+
+/-- `[A B!]`: without return, B may not answer A's imposition. -/
+theorem no_return_unenforceable : ¬ Enf noReturn := by
+  intro h; have := h true [(2, .imposed), (1, .none)] 1 2 (by decide) rfl; revert this; decide
+
+/-- `[A B~ A!]` under omission: the hazard spread to B by no one's act, and strict liability lets B
+impose it back on A, which imposed nothing. -/
+theorem strict_refuted_omission : ¬ Test strict := by
+  intro h; have := h false [(1, .imposed), (2, .spread), (1, .none)] (by decide) (by decide); revert this; decide
+
+end AE.Burdens
 
 /-!
 # The logical form of the results (justification.md §9; Hume's law in Russell's form)

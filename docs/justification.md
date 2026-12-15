@@ -270,6 +270,11 @@ answers for a hazard it didn't contain is a convention (C12), and the rule follo
 different (#38): there the holder of what another lacks never answers, because the lack is not its good's
 doing. Here the harm comes from the holder's own good, so answering is consistent on one reading.
 
+At every length (Lean `AE.Burdens`): consent passes the test and is enforceable under either reading of a
+spread (`consent_test`, `consent_enf`), because each check looks only at the last three rounds. The three
+failures are the witnesses in the table (`delivery_refuted`, `no_return_unenforceable`,
+`strict_refuted_omission`).
+
 **Forced sale** (`ae justify sale`, credit world, 3 rounds). Devrim (2026) leaves rules that give non-users a
 price instead of a veto (Steiner's equal shares, a rent on unimproved land) with the burden of proof. Here a
 robot may take the good from its holder and pay (`$`) in the same round; the payment's value isn't modelled.
@@ -555,6 +560,10 @@ estoppel used once, a single response at any later time. The lasting exemption r
 doesn't: after `[-r r- r-]` B is met with two rounds of restraint for one. So proportion over time
 refutes an armed peace kept up for one past act, and leaves estoppel standing. Kinsella's estoppel is a
 single response, not a standing licence.
+
+At every length (Lean): a wall never aggresses under any reading (`wall_never`); an armed peace of any
+degree is never an aggression under R7′ (`armed_peace_lasting`), and under R7 it is answered in one round
+and both are aggressors in the next (`armed_peace_now`).
 
 Proportion over time is not forced by the test: the lasting exemption passes it, and proportion over time is
 a stricter reading of what the aggressor can't object to (the force it used, as a quantity, not a degree).
