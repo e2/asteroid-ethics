@@ -326,6 +326,7 @@ fn defenders(ctx: &Ctx, s: &State, pick: Option<Units>) -> Units {
 
 /// Under `--strength`: can these enforcers stop D number i? Each enforcer has strength 2 (body and good), the
 /// D its starting strength; each taking not yet answered moves one from its victim to the D (#46).
+/// Proved equal to `AE.Dominance.run`'s "stopped" in Lean (`strongEnough_iff`, `strongEnough_cut`).
 fn strong_enough(ctx: &Ctx, s: &State, enforcers: Units, i: usize) -> bool {
     if ctx.p.strength == 0 {
         return true;

@@ -3558,6 +3558,30 @@ theorem victim_alone (v d : Int) :
     (let a := if v < d then (v - 1, d + 1) else (v, d); a.2 ≤ a.1) ↔ ¬ v < d := by
   by_cases h : v < d <;> simp [h] <;> omega
 
+/-- The kernel's gate (`engine.rs`, `strong_enough`): with `n` the strength a D starts with (`--strength`,
+0 off), `e` enforcers of strength 2 each and `k` takings so far (each moving 1 from the defenders to the D),
+force against the D goes ahead when `2e - k ≥ n + k`. -/
+def strongEnough (n e k : Nat) : Bool := n == 0 || decide ((n : Int) + k ≤ 2 * (e : Int) - k)
+
+/-- The gate is exactly `run`'s "stopped": the enforcers, having lost `k` takings, are at least as strong as
+the D that made them. So the engine's check is the model of this namespace, not a separate rule. -/
+theorem strongEnough_iff (n e k : Nat) (hn : n ≠ 0) :
+    strongEnough n e k = true ↔
+      (run (List.replicate k true) (2 * (e : Int), n)).2 ≤ (run (List.replicate k true) (2 * (e : Int), n)).1 := by
+  rw [stopped_iff]
+  simp [strongEnough, hn]
+  omega
+
+/-- Answered after one taking, the engine's D is stopped iff it starts at most two below the enforcers'
+joint strength: the cut measured in the kernel (2F: D=2 stopped, D=3 not; 3F: D=4 stopped, D=5 not). -/
+theorem strongEnough_cut (n e : Nat) (hn : n ≠ 0) :
+    strongEnough n e 1 = true ↔ n + 2 ≤ 2 * e := by
+  simp [strongEnough, hn]
+  omega
+
+example : strongEnough 2 2 1 = true ∧ strongEnough 3 2 1 = false ∧
+    strongEnough 4 3 1 = true ∧ strongEnough 5 3 1 = false := by decide
+
 end AE.Dominance
 
 /-!

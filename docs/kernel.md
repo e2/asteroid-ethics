@@ -802,8 +802,11 @@ what it took, work only if the enforcers together are at least as strong. A D to
 revealed and free (F1). With 2 units (joint strength 4) at h=3, a D of strength 2 is stopped in every
 scenario, as without strength, and one of 3 makes 62.96% fail. With 3 units (joint strength 6), 4 is
 stopped every time and 5 makes 71.35% fail. Both cuts fall at joint strength minus two, the Lean threshold
-for an answer at once (`at_once`), since the kernel answers at the next enforcement. E1–E5 hold with
-strength on (justice test `strength`).
+for an answer at once (`at_once`), since the kernel answers at the next enforcement. The engine's gate is
+that model, proved: `strongEnough` states the Rust check (`2e - k ≥ n + k`, for `e` enforcers after `k`
+takings), `strongEnough_iff` shows it is exactly `run`'s "stopped" after those takings, and
+`strongEnough_cut` gives the cut, at most two below the enforcers' joint strength after one taking, checked
+on both measured cases. E1–E5 hold with strength on (justice test `strength`).
 
 So W4 and W5 are one condition: the defenders together outweigh the D by more than it can take before they
 answer. Two things the model justifies are what keep it: anyone may defend (#36), and the record answers in
