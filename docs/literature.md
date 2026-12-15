@@ -410,6 +410,29 @@ What it adds: Hohfeld's vocabulary for the model's verdict, which is a claim wit
 robot. Two of its steps are named premises here: the moral "ought" (DO5) is the bridge, and the step to
 every duty bearer (DO9) is R1. On holders (DO8) the model needs neither theory of rights.
 
+## Stayton, "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind" (2025)
+
+PhilArchive preprint (STAUAI-2), a rejoinder to Kalinov (2025) and to Hoppe, Van Dun and Kinsella. Read in
+full; it has no page numbers, so rows cite sections. It formalises AE as two premises and argues that no
+reading of universalisation makes both true and the conclusion follow. Rows are ST1–ST9.
+
+| | Claim | § | Kind | Where it stands |
+|---|---|---|---|---|
+| ST1 | Argument is joint truth-seeking; its constitutive norms are rationality and reason-reciprocity, which demands non-aggression among interlocutors | 1.1, 1.2.1 | A | **not used as norms of argument**: the model's premise is a fact, that a dialogue uses its robot's body (F1), with R3 |
+| ST2 | Those norms are conditional twice: they bind only within an argument (the antecedent) and only toward fellow interlocutors (the scope) | 1.2.2 | A | **both conditions are named premises**. The antecedent is "only while arguing": the standard counting only dialogues in progress fails its own test (`actual`, #2), and with goods "only while arguing" fails given openness (R13, #33). The scope is R1's counterfactual clause: a dialogue that force prevented counts |
+| ST3 | Kalinov's universalisability (AEU) only asks for consistency with those norms, so "aggress against non-interlocutors" and "aggress when not arguing" pass it | 1.2.2 | B | **answered, but not by universalisability**: both are candidates (D3) and both are refuted, by the counted dialogue of the robot they let be struck (R1, #1). Impartiality itself is cheap in the model (#23); the work is done by which dialogues count |
+| ST4 | A weak practical universalisability (WPAU: no norm may undercut the interlocutors' ability to argue in that argument) fails the same way | 1.2.2 | B | As ST3 |
+| ST5 | Only a strong, Kantian principle (SPAU: every actor in every context can follow N and keep its ability to argue) yields unconditional self-ownership, the NAP and homesteading | 1.2.2 | A | **this is R1**: every dialogue counts, actual or prevented, and a norm that forbids what a counted dialogue uses is refuted. "Keep its ability to argue" is prevention, R1's clause for robots and R8 for drones. It isn't assumed outright: for goods it is the only standard that passes the test and starts afresh (#32); for bodies the counterfactual clause is definitional (premises.md §3) |
+| ST6 | AE as two premises: (P1) whatever can be justified can be argumentatively justified; (P2) whatever can be argumentatively justified is consistent with argument's norms | 1.2.3 | (method) | **the model's split**: P2 is the self-application test and R3; P1 is the bridge, a justified rule passes the test (justification.md §9) |
+| ST7 | P1 is undefended: one can justify privately, and Hoppe's "one can't argue that one can't argue" equivocates between rational and public argumentative means | 2.1 | E | **agreed that it is a premise** (AV12, S1). The model doesn't derive the bridge, and by Russell's barrier no facts could (`bridge_needed`) |
+| ST8 | The double bind: with a weak principle P1 is plausible but the libertarian conclusion doesn't follow; with SPAU it follows but P1 has no support | 2.1 | B | **conceded in form, and located**. The model's conclusions follow from the test with R1, the strong side, and its normative step is the bridge, stated as a premise. What it adds: the strong side is not a choice made to reach the conclusion, since among all standards R1 is the one that passes the test (#32). The bridge stays unargued, as Stayton says |
+| ST9 | P2 is a definition. Stipulated, it is trivial (red-shirt argumentation); discovered in argument's nature (Van Dun), the work is not done | 2.2 | A | **stipulated** (AV9): the test is a norm the model doesn't establish. What keeps it from being a red shirt is that it mentions no aggression, body or good (AV5), and the conclusion is checked against every rival, not written in |
+
+What it adds: the double bind is the model's own division. Its conclusions need the test with R1, which
+Stayton's strong principle matches, and its normative step is the bridge, which he is right to call
+undefended and which the model states as a premise. R1 is the part the model derives (#32), so the strong
+principle is not chosen ad hoc.
+
 ## Not yet read
 
 Next to read and encode:
@@ -422,6 +445,7 @@ Next to read and encode:
 - van Dun's comment on Murphy and Callahan;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
 - From Avalos (2026): Long (2004) and Brennan (2013).
+- Kalinov, "The Universalizability of Argumentation Ethics" (*Aletheia*, 2025), known only through Stayton.
 
 Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32, 2022), read in full: the
 Limited General Barrier (Theorem 2, p. 614); normative as S-shift-breakable (p. 625); the Limited

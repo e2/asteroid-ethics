@@ -437,6 +437,8 @@ switches.
   of Libertarian Studies* 27(1): 19–37. (read)
 - Dominiak, Ł., Wysocki, I., and Wójtowicz, S. (2023). "Dialogical Estoppel, Erga Omnes Rights, and the
   Libertarian Theory of Punishment and Self-Defense." *Journal of Libertarian Studies* 27(1): 38–61. (read)
+- Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
+  PhilArchive, STAUAI-2. (read)
 - Theodoro, J. M. (2026). "Metaethics: Reconstructing Hoppean Argumentation Ethics." *Journal of
   Libertarian Studies* 30(1): 16–23. (read)
 - Hoppe, H.-H. (2016). "On the Ethics of Argumentation." Lecture, Property and Freedom Society, Bodrum. (read)
