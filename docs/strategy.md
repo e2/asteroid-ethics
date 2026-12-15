@@ -31,7 +31,7 @@ Relative to a formal model, every objection falls into one of five kinds:
 |---|---|---|
 | **A. Premise** | "Arguing doesn't presuppose P." | Drop P and compute what survives |
 | **B. Inference** | "P is presupposed, but the conclusion doesn't follow." | Decide it: a witness, or a proof |
-| **C. Expressivity** | "Your norm language leaves out my norm." | On tiny domains, enumerate *all* norms, so nothing is left out |
+| **C. Expressivity** | "Your norm language leaves out my norm." | On tiny domains, enumerate *all* norms the language states (one verdict per resource and history, D3), so nothing within D3 is left out. Norms D3 can't state, such as positive duties to provide (#26, its welfare half) or co-ownership as one shared verdict (#28), are outside, and marked so |
 | **D. Model** | "Robot dialogue isn't argumentation." | Only partly: show the result doesn't depend on the details targeted |
 | **E. Metaethics** | is/ought, "why justify at all?" | Nothing; it is the boundary |
 

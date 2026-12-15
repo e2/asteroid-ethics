@@ -55,8 +55,20 @@ Prose has not settled these, because each side reads the key terms its own way. 
 model small enough to enumerate and general enough to prove things about, and we ask of every objection
 which kind it is (premises.md, strategy.md §2): a different reading of the presupposition (then we test the
 reading), a failed inference (then we exhibit a witness or a proof), a missing norm (then we enumerate all
-norms), or a different model (then we show the result doesn't depend on the details targeted). Questions
-of metaethics (is and ought; why justify at all) are outside it.
+norms the model's language can state: one verdict per resource and history, D3), or a different model (then
+we show the result doesn't depend on the details targeted). Questions of metaethics (is and ought; why
+justify at all) are outside it.
+
+**Validity.** Throughout, a norm is *valid* if it can be proposed without contradicting what proposing it
+presupposes. Every result is a fact of that kind about a rule. That a valid norm is justified is one
+further premise, the bridge (§9).
+
+**Fresh start.** One condition does structural work and deserves a name early. Once every dialogue counted
+before some round has lapsed, counting starts again from that round as if the history began there: lapsed
+claims leave no trace. It is a time-invariance of when counting begins, and it mentions no robot and no
+good. Without it, standards that freeze the first dialogue forever pass the test (§3.6). The test itself
+asks that the proposer be left what it argues from, alone; since one robot holds a resource at a time and
+control is observable (F4), "alone" is the same as "unhindered by any other".
 
 The agents are robots. This is not decoration. Robots differ from humans exactly where objections bite:
 they can be copied (intellectual property), reset (identity and memory), paused (lapsing dialogues),
