@@ -460,19 +460,118 @@ are outside the model rather than refuted (AS9, AS10). The time objection is ans
 For goods it is conceded without openness (AS7). New: splits of a right by kind of use, which the model
 can't express (AS1, D3).
 
+## Frederick, "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique" (2013)
+
+*Reason Papers* 35(1): 92–106. Read in full. The most careful analytic critique: it splits Hoppe into a
+mutual recognition argument and a pragmatic contradiction argument and finds both invalid. Rows are
+FR1–FR6.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| FR1 | Rights, liberties and powers differ (Hohfeld): a liberty may be revoked by whoever granted it | 94 | (method) | **the model's verdict form** (DO1): a verdict denies every other robot the liberty, so it is a claim, not a liberty |
+| FR2 | Mutual recognition is invalid: serfs may debate with a right only to speak, or a liberty the noble grants and revokes, or none, while all deny self-ownership | 97–99 | A | **not used** (AV6): no step rests on what a robot recognises. The noble's revocable grant is `authority`, which fails its own test (#2); a right only to speak is a split by kind of use, which the model can't express (AS1) |
+| FR3 | Arguers need only behave as if the other had the liberty; an error theorist argues treating moral norms as useful fictions | 99, 103 | E | **outside, agreed** (AS4): the verdicts are facts about rules, and the bridge binds only one who accepts it |
+| FR4 | From "if someone argues, q" one can't infer q: the conclusion is conditional on argument taking place | 102 | A | **named**: R1's counterfactual clause counts a dialogue that could have begun, so the verdict holds at every point of every history, not only where one is under way (#1; MC2). Frederick concedes the gap is harmless while people argue |
+| FR5 | The norm of argument gives rights to participants, not to persons as such; "the proof holds at all times" doesn't close that gap | 103–04 | A | **closed by R1** as DO9 is: the counted dialogues are every robot's, actual or prevented, so the verdict is about every robot that could argue. Those that never could are unprotected (#11) |
+| FR6 | Cooperative activity in general, not argument, may ground moral status | 106 | C | **not modelled**: the test is a property of norms proposed, so only argument enters it |
+
+What it adds: the cleanest statement of the conditional (FR4) and the participants-versus-persons gap (FR5),
+both closed by R1's counterfactual clause, which is a named premise. The recognition argument it refutes is
+one the model doesn't use.
+
+## Young, "Argumentation Ethics and the Question of Self-Ownership" (2015), and Van Dun's reply (2015)
+
+*Journal of Private Enterprise* 30(3): 79–88 and 89–102. Both read in full. Young proposes a rival Rothbard's
+trichotomy omits: each owns a controlling share of himself, and a coalition of others may override it. Van
+Dun replies that the rival can't apply to two persons and fixes no numbers. Rows are YO1–YO4 and VR1–VR4.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| YO1 | Rothbard's three options aren't exhaustive. D: each owns a controlling, non-majority share of himself and the rest is shared equally, so a coalition of two or more others may override his will | 84–85 | C | **refuted as a norm**: D gives a robot's body to others at the histories where the coalition overrides, and the robot's counted dialogue there refutes it (#1, every horizon and number of robots), whatever the shares. The trichotomy is replaced by all norms over all histories (AS12) |
+| YO2 | D can be argued for without performative contradiction, since a shareholder with 1/n of the votes still argues | 84 fn. 6 | B | **as MC4**: arguing for D is consistent; D itself is refuted by its victim's counted dialogue |
+| YO3 | D's circular ownership (shares of shares) is avoided by limiting ownership to first-order control | 85–86 | (reply) | **not needed**: a verdict says who may use a resource at a point (D3), so there are no shares of shares |
+| YO4 | Libertarianism should rest on empirical and theoretical cases, not "gotcha" contradictions | 87 | E | **outside**: the model separates the facts about rules from the bridge |
+| VR1 | Only "each owns himself" lets two persons begin arguing; every other distribution needs a prior argument about who owns whom | 92 | A | **the same verdict**, from the victim's counted dialogue (R1), not from what beginning to argue needs |
+| VR2 | D can't hold for two persons: no share is both controlling and below a half | 97 | B | **agreed, and wider**: D is refuted at every number of robots (#1) |
+| VR3 | D fixes neither the share nor the coalition size, and has no answer for one who acts before the vote: an aggressor has first-mover status, and organising a defence is costly | 98–99 | B | **measured**: a first mover that the defence answers late is #46 (a round of delay costs two of margin, `strongEnough_iff`) |
+| VR4 | Presumption of innocence: one is a self-owner by default until proven an aggressor, and what counts as proof must itself be argued | 93–94 | A | **the burden of proof** (kernel.md §9.6, #45, #49): with private acts, two testimonies with the burden fail least or tie in every world measured |
+
+What it adds: Young's D is a share rule over bodies, refuted for any shares by the characterisation, so the
+debate over its numbers isn't needed. Van Dun's practical points are results: the late defence (#46) and
+the burden of proof (#49).
+
+## Van Dun, "Comment on R. P. Murphy's and Gene Callahan's Critique" (2006)
+
+Unpublished manuscript, 19 pp. Read in full. It restates van Dun (2009) at more length; rows only where it
+adds. Rows are VC1–VC3.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| VC1 | A judge who acquits and hangs anyway contradicts himself: a justified conclusion stays justified after the argument ends | 7 | A | **R1 with R4**: the standard counting only dialogues in progress fails its own test (`actual`, #2; MC2) |
+| VC2 | The I–You symmetry: what is a good reason for me is one for you; denying it to "them" is scientism | 2–4 | A | **impartiality** (#23): renaming robots renames the verdict |
+| VC3 | "I was born with it" ends any request to justify a body part; an artificial part needs a history | 12 | A | **body parts** (#27): a part in the body is protected by self-ownership, one taken out is a far good |
+
+## Long, "The Hoppriori Argument" (2004)
+
+Blog post, *Austro-Athenian Empire*, 15 May 2004. Read in full. Rows are LO1–LO5.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| LO1 | "Justified only by argument" launches a regress of premises | E | **outside**: the model's premises are stated and not justified within it |
+| LO2 | "I am the only person left" can be justified by evidence yet denies a precondition of argument | A | **not a norm**: the test applies to rules of who may use what (D3), not to every proposition |
+| LO3 | Arguing needs only a free mouth, not the whole body | A | **answered** for the parts in the body (#27, MC1); restricting only some uses is a split by kind of use (AS1) |
+| LO4 | Fact, legitimacy and right of control differ; arguing presupposes the fact, so premise 3, read as the right, is the conclusion | E | **the bridge**: the model's step from fact to verdict is R1–R3 on rules, and from verdict to justification the stated premise (DO5) |
+| LO5 | Justice can't be settled apart from the good life, nor a practical requirement apart from ends | C | **outside**: the model fixes the question (who may use what, D3) and has no theory of the good |
+
+## Brennan, "Hoppe's Argumentation Ethics Argument Refuted in Under 60 Seconds" (2013)
+
+Blog post, *Bleeding Heart Libertarians*, 12 December 2013. Read in full. Row BR1.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| BR1 | Proposing presupposes at most a liberty right to speak, not a claim right; self-ownership is claim rights | A | **answered without the presupposition**: a norm giving only liberties over bodies leaves each body to anyone (`all`), and it fails the test (#2, DO2). The claim is what survives among all norms, not what proposing presupposes |
+
+## Kalinov, "The Universalizability of Argumentation Ethics" (2025)
+
+*Aletheia* (Texas A&M), Spring 2025, pp. 58–79; read in full in Kinsella's local copy, whose page numbers the rows cite. An undergraduate defence
+of universalisation against temporal and scope critiques; Stayton (ST) is the rejoinder. Rows are KA1–KA5.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| KA1 | Temporal: a norm unjustifiable in argument is unjustifiable later too; argument aims at a norm to adopt | 6–9 | A | **R1 with R4** (#1, MC2); "the norm is adopted after" is not used |
+| KA2 | Scope: Aristotle must ground any Greek–barbarian distinction "in the nature of things"; "I am me" isn't a reason | 9–12 | A | **impartiality** (#23); Stayton's objection that impartiality is cheap stands (ST3), and the work is done by R1 |
+| KA3 | Those who can't argue are a technical problem; children hold latent rights, as an encrypted will (Hersum) held in trust | 13–18 | A | **custody** (#11): under prevention (R8) restraint of a future arguer is permitted and harm forbidden; never-arguers are unprotected |
+| KA4 | Block: one who has ever argued is estopped from violating rights | 15 | B | **a reading**: estoppel is consistent only under the lasting exemption (#24) |
+| KA5 | The aggressor is estopped from objecting to punishment; regret doesn't absolve | 19–20 | B | **refuted under both readings** (#24, `punishment_fails_lasting`): proportionate defence is what survives |
+
+## Armoutidis, "Preargumentation Ethics and the Issue of Abortion" (2024)
+
+*Journal of Libertarian Studies* 28(1), doi:10.35297/001c.117156. Read in full (the journal's HTML). Rights
+come from the potential to argue: whoever argues values its preconditions, among them not having been
+killed before it could argue. Rows are AR1–AR4.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| AR1 | Rights follow the potential to argue, not the ability: the unborn, the sleeping and the comatose are protected | A | **a reading**: prevention (R8) protects a future arguer, and selects custody (#11). The model makes it a premise, where Armoutidis derives it from what arguing values |
+| AR2 | One who irreversibly loses the potential (the "ant pill") has no rights, nor do animals | A | **the same verdict**: never-arguers are unprotected (#11) |
+| AR3 | Justifiability is judged at or before the act, never retroactively, so a precondition reached by aggression (conception by rape) isn't thereby approved | B | **agreed**: a verdict is about the point of the act (R7); later dialogues don't make an earlier act permitted |
+| AR4 | Evictionism fails: a zygote isn't an actor, so it can't trespass | B | **outside**: the model has no body within a body; under custody, restraint is permitted and harm forbidden, which is where evictionism and its critics disagree |
+
 ## Not yet read
 
 Next to read and encode:
 - Friedman, Yeager, Steele, Rasmussen and Rothbard in *Liberty* (November 1988), with Hoppe's replies;
 - Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
-- Block's rejoinder to Murphy and Callahan (*Journal of Libertarian Studies* 22, 2011);
+- Block's rejoinder to Murphy and Callahan (*Journal of Libertarian Studies* 22, 2011): its host serves a
+  browser check, so it wasn't downloaded;
 - Kinsella, "Punishment and Proportionality: the Estoppel Approach" (*Journal of Libertarian Studies* 12(1),
   1996): the same argument as KP1–KP14, expanded; its host refused the download;
-- van Dun's comment on Murphy and Callahan;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
-- From Avalos (2026): Long (2004) and Brennan (2013).
-- Kalinov, "The Universalizability of Argumentation Ethics" (*Aletheia*, 2025), known only through Stayton.
+- Wollen, "Libertarianism and Conjoined Twins" (*Philosophia* 50, 2022): an edge case for one holder at a
+  time (F4); its hosts serve a browser check;
+- Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): rendered by script, not read; Armoutidis
+  (AR1–AR4) makes the same argument in print.
 
 Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32, 2022), read in full: the
 Limited General Barrier (Theorem 2, p. 614); normative as S-shift-breakable (p. 625); the Limited
@@ -480,7 +579,7 @@ Normative Barrier (p. 626); ought implies can meets its unless clause (§§2.1, 
 justification.md §9 and Lean `AE.Form`, which checks a two-field analogue (facts, and an assignment of
 "justified"), not her theorem.
 - From Slenzok (2022): Schmelzer, "Against Absolute Certainty" (2013, a critical-rationalist critique);
-  Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
+  Frederick (2013, read: FR1–FR6); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
 On dialectical necessity: Gewirth, *Reason and Morality* (1978), the Principle of Generic Consistency;

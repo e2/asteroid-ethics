@@ -392,6 +392,11 @@ it excludes other robots and says nothing about how a robot uses its own body. S
 as in a teleological ethic, are outside the model rather than refuted, while giving a body to God or the
 community is refuted (ledger #2, #13). His temporal objection is answered for bodies given R1, and for goods
 it needs openness (ledger #33). A right split by kind of use is beyond what the model can state (D3).
+Older critics fit the same places. Frederick (2013) shows the conclusion is conditional on someone arguing
+and covers participants rather than persons; both gaps are closed by R1's counterfactual clause, a named
+premise. Brennan (2013) objects that proposing presupposes only liberties; a norm of liberties alone leaves
+each body to anyone and fails the test (ledger #2). Young's (2015) controlling shares, overridable by a
+coalition, give a body to others where the coalition acts, and are refuted for any shares (ledger #1).
 
 ## 9. What is not shown
 
@@ -463,6 +468,12 @@ switches.
   of Libertarian Studies* 27(1): 19–37. (read)
 - Dominiak, Ł., Wysocki, I., and Wójtowicz, S. (2023). "Dialogical Estoppel, Erga Omnes Rights, and the
   Libertarian Theory of Punishment and Self-Defense." *Journal of Libertarian Studies* 27(1): 38–61. (read)
+- Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
+  *Reason Papers* 35(1): 92–106.
+- Brennan, J. (2013). "Hoppe's Argumentation Ethics Argument Refuted in Under 60 Seconds." *Bleeding Heart
+  Libertarians*, 12 December.
+- Young, A. T. (2015). "Argumentation Ethics and the Question of Self-Ownership." *Journal of Private
+  Enterprise* 30(3): 79–88; van Dun, F. (2015). "Reply to Andrew Young." Ibid., 89–102.
 - Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
   PhilArchive, STAUAI-2. (read)
 - Ashbach, J. (2021). "Limited Self-Ownership: The Failure of Argumentation Ethics." *Journal of
