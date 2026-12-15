@@ -245,8 +245,30 @@ Both readings pass the test, so whether a gift needs acceptance is a convention 
 usual motive around. Acceptance is meant to protect the receiver, but here it only lets the giver recall
 the good, and refutes the receiver's dialogue from it. Under delivery a receiver that doesn't want the good
 drops it, which lets it go (R5), so refusal costs nothing. That holds because every good in the model is
-of use. The receiver's consent would matter for a good that costs its holder (a hazard, a liability), and
-the model can't express one until harm is measured by its consequences, not only by an act's degree.
+of use. The receiver's consent matters for a good that costs its holder, below.
+
+**Burdens** (`ae justify burdens`, 3 rounds). A hazard silences whoever holds it for the next round, as if
+struck, though the holder can still act: drop it (to nobody, where it harms no one) or pass it on. So a
+burden always costs its receiver a round of arguing. A passing the receiver didn't accept is an imposition
+(`!`). A hazard its holder doesn't contain spreads to the other robot (`~`). Two readings decide:
+- *instrument* (R14): an act that leaves another's body unable to argue uses that body, as a strike does,
+  with the hazard as its instrument (F1), against *contact*: only force applied to the body uses it;
+- *negligence* (C12): a spread is its holder's imposition, against *omission*: it is no one's act.
+
+| Rule | instrument, negligence | instrument, omission | contact |
+|---|---|---|---|
+| delivery: a burden passes like any gift | refuted at `[A B!]` | refuted at `[A B!]` | passes |
+| consent: an imposed burden may be returned to its imposer | passes | passes | passes |
+| consent, no return: the receiver may only drop it | unenforceable | unenforceable | unenforceable |
+| strict liability: a spread may be returned too | passes | refuted at `[A B~ A!]` | passes |
+
+Under the instrument reading the receiver's consent is required, not a convention: imposing a burden
+silences the receiver as a strike would. The imposed burden may be returned to its imposer, as restitution
+in kind. Without that, nothing answers the imposition. The round the receiver lost isn't restored, as a
+strike's isn't. Under the contact reading consent is a convention, as for goods of use (C9). Whether a holder
+answers for a hazard it didn't contain is a convention (C12), and the rule follows the reading. Need is
+different (#38): there the holder of what another lacks never answers, because the lack is not its good's
+doing. Here the harm comes from the holder's own good, so answering is consistent on one reading.
 
 **Forced sale** (`ae justify sale`, credit world, 3 rounds). Devrim (2026) leaves rules that give non-users a
 price instead of a veto (Steiner's equal shares, a rent on unimproved land) with the burden of proof. Here a

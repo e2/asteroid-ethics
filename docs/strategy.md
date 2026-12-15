@@ -164,7 +164,9 @@ Done:
    as a rule. First, Nozick's agency, which forbids enforcement by procedures less reliable than its own:
    under each W3 coverage variant, does the prohibition pass the test, or is it an aggression against
    independents whose proof is as good?
-7. **Burdens: goods that cost their holder** (issue 002; results 34 and 38 stop short of them). A design:
+7. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
+   is required under the instrument reading (R14), and negligence is a convention (C12). Next: bring burdens
+   to the engine, and grade a spread by its consequence (C11). The original design:
    - *The good.* In the sustenance world of `ae justify consequences`, add a burden: a hazard that
      silences whoever holds it in the next round, as lacking sustenance does. Dropping it takes a round, so
      holding it always costs one round of arguing.

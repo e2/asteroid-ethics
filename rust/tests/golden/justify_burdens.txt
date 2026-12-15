@@ -1,0 +1,30 @@
+# justify burdens
+burdens: 2 robots, a hazard that silences whoever holds it for the next round, 3 rounds
+a round is who holds the hazard (_ A B), and how it passed: ! imposed, + accepted, ~ spread (not contained)
+
+reading: instrument, negligence: a spread is its holder's imposition
+  delivery: a burden passes like any gift, accepted or not                 refuted after [A B!]: it permits A to silence B, which imposed nothing
+  consent: an imposed burden may be returned to its imposer, nothing else  passes the test and is enforceable
+  consent, no return: the receiver may only drop it                        unenforceable after [A B!]: B may not return the burden to A
+  strict liability: consent, and a spread may be returned to its holder    passes the test and is enforceable
+
+reading: instrument, omission: a spread is no one's act
+  delivery: a burden passes like any gift, accepted or not                 refuted after [A B!]: it permits A to silence B, which imposed nothing
+  consent: an imposed burden may be returned to its imposer, nothing else  passes the test and is enforceable
+  consent, no return: the receiver may only drop it                        unenforceable after [A B!]: B may not return the burden to A
+  strict liability: consent, and a spread may be returned to its holder    refuted after [A B~ A!]: it permits B to silence A, which imposed nothing
+
+reading: contact: only force applied to the body uses it
+  delivery: a burden passes like any gift, accepted or not                 passes the test and is enforceable
+  consent: an imposed burden may be returned to its imposer, nothing else  passes the test and is enforceable
+  consent, no return: the receiver may only drop it                        unenforceable after [A B!]: B may not return the burden to A
+  strict liability: consent, and a spread may be returned to its holder    passes the test and is enforceable
+
+under the instrument reading the receiver's consent is required: imposing a burden silences its receiver as
+a strike does, so delivery is refuted, and an imposed burden may be returned to its imposer, as restitution
+in kind (without that, nothing answers the imposition). Under the contact reading delivery passes too, and
+consent is a convention, as for goods of use (C9). Negligence: whether a holder answers for a hazard it didn't
+contain is a convention. Read as its act, a return is owed; read as an omission, returning a spread silences
+one that imposed nothing, and strict liability is refuted. Unlike need (#38), the holder answers on one
+consistent reading, because the harm comes from its own good. The round the receiver loses is not restored
+by the return, as a strike's isn't

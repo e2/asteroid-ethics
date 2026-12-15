@@ -15,6 +15,7 @@
 //!   presuppositions of argumentation, its self-application test, and the closed form.
 //! - `table`: rows of (parameters, outcome, count) for analysis across parameters.
 pub mod characterise;
+pub mod burdens;
 pub mod consequences;
 pub mod ctx;
 pub mod engine;

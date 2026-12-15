@@ -51,6 +51,7 @@ each body (`A` or `B`), and who holds the good (`A`, `B`, `_` nobody, `*` copied
 | `w` | the holder works on the good (labour) | `[wAAA]` |
 | `f>` | a gift the receiver obtained by a false statement (fraud) | `[f>AAB]` |
 | `i>` | a gift delivered to a receiver that didn't choose it (imposed) | `[i>AAB]` |
+| `!`, `~`, `+` | in `ae justify burdens`: the hazard passed by imposition, by spreading (not contained), or accepted | `[A B~ A!]` |
 
 **`ae justify parties`** (three robots). A round is `[event] A's body, B's body, C's body, the good`.
 
