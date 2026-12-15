@@ -575,7 +575,9 @@ Three things follow.
   but less (65.05% to 61.61%, against 46.08% to 23.96% with one D at h=2). Under own sight it hurts more
   (77.45% to 93.08%, against 73.73% to 84.79%), since the honest units can rarely all check a reason.
 
-**Revision with two colluding Ds** (`ae revision 2 2 2`; 7.6 hours on a shared machine, 0.79 GB). Share of
+**Revision with two colluding Ds** (`ae revision 2 2 2`; 7.6 hours on a shared machine, 0.79 GB; 47 minutes
+with the search merging renamings, same counts. h=3 isn't attempted: in the evidence runs one more round cost 4 to 35 times
+as much, which here would be about 3 to 27 hours). Share of
 the Ds' strategies (still: an innocent stopped at the end):
 
 | Observed | Proof | Burden | Cascade | Still, without / with | D free, without / with |
