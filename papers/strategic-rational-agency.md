@@ -41,7 +41,11 @@ presuppositions of discourse. It yields no categorical obligation to argue rathe
 
 This paper grants the point and denies that it matters. Every result in the model this paper draws on is a
 fact about a norm: that it passes or fails a test. The step from "fails" to "unjustified" is one premise,
-stated as such (AE-M justification.md §9). AE needs no obligation to argue, because its
+stated as such (AE-M justification.md §9). Recent work on both sides converges on that premise.
+Dominiak (2023) derives a duty not to interfere from the act of arguing only once its "ought" is read as
+moral. Stayton (2025) shows that no reading of universalisation makes "every justification is
+argumentative" both supported and strong enough. The model locates both at the same step and states it.
+AE needs no obligation to argue, because its
 object is not the agent but the norm. It answers one question: which norms can be proposed without
 contradicting what proposing them presupposes? A norm is proposed whenever anyone claims that an act is
 permitted, required or forbidden. So the answer binds every norm ever advanced, even though no one is
@@ -121,6 +125,11 @@ against the aggressor up to its act's degree, while it acts (section 5). The sil
 because coercers aren't the kind of thing that is refuted. Its act is *classified* and *answerable*, and
 that is all a normative order needs.
 
+The same answer covers the nihilist and the immoralist, who argue without assuming any right because
+arguing is useful (Ashbach 2021). Their arguing commits them to nothing, and nothing here needs it to.
+What is tested is what they propose. A proposal that some body may be used by another fails whoever makes
+it, believer or not.
+
 ### 3.2 Third parties
 
 A third party C who asserts that A may coerce B is also making a proposal. C's own body is not at stake,
@@ -166,13 +175,16 @@ That makes it a truce, not an ethical constraint. The strategy that keeps AE's c
   exchange.
 * **Failure of discourse:** if no agreement is reached, neither side acquires a licence to initiate force.
   Disagreement is not a ground. Whoever holds a contested good keeps it, because a contest is a claim, and
-  acting on a claim against the holder is a taking (AE-M #15). Disengagement remains available.
+  acting on a claim against the holder is a taking (AE-M #15). Nor does a failed proposal cost the
+  proposer anything: an accusation that isn't proven is speech, and nothing is owed for the time spent
+  answering it. Only one backed by a threat is force (AE-M #48, `bare_owes_nothing`). Disengagement
+  remains available.
 * **Defection:** force is permitted only in response to an aggression, and it is bounded. The responder may
   use force **up to the aggression's degree, while the aggression lasts**. Among all readings of how much
   force an aggressor can't object to, this proportionate defence is the only one that both passes the
   self-application test and is enforceable, for any scale of force and any number of agents (AE-M
-  `windowN`, `proportionate_onlyN`). Unlimited response (forfeiture) fails the test, and no response at all
-  leaves aggression unstoppable. Punishment after the act has ended is refuted under the reading that the
+  `windowN`, `proportionate_onlyN`). Unlimited response (forfeiture, the aggressor made an outlaw) fails the
+  test, and no response at all leaves aggression unstoppable (AE-M #44). Punishment after the act has ended is refuted under the reading that the
   exemption ends with the act (AE-M #24, `now_unique`, `estoppel_fails_now`).
 * **Who responds:** while an aggression lasts, anyone may stop it. If only the victim could respond, an
   aggression against a victim that can't act would be unstoppable (AE-M #36, `victim_only_unenforceable`).
@@ -231,6 +243,13 @@ is used only on proof: a unit is removed or disabled only if it is proven an agg
 refuses to stand down, or owes what it took (AE-M, justice property E1). An honest unit that complies is
 never stopped, and one that made a mistake repays it and is never punished (E5).
 
+What counts as proof is itself measured. Where acts are seen only by their parties, trusting one testimony
+lets a liar stop an innocent and starts cascades. Two testimonies never do against a single liar, and in
+every world checked they fail least, or tie. Against colluders the number must exceed theirs:
+two colluding aggressors defeat "two testimonies", and three testimonies, or one's own sight, never stop
+an innocent (AE-M #49). A finding whose support fails can be revised, which undoes almost every mistaken
+stop and frees no aggressor (AE-M #45, `never_undone`).
+
 ### 6.4 What the consequences add
 
 Freed from carrying the argument, the agency and escalation arguments become checkable claims about
@@ -256,7 +275,8 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   only show that its conclusions don't depend on the details a critic targets.
 * **Conventions remain.** Whether an aggressor's exemption ends with its act or lasts (so that punishment
   or estoppel is consistent), and who may punish after the act (the victim only, or anyone): both readings
-  of each pass the test. The necessity claimed here covers excluding unprovoked force and bounding the
+  of each pass the test. Dominiak, Wysocki and Wójtowicz (2023) argue from estoppel that anyone may; the
+  model agrees while the act lasts, on other grounds, and leaves the scope after it open. The necessity claimed here covers excluding unprovoked force and bounding the
   response, not these.
 * **The cost of stalemate.** Which acts of deterrence are aggressions is settled (section 2). Its cost
   makes no reading inconsistent, since the lasting exemption permits an armed peace without requiring one.
@@ -266,8 +286,11 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
 * **The margin of strength.** Defence by all, which the test permits, is what keeps an aggressor that grows
   by taking from dominating. In the engine such an aggressor is stopped, when everyone answers at once,
   exactly when it starts no more than two below their joint strength, and each round of delay costs two more
-  (AE-M #46). So a stalemate is stable only while the defenders outweigh the aggressor by more than it can
-  take before they answer. No argument secures that margin. It is a fact about a society, not a norm.
+  (AE-M #46, proved for any strengths and delay; in the engine, the cut falls at joint strength minus two
+  when the answer comes at once and minus four when it comes a round late, `strongEnough_iff`). Two
+  aggressors that strike every defender in the same round leave no one to answer, whatever the rule of
+  proof (AE-M #49). So a stalemate is stable only while the defenders outweigh the aggressor by more than it
+  can take before they answer. No argument secures that margin. It is a fact about a society, not a norm.
 * **Fault.** Honest mistakes are repaid and never punished. A burden imposed on another must be accepted,
   if an act that leaves another unable to argue uses its body. Whether a holder answers for a hazard it
   didn't contain is a convention (AE-M #40).
@@ -297,6 +320,12 @@ remains open is stated, along with what it would take to settle it.
 ## References (to verify)
 
 * Apel, K.-O. (1973). *Transformation der Philosophie*. Suhrkamp.
+* Ashbach, J. (2021). "Limited Self-Ownership: The Failure of Argumentation Ethics." *Journal of
+  Libertarian Studies* 25(1): 272–96.
+* Dominiak, Ł. (2023). "Argumentation Ethics, Self-Ownership, and Hohfeldian Analysis of Rights." *Journal
+  of Libertarian Studies* 27(1): 19–37.
+* Dominiak, Ł., Wysocki, I., and Wójtowicz, S. (2023). "Dialogical Estoppel, Erga Omnes Rights, and the
+  Libertarian Theory of Punishment and Self-Defense." *Journal of Libertarian Studies* 27(1): 38–61.
 * Habermas, J. (1983). *Moralbewußtsein und kommunikatives Handeln*. Suhrkamp.
 * Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
 * Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism*. Kluwer.
@@ -306,5 +335,7 @@ remains open is stated, along with what it would take to settle it.
   of Libertarian Studies* 20(2).
 * Rothbard, M. N. (1982). *The Ethics of Liberty*. Humanities Press.
 * Schelling, T. C. (1960). *The Strategy of Conflict*. Harvard University Press.
+* Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
+  PhilArchive, STAUAI-2.
 * Asteroid Ethics (AE-M): github.com/e2/asteroid-ethics. Results are cited by their number in
   `docs/premises.md`, or by the name of the Lean theorem in `lean/Justify.lean`.
