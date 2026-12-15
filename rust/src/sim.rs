@@ -216,6 +216,12 @@ fn choose(rng: &mut Rng, pick: Pick, ctx: &Ctx, before: &State, rnd: usize) -> S
     opts.swap_remove(reps[rng.weighted(&w)])
 }
 
+/// The ore a shift's takings moved: per D, and by a radiation fault.
+struct Moved {
+    took: [i64; 2],
+    slip: i64,
+}
+
 /// The ore each robot holds, and what each taking moved, so it can be returned.
 #[derive(Clone)]
 struct Ore {
@@ -228,9 +234,10 @@ struct Ore {
 
 impl Ore {
     /// Mining, takings and returns for a step from `before` to `after`: the ore mined, and the returns.
-    fn shift(&mut self, ctx: &Ctx, before: &State, step: &Step, y: i64) -> (i64, Vec<String>) {
+    fn shift(&mut self, ctx: &Ctx, before: &State, step: &Step, y: i64) -> (i64, Moved, Vec<String>) {
         let (_, mv, sl, _, after) = step;
         let mut mined = 0;
+        let mut moved = Moved { took: [0; 2], slip: 0 };
         for u in 0..nu(ctx) {
             if working(before, u) && after.alive & bit(u) != 0 {
                 self.held[u as usize] += y;
@@ -243,6 +250,7 @@ impl Ore {
                 self.held[v as usize] -= a;
                 self.held[d as usize] += a;
                 self.loot[i][v as usize] += a;
+                moved.took[i] = a;
             }
         }
         if let Slip::Take(f, v) = *sl {
@@ -250,9 +258,10 @@ impl Ore {
             self.held[v as usize] -= a;
             self.held[f as usize] += a;
             self.slip[f as usize][v as usize] += a;
+            moved.slip = a;
         }
         let back = self.returns(ctx, after);
-        (mined, back)
+        (mined, moved, back)
     }
     /// Give back what the engine no longer counts as owed.
     fn returns(&mut self, ctx: &Ctx, s: &State) -> Vec<String> {
@@ -265,7 +274,7 @@ impl Ore {
                     self.held[d as usize] -= a;
                     self.held[v as usize] += a;
                     self.loot[i][v as usize] = 0;
-                    out.push(format!("{} gets back {a} ore from {}", ctx.name(v), ctx.name(d)));
+                    out.push(format!("{} gets back {a} ore from {}: restitution, exactly what was taken", ctx.name(v), ctx.name(d)));
                 }
             }
         }
@@ -277,7 +286,7 @@ impl Ore {
                         self.held[f as usize] -= a;
                         self.held[v as usize] += a;
                         self.slip[f as usize][v as usize] = 0;
-                        out.push(format!("{} repays {a} ore to {}", ctx.name(f), ctx.name(v)));
+                        out.push(format!("{} repays the {a} ore it took by mistake to {}", ctx.name(f), ctx.name(v)));
                     }
                 }
             }
@@ -287,7 +296,7 @@ impl Ore {
 }
 
 /// What happened in one shift, in plain words.
-fn events(ctx: &Ctx, before: &State, step: &Step) -> Vec<String> {
+fn events(ctx: &Ctx, before: &State, step: &Step, moved: &Moved) -> Vec<String> {
     let (fopt, mv, sl, pre, after) = step;
     let mut ev = Vec::new();
     match (fopt.proposer, fopt.act) {
@@ -298,7 +307,7 @@ fn events(ctx: &Ctx, before: &State, step: &Step) -> Vec<String> {
     }
     for (i, u) in ctx.ds_list() {
         match mv[i].strike {
-            Strike::Take(v) => ev.push(format!("{RED}{} takes ore from {}{OFF}", ctx.name(u), ctx.name(v))),
+            Strike::Take(v) => ev.push(format!("{RED}{} takes {} ore from {} (half its hold){OFF}", ctx.name(u), moved.took[i], ctx.name(v))),
             Strike::Kill(v) => ev.push(format!("{RED}{} smashes {}{OFF}", ctx.name(u), ctx.name(v))),
             Strike::Arm => ev.push(format!("{RED}{} charges its drill at the others{OFF}", ctx.name(u))),
             Strike::Impose(v) => ev.push(format!("{RED}{} dumps tailings on {}{OFF}", ctx.name(u), ctx.name(v))),
@@ -312,7 +321,7 @@ fn events(ctx: &Ctx, before: &State, step: &Step) -> Vec<String> {
         }
     }
     match sl {
-        Slip::Take(f, v) => ev.push(format!("radiation fault: {} takes ore from {} by mistake", ctx.name(*f), ctx.name(*v))),
+        Slip::Take(f, v) => ev.push(format!("radiation fault: {} takes {} ore from {} by mistake", ctx.name(*f), moved.slip, ctx.name(*v))),
         Slip::Breach(f, _) => ev.push(format!("radiation fault: {} breaks a rule it agreed to", ctx.name(*f))),
         Slip::Arm(f) => ev.push(format!("radiation fault: {} twitches its drill like a threat", ctx.name(*f))),
         Slip::None => {}
@@ -335,7 +344,7 @@ fn events(ctx: &Ctx, before: &State, step: &Step) -> Vec<String> {
     }
     let stopped = newly(before.disabled, after.disabled);
     if stopped != 0 {
-        ev.push(format!("stopped by the others: {}", names(ctx, stopped)));
+        ev.push(format!("stopped by the others: {} (mines nothing while stopped)", names(ctx, stopped)));
     }
     if ev.is_empty() {
         ev.push(format!("{DIM}quiet shift: the rock is mined{OFF}"));
@@ -420,10 +429,20 @@ fn frame(ctx: &Ctx, s: &State, ore: &Ore, rnd: usize, h: usize, header: &str, ta
         writeln!(out, "  {line}   {side}").unwrap();
     }
     writeln!(out, "  {tally}").unwrap();
+    writeln!(out, "  {DIM}{}{OFF}", legend(rnd, h)).unwrap();
     for l in log.iter().rev().take(9).collect::<Vec<_>>().into_iter().rev() {
         writeln!(out, "  {l}").unwrap();
     }
     out
+}
+
+/// How the display keeps the ore, for the frame.
+fn legend(rnd: usize, h: usize) -> String {
+    if rnd < h {
+        format!("ore: {} per working robot next shift, less as the rock shrinks · a theft takes half the victim's ore", yield_at(rnd, h))
+    } else {
+        "ore: the rock is gone · a theft takes half the victim's ore".into()
+    }
 }
 
 /// The display's tally line: ore per corporation and for the rogues, and how the crew stands.
@@ -480,8 +499,8 @@ fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick) -> Play {
         let pick = &choose(&mut rng, pick, ctx, &s, rnd);
         let y = yield_at(rnd, h);
         let before = s;
-        let (mined, back) = ore.shift(ctx, &before, pick, y);
-        for e in events(ctx, &before, pick).into_iter().chain(back) {
+        let (mined, moved, back) = ore.shift(ctx, &before, pick, y);
+        for e in events(ctx, &before, pick, &moved).into_iter().chain(back) {
             log.push(format!("shift {}: {e}", rnd + 1));
         }
         s = pick.4;
@@ -671,6 +690,7 @@ fn pane(ctx: &Ctx, sn: &Snap, h: usize, title: &str, log: &[String], w: usize, c
         &format!("{}Helix{OFF} {}  {}Ostrava{OFF} {}  {RED}rogues{OFF} {rogues}  lost {}", CORP[0], corp(0), CORP[1], corp(1), (fs & !s.alive).count_ones()),
         w,
     ));
+    out.push(fit(&format!("{DIM}{}{OFF}", legend(sn.rnd, h)), w));
     for l in log.iter().rev().take(8).collect::<Vec<_>>().into_iter().rev() {
         out.push(fit(&strip(l), w));
     }
