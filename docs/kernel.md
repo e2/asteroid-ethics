@@ -146,6 +146,26 @@ In the model every will names the next alive unit. That stands in for whatever w
 does not prescribe it. With `--wills off` there are no wills: a dead unit's claims become unowned and end,
 and so does a killer's estate.
 
+**When no heir is left** (issue 004). With wills, a claim lapses only when no unit is alive that isn't a
+proven aggressor (`estate_heir`): every possible heir is dead or revealed. What does the justification
+model say about that case?
+- *The wrong stands.* A killed robot's dialogue was prevented by force, and under R1 a prevented dialogue
+  still counts. Death is not a release (R5), so the victim never let go of what was taken. The killer's
+  holding is never title: `r` passes a good only through a release and a take-up. So "abandoned" in the
+  engine means only that nothing enforces the claim. It does not mean that title passed to the debtor.
+- *Enforcing it would be permitted.* While the killer withholds what it took, the aggression goes on, and
+  anyone may stop it (#36). A stranger could take the good back. Since it can't be returned to anyone, the
+  good would then be held by no one with title and could be taken up afresh, as with `--wills off`.
+  Enforcement is permitted, not required (defence is optional, justification.md §6), so not enforcing is
+  also consistent. Neither choice is the only consistent one.
+- *In the engine the question is moot.* No heir means no unit able to enforce is left. The only units
+  alive are proven aggressors, so whatever the rule says, nothing acts on it.
+
+So the engine's choice is just, but it isn't forced. What the model adds to the Ultimate Law's "a debt no
+one can close" is exact: the wrong is never cured, because no release ever happens, and the claim is
+unenforceable only because no one is left who could act on it. The killer that kills everyone keeps what
+it holds in fact, never in right. That is the case W5 (few aggressors) exists to exclude.
+
 ### 3.6 Burden of proof
 
 Force is just only against an actual aggressor, or a threat its author refused to withdraw. Whoever uses
