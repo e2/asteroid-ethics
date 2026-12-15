@@ -34,6 +34,7 @@ fn main() {
     let (p, rest) = Params::parse(tail);
     match cmd {
         "report" => print!("{}", ae::report::report_from_args(tail)),
+        "sim" => print!("{}", ae::sim::sim(p, &rest)),
         "reach" => {
             let maxd = rest.iter().position(|a| a == "--maxd").map(|i| rest[i + 1].parse().unwrap());
             print!("{}", show_reach(&format!("{p:?}"), &reach(&Ctx::new(p), maxd)));

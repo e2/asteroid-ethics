@@ -35,5 +35,6 @@ pub mod outcome;
 pub mod params;
 pub mod report;
 pub mod search;
+pub mod sim;
 pub mod state;
 pub mod table;

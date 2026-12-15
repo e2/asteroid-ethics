@@ -49,6 +49,8 @@ cargo build --release
 ./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, revision, dominance, conventions, drones, fleets
 ./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
 ./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
+./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
+./target/release/ae sim --seed 7 --preempt first     # the same world where robots strike first: every run fails
 cargo test --release                                # justice properties (src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)
 AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
@@ -72,6 +74,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `engine` | one round: `enforce_options`, `f_options`, `d_choices`, the stages `answer` → `propose` → `strike_d` → `f_strikes` → `slip` → `aftermath`, and `step` |
 | `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
 | `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
+| `sim` | `ae sim`: one uniformly random run through `round_moves`, drawn in the terminal, with the exhaustive count as a footer (`--seed`, `--h`, `--speed`, `--plain`, `--no-count`) |
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |
