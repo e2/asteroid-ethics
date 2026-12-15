@@ -54,8 +54,9 @@ cargo build --release
 ./target/release/ae sim --showcase                   # 4 miners, radiation faults, threats, 8 shifts, the eventful turns favoured
 ./target/release/ae sim --showcase --hunt dismantle  # seeds whose run mentions the text (log or verdict), for picking clips
 ./target/release/ae sim --seed 4 --vs "--preempt first"  # the same seed under these rules and with the options added, side by side
-./target/release/ae sim --seed 4 --vs "--punish on"     # restitution beside punishment (victims take back double)
-./target/release/ae sim --vs "--punish on" --hunt "twice what"  # with --vs, --hunt searches the second run and lists both
+./target/release/ae sim --seed 4 --vs "--punish on"     # restitution and compensation beside punishment (victims take as much again)
+./target/release/ae sim --seed 5 --vs "--no-compensate"  # compensation for lost work (liability, R7″) beside none (R7)
+./target/release/ae sim --vs "--punish on" --hunt punishment  # with --vs, --hunt searches the second run and lists both
 cargo test --release                                # justice properties (src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)
 AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
@@ -79,7 +80,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `engine` | one round: `enforce_options`, `f_options`, `d_choices`, the stages `answer` → `propose` → `strike_d` → `f_strikes` → `slip` → `aftermath`, and `step` |
 | `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
 | `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
-| `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal with plain-word events and verdict, an ore ledger kept by the display, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--rogues-mine`, `--plain`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; a rules card in plain words heads every frame) |
+| `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal with plain-word events and verdict, an ore ledger kept by the display (stakes, mining that halves for a robot that acts, restitution, compensation for lost work under liability, punishment), a ledger test that ore is never made or lost, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--rogues-mine`, `--no-compensate`, `--plain`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; a rules card heads every frame, with only what differs from the defaults) |
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |

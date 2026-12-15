@@ -310,7 +310,7 @@ fn able(ctx: &Ctx, s: &State) -> Units {
 
 /// Who defends, under Params.defence. `pick`: with Defence::Choice, the units that chose to (None: all
 /// able units).
-fn defenders(ctx: &Ctx, s: &State, pick: Option<Units>) -> Units {
+pub(crate) fn defenders(ctx: &Ctx, s: &State, pick: Option<Units>) -> Units {
     let able = able(ctx, s);
     match ctx.p.defence {
         Defence::All => able & ctx.fs,
