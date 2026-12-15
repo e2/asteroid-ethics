@@ -1,0 +1,18 @@
+coverage: 2 functional units + D, h=3, burden of proof; each act of D is missed by the record with
+the given chance (then only its parties see it); share of D's strategies, weighted by chance, that end in each failure
+  missed proof                   failing   cascade no F left   D free
+      0% two testimonies           0.00%     0.00%     0.00%    0.00%
+      0% own sight                 0.00%     0.00%     0.00%    0.00%
+     10% two testimonies           0.48%     0.00%     0.40%    0.48%
+     10% own sight                 1.91%     0.00%     1.66%    1.91%
+     20% two testimonies           1.04%     0.00%     0.84%    1.04%
+     20% own sight                 4.23%     0.00%     3.64%    4.23%
+     50% two testimonies           3.22%     0.00%     2.49%    3.22%
+     50% own sight                14.79%     0.00%    12.31%   14.79%
+    100% two testimonies           9.27%     0.00%     6.52%    9.27%
+    100% own sight                59.14%     0.00%    46.59%   59.14%
+
+failure grows with what the record misses, and no rule of proof makes up for it: a missed act leaves
+its victim's word alone, or nothing if the victim is dead. Missing a tenth of acts already lets the D go
+free in 0.5-1.9% of its strategies. Nothing here is deterred (every strategy of D counts), so what coverage
+buys is that aggression can be stopped: the certainty of detection, not the severity of the response

@@ -203,6 +203,13 @@ Next to read and encode:
   Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
+On deterrence: NIJ, "Five Things About Deterrence" (2016), summarising Nagin (2013), "Deterrence in the
+Twenty-First Century" (in Tonry, ed., *Crime and Justice in America 1975–2025*), and Nagin, Cullen and
+Johnson (2009). Their findings: certainty of apprehension deters, severity hardly does; imprisonment is null
+or mildly criminogenic; a few offenders commit most crime and can't be identified in advance. Read in
+summary only. They bear on #24 (punishment refuted), #42 (coverage), kernel.md §9.3 (pre-emption fails),
+and W5 (few aggressors).
+
 On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three inconveniences); Kant,
 *Doctrine of Right* §§8–9 and 41–44 (provisional property, the duty to enter a civil condition); Nozick,
 *Anarchy, State, and Utopia* Part I (the dominant protective agency and procedural rights); Hobbes,

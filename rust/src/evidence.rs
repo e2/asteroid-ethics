@@ -31,6 +31,9 @@ pub enum Observe {
     All,
     Violent,
     Private,
+    /// each act of a D is recorded for all with weight 10 - k, and seen only by its parties with weight k
+    /// (k in tenths: the share of acts a record misses); enforcement is seen by all
+    Partial(u8),
 }
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Proof {
@@ -122,6 +125,9 @@ impl World {
     /// Who sees the event (a unit mask), given who is alive.
     fn witnesses(&self, e: &Ev, alive: u8) -> u8 {
         if self.observe == Observe::All || (self.observe == Observe::Violent && e.act != Act::Take) {
+            return alive | (1 << e.actor);
+        }
+        if matches!(self.observe, Observe::Partial(_)) && e.act == Act::Stop && e.actor < self.nf {
             return alive | (1 << e.actor);
         }
         ((1 << e.actor) | (1 << e.target)) & (alive | (1 << e.actor))
@@ -263,6 +269,11 @@ impl World {
     }
 
     pub fn apply(&self, st: &St, du: u8, mv: (Option<Ev>, Option<u32>)) -> St {
+        self.apply_rec(st, du, mv, false)
+    }
+
+    /// `apply`, with the act recorded for all (`Observe::Partial`) or not.
+    pub fn apply_rec(&self, st: &St, du: u8, mv: (Option<Ev>, Option<u32>), recorded: bool) -> St {
         let mut s = st.clone();
         let alive = self.units & !st.dead;
         let mut claims = Vec::new();
@@ -272,7 +283,7 @@ impl World {
         }
         if let Some(e) = mv.0 {
             let id = self.id(e);
-            let w = self.witnesses(&e, alive);
+            let w = if recorded { alive | (1 << e.actor) } else { self.witnesses(&e, alive) };
             seen.extend((0..8).filter(|v| w & (1 << v) != 0).map(|v| id * 8 + v as u32));
             s.flags |= D_AGGRESSED << (du - self.nf);
             if e.act == Act::Stop {
@@ -312,14 +323,21 @@ impl World {
                         let mut part: Vec<(St, u128)> = vec![(st2.clone(), *n)];
                         for du in self.nf..self.nf + self.nd {
                             if st2.active & (1 << du) == 0 {
-                                let k = self.n_moves(st);
+                                let k = self.n_moves(st) * if matches!(self.observe, Observe::Partial(_)) { 10 } else { 1 };
                                 part.iter_mut().for_each(|(_, w)| *w *= k);
                                 continue;
                             }
                             let mut next: FxHashMap<St, u128> = FxHashMap::default();
                             for (s, w) in &part {
                                 for m in self.d_moves(s, du) {
-                                    *next.entry(self.apply(s, du, m)).or_insert(0) += w;
+                                    match self.observe {
+                                        Observe::Partial(k) if m.0.is_some() => {
+                                            *next.entry(self.apply_rec(s, du, m, true)).or_insert(0) += w * (10 - k as u128);
+                                            *next.entry(self.apply_rec(s, du, m, false)).or_insert(0) += w * k as u128;
+                                        }
+                                        Observe::Partial(_) => *next.entry(self.apply(s, du, m)).or_insert(0) += w * 10,
+                                        _ => *next.entry(self.apply(s, du, m)).or_insert(0) += w,
+                                    }
                                 }
                             }
                             part = next.into_iter().collect();
@@ -425,5 +443,24 @@ pub fn authority(nf: u8, h: usize) -> String {
     out += "forbids their force, so it needs no dominant agency: anyone may stop force used without proof, while it\n";
     out += "acts. Against procedures that never stop an innocent it forbids the proven defence of a victim: enforcing\n";
     out += "that ban is force against an independent that did nothing wrong, which E1 forbids\n";
+    out
+}
+
+/// Coverage (docs/kernel.md §11): the share of a D's acts that the shared record misses, from none to all,
+/// and what fails under each rule of proof, with the burden of proof.
+pub fn coverage(nf: u8, h: usize) -> String {
+    let mut out = format!("coverage: {nf} functional units + D, h={h}, burden of proof; each act of D is missed by the record with\n");
+    out += "the given chance (then only its parties see it); share of D's strategies, weighted by chance, that end in each failure\n";
+    out += &format!("  {:>6} {:22} {:>8}  {:>8} {:>9} {:>8}\n", "missed", "proof", "failing", "cascade", "no F left", "D free");
+    for k in [0u8, 1, 2, 5, 10] {
+        for (pn, p) in [("two testimonies", Proof::Two), ("own sight", Proof::Own)] {
+            let r = World::with_nd(nf, 1, Observe::Partial(k), p, Burden::Burden).run(h);
+            out += &format!("  {:>5}% {pn:22} {:7.2}%  {:7.2}% {:8.2}% {:7.2}%\n", k as u32 * 10, r[0], r[1], r[2], r[3]);
+        }
+    }
+    out += "\nfailure grows with what the record misses, and no rule of proof makes up for it: a missed act leaves\n";
+    out += "its victim's word alone, or nothing if the victim is dead. Missing a tenth of acts already lets the D go\n";
+    out += "free in 0.5-1.9% of its strategies. Nothing here is deterred (every strategy of D counts), so what coverage\n";
+    out += "buys is that aggression can be stopped: the certainty of detection, not the severity of the response\n";
     out
 }

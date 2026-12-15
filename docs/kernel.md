@@ -786,6 +786,26 @@ not about authority.
 
 An authority is worth exactly what it adds as a witness.
 
+**Coverage, measured** (`ae variation coverage`, 2 functional units and a D, 3 rounds, burden of proof).
+Each act of the D is missed by the shared record with some chance, and is then seen only by its parties.
+
+| missed | two testimonies: failing | own sight: failing |
+|---|---|---|
+| 0% | 0 | 0 |
+| 10% | 0.48% | 1.91% |
+| 20% | 1.04% | 4.23% |
+| 50% | 3.22% | 14.79% |
+| 100% | 9.27% | 59.14% |
+
+Every failure is a D that goes free, and no innocent is ever stopped: the burden of proof holds at every
+coverage. Failure grows from the first missed act, and no rule of proof makes up for it. A missed act
+leaves its victim's word alone, or nothing if the victim is dead. The kernel deters no one, because every D
+strategy counts, so coverage buys stoppability, not deterrence. Criminology's finding is the human analogue:
+the certainty of being caught deters far more than the severity of punishment (Nagin 2013), and police
+deter most as visible sentinels. The kernel's design matches it. Punishment is refuted (severity adds
+nothing that is just), and everything rests on the record (certainty). The kernel's removal of killers is
+incapacitation, not deterrence: E2 allows it only for a kill.
+
 For robots, then, the witness can be assumed as infrastructure (W3 integrity), and the model's scope stays
 inside argumentation ethics. Coverage is the one human-world "workaround" that technology doesn't remove.
 The model names it a premise (W3 coverage) and measures what failing it costs (§9.6). Fiduciary robots that
