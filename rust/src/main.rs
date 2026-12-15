@@ -46,6 +46,7 @@ fn main() {
             }
         }
         "variation" => print!("{}", ae::experiments::by_name(&rest[0]).expect("variation: world mistakes coalition defence evidence conventions drones fleets")),
+        "revision" => print!("{}", ae::evidence::revision_nd(rest[0].parse().unwrap(), rest[1].parse().unwrap(), rest[2].parse().unwrap())),
         "evidence" => print!("{}", ae::evidence::table(rest[0].parse().unwrap(), rest[1].parse().unwrap(), rest[2].parse().unwrap())),
         "write-golden" => {
             let dir = std::path::Path::new(&rest[0]);
