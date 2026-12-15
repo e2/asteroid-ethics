@@ -600,7 +600,11 @@ the Ds' strategies (still: an innocent stopped at the end):
   world measured.
 - **The rule matters more than revision.** Two testimonies with the burden leave 0.03% and 0.06% of
   innocents stopped without revision's help, fewer than trust with revision. Against colluders, choose the
-  rule first (three testimonies or own sight never cascade, #49) and revise for what remains.
+  rule first (three testimonies or own sight never cascade, #49) and revise for what remains. In Lean
+  (`AE.Revision`): `colluders_short` proves that a false reason testified to only by fewer distinct
+  colluders than the rule needs is never proven, whatever revision excludes, and `colluders_enough` that
+  with as many, all free, it is; then only `undone_only_on_testimony` undoes the stop, once a colluder is
+  itself stopped.
 
 ### 9.7 Defence as a service (`ae variation defence`)
 

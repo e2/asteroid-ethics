@@ -3705,4 +3705,22 @@ theorem undone_only_on_testimony (saw : Bool) (need : Nat) (ws : List Nat) (ex :
     (h : ¬ proves saw need ws ex) : saw = false ∧ (ws.filter (fun w => !ex w)).length < need := by
   unfold proves at h; cases saw <;> simp_all
 
+/-- Colluders (#49): a false reason is seen by no one, and testified to only by colluders. With fewer
+distinct colluders than the rule needs, it is never proven, whatever is excluded, so no innocent is stopped
+on it and there is nothing for revision to undo. -/
+theorem colluders_short (need : Nat) (ws cs : List Nat) (ex : Nat → Bool) (hn : ws.Nodup)
+    (hc : ∀ w ∈ ws, w ∈ cs) (hk : cs.length < need) : ¬ proves false need ws ex := by
+  rintro (h | h)
+  · cases h
+  · have h1 := List.length_filter_le (fun w => !ex w) ws
+    have h2 := List.Nodup.length_le_of_subset hn hc
+    omega
+
+/-- And with as many as it needs, while none of them is stopped, they prove it: the rule of proof must come
+first, and revision undoes such a stop only once a colluder is itself stopped (`undone_only_on_testimony`). -/
+theorem colluders_enough (need : Nat) (cs : List Nat) (hk : need ≤ cs.length) :
+    proves false need cs (fun _ => false) := by
+  right; have : cs.filter (fun w => !(fun _ => false) w) = cs := List.filter_eq_self.mpr (fun _ _ => rfl)
+  rw [this]; exact hk
+
 end AE.Revision
