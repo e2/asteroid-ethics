@@ -525,9 +525,34 @@ undoing stops only shrinks the excluded set, a reason proven when revision start
 (`undone_only_on_testimony`).
 
 So revision repairs the harm that trusting testimony does to innocents, but not the aggressors that go free
-when acts are private. Only coverage (W3, #42) reduces that. With two colluding Ds, where two false
-testimonies defeat "two testimonies", the search doesn't fit in 12 GB even at 2 rounds, so the case
-revision would matter most for is not measured.
+when acts are private. Only coverage (W3, #42) reduces that.
+
+**Two colluding Ds** (`ae evidence 2 2 2`: 2 functional units, 2 Ds, 2 rounds; 67 minutes on 12 cores, 0.77
+GB since the last round is streamed). Share of the Ds' strategies that end in each failure:
+
+| Observed | Proof | Burden | Failing | Cascade | No F left | D free |
+|---|---|---|---|---|---|---|
+| all | any | either | 28.01% | 0 | 28.01% | 28.01% |
+| violence | trust | either | 41.78% | 6.48% | 35.41% | 37.08% |
+| violence | two | presume / burden | 46.87% / 56.76% | 0.20% / 0.03% | 43.18% / 53.85% | 46.72% / 56.75% |
+| violence | three or own | presume / burden | 46.66% / 56.56% | 0 | 43.11% / 53.70% | 46.66% / 56.56% |
+| private | trust | either | 70.73% | 16.35% | 56.86% | 58.35% |
+| private | two | presume / burden | 65.05% / 61.61% | 0.77% / 0.09% | 51.93% / 57.53% | 64.49% / 61.59% |
+| private | three or own | presume / burden | 77.45% / 93.08% | 0 | 57.84% / 81.46% | 77.45% / 93.08% |
+
+Three things follow.
+- **28.01% is strength, not evidence.** With everything observed, every rule of proof fails alike: two Ds
+  that strike both units in the same round leave no one to answer. That is #46 with two aggressors as
+  strong as the defenders together, and no rule of proof can help.
+- **Collusion defeats "two testimonies".** With one D, two testimonies never cascade. With two, two false
+  testimonies stop an innocent in 0.20% (violence observed) and 0.77% (private) of strategies. Three
+  testimonies, or own sight, never cascade. So the number of testimonies a finding needs must exceed the
+  number of units that may collude, as in Byzantine agreement (§11).
+- **The burden of proof helps less.** With private acts it helps only under two testimonies, as with one D,
+  but less (65.05% to 61.61%, against 46.08% to 23.96% with one D at h=2). Under own sight it hurts more
+  (77.45% to 93.08%, against 73.73% to 84.79%), since the honest units can rarely all check a reason.
+
+Revision with two colluding Ds, the case where it should matter most, is still to be measured.
 
 ### 9.7 Defence as a service (`ae variation defence`)
 

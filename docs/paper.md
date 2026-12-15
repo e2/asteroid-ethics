@@ -387,8 +387,8 @@ controlled. That premise does the work openness does here, for argument in gener
   robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets,
   forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
   too: three units over three rounds, and two to four units with one or two goods each for dominance.
-  Aggressors that collude are not measured, since the smallest such run needs more memory than was
-  available.
+  Two colluding aggressors are measured only at two units and two rounds: there, two false
+  testimonies defeat a rule requiring two, and three are needed (kernel.md §9.6).
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
   up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′.
