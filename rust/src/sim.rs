@@ -197,7 +197,28 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         s = pick.4;
         show(&s, rnd + 1, &log);
     }
-    let end = conclusion(&ctx, &settle(&ctx, &s));
+    // the final settling: enforcement goes on until nothing changes
+    let fin = settle(&ctx, &s);
+    let mut tail = Vec::new();
+    let gone = s.alive & !fin.alive;
+    if gone != 0 {
+        tail.push(format!("{BOLD}the others dismantle {}{OFF}", names(&ctx, gone)));
+    }
+    let stopped = fin.disabled & !s.disabled & fin.alive;
+    if stopped != 0 {
+        tail.push(format!("stopped by the others: {}", names(&ctx, stopped)));
+    }
+    let repaid: Vec<String> = ctx.ds_list().filter(|&(i, _)| s.owed[i] != 0 && fin.owed[i] == 0).map(|(_, u)| ctx.name(u)).collect();
+    if !repaid.is_empty() {
+        tail.push(format!("the ore {} took goes back to its owners", repaid.join(", ")));
+    }
+    if !tail.is_empty() {
+        for e in tail {
+            log.push(format!("after the last shift: {e}"));
+        }
+        show(&fin, h, &log);
+    }
+    let end = conclusion(&ctx, &fin);
     let mut out = String::new();
     let verdict = if end.is_success() { format!("{BOLD}the rule held{OFF}") } else { format!("{RED}{BOLD}the rule failed{OFF}") };
     writeln!(out, "  rock exhausted. {verdict}: {}", end.render()).unwrap();
