@@ -2632,7 +2632,8 @@ An accusation is the accuser's act. A bare one is speech, degree 0: it uses none
 One backed by a threat is force, degree 2 (a threat under the duress reading, as in `threat_answer`).
 Whatever the accused is owed after the accusation ends is force against the accuser after its act, so it
 is permitted only as far as the exemption lasts. Compensation in goods under liability (R7″) is the
-Rust check of #35; this abstraction covers the readings over degrees, R7 and R7′. -/
+Rust check of #35; this abstraction covers the readings over degrees, R7 and R7′, and below liability
+(R7″) by a ledger of damage. -/
 
 /-- Every reading that passes under the exemption while it acts also passes under the lasting one. -/
 theorem passesNow_lasting (g : List Nat → Nat) (h : PassesNow g) : PassesLasting g :=
@@ -2664,6 +2665,39 @@ does nothing (defence): consistent, and not selected, as for compensation under 
 theorem threat_after_lasting :
     PassesLasting estoppel ∧ estoppel [0, 2] = 2 ∧ PassesLasting defence ∧ defence [0, 2] = 0 :=
   ⟨fun _ => Nat.le_refl _, by decide, defence_le_estoppel, rfl⟩
+
+/-! #### Under liability (R7″)
+
+Liability adds a claim in goods: after an act has destroyed goods its victim was entitled to, the use of
+the aggressor's goods up to the damage. A round is a pair (degree of force, goods destroyed). A bare
+accusation is speech: it compels nothing, so the time spent answering it is the accused's own choice and
+destroys nothing. One backed by a threat compels the accused's time, which is destroyed. -/
+
+def damage (hs : List (Nat × Nat)) : Nat := (hs.map Prod.snd).sum
+
+/-- A claim in goods passes under liability if it never exceeds the damage so far. -/
+def PassesLiable (c : List (Nat × Nat) → Nat) : Prop := ∀ hs, c hs ≤ damage hs
+
+theorem damage_zero (hs : List (Nat × Nat)) (h : ∀ x ∈ hs, x.2 = 0) : damage hs = 0 := by
+  induction hs with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [damage, List.map_cons, List.sum_cons] at ih ⊢
+    rw [h x (by simp), ih (fun y hy => h y (by simp [hy]))]
+
+/-- A bare accusation owes nothing under liability either: however long, and whatever force it met, a
+history that destroyed nothing leaves no claim in goods. With `bare_owes_nothing`, under every reading. -/
+theorem bare_owes_nothing_liable (c : List (Nat × Nat) → Nat) (h : PassesLiable c) (hs : List (Nat × Nat))
+    (h0 : ∀ x ∈ hs, x.2 = 0) : c hs = 0 := by
+  have := h hs; rw [damage_zero hs h0] at this; omega
+
+/-- One backed by a threat that compelled `t` of the accused's time (`[(0, 0), (2, t)]`, newest first):
+compensation for that time passes, and anything beyond it, punishment in goods, fails, as for a destroyed
+good in #35. -/
+theorem threat_after_liable (t : Nat) :
+    PassesLiable damage ∧ damage [(0, 0), (2, t)] = t ∧ ¬ PassesLiable (fun hs => damage hs + 1) := by
+  refine ⟨fun _ => Nat.le_refl _, by simp [damage], fun h => ?_⟩
+  have := h []; simp [damage] at this
 
 /-! ### Proportion over time (`ae justify force`, deterrence's cost; premises.md #39)
 
