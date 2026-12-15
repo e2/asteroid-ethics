@@ -4,15 +4,20 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 
 ## Standards, rules and readings
 
-- **Standard:** a rule for *which dialogues count*, and which wins when two conflict. There are seven:
-  `answerability` (an earlier dialogue binds every later one), `later`, `all`, `neither`, `authority`,
-  `actual` and `shared`. Each is put to the self-application test. Only answerability passes
-  (premises.md, results 1–2; `ae justify reflexive`).
+- **Standard:** a rule for *which dialogues count*, and which wins when two conflict. The space is every
+  function from a history to the dialogues that count (premises.md #32). Seven named standards illustrate
+  it: `answerability` (an earlier dialogue binds every later one), `later`, `all`, `neither`, `authority`,
+  `actual` and `shared`. Of the seven only answerability passes the self-application test (#1–2;
+  `ae justify reflexive`). Among all standards, those that pass the test as formalised and start afresh
+  have answerability's verdict, for one good (#32). So R1 is derived for goods, given the test's formula
+  (exclusive cover of the first holder until it lets go; justification.md §5). For bodies its
+  counterfactual dialogue is part of the definitions. R4 is derived from openness (R13) and R5 the same
+  way (#33).
 - **Rule** (or norm): a candidate answer to *who may use each resource after each history*. Rules are
   checked against the dialogues a standard counts. "Might makes right" and "the majority decides" are
   rules, not standards, and are refuted with witnesses (`ae justify`, `ae justify parties`).
-- **Reading:** a premise about what arguing presupposes that the model names but doesn't settle (R1–R11
-  in premises.md). Where both readings pass the test, it is a **convention** the parties choose (C1–C9).
+- **Reading:** a premise about what arguing presupposes (R1–R14 in premises.md; R1 and R4 derived, as
+  above). Where both readings pass the test, it is a **convention** the parties choose (C1–C13).
 - **Dialectically necessary** (Beyleveld): what an agent must accept from within its own standpoint,
   not what is asserted about the world. The self-application test is such a method (justification.md §8).
 - **Fact** (F1–F8): a premise about the world. **Design choice** (D1–D5): a premise about the model.
