@@ -210,7 +210,10 @@ nothing. Whoever holds compensation owed gives up R7, and the choice left is the
 restitution and retribution. Whose force an aggressor can't object to is settled while it acts: anyone's,
 since otherwise an aggression on a robot that can't answer can't be stopped. After the act, whether a
 lasting exemption is against anyone (so strangers may punish) or the victim only (Rothbard) is a
-convention (`ae justify strangers`). An aggression's degree may count its consequences (a taking of
+convention (`ae justify strangers`). Dominiak, Wysocki and Wójtowicz (2023) argue for anyone from
+estoppel; the model reaches anyone while the act lasts from enforceability alone, and leaves the scope after
+it open. Their referee's worry, that the first punisher exhausts what the victim could punish or forgive,
+is the summing problem: one responder at a time passes, the victim first being one such rule. An aggression's degree may count its consequences (a taking of
 sustenance that silences its victim graded as a strike) or not; a need can't count as an aggression
 (`ae justify consequences`).
 
@@ -370,6 +373,26 @@ holder keeps a good until it lets go (§3.7, ledger #33); with losing hold, poss
 exactly R5. Kheir bridges it through arbitration, which he argues presupposes that future use can be
 controlled. That premise does the work openness does here, for argument in general.
 
+Three recent defences each keep one normative step, and in each it is the model's bridge. Dominiak (2023)
+puts the contradiction in Hohfeld's terms: the act of arguing presupposes the proponent's duty not to
+interfere, the denial's content its liberty to interfere. The duty follows only if the "ought" is moral,
+which he takes from its grounds; and his step from the proponent's duty to every duty-bearer is R1's
+counterfactual clause. Theodoro (2026) rests on a duty to argue given the end of justifying, and his step
+from the body to external goods is uniformity (ledger #4). Kinsella's own defence of estoppel against the
+time objection (1997), that responsibility for an act stays imputed, is the lasting exemption argued for;
+imputing an act and exempting its author are different things.
+
+Two recent critics land on the same places. Stayton (2025) argues a double bind: a weak universalisation
+principle makes "justification is argumentative" plausible but doesn't yield unconditional norms, and a
+strong one yields them but leaves that premise unsupported. The strong principle (every actor keeps its
+ability to argue, in every context) is R1, which the model derives among all standards for goods (ledger
+#32); the other premise is the bridge, which the model states and doesn't derive. Ashbach (2021) charges AE
+with assuming property is all-or-nothing. The model's self-ownership is narrower than the one he attacks:
+it excludes other robots and says nothing about how a robot uses its own body. So duties on one's own use,
+as in a teleological ethic, are outside the model rather than refuted, while giving a body to God or the
+community is refuted (ledger #2, #13). His temporal objection is answered for bodies given R1, and for goods
+it needs openness (ledger #33). A right split by kind of use is beyond what the model can state (D3).
+
 ## 9. What is not shown
 
 - **Fit.** Whether dialogues as modelled are argumentation. The model can only show that results don't
@@ -382,7 +405,9 @@ controlled. That premise does the work openness does here, for argument in gener
   "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
   shares with discourse ethics (Apel, Habermas).
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in; the
-  theorem is that the counted dialogues track it and the rivals track other functions or none.
+  theorem is that the counted dialogues track it and the rivals track other functions or none. A norm
+  gives each resource one verdict per history, so a right split by kind of use can't be stated (Ashbach's
+  bundles).
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
   robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets,
   forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
