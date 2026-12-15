@@ -2,7 +2,7 @@
 //! few rounds, for small worlds: unit tests in place of counting scenarios.
 
 use ae::ctx::Ctx;
-use ae::engine::{drone_options, enforce_options, initial_states, step};
+use ae::engine::{drone_options, enforce_options_at, initial_states, step};
 use ae::justice::{claims, enforcement};
 use ae::params::{Burdens, Custody, Disguise, Params, Preempt, Record, Rule, Rules};
 use rustc_hash::{FxHashMap, FxHashSet};
@@ -18,7 +18,7 @@ fn check(p: Params, h: usize) -> (usize, usize) {
         for st in &layer {
             claims(&ctx, st).unwrap_or_else(|e| panic!("{e} in {st:?}"));
             for s1 in drone_options(&ctx, st) {
-                for s2 in enforce_options(&ctx, &s1) {
+                for s2 in enforce_options_at(&ctx, &s1, rnd) {
                     enforcement(&ctx, &s1, &s2).unwrap_or_else(|e| panic!("{e}: {s1:?} -> {s2:?}"));
                     removed += (s1.alive & !s2.alive != 0) as usize;
                     disabled += (s2.disabled & !s1.disabled != 0) as usize;
@@ -96,6 +96,10 @@ fn strength() {
     // a D too strong to stop: force is still used only on proof, and claims keep living holders
     for strength in [2, 3] {
         check(Params { strength, ..Params::default() }, 3);
+    }
+    // a court that sits every other round (#46 with delay): the answer comes late, and still only on proof
+    for strength in [0, 1] {
+        check(Params { strength, delay: true, ..Params::default() }, 3);
     }
 }
 

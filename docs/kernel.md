@@ -808,6 +808,22 @@ takings), `strongEnough_iff` shows it is exactly `run`'s "stopped" after those t
 `strongEnough_cut` gives the cut, at most two below the enforcers' joint strength after one taking, checked
 on both measured cases. E1–E5 hold with strength on (justice test `strength`).
 
+**With delay** (`--delay on`): the court sits only at the start of even rounds (and in the final
+settling), so an act waits one or two rounds for its answer, and a D can make two takings before it.
+Lean's `held` and `dominant` with k = 2 predict that the cut moves to joint strength minus four. It does,
+at h=3:
+
+| Units (joint strength) | D's strength | Failing | Prediction |
+|---|---|---|---|
+| 2 (4) | off | 0.01% (a kill, no unit left) | — |
+| 2 (4) | 1 or 2 | 9.63% (9.23% the D too strong to stop) | fails: 1 + 4 > 4 |
+| 3 (6) | 2 | 0 | holds: 2 + 4 ≤ 6 |
+| 3 (6) | 3 | 21.17% (21.11% too strong) | fails: 3 + 4 > 6 |
+
+So a round of delay costs two of margin in the kernel too, as in the separate model. E1–E5 hold with the
+court sitting every other round (justice test `strength`). A D of strength 2 that two units stop when they
+answer at once beats them when they answer a round late.
+
 So W4 and W5 are one condition: the defenders together outweigh the D by more than it can take before they
 answer. Two things the model justifies are what keep it: anyone may defend (#36), and the record answers in
 time (W3 coverage and speed, #42). A D that starts stronger than everyone together is beyond any rule, as

@@ -48,6 +48,7 @@ cargo build --release
 ./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
 ./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, revision, dominance, conventions, drones, fleets
 ./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
+./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
 cargo test --release                                # justice properties (src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)
 AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
@@ -57,7 +58,7 @@ cargo test --release --test justice -- --ignored    # justice properties with tw
 Options (every command): `--nf N --nd N --nl N --classes C --j3 ORDER --without A8|K2|K7|J3`
 `--record possession|violent|private --prepared on|off --late on|off --slips N --pledge N`
 `--drone M --custody begun|future|custodial --commission on|off --drones N --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off`
-`--defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --wills on|off --ostracism on|off --admission on|off`.
+`--defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off`.
 Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ulimit -v`.
 
 ## Modules, in dependency order

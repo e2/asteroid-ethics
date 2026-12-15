@@ -3,7 +3,7 @@
 
 use crate::ctx::Ctx;
 use crate::params::Unit;
-use crate::engine::{aftermath, all_choices, enforce_options, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, step};
+use crate::engine::{aftermath, all_choices, enforce_options_at, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, step};
 use crate::outcome::{conclusion, Outcome, FAIL_TEXT};
 use crate::params::Units;
 use crate::state::{DProp, FAct, FOpt, Move, Moves, Slip, State, Strike};
@@ -204,7 +204,7 @@ pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<(FOpt, Moves, Slip,
     let mut out = Vec::new();
     let nd = ctx.na as usize;
     for st in &crate::engine::drone_options(ctx, st) {
-        for st2 in enforce_options(ctx, st) {
+        for st2 in enforce_options_at(ctx, st, rnd) {
             let strip = ctx.agents & !st2.alive;
             for fopt in f_options(ctx, &st2, rnd) {
                 let choices = all_choices(ctx, st, &st2, fopt.proposer);

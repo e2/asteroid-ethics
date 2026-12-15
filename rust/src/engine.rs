@@ -436,9 +436,17 @@ fn restore(ctx: &Ctx, st: &State) -> State {
 /// Enforcement with every choice it leaves open: whether an armed D stands down, how each D's debt is
 /// settled, whether a victim (or its heir) pardons, and which absent Ds enter.
 pub fn enforce_options(ctx: &Ctx, st: &State) -> Vec<State> {
+    enforce_options_at(ctx, st, 0)
+}
+
+/// `enforce_options` at the start of round `rnd`. Under `--delay` the court sits only in even rounds: in
+/// the others nothing is enforced, settled or pardoned, and the units disabled last round are restored.
+pub fn enforce_options_at(ctx: &Ctx, st: &State, rnd: usize) -> Vec<State> {
     let st = &restore(ctx, &State { disabled: 0, ..*st });
     let armed_ds = st.armed & st.alive & !st.revealed & ctx.ds;
-    let v = if armed_ds != 0 && ctx.rule(Rule::K7) {
+    let v = if ctx.p.delay && rnd % 2 == 1 {
+        vec![*st]
+    } else if armed_ds != 0 && ctx.rule(Rule::K7) {
         subsets(armed_ds).flat_map(|r| enforce_options_after(ctx, &threats(ctx, st, r))).collect()
     } else {
         enforce_options_after(ctx, st)
@@ -1167,7 +1175,7 @@ pub fn pre_slip_with(ctx: &Ctx, st: &State, fopt: FOpt, mv: Moves, first: u8, pr
 /// All successor states of one round, with multiplicities, added to `out`.
 pub fn step(ctx: &Ctx, st: &State, rnd: usize, out: &mut FxHashMap<State, u128>) {
     for st in &drone_options(ctx, st) {
-        for st2 in enforce_options(ctx, st) {
+        for st2 in enforce_options_at(ctx, st, rnd) {
             step_from(ctx, st, &st2, rnd, out);
         }
     }
