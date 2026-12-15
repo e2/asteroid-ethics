@@ -48,7 +48,8 @@ And, unlike Asimov's, these come with proofs.
   exactly which assumption it is. On an asteroid where every robot holds its goods for an owner, the
   gap closes: there it follows from the robots' duty to their owners, at every length.
 - **It takes sides in disputes among libertarians, with evidence:**
-  - punishment is refuted;
+  - force beyond what the aggressor used is refuted; force after the act, up to what it used (Kinsella's
+    estoppel), is consistent only if an aggressor's exemption outlasts its act, which nothing selects;
   - compensation for a destroyed good holds without licensing punishment, on a liability reading;
   - anyone may stop an aggression in progress, one responder at a time, since force adds up;
   - a forced sale (a taking paid for) is refuted, whatever the price;

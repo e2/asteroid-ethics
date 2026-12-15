@@ -47,12 +47,15 @@ model (§7).
 In both parts the result is AE's rule, and only it, wherever a resource is in use. Every rival standard
 and every named rival rule is refuted by a concrete history.
 
-3. **Proportionate defence, from argument alone.** With degrees of force, an aggressor can't object to
+3. **Proportionate defence, from the test and enforceability.** With degrees of force, an aggressor can't object to
    force up to the degree of its own act (proportionate defence), and can object to more. Forfeiture (any force against
    an aggressor) fails the self-application test; plain answerability (no force at all) passes it but is
    unenforceable: the arguer may not even free itself from a robot silencing it. Proportionate defence is the only
-   reading that passes both, and it is also the one that survives (§4). Punishment and excessive defence
-   are refuted.
+   reading that passes both, and it is also the one that survives (§4). Force beyond the act's degree
+   (punishment, excessive defence) is refuted under every duration of the exemption. Force after the act
+   up to its degree (Kinsella's estoppel) is consistent only if the exemption outlasts the act (R7′), which
+   nothing selects (§4). The kernel's two clocks follow: removing a killer in the round after the kill is
+   defence; removing it later, once a weaker record's proof completes, rests on R7′ (kernel.md §5.3).
 4. **No intellectual property.** Where a good can be copied, an exclusive right to every copy is refuted:
    whoever argues from its own copy presupposes that it may use it (§3).
 5. **Transfers by delivery.** If a gift counts as letting go, a delivered gift passes title; title
@@ -1031,8 +1034,9 @@ testing:
 - `reliance` is forced for the goods arguing needs; far goods follow given uniformity, one rule for
   every good, which is a premise.
 - With degrees of force, proportionate defence is the only reading that passes the test and is enforceable:
-  defence up to the aggression's degree, no punishment, from argument alone, proven in Lean for every
-  history. It is also the one that survives.
+  defence up to the aggression's degree while it acts, no force beyond that degree, from the test and the
+  reading of enforceability, proven in Lean for every history. It is also the one that survives. Force
+  after the act up to its degree is a matter of the exemption's duration, which the test doesn't settle.
 - Where goods can be copied, an exclusive right to every copy (IP) is refuted.
 - Delivered gifts pass title; title without delivery and voluntary slavery are refuted.
 - Abundance, remote bodies and more robots change nothing: by proof, by the model's form, and by an
