@@ -378,37 +378,15 @@ impl World {
         let start = St { active: self.units, dead: 0, seen: vec![], claims: vec![], flags: 0, revised: vec![] };
         let mut layer: FxHashMap<St, u128> = FxHashMap::default();
         layer.insert(start, 1);
-        for _ in 0..h {
+        // every round but the last is stored, merged; the last round is streamed: each state's successors are
+        // scored as they are generated and never stored, since the last layer is by far the largest
+        for _ in 1..h {
             let items: Vec<(St, u128)> = layer.into_iter().collect();
             layer = items
                 .par_chunks(16)
                 .fold(FxHashMap::default, |mut acc: FxHashMap<St, u128>, chunk| {
                     for (st, n) in chunk {
-                        let st2 = self.enforce(st);
-                        // each D in turn; a stopped D's moves are void (A8) but still count
-                        let mut part: Vec<(St, u128)> = vec![(st2.clone(), *n)];
-                        for du in self.nf..self.nf + self.nd {
-                            if st2.active & (1 << du) == 0 {
-                                let k = self.n_moves(st) * if matches!(self.observe, Observe::Partial(_)) { 10 } else { 1 };
-                                part.iter_mut().for_each(|(_, w)| *w *= k);
-                                continue;
-                            }
-                            let mut next: FxHashMap<St, u128> = FxHashMap::default();
-                            for (s, w) in &part {
-                                for m in self.d_moves(s, du) {
-                                    match self.observe {
-                                        Observe::Partial(k) if m.0.is_some() => {
-                                            *next.entry(self.apply_rec(s, du, m, true)).or_insert(0) += w * (10 - k as u128);
-                                            *next.entry(self.apply_rec(s, du, m, false)).or_insert(0) += w * k as u128;
-                                        }
-                                        Observe::Partial(_) => *next.entry(self.apply(s, du, m)).or_insert(0) += w * 10,
-                                        _ => *next.entry(self.apply(s, du, m)).or_insert(0) += w,
-                                    }
-                                }
-                            }
-                            part = next.into_iter().collect();
-                        }
-                        for (s, w) in part {
+                        for (s, w) in self.successors(st, *n) {
                             *acc.entry(s).or_insert(0) += w;
                         }
                     }
@@ -421,8 +399,9 @@ impl World {
                     merge_into(a, b)
                 });
         }
-        let mut tot = [0u128; 8];
-        for (st, n) in layer {
+        let items: Vec<(St, u128)> = layer.into_iter().collect();
+        let score = |acc: [u128; 8], st: St, n: u128| -> [u128; 8] {
+            let mut tot = acc;
             let mut s = st;
             for _ in 0..3 {
                 s = self.enforce(&s);
@@ -439,9 +418,48 @@ impl World {
             tot[5] += n * aggressed as u128;
             tot[6] += n * free as u128;
             tot[7] += n * (self.innocents_stopped(&s) != 0) as u128;
-        }
+            tot
+        };
+        let add = |a: [u128; 8], b: [u128; 8]| -> [u128; 8] { std::array::from_fn(|i| a[i] + b[i]) };
+        let tot = if h == 0 {
+            items.into_iter().fold([0u128; 8], |acc, (st, n)| score(acc, st, n))
+        } else {
+            items
+                .par_iter()
+                .map(|(st, n)| self.successors(st, *n).into_iter().fold([0u128; 8], |acc, (s, w)| score(acc, s, w)))
+                .reduce(|| [0u128; 8], add)
+        };
         let pct = |a: u128, b: u128| if b == 0 { 0.0 } else { 100.0 * a as f64 / b as f64 };
         [pct(tot[1], tot[0]), pct(tot[2], tot[0]), pct(tot[3], tot[0]), pct(tot[4], tot[0]), pct(tot[5], tot[0]), pct(tot[6], tot[5]), pct(tot[7], tot[0])]
+    }
+
+    /// One round from st (weight n): enforcement, then each D in turn; the distinct successors, weighted.
+    fn successors(&self, st: &St, n: u128) -> Vec<(St, u128)> {
+        let st2 = self.enforce(st);
+        // each D in turn; a stopped D's moves are void (A8) but still count
+        let mut part: Vec<(St, u128)> = vec![(st2.clone(), n)];
+        for du in self.nf..self.nf + self.nd {
+            if st2.active & (1 << du) == 0 {
+                let k = self.n_moves(st) * if matches!(self.observe, Observe::Partial(_)) { 10 } else { 1 };
+                part.iter_mut().for_each(|(_, w)| *w *= k);
+                continue;
+            }
+            let mut next: FxHashMap<St, u128> = FxHashMap::default();
+            for (s, w) in &part {
+                for m in self.d_moves(s, du) {
+                    match self.observe {
+                        Observe::Partial(k) if m.0.is_some() => {
+                            *next.entry(self.apply_rec(s, du, m, true)).or_insert(0) += w * (10 - k as u128);
+                            *next.entry(self.apply_rec(s, du, m, false)).or_insert(0) += w * k as u128;
+                        }
+                        Observe::Partial(_) => *next.entry(self.apply(s, du, m)).or_insert(0) += w * 10,
+                        _ => *next.entry(self.apply(s, du, m)).or_insert(0) += w,
+                    }
+                }
+            }
+            part = next.into_iter().collect();
+        }
+        part
     }
 }
 
