@@ -1049,7 +1049,9 @@ standpoint. The step Chitty disputes, that each agent must grant the right to *o
 standpoint, is the generalisation from "I" to all, which Gewirth calls purely logical. The model doesn't need
 it. A proposer's norm is tested against every robot's counted dialogue, its victim's included (R1 counts
 them all), and renaming the robots renames the verdict (#23). So the model's other-regarding step is a
-premise in plain view, R1, not a logical generalisation over standpoints.
+premise in plain view, R1, not a logical generalisation over standpoints. Lean `regard_for_others` states
+it: whoever proposes a norm, a norm that gives another robot's body to the proposer contradicts that robot's
+counted dialogue at every point of its life. The proposer's standpoint doesn't enter.
 
 **The self-application test is a dialectically necessary method.** It asks what a proposer must be
 guaranteed from its own standpoint, given what its proposing presupposes (§4). It doesn't ask what is true

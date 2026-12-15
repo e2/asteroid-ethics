@@ -526,6 +526,19 @@ theorem self_ownership (o : R) (e : Hist R) (controlled : ∀ g ∈ e, g ≠ non
         · exact ih (fun g' hg' => hf g' (by simp [hg'])) k l
   exact passes o [some o] (by simp [holder]) e (nl e controlled _)
 
+/-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
+norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
+of `v`'s life contradicts `v`'s counted dialogue there. The proposer's standpoint doesn't enter: `v`'s
+dialogue counts because answerability counts every robot's (R1), not because the proposer generalises
+from itself. -/
+theorem regard_for_others (N : Hist R → Holder R) (proposer v : R) (hne : proposer ≠ v) (e : Hist R)
+    (controlled : ∀ g ∈ e, g ≠ none) (gives : N (e ++ [some v]) = some proposer) :
+    coversFrom 1 v (e ++ [some v]) ∧ N (e ++ [some v]) ≠ some v := by
+  refine ⟨(self_ownership v e controlled).1, ?_⟩
+  rw [gives]
+  intro h
+  exact hne (Option.some.inj h)
+
 /-! ## Universalisability is not a separate premise
 
 Renaming the robots renames the verdict: `r` depends only on the pattern of control, never on who is who.
