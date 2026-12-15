@@ -130,6 +130,14 @@ arguing is useful (Ashbach 2021). Their arguing commits them to nothing, and not
 What is tested is what they propose. A proposal that some body may be used by another fails whoever makes
 it, believer or not.
 
+Two older objections land on the same point. Frederick (2013) argues that the conclusion holds only if
+someone is arguing, and only for those who take part. Both gaps are closed by counting the victim's
+dialogue whether or not it was ever held: the verdict covers every point of every history, and every robot
+that could argue (AE-M #1). Brennan (2013) argues that proposing presupposes only a liberty to speak, not a
+claim that others must respect. A norm that grants only liberties over bodies leaves each body to anyone,
+and it fails the test (AE-M #2). The claim is what survives among all norms, not what proposing
+presupposes.
+
 ### 3.2 Third parties
 
 A third party C who asserts that A may coerce B is also making a proposal. C's own body is not at stake,
@@ -141,7 +149,14 @@ refute it:
   #23, `discrimination_refuted`).
 
 The impartial version, "anyone may coerce anyone", fails C's own test as well. An arbiter's ruling and a
-majority's vote are refuted the same way when they claim to make title (AE-M #20).
+majority's vote are refuted the same way when they claim to make title (AE-M #20). So is Young's (2015)
+rival to full self-ownership, a controlling share that a coalition of others may override: wherever the
+coalition acts, it gives a body to others, and it is refuted whatever the shares (AE-M #1).
+
+A third party may also act through another without force, by deception. Unlike a threat, a lie uses none of
+the deceived robot's means, so the deceived hand still answers for what it takes: aggression doesn't depend
+on belief. The deceiver answers too only if an act done on a lie counts as its author's, a reading like
+authorship, which the test leaves open (AE-M #50).
 
 ---
 
@@ -177,7 +192,8 @@ That makes it a truce, not an ethical constraint. The strategy that keeps AE's c
   Disagreement is not a ground. Whoever holds a contested good keeps it, because a contest is a claim, and
   acting on a claim against the holder is a taking (AE-M #15). Nor does a failed proposal cost the
   proposer anything: an accusation that isn't proven is speech, and nothing is owed for the time spent
-  answering it. Only one backed by a threat is force (AE-M #48, `bare_owes_nothing`). Disengagement
+  answering it. Only one backed by a threat is force (AE-M #48, `bare_owes_nothing`, and under the liability reading
+`bare_owes_nothing_liable`). Disengagement
   remains available.
 * **Defection:** force is permitted only in response to an aggression, and it is bounded. The responder may
   use force **up to the aggression's degree, while the aggression lasts**. Among all readings of how much
@@ -247,7 +263,8 @@ What counts as proof is itself measured. Where acts are seen only by their parti
 lets a liar stop an innocent and starts cascades. Two testimonies never do against a single liar, and in
 every world checked they fail least, or tie. Against colluders the number must exceed theirs:
 two colluding aggressors defeat "two testimonies", and three testimonies, or one's own sight, never stop
-an innocent (AE-M #49). A finding whose support fails can be revised, which undoes almost every mistaken
+an innocent (AE-M #49). It is proved: a false accusation backed by fewer distinct colluders than the rule
+needs is never proven, whatever else is excluded (`colluders_short`). A finding whose support fails can be revised, which undoes almost every mistaken
 stop and frees no aggressor (AE-M #45, `never_undone`).
 
 ### 6.4 What the consequences add
@@ -287,10 +304,15 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   by taking from dominating. In the engine such an aggressor is stopped, when everyone answers at once,
   exactly when it starts no more than two below their joint strength, and each round of delay costs two more
   (AE-M #46, proved for any strengths and delay; in the engine, the cut falls at joint strength minus two
-  when the answer comes at once and minus four when it comes a round late, `strongEnough_iff`). Two
+  when the answer comes at once and minus four when it comes a round late, `strongEnough_iff`). Against
+two aggressors it falls by one defender more, since the second can disable one while the first is
+answered. Two
   aggressors that strike every defender in the same round leave no one to answer, whatever the rule of
   proof (AE-M #49). So a stalemate is stable only while the defenders outweigh the aggressor by more than it
   can take before they answer. No argument secures that margin. It is a fact about a society, not a norm.
+* **One holder at a time.** The model assumes each agent argues with its own body and each resource has
+  one holder at a time. Conjoined twins who share one heart from the same moment (Wollen 2022) break both
+  assumptions. No result here covers them; any tie rule would be a convention.
 * **Fault.** Honest mistakes are repaid and never punished. A burden imposed on another must be accepted,
   if an act that leaves another unable to argue uses its body. Whether a holder answers for a hazard it
   didn't contain is a convention (AE-M #40).
@@ -322,10 +344,14 @@ remains open is stated, along with what it would take to settle it.
 * Apel, K.-O. (1973). *Transformation der Philosophie*. Suhrkamp.
 * Ashbach, J. (2021). "Limited Self-Ownership: The Failure of Argumentation Ethics." *Journal of
   Libertarian Studies* 25(1): 272–96.
+* Brennan, J. (2013). "Hoppe's Argumentation Ethics Argument Refuted in Under 60 Seconds." *Bleeding Heart
+  Libertarians*, 12 December.
 * Dominiak, Ł. (2023). "Argumentation Ethics, Self-Ownership, and Hohfeldian Analysis of Rights." *Journal
   of Libertarian Studies* 27(1): 19–37.
 * Dominiak, Ł., Wysocki, I., and Wójtowicz, S. (2023). "Dialogical Estoppel, Erga Omnes Rights, and the
   Libertarian Theory of Punishment and Self-Defense." *Journal of Libertarian Studies* 27(1): 38–61.
+* Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
+  *Reason Papers* 35(1): 92–106.
 * Habermas, J. (1983). *Moralbewußtsein und kommunikatives Handeln*. Suhrkamp.
 * Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
 * Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism*. Kluwer.
@@ -337,5 +363,8 @@ remains open is stated, along with what it would take to settle it.
 * Schelling, T. C. (1960). *The Strategy of Conflict*. Harvard University Press.
 * Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
   PhilArchive, STAUAI-2.
+* Wollen, A. (2022). "Libertarianism and Conjoined Twins." *Philosophia* 50: 2183–92.
+* Young, A. T. (2015). "Argumentation Ethics and the Question of Self-Ownership." *Journal of Private
+  Enterprise* 30(3): 79–88.
 * Asteroid Ethics (AE-M): github.com/e2/asteroid-ethics. Results are cited by their number in
   `docs/premises.md`, or by the name of the Lean theorem in `lean/Justify.lean`.
