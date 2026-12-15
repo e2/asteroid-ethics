@@ -151,6 +151,9 @@ pub enum Preempt {
     First,
     /// ... and in every round
     Always,
+    /// every unit seen preparing a kill is struck down at once, not asked to stand down (with
+    /// Params.prepared)
+    Armed,
 }
 
 impl Preempt {
@@ -159,6 +162,7 @@ impl Preempt {
             "off" => Preempt::Off,
             "first" | "on" => Preempt::First,
             "always" => Preempt::Always,
+            "armed" => Preempt::Armed,
             _ => return None,
         })
     }
@@ -308,7 +312,7 @@ impl Default for Params {
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
-    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always --burdens off|instrument|contact --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
+    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
     /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();

@@ -240,7 +240,9 @@ nothing has proven an aggressor. Two functional robots and one dysfunctional one
 rounds, across every scenario. Every scenario fails, and in all but 0.01% no functional robot is left:
 robots that can't tell an honest unit from a hostile one strike each other as often as the hostile one.
 With three functional robots every scenario still fails, and 41% leave none.
-The order that uses force only on proof fails in none. The agency argument's prediction holds in the model.
+The order that uses force only on proof fails in none. Striking down units *seen arming*, instead of
+asking them to stand down, costs nothing where nobody errs. With one honest mistake that looks like arming,
+it fails in 12.69% of scenarios, killing an honest robot. The demand to stand down fails in none. The agency argument's prediction holds in the model.
 Still, the thesis doesn't depend on it: it is corroboration, not proof.
 
 ---

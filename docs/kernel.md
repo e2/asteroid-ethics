@@ -401,6 +401,8 @@ visible preparation (W7), A8 is not needed: it was standing in for "the victim s
 | strike first (`--preempt first`) | 3 | 100% | 99.99% |
 | strike first, 3F | 2 | 100% | 41.3% |
 | strike first in every round (`--preempt always`) | 3 | 100% | 99.99% |
+| kills prepared, one honest mistake | 3 | 0 | |
+| the same, armed units struck down (`--preempt armed`) | 3 | 12.69% | an honest unit killed for a mistake |
 | burdens, instrument (`--burdens instrument`) | 3 | 0 | |
 | burdens, contact (`--burdens contact`) | 3 | 0 | |
 
@@ -420,6 +422,15 @@ the D. Three functional units don't change the verdict, only who is left: every 
 41% leave no functional unit. In the rest an honest unit has killed an honest one, or every striker has
 become an aggressor. Striking in every round changes nothing, because after the first round nothing
 unproven is left to strike. `ae example --preempt first 3 "no functional unit left"` shows a trace.
+
+**Striking the armed** (`--preempt armed`, with `--prepared on`): every unit seen preparing a kill is struck
+down at once, instead of being asked to stand down. This is pre-emption against a threat, which the
+justification model refutes (`threat_answer`: a threat may be met with a threat, never a strike). It also
+breaks E2, which allows removal only for a kill. Where nobody errs it costs nothing: nothing fails, and the
+D is stopped before its kill. With one honest mistake that looks like a preparation (W8), 12.69% of the
+scenarios fail. A functional unit is struck down for what it never meant, while asking it to stand down
+costs nothing, since an honest unit always complies. So the demand to stand down earns its place under
+uncertainty about intent. It is the engine's form of "uncertainty is answered by proof".
 
 **Burdens** (`--burdens instrument|contact`, justification.md §3, #40): a D may pass a hazard to a
 functional unit, which can't propose in the next round. Who holds it is seen by all (W3). Under the

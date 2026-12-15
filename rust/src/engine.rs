@@ -9,7 +9,7 @@
 
 use crate::ctx::{bit, members_of, pair_bit, subsets, Ctx, Norm, COVER, DEFER};
 use crate::grammar::{Tag, Verdict};
-use crate::params::{Burdens, Custodians, Custody, Defence, Disguise, Record, Rule, Shun, Unit, Units, MAX_D};
+use crate::params::{Burdens, Custodians, Preempt, Custody, Defence, Disguise, Record, Rule, Shun, Unit, Units, MAX_D};
 use crate::state::{flag, tag_bit, tags_of, wrong, DProp, NOBODY, FAct, FOpt, Mid, Move, Moves, Resp, Slip, State, Strike};
 use rustc_hash::FxHashMap;
 
@@ -255,6 +255,15 @@ fn threats(ctx: &Ctx, st: &State, refuse: Units) -> State {
         return *st;
     }
     let mut s = *st;
+    if ctx.p.preempt == Preempt::Armed {
+        // pre-emption against a threat: every armed unit is struck down, without being asked to stand down
+        for u in members_of(armed) {
+            remove_unit(ctx, &mut s, u);
+            s.flags |= if u >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
+        }
+        s.armed = 0;
+        return s;
+    }
     let stopped = armed & refuse & ctx.ds;
     s.revealed |= stopped;
     if stopped != 0 {
