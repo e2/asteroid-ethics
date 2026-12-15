@@ -327,7 +327,8 @@ possession only as a convention about abandonment (result 29).
   outside the model (Baginski, `papers/strategic-rational-agency.md`). Avalos (2026) argues that no
   performative contradiction can refute a norm, because no norm is a precondition of an act. The model
   agrees: what a witness history refutes is a descriptive claim about a rule, that it guarantees its
-  proposer what proposing it uses. Rejecting the rule takes the test as a premise. The model claims no
+  proposer what proposing it uses. Rejecting the rule takes the test as a premise, a step stated and proved in that form (Lean
+  `AE.Form.refuted`, `bridge_needed`; justification.md §9). The model claims no
   undeniability, so his case from private judgment doesn't reach it, and it uses no purpose of arguing.
   His reductio, that a permission to stop arguing would make nonaggression temporary, is answered by a
   result: protection outlasts the dialogue (results 6–7) (literature.md, AV1–AV13).

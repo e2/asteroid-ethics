@@ -3212,3 +3212,34 @@ theorem e3 {s : St n} (h : Reach s) : E3 s := by
     · exact hnew c hm
 
 end AE.Justice
+
+/-!
+# The logical form of the results (justification.md §9; Hume's law in Russell's form)
+
+Every theorem above is about rules as mathematical objects: that a rule passes or fails the self-application
+test, or that it is enforceable. None mentions what is justified. The normative conclusion takes one more
+premise, the bridge: a justified rule passes the test. `refuted` is the whole of that step. `bridge_needed`
+shows it is a premise: an assignment of "justified" that makes every rule justified is consistent with every
+fact these theorems state, so without the bridge nothing normative follows (Hume's law, as Russell 2022
+states it: the descriptive facts hold whatever is counted as justified).
+-/
+
+namespace AE.Form
+
+theorem refuted {N : Type} (Passes Justified : N → Prop) (bridge : ∀ n, Justified n → Passes n)
+    (n : N) (fails : ¬ Passes n) : ¬ Justified n :=
+  fun j => fails (bridge n j)
+
+/-- Whatever the facts about the test (`Passes`), counting every rule justified contradicts none of them;
+only the bridge rules it out. -/
+theorem bridge_needed {N : Type} (Passes : N → Prop) :
+    ∃ Justified : N → Prop, (∀ n, Justified n) ∧ (∀ n, ¬ Passes n → Justified n) :=
+  ⟨fun _ => True, fun _ => trivial, fun _ _ => trivial⟩
+
+/-- Instance: under the bridge, forfeiture is unjustified, because it fails the test
+(`AE.Force.forfeiture_fails`). -/
+theorem forfeiture_unjustified (Justified : AE.Force.Reading → Prop)
+    (bridge : ∀ rd, Justified rd → AE.Force.Passes rd) : ¬ Justified .forfeiture :=
+  refuted _ _ bridge _ AE.Force.forfeiture_fails
+
+end AE.Form

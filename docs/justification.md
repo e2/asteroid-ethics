@@ -1039,3 +1039,22 @@ steps:
   its body and the means it argues from, F1 and F3, facts of the model;
 - whether a conflict of claims can be settled from one agent's standpoint: here the model's answer is that
   it can't, and why positive duties fail.
+
+## 9. The logical form
+
+Each result is a fact about a rule, a function from histories to verdicts: that it passes or fails the
+self-application test, or that it is enforceable. None says what is justified. The normative step is one
+premise, the **bridge**: a justified rule passes the test. Lean `AE.Form.refuted` is that step.
+`bridge_needed` shows it is a premise: counting every rule justified contradicts none of the facts, so
+without the bridge nothing normative follows. That is Hume's law, in the limited form Avalos (2026) takes
+from Russell (2022). The model meets it by stating its normative premise, not by escaping it. In this
+repository "refuted" means "fails the test", and "unjustified" means "refuted, given the bridge".
+
+The bridge isn't the conclusion in disguise. It mentions no aggression, property or body, and holds for any
+rule. It selects self-ownership and possession among rivals stated in the same terms (#1–2). So every
+metaethical objection has one place to land, kind E:
+- the is–ought objection (Avalos AV1, AV9);
+- the duty to argue (Slenzok S1);
+- Gewirth's step from what one needs to what one may claim (§8).
+
+An objection anywhere else has to name a premise of premises.md or a step of a proof.
