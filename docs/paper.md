@@ -19,9 +19,9 @@ illustrations, not the space: among all standards, any function from a history t
 count, those that pass the test and start afresh once their counted dialogues have lapsed have
 answerability's verdict. That a dialogue stays in force until its robot lets go, which the test as it
 stands leaves open, follows from openness: a claim stays open to criticism until it is withdrawn. The
-central results (self-ownership, the counted dialogues' closed form, the self-application test for
-answerability, its characterisation and its persistence from openness) are proved in Lean for every
-horizon and any number of robots and goods; that the executable
+central results are proved in Lean for every horizon and any number of robots: self-ownership, the
+counted dialogues' closed form (for any number of goods), the self-application test for answerability, and,
+for one good, its characterisation and its persistence from openness; that the executable
 model equals the closed form is proved for up to three robots; the extensions are checked exhaustively
 within stated bounds. The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
@@ -135,7 +135,9 @@ pass or fail of every cell agrees (justification.md §4).
    is not a separate premise, given the test as formalised: on every history, the first holder's
    dialogue alone covers the good until it lets go (`SelfApplication`). That hypothesis is the
    possession verdict at the first holder, which is what the proposer's dialogue presupposes; the
-   theorem shows nothing further is needed, not that the hypothesis is free (justification.md §5).
+   theorem shows nothing further is needed, not that the hypothesis is free (justification.md §5). It is
+   stated for one good, and covers goods: for bodies, the counterfactual dialogue R1 counts is part of
+   `self_ownership`'s definitions.
 7. **Persistence, from openness.** That a dialogue stays in force until its robot lets go (R4) is not
    settled by the test as it stands. With pauses in the model, all 256 local lapse rules pass it, among
    them lapse when the robot stops arguing (Murphy and Callahan's "only while arguing") and lapse when

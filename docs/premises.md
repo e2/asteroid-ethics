@@ -15,7 +15,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 
 | Id | Reading | Status |
 |---|---|---|
-| R1 | **Answerability.** A dialogue binds every dialogue begun later, actual or counterfactual (one that force prevented counts) | derived: the only standard of seven that passes the self-application test (Lean: `passes`, rivals: `rivals_every_length`), and among all standards the only verdict that passes it and starts afresh (R12) (Lean: `characterise`, `answerability_unique`; #32). Conditional on the test as formalised, `SelfApplication`: exclusive cover of the first holder until it lets go (justification.md §5) |
+| R1 | **Answerability.** A dialogue binds every dialogue begun later, actual or counterfactual (one that force prevented counts) | derived: the only standard of seven that passes the self-application test (Lean: `passes`, rivals: `rivals_every_length`), and among all standards the only verdict that passes it and starts afresh (R12) (Lean: `characterise`, `answerability_unique`; #32). Conditional on the test as formalised, `SelfApplication`: exclusive cover of the first holder until it lets go (justification.md §5). **Goods only:** #32 is stated for one good. For bodies, R1's counterfactual dialogue (one force prevented counts) is part of `self_ownership`'s definitions, not derived |
 | R2 | **Exclusivity.** A participant's means are its alone while the dialogue goes on | part of R1; its rival `shared` fails the test (`shared_fails_every`) |
 | R3 | **Performative contradiction.** A norm that forbids what a counted dialogue presupposes is refuted | the method's definition of refutation |
 | R4 | **Dialogues don't lapse.** A dialogue goes on until its robot lets go | derived from R13 (openness) and R5, for every lapse rule (Lean: `openness`, `r4_unique`; #33). Without R13 the test leaves it open: all 256 local lapse rules pass it, "only while arguing" among them (`ae justify openness`) |
@@ -80,7 +80,7 @@ engine studies (corroboration only).
 
 | # | Result | Premises | Evidence | Criticisms answered |
 |---|---|---|---|---|
-| 1 | Self-ownership: each body its robot's, for every horizon and number of robots | R1–R4, F1, F2 | L `self_ownership`, `passes`; E 1–4 rounds | "a slave can argue"; Murphy and Callahan (only during argument); Godefridi (control isn't appropriation: the step is R1 with R4) |
+| 1 | Self-ownership: each body its robot's, for every horizon and number of robots | R1–R3 (R1's counterfactual dialogue, by definition), F1, F2; not R4: a dialogue that could have begun at each round protects the body then | L `self_ownership`, `passes`; E 1–4 rounds | "a slave can argue"; Murphy and Callahan (only during argument); Godefridi (control isn't appropriation: the step is R1 with R4) |
 | 2 | Every rival standard fails the self-application test | R1–R3, F1, F2 | L `rivals_every_length`, `*_fails_every` | "why the first user, not latecomers or a privileged robot?" (the strongest: "might makes right", #1; the majority: #20); Terrell (faith, not logic: logic, given R1–R3) |
 | 3 | Possession of goods arguing needs (room, sustenance) | R1–R5, F3 | L `no_reliance_fails`, `counts_iff`, `verdict`; E `ae justify reliance` | "standing room only": answered for room and sustenance |
 | 4 | Possession of far goods | 3 + R11, or 3 + R10 | L `duress_forces_reliance` (with R10); E `ae justify reliance` | "standing room only": answered given uniformity, or for fiduciary robots (F8) |
@@ -133,8 +133,8 @@ engine studies (corroboration only).
 
 | Rejected | Lost | Kept |
 |---|---|---|
-| R1 (answerability) | everything: some rival standard decides instead, and it fails its own test. R1 is derived (#32), so rejecting it means rejecting the test or R12 | — |
-| R4 (no lapse) | property over time; "only while arguing" returns. R4 is derived (#33), so rejecting it means rejecting R13 or R5 | self-ownership at each moment |
+| R1 (answerability) | for goods: some rival standard decides instead, and it fails its own test; R1 is derived there (#32, one good), so rejecting it means rejecting the test as formalised or R12. For bodies: the counterfactual dialogue, which is definitional, so rejecting it loses self-ownership against force (`actual` fails, #2) | — |
+| R4 (no lapse) | property in goods over time; "only while arguing" returns for goods. R4 is derived (#33), so rejecting it means rejecting R13 or R5 | self-ownership at each moment |
 | R12 (fresh start) | the uniqueness among all standards: "first then later" passes the test, and so does "only the first counts" (`fresh_start_needed`) | the result among the seven (#2) |
 | R13 (openness) | R4: the test then accepts every lapse rule, and property over time goes with it; possession as title meets every other condition (`openness_needed`) | self-ownership at each moment; R1 |
 | R5 (letting go) | transfers; title by declaration and forced sale return (#37); read as losing hold, possession as title meets openness (Lean: `r5_needed`) | self-ownership, first possession |
