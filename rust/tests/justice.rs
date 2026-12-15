@@ -4,7 +4,7 @@
 use ae::ctx::Ctx;
 use ae::engine::{drone_options, enforce_options, initial_states, step};
 use ae::justice::{claims, enforcement};
-use ae::params::{Custody, Disguise, Params, Preempt, Record, Rule, Rules};
+use ae::params::{Burdens, Custody, Disguise, Params, Preempt, Record, Rule, Rules};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Every state reachable within `h` rounds; on each, every enforcement step and every claim is checked.
@@ -80,6 +80,13 @@ fn disguises() {
 fn preemption() {
     check(Params { preempt: Preempt::First, ..Params::default() }, 3);
     check(Params { preempt: Preempt::Always, ..Params::default() }, 3);
+}
+
+/// Burdens: an imposed burden is answered by disabling its imposer for a round, and no more.
+#[test]
+fn burdens() {
+    check(Params { burdens: Burdens::Instrument, ..Params::default() }, 3);
+    check(Params { burdens: Burdens::Contact, ..Params::default() }, 3);
 }
 
 /// Honest mistakes (W8) are repaid and never punished (E5).

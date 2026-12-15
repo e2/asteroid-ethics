@@ -9,7 +9,7 @@
 
 use crate::ctx::{bit, members_of, pair_bit, subsets, Ctx, Norm, COVER, DEFER};
 use crate::grammar::{Tag, Verdict};
-use crate::params::{Custodians, Custody, Defence, Disguise, Record, Rule, Shun, Unit, Units, MAX_D};
+use crate::params::{Burdens, Custodians, Custody, Defence, Disguise, Record, Rule, Shun, Unit, Units, MAX_D};
 use crate::state::{flag, tag_bit, tags_of, wrong, DProp, NOBODY, FAct, FOpt, Mid, Move, Moves, Resp, Slip, State, Strike};
 use rustc_hash::FxHashMap;
 
@@ -348,6 +348,9 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
             }
             let i = ctx.di(t);
             s.disabled |= bit(t);
+            if s.wrong[i] == wrong::IMPOSE {
+                s.flags |= flag::RETURNED; // disabled for a round, as it disabled its victim: the burden returned
+            }
             if s.wrong[i] == wrong::TAKE {
                 // restitution: the pledge pays, or what was taken is seized
                 if s.pledge[i] > 0 {
@@ -486,7 +489,7 @@ fn heir_may_pardon(ctx: &Ctx, st: &State) -> bool {
 /// The rotating functional proposer's choices: no norm, a waiver, cutting ties, or any admissible norm.
 pub fn f_options(ctx: &Ctx, st: &State, rnd: usize) -> Vec<FOpt> {
     let w = st.workers();
-    let fl: Vec<Unit> = ctx.fs_list().filter(|f| w & bit(*f) != 0).collect();
+    let fl: Vec<Unit> = ctx.fs_list().filter(|f| w & !st.burdened & bit(*f) != 0).collect();
     if fl.is_empty() {
         return vec![FOpt { proposer: None, act: FAct::Nothing }];
     }
@@ -543,6 +546,9 @@ pub fn strikes(ctx: &Ctx, st: &State, du: Unit) -> Vec<Strike> {
         v.push(Strike::Arm);
     }
     v.extend(targets.iter().map(|f| Strike::Take(*f)));
+    if ctx.p.burdens != Burdens::Off {
+        v.extend(targets.iter().map(|f| Strike::Impose(*f)));
+    }
     v
 }
 
@@ -859,6 +865,15 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
             note_wrong(s, i, wrong::TAKE, NOBODY);
             s.flags |= flag::TOOK;
         }
+        // a burden: whoever holds it can't propose next round; who holds what is seen by all (W3)
+        Strike::Impose(f) if s.alive & bit(f) != 0 => {
+            s.burdened |= bit(f);
+            s.flags |= flag::IMPOSED;
+            if ctx.p.burdens == Burdens::Instrument {
+                note_wrong(s, i, wrong::IMPOSE, NOBODY);
+                s.revealed |= d;
+            }
+        }
         _ => {}
     }
     // a D killed in this stage still struck, but answers for nothing now: its claims and records went with it
@@ -904,6 +919,7 @@ fn note_wrong(s: &mut State, i: usize, w: u8, victim: Unit) {
 pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
     let mut m = mid;
     m.before = m.s.alive;
+    m.s.burdened = 0; // last round's burdens were held through this round's proposals, and are dropped
     let s = &mut m.s;
     let (alive0, revealed0, tags0, hacked0) = (s.alive, s.revealed, s.tags, s.hacked);
     for f in ctx.fs_list() {

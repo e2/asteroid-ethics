@@ -401,6 +401,8 @@ visible preparation (W7), A8 is not needed: it was standing in for "the victim s
 | strike first (`--preempt first`) | 3 | 100% | 99.99% |
 | strike first, 3F | 2 | 100% | 41.3% |
 | strike first in every round (`--preempt always`) | 3 | 100% | 99.99% |
+| burdens, instrument (`--burdens instrument`) | 3 | 0 | |
+| burdens, contact (`--burdens contact`) | 3 | 0 | |
 
 The record of acts (W3) is what makes force usable: without observable possession, a taking can't be
 proven; without observable violence, neither can a kill. Ostracism on testimony (§5.4) makes up for
@@ -417,7 +419,16 @@ functional unit is left. Units that can't tell an honest unit from a D strike ea
 the D. Three functional units don't change the verdict, only who is left: every scenario still fails, and
 41% leave no functional unit. In the rest an honest unit has killed an honest one, or every striker has
 become an aggressor. Striking in every round changes nothing, because after the first round nothing
-unproven is left to strike. `ae example --preempt first 3 "no functional unit left"` shows a trace. So the prudential argument against pre-emption holds in the model too, but the verdict doesn't rest
+unproven is left to strike. `ae example --preempt first 3 "no functional unit left"` shows a trace.
+
+**Burdens** (`--burdens instrument|contact`, justification.md §3, #40): a D may pass a hazard to a
+functional unit, which can't propose in the next round. Who holds it is seen by all (W3). Under the
+instrument reading the imposition is the D's aggression: it is revealed, and enforcement disables it for a
+round, which returns the burden in kind. That ends 27.88% of the scenarios, and E1–E5 hold (justice test
+`burdens`). Under the contact reading nobody answers, and in 4.41% that is the D's only act. Neither reading
+makes the kernel fail: a silenced proposer is replaced by the next, so a burden costs a round of proposals,
+not survival. So the kernel's record doesn't select between the readings; the justification model does,
+given R14. So the prudential argument against pre-emption holds in the model too, but the verdict doesn't rest
 on it.
 
 ### 9.4 Mistakes, prudence and insurance (`ae variation mistakes`)

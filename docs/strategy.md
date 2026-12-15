@@ -162,8 +162,9 @@ Done:
 6. **Authority's roles** (kernel.md §11): an arbiter and Nozick's agency are measured (#41). Next: Kant's
    and Locke's arguments as rules, and an arbiter in the engine itself.
 7. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
-   is required under the instrument reading (R14), and negligence is a convention (C12). Next: bring burdens
-   to the engine, and grade a spread by its consequence (C11). The original design:
+   is required under the instrument reading (R14), and negligence is a convention (C12). In the engine with
+   imposition (kernel.md §9.3). Next: spreading (negligence) in the engine, and a spread graded by its
+   consequence (C11). The original design:
    - *The good.* In the sustenance world of `ae justify consequences`, add a burden: a hazard that
      silences whoever holds it in the next round, as lacking sustenance does. Dropping it takes a round, so
      holding it always costs one round of arguing.

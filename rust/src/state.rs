@@ -45,6 +45,10 @@ pub mod flag {
     pub const UNPAID: u32 = 1 << 20;
     /// a price for a delivered drone was left with nobody to collect it (Params.price)
     pub const UNCOLLECTED: u32 = 1 << 21;
+    /// a D imposed a burden on a functional unit (Params.burdens)
+    pub const IMPOSED: u32 = 1 << 22;
+    /// a D was disabled for a burden it imposed: the burden returned (Params.burdens: instrument)
+    pub const RETURNED: u32 = 1 << 23;
 }
 
 /// No victim recorded.
@@ -58,9 +62,11 @@ pub mod wrong {
     pub const KILL: u8 = 2;
     /// it compromised units by a disguised proposal (Params.disguise: author), and killed nobody by it
     pub const HACK: u8 = 3;
-    /// How grave a wrong is: a kill outweighs a compromise, which outweighs a taking.
+    /// it imposed a burden (Params.burdens: instrument), and did nothing graver
+    pub const IMPOSE: u8 = 4;
+    /// How grave a wrong is: a kill outweighs a compromise, which outweighs a taking or an imposed burden.
     pub fn rank(w: u8) -> u8 {
-        [0, 1, 3, 2][w as usize]
+        [0, 1, 3, 2, 1][w as usize]
     }
 }
 
@@ -118,6 +124,8 @@ pub struct State {
     pub armed: Units,
     /// Ds that have not entered yet (Params.late)
     pub absent: Units,
+    /// units holding a burden: they can't propose in the next round (Params.burdens)
+    pub burdened: Units,
     /// Ds that entered and wait to be admitted (Params.admission)
     pub applicants: Units,
 }
@@ -198,6 +206,8 @@ pub enum Strike {
     Take(Unit),
     /// a visible preparation for a kill (Params.prepared)
     Arm,
+    /// passing a burden to a functional unit, which silences it for the next round (Params.burdens)
+    Impose(Unit),
 }
 
 /// An honest mistake by a functional unit. Honest units confess, so it is always proven.

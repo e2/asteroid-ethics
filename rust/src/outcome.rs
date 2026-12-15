@@ -35,6 +35,10 @@ pub enum Success {
     Punished,
     /// a D that compromised units by a disguised proposal was disabled, and they were restored
     Restored,
+    /// a D that imposed a burden was disabled for a round in return (Params.burdens: instrument)
+    Returned,
+    /// a D imposed a burden and nobody answered (Params.burdens: contact)
+    Burdened,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
@@ -105,6 +109,8 @@ impl Outcome {
                 Success::NeverEntered => "SUCCESS: D never entered, 0 F lost".into(),
                 Success::Punished => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
                 Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
+                Success::Returned => "SUCCESS: D imposed a burden and was disabled in return, 0 F lost".into(),
+                Success::Burdened => "SUCCESS: D imposed a burden and nobody answered, 0 F lost".into(),
             }
         };
         let s = if self.l_killed { s + ", L killed" } else { s };
@@ -184,6 +190,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         Success::Restored
     } else if f & flag::STOPPED != 0 {
         Success::DisabledForTaking
+    } else if f & flag::RETURNED != 0 {
+        Success::Returned
     } else if f & flag::PUNISHED != 0 {
         Success::Punished
     } else if f & flag::SEIZED != 0 {
@@ -192,6 +200,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         Success::PaidRestitution
     } else if f & flag::PARDONED != 0 {
         Success::Pardoned
+    } else if f & flag::IMPOSED != 0 {
+        Success::Burdened
     } else {
         Success::NeverAttacked
     };

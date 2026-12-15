@@ -249,14 +249,14 @@ pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<(FOpt, Moves, Slip,
     out
 }
 
-fn order_key(s: &State) -> (u128, u64, u64, [u8; 37]) {
+fn order_key(s: &State) -> (u128, u64, u64, [u8; 38]) {
     (
         s.norms,
         s.tags,
         s.apart,
         [
             s.alive, s.revealed, s.outside, s.shunned[0], s.shunned[1], s.lost, s.wrong[0], s.wrong[1], s.known[0], s.known[1], s.owed[0],
-            s.owed[1], s.pledge[0], s.pledge[1], s.bad, s.slips, s.f_owes, s.armed, s.absent, s.applicants, s.disabled, s.victim[0], s.victim[1], (s.flags >> 16) as u8, (s.flags >> 8) as u8, s.flags as u8, s.drone, s.unbuilt, s.age[0], s.age[1], s.moved, s.debtor[0], s.debtor[1], s.creditor[0], s.creditor[1], s.hacked[0], s.hacked[1],
+            s.owed[1], s.pledge[0], s.pledge[1], s.bad, s.slips, s.f_owes, s.armed, s.absent, s.applicants, s.disabled, s.victim[0], s.victim[1], (s.flags >> 16) as u8, (s.flags >> 8) as u8, s.flags as u8, s.drone, s.unbuilt, s.age[0], s.age[1], s.moved, s.debtor[0], s.debtor[1], s.creditor[0], s.creditor[1], s.hacked[0], s.hacked[1], s.burdened,
         ],
     )
 }
@@ -347,6 +347,7 @@ pub fn show_example(ctx: &Ctx, h: usize, want: &str) -> String {
                     Strike::Kill(u) => format!("kills {}", ctx.name(u)),
                     Strike::Take(u) => format!("takes from {}", ctx.name(u)),
                     Strike::Arm => "prepares a kill".to_string(),
+                    Strike::Impose(u) => format!("imposes a burden on {}", ctx.name(u)),
                 };
                 format!("{} answers {:?}, {prop}, {strike}", ctx.name(ctx.d_unit(i)), m.resp)
             })

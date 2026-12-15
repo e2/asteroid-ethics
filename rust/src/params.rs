@@ -119,6 +119,29 @@ impl Defence {
     }
 }
 
+/// Burdens (docs/kernel.md §9.12, justification.md §3): a D may pass a hazard to a functional unit, which
+/// then can't propose for a round.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Burdens {
+    Off,
+    /// an imposed burden is its imposer's aggression (R14): it is revealed and disabled for a round, the
+    /// burden returned
+    Instrument,
+    /// it uses nothing of the receiver's: nobody answers for it
+    Contact,
+}
+
+impl Burdens {
+    pub fn parse(s: &str) -> Option<Burdens> {
+        Some(match s {
+            "off" => Burdens::Off,
+            "instrument" => Burdens::Instrument,
+            "contact" => Burdens::Contact,
+            _ => return None,
+        })
+    }
+}
+
 /// Pre-emption (docs/kernel.md §9.3): functional units strike units nothing has proven aggressors.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Preempt {
@@ -230,6 +253,8 @@ pub struct Params {
     /// that nothing has proven an aggressor, in the first round or in every round. The engine classifies each
     /// such strike as the striker's aggression; the world measures what it costs
     pub preempt: Preempt,
+    /// a D may impose a burden on a functional unit (off, instrument, contact)
+    pub burdens: Burdens,
     /// estates pass by will (off: a dead unit's claims become unowned and end)
     pub wills: bool,
     /// members cut their ties with whoever is accused of an aggression they can't prove, and a D may
@@ -277,13 +302,13 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, punish: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, punish: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
     }
 }
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
-    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
+    /// --nf N --nd N --nl N --defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always --burdens off|instrument|contact --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
     /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
@@ -307,6 +332,7 @@ impl Params {
                 "--punish" => p.punish = on(&val(&mut i)),
                 "--disguise" => p.disguise = Disguise::parse(&val(&mut i)).expect("disguise: off speech author"),
                 "--staged" => p.staged = on(&val(&mut i)),
+                "--burdens" => p.burdens = Burdens::parse(&val(&mut i)).expect("burdens: off instrument contact"),
                 "--preempt" => p.preempt = Preempt::parse(&val(&mut i)).expect("preempt: off first always"),
                 "--wills" => p.wills = on(&val(&mut i)),
                 "--ostracism" => p.ostracism = on(&val(&mut i)),
