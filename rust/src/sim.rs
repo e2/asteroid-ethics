@@ -17,6 +17,7 @@
 //!
 //!   ae sim [--seed N] [--h N] [--speed MS] [--pick options|outcomes|drama] [--showcase] [--plain]
 //!          [--count | --no-count] [any `ae report` world option]
+//!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
 
 use crate::ctx::{bit, members_of, Ctx};
 use crate::engine::settle;
@@ -167,6 +168,7 @@ fn choose(rng: &mut Rng, pick: Pick, before: &State, opts: &[Step]) -> usize {
 }
 
 /// The ore each robot holds, and what each taking moved, so it can be returned.
+#[derive(Clone)]
 struct Ore {
     held: [i64; 8],
     /// per D: what it took from each unit
@@ -399,12 +401,74 @@ pub fn path(ctx: &Ctx, h: usize, seed: u64, drama: bool) -> Vec<State> {
     v
 }
 
-pub fn sim(mut p: Params, rest: &[String]) -> String {
+/// One frame's worth of a run: the state, the ore, and how much of the log it shows.
+#[derive(Clone)]
+struct Snap {
+    s: State,
+    ore: Ore,
+    rnd: usize,
+    tally: String,
+    log_len: usize,
+}
+
+/// A whole run, computed before anything is drawn.
+struct Play {
+    snaps: Vec<Snap>,
+    log: Vec<String>,
+    end: Outcome,
+}
+
+fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick) -> Play {
+    let mut rng = Rng(seed | 1);
+    let starts = crate::engine::initial_states(ctx);
+    let mut s = starts[rng.below(starts.len())];
+    let mut ore = Ore { held: [0; 8], loot: [[0; 8]; 2], slip: [[0; 8]; 8] };
+    let mut log: Vec<String> = vec![format!("{DIM}the crews land; the rock holds ore for {h} shifts{OFF}")];
+    let mut snaps = vec![Snap { s, ore: ore.clone(), rnd: 0, tally: tally(ctx, &s, &ore, 0, yield_at(0, h)), log_len: log.len() }];
+    for rnd in 0..h {
+        let opts = round_moves(ctx, &s, rnd);
+        let pick = &opts[choose(&mut rng, pick, &s, &opts)];
+        let y = yield_at(rnd, h);
+        let before = s;
+        let (mined, back) = ore.shift(ctx, &before, pick, y);
+        for e in events(ctx, &before, pick).into_iter().chain(back) {
+            log.push(format!("shift {}: {e}", rnd + 1));
+        }
+        s = pick.4;
+        snaps.push(Snap { s, ore: ore.clone(), rnd: rnd + 1, tally: tally(ctx, &s, &ore, mined, y), log_len: log.len() });
+    }
+    // the final settling: enforcement goes on until nothing changes
+    let fin = settle(ctx, &s);
+    let mut tail = Vec::new();
+    let gone = s.alive & !fin.alive;
+    if gone != 0 {
+        tail.push(format!("{BOLD}the others dismantle {}{OFF}", names(ctx, gone)));
+    }
+    let stopped = fin.disabled & !s.disabled & fin.alive;
+    if stopped != 0 {
+        tail.push(format!("stopped by the others: {}", names(ctx, stopped)));
+    }
+    tail.extend(ore.returns(ctx, &fin));
+    if !tail.is_empty() {
+        for e in tail {
+            log.push(format!("after the last shift: {e}"));
+        }
+        snaps.push(Snap { s: fin, ore: ore.clone(), rnd: h, tally: tally(ctx, &fin, &ore, 0, 0), log_len: log.len() });
+    }
+    Play { snaps, log, end: conclusion(ctx, &fin) }
+}
+
+/// What a run of the sim is: the world, the shifts and how options are picked.
+struct Setup {
+    p: Params,
+    h: usize,
+    pick: Pick,
+}
+
+fn setup(mut p: Params, rest: &[String], given: &[String]) -> Setup {
     let opt = |k: &str| rest.iter().position(|a| a == k).map(|i| rest[i + 1].clone());
-    let flag = |k: &str| rest.iter().any(|a| a == k);
-    let given: Vec<String> = std::env::args().collect();
     let set = |k: &str| given.iter().any(|a| a == k);
-    let showcase = flag("--showcase");
+    let showcase = rest.iter().any(|a| a == "--showcase");
     if showcase {
         // a larger crew over more shifts, with radiation faults and threats to answer
         if !set("--nf") {
@@ -423,8 +487,6 @@ pub fn sim(mut p: Params, rest: &[String]) -> String {
         p.classes -= 1;
     }
     let h: usize = opt("--h").map_or(if showcase { 8 } else { 3 }, |v| v.parse().unwrap());
-    let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
-    let speed: u64 = opt("--speed").map_or(1500, |v| v.parse().unwrap());
     let pick = match opt("--pick").as_deref() {
         Some("options") => Pick::Options,
         Some("drama") => Pick::Drama,
@@ -433,57 +495,50 @@ pub fn sim(mut p: Params, rest: &[String]) -> String {
         None => Pick::Outcomes,
         Some(x) => panic!("--pick options|outcomes|drama, not {x}"),
     };
+    Setup { p, h, pick }
+}
+
+/// The command line again, without the options in `drop` (each with its value if `valued`).
+fn again(drop: &[(&str, bool)]) -> String {
+    let args: Vec<String> = std::env::args().skip(2).collect();
+    let mut out = vec![];
+    let mut i = 0;
+    while i < args.len() {
+        if let Some(&(_, valued)) = drop.iter().find(|(k, _)| *k == args[i]) {
+            i += 1 + valued as usize;
+            continue;
+        }
+        out.push(args[i].clone());
+        i += 1;
+    }
+    out.join(" ")
+}
+
+pub fn sim(p: Params, rest: &[String]) -> String {
+    let opt = |k: &str| rest.iter().position(|a| a == k).map(|i| rest[i + 1].clone());
+    let flag = |k: &str| rest.iter().any(|a| a == k);
+    let given: Vec<String> = std::env::args().collect();
+    let Setup { p, h, pick } = setup(p, rest, &given);
     let plain = flag("--plain");
     let ctx = Ctx::new(p);
-    let mut rng = Rng(seed | 1);
+    if let Some(want) = opt("--hunt") {
+        return hunt(&ctx, h, pick, &want, opt("--seed").map_or(1, |v| v.parse().unwrap()), opt("--tries").map_or(500, |v| v.parse().unwrap()), opt("--max").map_or(10, |v| v.parse().unwrap()));
+    }
+    let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
+    let speed: u64 = opt("--speed").map_or(1500, |v| v.parse().unwrap());
     let header = format!("seed {seed}  {} miners, {} rogue{}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
-    let starts = crate::engine::initial_states(&ctx);
-    let mut s = starts[rng.below(starts.len())];
-    let mut ore = Ore { held: [0; 8], loot: [[0; 8]; 2], slip: [[0; 8]; 8] };
-    let mut log: Vec<String> = vec![format!("{DIM}the crews land; the rock holds ore for {h} shifts{OFF}")];
-    let show = |s: &State, ore: &Ore, rnd: usize, tl: &str, log: &[String]| {
-        let f = frame(&ctx, s, ore, rnd, h, &header, tl, log);
+    let run1 = play(&ctx, h, seed, pick);
+    for sn in &run1.snaps {
+        let f = frame(&ctx, &sn.s, &sn.ore, sn.rnd, h, &header, &sn.tally, &run1.log[..sn.log_len]);
         if plain {
             println!("{}", strip(&f));
         } else {
             print!("\x1b[2J\x1b[H{f}");
             std::thread::sleep(std::time::Duration::from_millis(speed));
         }
-    };
-    show(&s, &ore, 0, &tally(&ctx, &s, &ore, 0, yield_at(0, h)), &log);
-    for rnd in 0..h {
-        let opts = round_moves(&ctx, &s, rnd);
-        let pick = &opts[choose(&mut rng, pick, &s, &opts)];
-        let y = yield_at(rnd, h);
-        let before = s;
-        let (mined, back) = ore.shift(&ctx, &before, pick, y);
-        for e in events(&ctx, &before, pick).into_iter().chain(back) {
-            log.push(format!("shift {}: {e}", rnd + 1));
-        }
-        s = pick.4;
-        show(&s, &ore, rnd + 1, &tally(&ctx, &s, &ore, mined, y), &log);
     }
-    // the final settling: enforcement goes on until nothing changes
-    let fin = settle(&ctx, &s);
-    let mut tail = Vec::new();
-    let gone = s.alive & !fin.alive;
-    if gone != 0 {
-        tail.push(format!("{BOLD}the others dismantle {}{OFF}", names(&ctx, gone)));
-    }
-    let stopped = fin.disabled & !s.disabled & fin.alive;
-    if stopped != 0 {
-        tail.push(format!("stopped by the others: {}", names(&ctx, stopped)));
-    }
-    tail.extend(ore.returns(&ctx, &fin));
-    if !tail.is_empty() {
-        for e in tail {
-            log.push(format!("after the last shift: {e}"));
-        }
-        show(&fin, &ore, h, &tally(&ctx, &fin, &ore, 0, 0), &log);
-    }
-    let end = conclusion(&ctx, &fin);
     let mut out = String::new();
-    writeln!(out, "  rock exhausted. {}", verdict(&end)).unwrap();
+    writeln!(out, "  rock exhausted. {}", verdict(&run1.end)).unwrap();
     let small = nu(&ctx) <= 4 && h <= 3;
     if flag("--count") || (small && !flag("--no-count")) {
         let (counts, _) = run(&ctx, h);
@@ -493,23 +548,40 @@ pub fn sim(mut p: Params, rest: &[String]) -> String {
     } else if !flag("--no-count") {
         writeln!(out, "  {DIM}every frame is a state the engine allows; this world is too large to count every run here{OFF}").unwrap();
     }
-    let args: Vec<String> = std::env::args().skip(2).collect();
-    let mut again = vec![];
-    let mut i = 0;
-    while i < args.len() {
-        if args[i] == "--seed" {
-            i += 2;
-            continue;
-        }
-        again.push(args[i].clone());
-        i += 1;
-    }
-    writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}  (corporations and ore are the display's; the engine models neither){OFF}", again.join(" ")).unwrap();
+    writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}  (corporations and ore are the display's; the engine models neither){OFF}", again(&[("--seed", true)])).unwrap();
     if plain {
         strip(&out)
     } else {
         out
     }
+}
+
+/// Seeds whose run mentions `want` (in its log or verdict, case ignored): for picking clips.
+fn hunt(ctx: &Ctx, h: usize, pick: Pick, want: &str, from: u64, tries: u64, max: usize) -> String {
+    let want = want.to_lowercase();
+    let mut out = format!("seeds {from}..{} whose run mentions \"{want}\":\n", from + tries - 1);
+    let mut found = 0;
+    for seed in from..from + tries {
+        if (seed - from) % 50 == 0 {
+            eprint!("\r  tried {} of {tries} seeds, {found} found ", seed - from);
+        }
+        let r = play(ctx, h, seed, pick);
+        let v = strip(&verdict(&r.end));
+        let text = strip(&r.log.join("\n")).to_lowercase() + "\n" + &v.to_lowercase();
+        if text.contains(&want) {
+            writeln!(out, "  seed {seed}: {v}").unwrap();
+            found += 1;
+            if found == max {
+                break;
+            }
+        }
+    }
+    eprintln!();
+    if found == 0 {
+        out += "  none\n";
+    }
+    writeln!(out, "replay one with: ae sim --seed N {}", again(&[("--hunt", true), ("--tries", true), ("--max", true), ("--seed", true)])).unwrap();
+    out
 }
 
 fn pct(n: u128, total: u128) -> String {

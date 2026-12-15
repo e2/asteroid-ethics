@@ -52,6 +52,7 @@ cargo build --release
 ./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
 ./target/release/ae sim --seed 7 --preempt first     # the same world where robots strike first: every run fails
 ./target/release/ae sim --showcase                   # 4 miners, radiation faults, threats, 8 shifts, the eventful turns favoured
+./target/release/ae sim --showcase --hunt dismantle  # seeds whose run mentions the text (log or verdict), for picking clips
 cargo test --release                                # justice properties (src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)
 AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
@@ -75,7 +76,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `engine` | one round: `enforce_options`, `f_options`, `d_choices`, the stages `answer` → `propose` → `strike_d` → `f_strikes` → `slip` → `aftermath`, and `step` |
 | `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
 | `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
-| `sim` | `ae sim`: one random run through `round_moves`, drawn in the terminal with plain-word events and verdict, an ore ledger kept by the display, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--plain`, `--count`, `--no-count`) |
+| `sim` | `ae sim`: one random run through `round_moves`, drawn in the terminal with plain-word events and verdict, an ore ledger kept by the display, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--plain`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds) |
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |
