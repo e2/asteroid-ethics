@@ -204,7 +204,7 @@ fn remove_unit(ctx: &Ctx, s: &mut State, x: Unit) {
 
 /// How a D's debt for a taking is settled at the start of a round.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Debt {
+pub(crate) enum Debt {
     /// the pledge pays what it can, D pays the rest
     Pay,
     /// D does not pay; the members take what is owed from D's own property
@@ -217,12 +217,12 @@ enum Debt {
     Forgive,
 }
 
-fn debt_due(ctx: &Ctx, st: &State, i: usize) -> bool {
+pub(crate) fn debt_due(ctx: &Ctx, st: &State, i: usize) -> bool {
     let d = bit(ctx.d_unit(i));
     st.owed[i] != 0 && st.alive & d != 0 && st.revealed & d == 0
 }
 
-fn settle_debt(ctx: &Ctx, st: &State, i: usize, how: Debt) -> State {
+pub(crate) fn settle_debt(ctx: &Ctx, st: &State, i: usize, how: Debt) -> State {
     if !debt_due(ctx, st, i) {
         return *st;
     }
