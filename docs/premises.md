@@ -176,6 +176,9 @@ paper cites its own items as §3.n and ledger results as #n.
 - **Splits by kind of use** (D3): a norm gives each resource one verdict per history, so a right split by
   use (one robot may read a book, another may burn it) can't be stated. Splits by time and situation can
   (Ashbach, AS1).
+- **Shared organs** (F1, F4): conjoined twins who use one heart at once, as in Wollen's case (WO1–WO4),
+  break the assumptions that each robot argues with its own body and that a resource has one holder at a
+  time. No result covers them; a tie rule would be a convention.
 - **Adequacy:** whether robot dialogue as modelled is argumentation; the model shows only that results
   don't depend on the details a critic targets.
 - **Which reading of the exemption's duration** (R7 or R7′) is the concept of arguing: the test passes both.

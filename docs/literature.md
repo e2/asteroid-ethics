@@ -546,7 +546,7 @@ of universalisation against temporal and scope critiques; Stayton (ST) is the re
 
 ## Armoutidis, "Preargumentation Ethics and the Issue of Abortion" (2024)
 
-*Journal of Libertarian Studies* 28(1), doi:10.35297/001c.117156. Read in full (the journal's HTML). Rights
+*Journal of Libertarian Studies* 28(1), doi:10.35297/001c.117156. Read in full (the journal's HTML; the PDF is saved locally). Rights
 come from the potential to argue: whoever argues values its preconditions, among them not having been
 killed before it could argue. Rows are AR1–AR4.
 
@@ -557,21 +557,50 @@ killed before it could argue. Rows are AR1–AR4.
 | AR3 | Justifiability is judged at or before the act, never retroactively, so a precondition reached by aggression (conception by rape) isn't thereby approved | B | **agreed**: a verdict is about the point of the act (R7); later dialogues don't make an earlier act permitted |
 | AR4 | Evictionism fails: a zygote isn't an actor, so it can't trespass | B | **outside**: the model has no body within a body; under custody, restraint is permitted and harm forbidden, which is where evictionism and its critics disagree |
 
+## Block, "Rejoinder to Murphy and Callahan on Hoppe's Argumentation Ethics" (2011)
+
+*Journal of Libertarian Studies* 22: 631–39. Read in full. A defence point by point against Murphy and
+Callahan (MC1–MC9). Rows are BL1–BL6.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| BL1 | Cutting off a foot during a debate assaults the brain too, through pain, so the parts arguing doesn't need are covered | 633 | A | **answered without the brain**: taking a part out uses the body, which self-ownership forbids (#27, MC1) |
+| BL2 | A rich man who won't feed a weak debating partner says and does nothing, so he contradicts nothing (Long's reductio of positive rights) | 633 fn. 4 | B | **agreed, and exact**: reading withholding as prevention fails the test, unless need yields to possession (#26, `omission_dilemma`) |
+| BL3 | The ejected cinema patron's complaint misses: the ushers argue nothing, so no contradiction arises | 634 | B | **as MC3**: what binds is the earlier dialogue (R1), and ejecting him is the possessor's defence of its room (#5, #15) |
+| BL4 | Rights apply only to arguers. One who has ever argued is estopped from aggression; a mute who never argued may commit any mayhem and is beyond Hoppe's reach | 635–36 | A | **the model protects the mute's victims anyway**: a rule permitting the aggression is refuted by the victim's counted dialogue (#1), and defence needs no estoppel of the aggressor, only the exemption while it acts (R7, #36). The mute's own protection is #11 |
+| BL5 | Tenancy suffices: a legitimate user who denounces property undermines what lets it speak; under God, bodies are owned on loan | 636–37 | A | **room held is possessed until let go** (#3, MC9); an owner outside every dialogue gets nothing (`authority`, #2; MC8) |
+| BL6 | A rightly convicted criminal is a legitimately owned slave, who may argue only with the jailor's permission | 637–38 | B | **refuted**: a body is never let go (R5, #8), punishment is refuted (#24), and what a debtor owes is goods under liability (#35), not its body |
+
+What it adds: BL2 agrees with the model's exact result on positive rights. BL4 is where the model differs:
+it doesn't need the aggressor ever to have argued, because the victim's dialogue does the work.
+
+## Wollen, "Libertarianism and Conjoined Twins" (2022)
+
+*Philosophia* 50: 2183–92, doi:10.1007/s11406-022-00512-0. Read in full (10 pp.; the rows cite sections).
+Two perfectly symmetric twins, made at once, share one heart from the first moment; one wants to stop it,
+the other doesn't. Rows are WO1–WO4.
+
+| | Claim | § | Kind | Where it stands |
+|---|---|---|---|---|
+| WO1 | Absolute self-ownership can't rule for either twin without violating the other's right | 2 | A | **outside F1 and F4**: the model's robots each argue with their own body, and a resource has one holder at a time. A heart both use at once breaks both assumptions, so no result here covers it. **Limit** (premises.md §4) |
+| WO2 | First use (Block: the older twin) doesn't decide, since they began at the same moment | 3 | A | **agreed**: answerability orders dialogues by start, and two begun together can't both be guaranteed one unit. Where the model meets dialogues begun together over one unit (#26), no rule guarantees both, and the result depends on whatever settles the tie. By analogy, not by a run |
+| WO3 | Denying the twins rights over shared parts is consistent but implausible; ruling by coin flip concedes that rights conflict | 4 | C | **a tie rule would be a convention**, like the others the test leaves to the parties; the model's verdicts are one per resource and history (D3), so it never states two conflicting rights, but it can't say which tie rule is right |
+| WO4 | Theism: the heart is God's, and courts rule as God would want | 5 | C | **refuted as a norm**: an owner outside every dialogue gets nothing (`authority`, #2; MC8) |
+
+What it adds: an honest limit. The model assumes one holder at a time (F4), and a shared organ used by two
+wills at once is exactly what that excludes.
+
 ## Not yet read
 
 Next to read and encode:
 - Friedman, Yeager, Steele, Rasmussen and Rothbard in *Liberty* (November 1988), with Hoppe's replies;
 - Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
-- Block's rejoinder to Murphy and Callahan (*Journal of Libertarian Studies* 22, 2011): its host serves a
-  browser check, so it wasn't downloaded;
 - Kinsella, "Punishment and Proportionality: the Estoppel Approach" (*Journal of Libertarian Studies* 12(1),
   1996): the same argument as KP1–KP14, expanded; its host refused the download;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
-- Wollen, "Libertarianism and Conjoined Twins" (*Philosophia* 50, 2022): an edge case for one holder at a
-  time (F4); its hosts serve a browser check;
-- Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): rendered by script, not read; Armoutidis
-  (AR1–AR4) makes the same argument in print.
+- Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): no longer available; Armoutidis (AR1–AR4)
+  makes the same argument in print.
 
 Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32, 2022), read in full: the
 Limited General Barrier (Theorem 2, p. 614); normative as S-shift-breakable (p. 625); the Limited

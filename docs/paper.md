@@ -397,6 +397,8 @@ and covers participants rather than persons; both gaps are closed by R1's counte
 premise. Brennan (2013) objects that proposing presupposes only liberties; a norm of liberties alone leaves
 each body to anyone and fails the test (ledger #2). Young's (2015) controlling shares, overridable by a
 coalition, give a body to others where the coalition acts, and are refuted for any shares (ledger #1).
+Wollen's (2022) conjoined twins, who share one heart from the same moment, are outside the model: they
+break its assumption of one holder at a time (F4), which is a limit, not a refutation.
 
 ## 9. What is not shown
 
@@ -412,7 +414,7 @@ coalition, give a body to others where the coalition acts, and are refuted for a
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in; the
   theorem is that the counted dialogues track it and the rivals track other functions or none. A norm
   gives each resource one verdict per history, so a right split by kind of use can't be stated (Ashbach's
-  bundles).
+  bundles). One holder at a time is assumed, so an organ two wills use at once (Wollen's twins) is outside.
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
   robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets,
   forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
@@ -474,6 +476,9 @@ switches.
   Libertarians*, 12 December.
 - Young, A. T. (2015). "Argumentation Ethics and the Question of Self-Ownership." *Journal of Private
   Enterprise* 30(3): 79–88; van Dun, F. (2015). "Reply to Andrew Young." Ibid., 89–102.
+- Block, W. (2011). "Rejoinder to Murphy and Callahan on Hoppe's Argumentation Ethics." *Journal of
+  Libertarian Studies* 22: 631–39.
+- Wollen, A. (2022). "Libertarianism and Conjoined Twins." *Philosophia* 50: 2183–92.
 - Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
   PhilArchive, STAUAI-2. (read)
 - Ashbach, J. (2021). "Limited Self-Ownership: The Failure of Argumentation Ethics." *Journal of
