@@ -84,7 +84,10 @@ Within a conflict, three ways of settling it are available:
 These are not equally open to justification. Coercion, as a *permission*, is the subject of section 3.
 Stalemate divides in two. A standing threat is a prepared strike, and so an aggression (section 6.3).
 Passive defence that threatens no one, such as a wall around what one holds, uses only one's own means and
-is not a threat. Argumentation is the only way of settling a conflict that takes from neither side
+is not a threat. A counter-threat answers a threat while the threat stands. Kept up after the threat is
+withdrawn, it becomes an aggression, unless an aggressor's exemption is read as lasting beyond its act. So
+a mutual armed peace that never stands down is coercion on one reading and permitted on the other (AE-M
+#39). Argumentation is the only way of settling a conflict that takes from neither side
 anything its dialogue presupposes.
 
 ---
@@ -251,8 +254,8 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   or estoppel is consistent), and who may punish after the act (the victim only, or anyone): both readings
   of each pass the test. The necessity claimed here covers excluding unprovoked force and bounding the
   response, not these.
-* **Passive defence and stalemate.** Walls and other defences that threaten no one are not modelled, and
-  neither is the ongoing cost of deterrence.
+* **The cost of stalemate.** Which acts of deterrence are aggressions is settled (section 2), but the
+  ongoing cost of an armed peace is not modelled.
 * **Fault.** Honest mistakes are repaid and never punished. Negligence, and harm beyond the good itself,
   wait on a model of goods that cost their holder.
 

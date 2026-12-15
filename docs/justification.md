@@ -516,6 +516,16 @@ that refuses is disabled for the round (kernel.md §5.3). Without the duress rea
 violates nothing, and nothing may answer it before the strike. So whether threats may be answered at all
 is the duress reading's consequence, not a separate premise.
 
+**Deterrence** (`ae justify force`, deterrence). A wall, a defence of one's own means that threatens no one,
+is no act against anyone. A rule treating it as a threat permits force against a robot that did nothing,
+and is refuted. A counter-threat answers a threat while the threat stands (`[-t tt]`: only B aggresses).
+Kept up after the threat is withdrawn (`[-t t- t-]`), it is A's aggression in round 3 under R7, and
+permitted under R7′. Mutual standing threats (`[tt tt tt]`) are both aggressions in round 1 and both answers
+in round 2. Under R7 they are both aggressions again in round 3, since in round 2 neither aggressed. So an
+armed peace that never stands down is just only under the lasting exemption, and whether it may last is
+the duration convention. The costly stalemate is not a third way beside coercion and argument: under R7
+it is coercion until both stand down.
+
 For drones, two
 internal premises, since every autonomous robot was once a drone:
 - *possible*: a standard under which no robot could be made autonomous can't be proposed by any robot made autonomous under it,

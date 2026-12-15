@@ -185,7 +185,7 @@ corroboration and rests on the test; rows refer to the revised draft.
 | B6 | Pre-emption against one who merely could strike fails the self-application test, whatever its consequences | B | **answered**: `capability_refuted`, `ae justify force` (threats, after `[--]`) |
 | B7 | Uncertainty is answered by proof: a threat is a prepared strike, met by a counter-threat or a demand to stand down | A | **answered** (#6, `threat_answer`; kernel W7, E1) |
 | B8 | The arguments from agency and escalation corroborate but can't carry the result | (method) | **agreed**: in the engine a strike-first society fails in every scenario (kernel.md §9.3), but the verdict rests on the test |
-| B9 | Passive defence (walls) and the cost of deterrence | C | **open**: not modelled |
+| B9 | Passive defence (walls) and the cost of deterrence | C | **answered in part**: a wall is never an aggression; a standing counter-threat outlasting the threat, and an armed peace, are just only under R7′ (#39). The cost of deterrence is not modelled |
 | B10 | Necessity is claimed for excluding unprovoked force and bounding the response, not for the exemption's duration or who punishes | (method) | **agreed**: both are conventions (R7/R7″/R7′, C10) |
 
 ## Not yet read

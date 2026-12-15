@@ -158,10 +158,8 @@ Done:
    in an abstract one-round form).
 4. **An asteroid sandbox:** a visual, playable society of robots under the kernel, where people can try
    scenarios and submit the edge cases they find as golden files.
-5. **Passive defence and deterrence** (Baginski 2026, B9): a wall that threatens no one uses only its
-   owner's means, and a standing threat is a prepared strike. Model a defence that raises the cost of a
-   taking without threatening, and the ongoing cost of mutual deterrence, and test whether a standing
-   counter-threat may outlast the threat it answers.
+5. **Deterrence, its cost** (Baginski 2026, B9): which acts of deterrence are aggressions is settled (#39);
+   what an armed peace costs, and whether that cost selects R7 over R7′, is not modelled.
 6. **Authority's roles** (kernel.md §11): read Locke, Kant and Nozick on the state and encode each argument
    as a rule. First, Nozick's agency, which forbids enforcement by procedures less reliable than its own:
    under each W3 coverage variant, does the prohibition pass the test, or is it an aggression against

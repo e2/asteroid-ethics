@@ -237,6 +237,7 @@ pub fn report(rounds: usize) -> String {
     out += &window(rounds);
     out += "\n";
     out += &threats(rounds.min(3));
+    out += &deterrence();
     out += "\n";
     out += &estoppel(rounds);
     out
@@ -545,6 +546,53 @@ fn trace4(waive: [u8; 4], h: &[Round]) -> Vec<([u8; 2], [u8; 2])> {
         out.push((k, next));
         permitted = next;
     }
+    out
+}
+
+/// `trace4` under the lasting exemption (R7′): once a robot has aggressed, force up to that degree stays
+/// permitted against it at any later time.
+fn trace4_lasting(waive: [u8; 4], h: &[Round]) -> Vec<([u8; 2], [u8; 2])> {
+    let mut permitted = [0u8; 2];
+    let mut out = vec![];
+    for act in h {
+        let k = [0, 1].map(|x| if act[x] > permitted[1 - x] { act[x] } else { 0 });
+        let next = [0, 1].map(|x| permitted[x].max(waive[k[x] as usize]));
+        out.push((k, next));
+        permitted = next;
+    }
+    out
+}
+
+/// Passive defence and deterrence (proportionate defence, four degrees): which acts are aggressions, round
+/// by round, while it acts (R7) and under the lasting exemption (R7′).
+pub fn deterrence() -> String {
+    let prop = [0, 1, 2, 3];
+    let mut out = String::from("deterrence: passive defence and standing threats (proportionate defence, four degrees)\n");
+    let wall: Vec<Round> = vec![[0, 0]];
+    let (_, m) = *trace4(prop, &wall).last().unwrap();
+    writeln!(out, "  a wall (a defence of one's own means that threatens no one) is no act against anyone: a rule treating it\n  as a threat permits {} against a robot that did nothing: refuted after {}: at most {} survives", DEGREES4[2], show4(&wall), DEGREES4[m[0] as usize]).unwrap();
+    let cases: [(&str, Vec<Round>); 3] = [
+        ("a counter-threat while the threat stands", vec![[0, 2], [2, 2]]),
+        ("a counter-threat kept up after the threat is withdrawn", vec![[0, 2], [2, 0], [2, 0]]),
+        ("mutual standing threats", vec![[2, 2], [2, 2], [2, 2]]),
+    ];
+    for (name, h) in &cases {
+        let mut line = format!("  {name} {}:", show4(h));
+        for (rname, t) in [("while it acts (R7)", trace4(prop, h)), ("lasting (R7')", trace4_lasting(prop, h))] {
+            let aggr: Vec<String> = t
+                .iter()
+                .enumerate()
+                .flat_map(|(i, (k, _))| (0..2).filter(move |&x| k[x] > 0).map(move |x| format!("{} in round {}", ['A', 'B'][x], i + 1)))
+                .collect();
+            line += &format!("\n      {rname:<20} aggressions: {}", if aggr.is_empty() { "none".to_string() } else { aggr.join(", ") });
+        }
+        out += &line;
+        out += "\n";
+    }
+    out += "  a wall is never an aggression. A counter-threat answers a threat while it stands. Kept up after the threat\n";
+    out += "  ends, it is an aggression under R7 and permitted under R7'. Mutual standing threats are both aggressions,\n";
+    out += "  then both answers, then both aggressions again under R7: deterrence that doesn't stand down is just only under\n";
+    out += "  the lasting exemption. So whether an armed peace may last is the duration convention (R7 or R7')\n";
     out
 }
 

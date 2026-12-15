@@ -50,6 +50,22 @@ threats: under duress a threat (a prepared strike) is force, between restraint a
   (Lean: threat_answer). The engine stays within it: an armed D is asked to stand down, and one that refuses is
   disabled for the round. Without the duress reading a threat is speech: it violates nothing, and nothing may
   answer it before the strike
+deterrence: passive defence and standing threats (proportionate defence, four degrees)
+  a wall (a defence of one's own means that threatens no one) is no act against anyone: a rule treating it
+  as a threat permits a threat against a robot that did nothing: refuted after [--]: at most nothing survives
+  a counter-threat while the threat stands [-t tt]:
+      while it acts (R7)   aggressions: B in round 1, B in round 2
+      lasting (R7')        aggressions: B in round 1, B in round 2
+  a counter-threat kept up after the threat is withdrawn [-t t- t-]:
+      while it acts (R7)   aggressions: B in round 1, A in round 3
+      lasting (R7')        aggressions: B in round 1
+  mutual standing threats [tt tt tt]:
+      while it acts (R7)   aggressions: A in round 1, B in round 1, A in round 3, B in round 3
+      lasting (R7')        aggressions: A in round 1, B in round 1
+  a wall is never an aggression. A counter-threat answers a threat while it stands. Kept up after the threat
+  ends, it is an aggression under R7 and permitted under R7'. Mutual standing threats are both aggressions,
+  then both answers, then both aggressions again under R7: deterrence that doesn't stand down is just only under
+  the lasting exemption. So whether an armed peace may last is the duration convention (R7 or R7')
 
 estoppel: does an aggressor's exemption outlast its act? 3 rounds, two autonomous robots
   exemption while it acts:
