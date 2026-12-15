@@ -496,6 +496,22 @@ innocence or not. With everything observable, every rule of proof works. With le
 share of D's strategies (1.2–59%): trusting testimony causes cascades, own sight lets aggressors go free. So
 W3 is needed, and own sight with the burden of proof is the rule that never harms an innocent unit.
 
+**Revision** (`ae variation revision`, issue 006). A finding is revised when its support fails. Testimony
+from a unit itself stopped on a finding no longer counts, and a unit stopped on a finding its stopper can no
+longer prove is restored. The stop then counts as an honest mistake, not an aggression (E5). Measured with 2
+functional units, one D and 3 rounds:
+- Revision doesn't prevent cascades: an innocent is still stopped, under trust, in 3.00% (violence
+  observed) and 11.69% (private) of D's strategies.
+- It undoes almost all of them. An innocent is still stopped at the end in 0.17% and 0.60%, instead of
+  3.00% and 11.69%.
+- It changes nothing about which Ds go free (2.34% and 10.87%), because it restores innocents and convicts
+  no one.
+
+So revision repairs the harm that trusting testimony does to innocents, but not the aggressors that go free
+when acts are private. Only coverage (W3, #42) reduces that. With two colluding Ds, where two false
+testimonies defeat "two testimonies", the search doesn't fit in 12 GB even at 2 rounds, so the case
+revision would matter most for is not measured.
+
 ### 9.7 Defence as a service (`ae variation defence`)
 
 If nobody is obliged to defend, members free-ride. Per attack, with defending costing 1 and being struck

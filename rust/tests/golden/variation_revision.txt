@@ -1,0 +1,15 @@
+revision: 2 functional units + D, h=3; share of D's strategies (each innocent stop is a cascade)
+  observe  proof  burden   |  cascade     still  D free |  cascade     still  D free
+                           |      without revision      |       with revision       
+  all      trust  presume  |    0.00%     0.00%   0.00% |    0.00%     0.00%   0.00%
+  all      trust  burden   |    0.00%     0.00%   0.00% |    0.00%     0.00%   0.00%
+  all      two    presume  |    0.00%     0.00%   0.00% |    0.00%     0.00%   0.00%
+  all      two    burden   |    0.00%     0.00%   0.00% |    0.00%     0.00%   0.00%
+  violent  trust  presume  |    3.00%     3.00%   2.34% |    3.00%     0.17%   2.34%
+  violent  trust  burden   |    3.00%     3.00%   2.34% |    3.00%     0.17%   2.34%
+  violent  two    presume  |    0.00%     0.00%   2.25% |    0.00%     0.00%   2.25%
+  violent  two    burden   |    0.00%     0.00%   1.16% |    0.00%     0.00%   1.16%
+  private  trust  presume  |   11.69%    11.69%  10.87% |   11.69%     0.60%  10.87%
+  private  trust  burden   |   11.69%    11.69%  10.87% |   11.69%     0.60%  10.87%
+  private  two    presume  |    0.00%     0.00%  14.84% |    0.00%     0.00%  14.84%
+  private  two    burden   |    0.00%     0.00%   9.27% |    0.00%     0.00%   9.27%

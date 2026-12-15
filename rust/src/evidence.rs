@@ -67,6 +67,9 @@ pub struct St {
     pub seen: Vec<u32>,
     pub claims: Vec<u32>,
     pub flags: u8,
+    /// stops whose finding was later revised (`World::revise`): the unit stopped is restored, and the stop
+    /// is an honest mistake, no aggression
+    pub revised: Vec<u32>,
 }
 
 fn add_all(v: &mut Vec<u32>, items: impl IntoIterator<Item = u32>) {
@@ -84,6 +87,9 @@ pub struct World {
     pub observe: Observe,
     pub proof: Proof,
     pub burden: Burden,
+    /// a finding is revised when its support fails: testimony of a unit itself stopped on a finding no longer
+    /// counts, and a unit stopped on a finding its stopper can no longer prove is restored
+    pub revise: bool,
     ids: RwLock<(FxHashMap<Ev, u32>, Vec<Ev>)>,
 }
 
@@ -101,6 +107,7 @@ impl World {
             observe,
             proof,
             burden,
+            revise: false,
             ids: RwLock::new((FxHashMap::default(), Vec::new())),
         }
     }
@@ -143,7 +150,8 @@ impl World {
     }
 
     /// Does u have proof that ev happened? What it saw beats any testimony.
-    fn proves(&self, u: u8, ev: u32, seen: &[u32], claims: &[u32]) -> bool {
+    /// `proves`, not counting the testimony of the units in `ex`.
+    fn proves_x(&self, u: u8, ev: u32, seen: &[u32], claims: &[u32], ex: u8) -> bool {
         if Self::saw(seen, ev, u) && self.proof != Proof::Arbiter {
             return true;
         }
@@ -155,7 +163,7 @@ impl World {
             Proof::Arbiter => {
                 let lo = claims.partition_point(|&c| c < ev * 8);
                 let hi = claims.partition_point(|&c| c < ev * 8 + 8);
-                return claims[lo..hi].len() >= 2;
+                return claims[lo..hi].iter().filter(|&&c| ex & (1 << (c & 7)) == 0).count() >= 2;
             }
             Proof::Witness => {
                 let lo = seen.partition_point(|&c| c < ev * 8);
@@ -167,24 +175,75 @@ impl World {
         }
         let lo = claims.partition_point(|&c| c < ev * 8);
         let hi = claims.partition_point(|&c| c < ev * 8 + 8);
-        claims[lo..hi].iter().filter(|&&c| (c & 7) as u8 != u).count() >= need
+        claims[lo..hi].iter().filter(|&&c| (c & 7) as u8 != u && ex & (1 << (c & 7)) == 0).count() >= need
     }
 
-    fn is_aggression(&self, u: u8, ev: u32, seen: &[u32], claims: &[u32]) -> bool {
+    fn is_aggression(&self, u: u8, ev: u32, seen: &[u32], claims: &[u32], revised: &[u32], ex: u8) -> bool {
         let e = self.ev(ev);
         if e.act != Act::Stop {
             return true;
         }
+        if revised.binary_search(&ev).is_ok() {
+            return false; // force on a finding later revised: an honest mistake (E5)
+        }
         if self.burden == Burden::Burden {
-            return !(self.ev(e.reason).actor == e.target && self.proves(u, e.reason, seen, claims));
+            return !(self.ev(e.reason).actor == e.target && self.proves_x(u, e.reason, seen, claims, ex));
         }
         self.refuted(u, e.reason, seen)
+    }
+
+    /// The findings in force: (stop id, stopper, target) for each stop by a functional unit, not revised,
+    /// whose target is still stopped (inactive, alive). A D's stop is an aggression, not a finding.
+    fn stops_in_force(&self, st: &St, events: &[u32]) -> Vec<(u32, u8, u8)> {
+        events
+            .iter()
+            .filter_map(|&id| {
+                let e = self.ev(id);
+                let held = e.act == Act::Stop && e.actor < self.nf && st.active & (1 << e.target) == 0 && st.dead & (1 << e.target) == 0;
+                (held && st.revised.binary_search(&id).is_err()).then_some((id, e.actor, e.target))
+            })
+            .collect()
+    }
+
+    /// Functional units still stopped at the end on a finding that was never revised.
+    pub fn innocents_stopped(&self, st: &St) -> u8 {
+        let mut events: Vec<u32> = st.seen.iter().map(|c| c / 8).collect();
+        events.dedup();
+        self.stops_in_force(st, &events).iter().filter(|(_, _, t)| *t < self.nf).fold(0, |m, (_, _, t)| m | (1 << t))
     }
 
     pub fn enforce(&self, st: &St) -> St {
         let mut events: Vec<u32> = st.seen.iter().chain(st.claims.iter()).map(|c| c / 8).collect();
         events.sort_unstable();
         events.dedup();
+        let mut ex = 0u8;
+        let revised_st;
+        let st = if self.revise {
+            // revision: a stopped unit's testimony doesn't count; a stop whose stopper can no longer prove its
+            // reason is undone (repeated until nothing changes)
+            let mut s = st.clone();
+            loop {
+                let held = self.stops_in_force(&s, &events);
+                ex = held.iter().fold(0, |m, (_, _, t)| m | (1 << t));
+                let undo: Vec<(u32, u8)> = held
+                    .iter()
+                    .filter(|(id, by, _)| s.active & (1 << by) != 0 && !self.proves_x(*by, self.ev(*id).reason, &s.seen, &s.claims, ex))
+                    .map(|(id, _, t)| (*id, *t))
+                    .collect();
+                if undo.is_empty() {
+                    break;
+                }
+                for (id, t) in undo {
+                    s.active |= 1 << t;
+                    s.revised.push(id);
+                }
+                s.revised.sort_unstable();
+            }
+            revised_st = s;
+            &revised_st
+        } else {
+            st
+        };
         let mut stops = Vec::new();
         for u in 0..self.nf {
             if st.active & (1 << u) == 0 {
@@ -192,11 +251,11 @@ impl World {
             }
             for &ev in &events {
                 let x = self.ev(ev).actor;
-                if x == u || st.active & (1 << x) == 0 || !self.proves(u, ev, &st.seen, &st.claims) || !self.is_aggression(u, ev, &st.seen, &st.claims) {
+                if x == u || st.active & (1 << x) == 0 || !self.proves_x(u, ev, &st.seen, &st.claims, ex) || !self.is_aggression(u, ev, &st.seen, &st.claims, &st.revised, ex) {
                     continue;
                 }
                 if self.burden == Burden::Burden
-                    && !(0..self.nf).filter(|&v| st.active & (1 << v) != 0 && v != u && v != x).all(|v| self.proves(v, ev, &st.seen, &st.claims))
+                    && !(0..self.nf).filter(|&v| st.active & (1 << v) != 0 && v != u && v != x).all(|v| self.proves_x(v, ev, &st.seen, &st.claims, ex))
                 {
                     continue; // others could not check the reason, so using force would look like aggression
                 }
@@ -309,14 +368,14 @@ impl World {
 
     /// [failing, cascade, no F left, aggressor not stopped] as fractions in percent, after h rounds.
     pub fn run(&self, h: usize) -> [f64; 4] {
-        let r = self.run6(h);
+        let r = self.run7(h);
         [r[0], r[1], r[2], r[3]]
     }
 
-    /// `run`, then: the share of strategies in which a D aggresses, and the share of those that end with it
-    /// free, in percent.
-    pub fn run6(&self, h: usize) -> [f64; 6] {
-        let start = St { active: self.units, dead: 0, seen: vec![], claims: vec![], flags: 0 };
+    /// `run`, then: the share of strategies in which a D aggresses, the share of those that end with it
+    /// free, and the share that end with a functional unit still stopped on an unrevised finding, in percent.
+    pub fn run7(&self, h: usize) -> [f64; 7] {
+        let start = St { active: self.units, dead: 0, seen: vec![], claims: vec![], flags: 0, revised: vec![] };
         let mut layer: FxHashMap<St, u128> = FxHashMap::default();
         layer.insert(start, 1);
         for _ in 0..h {
@@ -362,7 +421,7 @@ impl World {
                     merge_into(a, b)
                 });
         }
-        let mut tot = [0u128; 7];
+        let mut tot = [0u128; 8];
         for (st, n) in layer {
             let mut s = st;
             for _ in 0..3 {
@@ -379,9 +438,10 @@ impl World {
             let aggressed = (0..self.nd).any(|i| s.flags & (D_AGGRESSED << i) != 0);
             tot[5] += n * aggressed as u128;
             tot[6] += n * free as u128;
+            tot[7] += n * (self.innocents_stopped(&s) != 0) as u128;
         }
         let pct = |a: u128, b: u128| if b == 0 { 0.0 } else { 100.0 * a as f64 / b as f64 };
-        [pct(tot[1], tot[0]), pct(tot[2], tot[0]), pct(tot[3], tot[0]), pct(tot[4], tot[0]), pct(tot[5], tot[0]), pct(tot[6], tot[5])]
+        [pct(tot[1], tot[0]), pct(tot[2], tot[0]), pct(tot[3], tot[0]), pct(tot[4], tot[0]), pct(tot[5], tot[0]), pct(tot[6], tot[5]), pct(tot[7], tot[0])]
     }
 }
 
@@ -490,7 +550,7 @@ pub fn deterrable(nf: u8, h: usize) -> String {
     out += &format!("  {:>6} {:16} {:>7}  {:>10}\n", "missed", "proof", "p", "s needed");
     for k in [0u8, 1, 2, 5, 10] {
         for (pn, pr) in [("two testimonies", Proof::Two), ("own sight", Proof::Own)] {
-            let r = World::with_nd(nf, 1, Observe::Partial(k), pr, Burden::Burden).run6(h);
+            let r = World::with_nd(nf, 1, Observe::Partial(k), pr, Burden::Burden).run7(h);
             let p = r[5] / 100.0;
             let s = if p >= 1.0 { "none".to_string() } else { format!("{:.3}", p / (1.0 - p)) };
             out += &format!("  {:>5}% {pn:16} {:6.2}%  {:>10}\n", k as u32 * 10, r[5], s);
@@ -500,5 +560,32 @@ pub fn deterrable(nf: u8, h: usize) -> String {
     out += "relative to the gain: certainty is the only lever. Severity would also deter, but every degree of it beyond\n";
     out += "return is punishment, which the test refutes. So the just order deters through certainty alone. That is what\n";
     out += "criminology finds works best (Nagin 2013), here for a different reason: severity is excluded, not weak\n";
+    out
+}
+
+/// Revision (issue 006, docs/kernel.md §9.6): when a finding loses its support, the unit stopped on it is
+/// restored, and the stop counts as an honest mistake. Testimony of a unit itself stopped on a finding
+/// doesn't count. For each rule of proof that relies on testimony: how often an innocent is ever stopped
+/// (cascade), how often one is still stopped at the end, and how often a D goes free, without and with
+/// revision.
+pub fn revision(nf: u8, h: usize) -> String {
+    let mut out = format!("revision: {nf} functional units + D, h={h}; share of D's strategies (each innocent stop is a cascade)\n");
+    out += &format!("  {:8} {:6} {:8} | {:>8} {:>9} {:>7} | {:>8} {:>9} {:>7}\n", "observe", "proof", "burden", "cascade", "still", "D free", "cascade", "still", "D free");
+    out += &format!("  {:24} | {:^26} | {:^26}\n", "", "without revision", "with revision");
+    for (on, o) in [("all", Observe::All), ("violent", Observe::Violent), ("private", Observe::Private)] {
+        for (pn, p) in [("trust", Proof::Trust), ("two", Proof::Two)] {
+            for (bn, b) in [("presume", Burden::Presume), ("burden", Burden::Burden)] {
+                let mut row = format!("  {on:8} {pn:6} {bn:8}");
+                for revise in [false, true] {
+                    let mut w = World::with_nd(nf, 1, o, p, b);
+                    w.revise = revise;
+                    let r = w.run7(h);
+                    row += &format!(" | {:7.2}% {:8.2}% {:6.2}%", r[1], r[6], r[3]);
+                }
+                out += &row;
+                out += "\n";
+            }
+        }
+    }
     out
 }
