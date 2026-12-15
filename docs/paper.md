@@ -413,7 +413,8 @@ it needs openness (ledger #33). A right split by kind of use is beyond what the 
   forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
   too: three units over three rounds, and two to four units with one or two goods each for dominance.
   Two colluding aggressors are measured only at two units and two rounds: there, two false
-  testimonies defeat a rule requiring two, and three are needed (kernel.md §9.6).
+  testimonies defeat a rule requiring two, and three are needed; revising findings undoes less than
+  against one aggressor (kernel.md §9.6). The evidence model alone reaches three units over four rounds.
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
   up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′.

@@ -575,7 +575,32 @@ Three things follow.
   but less (65.05% to 61.61%, against 46.08% to 23.96% with one D at h=2). Under own sight it hurts more
   (77.45% to 93.08%, against 73.73% to 84.79%), since the honest units can rarely all check a reason.
 
-Revision with two colluding Ds, the case where it should matter most, is still to be measured.
+**Revision with two colluding Ds** (`ae revision 2 2 2`; 7.6 hours on a shared machine, 0.79 GB). Share of
+the Ds' strategies (still: an innocent stopped at the end):
+
+| Observed | Proof | Burden | Cascade | Still, without / with | D free, without / with |
+|---|---|---|---|---|---|
+| violence | trust | either | 6.48% | 6.48% / 2.22% | 37.08% / 37.16% |
+| violence | two | presume | 0.20% / 0.19% | 0.20% / 0.06% | 46.72% / 46.72% |
+| violence | two | burden | 0.03% | 0.03% / 0.03% | 56.75% / 56.69% |
+| private | trust | either | 16.35% | 16.35% / 7.20% | 58.35% / 58.48% |
+| private | two | presume | 0.77% / 0.72% | 0.77% / 0.21% | 64.49% / 64.49% |
+| private | two | burden | 0.09% | 0.09% / 0.06% | 61.59% / 61.47% |
+
+- **Revision undoes less against colluders.** With one D it leaves 0.17% and 0.60% of innocents stopped,
+  out of 3.00% and 11.69%. With two it leaves 2.22% and 7.20%, out of 6.48% and 16.35%. A colluder's false
+  testimony is discounted only once that colluder is itself stopped, and two Ds can back each other's
+  claims while both stay free.
+- **Now it does change who goes free, a little, both ways.** Under trust, 37.08% becomes 37.16% (violence)
+  and 58.35% becomes 58.48% (private): a D stopped on the testimony of a unit that was itself falsely
+  stopped is restored once that testimony is discounted. Under two testimonies with the burden, D-free
+  falls (56.75% to 56.69%, 61.59% to 61.47%), because restored innocents go on to stop Ds. This doesn't
+  contradict `never_undone`: what the restored D had against it was proven only by the testimony of a
+  stopped unit, which `undone_only_on_testimony` allows to be undone. With one D it doesn't occur in any
+  world measured.
+- **The rule matters more than revision.** Two testimonies with the burden leave 0.03% and 0.06% of
+  innocents stopped without revision's help, fewer than trust with revision. Against colluders, choose the
+  rule first (three testimonies or own sight never cascade, #49) and revise for what remains.
 
 ### 9.7 Defence as a service (`ae variation defence`)
 
