@@ -729,6 +729,29 @@ and with evaluation (K2) a harmful proposal is declined anyway.
 
 ---
 
+### 9.13 A dominant aggressor (`ae variation dominance`)
+
+The kernel assumes that force works (W4) and that aggressors are few (W5). A separate model
+(`rust/src/dominance.rs`) drops both and asks where defence stops working. Strength is 1 per unit plus 1 per
+good held. A D takes from one functional unit if it is stronger than that unit alone, and grows by what it
+takes. The defenders stop it, returning what it took, if together they are at least as strong. A coalition
+applies one restraint with joint capacity. That is one response of one degree, not several added up, the
+reading under which #36's "one responder at a time" bounds degrees, not capacity. All D strategies over 6
+rounds are enumerated, for 2–4 units with 1–2 goods each.
+
+- **Answered at once by all**: the D is stopped in every scenario in which it acts, iff it starts at most
+  two below the coalition's strength. A taking moves the margin by two, since the D gains what its victim
+  loses.
+- **Answered a round late**: each round of delay allows another taking, two more of margin. With 3 units of
+  strength 3 each (total 9), a D of strength 6 becomes dominant in 74.93% of its strategies.
+- **Answered by the victim only**: a D stronger than any one unit picks them off one by one. With 4 units
+  of strength 3, a D of 4 becomes dominant in 44.54% and one of 8 in 97.23%.
+
+So W4 and W5 are one condition: the defenders together outweigh the D by more than it can take before they
+answer. Two things the model justifies are what keep it: anyone may defend (#36), and the record answers in
+time (W3 coverage and speed, #42). A D that starts stronger than everyone together is beyond any rule, as
+§9.5 found for colluding Ds.
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument

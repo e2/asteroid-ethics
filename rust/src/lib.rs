@@ -19,6 +19,7 @@ pub mod burdens;
 pub mod consequences;
 pub mod ctx;
 pub mod engine;
+pub mod dominance;
 pub mod evidence;
 pub mod experiments;
 pub mod grammar;
