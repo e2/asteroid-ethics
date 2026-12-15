@@ -71,7 +71,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | D2 | Possession as a function of history: taking up and letting go are built in | the counted dialogues are proved to track it, and the rivals other functions |
 | D3 | Norms say who may use each resource after each history: a robot, anyone, no one | every such norm is a candidate (4^5652 at 3 rounds) |
 | D4 | Degrees of force as a scale (nothing, restraint, threat, strike) | the window is proved at any scale |
-| D5 | The engine: units, classes, a grammar of proposals | E1–E3 proved for an abstract step; the engine checked to take such steps, and to satisfy E4 |
+| D5 | The engine: units, classes, a grammar of proposals | E1–E3 proved for an abstract step; the engine checked to take such steps, and to satisfy E4 and E5 |
 
 ## 2. Results
 
@@ -100,7 +100,7 @@ engine studies (corroboration only).
 | 18 | A binding promise refuted under both readings; read as letting go, it abandons | R1–R5, C2 | E `ae justify promises` | title-transfer theory of contract |
 | 19 | Giving away the means to argue a convention; the body never; need gives no title | R1–R5, F3, C3 | E `ae justify capability` | necessity, lifeboat cases (see #26) |
 | 20 | Three parties: good-faith purchase, an arbiter's ruling and a majority's vote make no title; arbitration binds by escrow; owners don't answer for unordered acts; authors answer given C5 | R1–R5, R7, C5 | E `ae justify parties` | Habermas and Apel (majority); vicarious liability; "who judges?" |
-| 21 | The engine's acts are just at every step: force only on proof, proportionate force, claims with holders, restitution and no more | 5, D5 | L `e1`, `e2`, `e2_window`, `e3`, `engine_force_permitted`; E `cargo test --test justice` (3 rounds; E4 checked only) | "a framework needs enforcement" |
+| 21 | The engine's acts are just at every step: force only on proof (E1), proportionate force (E2), claims with holders (E3), restitution and no more (E4), honest mistakes repaid and never punished (E5) | 5, D5 | L `e1`, `e2`, `e2_window`, `e3`, `engine_force_permitted`; E `cargo test --test justice` (3 rounds; E4 and E5 checked only, with no Lean counterpart) | "a framework needs enforcement" |
 | 22 | Survival doesn't select rules: the community survives a refuted rule (punishment closes with no failure) and, under a standard that passes the test but forbids defence, fails in 41.55% of scenarios at h=3 | D5 | S `ae reach --punish on`, `ae variation world`, `ae justify reflexive`; kernel.md §9.9, §9.12 | survival-based (prudential) defences of AE |
 | 23 | Universalisability follows: renaming robots renames the verdict, so caste and privilege rules are refuted | R1–R5, F2 | L `r_rename`, `impartial`, `impartial_fixed`, `discrimination_refuted`; E `ae justify` (caste, privilege, sovereign: witnesses) | Murphy and Callahan (Aristotle, barbarians); Terrell (universalisability unargued); Eabrasu (criterion separate); Slenzok (conflict-freedom doesn't exclude one owner of all: the test does) |
 | 24 | Estoppel (Kinsella) is consistent only under the lasting exemption, and not selected there; two teeth for a tooth and punishment refuted under both | R1–R4, R6, R7 or R7′ | L `now_unique`, `estoppel_fails_now`, `lasting_not_unique`, `punishment_fails_lasting`; E `ae justify force` (3 rounds) | Kinsella 1996b; Rothbard (two teeth); Eabrasu (punishment needs a separate theory) |

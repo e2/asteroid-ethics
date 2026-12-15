@@ -46,19 +46,20 @@ Read in full.
 ## Eabrasu (2009)
 
 "A Reply to the Current Critiques Formulated Against Hoppe's Argumentation Ethics." *Libertarian Papers*
-1, 20. Read in full. A defence that separates the definition of self-ownership from its justification.
+1, 20. Read in full. A defence that separates the definition of self-ownership from its justification. Rows are EA1–EA9, so they don't
+collide with the justice properties E1–E5 (kernel.md §8).
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| E1 | Against Terrell (2000): the axiom is a matter of logic, not faith | 7–8 | (reply) | Made exact: proved, but given R1–R4 (#2). Terrell is right that there are premises, and the ledger lists them |
-| E2 | Against Godefridi (2004): the claim is descriptive, so no "ought" is derived from an "is" | 11–12 | (reply) | Agreed: refutation is defined (R3). Godefridi's gap between control and appropriation lands on R1 and R4, which the reply leaves unnamed |
-| E3 | Who counts (the criterion) is separate from the justification | 9–11 | (reply) | The model shows more: for those who can argue, no criterion is needed (#23). Only the boundary is left (#11) |
-| E4 | Against MC1: the body is the arguer's as a whole, by definition | 13–15 | (reply) | The model needs no definition for a part in the body (#27). Eabrasu's fallback, that a part is "a fortiori homesteaded", is #4 for a part taken out |
-| E5 | Against MC2: the contradiction lies between a claim and its conditions, so absent persons are covered | 15–17 | (reply) | Holds given R1 (counterfactual dialogues count) and R4 |
-| E6 | A slave who obeys is not the author of its words, and coercion and argument are distinct | 17–23 | (reply) | Authorship under coercion is a **reading** (#25): without duress the threatened hand answers; under duress (R10) its threatener does. Eabrasu treats it as necessary to ethics; the model finds it isn't forced |
-| E7 | Against MC9: land used to argue may be lent, while the body can't be | 23–24 | (reply) | Same verdict for a different reason: room held is possessed (#3), need gives no title (#26) |
-| E8 | The argument justifies defence; punishment needs another theory (Kinsella's estoppel) | 19 | (reply) | **answered** more sharply: estoppel is consistent only if the exemption outlasts the act (R7′, a reading not selected), and punishment beyond the act's degree is refuted (#24) |
-| E9 | Future work: the logical structure of the contradiction; reflexivity; self-ownership is necessary, not sufficient, for homesteading | 25 | (agenda) | The project is that study. The gap between #1 and #3–4 is where reflexivity ends |
+| EA1 | Against Terrell (2000): the axiom is a matter of logic, not faith | 7–8 | (reply) | Made exact: proved, but given R1–R4 (#2). Terrell is right that there are premises, and the ledger lists them |
+| EA2 | Against Godefridi (2004): the claim is descriptive, so no "ought" is derived from an "is" | 11–12 | (reply) | Agreed: refutation is defined (R3). Godefridi's gap between control and appropriation lands on R1 and R4, which the reply leaves unnamed |
+| EA3 | Who counts (the criterion) is separate from the justification | 9–11 | (reply) | The model shows more: for those who can argue, no criterion is needed (#23). Only the boundary is left (#11) |
+| EA4 | Against MC1: the body is the arguer's as a whole, by definition | 13–15 | (reply) | The model needs no definition for a part in the body (#27). Eabrasu's fallback, that a part is "a fortiori homesteaded", is #4 for a part taken out |
+| EA5 | Against MC2: the contradiction lies between a claim and its conditions, so absent persons are covered | 15–17 | (reply) | Holds given R1 (counterfactual dialogues count) and R4 |
+| EA6 | A slave who obeys is not the author of its words, and coercion and argument are distinct | 17–23 | (reply) | Authorship under coercion is a **reading** (#25): without duress the threatened hand answers; under duress (R10) its threatener does. Eabrasu treats it as necessary to ethics; the model finds it isn't forced |
+| EA7 | Against MC9: land used to argue may be lent, while the body can't be | 23–24 | (reply) | Same verdict for a different reason: room held is possessed (#3), need gives no title (#26) |
+| EA8 | The argument justifies defence; punishment needs another theory (Kinsella's estoppel) | 19 | (reply) | **answered** more sharply: estoppel is consistent only if the exemption outlasts the act (R7′, a reading not selected), and punishment beyond the act's degree is refuted (#24) |
+| EA9 | Future work: the logical structure of the contradiction; reflexivity; self-ownership is necessary, not sufficient, for homesteading | 25 | (agenda) | The project is that study. The gap between #1 and #3–4 is where reflexivity ends |
 
 ## Van Dun (2009)
 
@@ -295,7 +296,7 @@ the "nonethical", legal reading of AE that Avalos sets aside (his fn. 5). Pages 
 | GR6 | Rights are absolute; only actions are limited. Who owns the bat doesn't matter to the injustice of hitting with it; look to actions, not titles, for liability | 35–38 | A | **agreed**: aggression is the use of another's means, whatever the instrument's owner (R14). Liability follows the act, not shares (`ae justify firms`), and an order carried out is its author's (C5, #20) |
 | GR7 | A defaulting debtor commits no aggression: the debt is owed, but nothing was stolen, so no force against him and no debtors' prison | 38–39 | A | **agreed**: unlimited liability (a creditor's use of its debtor's body until paid) is refuted (`ae justify firms`), and a creditor reaches only what its terms retain |
 | GR8 | Members of a group crime are jointly and severally liable for the acts of the others in the project | 39 | C | **reading** (#47, C13): consistent if a common project's acts are each partner's, refuted if only the hand acts (`[ABCA BC+ABCB]`). Under either, liability ends with the project: a standing partnership is refuted |
-| GR9 | Kinsella's estoppel justifies punishment, but in practice it would mostly be bargained down to restitution | 39 | (reply) | **sharper in the model**: estoppel passes only under the lasting exemption (R7′, E8, #44). Restitution is derived independently (#24, #36) |
+| GR9 | Kinsella's estoppel justifies punishment, but in practice it would mostly be bargained down to restitution | 39 | (reply) | **sharper in the model**: estoppel passes only under the lasting exemption (R7′, EA8, #44). Restitution is derived independently (#24, #36) |
 | GR10 | Rights extend to whoever engages in propositional argument: an alien that argues is a person; animals that can't aren't. Children and those who lost the ability are presumed to want guardians | 66–68 | D | **agreed in structure, sharper in the model**: protection follows the counted dialogue (R1), actual or counterfactual. A drone, which will argue, is protected under the readings *begun*, *future* and *custodial* (justification.md, names). Graf's guardianship is the custodial reading, and a guardian holds custody, not title (`exchange`) |
 | GR11 | Van Dun: an official who hangs a man without hearing his defence contradicts himself only if he claims to have done justice | 65, fn. 56 | B | **agreed, and stronger**: force needs proof (E1), and force without it is aggression (#36), whatever the official claims. The record decides, not the claim (#41) |
 
