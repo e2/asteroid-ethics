@@ -17,6 +17,7 @@
 //!
 //!   ae sim [--seed N] [--h N] [--speed MS] [--pick options|outcomes|drama] [--showcase] [--plain]
 //!          [--count | --no-count] [any `ae report` world option]
+//!   ae sim --vs "OPTIONS" [...]   the same seed with and without OPTIONS, side by side
 //!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
 
 use crate::ctx::{bit, members_of, Ctx};
@@ -289,7 +290,7 @@ fn events(ctx: &Ctx, before: &State, step: &Step) -> Vec<String> {
         ev.push(format!("stopped by the others: {}", names(ctx, stopped)));
     }
     if ev.is_empty() {
-        ev.push(format!("{DIM}quiet shift: everyone mines{OFF}"));
+        ev.push(format!("{DIM}quiet shift: the rock is mined{OFF}"));
     }
     ev
 }
@@ -508,7 +509,7 @@ fn again(drop: &[(&str, bool)]) -> String {
             i += 1 + valued as usize;
             continue;
         }
-        out.push(args[i].clone());
+        out.push(if args[i].contains(' ') { format!("\"{}\"", args[i]) } else { args[i].clone() });
         i += 1;
     }
     out.join(" ")
@@ -526,6 +527,19 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     }
     let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
     let speed: u64 = opt("--speed").map_or(1500, |v| v.parse().unwrap());
+    if let Some(vs) = opt("--vs") {
+        // the same command line with the --vs options added after it, so they win
+        let mut args2: Vec<String> = std::env::args().skip(2).collect();
+        if let Some(i) = args2.iter().position(|a| a == "--vs") {
+            args2.drain(i..i + 2);
+        }
+        args2.extend(vs.split_whitespace().map(String::from));
+        let (p2, rest2) = Params::parse(&args2);
+        let given2: Vec<String> = given.iter().cloned().chain(args2.iter().cloned()).collect();
+        let s2 = setup(p2, &rest2, &given2);
+        let ctx2 = Ctx::new(s2.p);
+        return split(&ctx, &ctx2, h, seed, pick, &vs, speed, plain);
+    }
     let header = format!("seed {seed}  {} miners, {} rogue{}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
     let run1 = play(&ctx, h, seed, pick);
     for sn in &run1.snaps {
@@ -582,6 +596,89 @@ fn hunt(ctx: &Ctx, h: usize, pick: Pick, want: &str, from: u64, tries: u64, max:
     }
     writeln!(out, "replay one with: ae sim --seed N {}", again(&[("--hunt", true), ("--tries", true), ("--max", true), ("--seed", true)])).unwrap();
     out
+}
+
+/// A narrow frame for one half of a split screen, as lines of at most `w` visible characters.
+fn pane(ctx: &Ctx, sn: &Snap, h: usize, title: &str, log: &[String], w: usize) -> Vec<String> {
+    let s = &sn.s;
+    let mut out = vec![fit(&format!("{BOLD}{title}{OFF}  shift {}/{h}", sn.rnd), w)];
+    let rock = asteroid(h - sn.rnd, h);
+    let units: Vec<Unit> = ctx.fs_list().chain(ctx.ds_list().map(|(_, u)| u)).collect();
+    for (y, line) in rock.iter().enumerate() {
+        let side = units.get(y).map_or(String::new(), |&u| {
+            let (g, what) = status(ctx, s, u);
+            let col = if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
+            format!("{col}{g} {:<3}{OFF}{:>4} ore {DIM}{what}{OFF}", ctx.name(u), sn.ore.held[u as usize])
+        });
+        out.push(fit(&format!("{line} {side}"), w));
+    }
+    let corp = |c: u8| ctx.fs_list().filter(|f| f % 2 == c).map(|f| sn.ore.held[f as usize]).sum::<i64>();
+    let rogues: i64 = ctx.ds_list().map(|(_, u)| sn.ore.held[u as usize]).sum();
+    let fs = (0..ctx.nf).fold(0, |m, f| m | bit(f));
+    out.push(fit(
+        &format!("{}Helix{OFF} {}  {}Ostrava{OFF} {}  {RED}rogues{OFF} {rogues}  lost {}", CORP[0], corp(0), CORP[1], corp(1), (fs & !s.alive).count_ones()),
+        w,
+    ));
+    for l in log.iter().rev().take(8).collect::<Vec<_>>().into_iter().rev() {
+        out.push(fit(&strip(l), w));
+    }
+    out
+}
+
+/// A line cut or padded to `w` visible characters (colour codes don't count).
+fn fit(line: &str, w: usize) -> String {
+    let (mut out, mut n, mut esc) = (String::new(), 0, false);
+    for c in line.chars() {
+        if esc {
+            out.push(c);
+            esc = c != 'm';
+            continue;
+        }
+        if c == '\x1b' {
+            esc = true;
+            out.push(c);
+            continue;
+        }
+        if n == w {
+            continue;
+        }
+        out.push(c);
+        n += 1;
+    }
+    out + OFF + &" ".repeat(w - n)
+}
+
+/// Two runs of the same seed, side by side, frame by frame.
+fn split(ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: Pick, vs: &str, speed: u64, plain: bool) -> String {
+    let (a, b) = (play(ctx, h, seed, pick), play(ctx2, h, seed, pick));
+    let w = 74;
+    let n = a.snaps.len().max(b.snaps.len());
+    for i in 0..n {
+        let (sa, sb) = (&a.snaps[i.min(a.snaps.len() - 1)], &b.snaps[i.min(b.snaps.len() - 1)]);
+        let left = pane(ctx, sa, h, "these rules", &a.log[..sa.log_len], w);
+        let right = pane(ctx2, sb, h, &format!("with {vs}"), &b.log[..sb.log_len], w);
+        let mut f = format!("{BOLD}ASTEROID ETHICS{OFF}  seed {seed}  {} miners, {} rogue{}\n", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
+        for k in 0..left.len().max(right.len()) {
+            let l = left.get(k).cloned().unwrap_or_else(|| " ".repeat(w));
+            let r = right.get(k).cloned().unwrap_or_default();
+            writeln!(f, "{l} {DIM}|{OFF} {r}").unwrap();
+        }
+        if plain {
+            println!("{}", strip(&f));
+        } else {
+            print!("\x1b[2J\x1b[H{f}");
+            std::thread::sleep(std::time::Duration::from_millis(speed));
+        }
+    }
+    let mut out = String::new();
+    writeln!(out, "  these rules: {}", verdict(&a.end)).unwrap();
+    writeln!(out, "  with {vs}: {}", verdict(&b.end)).unwrap();
+    writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}  (corporations and ore are the display's; the engine models neither){OFF}", again(&[("--seed", true)])).unwrap();
+    if plain {
+        strip(&out)
+    } else {
+        out
+    }
 }
 
 fn pct(n: u128, total: u128) -> String {
