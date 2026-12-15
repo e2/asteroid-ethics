@@ -775,8 +775,11 @@ assumes).
 several parties use to prove, and it can be infrastructure that no unit owns or controls. Two things make
 it work, and they differ in kind:
 - *Integrity* is an engineering problem with known solutions. Signatures, append-only logs and Byzantine
-  fault-tolerant replication keep a record correct while fewer than a third of its holders are faulty
-  (Lamport, Shostak and Pease 1982; Castro and Liskov 1999; Nakamoto 2008). The condition has the same form
+  fault-tolerant replication keep a record correct under known bounds. With unsigned messages, agreement
+  needs more than two thirds of the holders honest (Lamport, Shostak and Pease 1982, *ACM TOPLAS* 4(3):
+  382–401), and so does practical BFT replication (Castro and Liskov, OSDI 1999). Signed messages tolerate
+  any number of faulty senders in the agreement itself (Lamport et al.). A proof-of-work chain needs an honest
+  majority of computing power (Nakamoto 2008). The condition has the same form
   as the kernel's own W5 (few aggressors): there, two Ds against two functional units fail and three
   functional units don't (§9.5). The model can assume integrity, since technology already supplies it.
 - *Coverage* is not solved by consensus. A ledger records what is entered, not what happened: an act nobody

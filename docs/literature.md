@@ -205,7 +205,7 @@ boundary sharper.
 | AV3 | A performative contradiction falsifies only by modus tollens: the act proves something that contradicts the statement. No norm is a precondition of any act, so no norm is refuted this way | 158–60 | B | **agreed, and it is how the model works**. Norms are entitlements, not conditions (D2, #1). What a witness history refutes by modus tollens is a descriptive claim: "this rule guarantees its proposer what proposing it uses". That claim is false of every rival, in a history where the proposing happens (`ae justify`, Lean `guaranteed_excludes`). Rejecting the rule then takes the test as a premise (AV1) |
 | AV4 | A presupposition is a belief, and "one believes A" doesn't imply A | 160 | A | **not used**. "Presupposes" in the model means "uses": the body and room a dialogue runs on (F1, F3), plus the readings, each named as a premise (R1–R14). No step goes from what a robot believes to what is true |
 | AV5 | Without undeniability AE must prove the NAP before its contradiction can refute anything, so it is circular | 160–61 | B | **answered for the model**. The test's premise doesn't mention aggression, property or the NAP. It is stated for any rule, and it selects self-ownership and possession among the rivals (#1–2). That is not circular, though it is still a premise (AV1) |
-| AV6 | The recognition argument (arguers grant each other self-ownership) is the de facto/de jure confusion (Murphy and Callahan, Frederick, Kheir 2023) | 161–62 | A | **not used**. No robot recognises anything. The verdict comes from the victim's counted dialogue (B2, MC4) |
+| AV6 | The recognition argument (arguers grant each other self-ownership) is the de facto/de jure confusion (Murphy and Callahan, Frederick, Kheir 2023) | 161–62 | A | **not used**. No robot recognises anything. The verdict comes from the victim's counted dialogue (B2, MC4). Kheir's own gap, use versus ownership, is R5 (K1) |
 | AV7 | Actions and ends are many-to-many: one may argue in bad faith, to win a debate, under duress. So arguing has no constitutive purpose, and a purpose fixed by definition is a tautology | 162–63 | A, D | **not used**. A dialogue is a use of means over time, whatever its motive, and no result depends on purpose, sincerity or content (justification.md §8: "dialogue" may be read as "purposive action"). The definitional worry is the model's fit (paper §9: whether dialogues as modelled are argumentation) |
 | AV8 | Illocutionary commitments are conventions, not mental states, so they can't produce a self-contradiction | 163 | A | **not used**: no step depends on what a robot intends or means. The silent coercer (B2) and the master who refrains from prudence (S9 iii) are covered all the same |
 | AV9 | A regulative ideal of argument is itself a norm, which AE can establish only by its own procedure | 163–64 | E | **agreed**: the test is such a norm, and the model doesn't establish it. Paper §9 says so ("what they rest on isn't" derived) |
@@ -218,6 +218,28 @@ What it adds: AV3 states what the model does better than the model's own documen
 reductio the model answers with a derived result, not a stipulation. Neither moves a result. The
 burden stays where premises.md puts it: on the test as the bridge (AV1, AV9).
 
+## Kheir, "Bridging the Use-Ownership Gap" (2023)
+
+*Journal of Libertarian Studies* 27(1), 115–34. Read in full. A defender's critique and reformulation.
+Argumentation shows that homesteading is the only principle *of ownership* consistent with arguing, not
+that ownership is needed at all. A use-only ethic, where a right lapses when possession does, isn't refuted.
+His bridge is a narrower act, arbitration, which he argues presupposes that future use can be controlled.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| K1 | The use–ownership gap: Hoppe and Kinsella show only which principle of ownership is consistent with arguing, not why there is ownership. A right to use that ends when possession ends satisfies their conditions | 119–22 | A | **located exactly**: the use-only ethic is the lapse rule that reads letting go as *losing hold*. With R5 (letting go is a release) and openness (R13), a holder keeps a good until it releases it (#33, Lean `openness`, `r4_unique`). Read as losing hold, possession as title passes (`r5_needed`). So the gap is one reading, R5, and Kheir's objection is its rival |
+| K2 | Alice leaves her house on a trip, Bob moves in: Bob is the new first-comer, and Alice the late-comer | 121–22 | A | The witness for K1. Under R5 leaving is not releasing, Bob takes from the holder, and his rule is refuted by Alice's counted dialogue. Under "losing hold" Bob wins. The model decides the case by that reading alone |
+| K3 | Eabrasu's reply (land can be lent for an argument) concedes the gap: one needs to use land, not own it | 122 | A | **partly answered**: `reliance` is forced for the goods arguing needs (#4), so the room one argues from is held, not just used. Use by delivery passes without title (#28). For goods not argued from the gap stands, as kind A in §7 of justification.md |
+| K4 | Self-ownership has no gap: interfering with another's control of its body violates the presupposition, and the body is first-used by its agent "not because of a temporal arrival" | 122–23, 127 | A | **agreed**: `self_ownership` needs no letting-go reading, because a body is controlled before the first round and never let go |
+| K5 | Arbitration presupposes no force, impartiality, objectivity (inter-subjectively verifiable facts) and adjudication between the parties only | 124–26 | A | **in the model**: an arbiter's verdict as a standard fails its test (#20); impartiality is renaming (#23); objectivity is the record (W3, kernel §11); an arbiter is worth what it sees (#41) |
+| K6 | The metaprinciple: an arbiter's substantive rule must be conflict-resolving a priori, so it must favour the first user | 126–27 | B | **discrepancy**, as with Slenzok S10: conflict-freedom neither selects nor excludes rules here, the test does. First possession is selected (`verdict`), by the test, not by conflict-freedom |
+| K7 | First user or first possessor: a debate that doesn't affect the argument | 128 | A | **agreed: a convention** (C7, #29): labour and first possession both pass and differ only on abandonment |
+| K8 | Adverse possession is excluded (it favours later users); ad coelum too (no objective connection) | 128–29 | B | **agreed**: a later possessor's title is the rival `later` or "might makes right", refuted (#2, `ae justify`). Nothing is held that was never taken up: `r` needs a take-up |
+| K9 | Arbitration presupposes that every good may be controlled by someone, including its future use; denying it "excludes everyone without giving anyone the right to exclude" | 130–32 | A | **the same work as openness**. Kheir's premise that future use is controllable plays the role of R13 (a claim stays open until withdrawn). The model derives persistence from openness and R5 for argument in general, so it needs no narrower act. His "exclusion requires an excluder" matches the model's refutation of a "no one" verdict where a robot holds the good: the holder's counted dialogue refutes it |
+
+What it adds: the clearest statement of the objection that R5 answers. Kheir's way out (arbitration) supplies
+a premise equivalent to openness, the one the model already names.
+
 ## Not yet read
 
 Next to read and encode:
@@ -229,9 +251,14 @@ Next to read and encode:
   1996);
 - van Dun's comment on Murphy and Callahan;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
-- From Avalos (2026): Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51, 2022), to
-  state the model's theorems in her form; Kheir (2023) on the use–ownership gap; Hoppe (2016),
-  "On the Ethics of Argumentation"; Long (2004) and Brennan (2013).
+- From Avalos (2026): Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32,
+  2022; open access, but its hosts refused automated download here; justification.md §9 follows Avalos's
+  summary of it); Long (2004) and Brennan (2013).
+- Hoppe, "On the Ethics of Argumentation" (2016), read in part (sections I–VI, to the start of VI, via the
+  Libertarian Alliance's posting). It confirms the passages Avalos quotes: argument's "very purpose" is to
+  overcome disagreement or conflict (IV), refusing to argue forfeits only an argument in return (IV), and
+  both parties "demonstrate that they seek a peaceful, conflict-free resolution" (I). Its "principle of prior
+  possessions" (VI) is the model's `r`. The model uses none of the purposes (AV7, AV10).
 - From Slenzok (2022): Schmelzer, "Against Absolute Certainty" (2013, a critical-rationalist critique);
   Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
@@ -239,7 +266,10 @@ Next to read and encode:
 On dialectical necessity: Gewirth, *Reason and Morality* (1978), the Principle of Generic Consistency;
 Beyleveld, *The Dialectical Necessity of Morality* (1991), its defence against objections; Beyleveld and
 Pattinson on precautionary reasoning about agency. Compared from the standard statement of the argument
-in justification.md §8, to be checked against the texts.
+in justification.md §8, to be checked against the texts. The three stages (the agent must accept the
+generic conditions, then claim generic rights, then grant them to all) and Chitty's objection that the
+middle step is only prudential are confirmed from abstracts of Beyleveld (*Human Rights Review*, 2012) and
+Beyleveld and Bos. The texts are open access, but their hosts refused automated download here.
 
 On deterrence: NIJ, "Five Things About Deterrence" (2016), summarising Nagin (2013), "Deterrence in the
 Twenty-First Century" (in Tonry, ed., *Crime and Justice in America 1975–2025*), and Nagin, Cullen and
@@ -251,8 +281,8 @@ and W5 (few aggressors).
 On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three inconveniences); Kant,
 *Doctrine of Right* §§8–9 and 41–44 (provisional property, the duty to enter a civil condition); Nozick,
 *Anarchy, State, and Utopia* Part I (the dominant protective agency and procedural rights); Hobbes,
-*Leviathan* ch. 13–14 (assurance). Technology the witness can rest on: Lamport, Shostak and Pease (1982),
-Castro and Liskov (1999), Nakamoto (2008).
+*Leviathan* ch. 13–14 (assurance). Technology the witness can rest on: Lamport, Shostak and Pease (1982,
+*ACM TOPLAS* 4(3): 382–401), Castro and Liskov (OSDI 1999), Nakamoto (2008); the first two verified.
 
 From discourse ethics: Habermas and Apel on whether argument yields democracy or welfare rights (#20 and
 #26 bear on both).
