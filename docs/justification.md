@@ -839,6 +839,11 @@ only through the body that spends it, so the question is whether the accuser use
   The time spent answering is then a good the threat destroyed: nothing returns it. Compensation for it is
   #35 again: refuted under R7, consistent under liability (R7″) and the lasting exemption (R7′).
 
+In Lean (`AE.Force`, over the degrees of the estoppel section): `bare_owes_nothing` shows that after any
+number of bare accusations no rule that passes, even under the lasting exemption, permits force against
+the accuser; `threat_after_now` that under R7 nothing may be exacted once the threat has ended; and
+`threat_after_lasting` that under R7′ force up to the threat's degree passes and so does nothing.
+
 So no new reading is needed. Time spent defending counts as a means used only when the accusation
 compelled the defence, which R10 and the threat already make an aggression, and then compensation stands
 or falls with compensation for any destroyed good. Hoppe's further reason, to make frivolous accusations

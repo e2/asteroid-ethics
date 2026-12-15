@@ -2626,6 +2626,45 @@ theorem lasting_not_unique :
 theorem punishment_fails_lasting : ¬ PassesLasting (fun ks => if ks.any (· > 0) then 2 else 0) := by
   intro h; have := h [1]; simp [estoppel] at this
 
+/-! ### A failed accusation (premises.md #48; Hoppe 2016, literature HO8)
+
+An accusation is the accuser's act. A bare one is speech, degree 0: it uses none of the accused's means.
+One backed by a threat is force, degree 2 (a threat under the duress reading, as in `threat_answer`).
+Whatever the accused is owed after the accusation ends is force against the accuser after its act, so it
+is permitted only as far as the exemption lasts. Compensation in goods under liability (R7″) is the
+Rust check of #35; this abstraction covers the readings over degrees, R7 and R7′. -/
+
+/-- Every reading that passes under the exemption while it acts also passes under the lasting one. -/
+theorem passesNow_lasting (g : List Nat → Nat) (h : PassesNow g) : PassesLasting g :=
+  fun ks => Nat.le_trans (h ks) (defence_le_estoppel ks)
+
+theorem estoppel_zeros : ∀ n, estoppel (List.replicate n 0) = 0
+  | 0 => rfl
+  | n + 1 => by
+    have ih := estoppel_zeros n
+    simp only [estoppel] at ih ⊢
+    simp [List.replicate, ih]
+
+/-- A bare accusation owes nothing, under every reading: after any number of bare accusations, every rule
+that passes, even under the lasting exemption, permits no force against the accuser. -/
+theorem bare_owes_nothing (g : List Nat → Nat) (h : PassesLasting g ∨ PassesNow g) (n : Nat) :
+    g (List.replicate n 0) = 0 := by
+  have hl : PassesLasting g := h.elim id (passesNow_lasting g)
+  have := hl (List.replicate n 0)
+  rw [estoppel_zeros] at this
+  omega
+
+/-- One backed by a threat, once it has ended (`[0, 2]`, newest first): under the exemption while it acts,
+nothing may be exacted for it, as for compensation under R7 (#35). -/
+theorem threat_after_now (g : List Nat → Nat) (h : PassesNow g) : g [0, 2] = 0 := by
+  have := h [0, 2]; simp [defence] at this; omega
+
+/-- Under the lasting exemption, force up to the threat's degree after it ended passes (estoppel), and so
+does nothing (defence): consistent, and not selected, as for compensation under R7′. -/
+theorem threat_after_lasting :
+    PassesLasting estoppel ∧ estoppel [0, 2] = 2 ∧ PassesLasting defence ∧ defence [0, 2] = 0 :=
+  ⟨fun _ => Nat.le_refl _, by decide, defence_le_estoppel, rfl⟩
+
 /-! ### Proportion over time (`ae justify force`, deterrence's cost; premises.md #39)
 
 A further reading of the exemption: an aggressor can't object to force up to what it used, *summed over
