@@ -34,8 +34,8 @@ that still refutes punishment; anyone may stop an aggression, but force adds up,
 forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
-withholding as prevention fails the test (positive duties to provide are not modelled). Universalisability needs no separate premise: renaming robots
-renames the verdict. Every result is a fact about a rule; the one normative premise, that a justified rule
+withholding as prevention fails the test (positive duties to provide are not modelled). Every norm that agrees with the counted dialogues is impartial, since renaming
+robots renames the verdict, and a norm that treats robots differently by name disagrees with them somewhere. Every result is a fact about a rule; the one normative premise, that a justified rule
 passes the test, is stated, and its role is proved. Read as a constraint on admissible norms, it plays the part "ought implies can" plays for the
 unless clause of Russell's barrier; Lean checks a two-field analogue of that barrier (facts about rules,
 and an assignment of which are justified), not her theorem. So Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
@@ -132,7 +132,8 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    covers rules that name a robot too: over a fixed set of robots, a norm that treats some renaming
    differently on a history where a good is held disagrees with a counted dialogue there or elsewhere
    (`impartial_fixed`, `discrimination_refuted`). Caste, privilege and sovereign rules are also refuted
-   with explicit witnesses. Universalisability is a consequence, not a premise.
+   with explicit witnesses. So among norms that agree with the counted dialogues, universalisability needs
+   no premise of its own: it is the rename-invariance of `r` plus that contrapositive.
 6. **Answerability, characterised.** A standard is now any function from a history to the dialogues that
    count: no order, no pairwise rule, no neutrality between robots. Two conditions:
    - the self-application test: applied from a proposal on, a standard is the same standard on the

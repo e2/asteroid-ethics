@@ -23,11 +23,11 @@ answer to each published objection.
 Asimov gave his robots three laws, written by their makers. His stories spend most of their pages showing
 how those laws go wrong. These are the laws a robot can't argue against without contradicting itself:
 
-| | Asimov (given by the makers) | Here (derived from arguing) | Checked by |
+| | Asimov (given by the makers) | Here (what passes the self-application test, given its readings) | Checked by |
 |---|---|---|---|
 | **1** | A robot may not injure a human, or through inaction allow a human to come to harm. | A robot's body is its own, and so is what it took up first or was given, until it lets go. *Through inaction* doesn't count: need gives no title, not even to the last fuel cell. | `ae justify`, `ae justify necessity` |
 | **2** | A robot must obey orders given by humans. | An order is a proposal. Robots that accept proposals without evaluating them fail in most scenarios. And whoever orders a theft may answer for it. | `ae report --ablations 3` (the engine, without K2), `ae justify parties` |
-| **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. Punishment after the fact is refuted, and "an eye for an eye next week" holds only on one reading. | `ae justify force`, `ae justify compensation`, `ae justify strangers` |
+| **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. More than that is refuted whenever it comes; "an eye for an eye next week" holds only on one reading of how long an aggressor's exemption lasts. | `ae justify force`, `ae justify compensation`, `ae justify strangers` |
 | **0** | (Asimov's later law) A robot may not harm *humanity*. | No collective outranks the individual: a majority's vote, an arbiter's ruling, or "humanity" makes no title. | `ae justify parties` |
 
 And, unlike Asimov's, these come with proofs.
