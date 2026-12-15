@@ -362,6 +362,31 @@ premise is a duty to argue given the end of justifying, where the model's is the
 openly in the major premise. The one substantive gap is TH9: the step to external goods is uniformity,
 which the model shows is a premise (#4).
 
+## Dominiak, Wysocki and Wójtowicz, "Dialogical Estoppel, Erga Omnes Rights, and the Libertarian Theory of Punishment and Self-Defense" (2023)
+
+*Journal of Libertarian Studies* 27(1): 38–61. Read in full. The paper asks whether Kinsella's estoppel bars
+the aggressor's objection only against its victim (in personam) or against anyone (erga omnes). Following
+Steinhoff's "look who's talking" reply, it argues for anyone. Rows are DW1–DW10.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| DW1 | Rothbard makes punishment the victim's alone, and Kinsella tacitly agrees (the victim's options, bargaining punishment away), though he sometimes names the state or society as punisher | 39–44 | (reading of Kinsella) | Agreed (KP11). Whom the exemption is against after the act is a convention (C10) |
+| DW2 | Prima facie, an aggressor who beat B may consistently object to C's force: only an objection to B's would contradict its act | 44 | B | **refuted while the act lasts**, on other grounds: where the victim can't answer, defence by the victim only is unenforceable, so anyone may stop an aggression in progress (#36, `victim_only_fails_every`) |
+| DW3 | Steinhoff: to "Did I attack you?" any third party may reply "Your victim didn't attack you either". The aggressor's maxim covers every rescuer, whoever it is, so it is estopped against anyone | 46–47 | B | **same verdict while it acts, other grounds**. The step rests on the act manifesting a maxim (KP4), which the model doesn't use (AV8). Anyone may stop the act from enforceability alone (#36). After the act it is open: against anyone and against the victim only both pass (C10, `ae justify strangers`); under R7 nothing outlasts the act |
+| DW4 | Being estopped against a party is having forfeited one's right against it: the force can't be validly opposed, so it is justified, so the party has a right to use it | 44–45, 48 | B | **agreed on the form**: "can't object" is the exemption (R7), and against whom it holds is the forfeiture's scope. The test settles the scope while the act lasts and not after it |
+| DW5 | Forfeiture erga omnes is still bounded: one five-year term in all, not one per punisher. So whoever punishes first may exhaust it and deprive the victim of the choice to punish or forgive (the referee's fork) | 49, fn. 1; 53 | C | **made exact** (#36): if force adds up, defence by anyone lets several together exceed the act's degree (`anyone_unbounded`). One responder at a time passes (`one_responder_every`), and the victim first is one such rule. Which robot answers is a rule of coordination, so the fork's second prong is a convention, not a cost of the argument |
+| DW6 | Violating a right held against everyone should forfeit one's own against everyone: by Rothbard's own proportion, the narrow account mismatches (Kershnar's wide account) | 48–52 | B | **reading**: proportion in the model bounds the degree of force (#5), not the set of robots it is against. The test passes both scopes after the act (C10) |
+| DW7 | Under the wide account a victim's pardon doesn't stop others from punishing; restitution, though, is owed to the victim alone, who may forgive it or take less | 50–55 | C | **split**. Restitution: agreed, a claim has a holder (E3) and restitution goes to it and no further (E4, #17); the victim may forgive it (kernel.md §5.5). Punishment: refuted under R7 (#24), so there is nothing to pardon; under R7′ the pardon binds others only if the exemption is against the victim alone (C10) |
+| DW8 | In personam, justice goes unserved when a victim or heirs forgive; Rothbard himself worried about heirs too ready to let a murderer buy his way out | 55 | (reply) | **measured as prudence**: a heir's pardon of a killer is the heir's right and a risk to it, since it is the killer's next victim. Without prudence (J3) the engine's failures come from imprudent pardons (kernel.md §5.5, §9.2) |
+| DW9 | A standing threat (Barnett's extended self-defence) is separate from punishment and runs against estoppel: a recidivist who has served his terms may resist detention, since he threatens no one now. Yet the dangerous mentally ill may be locked up preemptively | 56–58 | A | **agreed on the recidivist**: against a robot that did nothing, whatever it could do, no force (#6, `capability_refuted`), and a standing response after the act is an aggression under R7 (#39). **Discrepancy on preemptive confinement**: it is that same force, refuted whatever the robot's state. An attack in progress may be stopped whoever makes it, since aggression is defined by the act, not by blame |
+| DW10 | Contracts: if A breaches a contract with B, C may breach its own contract with A ("you conceded that breaching is permissible"), and the authors accept this | 58–60 | C | **refuted at the root**. A binding promise is refuted (#18), so a breach is no aggression and forfeits nothing (GR7, the defaulting debtor). Under title transfer (C2) a breach withholds a good already B's, a continuing taking that anyone may stop by recovering it for B (#36). C withholding what it owes A instead is punishment in goods, refuted (#17, #24) |
+
+What it adds: the scope question that #36 and C10 already answer, now from a source that argues for one
+side. Its Steinhoff case is the model's defence by anyone while the act lasts, reached without estoppel.
+After the act the model doesn't select a scope. The referee's fork is the summing problem of #36, where one
+responder at a time passes. Two discrepancies: preemptive confinement of someone who did nothing (DW9), and
+forfeiture for breach of contract (DW10).
+
 ## Not yet read
 
 Next to read and encode:
