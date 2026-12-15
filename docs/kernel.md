@@ -876,6 +876,25 @@ So a round of delay costs two of margin in the kernel too, as in the separate mo
 court sitting every other round (justice test `strength`). A D of strength 2 that two units stop when they
 answer at once beats them when they answer a round late.
 
+**Two Ds** (`--nd 2 --classes 1 2`, h=2; each D has the given strength and is answered separately). Share of
+scenarios in which a revealed D isn't removed:
+
+| Units (joint strength) | D's strength | at once | delay |
+|---|---|---|---|
+| 2 (4) | off | 8.00% (no unit left) | 15.68% (no unit left) |
+| 2 (4) | 1 or 2 | 8.00% + 0.00% too strong | 15.68% + 32.75% too strong |
+| 2 (4) | 3 | 85.63% | 15.68% + 54.13% too strong |
+| 3 (6) | off or 2 | 0 | 2.68% (no unit left) |
+| 3 (6) | 3 or 4 | 12.34% | 2.68% + 60.99% too strong |
+| 3 (6) | 2, with delay | — | 2.68% + 14.93% too strong |
+
+With two Ds the cut falls one unit lower: three units stop a D of strength 2 but not 3 (one D: 4 but not
+5), and a round late not even 2 (one D: 2). Only working units enforce, so the second D, by disabling one
+unit while the first is answered, takes that unit's strength out of the coalition: against several Ds the
+margin is the coalition less what all of them can take or disable before it answers, which is
+`dominant` with the Ds' moves summed. Two units against two Ds already fail without strength (8.00%, W5),
+so there the cut can't be read.
+
 So W4 and W5 are one condition: the defenders together outweigh the D by more than it can take before they
 answer. Two things the model justifies are what keep it: anyone may defend (#36), and the record answers in
 time (W3 coverage and speed, #42). A D that starts stronger than everyone together is beyond any rule, as
