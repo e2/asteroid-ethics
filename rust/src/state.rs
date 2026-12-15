@@ -49,6 +49,8 @@ pub mod flag {
     pub const IMPOSED: u32 = 1 << 22;
     /// a D was disabled for a burden it imposed: the burden returned (Params.burdens: instrument)
     pub const RETURNED: u32 = 1 << 23;
+    /// a revealed D was too strong for its enforcers (Params.strength)
+    pub const TOO_STRONG: u32 = 1 << 24;
 }
 
 /// No victim recorded.

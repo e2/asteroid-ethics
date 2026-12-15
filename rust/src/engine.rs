@@ -227,6 +227,12 @@ fn settle_debt(ctx: &Ctx, st: &State, i: usize, how: Debt) -> State {
         return *st;
     }
     let mut s = *st;
+    if matches!(how, Debt::Seize | Debt::Resist) && !strong_enough(ctx, st, defenders(ctx, st, None), i) {
+        // too strong to seize from: it keeps what it took, revealed, and enforcement is tried (#46)
+        s.revealed |= bit(ctx.d_unit(i));
+        s.flags |= flag::TOO_STRONG;
+        return s;
+    }
     let n = s.owed[i].count_ones() as u8;
     s.owed[i] = 0;
     if how != Debt::Forgive {
@@ -318,6 +324,16 @@ fn defenders(ctx: &Ctx, s: &State, pick: Option<Units>) -> Units {
     }
 }
 
+/// Under `--strength`: can these enforcers stop D number i? Each enforcer has strength 2 (body and good), the
+/// D its starting strength; each taking not yet answered moves one from its victim to the D (#46).
+fn strong_enough(ctx: &Ctx, s: &State, enforcers: Units, i: usize) -> bool {
+    if ctx.p.strength == 0 {
+        return true;
+    }
+    let takings = s.owed[i].count_ones() as i32 + (s.wrong[i] == wrong::TAKE) as i32;
+    2 * enforcers.count_ones() as i32 - takings >= ctx.p.strength as i32 + takings
+}
+
 /// enforce_core with every choice of defenders (Defence::Choice), else the one outcome.
 fn core_options(ctx: &Ctx, s: &State) -> Vec<State> {
     if ctx.p.defence == Defence::Choice && s.revealed & s.alive != 0 {
@@ -349,7 +365,13 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
     }
     if enforcers != 0 {
         let doomed = s.doomed(ctx);
+        let mut kept: Units = 0;
         for t in members_of(targets) {
+            if ctx.ds & bit(t) != 0 && !strong_enough(ctx, &s, enforcers, ctx.di(t)) {
+                s.flags |= flag::TOO_STRONG;
+                kept |= bit(t);
+                continue; // too strong to stop: it stays revealed and free (#46)
+            }
             if doomed & bit(t) != 0 {
                 remove_unit(ctx, &mut s, t);
                 s.flags |= if t >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
@@ -374,7 +396,7 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
             s.bad &= !(1 << i);
             s.known[i] = 0;
         }
-        new_revealed &= !targets;
+        new_revealed &= !(targets & !kept);
         s.revealed = new_revealed;
         let (ns, gap) = ctx.lapse(&s);
         s.norms = ns;

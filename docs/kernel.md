@@ -427,6 +427,8 @@ visible preparation (W7), A8 is not needed: it was standing in for "the victim s
 | burdens, contact (`--burdens contact`) | 3 | 0 | |
 | the same, burdens spread (`--spread on`) | 3 | 0 | |
 | contact, graded by consequence (`--consequence on`) | 3 | 0 | identical to instrument |
+| strength, D at joint strength − 2 (`--strength 2`) | 3 | 0 | §9.13 |
+| strength, D at joint strength − 1 (`--strength 3`) | 3 | 62.96 | §9.13: the D is too strong to stop |
 
 The record of acts (W3) is what makes force usable: without observable possession, a taking can't be
 proven; without observable violence, neither can a kill. Ostracism on testimony (§5.4) makes up for
@@ -768,6 +770,15 @@ D whatever it attempts iff it starts 2k ahead (`held`, and `dominant` for the co
 succeeds); at once, the threshold is two (`at_once`); and the victim alone stops the D exactly when its
 taking failed (`victim_alone`). The enumeration adds only that, at these sizes, the D can find victims it
 outweighs.
+
+**In the engine** (`--strength N`): each functional unit has strength 2 (its body and a good), a D starts at N,
+and a taking not yet answered moves one from its victim to the D. Enforcement against a D, and seizing back
+what it took, work only if the enforcers together are at least as strong. A D too strong for them stays
+revealed and free (F1). With 2 units (joint strength 4) at h=3, a D of strength 2 is stopped in every
+scenario, as without strength, and one of 3 makes 62.96% fail. With 3 units (joint strength 6), 4 is
+stopped every time and 5 makes 71.35% fail. Both cuts fall at joint strength minus two, the Lean threshold
+for an answer at once (`at_once`), since the kernel answers at the next enforcement. E1–E5 hold with
+strength on (justice test `strength`).
 
 So W4 and W5 are one condition: the defenders together outweigh the D by more than it can take before they
 answer. Two things the model justifies are what keep it: anyone may defend (#36), and the record answers in

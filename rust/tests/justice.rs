@@ -91,6 +91,14 @@ fn burdens() {
     check(Params { burdens: Burdens::Contact, consequence: true, spread: true, ..Params::default() }, 3);
 }
 
+#[test]
+fn strength() {
+    // a D too strong to stop: force is still used only on proof, and claims keep living holders
+    for strength in [2, 3] {
+        check(Params { strength, ..Params::default() }, 3);
+    }
+}
+
 /// Honest mistakes (W8) are repaid and never punished (E5).
 #[test]
 fn mistakes() {
