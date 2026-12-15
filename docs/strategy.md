@@ -157,8 +157,9 @@ Done:
    only (necessity, copies, resets, forced sale, strangers and consequences are proved at every length).
 4. **An asteroid sandbox:** a visual, playable society of robots under the kernel, where people can try
    scenarios and submit the edge cases they find as golden files.
-5. **Deterrence, its cost** (Baginski 2026, B9): which acts of deterrence are aggressions is settled (#39);
-   what an armed peace costs, and whether that cost selects R7 over R7′, is not modelled.
+5. **Deterrence, its cost** (Baginski 2026, B9): settled within its reach (#39). Cost selects no reading.
+   Proportion over time refutes a standing licence and leaves estoppel used once. Whether proportion over
+   time is itself forced by the test is open.
 6. **Authority's roles** (kernel.md §11): an arbiter and Nozick's agency are measured (#41). Next: Kant's
    and Locke's arguments as rules, and an arbiter in the engine itself.
 7. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent

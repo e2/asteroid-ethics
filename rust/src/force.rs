@@ -563,6 +563,40 @@ fn trace4_lasting(waive: [u8; 4], h: &[Round]) -> Vec<([u8; 2], [u8; 2])> {
     out
 }
 
+/// `trace4` under estoppel used once: after an aggression, force up to its degree stays permitted against the
+/// aggressor until one response of that degree has been used.
+fn trace4_once(waive: [u8; 4], h: &[Round]) -> Vec<([u8; 2], [u8; 2])> {
+    let mut permitted = [0u8; 2];
+    let mut out = vec![];
+    for act in h {
+        let k = [0, 1].map(|x| if act[x] > permitted[1 - x] { act[x] } else { 0 });
+        // a permitted response against x of x's permitted degree uses the permission up
+        let used = [0, 1].map(|x| act[1 - x] > 0 && act[1 - x] <= permitted[x] && permitted[x] > 0);
+        let next = [0, 1].map(|x| waive[k[x] as usize].max(if used[x] { 0 } else { permitted[x] }));
+        out.push((k, next));
+        permitted = next;
+    }
+    out
+}
+
+/// Proportion over time: the force a robot meets without its user aggressing, summed over rounds, at most
+/// the force of its own aggressions summed over rounds. The first history where a reading permits more.
+fn over_time(trace: fn([u8; 4], &[Round]) -> Vec<([u8; 2], [u8; 2])>, rounds: usize) -> Option<String> {
+    let prop = [0, 1, 2, 3];
+    for h in histories4(rounds) {
+        let t = trace(prop, &h);
+        for x in 0..2 {
+            let agg: u32 = t.iter().map(|(k, _)| k[x] as u32).sum();
+            // the force the other used against x without aggressing: what the reading permitted it
+            let met: u32 = h.iter().zip(&t).filter(|(_, (k, _))| k[1 - x] == 0).map(|(a, _)| a[1 - x] as u32).sum();
+            if met > agg {
+                return Some(format!("after {} {} is met with {met} degree-rounds of permitted force for {agg}", show4(&h), ['A', 'B'][x]));
+            }
+        }
+    }
+    None
+}
+
 /// Passive defence and deterrence (proportionate defence, four degrees): which acts are aggressions, round
 /// by round, while it acts (R7) and under the lasting exemption (R7′).
 pub fn deterrence() -> String {
@@ -593,6 +627,18 @@ pub fn deterrence() -> String {
     out += "  ends, it is an aggression under R7 and permitted under R7'. Mutual standing threats are both aggressions,\n";
     out += "  then both answers, then both aggressions again under R7: deterrence that doesn't stand down is just only under\n";
     out += "  the lasting exemption. So whether an armed peace may last is the duration convention (R7 or R7')\n";
+    out += "  what deterrence costs: proportion over time (the permitted force a robot meets, summed over rounds, at most\n";
+    out += "  what it used, summed), 3 rounds:\n";
+    let readings: [(&str, fn([u8; 4], &[Round]) -> Vec<([u8; 2], [u8; 2])>); 3] =
+        [("while it acts (R7)", trace4), ("estoppel, used once (R7', one response)", trace4_once), ("lasting (R7'), standing", trace4_lasting)];
+    for (name, t) in readings {
+        let v = over_time(t, 3).map_or("within proportion".to_string(), |e| format!("exceeds it {e}"));
+        writeln!(out, "    {name:<42} {v}").unwrap();
+    }
+    out += "  a cost can't make a reading inconsistent: R7' permits an armed peace, it doesn't require one, and either\n";
+    out += "  side may stand down. Read as a bound over time, proportion refutes a standing response to one act, and\n";
+    out += "  leaves R7 and estoppel used once. So the cost of deterrence selects against an armed peace kept up for one\n";
+    out += "  past act, not against estoppel\n";
     out
 }
 

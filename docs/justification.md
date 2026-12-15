@@ -548,6 +548,14 @@ armed peace that never stands down is just only under the lasting exemption, and
 the duration convention. The costly stalemate is not a third way beside coercion and argument: under R7
 it is coercion until both stand down.
 
+What deterrence costs can't make a reading inconsistent. R7′ permits an armed peace, it doesn't require one,
+and either side may stand down. But cost suggests a further reading, proportion over time: the permitted
+force a robot meets, summed over rounds, may not exceed the force it used. R7 meets it, and so does
+estoppel used once, a single response at any later time. The lasting exemption read as standing permission
+doesn't: after `[-r r- r-]` B is met with two rounds of restraint for one. So proportion over time
+refutes an armed peace kept up for one past act, and leaves estoppel standing. Kinsella's estoppel is a
+single response, not a standing licence.
+
 For drones, two
 internal premises, since every autonomous robot was once a drone:
 - *possible*: a standard under which no robot could be made autonomous can't be proposed by any robot made autonomous under it,

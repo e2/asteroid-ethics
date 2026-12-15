@@ -66,6 +66,15 @@ deterrence: passive defence and standing threats (proportionate defence, four de
   ends, it is an aggression under R7 and permitted under R7'. Mutual standing threats are both aggressions,
   then both answers, then both aggressions again under R7: deterrence that doesn't stand down is just only under
   the lasting exemption. So whether an armed peace may last is the duration convention (R7 or R7')
+  what deterrence costs: proportion over time (the permitted force a robot meets, summed over rounds, at most
+  what it used, summed), 3 rounds:
+    while it acts (R7)                         within proportion
+    estoppel, used once (R7', one response)    within proportion
+    lasting (R7'), standing                    exceeds it after [-r r- r-] B is met with 2 degree-rounds of permitted force for 1
+  a cost can't make a reading inconsistent: R7' permits an armed peace, it doesn't require one, and either
+  side may stand down. Read as a bound over time, proportion refutes a standing response to one act, and
+  leaves R7 and estoppel used once. So the cost of deterrence selects against an armed peace kept up for one
+  past act, not against estoppel
 
 estoppel: does an aggressor's exemption outlast its act? 3 rounds, two autonomous robots
   exemption while it acts:
