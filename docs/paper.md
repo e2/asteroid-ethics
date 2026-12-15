@@ -324,7 +324,13 @@ possession only as a convention about abandonment (result 29).
   is such a proposal, whoever makes it. The silent coercer, who proposes nothing, is not thereby outside the
   norms. Its act is an aggression because of its victim's dialogue, which counts even where force
   prevented it (R1), and the norms permit stopping it (section 4). Why anyone should argue at all remains
-  outside the model (Baginski, `papers/strategic-rational-agency.md`).
+  outside the model (Baginski, `papers/strategic-rational-agency.md`). Avalos (2026) argues that no
+  performative contradiction can refute a norm, because no norm is a precondition of an act. The model
+  agrees: what a witness history refutes is a descriptive claim about a rule, that it guarantees its
+  proposer what proposing it uses. Rejecting the rule takes the test as a premise. The model claims no
+  undeniability, so his case from private judgment doesn't reach it, and it uses no purpose of arguing.
+  His reductio, that a permission to stop arguing would make nonaggression temporary, is answered by a
+  result: protection outlasts the dialogue (results 6–7) (literature.md, AV1–AV13).
 
 ## 10. Conclusion
 
@@ -347,6 +353,8 @@ switches.
 
 ## References (to verify)
 
+- Avalos, T. (2026). "Dissecting Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 30(1):
+  155–75. doi:10.35297/001c.164811. (read)
 - Baginski, C. (2026). "Strategic Reciprocity and the Transcendental Preservation of Rational Agency:
   Reconstructing Argumentation Ethics Beyond the Is–Ought Divide." Draft, `papers/strategic-rational-agency.md`.
   (read)

@@ -188,6 +188,36 @@ corroboration and rests on the test; rows refer to the revised draft.
 | B9 | Passive defence (walls) and the cost of deterrence | C | **answered in part**: a wall is never an aggression; a standing counter-threat outlasting the threat, and an armed peace, are just only under R7′ (#39). The cost of deterrence is not modelled |
 | B10 | Necessity is claimed for excluding unprovoked force and bounding the response, not for the exemption's duration or who punishes | (method) | **agreed**: both are conventions (R7/R7″/R7′, C10) |
 
+## Avalos, "Dissecting Hoppe's Argumentation Ethics" (2026)
+
+*Journal of Libertarian Studies* 30(1), 155–75 (doi:10.35297/001c.164811). Read in full; the appendix's
+formulas didn't survive text extraction, but the prose states each one. A critic. His primary text is
+Hoppe's 2016 lecture (Slenzok's Hoppe 2016b). Three arguments: no transcendental argument can establish
+a norm, actions have no constitutive purposes, and private judgment makes AE's a priori claims deniable.
+All three target the frame AE is usually stated in: undeniability, purposes, communication. The model uses
+none of that frame, so most rows land on kind E, where the model already makes no claim. They make that
+boundary sharper.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| AV1 | Hume's law holds in Russell's (2022) limited form: no norm follows from descriptive premises unless it holds whatever counts as ideal, and AE doesn't meet that clause | 156–57 | E | **agreed**. The model derives no norm from facts. Each theorem says that a given rule, a function from histories to holders, fails or passes the test: that is a fact about the rule. The normative step is one premise, that only norms which pass the test are justified. It is named as a premise (premises.md, kind E; paper §9, "The bridge") |
+| AV2 | Hoppe equivocates: either the NAP exists in reality (a), or it is uniquely justifiable in discourse under a consensus theory of truth (b) | 157–58 | E | The model is (b) in form, without the theory of truth: "justifiable" means "passes the self-application test", and R1 is selected by that test, not taken from Apel (S5). Whether a norm that passes it exists mind-independently is not asked |
+| AV3 | A performative contradiction falsifies only by modus tollens: the act proves something that contradicts the statement. No norm is a precondition of any act, so no norm is refuted this way | 158–60 | B | **agreed, and it is how the model works**. Norms are entitlements, not conditions (D2, #1). What a witness history refutes by modus tollens is a descriptive claim: "this rule guarantees its proposer what proposing it uses". That claim is false of every rival, in a history where the proposing happens (`ae justify`, Lean `guaranteed_excludes`). Rejecting the rule then takes the test as a premise (AV1) |
+| AV4 | A presupposition is a belief, and "one believes A" doesn't imply A | 160 | A | **not used**. "Presupposes" in the model means "uses": the body and room a dialogue runs on (F1, F3), plus the readings, each named as a premise (R1–R14). No step goes from what a robot believes to what is true |
+| AV5 | Without undeniability AE must prove the NAP before its contradiction can refute anything, so it is circular | 160–61 | B | **answered for the model**. The test's premise doesn't mention aggression, property or the NAP. It is stated for any rule, and it selects self-ownership and possession among the rivals (#1–2). That is not circular, though it is still a premise (AV1) |
+| AV6 | The recognition argument (arguers grant each other self-ownership) is the de facto/de jure confusion (Murphy and Callahan, Frederick, Kheir 2023) | 161–62 | A | **not used**. No robot recognises anything. The verdict comes from the victim's counted dialogue (B2, MC4) |
+| AV7 | Actions and ends are many-to-many: one may argue in bad faith, to win a debate, under duress. So arguing has no constitutive purpose, and a purpose fixed by definition is a tautology | 162–63 | A, D | **not used**. A dialogue is a use of means over time, whatever its motive, and no result depends on purpose, sincerity or content (justification.md §8: "dialogue" may be read as "purposive action"). The definitional worry is the model's fit (paper §9: whether dialogues as modelled are argumentation) |
+| AV8 | Illocutionary commitments are conventions, not mental states, so they can't produce a self-contradiction | 163 | A | **not used**: no step depends on what a robot intends or means. The silent coercer (B2) and the master who refrains from prudence (S9 iii) are covered all the same |
+| AV9 | A regulative ideal of argument is itself a norm, which AE can establish only by its own procedure | 163–64 | E | **agreed**: the test is such a norm, and the model doesn't establish it. Paper §9 says so ("what they rest on isn't" derived) |
+| AV10 | Truth-seeking and avoiding conflict are separable ends, so a purely truth-seeking normative argument is possible, and needn't presuppose the NAP | 164 | A | **not used**: neither end appears in the model |
+| AV11 | Guise of the good: arguing demonstrates that one ought to communicate. If that ought is permissive or temporary, so is nonaggression, and aggression isn't forbidden | 165 | B | **answered, given R1 and R13**. The model doesn't derive nonaggression from the arguer's own conduct. It derives it from what a proposer must be guaranteed against others' use of its means. Stopping to communicate is the proposer's own act, while protection concerns acts by others, so the asymmetry Avalos calls unprincipled is between them. The temporary horn is refuted: the standard under which only dialogues in progress count fails its own test (`actual_fails_every`), and openness with R5 gives that a dialogue lasts until let go (R4, #33). So protection doesn't end when communication stops. This is MC2's answer, and it rests on openness |
+| AV12 | Private, noncommunicated judgment exists (every argument presupposes it), so AE's a priori claims can be denied without contradiction, by Hoppe's own standard | 165–67 | E | **agreed against undeniability**, which the model never claims. Its results are theorems from named premises, not truths no one can deny. Its scope is norms proposed to another (F2): a rule about who may use another's body decides nothing between two robots until it is put to the other. A private denial is not a counterexample to a theorem about such proposals |
+| AV13 | One may accept praxeology and transcendental argument without the communicative axiom (fn. 13) | 166 | A | **consistent with the model**: read "dialogue" as "purposive action" and every result stands (justification.md §8). What the model needs from communication is only an addressee for the proposal (F2) |
+
+What it adds: AV3 states what the model does better than the model's own documentation did, and AV11 is a
+reductio the model answers with a derived result, not a stipulation. Neither moves a result. The
+burden stays where premises.md puts it: on the test as the bridge (AV1, AV9).
+
 ## Not yet read
 
 Next to read and encode:
@@ -199,6 +229,9 @@ Next to read and encode:
   1996);
 - van Dun's comment on Murphy and Callahan;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
+- From Avalos (2026): Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51, 2022), to
+  state the model's theorems in her form; Kheir (2023) on the use–ownership gap; Hoppe (2016),
+  "On the Ethics of Argumentation"; Long (2004) and Brennan (2013).
 - From Slenzok (2022): Schmelzer, "Against Absolute Certainty" (2013, a critical-rationalist critique);
   Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
