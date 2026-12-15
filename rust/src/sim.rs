@@ -11,14 +11,16 @@
 //!   come up about as often as common ones;
 //! - `drama`: the same draws, weighted toward the states where more happens.
 //!
-//! Ore is the display's own bookkeeping, not the engine's: each working robot mines what the rock yields
-//! this shift (less as it shrinks); a taking moves half the victim's ore to the taker, and it goes back
-//! when the engine says the taking was answered. The footer counts every run of the world, when that is
+//! Ore is the display's own bookkeeping, not the engine's: each working miner mines what the rock yields
+//! this shift (less as it shrinks; rogues only take, unless `--rogues-mine`); a taking moves half the
+//! victim's ore to the taker, and exactly that goes back when the engine says the taking was answered
+//! (twice that if the engine punishes, under `--punish on`). The footer counts every run of the world, when that is
 //! small enough to count here.
 //!
 //!   ae sim [--seed N] [--h N] [--speed MS] [--pick options|outcomes|drama] [--showcase] [--plain]
 //!          [--count | --no-count] [any `ae report` world option]
 //!   ae sim --vs "OPTIONS" [...]   the same seed with and without OPTIONS, side by side
+//!   ae sim --rogues-mine [...]   the rogues mine too (by default they only take)
 //!   ae sim --vs "--punish on" [...]   restitution beside punishment: victims take back double
 //!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
 
@@ -99,7 +101,7 @@ fn asteroid(rounds_left: usize, h: usize) -> Vec<String> {
         .collect()
 }
 
-/// What the rock yields per working robot in shift `rnd` (from 0): less as it shrinks.
+/// What the rock yields per working miner in shift `rnd` (from 0): less as it shrinks.
 fn yield_at(rnd: usize, h: usize) -> i64 {
     ((3 * (h - rnd)) as f64 / h as f64).ceil().max(1.0) as i64
 }
@@ -235,6 +237,7 @@ struct Ore {
     taken: i64,
     returned: i64,
     extra: i64,
+    rogues_mine: bool,
 }
 
 impl Ore {
@@ -244,7 +247,7 @@ impl Ore {
         let mut mined = 0;
         let mut moved = Moved { took: [0; 2], slip: 0 };
         for u in 0..nu(ctx) {
-            if working(before, u) && after.alive & bit(u) != 0 {
+            if working(before, u) && after.alive & bit(u) != 0 && (u < ctx.nf || self.rogues_mine) {
                 self.held[u as usize] += y;
                 mined += y;
             }
@@ -454,9 +457,9 @@ fn frame(ctx: &Ctx, s: &State, ore: &Ore, rnd: usize, h: usize, header: &str, ta
 /// How the display keeps the ore, for the frame.
 fn legend(rnd: usize, h: usize) -> String {
     if rnd < h {
-        format!("ore: {} per working robot next shift, less as the rock shrinks · a theft takes half the victim's ore", yield_at(rnd, h))
+        format!("ore: {} per working miner next shift, less as the rock shrinks · rogues don't mine · a theft takes half the victim's ore", yield_at(rnd, h))
     } else {
-        "ore: the rock is gone · a theft takes half the victim's ore".into()
+        "ore: the rock is gone · rogues don't mine · a theft takes half the victim's ore".into()
     }
 }
 
@@ -468,7 +471,7 @@ fn tally(ctx: &Ctx, s: &State, ore: &Ore, mined: i64, y: i64) -> String {
     let dead = (fs & !s.alive).count_ones();
     let down = (fs & s.disabled & s.alive).count_ones();
     format!(
-        "{}{}{OFF} {}  {}{}{OFF} {}  {RED}rogues{OFF} {rogues}   mined this shift {mined} ({y}/robot)   miners lost {dead}, disabled {down}",
+        "{}{}{OFF} {}  {}{}{OFF} {}  {RED}rogues{OFF} {rogues}   mined this shift {mined} ({y}/miner)   miners lost {dead}, disabled {down}",
         CORP[0], CORP_NAME[0], corp(0), CORP[1], CORP_NAME[1], corp(1)
     )
 }
@@ -535,11 +538,12 @@ impl Play {
     }
 }
 
-fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick) -> Play {
+/// `rogues_mine`: whether the Ds mine too (by default they only take).
+fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick, rogues_mine: bool) -> Play {
     let mut rng = Rng(seed | 1);
     let starts = crate::engine::initial_states(ctx);
     let mut s = starts[rng.below(starts.len())];
-    let mut ore = Ore { held: [0; 8], loot: [[0; 8]; 2], slip: [[0; 8]; 8], taken: 0, returned: 0, extra: 0 };
+    let mut ore = Ore { held: [0; 8], loot: [[0; 8]; 2], slip: [[0; 8]; 8], taken: 0, returned: 0, extra: 0, rogues_mine };
     let mut log: Vec<String> = vec![format!("{DIM}the crews land; the rock holds ore for {h} shifts{OFF}")];
     let mut snaps = vec![Snap { s, ore: ore.clone(), rnd: 0, tally: tally(ctx, &s, &ore, 0, yield_at(0, h)), log_len: log.len() }];
     for rnd in 0..h {
@@ -636,6 +640,7 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     let given: Vec<String> = std::env::args().collect();
     let Setup { p, h, pick } = setup(p, rest, &given);
     let plain = flag("--plain");
+    let mine = flag("--rogues-mine");
     let ctx = Ctx::new(p);
     // with --vs: the same command line with its options added after it, so they win
     let ctx2 = opt("--vs").map(|vs| {
@@ -650,15 +655,15 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     });
     if let Some(want) = opt("--hunt") {
         let num = |k: &str, d: u64| opt(k).map_or(d, |v| v.parse().unwrap());
-        return hunt(&ctx, ctx2.as_ref(), h, pick, &want, num("--seed", 1), num("--tries", 500), num("--max", 10) as usize);
+        return hunt(&ctx, ctx2.as_ref(), h, pick, mine, &want, num("--seed", 1), num("--tries", 500), num("--max", 10) as usize);
     }
     let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
     let speed: u64 = opt("--speed").map_or(1500, |v| v.parse().unwrap());
     if let (Some(vs), Some(ctx2)) = (opt("--vs"), ctx2.as_ref()) {
-        return split(&ctx, ctx2, h, seed, pick, &vs, speed, plain);
+        return split(&ctx, ctx2, h, seed, pick, mine, &vs, speed, plain);
     }
     let header = format!("seed {seed}  {} miners, {} rogue{}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
-    let run1 = play(&ctx, h, seed, pick);
+    let run1 = play(&ctx, h, seed, pick, mine);
     for sn in &run1.snaps {
         let f = frame(&ctx, &sn.s, &sn.ore, sn.rnd, h, &header, &sn.tally, &run1.log[..sn.log_len]);
         if plain {
@@ -692,7 +697,8 @@ pub fn sim(p: Params, rest: &[String]) -> String {
 
 /// Seeds whose run mentions `want` (in its log or verdict, case ignored): for picking clips.
 /// With `vs`, the text is looked for in the run with the --vs options, and both verdicts are listed.
-fn hunt(ctx: &Ctx, vs: Option<&Ctx>, h: usize, pick: Pick, want: &str, from: u64, tries: u64, max: usize) -> String {
+#[allow(clippy::too_many_arguments)]
+fn hunt(ctx: &Ctx, vs: Option<&Ctx>, h: usize, pick: Pick, mine: bool, want: &str, from: u64, tries: u64, max: usize) -> String {
     let want = want.to_lowercase();
     let which = if vs.is_some() { "run with the --vs options" } else { "run" };
     let mut out = format!("seeds {from}..{} whose {which} mentions \"{want}\":\n", from + tries - 1);
@@ -701,12 +707,12 @@ fn hunt(ctx: &Ctx, vs: Option<&Ctx>, h: usize, pick: Pick, want: &str, from: u64
         if (seed - from) % 50 == 0 {
             eprint!("\r  tried {} of {tries} seeds, {found} found ", seed - from);
         }
-        let r = play(vs.unwrap_or(ctx), h, seed, pick);
+        let r = play(vs.unwrap_or(ctx), h, seed, pick, mine);
         let v = strip(&verdict(&r.end));
         let text = strip(&r.log.join("\n")).to_lowercase() + "\n" + &v.to_lowercase();
         if text.contains(&want) {
             if vs.is_some() {
-                let r1 = play(ctx, h, seed, pick);
+                let r1 = play(ctx, h, seed, pick, mine);
                 writeln!(out, "  seed {seed}: these rules: {}{}\n           with --vs: {v}{}", strip(&verdict(&r1.end)), r1.ledger(), r.ledger()).unwrap();
             } else {
                 writeln!(out, "  seed {seed}: {v}{}", r.ledger()).unwrap();
@@ -780,8 +786,9 @@ fn fit(line: &str, w: usize) -> String {
 }
 
 /// Two runs of the same seed, side by side, frame by frame.
-fn split(ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: Pick, vs: &str, speed: u64, plain: bool) -> String {
-    let (a, b) = (play(ctx, h, seed, pick), play(ctx2, h, seed, pick));
+#[allow(clippy::too_many_arguments)]
+fn split(ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: Pick, mine: bool, vs: &str, speed: u64, plain: bool) -> String {
+    let (a, b) = (play(ctx, h, seed, pick, mine), play(ctx2, h, seed, pick, mine));
     let w = 74;
     let rows = card_lines(&ctx.p, w - 7).len().max(card_lines(&ctx2.p, w - 7).len());
     let n = a.snaps.len().max(b.snaps.len());
