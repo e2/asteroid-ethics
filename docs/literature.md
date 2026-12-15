@@ -242,8 +242,8 @@ a premise equivalent to openness, the one the model already names.
 
 ## Fuenmayor and Benzmüller, "Formalisation and Evaluation of Alan Gewirth's Proof for the Principle of Generic Consistency in Isabelle/HOL" (2018)
 
-Isabelle/HOL theory, 13 pp. (dated 31 October 2018; published in the Archive of Formal Proofs as far as is
-known, which isn't verified). Read in full. A machine-checked Gewirth. Dialectical necessity is modelled as
+Isabelle/HOL theory, 13 pp. (*Archive of Formal Proofs*, October 2018, `GewirthPGCProof`; verified, with a
+strong variant `PGC_strong` added in April 2019 and read in the current release). Read in full. A machine-checked Gewirth. Dialectical necessity is modelled as
 Kaplanian indexical validity over a dyadic deontic logic (Carmo and Jones), and the proof follows
 Beyleveld's summary of the argument. It is the closest precedent for this project's method: a classic
 ethical argument made exact, with the premises it needs found by proof and model finding.
@@ -253,9 +253,29 @@ ethical argument made exact, with the premises it needs found by proof and model
 | FB1 | Gewirth's argument is valid only with added premises: that necessary goods ground an instrumental "ought" (`explicationGoodness3`), ought implies ought-to-can (`OIOAC`), and that being an agent is essential (`essentialPPA`) | (method) | **parallel**: the model likewise names what its conclusions need (premises.md). Each added premise has a counterpart (justification.md §8): the bridge (§9), the prevention reading of R1, and persistence (`actual_fails_every`, R4 from openness) |
 | FB2 | "Ought implies ought-to-can": if I ought to do X, others ought not to prevent it (Gewirth 1978, pp. 91–95, as quoted) | A | **the prevention reading** (R1's counterfactual clause). Postulated there; here a reading inside the one standard the test selects (#2) |
 | FB3 | A claim right is an obligation on everyone not to interfere, addressed to no one in particular | A | **the model's verdict form**: no robot but x may use x's body; and anyone may stop the aggression (#36) |
-| FB4 | The generalisation from "I" to every agent is "purely logical" (∀-introduction over standpoints) | B | **the model doesn't need it**: the checked theorem gives each agent its right from its own standpoint, and granting it to others (Chitty's point) is a further step. The model's regard for others is R1: every robot's dialogue counts (Lean `regard_for_others`). Its impartiality is renaming (#23) |
+| FB4 | The generalisation from "I" to every agent is "purely logical" (∀-introduction over standpoints) | B | **made exact on both sides**: `PGC_weak` gives each agent its right from its own standpoint. `PGC_strong` (added April 2019) gives every agent the right from every standpoint, because the a priori premises are quantified over every individual, not just the speaker. So in both proofs regard for others comes from a universally quantified premise: there the explications, here R1, under which every robot's dialogue counts (Lean `regard_for_others`). Chitty's objection becomes the question whether those premises may be quantified that way. Impartiality is renaming (#23) |
 | FB5 | The argument yields claim rights to freedom and well-being, as non-interference | A | **agrees on the core**; Gewirth's positive duties of assistance go beyond the formalised core, and the model refutes them (§8, `omission_dilemma`) |
 | FB6 | Ought implies can (Kant's law) is a theorem of the deontic logic's semantics | (method) | Supports reading the bridge as part of the logic of justification (§9; Russell §5.5; Lean `unless_met`) |
+
+## Hoppe, "On the Ethics of Argumentation" (2016)
+
+Lecture at the Property and Freedom Society, 2016, as posted by the Libertarian Alliance (9 October 2016),
+sections I–VI. Read in full. Hoppe's reply to his critics. Slenzok calls it Hoppe 2016b; Avalos takes it as
+his primary text. Rows already covered elsewhere are cited, not repeated.
+
+| | Claim | § | Kind | Where it stands |
+|---|---|---|---|---|
+| HO1 | Arguing demonstrates the purpose of resolving conflict peacefully and of accepting the outcome; "let us argue, but I will fight you anyway" contradicts that purpose | IV–VI | A | **not used** (AV7, AV10): no result depends on a purpose |
+| HO2 | Whoever refuses to argue is owed no argument and isn't treated as a person in the matter | IV | A | **discrepancy**, as in S2: a robot that can argue but refuses keeps its body, because its counterfactual dialogue counts (R1) |
+| HO3 | Critics who say the norms bind only during argument claim their own claims hold outside it | IV | (reply) | **made exact**: the standard that counts only dialogues in progress fails its own test (`actual_fails_every`, MC2) |
+| HO4 | Avoiding all future conflict needs every good owned privately and recognisably | VI | A | Conflict-freedom isn't what selects (S10, K6). "Every good" is uniformity, a premise for goods arguing doesn't need (#4) |
+| HO5 | Appropriation is by action, not by words or decrees: only action links a person to a thing objectively | VI | A | **agreed**: title by declaration is refuted (#8), and `r` needs a take-up |
+| HO6 | The first appropriator owns; a late-comer gets the thing only by consent, as owner (transfer) or as "rightful possessor" (conditional use-rights). Title is "prior and un-relinquished" | VI | A | **agreed, and the last word is R5**: a title lasts until it is relinquished, which the model derives from openness with R5 (#33). Kheir's gap (K1) is whether losing hold relinquishes. Use-rights are use by delivery (#28) |
+| HO7 | The present possessor is presumed the owner; the burden of proof is on the opponent of the status quo | VI | A | **agreed**: the possessor keeps a contested good (#15), and force needs proof (E1) |
+| HO8 | An opponent who fails to prove his claim owes the proponent compensation for the time spent defending | VI | C | **discrepancy**: an accusation not acted on uses none of the defendant's means. Proposing is speech, not a violation (kernel.md §5.1), so nothing is owed. Compensation would need the defendant's time to count as a means the accuser used, which is a reading the model doesn't have. Acted on, the claim is force without proof, and restitution is owed (#36, E1) |
+| HO9 | One owns one's whole nature-given body, not just the parts arguing needs: physiology is not the logic of action. An implanted part taken from another is open to dispute, with the burden on its claimant | VI | A | **same verdict, other reason**: taking any part uses the body (#27). A part taken by force never passes title, since there is no release (R5), so the implant case is a claim of the person it was taken from, with the burden of proof as HO7 |
+| HO10 | A master who argues with his slave about slavery, recognising him as a person, must let him go; otherwise the debate is a mock one | VI | B | **answered without recognition** (S9, B2): the slave's counted dialogue refutes the master's norm whatever the master concedes |
+| HO11 | A jailer must prove a prior crime, or he is the criminal; a taxman has no prior contract, so he is "an outlaw" | VI | A | **agreed**: force needs proof (E1), and force without it is aggression (#36); a levy is refuted (#27). "Outlaw" in the model is #44 |
 
 ## Not yet read
 
@@ -274,11 +294,6 @@ Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–3
 Limited General Barrier (Theorem 2, p. 614); normative as S-shift-breakable (p. 625); the Limited
 Normative Barrier (p. 626); ought implies can meets its unless clause (§§2.1, 5.5). Used in
 justification.md §9 and Lean `AE.Form`.
-- Hoppe, "On the Ethics of Argumentation" (2016), read in part (sections I–VI, to the start of VI, via the
-  Libertarian Alliance's posting). It confirms the passages Avalos quotes: argument's "very purpose" is to
-  overcome disagreement or conflict (IV), refusing to argue forfeits only an argument in return (IV), and
-  both parties "demonstrate that they seek a peaceful, conflict-free resolution" (I). Its "principle of prior
-  possessions" (VI) is the model's `r`. The model uses none of the purposes (AV7, AV10).
 - From Slenzok (2022): Schmelzer, "Against Absolute Certainty" (2013, a critical-rationalist critique);
   Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.

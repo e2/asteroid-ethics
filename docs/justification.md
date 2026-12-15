@@ -1049,12 +1049,14 @@ It goes through only with premises they had to add, and each has a counterpart i
   particular ("other-directed"). That is the form of the model's verdict, "no robot but x may use x's
   body", and why anyone may stop an aggression (#36).
 
-The checked theorem says that from each agent's own standpoint, that agent has the right, for every
-standpoint. The step Chitty disputes, that each agent must grant the right to *others* from its own
-standpoint, is the generalisation from "I" to all, which Gewirth calls purely logical. The model doesn't need
-it. A proposer's norm is tested against every robot's counted dialogue, its victim's included (R1 counts
-them all), and renaming the robots renames the verdict (#23). So the model's other-regarding step is a
-premise in plain view, R1, not a logical generalisation over standpoints. Lean `regard_for_others` states
+Their first theorem (`PGC_weak`) says that from each agent's own standpoint, that agent has the right. The
+step Chitty disputes is that each agent must grant the right to *others* from its own standpoint. A
+stronger theorem added in 2019 (`PGC_strong`) proves it: from every standpoint, every agent has the right. It
+goes through because the a priori premises hold of every individual, not only of the speaker. So the step
+Gewirth calls purely logical rests on how widely its premises are quantified. The model is in the same
+position, and says so. A proposer's norm is tested against every robot's counted dialogue, its victim's
+included (R1 counts them all), and renaming the robots renames the verdict (#23). In both, regard for others
+is a universally quantified premise in plain view: there the explications, here R1. Lean `regard_for_others` states
 it: whoever proposes a norm, a norm that gives another robot's body to the proposer contradicts that robot's
 counted dialogue at every point of its life. The proposer's standpoint doesn't enter.
 
