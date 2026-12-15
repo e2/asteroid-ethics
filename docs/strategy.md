@@ -162,7 +162,11 @@ Done:
    owner's means, and a standing threat is a prepared strike. Model a defence that raises the cost of a
    taking without threatening, and the ongoing cost of mutual deterrence, and test whether a standing
    counter-threat may outlast the threat it answers.
-6. **Burdens: goods that cost their holder** (issue 002; results 34 and 38 stop short of them). A design:
+6. **Authority's roles** (kernel.md §11): read Locke, Kant and Nozick on the state and encode each argument
+   as a rule. First, Nozick's agency, which forbids enforcement by procedures less reliable than its own:
+   under each W3 coverage variant, does the prohibition pass the test, or is it an aggression against
+   independents whose proof is as good?
+7. **Burdens: goods that cost their holder** (issue 002; results 34 and 38 stop short of them). A design:
    - *The good.* In the sustenance world of `ae justify consequences`, add a burden: a hazard that
      silences whoever holds it in the next round, as lacking sustenance does. Dropping it takes a round, so
      holding it always costs one round of arguing.

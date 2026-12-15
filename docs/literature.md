@@ -203,6 +203,12 @@ Next to read and encode:
   Frederick (2013, *Reason Papers* 35); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
+On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three inconveniences); Kant,
+*Doctrine of Right* §§8–9 and 41–44 (provisional property, the duty to enter a civil condition); Nozick,
+*Anarchy, State, and Utopia* Part I (the dominant protective agency and procedural rights); Hobbes,
+*Leviathan* ch. 13–14 (assurance). Technology the witness can rest on: Lamport, Shostak and Pease (1982),
+Castro and Liskov (1999), Nakamoto (2008).
+
 From discourse ethics: Habermas and Apel on whether argument yields democracy or welfare rights (#20 and
 #26 bear on both).
 

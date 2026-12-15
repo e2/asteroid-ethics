@@ -46,7 +46,7 @@ law doesn't permit, checked at every step, not by counting scenarios.
 |---|---|
 | W1 | **Rounds.** Time is discrete. In a round every unit may make one proposal, answer, and act. |
 | W2 | **Scarcity.** Units live on their own cells and spare parts. Working together lasts longer than working alone, so coordinating is worth it, and idleness consumes only what is one's own (it is no aggression). |
-| W3 | **Record of acts** (`--record`). Possession is observable: everyone sees who holds what. Violence is observable: everyone sees a kill or a disabling and who did it. Variants: only violence is seen by all (`violent`), or only the victim sees (`private`). No other shared record exists: nothing records proposals, answers or who agreed to what. |
+| W3 | **Record of acts** (`--record`). Possession is observable: everyone sees who holds what. Violence is observable: everyone sees a kill or a disabling and who did it. Variants: only violence is seen by all (`violent`), or only the victim sees (`private`). No other shared record exists: nothing records proposals, answers or who agreed to what. W3 has two parts (§11): *integrity*, that no unit can alter or forge an entry (with W9), and *coverage*, which acts get an entry at all. The variants weaken coverage. Failed integrity reduces to testimony, the `private` case |
 | W4 | **Force works.** Any unit can disable or kill any other, and it always succeeds. A disabled unit keeps its body and its memory. |
 | W5 | **Few aggressors.** There are `nd` dysfunctional units among `nf` functional ones (`--nf`, `--nd`), with fewer Ds than functional units by a margin (§9.5). |
 | W5' | **Lawful units** (`--nl`). Units that never aggress, and otherwise do as they like: they answer as they please, break promises (losing their pledge), propose anything, cut ties, and defend only if they choose to or are paid to. They have no character (§6). |
@@ -716,3 +716,48 @@ threat, striking first would kill innocent units. That follows from the burden o
   after a fixed number of rounds (§9.10, §9.11.3).
 - Owners: two fixed fleets (§9.11); an owner doesn't act in the engine, and its instructions are
   proposals; drones may be delivered between owners for a price (`--transfer`, `--price`); a claim with no heir lapses.
+
+## 11. Authority, decomposed
+
+Arguments for a state, or for an authority every party must accept, rarely rest on one role. They bundle
+several, and each can be checked on its own. The kernel lets them be separated. For each role: what it
+takes, and whether that is a norm (which the justification model tests) or a fact of the world (which it
+assumes).
+
+| Role an authority is said to fill | In the model | Status |
+|---|---|---|
+| Law: settled, known rules (Locke's first inconvenience; Kant's unilateral will) | the derived norms (§10) and the conventions the parties choose; no unit wills them, since they are what any proposer presupposes | derived or chosen; no legislator |
+| Witness: a record of what happened | W3: integrity (no entry altered or forged, with W9) and coverage (which acts are recorded) | a fact of the world, not a norm |
+| Judge: settling disputes (Locke's second; Kant's "no judge in his own case") | proof from the record (E1, the burden on whoever uses force); between two robots without proof, the possessor keeps a contested good (#15) | derived, given the witness |
+| Arbiter chosen in advance | binds by agreement, makes no title (#20); not modelled in the engine (§10, open) | a convention |
+| Enforcement (Locke's third; Kant's assurance) | defence by the members, proportionate (K7, #5); anyone may stop an aggression, one at a time (#36) | derived; who does it is prudence (§9.7, §9.8) |
+| Emergency powers ("stricter rules until the killer is found") | force needs proof (E1): no force against suspects. Prudence with one's own means stays open: cutting ties (ostracism, §5.4), admission, pledges, staged adoption | force: refuted; prudence: chosen |
+
+**The witness is not an authority.** A record proposes nothing and judges nothing. It is a means that
+several parties use to prove, and it can be infrastructure that no unit owns or controls. Two things make
+it work, and they differ in kind:
+- *Integrity* is an engineering problem with known solutions. Signatures, append-only logs and Byzantine
+  fault-tolerant replication keep a record correct while fewer than a third of its holders are faulty
+  (Lamport, Shostak and Pease 1982; Castro and Liskov 1999; Nakamoto 2008). The condition has the same form
+  as the kernel's own W5 (few aggressors): there, two Ds against two functional units fail and three
+  functional units don't (§9.5). The model can assume integrity, since technology already supplies it.
+- *Coverage* is not solved by consensus. A ledger records what is entered, not what happened: an act nobody
+  observed has no entry, and a sensor can be lied to (the "oracle problem"). The hidden murder is a
+  coverage failure. The missing unit is known, the killer isn't, and no authority can do better without
+  better evidence. An authority isn't a source of evidence. Under the `private` record half the scenarios
+  fail (§9.6), and an arbiter would fail them too unless it saw more.
+
+So the residue an authority is supposed to remove is exactly the coverage gap. Within it, the model's
+answer is the burden of proof: no force without proof, prudence with one's own means. Kant's argument that
+property is only provisional until a civil condition assures it rests on two claims. The first is that
+acquisition is a unilateral will, but here first possession is what every counted dialogue presupposes
+(#1, #32). The second is that assurance needs a sovereign, but here enforcement is derived and distributed
+(#5, #36), and the engine survives without one (§9.1). Nozick's dominant protective agency, which may forbid
+others' "unreliable" procedures, has nothing to forbid while proof comes from a shared record that every
+party reads alike. The argument revives only with the coverage gap, where it is an argument about evidence,
+not about authority.
+
+For robots, then, the witness can be assumed as infrastructure (W3 integrity), and the model's scope stays
+inside argumentation ethics. Coverage is the one human-world "workaround" that technology doesn't remove.
+The model names it a premise (W3 coverage) and measures what failing it costs (§9.6). Fiduciary robots that
+act for absent owners (§9.11) need nothing more: an owner is a principal, not an authority over others.
