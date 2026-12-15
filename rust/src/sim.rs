@@ -17,9 +17,13 @@
 //! each working miner mines what the rock yields (less as it shrinks), and a robot that acts in a shift
 //! (strikes, faults, or answers an aggressor) mines half. Rogues only take, unless `--rogues-mine`. A
 //! taking moves half the victim's ore; when the engine says it is answered, the taker gives it back
-//! (restitution), pays for the work its victims and defenders lost answering it (compensation, the
-//! liability reading R7″; `--no-compensate` for R7, under which it isn't owed), and under `--punish on`
-//! as much again (punishment, which the model refutes). The footer counts every run of the world, when
+//! (restitution), pays its victims for the work they lost answering it (compensation; `--no-compensate`
+//! for none), and under `--punish on` as much again (punishment, which the model refutes). Compensation
+//! for lost work is a convention of the display: the model finds compensation for a destroyed good
+//! consistent under liability (R7″, #35) and refuted under R7, and lost work is not a good that existed,
+//! so counting it is a further step (a consequence, as in C11) the model hasn't tested. Defenders who
+//! weren't robbed bear their own cost: defence is prudence (kernel.md §5), and the aggressor isn't
+//! charged for it. The footer counts every run of the world, when
 //! that is small enough to count here.
 //!
 //! The screen changes with every action: the robots' state and ore as they stand after it, and the
@@ -97,7 +101,8 @@ enum Pick {
 struct Book {
     /// the rogues mine too (by default they only take)
     rogues_mine: bool,
-    /// a settled aggressor pays for the work lost answering it (the liability reading, R7″)
+    /// a settled aggressor pays its victims for the work they lost answering it (a convention beyond
+    /// R7″, which covers a destroyed good)
     compensate: bool,
 }
 
@@ -201,8 +206,12 @@ struct Ore {
     held: [i64; 8],
     /// per D: what it took from each robot, not yet given back
     loot: [[i64; 8]; 2],
-    /// per D: the work each robot lost answering it, not yet settled
+    /// per D: the work each of its victims lost answering it, not yet settled
     lost: [[i64; 8]; 2],
+    /// per D: the robots whose ore it holds this shift (from before it, or taken in it), unless pardoned
+    victims: [Units; 2],
+    /// work lost by defenders it took nothing from: their own cost
+    spent: i64,
     /// per functional unit: what it took by mistake from each robot
     slip: [[i64; 8]; 8],
     /// totals for the footer: mined, taken, given back, compensated, not compensated, punished
@@ -222,7 +231,14 @@ impl Ore {
         for u in 0..nu(ctx) {
             held[u as usize] = STAKE;
         }
-        Ore { held, loot: [[0; 8]; 2], lost: [[0; 8]; 2], slip: [[0; 8]; 8], mined: 0, taken: 0, returned: 0, comp: 0, uncomp: 0, extra: 0, forgiven: 0, book }
+        Ore { held, loot: [[0; 8]; 2], lost: [[0; 8]; 2], victims: [0; 2], spent: 0, slip: [[0; 8]; 8], mined: 0, taken: 0, returned: 0, comp: 0, uncomp: 0, extra: 0, forgiven: 0, book }
+    }
+
+    /// A new shift: each D's victims are those whose ore it still holds.
+    fn open_shift(&mut self) {
+        for i in 0..2 {
+            self.victims[i] = (0..8).filter(|&v| self.loot[i][v] > 0).fold(0, |m, v| m | bit(v as Unit));
+        }
     }
 
     fn give(&mut self, from: Unit, to: Unit, want: i64) -> i64 {
@@ -237,6 +253,7 @@ impl Ore {
         let had = self.held[v as usize];
         let a = self.give(v, d, (had + 1) / 2);
         self.loot[i][v as usize] += a;
+        self.victims[i] |= bit(v);
         self.taken += a;
         (a, had)
     }
@@ -248,8 +265,8 @@ impl Ore {
         a
     }
 
-    /// The shift's mining: a full yield for each working miner, half for one in `acted`; the half lost
-    /// by an enforcer is recorded against the D it answered. Returns the ore mined.
+    /// The shift's mining: a full yield for each working miner, half for one in `acted`; the half an
+    /// enforcer loses is recorded against an answered D it is a victim of, or else spent at its own cost. Returns the ore mined.
     fn mine(&mut self, ctx: &Ctx, before: &State, after: &State, acted: Units, enforcers: Units, ans: &[usize], y: i64) -> i64 {
         let mut mined = 0;
         for u in 0..nu(ctx) {
@@ -259,7 +276,10 @@ impl Ore {
                 self.held[u as usize] += got;
                 mined += got;
                 if enforcers & bit(u) != 0 {
-                    self.lost[ans[0]][u as usize] += full - got;
+                    match ans.iter().find(|&&i| self.victims[i] & bit(u) != 0) {
+                        Some(&i) => self.lost[i][u as usize] += full - got,
+                        None => self.spent += full - got,
+                    }
                 }
             }
         }
@@ -298,13 +318,14 @@ impl Ore {
             }
             if matches!(h, Settled::Forgive | Settled::Pardoned) {
                 self.lost[i] = [0; 8];
+                self.victims[i] = 0;
             }
         }
         out
     }
 
-    /// Compensation for the work lost answering the Ds in `ans` (the liability reading, R7″), or its
-    /// record, unpaid, under R7.
+    /// Compensation to the victims of the Ds in `ans` for the work they lost answering them (a convention),
+    /// or its record, unpaid, without it.
     fn compensate(&mut self, ctx: &Ctx, ans: &[usize]) -> Vec<(String, [i64; 8])> {
         let mut out = vec![];
         for &i in ans {
@@ -319,7 +340,7 @@ impl Ore {
                     self.comp += paid;
                     self.uncomp += l - paid;
                     if paid > 0 {
-                        out.push((format!("{} gets {} ore from {} for lost work (liability)", ctx.name(u), ore(paid), ctx.name(d)), self.held));
+                        out.push((format!("{} gets {} ore from {} for its lost work (compensation)", ctx.name(u), ore(paid), ctx.name(d)), self.held));
                     }
                 } else {
                     self.uncomp += l;
@@ -498,6 +519,7 @@ impl Builder<'_> {
         let ctx = self.ctx;
         let (fopt, mv, sl, pre, after, opened) = step;
         let start = self.snaps.len();
+        self.ore.open_shift();
         self.log.push(format!("{DIM}── shift {} ──{OFF}", self.shift));
         let struck: Units = ctx.ds_list().filter(|&(i, _)| mv[i].strike != Strike::None).fold(0, |m, (_, d)| m | bit(d));
         // 1. force on what was proven before
@@ -798,8 +820,8 @@ fn intro(ctx: &Ctx, h: usize, rules: &[(String, Vec<String>)]) -> Vec<String> {
         "              or keep out of it".into(),
         "cut ties      no more deals".into(),
         "restitution   stolen ore goes back".into(),
-        "compensation  the thief pays for".into(),
-        "              the work it cost".into(),
+        "compensation  the thief pays its".into(),
+        "              victims' lost work".into(),
         "punishment    taking back more".into(),
         "fault         a radiation glitch:".into(),
         "              an honest mistake".into(),
@@ -948,7 +970,7 @@ fn changed(p: &Params, book: Book) -> Vec<String> {
         v.push("rogues mine too".into());
     }
     if !book.compensate {
-        v.push("lost work isn't compensated (R7)".into());
+        v.push("lost work isn't compensated".into());
     }
     v
 }
@@ -1036,11 +1058,14 @@ impl Play {
             v.push(format!("rogues took {} ore; {back}", ore(o.taken)));
         }
         if o.comp > 0 {
-            v.push(format!("{} ore paid for work lost answering them: liability (R7″), consistent in the model, not required", ore(o.comp)));
+            v.push(format!("{} ore paid to victims for lost work: a convention, beyond R7″'s destroyed good", ore(o.comp)));
         }
         if o.uncomp > 0 {
-            let why = if o.book.compensate { "the rogue had no more" } else { "not owed under R7 (the exemption ends with the act)" };
-            v.push(format!("{} ore of lost work unpaid: {why}", ore(o.uncomp)));
+            let why = if o.book.compensate { "the rogue had no more" } else { "not compensated (under R7 not even a destroyed good is)" };
+            v.push(format!("{} ore of victims' lost work unpaid: {why}", ore(o.uncomp)));
+        }
+        if o.spent > 0 {
+            v.push(format!("{} ore of work lost by defenders not robbed: their own cost (prudence)", ore(o.spent)));
         }
         if o.forgiven > 0 {
             v.push(format!("{} ore forgiven: the victim pardoned the thief", ore(o.forgiven)));
