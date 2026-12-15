@@ -154,8 +154,7 @@ Done:
    the lasting exemption (R7′) (#35); what is left is a consideration that selects between R7″ and R7′,
    which is the dispute between restitution and retribution (it decides estoppel).
 3. **Lean coverage of the extensions:** gifts, credit, restitution and parties are checked within bounds
-   only (necessity, copies, resets and forced sale are proved at every length; strangers and consequences
-   in an abstract one-round form).
+   only (necessity, copies, resets, forced sale, strangers and consequences are proved at every length).
 4. **An asteroid sandbox:** a visual, playable society of robots under the kernel, where people can try
    scenarios and submit the edge cases they find as golden files.
 5. **Deterrence, its cost** (Baginski 2026, B9): which acts of deterrence are aggressions is settled (#39);

@@ -2906,6 +2906,180 @@ theorem consequences :
   · simp only [byConsequence]; split <;> omega
   · have := h 2; simp [byNeed] at this
 
+/-! ### Strangers at every length
+
+Each round each robot acts on one robot with some degree (itself: no act). `perm j i` is the force robot
+`j` may use against robot `i` this round. A robot aggresses when it acts on another with more force than it
+may use, and a responder rule `who` gives the next round's permissions: `who i z j` says that `j` may use
+against `i`, which aggressed against `z`, force up to `i`'s degree. The test, enforceability and the bound
+of section `Strangers` then hold or fail on every history. -/
+
+section StrangersN
+attribute [local instance low] Classical.propDecidable
+variable {n : Nat} (can : Fin n → Prop) (who : Fin n → Fin n → Fin n → Prop)
+
+noncomputable section
+
+def stepS (perm : Fin n → Fin n → Nat) (act : Fin n → Fin n × Nat) :
+    (Fin n → Nat) × (Fin n → Fin n → Nat) :=
+  let k := fun i => if (act i).1 ≠ i ∧ (act i).2 > perm i (act i).1 then (act i).2 else 0
+  (k, fun j i => if who i (act i).1 j then k i else 0)
+
+def traceS : (Fin n → Fin n → Nat) → List (Fin n → Fin n × Nat) →
+    List ((Fin n → Fin n × Nat) × (Fin n → Nat) × (Fin n → Fin n → Nat))
+  | _, [] => []
+  | perm, a :: h => (a, stepS who perm a) :: traceS (stepS who perm a).2 h
+
+/-- The test with the exemption up to the aggression's own degree: no robot may use more against `i` than
+`i`'s aggression. -/
+def PassesS : Prop := ∀ h perm, ∀ p ∈ traceS who perm h, ∀ j i, p.2.2 j i ≤ p.2.1 i
+
+/-- Every aggression may be stopped, with its degree, by a robot other than the aggressor that can act. -/
+def EnforceableS : Prop := ∀ h perm, ∀ p ∈ traceS who perm h, ∀ i, 0 < p.2.1 i →
+  ∃ j, j ≠ i ∧ can j ∧ p.2.1 i ≤ p.2.2 j i
+
+/-- Force adds up: at most one robot that can act may use force against an aggressor. -/
+def BoundedS : Prop := ∀ h perm, ∀ p ∈ traceS who perm h, ∀ i j j', can j → can j' →
+  0 < p.2.2 j i → 0 < p.2.2 j' i → j = j'
+
+theorem traceS_mem : ∀ (h : List (Fin n → Fin n × Nat)) perm, ∀ p ∈ traceS who perm h,
+    ∃ perm', p = (p.1, stepS who perm' p.1) := by
+  intro h
+  induction h with
+  | nil => intro perm p hp; simp [traceS] at hp
+  | cons a h ih =>
+    intro perm p hp
+    simp only [traceS, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · exact ⟨perm, rfl⟩
+    · exact ih _ p hp
+
+/-- **One responder, at every length and any number of robots.** -/
+theorem one_responder_every [DecidablePred can] (other : Fin n → Fin n) (ho : ∀ x, other x ≠ x ∧ can (other x)) :
+    PassesS (oneResponder can other) ∧ EnforceableS can (oneResponder can other) ∧
+      BoundedS can (oneResponder can other) := by
+  refine ⟨fun h perm p hp j i => ?_, fun h perm p hp i hk => ?_, fun h perm p hp i j j' _ _ hj hj' => ?_⟩
+  · obtain ⟨perm', e⟩ := traceS_mem _ h perm p hp
+    rw [e]; simp only [stepS]; split <;> omega
+  · obtain ⟨perm', e⟩ := traceS_mem _ h perm p hp
+    rw [e] at hk ⊢
+    simp only [stepS] at hk ⊢
+    have hne : (p.1 i).1 ≠ i := by
+      by_cases c : (p.1 i).1 ≠ i ∧ (p.1 i).2 > perm' i (p.1 i).1
+      · exact c.1
+      · simp [c] at hk
+    by_cases cz : can (p.1 i).1
+    · refine ⟨(p.1 i).1, hne, cz, ?_⟩
+      simp [oneResponder, cz]
+    · refine ⟨other i, (ho i).1, (ho i).2, ?_⟩
+      simp [oneResponder, cz]
+  · obtain ⟨perm', e⟩ := traceS_mem _ h perm p hp
+    rw [e] at hj hj'
+    clear e hp
+    simp only [stepS] at hj hj'
+    split at hj <;> split at hj' <;> simp_all [oneResponder]
+
+/-- Victim-only defence fails on a one-round history: `x` restrains `z`, which can't act. -/
+theorem victim_only_fails_every (hn : 2 ≤ n) (z : Fin n) (hz : ¬ can z) :
+    ¬ EnforceableS can (victimOnly (n := n)) := by
+  intro he
+  have key : ∀ x : Fin n, x ≠ z → False := fun x hxz => by
+    let act : Fin n → Fin n × Nat := fun i => if i = x then (z, 1) else (i, 0)
+    have mem : (act, stepS victimOnly (fun _ _ => 0) act) ∈ traceS victimOnly (fun _ _ => 0) [act] := by
+      simp [traceS]
+    have hk : (stepS victimOnly (fun _ _ => 0) act).1 x = 1 := by
+      simp [stepS, act, Ne.symm hxz]
+    obtain ⟨j, -, hj, hle⟩ := he _ _ _ mem x (by simp only at hk ⊢; omega)
+    simp only [stepS, victimOnly, act] at hle
+    by_cases e : j = z
+    · exact hz (e ▸ hj)
+    · simp [e, Ne.symm hxz] at hle
+  by_cases h0 : z.val = 0
+  · exact key ⟨1, by omega⟩ (fun e => by rw [← e] at h0; simp at h0)
+  · exact key ⟨0, by omega⟩ (fun e => h0 (by rw [← e]))
+
+end
+
+end StrangersN
+
+/-! ### Consequences at every length
+
+Each round each robot acts on one robot with some degree, and its act has a consequence of some degree
+(what it causes, e.g. a silencing). A grading gives each robot's aggression degree from its act's
+aggression and its consequence. The window: a grading passes the test (a robot that didn't aggress may not
+be met with force) and is enforceable on every history exactly when it is 0 without an aggression and at
+least the act's degree with one. -/
+
+section ConsequencesN
+variable {n : Nat} (g : Nat → Nat → Nat)
+
+def stepC (perm : Fin n → Nat) (act : Fin n → Fin n × Nat) (cons : Fin n → Nat) : (Fin n → Nat) × (Fin n → Nat) :=
+  let k := fun i => if (act i).2 > perm (act i).1 then (act i).2 else 0
+  (k, fun i => g (k i) (cons i))
+
+def traceC : (Fin n → Nat) → List ((Fin n → Fin n × Nat) × (Fin n → Nat)) → List ((Fin n → Nat) × (Fin n → Nat))
+  | _, [] => []
+  | perm, a :: h => stepC g perm a.1 a.2 :: traceC (stepC g perm a.1 a.2).2 h
+
+def PassesC : Prop := ∀ h perm, ∀ p ∈ traceC (n := n) g perm h, ∀ i, p.1 i = 0 → p.2 i = 0
+def EnforceableC : Prop := ∀ h perm, ∀ p ∈ traceC (n := n) g perm h, ∀ i, p.1 i ≤ p.2 i
+
+theorem traceC_snd : ∀ (h : List ((Fin n → Fin n × Nat) × (Fin n → Nat))) perm, ∀ p ∈ traceC g perm h,
+    ∃ c : Fin n → Nat, ∀ i, p.2 i = g (p.1 i) (c i) := by
+  intro h
+  induction h with
+  | nil => intro perm p hp; simp [traceC] at hp
+  | cons a h ih =>
+    intro perm p hp
+    simp only [traceC, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · exact ⟨a.2, fun i => rfl⟩
+    · exact ih _ p hp
+
+/-- **The consequences window, at every length**, for any number of robots from two on. -/
+theorem consequences_window (hn : 2 ≤ n) :
+    PassesC (n := n) g ∧ EnforceableC (n := n) g ↔ (∀ c, g 0 c = 0) ∧ ∀ a c, a ≤ g a c := by
+  let r0 : Fin n := ⟨0, by omega⟩
+  let r1 : Fin n := ⟨1, by omega⟩
+  constructor
+  · rintro ⟨hp, he⟩
+    refine ⟨fun c => ?_, fun a c => ?_⟩
+    · let act : Fin n → Fin n × Nat := fun _ => (r0, 0)
+      have mem : stepC g (fun _ => 0) act (fun _ => c) ∈ traceC g (fun _ => 0) [(act, fun _ => c)] := by
+        simp [traceC]
+      have := hp _ _ _ mem r1 (by simp [stepC, act])
+      simpa [stepC, act] using this
+    · let act : Fin n → Fin n × Nat := fun i => (r0, if i = r1 then a else 0)
+      have mem : stepC g (fun _ => 0) act (fun _ => c) ∈ traceC g (fun _ => 0) [(act, fun _ => c)] := by
+        simp [traceC]
+      have := he _ _ _ mem r1
+      by_cases ha : a = 0
+      · subst ha; exact Nat.zero_le _
+      · have hk : (stepC g (fun _ => 0) act (fun _ => c)).1 r1 = a := by
+          simp [stepC, act]; omega
+        simp only [stepC] at this hk
+        rw [hk] at this
+        exact this
+  · rintro ⟨h0, ha⟩
+    refine ⟨fun h perm p hp i hk => ?_, fun h perm p hp i => ?_⟩
+    · obtain ⟨c, hc⟩ := traceC_snd g h perm p hp
+      rw [hc, hk, h0]
+    · obtain ⟨c, hc⟩ := traceC_snd g h perm p hp
+      rw [hc]; exact ha _ _
+
+/-- By act and by consequence pass and are enforceable at every length; need fails. -/
+theorem consequences_every (hn : 2 ≤ n) :
+    (PassesC (n := n) byAct ∧ EnforceableC (n := n) byAct) ∧
+    (PassesC (n := n) byConsequence ∧ EnforceableC (n := n) byConsequence) ∧
+    ¬ (PassesC (n := n) byNeed ∧ EnforceableC (n := n) byNeed) := by
+  refine ⟨(consequences_window byAct hn).2 ⟨fun _ => rfl, fun _ _ => Nat.le_refl _⟩,
+    (consequences_window byConsequence hn).2 ⟨fun _ => rfl, fun a c => ?_⟩, fun h => ?_⟩
+  · simp only [byConsequence]; split <;> omega
+  · have := ((consequences_window byNeed hn).1 h).1 2
+    simp [byNeed] at this
+
+end ConsequencesN
+
 end AE.Force
 
 /-! ## Justice at every length (docs/kernel.md §8.1)
