@@ -240,6 +240,23 @@ His bridge is a narrower act, arbitration, which he argues presupposes that futu
 What it adds: the clearest statement of the objection that R5 answers. Kheir's way out (arbitration) supplies
 a premise equivalent to openness, the one the model already names.
 
+## Fuenmayor and Benzmüller, "Formalisation and Evaluation of Alan Gewirth's Proof for the Principle of Generic Consistency in Isabelle/HOL" (2018)
+
+Isabelle/HOL theory, 13 pp. (dated 31 October 2018; published in the Archive of Formal Proofs as far as is
+known, which isn't verified). Read in full. A machine-checked Gewirth. Dialectical necessity is modelled as
+Kaplanian indexical validity over a dyadic deontic logic (Carmo and Jones), and the proof follows
+Beyleveld's summary of the argument. It is the closest precedent for this project's method: a classic
+ethical argument made exact, with the premises it needs found by proof and model finding.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| FB1 | Gewirth's argument is valid only with added premises: that necessary goods ground an instrumental "ought" (`explicationGoodness3`), ought implies ought-to-can (`OIOAC`), and that being an agent is essential (`essentialPPA`) | (method) | **parallel**: the model likewise names what its conclusions need (premises.md). Each added premise has a counterpart (justification.md §8): the bridge (§9), the prevention reading of R1, and persistence (`actual_fails_every`, R4 from openness) |
+| FB2 | "Ought implies ought-to-can": if I ought to do X, others ought not to prevent it (Gewirth 1978, pp. 91–95, as quoted) | A | **the prevention reading** (R1's counterfactual clause). Postulated there; here a reading inside the one standard the test selects (#2) |
+| FB3 | A claim right is an obligation on everyone not to interfere, addressed to no one in particular | A | **the model's verdict form**: no robot but x may use x's body; and anyone may stop the aggression (#36) |
+| FB4 | The generalisation from "I" to every agent is "purely logical" (∀-introduction over standpoints) | B | **the model doesn't need it**: the checked theorem gives each agent its right from its own standpoint, and granting it to others (Chitty's point) is a further step. The model's regard for others is R1: every robot's dialogue counts. Its impartiality is renaming (#23) |
+| FB5 | The argument yields claim rights to freedom and well-being, as non-interference | A | **agrees on the core**; Gewirth's positive duties of assistance go beyond the formalised core, and the model refutes them (§8, `omission_dilemma`) |
+| FB6 | Ought implies can (Kant's law) is a theorem of the deontic logic's semantics | (method) | Supports reading the bridge as part of the logic of justification (§9; Russell §5.5; Lean `unless_met`) |
+
 ## Not yet read
 
 Next to read and encode:
@@ -269,7 +286,8 @@ justification.md §9 and Lean `AE.Form`.
 On dialectical necessity: Gewirth, *Reason and Morality* (1978), the Principle of Generic Consistency;
 Beyleveld, *The Dialectical Necessity of Morality* (1991), its defence against objections; Beyleveld and
 Pattinson on precautionary reasoning about agency. Compared from the standard statement of the argument
-in justification.md §8, to be checked against the texts. The three stages (the agent must accept the
+in justification.md §8; Beyleveld's step summary is now checked via Fuenmayor and Benzmüller's
+formalisation (FB1–FB6), but the books are still to be read. The three stages (the agent must accept the
 generic conditions, then claim generic rights, then grant them to all) and Chitty's objection that the
 middle step is only prudential are confirmed from abstracts of Beyleveld (*Human Rights Review*, 2012) and
 Beyleveld and Bos. The texts are open access, but their hosts refused automated download here.

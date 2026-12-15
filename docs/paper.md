@@ -382,6 +382,8 @@ switches.
 
 ## References (to verify)
 
+- Fuenmayor, D., and Benzmüller, C. (2018). "Formalisation and Evaluation of Alan Gewirth's Proof for the
+  Principle of Generic Consistency in Isabelle/HOL." Archive of Formal Proofs. (read)
 - Kheir, H. (2023). "Bridging the Use-Ownership Gap: A Reformulation of Hoppe's Argumentation Ethics on
   Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. (read)
 - Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. (via

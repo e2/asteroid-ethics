@@ -1013,13 +1013,48 @@ necessary goods. So it must claim rights to them. The sufficient reason for its 
 prospective purposive agent, so it must grant the same rights to every such agent: the Principle of Generic
 Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
 *dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
-assertion about the world. (This account follows the standard statement of the argument; the texts are in
-the reading queue, literature.md, and the comparison below is to be checked against them.)
+assertion about the world. (The steps below follow Beyleveld's summary, ch. 2 of the 1991 book, as
+Fuenmayor and Benzmüller (2018) quote it; Gewirth's and Beyleveld's books themselves are still in the
+reading queue.)
+
+**A machine-checked Gewirth.** Fuenmayor and Benzmüller (2018) formalise the argument in Isabelle/HOL. They
+use a dyadic deontic logic (Carmo and Jones), with Kaplan's contexts standing for an agent's standpoint, so
+that dialectical necessity becomes truth in every context (indexical validity). Their proof follows
+Beyleveld's steps:
+1. I act for a purpose.
+2. It is good for me.
+3. Freedom and well-being (FWB) are needed for any purpose.
+4. So they are necessary goods for me.
+5. So I have a claim right to them.
+13. So every agent has.
+
+It goes through only with premises they had to add, and each has a counterpart in the model:
+- *Necessary goods ground an instrumental "ought"* (their `explicationGoodness3`, which they call the
+  weakest premise they could find). This is the prudential-to-deontic step, so it is the model's bridge
+  (§9), and it is where both arguments meet the is–ought objection.
+- *Ought implies ought-to-can* (`OIOAC`), in Gewirth's words: if I ought to do X, I ought "not to be
+  prevented from doing X". This is the model's prevention reading. R1 counts a dialogue that force
+  prevented, and such a dialogue presupposes that no one may prevent it. What they postulate, the model
+  takes as a reading, and the test selects answerability, the standard that contains it, among seven (#2).
+- *Being an agent is essential* (`essentialPPA`): one is an agent even when not acting. Without it a right
+  would last only while one acts, which is Murphy and Callahan's objection (MC2) in Gewirth's setting. The
+  model derives the same persistence: the standard counting only dialogues in progress fails its own test
+  (`actual_fails_every`), and openness gives R4 (#33).
+- *A claim right is an obligation on everyone not to interfere* (`RightTo`), addressed to no one in
+  particular ("other-directed"). That is the form of the model's verdict, "no robot but x may use x's
+  body", and why anyone may stop an aggression (#36).
+
+The checked theorem says that from each agent's own standpoint, that agent has the right, for every
+standpoint. The step Chitty disputes, that each agent must grant the right to *others* from its own
+standpoint, is the generalisation from "I" to all, which Gewirth calls purely logical. The model doesn't need
+it. A proposer's norm is tested against every robot's counted dialogue, its victim's included (R1 counts
+them all), and renaming the robots renames the verdict (#23). So the model's other-regarding step is a
+premise in plain view, R1, not a logical generalisation over standpoints.
 
 **The self-application test is a dialectically necessary method.** It asks what a proposer must be
 guaranteed from its own standpoint, given what its proposing presupposes (§4). It doesn't ask what is true
-of the world. So the model makes Beyleveld's method exact for one kind of act, and Gewirth's universalising
-step needs no premise here: renaming the robots renames the verdict (#23).
+of the world. So the model makes Beyleveld's method exact for one kind of act. Impartiality needs no
+premise (renaming, #23), and regard for others comes from R1, as above.
 
 **From argument to action changes nothing formal.** The model's dialogue is a use of means by a robot for a
 purpose; nothing in it depends on the content of speech. Read "dialogue" as "purposive action" and every
@@ -1029,7 +1064,8 @@ and the model has the same step in the test itself: a proposer must be guarantee
 presupposes. That shared step is where both arguments meet the is–ought objection (§9 of paper.md;
 premises.md R1, kind E).
 
-**Where they part: positive rights.** For Gewirth, well-being includes basic goods, and the PGC requires
+**Where they part: positive rights.** The formalised core gives only a negative claim right: others must
+not interfere with one's freedom and well-being. So far the two arguments agree. For Gewirth, well-being includes basic goods, and the PGC requires
 assisting others to them when one can at no comparable cost. In the model that is the omission reading of
 prevention: withholding what another needs to argue prevents its argument. It fails the self-application
 test, whatever settles which simultaneous dialogues count. Where the needy robot's claim counts at a point
@@ -1085,7 +1121,9 @@ are honest about Hume's law:
 
 Avalos (2026, AV1) says AE doesn't meet the unless clause. That holds of Hoppe's statement, which treats a
 norm as made true by an act's presuppositions. In the model the clause is met in the second way, at the price
-of that clause: the bridge is the one thing a metaethical critic has to deny. The bridge isn't the conclusion
+of that clause: the bridge is the one thing a metaethical critic has to deny. Formal deontic logic routinely takes this route: in
+Carmo and Jones's logic "ought implies can" is a theorem of the semantics, and Fuenmayor and Benzmüller add
+"ought implies ought-to-can" as an axiom to make Gewirth's proof go through (§8). The bridge isn't the conclusion
 in disguise. It mentions no aggression, property or body, and holds for any rule. It selects self-ownership
 and possession among rivals stated in the same terms (#1–2). So every metaethical objection has one place to
 land, kind E:

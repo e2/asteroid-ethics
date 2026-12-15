@@ -162,8 +162,10 @@ Done:
    test: it is a reading, and given it with enforceability, defence is unique (`sum_unique`).
 6. **Authority's roles** (kernel.md §11): an arbiter and Nozick's agency are measured (#41). Next: Kant's
    and Locke's arguments as rules, and an arbiter in the engine itself.
-7. **Gewirth** (justification.md §8): read Gewirth (1978) and Beyleveld (1991; open-access 2012 paper
-   blocked to automated download), check §8 against them,
+7. **Gewirth** (justification.md §8): compared with Fuenmayor and Benzmüller's Isabelle/HOL proof
+   (literature FB1–FB6): their added premises are the model's bridge, prevention reading and persistence.
+   Still to do: read Gewirth (1978) and Beyleveld (1991; open-access 2012 paper blocked to automated
+   download), check §8 against them,
    and encode the PGC's duty of assistance "at no comparable cost" as a rule in `ae justify necessity`
    (the surplus case predicts it fails), and precaution about agency as a custody graded by probability.
 8. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
