@@ -385,11 +385,11 @@ can't carry it. What remains open is stated, along with what it would take to se
 
 ---
 
-## References (to verify)
+## References
 
 * Apel, K.-O. (1973). *Transformation der Philosophie*. Suhrkamp.
 * Ashbach, J. (2021). "Limited Self-Ownership: The Failure of Argumentation Ethics." *Journal of
-  Libertarian Studies* 25(1): 272–96.
+  Libertarian Studies* 25(1): 272–98.
 * Brennan, J. (2013). "Hoppe's Argumentation Ethics Argument Refuted in Under 60 Seconds." *Bleeding Heart
   Libertarians*, 12 December.
 * Dominiak, Ł. (2023). "Argumentation Ethics, Self-Ownership, and Hohfeldian Analysis of Rights." *Journal
@@ -398,14 +398,14 @@ can't carry it. What remains open is stated, along with what it would take to se
   Libertarian Theory of Punishment and Self-Defense." *Journal of Libertarian Studies* 27(1): 38–61.
 * Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
   *Reason Papers* 35(1): 92–106.
-* Friedman, D. D. (1994). "A Positive Account of Property Rights." *Social Philosophy & Policy* 11(2).
+* Friedman, D. D. (1994). "A Positive Account of Property Rights." *Social Philosophy & Policy* 11(2): 1–16.
 * Habermas, J. (1983). *Moralbewußtsein und kommunikatives Handeln*. Suhrkamp.
-* Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
+* Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2 (September 1988).
 * Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism*. Kluwer.
 * Kinsella, N. S. (1996). "Punishment and Proportionality: The Estoppel Approach." *Journal of
-  Libertarian Studies* 12(1).
+  Libertarian Studies* 12(1): 51–73.
 * Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
-  of Libertarian Studies* 20(2).
+  of Libertarian Studies* 20(2): 53–64.
 * Rothbard, M. N. (1982). *The Ethics of Liberty*. Humanities Press.
 * Schelling, T. C. (1960). *The Strategy of Conflict*. Harvard University Press.
 * Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
