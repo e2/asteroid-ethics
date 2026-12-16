@@ -199,14 +199,22 @@ pub struct TraceStep {
     pub state: State,
 }
 
+/// One round's outcomes: (F option, Ds' moves, mistake, pre-emptive strikes, the state it leads to).
+pub type RoundMove = (FOpt, Moves, Slip, Vec<(Unit, Unit)>, State);
+
 /// Every (F option, Ds' moves, lot, mistake) of one round with the state it leads to.
-pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<(FOpt, Moves, Slip, Vec<(Unit, Unit)>, State)> {
+pub fn round_moves(ctx: &Ctx, st: &State, rnd: usize) -> Vec<RoundMove> {
+    round_moves_with(ctx, st, rnd, &|s| enforce_options_at(ctx, s, rnd), &|s| f_options(ctx, s, rnd))
+}
+
+/// `round_moves` with the enforcement options and the proposer's options given (single deviations).
+pub fn round_moves_with(ctx: &Ctx, st: &State, rnd: usize, enforce: &dyn Fn(&State) -> Vec<State>, fopts: &dyn Fn(&State) -> Vec<FOpt>) -> Vec<RoundMove> {
     let mut out = Vec::new();
     let nd = ctx.na as usize;
     for st in &crate::engine::drone_options(ctx, st) {
-        for st2 in enforce_options_at(ctx, st, rnd) {
+        for st2 in enforce(st) {
             let strip = ctx.agents & !st2.alive;
-            for fopt in f_options(ctx, &st2, rnd) {
+            for fopt in fopts(&st2) {
                 let choices = all_choices(ctx, st, &st2, fopt.proposer);
                 let mut all: Vec<Moves> = vec![[Move::NONE; crate::params::MAX_D]];
                 for (i, (rs, ps, ks)) in choices.iter().enumerate() {

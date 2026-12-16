@@ -48,7 +48,7 @@ cargo build --release
 ./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text
 ./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
-./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, custody, revision, dominance, conventions, mixed, drones, fleets
+./target/release/ae variation world                 # world, mistakes, deviations, coalition, defence, evidence, authority, coverage, deterrable, custody, revision, dominance, conventions, mixed, drones, fleets
 ./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
 ./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
 ./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
@@ -89,6 +89,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |
+| `deviation` | single deviations: every functional unit in character but one unit, once, compared with the same round in character (`ae variation deviations`, kernel.md §9.16) |
 | `mixed` | robots that read one convention differently, in one world: own readings, common ground, prior agreement (`ae variation mixed`, a separate model; docs/kernel.md §9.14) |
 | `force` | degrees of force (../docs/justification.md §4): proportionality and agents who can't argue |
 | `justify` | the justification model (../docs/justification.md): two robots, every norm for both bodies and one good, answerability and its rivals, the self-application test, copyable goods, viability through the engine, and the check against ../lean/Justify.lean |

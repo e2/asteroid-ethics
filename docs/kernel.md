@@ -1010,6 +1010,41 @@ at the threshold every `t` costs the same. Above it, pardon at once. Missing hal
 there is no choice: every repeat is lost. Holding never recovers a loss; it prevents the next. This measures
 prudence under R7‴, a reading the test passes; it selects none.
 
+### 9.16 Single deviations (`ae variation deviations`)
+
+In character, a functional unit acts within the rules and prudently: no mistakes, and only what J3 admits.
+The Ds stay free to do anything (W5). A single deviation is one act out of character, by one unit, in one
+round: an honest mistake (a taking, a breach of a cover, or with `--prepared` what looks like a preparation
+for a kill), or an imprudent but permitted act, which is a norm, a cut or a pardon the engine offers with
+J3 off and not with it on. Each is compared with the same round played in character from the same state:
+for a mistake, the round without it; for an imprudent proposal, the proposer doing nothing; for a pardon,
+the round's in-character options. Both continue in character to the horizon, with every move of the Ds.
+
+| | 2F 1D, h=3 | 3F 1D, h=2 | 2F 1D, `--prepared`, h=3 |
+|---|---|---|---|
+| in character: a functional unit answered, or one killed by another | none | none | none |
+| mistakes (takings, breaches, preparations): new outcomes | none (54,645) | none (6,714) | none (73,650) |
+| imprudent norms: new outcomes | none (15,368) | none (1,102) | none (20,696) |
+| imprudent pardons of a killer: new outcomes, failures among them | 40 of 40, a failure | 63 of 63, no failure | (none offered) |
+| a deviant, or another unit, answered | never | never | never |
+
+An honest mistake is confessed, paid and absorbed: nothing becomes reachable that its counterpart can't
+reach, and no functional unit is ever answered for it. A single imprudent norm opens nothing within these
+horizons, unlike §9.4's worlds without J3, where every proposal may be imprudent. The one deviation that
+opens a failure is an imprudent pardon of a killer: with two functional units the pardoned killer may kill
+the last one, which is what J3's pardon rule is for. Comparing each deviation with its counterpart, rather
+than counting outcomes, ties a difference to one act; mistakes and imprudent norms show none. Imprudent cuts
+are never offered in these worlds.
+
+Narrower characters get the same test: in-character runs and the continuation keep the character, and one
+round from each in-character state is played out of it (2F 1D, h=3). A strict community, which never
+forgives or pardons, forgiving once (2,846 instances); a lenient one, which forgives or pardons whenever it
+may, collecting once instead (1,006); a D that only takes, killing, arming or imposing once (5,794). None
+opens a failure or makes a functional unit an aggressor; the new ends are the act's own (a pardon, a
+collection, a unit lost to a kill). This tests the rules against conduct, not the rules' justification, and
+proves nothing beyond these sizes (`rust/src/deviation.rs` tests `in_character_no_functional_unit_is_answered`,
+`one_act_out_of_character_opens_no_failure`).
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument
