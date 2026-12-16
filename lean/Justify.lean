@@ -2715,8 +2715,8 @@ theorem lasting_not_unique :
   refine ⟨⟨defence_le_estoppel, fun _ => Nat.le_refl _⟩, ⟨fun _ => Nat.le_refl _, defence_le_estoppel⟩, ?_⟩
   intro h; have := congrFun h [0, 1]; simp [estoppel, defence] at this
 
-/-- Punishment (a strike, degree 2, after any aggression, whatever its degree) fails under both. -/
-theorem punishment_fails_lasting : ¬ PassesLasting (fun ks => if ks.any (· > 0) then 2 else 0) := by
+/-- Excess force (a strike, degree 2, after any aggression, whatever its degree) fails under both. -/
+theorem excess_fails_lasting : ¬ PassesLasting (fun ks => if ks.any (· > 0) then 2 else 0) := by
   intro h; have := h [1]; simp [estoppel] at this
 
 /-! ### A failed accusation (premises.md #48; Hoppe 2016, literature HO8)
@@ -2785,7 +2785,7 @@ theorem bare_owes_nothing_liable (c : List (Nat × Nat) → Nat) (h : PassesLiab
   have := h hs; rw [damage_zero hs h0] at this; omega
 
 /-- One backed by a threat that compelled `t` of the accused's time (`[(0, 0), (2, t)]`, newest first):
-compensation for that time passes, and anything beyond it, punishment in goods, fails, as for a destroyed
+compensation for that time passes, and anything beyond it, a surcharge in goods, fails, as for a destroyed
 good in #35. -/
 theorem threat_after_liable (t : Nat) :
     PassesLiable damage ∧ damage [(0, 0), (2, t)] = t ∧ ¬ PassesLiable (fun hs => damage hs + 1) := by

@@ -1,6 +1,6 @@
 deterrable D: 2 functional units + D, h=3, burden of proof. p: share of D's aggressing strategies
 that end with it free. A D that weighs gain G against an act cost c is deterred under the just response
-(restitution, no punishment) iff p < c/G. s: the punishment, in multiples of G, that would deter a D whose act
+(restitution, no surcharge) iff p < c/G. s: the surcharge, in multiples of G, that would deter a D whose act
 costs nothing (p/(1-p)); beyond the act's degree it is refuted, up to it only R7′ permits it (#24): for comparison
   missed proof                  p    s needed
       0% two testimonies    0.00%       0.000
@@ -16,6 +16,6 @@ costs nothing (p/(1-p)); beyond the act's degree it is refuted, up to it only R7
 
 under the just response a D is deterred exactly when the chance it goes free is below what acting costs it,
 relative to the gain: certainty is the only lever. Severity would also deter, but every degree of it beyond
-return is punishment: refuted beyond the act's degree, and up to it permitted only under R7′, which common
+return is a surcharge: refuted beyond the act's degree, and up to it permitted only under R7′, which common
 ground excludes (#51). So on common ground the just order deters through certainty alone. That is what
 criminology finds works best (Nagin 2013), here for a different reason: severity is excluded, not weak

@@ -34,7 +34,7 @@ The enumeration shows that a world as in §1, with units that follow the law and
 suffices; that part rests on the world and on character (§10).
 
 **The criterion is justice, not survival** (§8.1). Part (b) of the question is kept as corroboration: a
-community can survive under a rule the justification model refutes under R7 and R7″ (punishment, §9.12), and lose every
+community can survive under a rule the justification model refutes under R7 and R7″ (a surcharge, §9.12), and lose every
 member without anyone acting unjustly (§9.9). What the engine must show is that its members never use force the
 law doesn't permit, checked at every step, not by counting scenarios.
 
@@ -114,11 +114,11 @@ cases. If the D still holds what it took, the seizure answers an act in progress
 the reading just named). If the D consumed it, the seizure is compensation after the act, and needs
 liability (R7″: the exemption lasts for the aggressor's goods, up to the damage; `ae justify
 compensation`). E4 caps every settlement at what was taken, which is that bound. So the engine's
-settlements rest on R7″ for goods, never on the lasting exemption R7′, and they take nothing for punishment.
-The justification model refutes punishment beyond the act's degree under every reading, and punishment up to
-it, of the body or in goods (punitive seizure, justification.md §4), under R7 and R7″; it is consistent only
+settlements rest on R7″ for goods, never on the lasting exemption R7′, and they take no surcharge.
+The justification model refutes excess force (beyond the act's degree) under every reading, and force after the act up to
+it, of the body (late force) or in goods (a surcharge, justification.md §4), under R7 and R7″; it is consistent only
 under the lasting exemption R7′, which nothing selects. So the kernel keeps to common ground (§9.14) and has
-no punishment; `--punish` adds it to test whether survival notices (§9.12), and E4 rejects it (§8.1). Force goes no further:
+no late force and no surcharge; `--surcharge` adds it to test whether survival notices (§9.12), and E4 rejects it (§8.1). Force goes no further:
 
 | Aggression | Consequence |
 |---|---|
@@ -350,7 +350,7 @@ which functional units use force:
 | E2, proportionate force | a unit is removed (a strike) only for a kill; any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only`, for the degree; on timing see §5.3 |
 | E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
 | E4, restitution, no more | a settlement takes from a taker no more than it took: its pledge pays at most what it owes, and no settlement takes it twice. Checked, not proved in Lean |
-| E5, mistakes repaid, never punished | a unit whose only wrong is an honest mistake (W8) is neither removed nor disabled for it, and the mistake is repaid in the next enforcement: what it believed doesn't matter, and it owes restitution and no more (issue 007, Devrim 2026). Checked, not proved in Lean |
+| E5, mistakes repaid, never surcharged | a unit whose only wrong is an honest mistake (W8) is neither removed nor disabled for it, and the mistake is repaid in the next enforcement: what it believed doesn't matter, and it owes restitution and no more (issue 007, Devrim 2026). Checked, not proved in Lean |
 
 In Lean (`AE.Justice`), for an abstract step: E1 and E2 hold of every enforcement step that uses no more
 force than the response to what is proven (`e1`, `e2`, and within the force window `e2_window`), so of
@@ -361,7 +361,7 @@ The tests check them on every step reachable within three rounds: the kernel; wi
 evaluation; under every record; with visible preparation; pledges; disguises under both readings; drones under every
 custody; owners with transfers and prices (two aggressors: `--ignored`). Every step passes, removals and
 disablings occur (the checks aren't vacuous), and a test confirms each check catches its violation. With
-`--punish on` E4 fails, as it should: punishment is outside the kernel's common ground even where nothing fails (§9.12).
+`--surcharge on` E4 fails, as it should: a surcharge is outside the kernel's common ground even where nothing fails (§9.12).
 
 What became of the aggressions is a fact about who was able to act, not about the rules. Each report ends
 with a **remedy** line: remedied (or none), proven but unremedied (nobody able was left), or unproven (no
@@ -642,7 +642,7 @@ its own contract.
 ### 9.9 The derived core and the conventions (`ae variation conventions`)
 
 justification.md derives the ban on aggression against bodies, and possession of goods given `reliance`. It
-doesn't derive defence, restitution, contracts, wills or punishment (justification.md §6). This study runs the
+doesn't derive defence, restitution, contracts, wills or late force (justification.md §6). This study runs the
 engine with the derived core as the only law, then adds each convention (2F and 1 D; prudence other
 than defence, K2 and J3, stays on; the settling of debts for takings, by payment, seizure, disabling a
 resister or the victim's pardon, is part of enforcement and stays on too):
@@ -798,9 +798,9 @@ and with evaluation (K2) a harmful proposal is declined anyway.
 - **No wills** (`--wills off`): with one D, no count changes. With two Ds the rare gap of §9.5 disappears:
   it came from a D inheriting a defer.
 - **Ostracism on testimony**: §9.3.
-- **Punishment** (`--punish on`): a victim may take back twice what was taken, restitution and as much
-  again. Nothing fails: the states close at round 10 with 39,328 states and no failure (`ae reach --punish
-  on`), and in `ae variation world` the row "victims may punish" fails in 0.00% at h=3. Without defence it
+- **Surcharge** (`--surcharge on`): a victim may take back twice what was taken, restitution and as much
+  again. Nothing fails: the states close at round 10 with 39,328 states and no failure (`ae reach --surcharge
+  on`), and in `ae variation world` the row "victims may surcharge" fails in 0.00% at h=3. Without defence it
   changes little (`ae variation conventions`: 41.20% failing, against 41.55% for the core alone). So survival can't tell a just rule
   from one the justification model refutes under R7 and R7″; the justice check can, and E4 rejects it (§8.1).
 - **Disguised proposals** (`--disguise speech|author`). The kernel's record of never failing rests on
@@ -928,7 +928,7 @@ dealt.
 
 | Kind | Questions | Own reading: feud | all act | Common ground: feud | a wrong stands |
 |---|---|---|---|---|---|
-| the wider reading permits more against the rogue | punishment (R7′), compensation (R7″), seizure from its goods (C4), a stranger's late answer (C10), a graver degree (C11) | 81.76% | 3 of 4 rounds | 0 | no |
+| the wider reading permits more against the rogue | late force (R7′), compensation (R7″), seizure from its goods (C4), a stranger's late answer (C10), a graver degree (C11) | 81.76% | 3 of 4 rounds | 0 | no |
 | it permits force against another robot | the author of an order (C5), a hazard's holder (C12), a partner (C13) | 96.62% | 4 of 4 rounds | 0 | no |
 | it says a good is another's | C1, C2, C3, C6, C8; C7, C9 | 96.62% | 4 of 4 rounds | 0 | yes |
 
@@ -959,10 +959,10 @@ is premised, not derived. Strangers have no prior deal: an abandoned good and an
 they are.
 
 **In the engine.** Per-reading classification doesn't fit the engine, where the revealed set is one record
-every member must prove, so the duration question is checked by composition. With one D and `--punish on`,
-a victim punishes in 39.50% of the scenarios (2F, h=3; 23.08% for 3F at h=2). Where the victim reads R7′ and
+every member must prove, so the duration question is checked by composition. With one D and `--surcharge on`,
+a victim surcharges in 39.50% of the scenarios (2F, h=3; 23.08% for 3F at h=2). Where the victim reads R7′ and
 another unit R7, each of those is a contested act, and `own_feud` says what follows while both act. On
-common ground the kernel is the world without punishment, which fails in none; the world with it fails in
+common ground the kernel is the world without a surcharge, which fails in none; the world with it fails in
 none either, so survival alone doesn't see the dispute.
 
 So disagreement on a convention is no reason to give up the kernel's burden of proof; it is a reason to
@@ -1104,18 +1104,18 @@ Every failure is a D that goes free, and no innocent is ever stopped: the burden
 coverage. Failure grows from the first missed act, and no rule of proof makes up for it. A missed act
 leaves its victim's word alone, or nothing if the victim is dead. The kernel deters no one, because every D
 strategy counts, so coverage buys stoppability, not deterrence. Criminology's finding is the human analogue:
-the certainty of being caught deters far more than the severity of punishment (Nagin 2013), and police
-deter most as visible sentinels. The kernel's design matches it. Punishment is outside the kernel's common ground (beyond the degree refuted, up to it
+the certainty of being caught deters far more than the severity of the sanction (Nagin 2013), and police
+deter most as visible sentinels. The kernel's design matches it. Severity is outside the kernel's common ground (beyond the degree refuted, up to it
 permitted only under R7′), and everything rests on the record (certainty). The kernel's removal of killers is
 incapacitation, not deterrence: E2 allows it only for a kill.
 
 **A deterrable D** (`ae variation deterrable`). This D chooses its strategy instead of trying every one. It
 weighs a gain G, kept if it goes free, against a cost c of acting. If stopped, it loses the gain (the just
-response) and, under punishment, which only R7′ permits up to the degree, s·G more. Let p be the measured share of aggressing
+response) and, under a surcharge, which only R7′ permits, s·G more. Let p be the measured share of aggressing
 strategies that end free: 0.48% (two testimonies) to 1.91% (own sight) with a tenth of acts missed, and
 9.28% to 59.20% with all of them missed. Under the just response the D is deterred exactly when p < c/G, so
-certainty is the only lever. Severity would add one, but every degree of it beyond return is punishment.
-The punishment that would deter a D that acts for free, p/(1−p), is small where coverage is high (0.005–0.02
+certainty is the only lever. Severity would add one, but every degree of it beyond return is a surcharge.
+The surcharge that would deter a D that acts for free, p/(1−p), is small where coverage is high (0.005–0.02
 at a tenth missed) and above 1 where a private act goes unseen and only one's own sight counts. So the just
 order deters through certainty alone, which is what criminology finds works best (Nagin 2013). Here the
 reason is different: severity is excluded, not weak. This is a study of a chooser placed in the kernel's

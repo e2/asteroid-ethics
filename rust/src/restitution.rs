@@ -321,7 +321,7 @@ pub fn report(rounds: usize) -> String {
             }
         }
     }
-    out += "\nrestitution in kind passes under both readings, and punishment in goods under neither; substitute restitution,\n";
+    out += "\nrestitution in kind passes under both readings, and a surcharge in goods under neither; substitute restitution,\n";
     out += "the engine's seizure of an aggressor's property while it withholds what it took, is permitted exactly when an\n";
     out += "aggressor's exemption covers its goods, as the force window's does its body\n";
     out
@@ -354,9 +354,9 @@ pub fn compensation(rounds: usize) -> String {
     }
     out += "\ncompensation is refuted while the exemption lasts only as long as the act: the act is over once the good is\n";
     out += "destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting\n";
-    out += "exemption (R7') also permits punitive seizure, so compensation doesn't select estoppel: liability, up to the\n";
-    out += "damage, permits it and refutes punishment. Whoever holds that compensation is owed gives up R7, and the choice\n";
-    out += "left, liability or the lasting exemption, is the dispute between restitution and retribution. Every reading,\n";
+    out += "exemption (R7') also permits a surcharge, so compensation doesn't select estoppel: liability, up to the\n";
+    out += "damage, permits it and refutes the surcharge. Whoever holds that compensation is owed gives up R7, and the choice\n";
+    out += "left, liability or the lasting exemption, is the dispute between restitution and surcharge. Every reading,\n";
     out += "no exemption included, is consistent and enforceable: taking back a good uses none of the aggressor's means,\n";
     out += "so with goods the test doesn't select a reading, as it does with force; only compensation separates them\n";
     out

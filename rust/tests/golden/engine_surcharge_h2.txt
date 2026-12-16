@@ -1,4 +1,4 @@
-# report --punish on --ablations 2
+# report --surcharge on --ablations 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
 total scenarios: 796,070,649   unique conclusions: 8   distinct end states: 7,088

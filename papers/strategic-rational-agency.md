@@ -28,7 +28,7 @@ from focal points corroborate this but can't carry it: the first tells equally a
 the second is an empirical prediction, and the third defends whatever division happens to be focal. Every step is
 checked in a machine model of arguing robots (Asteroid Ethics), by proofs or exhaustive checks. The claim
 of a priori necessity is narrowed to what that model supports: excluding unprovoked force, and bounding the
-response. How long an aggressor's exemption lasts, and who may punish, remain conventions.
+response. How long an aggressor's exemption lasts, and who may use late force, remain conventions.
 
 ---
 
@@ -221,7 +221,7 @@ That makes it a truce, not an ethical constraint. The strategy that keeps AE's c
   force an aggressor can't object to, this proportionate defence is the only one that both passes the
   self-application test and is enforceable, for any scale of force and any number of agents (AE-M
   `windowN`, `proportionate_onlyN`). Unlimited response (forfeiture, the aggressor made an outlaw) fails the
-  test, and no response at all leaves aggression unstoppable (AE-M #44). Punishment after the act has ended is refuted under the reading that the
+  test, and no response at all leaves aggression unstoppable (AE-M #44). Force after the act has ended is refuted under the reading that the
   exemption ends with the act (AE-M #24, `now_unique`, `estoppel_fails_now`).
 * **Who responds:** while an aggression lasts, anyone may stop it. If only the victim could respond, an
   aggression against a victim that can't act would be unstoppable (AE-M #36, `victim_only_unenforceable`).
@@ -303,7 +303,7 @@ until the blow falls is unenforceable (AE-M #6, `threat_answer`).
 In practice, the threatened party asks the armed one to stand down, and restrains it if it refuses. Force
 is used only on proof: a unit is removed or disabled only if it is proven an aggressor, is armed and
 refuses to stand down, or owes what it took (AE-M, justice property E1). An honest unit that complies is
-never stopped, and one that made a mistake repays it and is never punished (E5).
+never stopped, and one that made a mistake repays it and is never surcharged (E5).
 
 What counts as proof is itself measured. Where acts are seen only by their parties, trusting one testimony
 lets a liar stop an innocent and starts cascades. Two testimonies never do against a single liar, and in
@@ -336,8 +336,8 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
 * **No obligation to argue.** Nothing here makes anyone argue. The result binds norms, not agents.
 * **Fit.** Whether the model's dialogues are argumentation is a judgment about the model. The model can
   only show that its conclusions don't depend on the details a critic targets.
-* **Conventions remain.** Whether an aggressor's exemption ends with its act or lasts (so that punishment
-  or estoppel is consistent), and who may punish after the act (the victim only, or anyone): both readings
+* **Conventions remain.** Whether an aggressor's exemption ends with its act or lasts (so that force after it,
+  estoppel, is consistent), and who may use late force after the act (the victim only, or anyone): both readings
   of each pass the test. Kinsella's own arguments for the lasting reading (1992, 1996) don't select it: a
   changed mind admits the act was wrong, not that force after it is permitted; a norm's sanction can be
   defence and restitution; and the exemption ends with the act, not at a moment (AE-M literature KE4–KE6).
@@ -364,7 +364,7 @@ answered. Two
 * **One holder at a time.** The model assumes each agent argues with its own body and each resource has
   one holder at a time. Conjoined twins who share one heart from the same moment (Wollen 2022) break both
   assumptions. No result here covers them; any tie rule would be a convention.
-* **Fault.** Honest mistakes are repaid and never punished. A burden imposed on another must be accepted,
+* **Fault.** Honest mistakes are repaid and never surcharged. A burden imposed on another must be accepted,
   if an act that leaves another unable to argue uses its body. Whether a holder answers for a hazard it
   didn't contain is a convention (AE-M #40).
 

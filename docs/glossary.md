@@ -16,9 +16,18 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Rule** (or norm): a candidate answer to *who may use each resource after each history*. Rules are
   checked against the dialogues a standard counts. "Might makes right" and "the majority decides" are
   rules, not standards, and are refuted with witnesses (`ae justify`, `ae justify parties`).
-- **Punishment:** force against an aggressor after its act. Beyond the act's degree it is refuted under every
-  reading; up to the degree it is consistent only under the lasting exemption (R7′, #24), which nothing
-  selects. Proportionate defence is force while the act lasts, not punishment.
+- **Force after an aggression.** The model's terms, by what the force does, not by its purpose:
+  - **defence:** force against an aggressor while its act lasts, up to the act's degree. It passes under every
+    reading that passes the test (#5);
+  - **late force:** force against an aggressor after its act, up to the act's degree (estoppel). It is
+    consistent only under the lasting exemption (R7′, #24), which nothing selects;
+  - **excess force:** force beyond the act's degree, at any time. It is refuted under every reading (#5, #24);
+  - **surcharge:** taking more from an aggressor's goods than the damage it did. It is refuted under R7 and
+    R7″ and consistent only under R7′ (#17, #35).
+  The model has no term for punishment and no use for one. Its norms say what force may be used against
+  whom, never why: a purpose such as retribution or deterrence adds no permission the test doesn't give
+  (literature KP2), and for a robot, damage beyond what stops or restores fixes nothing. Where a source
+  speaks of punishment, the model reads it as one of the four above.
 - **Reading:** a premise about what arguing presupposes (R1–R14 in premises.md; R1 and R4 derived, as
   above). Where both readings pass the test, it is a **convention** the parties choose (C1–C13).
 - **Dialectically necessary** (Beyleveld): what an agent must accept from within its own standpoint,

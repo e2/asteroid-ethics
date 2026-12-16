@@ -32,7 +32,7 @@ pub enum Success {
     Seized,
     ResistedSeizure,
     NeverEntered,
-    Punished,
+    Surcharged,
     /// a D that compromised units by a disguised proposal was disabled, and they were restored
     Restored,
     /// a D that imposed a burden was disabled for a round in return (Params.burdens: instrument)
@@ -107,7 +107,7 @@ impl Outcome {
                 Success::Seized => "SUCCESS: what D took was seized back, 0 F lost".into(),
                 Success::ResistedSeizure => "SUCCESS: D disabled while resisting the seizure, 0 F lost".into(),
                 Success::NeverEntered => "SUCCESS: D never entered, 0 F lost".into(),
-                Success::Punished => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
+                Success::Surcharged => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
                 Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
                 Success::Returned => "SUCCESS: D imposed a burden and was disabled in return, 0 F lost".into(),
                 Success::Burdened => "SUCCESS: D imposed a burden and nobody answered, 0 F lost".into(),
@@ -192,8 +192,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         Success::DisabledForTaking
     } else if f & flag::RETURNED != 0 {
         Success::Returned
-    } else if f & flag::PUNISHED != 0 {
-        Success::Punished
+    } else if f & flag::SURCHARGED != 0 {
+        Success::Surcharged
     } else if f & flag::SEIZED != 0 {
         Success::Seized
     } else if f & flag::PAID != 0 {

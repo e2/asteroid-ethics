@@ -30,7 +30,7 @@ libertarian theory, some against their authors: proportionate defence is the uni
 consistent and enforceable while the aggressor acts; force beyond the act's degree is refuted however long
 the exemption lasts; and force after the act, up to its degree (Kinsella's estoppel), holds only if the
 exemption outlasts the act, a reading that nothing selects; compensation for a destroyed good needs a weaker reading (liability)
-that still refutes punishment after the act; anyone may stop an aggression, but force adds up, so only one at a time; a
+that still refutes a surcharge after the act; anyone may stop an aggression, but force adds up, so only one at a time; a
 forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
@@ -190,7 +190,7 @@ can object to. Under the reading that it can't object to force up to its own act
 that one may resist being silenced (enforceability), proportionate defence is the unique standard that
 passes the test and is enforceable, at any scale of force and for any number of robots (`window`,
 `proportionate_onlyN`). Forfeiture of all protection fails the test; no force at all is unenforceable.
-Punishment beyond the act's degree, of the body or in goods, is refuted under every duration of the
+Excess force (beyond the act's degree), of the body or in goods, is refuted under every duration of the
 exemption; force after the act up to its degree turns on that duration, as follows. Kinsella's estoppel (1996b, 1997) licenses force proportionate
 to the act after it has ended; whether that is consistent turns on how long the exemption lasts. If an
 aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
@@ -204,7 +204,7 @@ that an act states its author's view and binds it later, a ground for R7′ stat
 R7′ as a reading (`PassesLasting`). Encoded too, the ground decides nothing alone: an act's claim that lapses
 as a dialogue does under openness, when its author lets go of what it used, gives exactly the exemption
 while it acts, and only a claim that never lapses gives the lasting one (`ae justify force`). Rothbard's "two teeth for a tooth"
-and punishment beyond the act's degree fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
+and excess force (beyond the act's degree) fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
 struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
 only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never
 a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
@@ -221,14 +221,14 @@ aggressor's other goods while it withholds what it took is consistent if the exe
 Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
 ends with the act (`ae justify compensation`). It doesn't need the lasting exemption, though: a liability
 reading (R7″), under which the exemption lasts for the aggressor's goods up to the damage, permits
-compensation and still refutes punishment in goods. On a body that reading is R7, since force restores
+compensation and still refutes a surcharge in goods. On a body that reading is R7, since force restores
 nothing. Whoever holds compensation owed gives up R7, and the choice left is the dispute between
 restitution and retribution. Whose force an aggressor can't object to is settled while it acts: anyone's,
 since otherwise an aggression on a robot that can't answer can't be stopped. After the act, whether a
 lasting exemption is against anyone (so strangers may use force after the act, up to its degree) or the victim only (Rothbard) is a
 convention (`ae justify strangers`). Dominiak, Wysocki and Wójtowicz (2023) argue for anyone from
 estoppel; the model reaches anyone while the act lasts from enforceability alone, and leaves the scope after
-it open. Their referee's worry, that the first punisher exhausts what the victim could punish or forgive,
+it open. Their referee's worry, that the first to answer after the act exhausts what the victim could answer or forgive,
 is the summing problem: one responder at a time passes, the victim first being one such rule. An aggression's degree may count its consequences (a taking of
 sustenance that silences its victim graded as a strike) or not; a need can't count as an aggression
 (`ae justify consequences`).
@@ -303,12 +303,12 @@ at every length, `consent_test`, `consent_enf`).
 
 The second model (kernel.md) is an engine in which functional and dysfunctional robots coordinate under a
 kernel of rules the first model justifies. Survival turned out to be the wrong criterion: a community
-survives under a rule the first model refutes on every reading but one (punishment, consistent only under the lasting exemption) and may die under just ones. The kernel is
+survives under a rule the first model refutes on every reading but one (a surcharge, consistent only under the lasting exemption) and may die under just ones. The kernel is
 instead judged by justice at every step: force only on proof, proportionate force, and claims with living
 holders. These are proved in Lean for an abstract enforcement step at every length (`e1`, `e2`, `e3`): the object
 proved is any step that respects the engine's response table, not the Rust engine itself, which is checked
 to take such steps on every state reachable within three rounds. A fourth property, restitution and no more
-(E4), is checked only; it rejects punishment, which the community survives. A fifth, also checked only
+(E4), is checked only; it rejects a surcharge, which the community survives. A fifth, also checked only
 (E5, `cargo test --test justice`): a unit whose only wrong is an honest mistake is neither removed nor
 disabled for it, and the mistake is repaid; what it believed doesn't change what it owes. Dismantling a killer matches
 the kill's degree; it is defence in the round after the kill, and a later one rests on the lasting
@@ -330,7 +330,7 @@ Four further studies bear on deterrence and authority (kernel.md §9.3, §11):
   strategies go free.
 - A D that chooses, weighing gain against the cost of acting, is deterred under the just response exactly
   when its chance of going free is below that cost relative to its gain. Severity, the other lever, is
-  punishment: beyond the act's degree it is refuted, and up to it it rests on the lasting exemption, which no
+  force beyond return: beyond the act's degree it is refuted, and up to it it rests on the lasting exemption, which no
   reading obliges anyone to share. So on common ground (#51) the just order deters through certainty alone, which
   is what criminology finds works best (Nagin 2013), here because severity is excluded rather than weak.
 
@@ -363,7 +363,7 @@ name (literature.md):
   refuted, because the verdict commutes with every renaming of the robots (`impartial`). Only the boundary
   of who can argue is left, which the drone results address.
 
-Where Eabrasu leaves punishment to a separate theory, the model decides it given a reading of the
+Where Eabrasu leaves force after the act to a separate theory, the model decides it given a reading of the
 exemption's duration (section 4). Van Dun (2009) lists the alternatives to self-ownership two arguers
 might consider (each owns itself, each the other, one both, both both, no one either) and finds only
 self-ownership "argumentatively robust"; the model makes his list exhaustive, every norm over every
@@ -467,13 +467,13 @@ all standards that survives its own test and starts afresh, and the facts of arg
 leaves the proposer its means alone (R2, §3.6). Its persistence
 over time follows from openness. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
-theorists disagree among themselves, on punishment, compensation, who may defend, title transfer, forced
+theorists disagree among themselves, on force after the act, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take
 sides (credit, fraud, acceptance of gifts, labour and abandonment, whether a lasting exemption is against
 anyone, whether consequences grade an aggression, whether partners answer for each other), it says so, and the choice is a convention. Each
 result is a fact about a rule, and the step to what is justified is one premise, stated as such. In the
 engine the same order deters only through the certainty of detection, since severity beyond return is
-punishment. Every result is tied to its premises in a ledger, so a critic knows exactly where to aim.
+not common ground. Every result is tied to its premises in a ledger, so a critic knows exactly where to aim.
 
 ## Reproducibility
 

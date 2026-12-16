@@ -7,9 +7,9 @@
 //!   disabled for a round (restraint). Lean: `engine_force_permitted`.
 //! - **E3, claims have holders.** Every claim is held by a unit alive, or has lapsed.
 //! - **E4, restitution, no more.** A settlement takes from a taker no more than it took: its pledge pays at
-//!   most what it owes, and no settlement takes it twice (`--punish`, punishment in goods, which the justification model
+//!   most what it owes, and no settlement takes it twice (`--surcharge`, a surcharge in goods, which the justification model
 //!   refutes under R7 and R7″ and permits only under R7′: outside the kernel's common ground, `ae justify compensation`). Goods are abstract in the engine, so a settlement that
-//!   exceeds the pledge shows only in its record (`flag::PUNISHED`).
+//!   exceeds the pledge shows only in its record (`flag::SURCHARGED`).
 //!
 //! In Lean (`AE.Justice` in ../lean/Justify.lean) E1–E3 hold at every length for an abstract step; the tests
 //! check, within three rounds, that the engine's steps are such steps.
@@ -33,7 +33,7 @@ pub fn enforcement(ctx: &Ctx, before: &State, after: &State) -> Result<(), Strin
         return Err(format!("E1: removed {removed:#b} without proof (proven {proven:#b})"));
     }
     let disabled = after.disabled & !before.disabled;
-    // E5: an honest mistake is repaid, never punished: whatever the unit believed, it owes restitution, and
+    // E5: an honest mistake is repaid, never surcharged: whatever the unit believed, it owes restitution, and
     // that is all (issue 007)
     let mistaken = before.f_owes & !proven;
     if mistaken & (removed | disabled) != 0 {
@@ -57,7 +57,7 @@ pub fn enforcement(ctx: &Ctx, before: &State, after: &State) -> Result<(), Strin
             return Err(format!("E4: D{} paid {paid} from its pledge for {owed} owed", i + 1));
         }
     }
-    if after.flags & !before.flags & flag::PUNISHED != 0 {
+    if after.flags & !before.flags & flag::SURCHARGED != 0 {
         return Err("E4: a settlement took back twice what was taken".into());
     }
     Ok(())

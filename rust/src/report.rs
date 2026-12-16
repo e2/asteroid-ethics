@@ -54,7 +54,7 @@ pub const JOBS: [(&str, &str); 31] = [
     ("violent_ostracism_h2", "--record violent --ostracism on --ablations 2"),
     ("private_ostracism_h2", "--record private --ostracism on 2"),
     ("late_admission_h2", "--late on --admission on --ablations 2"),
-    ("punish_h2", "--punish on --ablations 2"),
+    ("surcharge_h2", "--surcharge on --ablations 2"),
     ("disguise_speech_h2", "--disguise speech 2"),
     ("disguise_author_h2", "--disguise author --ablations 2"),
     ("disguise_staged_h2", "--disguise author --staged on 2"),

@@ -64,7 +64,7 @@ const RULES: [Bound; 5] = [
     Bound { name: "defence by the victim only", f: now_vs },
     Bound { name: "estoppel by anyone: the worst aggression's degree, at any later time", f: |t, _, x| worst(t, x) },
     Bound { name: "estoppel by the victim only", f: worst_vs },
-    Bound { name: "anyone stops it, the victim punishes (Rothbard)", f: |t, z, x| now(t, x).max(worst_vs(t, z, x)) },
+    Bound { name: "anyone stops it, the victim uses late force (Rothbard)", f: |t, z, x| now(t, x).max(worst_vs(t, z, x)) },
 ];
 
 /// A robot's act: nothing, or a degree (1 restraint, 2 strike) against one of the others.
@@ -237,7 +237,7 @@ pub fn report(rounds: usize) -> String {
     out += "reads impersonally, and anyone may stop an aggression in progress. After the act, whom a lasting exemption\n";
     out += "is against is a further reading. Against anyone (R7'), estoppel by strangers passes; against the victim only\n";
     out += "afterwards, it is refuted and the victim's alone passes (Rothbard). Both pass the test and are enforceable\n";
-    out += "in both worlds, so nothing selects between them: who may punish is a convention of the lasting reading.\n";
+    out += "in both worlds, so nothing selects between them: who may use late force is a convention of the lasting reading.\n";
     out += "If force adds up, defence by anyone lets several robots together exceed the act's degree; one responder\n";
     out += "at a time, the victim first, passes and is enforceable in both worlds. So anyone may stop an aggression,\n";
     out += "but not everyone at once: which robot answers is a rule of coordination the test requires\n";

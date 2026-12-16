@@ -50,7 +50,7 @@ And, unlike Asimov's, these come with proofs.
 - **It takes sides in disputes among libertarians, with evidence:**
   - force beyond what the aggressor used is refuted; force after the act, up to what it used (Kinsella's
     estoppel), is consistent only if an aggressor's exemption outlasts its act, which nothing selects;
-  - compensation for a destroyed good holds without licensing punishment, on a liability reading;
+  - compensation for a destroyed good holds without licensing a surcharge, on a liability reading;
   - anyone may stop an aggression in progress, one responder at a time, since force adds up;
   - a forced sale (a taking paid for) is refuted, whatever the price;
   - a promise doesn't transfer title;
@@ -62,7 +62,7 @@ And, unlike Asimov's, these come with proofs.
     consequences, are conventions too; a need never counts as an aggression.
 - **In a running community of robots** (the engine), the same rules hold up:
   - a just community deters only through the certainty of being caught, since severity beyond return is
-    punishment, refuted beyond the act's degree and, up to it, unless an aggressor's exemption outlasts its act, a
+    excess force, refuted beyond the act's degree and, up to it, unless an aggressor's exemption outlasts its act, a
     reading no one is bound to share;
   - a unit that can no longer prove why it stopped another lets it go, which frees almost every innocent
     wrongly stopped;

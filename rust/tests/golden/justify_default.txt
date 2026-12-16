@@ -14,7 +14,7 @@ named rules, with reliance:
   + AE: self-ownership of both bodies, possession of the good (AE)
   - defence: AE, but the victim may use an aggressor's body while the aggression lasts
       A's body in round 0 after [AA_]: it says B; but A argues before the first round, which presupposes that no one else may use A's body while the dialogue goes on
-  - punishment: after an aggression, the aggressor's body is the victim's for good
+  - late force for good: after an aggression, the aggressor's body is the victim's for good
       A's body in round 0 after [AA_]: it says B; but A argues before the first round, which presupposes that no one else may use A's body while the dialogue goes on
   - master: whoever controls a body may use it, and the good of its owner
       B's body in round 0 after [AA_]: it says A; but B argues before the first round, which presupposes that no one else may use B's body while the dialogue goes on

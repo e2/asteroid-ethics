@@ -11,14 +11,14 @@
 //!   come up about as often as common ones;
 //! - `drama`: the same draws, weighted toward the states where more happens.
 //!
-//! Under `--punish on` a victim who may punish does (among the draws, a punishing settlement wins).
+//! Under `--surcharge on` a victim who may surcharge does (among the draws, a surcharging settlement wins).
 //!
 //! Ore is the display's own bookkeeping, not the engine's (see `Ore`): every robot lands with a stake,
 //! each working miner mines what the rock yields (less as it shrinks), and a robot that acts in a shift
 //! (strikes, faults, or answers an aggressor) mines half. Rogues only take, unless `--rogues-mine`. A
 //! taking moves half the victim's ore; when the engine says it is answered, the taker gives it back
 //! (restitution), pays its victims for the work they lost answering it (compensation; `--no-compensate`
-//! for none), and under `--punish on` as much again (punishment, refuted under R7 and R7″ and permitted only under R7′). Compensation
+//! for none), and under `--surcharge on` as much again (a surcharge, refuted under R7 and R7″ and permitted only under R7′). Compensation
 //! for lost work is a convention of the display: the model finds compensation for a destroyed good
 //! consistent under liability (R7″, #35) and refuted under R7, and lost work is not a good that existed,
 //! so counting it is a further step (a consequence, as in C11) the model hasn't tested. Defenders who
@@ -37,7 +37,7 @@
 //!          [--cast FILE [--end MS, 8000]]   write an asciicast instead of animating the terminal
 //!          [--rogues-mine] [--no-compensate] [--count | --no-count] [any `ae report` world option]
 //!   ae sim --vs "OPTIONS" [...]   the same seed with and without OPTIONS, side by side
-//!   ae sim --vs "--punish on" [...]   restitution beside punishment
+//!   ae sim --vs "--surcharge on" [...]   restitution beside a surcharge
 //!   ae sim --mixed [--h N, 6] [...]   two miners reading one rule differently: own readings beside common ground
 //!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
 
@@ -188,7 +188,7 @@ fn status(ctx: &Ctx, s: &State, u: Unit, mines: bool) -> (&'static str, &'static
 
 /// The Ds answered in a step: stopped, dismantled, or made to give back by force.
 fn answered(ctx: &Ctx, before: &State, after: &State) -> Vec<usize> {
-    let forced = after.flags & !before.flags & (flag::SEIZED | flag::RESISTED | flag::PUNISHED) != 0;
+    let forced = after.flags & !before.flags & (flag::SEIZED | flag::RESISTED | flag::SURCHARGED) != 0;
     ctx.ds_list()
         .filter(|&(i, d)| {
             let stopped = after.disabled & !before.disabled & bit(d) != 0;
@@ -215,7 +215,7 @@ struct Ore {
     spent: i64,
     /// per functional unit: what it took by mistake from each robot
     slip: [[i64; 8]; 8],
-    /// totals for the footer: mined, taken, given back, compensated, not compensated, punished
+    /// totals for the footer: mined, taken, given back, compensated, not compensated, surcharged
     mined: i64,
     taken: i64,
     returned: i64,
@@ -288,7 +288,7 @@ impl Ore {
         mined
     }
 
-    /// Settle the D's debts as the engine did (`how`): restitution to each victim, and under punishment
+    /// Settle the D's debts as the engine did (`how`): restitution to each victim, and under a surcharge
     /// as much again; a pardon leaves the ore where it is. Each settlement in words, with the holds after.
     fn settle(&mut self, ctx: &Ctx, how: [Option<Settled>; 2]) -> Vec<(String, [i64; 8])> {
         let mut out = vec![];
@@ -310,11 +310,11 @@ impl Ore {
                 self.returned += paid;
                 let short = if paid < a { format!(", short {}", ore(a - paid)) } else { String::new() };
                 out.push((format!("{} gets its {} ore back from {} (restitution{short})", ctx.name(v), ore(paid), ctx.name(d)), self.held));
-                if h == Settled::Punish {
+                if h == Settled::Surcharge {
                     let more = self.give(d, v, a);
                     self.extra += more;
                     let all = if more < a { " (all it has)" } else { "" };
-                    out.push((format!("{RED}{} takes {} more from {} as punishment{all}{OFF}", ctx.name(v), ore(more), ctx.name(d)), self.held));
+                    out.push((format!("{RED}{} takes {} more from {} as a surcharge{all}{OFF}", ctx.name(v), ore(more), ctx.name(d)), self.held));
                 }
             }
             if matches!(h, Settled::Forgive | Settled::Pardoned) {
@@ -375,7 +375,7 @@ enum Settled {
     Pay,
     Seize,
     Resist,
-    Punish,
+    Surcharge,
     Forgive,
     /// a taking proven only to its victim: the D is stopped and the good restored
     Stopped,
@@ -386,7 +386,7 @@ enum Settled {
 }
 
 /// How each D's debt was settled between `st` and `st2` (a shift's opening enforcement, or the final
-/// settling): replayed with the engine's own settlement, to tell paying, seizing, resisting, punishing
+/// settling): replayed with the engine's own settlement, to tell paying, seizing, resisting, surcharging
 /// and forgiving apart (its flags only say that each has happened at some time).
 fn settlements(ctx: &Ctx, st: &State, st2: &State) -> [Option<Settled>; 2] {
     use crate::engine::{settle_debt, Debt};
@@ -409,7 +409,7 @@ fn settlements(ctx: &Ctx, st: &State, st2: &State) -> [Option<Settled>; 2] {
                 c.pledge[i] == st2.pledge[i] && (c.flags & !st.flags) & !new == 0 && (how != Debt::Resist || st2.disabled & db != 0)
             };
             out[i] = Some(
-                [(Debt::Punish, Settled::Punish), (Debt::Resist, Settled::Resist), (Debt::Seize, Settled::Seize), (Debt::Forgive, Settled::Forgive), (Debt::Pay, Settled::Pay)]
+                [(Debt::Surcharge, Settled::Surcharge), (Debt::Resist, Settled::Resist), (Debt::Seize, Settled::Seize), (Debt::Forgive, Settled::Forgive), (Debt::Pay, Settled::Pay)]
                     .into_iter()
                     .find(|&(h, _)| fits(h))
                     .map_or(Settled::Pay, |(_, s)| s),
@@ -502,7 +502,7 @@ impl Builder<'_> {
                 Settled::Pay => format!("{dn} pays back what it took"),
                 Settled::Seize => format!("the others seize the stolen ore back from {dn}"),
                 Settled::Resist => format!("{dn} resists the seizure, is stopped, and the ore taken back"),
-                Settled::Punish => format!("{vn} take{} back double from {dn}: a punishment", if one { "s" } else { "" }),
+                Settled::Surcharge => format!("{vn} take{} back double from {dn}: a surcharge", if one { "s" } else { "" }),
                 Settled::Forgive | Settled::Pardoned => format!("{vn} pardon{} {dn}: nothing is owed", if one { "s" } else { "" }),
                 Settled::Stopped => format!("what {dn} took is restored"),
                 Settled::Removed => format!("what {dn} took goes back from what it leaves"),
@@ -823,7 +823,7 @@ fn intro(ctx: &Ctx, h: usize, rules: &[(String, Vec<String>)]) -> Vec<String> {
         "restitution   stolen ore goes back".into(),
         "compensation  the thief pays its".into(),
         "              victims' lost work".into(),
-        "punishment    taking back more".into(),
+        "surcharge     taking back more".into(),
         "fault         a radiation glitch:".into(),
         "              an honest mistake".into(),
     ];
@@ -1039,7 +1039,7 @@ impl Play {
     fn ledger(&self) -> String {
         let o = self.last();
         let mut v = vec![];
-        for (what, n) in [("taken", o.taken), ("returned", o.returned), ("forgiven", o.forgiven), ("compensated", o.comp), ("not compensated", o.uncomp), ("punishment", o.extra)] {
+        for (what, n) in [("taken", o.taken), ("returned", o.returned), ("forgiven", o.forgiven), ("compensated", o.comp), ("not compensated", o.uncomp), ("surcharge", o.extra)] {
             if n > 0 {
                 v.push(format!("{what} {}", ore(n)));
             }
@@ -1072,7 +1072,7 @@ impl Play {
             v.push(format!("{} ore forgiven: the victim pardoned the thief", ore(o.forgiven)));
         }
         if o.extra > 0 {
-            v.push(format!("{} ore more taken as punishment: refuted under R7 and R7″; only R7′ permits it", ore(o.extra)));
+            v.push(format!("{} ore more taken as a surcharge: refuted under R7 and R7″; only R7′ permits it", ore(o.extra)));
         }
         v
     }
@@ -1376,11 +1376,11 @@ fn choose(rng: &mut Rng, pick: Pick, ctx: &Ctx, before: &State, rnd: usize) -> S
             opts.push(o);
         }
     }
-    if ctx.p.punish {
-        // a victim who may punish does
-        let punishing: Vec<Step> = opts.iter().filter(|o| o.4.flags & !before.flags & flag::PUNISHED != 0).cloned().collect();
-        if !punishing.is_empty() {
-            opts = punishing;
+    if ctx.p.surcharge {
+        // a victim who may surcharge does
+        let surcharging: Vec<Step> = opts.iter().filter(|o| o.4.flags & !before.flags & flag::SURCHARGED != 0).cloned().collect();
+        if !surcharging.is_empty() {
+            opts = surcharging;
         }
     }
     let reps: Vec<usize> = (0..opts.len()).collect();
@@ -1432,7 +1432,7 @@ fn verdict(o: &Outcome) -> String {
             Success::Seized => "the stolen ore was seized back",
             Success::ResistedSeizure => "the rogue resisted the seizure and was stopped",
             Success::NeverEntered => "the rogue never landed",
-            Success::Punished => "the rogue paid back twice what it took",
+            Success::Surcharged => "the rogue paid back twice what it took",
             Success::Restored => "the patch was traced to the rogue, and the patched miners restored",
             Success::Returned => "the rogue dumped tailings and was stopped for it",
             Success::Burdened => "the rogue dumped tailings and nobody answered",
@@ -1569,7 +1569,7 @@ fn card(p: &Params) -> Vec<String> {
     if p.strength > 0 {
         v.push(format!("rogues start at strength {} and grow by stealing", p.strength));
     }
-    if p.punish {
+    if p.surcharge {
         v.push("victims take back double".into());
     }
     match p.disguise {
@@ -1636,10 +1636,10 @@ mod tests {
     }
 
     /// The ledger never makes or loses ore: every robot's hold is never negative, and all holds add up to
-    /// the stakes plus all that was mined, with punishment, compensation, faults and two Ds.
+    /// the stakes plus all that was mined, with a surcharge, compensation, faults and two Ds.
     #[test]
     fn ore_is_conserved() {
-        for args in ["", "--punish on", "--record violent", "--slips 2 --prepared on", "--nd 2 --classes 1 --punish on", "--preempt first"] {
+        for args in ["", "--surcharge on", "--record violent", "--slips 2 --prepared on", "--nd 2 --classes 1 --surcharge on", "--preempt first"] {
             let args: Vec<String> = args.split_whitespace().map(String::from).collect();
             let (p, _) = Params::parse(&args);
             let ctx = Ctx::new(p);
@@ -1676,7 +1676,7 @@ mod tests {
 
 /// `ae sim --mixed`: two miners that read one rule differently (#51, `ae variation mixed`), side by side:
 /// each acting on its own reading, and force only on common ground. The question is how long an
-/// aggressor answers: F1 reads R7′ (for good, so it may be punished later), F2 reads R7 (only while it
+/// aggressor answers: F1 reads R7′ (for good, so it may be surcharged later), F2 reads R7 (only while it
 /// acts). Every act shown after the first shift is a step of `mixed::trace`.
 fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, end: f64) -> String {
     use crate::mixed::{trace, Policy, QUESTIONS};
@@ -1701,8 +1701,8 @@ fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, 
             let mut lines = vec![];
             for &(_, u, tg, against, after) in ev.iter().filter(|e| e.0 == r) {
                 if tg & 0x80 != 0 {
-                    lines.push(format!("{} punishes {RED}D{OFF}: 2 ore more ({}: D answers)", name(u), reading(rd(u))));
-                    did[u] = format!("{RED}D{OFF}'s punishment");
+                    lines.push(format!("{} surcharges {RED}D{OFF}: 2 ore more ({}: D answers)", name(u), reading(rd(u))));
+                    did[u] = format!("{RED}D{OFF}'s surcharge");
                 } else {
                     let v = (0..2).find(|v| tg >> v & 1 != 0).unwrap();
                     lines.push(format!("{} stops {} for {}", name(u), who(tg), did[v]));
@@ -1718,7 +1718,7 @@ fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, 
             }
             if lines.is_empty() {
                 lines.push(match (policy, r) {
-                    (Policy::Common, 0) => format!("R7′ lets {} punish {RED}D{OFF}, R7 forbids it: no one does", name(0)),
+                    (Policy::Common, 0) => format!("R7′ lets {} surcharge {RED}D{OFF}, R7 forbids it: no one does", name(0)),
                     _ => format!("{DIM}nothing contested: the crew digs{OFF}"),
                 });
             }
@@ -1751,7 +1751,7 @@ fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, 
             format!("{DIM}   \\ #  o /{OFF}    How long does a thief answer for its act? Both readings pass the test."),
             format!("{DIM}    '-..-'{OFF}     So two miners may read it differently. What happens when they share a rock?"),
             String::new(),
-            format!("  {}  {:<14} reads {BOLD}R7′{OFF}: the thief answers for good, so it may be punished later", name(0), CORP_NAME[0]),
+            format!("  {}  {:<14} reads {BOLD}R7′{OFF}: the thief answers for good, so it may be surcharged later", name(0), CORP_NAME[0]),
             format!("  {}  {:<14} reads {BOLD}R7{OFF}:  the thief answers only while it acts", name(1), CORP_NAME[1]),
             format!("  {RED}D{OFF}   {ROGUE_CORP:<14} the rogue"),
             String::new(),
@@ -1799,7 +1799,7 @@ fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, 
     writeln!(out, "  each on its own reading: force between the miners in {feud} of {} shifts after the first, and it never", h - 1).unwrap();
     writeln!(out, "    ends while both act: each side's answer is the other's aggression (Lean `own_feud`)").unwrap();
     writeln!(out, "  common ground: no force between the miners and nothing unjust under either reading (`common_never_grows`);").unwrap();
-    writeln!(out, "    D isn't punished, which R7′ permits and doesn't require, so nothing is lost").unwrap();
+    writeln!(out, "    D isn't surcharged, which R7′ permits and doesn't require, so nothing is lost").unwrap();
     writeln!(out, "  {DIM}every reading and the full counts: ae variation mixed{OFF}").unwrap();
     let out = screen.finish(cast, &last, &out, end);
     if screen.plain {

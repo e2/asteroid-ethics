@@ -52,7 +52,7 @@ and every named rival rule is refuted by a concrete history.
    an aggressor) fails the self-application test; plain answerability (no force at all) passes it but is
    unenforceable: the arguer may not even free itself from a robot silencing it. Proportionate defence is the only
    reading that passes both, and it is also the one that survives (§4). Force beyond the act's degree
-   (punishment beyond the degree, excessive defence) is refuted under every duration of the exemption. Force after the act
+   (excess force (beyond the degree), excessive defence) is refuted under every duration of the exemption. Force after the act
    up to its degree (Kinsella's estoppel) is consistent only if the exemption outlasts the act (R7′), which
    nothing selects (§4). The kernel's two clocks follow: removing a killer in the round after the kill is
    defence; removing it later, once a weaker record's proof completes, rests on R7′ (kernel.md §5.3).
@@ -155,7 +155,7 @@ its body; a reset isn't letting go.
 
 Without `reliance`, the good is open at every use under every standard.
 
-The named rival rules (punishment, master, might makes right) are refuted under answerability with a
+The named rival rules (late force for good, master, might makes right) are refuted under answerability with a
 witness each. For example, master: "B's body in round 0 after `[AA_]`: it says A; but B argues before
 the first round". Defence is refuted too unless hands must be clean (§6).
 
@@ -228,7 +228,7 @@ credit terms. Deception uses none of the giver's means: the giver delivers its o
 doesn't presuppose that what others say is true. Duress is different. A threat to a held good decides the
 answer of a robot whose dialogue relies on that good (R10), so the speech reading of extortion is refuted
 (§4, threats). Rothbard and Kinsella treat fraud as implicit theft. Here it is a taking only under the informed
-reading, and then the giver may take its good back, nothing more (restitution, not punishment). Fraud about
+reading, and then the giver may take its good back, nothing more (restitution, not a surcharge). Fraud about
 payment needs no new reading: under retention of title (credit, above) an unpaid good was never let go.
 Truthfulness, which Hoppe lists among the presuppositions of argument (Slenzok S4), would be a further
 reading. The model has no counterpart for it, since a history records control, not statements. For robots,
@@ -497,12 +497,12 @@ against any force beyond the degree of its own aggression.
 | forfeiture | fails: B only restrains (`[-r]`), and a strike against B is permitted | permitted | 0 | no defence, proportionate, excessive |
 | proportionate defence | passes | permitted, up to the aggression's degree | 0 | no defence, proportionate |
 
-Punishment (force after the aggression ends) is refuted under all three, each read with the exemption while
-it acts (R7); under the lasting exemption, up to the act's degree, it is consistent (#24). So is punishment in goods under R7
-(`ae justify --gifts --rounds 4`): under *punitive forfeiture* a robot that once took the other's good
+Late force for good (the aggressor's body the victim's after the act) is refuted under all three, each read with the exemption while
+it acts (R7); under the lasting exemption, up to the act's degree, it is consistent (#24). So is a surcharge in goods under R7
+(`ae justify --gifts --rounds 4`): under *surcharge by forfeiture* a robot that once took the other's good
 forfeits to its victim whatever it later acquires; it is refuted at `[AAA AAB AAA >AAB]`, where B, given
 the good after returning what it took, argues from it. Restitution (the good back) is all a taking costs;
-taking back more is a new aggression under R7 and R7″ (under R7′ punitive seizure is consistent, below). In Lean, for every history:
+taking back more is a new aggression under R7 and R7″ (under R7′ a surcharge is consistent, below). In Lean, for every history:
 `proportionate_passes`, `plain_passes`, `proportionate_cap` (the force permitted is exactly the
 aggression's degree), and `forfeiture_fails` on the one-round witness. With enforceability (below), argument alone selects
 proportionate defence, which makes proportionality derived, not a convention. The test's exemption is the
@@ -611,7 +611,7 @@ At every length (Lean): a wall never aggresses under any reading (`wall_never`);
 degree is never an aggression under R7′ (`armed_peace_lasting`), and under R7 it is answered in one round
 and both are aggressors in the next (`armed_peace_now`).
 
-Outlaws (#44): forfeiting all protection for any aggression is punishment. For a killer it coincides with
+Outlaws (#44): forfeiting all protection for any aggression is excess force. For a killer it coincides with
 estoppel at the top degree, because no force exceeds a strike. So the outlaw stands or falls with the lasting
 exemption: refuted under R7 (`outlaw_fails_now`), consistent under R7′ (`outlaw_lasting`), and refuted
 under proportion over time (`outlaw_fails_sum`).
@@ -822,9 +822,9 @@ goods answer to its victim depends on what an aggressor can't object to:
 |---|---|---|
 | restitution in kind: the victim takes back what was taken, nothing else | AE | AE |
 | substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own | refuted at `[AA_A AABB]` | consistent |
-| punitive seizure: once it has taken, the aggressor's goods are the victim's for good | refuted at `[AA_A AABB]` | refuted at `[AA_A AA_B AAB_]` |
+| a surcharge: once it has taken, the aggressor's goods are the victim's for good | refuted at `[AA_A AABB]` | refuted at `[AA_A AA_B AAB_]` |
 
-Restitution in kind is required under both; punishment in goods is refuted under both, as at one good
+Restitution in kind is required under both; a surcharge in goods is refuted under both, as at one good
 (§4). The engine's seizure of a debtor's property while it withholds what it took (kernel.md §3.3) is
 substitute restitution: consistent exactly when the exemption covers an aggressor's goods while it
 aggresses, as the force window's covers its body. That is a reading, like the exemption itself (§7, 4).
@@ -843,13 +843,13 @@ exemption lasts. Three readings of what an aggressor can't object to:
 |---|---|---|---|
 | restitution in kind | AE | AE | AE |
 | substitute restitution | consistent | consistent | consistent |
-| punitive seizure | refuted at `[AB_A AB_B ABB_]` | refuted at `[AB_A AB_B ABB_]` | consistent |
+| a surcharge | refuted at `[AB_A AB_B ABB_]` | refuted at `[AB_A AB_B ABB_]` | consistent |
 | compensation: once the aggressor destroyed the victim's good, its own good is the victim's for good | refuted at `[AB_A AB_B AB_x ABBx]` | consistent | consistent |
 
 In the witness, B takes A's good 2, destroys it, then takes up good 1, which nobody holds. The act is over,
 and B argues anew from good 1, so under R7 A gets nothing for the good B destroyed. Devrim (2026,
 `criterion_clash`) is right that an exemption ending with the act refuses compensation for a destroyed good.
-But compensation doesn't select estoppel: liability permits it and still refutes punishment in goods. Whoever
+But compensation doesn't select estoppel: liability permits it and still refutes a surcharge in goods. Whoever
 holds that compensation is owed gives up R7. The choice left, liability or the lasting exemption, is the
 dispute between restitution and retribution, and the model doesn't settle it. At 3 rounds compensation
 passes even under R7, because taking and destroying use every round and nothing comes after the act.
@@ -884,7 +884,7 @@ the accuser; `threat_after_now` that under R7 nothing may be exacted once the th
 `threat_after_lasting` that under R7′ force up to the threat's degree passes and so does nothing. Under
 liability (R7″), with a ledger of goods destroyed, `bare_owes_nothing_liable` shows that a history that
 destroyed nothing leaves no claim in goods, and `threat_after_liable` that compensation for the compelled
-time passes and one unit more, punishment in goods, fails. So the bare case is proved under every reading.
+time passes and one unit more, a surcharge in goods, fails. So the bare case is proved under every reading.
 
 So no new reading is needed. Time spent defending counts as a means used only when the accusation
 compelled the defence, which R10 and the threat already make an aggression, and then compensation stands
@@ -903,11 +903,11 @@ act it is open:
 
 | Rule | lasting, against anyone (R7′) | anyone while it acts, the victim afterwards |
 |---|---|---|
-| estoppel by anyone (strangers may punish) | passes | refuted at `[- BrA -]` |
-| anyone stops it, the victim punishes (Rothbard) | passes | passes |
+| estoppel by anyone (strangers may use late force) | passes | refuted at `[- BrA -]` |
+| anyone stops it, the victim uses late force (Rothbard) | passes | passes |
 
 Both pass the test and are enforceable in both worlds, so whom a lasting exemption is against is a
-convention (C10). R7′ as stated lets strangers punish; the victim-relative reading refutes that and keeps
+convention (C10). R7′ as stated lets strangers use late force; the victim-relative reading refutes that and keeps
 Rothbard's rule. Under R7 the question doesn't arise, since nothing outlasts the act.
 
 If force adds up (two restraints at once are a strike), the exemption bounds the force of all robots
@@ -1051,7 +1051,7 @@ testing:
 
 - **Defence, from the self-application test alone.** Without defence as a reading, the aggressor's own
   dialogue protects its body, so even defence is refuted. With it, defence is permitted, not required,
-  and punishment beyond the act's degree stays refuted. Both readings pass the test; enforceability decides between them (§4).
+  and excess force (beyond the act's degree) stays refuted. Both readings pass the test; enforceability decides between them (§4).
 - **Sales on credit.** Delivery and retention of title both pass the test (§3), so when title passes is
   the parties' convention.
   - Title without delivery is refuted only because reliance is physical, which is stricter than the

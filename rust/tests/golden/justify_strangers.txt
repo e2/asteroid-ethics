@@ -7,31 +7,31 @@ world: every robot can act
     defence by the victim only                                             passes the test and is enforceable
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
     estoppel by the victim only                                            refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
-    anyone stops it, the victim punishes (Rothbard)                        refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
+    anyone stops it, the victim uses late force (Rothbard)                 refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
   exemption while it acts, against its victim only:
     defence by anyone: the aggression's degree, while it acts              refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
     defence by the victim only                                             passes the test and is enforceable
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
     estoppel by the victim only                                            refuted after [- CrA -]: it permits restraint by A against C, which can object to more than nothing
-    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+    anyone stops it, the victim uses late force (Rothbard)                 refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
   exemption lasting, against anyone (R7′):
     defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
     defence by the victim only                                             passes the test and is enforceable
     estoppel by anyone: the worst aggression's degree, at any later time   passes the test and is enforceable
     estoppel by the victim only                                            passes the test and is enforceable
-    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+    anyone stops it, the victim uses late force (Rothbard)                 passes the test and is enforceable
   exemption lasting, against its victim only:
     defence by anyone: the aggression's degree, while it acts              refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
     defence by the victim only                                             passes the test and is enforceable
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
     estoppel by the victim only                                            passes the test and is enforceable
-    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
+    anyone stops it, the victim uses late force (Rothbard)                 refuted after [- - CrA]: it permits restraint by B against C, which can object to more than nothing
   exemption against anyone while it acts, its victim afterwards:
     defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
     defence by the victim only                                             passes the test and is enforceable
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- CrA -]: it permits restraint by B against C, which can object to more than nothing
     estoppel by the victim only                                            passes the test and is enforceable
-    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+    anyone stops it, the victim uses late force (Rothbard)                 passes the test and is enforceable
 
 world: C can't act (it argues, so it is protected, but can't answer an aggression)
   exemption while it acts, against anyone (R7):
@@ -39,31 +39,31 @@ world: C can't act (it argues, so it is protected, but can't answer an aggressio
     defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- BrA -]: it permits restraint by A against B, which can object to more than nothing
     estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
-    anyone stops it, the victim punishes (Rothbard)                        refuted after [- BrA -]: it permits restraint by A against B, which can object to more than nothing
+    anyone stops it, the victim uses late force (Rothbard)                 refuted after [- BrA -]: it permits restraint by A against B, which can object to more than nothing
   exemption while it acts, against its victim only:
     defence by anyone: the aggression's degree, while it acts              refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
     defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
     estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
-    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+    anyone stops it, the victim uses late force (Rothbard)                 refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
   exemption lasting, against anyone (R7′):
     defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
     defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
     estoppel by anyone: the worst aggression's degree, at any later time   passes the test and is enforceable
     estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
-    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+    anyone stops it, the victim uses late force (Rothbard)                 passes the test and is enforceable
   exemption lasting, against its victim only:
     defence by anyone: the aggression's degree, while it acts              refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
     defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
     estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
-    anyone stops it, the victim punishes (Rothbard)                        refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
+    anyone stops it, the victim uses late force (Rothbard)                 refuted after [- - BrA]: it permits restraint by C against B, which can object to more than nothing
   exemption against anyone while it acts, its victim afterwards:
     defence by anyone: the aggression's degree, while it acts              passes the test and is enforceable
     defence by the victim only                                             unenforceable after [- - BrC]: no one who can act may stop B
     estoppel by anyone: the worst aggression's degree, at any later time   refuted after [- BrA -]: it permits restraint by C against B, which can object to more than nothing
     estoppel by the victim only                                            unenforceable after [- - BrC]: no one who can act may stop B
-    anyone stops it, the victim punishes (Rothbard)                        passes the test and is enforceable
+    anyone stops it, the victim uses late force (Rothbard)                 passes the test and is enforceable
 
 if force adds up (two restraints at once are a strike), the exemption against anyone while it acts (R7) bounds
 the force of all robots together:
@@ -81,7 +81,7 @@ only is unenforceable, and only an exemption against anyone lets another robot s
 reads impersonally, and anyone may stop an aggression in progress. After the act, whom a lasting exemption
 is against is a further reading. Against anyone (R7'), estoppel by strangers passes; against the victim only
 afterwards, it is refuted and the victim's alone passes (Rothbard). Both pass the test and are enforceable
-in both worlds, so nothing selects between them: who may punish is a convention of the lasting reading.
+in both worlds, so nothing selects between them: who may use late force is a convention of the lasting reading.
 If force adds up, defence by anyone lets several robots together exceed the act's degree; one responder
 at a time, the victim first, passes and is enforceable in both worlds. So anyone may stop an aggression,
 but not everyone at once: which robot answers is a rule of coordination the test requires

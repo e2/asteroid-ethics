@@ -59,11 +59,11 @@ fn pledges() {
     check(Params { pledge: 1, ..Params::default() }, 3);
 }
 
-/// Punishment (`--punish`) survives (`ae reach --punish on` closes with no failure), and E4 catches it.
+/// A surcharge (`--surcharge`) survives (`ae reach --surcharge on` closes with no failure), and E4 catches it.
 #[test]
-fn punishment_is_unjust() {
-    let caught = std::panic::catch_unwind(|| check(Params { punish: true, pledge: 1, ..Params::default() }, 3));
-    let msg = caught.expect_err("punishment passed the justice checks");
+fn surcharge_is_unjust() {
+    let caught = std::panic::catch_unwind(|| check(Params { surcharge: true, pledge: 1, ..Params::default() }, 3));
+    let msg = caught.expect_err("a surcharge passed the justice checks");
     let msg = msg.downcast_ref::<String>().cloned().unwrap_or_default();
     assert!(msg.starts_with("E4"), "{msg}");
 }
@@ -103,7 +103,7 @@ fn strength() {
     }
 }
 
-/// Honest mistakes (W8) are repaid and never punished (E5).
+/// Honest mistakes (W8) are repaid and never surcharged (E5).
 #[test]
 fn mistakes() {
     check(Params { slips: 1, ..Params::default() }, 2);

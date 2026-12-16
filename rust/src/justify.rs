@@ -713,7 +713,7 @@ const RULES: [Rule; 8] = [
         f: |h, r| aggressions(h).into_iter().find(|&(t, _)| r == t as usize).map_or_else(|| ae(h, r), |(_, v)| v),
     },
     Rule {
-        name: "punishment: after an aggression, the aggressor's body is the victim's for good",
+        name: "late force for good: after an aggression, the aggressor's body is the victim's for good",
         ae: false,
         f: |h, r| (1..=h.len()).flat_map(|k| aggressions(&h[..k])).filter(|&(t, _)| r == t as usize).map(|(_, v)| v).last().unwrap_or_else(|| ae(h, r)),
     },
@@ -1308,9 +1308,9 @@ pub fn fiduciary(o: &Opts) -> String {
     out
 }
 
-/// Punishment in goods (with gifts, from 4 rounds: a taking, a return and a later gift need them).
-const PUNISH_RULE: Rule = Rule {
-        name: "punitive forfeiture: once a robot has taken the other's good, what it later acquires is its victim's",
+/// A surcharge in goods (with gifts, from 4 rounds: a taking, a return and a later gift need them).
+const SURCHARGE_RULE: Rule = Rule {
+        name: "surcharge by forfeiture: once a robot has taken the other's good, what it later acquires is its victim's",
         ae: false,
         f: |h, r| {
             if r != GOOD {
@@ -1463,8 +1463,8 @@ pub fn report(o: &Opts) -> String {
     writeln!(out, "   bodies, with reliance: {}", verdict(&goods, false)).unwrap();
     writeln!(out, "\nnamed rules, with reliance:").unwrap();
     let gift_rules: &[Rule] = if o.gifts { &GIFT_RULES } else { &[] };
-    let punish: &[Rule] = if o.gifts && o.rounds >= 4 { std::slice::from_ref(&PUNISH_RULE) } else { &[] };
-    for r in RULES.iter().chain(gift_rules).chain(punish) {
+    let surcharge: &[Rule] = if o.gifts && o.rounds >= 4 { std::slice::from_ref(&SURCHARGE_RULE) } else { &[] };
+    for r in RULES.iter().chain(gift_rules).chain(surcharge) {
         let tag = if r.ae { " (AE)" } else { "" };
         match check(&goods, r) {
             Ok(()) => writeln!(out, "  + {}{tag}", r.name).unwrap(),
