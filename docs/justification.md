@@ -669,7 +669,8 @@ it: W3 read for the classification as well as the facts) wrongs no one under any
 reading only permits more, since a permission left unused wrongs no one. Where the wider reading makes the
 answer owed to the victim (compensation as a claim it holds), common ground leaves that claim standing, so
 the victim bears the wrong under that reading (`ae variation mixed`, "W says the rogue owes its victim").
-There every resolution leaves a wrong under some reading, and the only question is whom it falls on. R15
+There every resolution leaves a wrong under some reading, and the only question is whom it falls on
+(Lean `owed_dilemma`, `common_leaves_owed`: any number of robots and rounds). R15
 puts it on the aggressor. It is a premise, argued for, not derived:
 - *avoidability*: the aggressor could have avoided the whole dispute by an act every reading permits, and
   the victim couldn't avoid it by any act of its own;

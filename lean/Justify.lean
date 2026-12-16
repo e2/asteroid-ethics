@@ -4048,4 +4048,44 @@ theorem covenant_never_grows (us ts : List Nat) (sg : Nat → Bool) (ag : Bool) 
     · simp only [defer, hx] at h1
       exact cs k hk x (by simpa using h1)
 
+/-- The owed claim's dilemma, part 1: under common ground, with a reading `s` that doesn't count the rogue `d`
+(outside the robots) and a reading `w` that does (its victim's claim), no one ever answers `d`, so the claim
+stands under `w` at every round. -/
+theorem common_leaves_owed (us ts : List Nat) (pol : Agg → Nat → Nat → Bool) (ks : List Bool) (s w : Bool)
+    (hs : s ∈ ks) (hc : ∀ a u t, pol a u t = true → ∀ k ∈ ks, a k t = true) (d : Nat) (hd : d ∉ us) :
+    ∀ n a, a s d = false → a w d = true → run us ts pol n a w d = true := by
+  intro n
+  induction n with
+  | zero => intro a _ hw; exact hw
+  | succ n ih =>
+    intro a hsd hw
+    have none : ∀ u, pol a u d = false := by
+      intro u; cases h : pol a u d
+      · rfl
+      · have := hc a u d h s hs; simp_all
+    apply ih
+    · simp [step, hsd]; intro h; exact absurd h hd
+    · simp [step, hw, none]
+
+/-- Part 2: answering `d` makes the answerer an aggressor under `s`. -/
+theorem answer_wrongs_under_strict (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) (s : Bool) (u d : Nat)
+    (hu : u ∈ us) (hd : d ∈ ts) (ht : tg u d = true) (hsd : a s d = false) : step us ts tg a s u = true := by
+  simp only [step, Bool.or_eq_true, Bool.and_eq_true, List.any_eq_true]
+  right
+  exact ⟨List.contains_iff_mem.mpr hu, d, hd, ht, by simp [hsd]⟩
+
+/-- So in any round, either no robot answers the rogue and its victim's claim stands under `w`, or a robot that
+answered it is an aggressor under `s`: every resolution leaves a wrong under some reading, for any number of
+robots. -/
+theorem owed_dilemma (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) (s w : Bool) (d : Nat)
+    (hd : d ∈ ts) (hsd : a s d = false) (hw : a w d = true) :
+    step us ts tg a w d = true ∨ ∃ u ∈ us, tg u d = true ∧ step us ts tg a s u = true := by
+  by_cases h : us.any (fun u => tg u d) = true
+  · right
+    obtain ⟨u, hu, ht⟩ := List.any_eq_true.mp h
+    exact ⟨u, hu, ht, answer_wrongs_under_strict us ts tg a s u d hu hd ht hsd⟩
+  · left
+    simp only [Bool.not_eq_true] at h
+    simp [step, hw, h]
+
 end AE.Mixed
