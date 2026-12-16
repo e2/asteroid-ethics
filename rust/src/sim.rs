@@ -32,7 +32,7 @@
 //! what the shift made known, and the mining. An opening screen explains the robots, the numbers and
 //! the words.
 //!
-//!   ae sim [--seed N] [--h N] [--pick options|outcomes|drama] [--showcase] [--plain]
+//!   ae sim [--seed N] [--h N shifts, 3] [--step] [--pick options|outcomes|drama] [--showcase] [--plain]
 //!          [--speed MS a frame, 900] [--type MS a character, 18; 0 for none] [--intro MS, 9000; 0 for none]
 //!          [--cast FILE [--end MS, 8000]]   write an asciicast instead of animating the terminal
 //!          [--rogues-mine] [--no-compensate] [--count | --no-count] [any `ae report` world option]
@@ -40,6 +40,10 @@
 //!   ae sim --vs "--surcharge on" [...]   restitution beside a surcharge
 //!   ae sim --mixed [--h N, 6] [...]   two miners reading one rule differently: own readings beside common ground
 //!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
+//!
+//! In a terminal: space steps shift by shift (the log then shows the shift under way), c plays on by
+//! itself, q skips to the end; at the end the last screen stays until q. The log fills the terminal's
+//! height. `--step` starts stepping.
 
 use crate::ctx::{bit, members_of, Ctx};
 use crate::engine::settle;
@@ -48,6 +52,7 @@ use crate::params::{Params, Unit, Units};
 use crate::search::run;
 use crate::state::{flag, DProp, FAct, FOpt, Moves, Slip, State, Strike};
 use std::fmt::Write;
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 struct Rng(u64);
 
@@ -85,6 +90,8 @@ const CORP_NAME: [&str; 2] = ["Helix Mining", "Ostrava Ore"];
 const CORP_SHORT: [&str; 2] = ["Helix", "Ostrava"];
 /// The rogues' owner: a salvage outfit (a nod to a certain ill-fated towing ship).
 const ROGUE_CORP: &str = "Nostromo Salvage";
+/// The owner column: as wide as the longest owner's name, so the ore counts line up.
+const OWNER_W: usize = 16;
 
 /// A shift: the proposer's act, the D's moves, a fault, the strikes without proof, the state at its end,
 /// and the state right after its opening enforcement (where debts are settled).
@@ -490,6 +497,32 @@ impl Builder<'_> {
         names(self.ctx, m)
     }
 
+    /// The shift's mining, robot by robot: "mining: F1 +2 · F2 +1 busy · D busy".
+    fn mining(&self, held: &[i64; 8], acted: Units, after: &State) -> String {
+        let ctx = self.ctx;
+        let mut v = vec![];
+        for u in ctx.fs_list().chain(ctx.ds_list().map(|(_, d)| d)) {
+            if after.alive & bit(u) == 0 {
+                continue;
+            }
+            let got = self.ore.held[u as usize] - held[u as usize];
+            let busy = acted & bit(u) != 0;
+            let what = if got > 0 {
+                format!("+{}{}", ore(got), if busy { " busy" } else { "" })
+            } else if busy {
+                "busy".to_string()
+            } else if after.disabled & bit(u) != 0 {
+                "stopped".to_string()
+            } else if after.outside & bit(u) != 0 {
+                "cut off".to_string()
+            } else {
+                "idle".to_string()
+            };
+            v.push(format!("{} {what}", ctx.name(u)));
+        }
+        format!("mining: {}", v.join(" · "))
+    }
+
     /// How each D's debt was settled, in words, then the ore moving.
     fn settlements(&mut self, st: &State, how: [Option<Settled>; 2]) {
         let ctx = self.ctx;
@@ -633,14 +666,14 @@ impl Builder<'_> {
         let ans = answered(ctx, &before, after);
         let enforcers = if ans.is_empty() { 0 } else { crate::engine::defenders(ctx, &before, None) };
         acted |= enforcers;
+        let held = self.ore.held;
         self.ore.mine(ctx, &before, after, acted, enforcers, &ans, y);
+        let mining = self.mining(&held, acted, after);
         self.ps = *after;
         self.done = self.shift;
-        let busy = acted & (0..ctx.nf).fold(0, |m, f| m | bit(f)) & after.alive;
-        let half = if busy != 0 { format!(", {} only {}: busy", self.names(busy), ore(y)) } else { String::new() };
         let quiet = self.snaps.len() == start;
         if quiet {
-            // quiet shifts in a row share one line: "── shifts 4–8 quiet: the crew digs ──"
+            // quiet shifts in a row share one line: "── shifts 4–8 quiet: everyone mines ──"
             self.log.pop();
             let from = match self.log.last() {
                 Some(l) if l.contains(" quiet") && l.contains("── shift") => {
@@ -650,10 +683,13 @@ impl Builder<'_> {
                 }
                 _ => self.shift,
             };
-            let span = if from == self.shift { format!("shift {from}") } else { format!("shifts {from}–{}", self.shift) };
-            self.beat(format!("{DIM}── {span} quiet: the crew digs {} ore each ──{OFF}", ore(2 * y)));
+            if from == self.shift {
+                self.beat(format!("{DIM}── shift {from} quiet ── {mining}{OFF}"));
+            } else {
+                self.beat(format!("{DIM}── shifts {from}–{} quiet: everyone mines ──{OFF}", self.shift));
+            }
         } else {
-            self.beat(format!("{DIM}the crew digs {} ore each{half}{OFF}", ore(2 * y)));
+            self.beat(format!("{DIM}{mining}{OFF}"));
         }
         let items = self.ore.compensate(ctx, &ans);
         self.settled(items);
@@ -723,6 +759,10 @@ fn cut(line: &str, k: usize) -> String {
 
 /// The log shown in a frame: its last `n` lines, padded to `n`, the newest cut to `typed` characters.
 fn log_lines(log: &[String], n: usize, typed: Option<usize>) -> Vec<String> {
+    let n = if n == LOG_ROWS { LOG_ROWS_NOW.load(Ordering::Relaxed) } else { n };
+    // stepping: only the shift under way, from its "── shift" line
+    let from = if SHIFT_ONLY.load(Ordering::Relaxed) { log.iter().rposition(|l| strip(l).starts_with("── ")).unwrap_or(0) } else { 0 };
+    let log = &log[from..];
     let mut v: Vec<String> = log[log.len().saturating_sub(n)..].to_vec();
     if let (Some(k), Some(last)) = (typed, v.last_mut()) {
         *last = cut(last, k);
@@ -732,6 +772,59 @@ fn log_lines(log: &[String], n: usize, typed: Option<usize>) -> Vec<String> {
 }
 
 const LOG_ROWS: usize = 10;
+/// The log's rows now: LOG_ROWS, or as many as the terminal leaves.
+static LOG_ROWS_NOW: AtomicUsize = AtomicUsize::new(LOG_ROWS);
+/// Stepping shift by shift: the log shows only the shift under way.
+static SHIFT_ONLY: AtomicBool = AtomicBool::new(false);
+
+/// Keys pressed while a run plays in a terminal: space steps shift by shift, c plays on, q skips to the end
+/// (and at the end, exits). The terminal leaves canonical mode with echo kept, so an interrupted run leaves
+/// it usable; its settings come back when this is dropped.
+struct Keys {
+    tty: std::fs::File,
+    saved: String,
+}
+
+fn stty(args: &[&str]) -> Option<String> {
+    let out = std::process::Command::new("stty").args(args).stdin(std::fs::File::open("/dev/tty").ok()?).output().ok()?;
+    out.status.success().then(|| String::from_utf8_lossy(&out.stdout).trim().to_string())
+}
+
+impl Keys {
+    fn open() -> Option<Keys> {
+        use std::io::IsTerminal;
+        if !std::io::stdout().is_terminal() {
+            return None;
+        }
+        let tty = std::fs::File::open("/dev/tty").ok()?;
+        let saved = stty(&["-g"])?;
+        stty(&["-icanon", "min", "0", "time", "0"])?;
+        Some(Keys { tty, saved })
+    }
+    fn poll(&mut self) -> Option<u8> {
+        use std::io::Read;
+        let mut b = [0u8; 1];
+        matches!(self.tty.read(&mut b), Ok(1)).then_some(b[0])
+    }
+    fn wait(&mut self) -> u8 {
+        loop {
+            if let Some(k) = self.poll() {
+                return k;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(30));
+        }
+    }
+    /// The terminal's rows.
+    fn rows() -> Option<usize> {
+        stty(&["size"])?.split_whitespace().next()?.parse().ok()
+    }
+}
+
+impl Drop for Keys {
+    fn drop(&mut self) {
+        stty(&[&self.saved]);
+    }
+}
 
 fn frame(ctx: &Ctx, sn: &Snap, h: usize, header: &str, card: &[String], log: &[String], typed: Option<usize>) -> Vec<String> {
     let mut out = vec![format!("{BOLD}ASTEROID ETHICS{OFF}  {header}  shift {}/{h}", sn.shift)];
@@ -743,7 +836,7 @@ fn frame(ctx: &Ctx, sn: &Snap, h: usize, header: &str, card: &[String], log: &[S
             let (g, what) = status(ctx, &sn.s, u, sn.ore.book.rogues_mine);
             let col = if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
             let owner = if u >= ctx.nf { ROGUE_CORP } else { CORP_NAME[(u % 2) as usize] };
-            format!("{col}{g} {:<3}{OFF} {owner:<13} {:>5} ore  {DIM}{what}{OFF}", ctx.name(u), ore(sn.ore.held[u as usize]))
+            format!("{col}{g} {:<3}{OFF} {owner:<OWNER_W$} {:>5} ore  {DIM}{what}{OFF}", ctx.name(u), ore(sn.ore.held[u as usize]))
         });
         out.push(format!("  {line}   {side}"));
     }
@@ -871,9 +964,72 @@ struct Screen {
     t: f64,
     width: usize,
     height: usize,
+    /// a terminal's keys (None: plain, a cast, or not a terminal)
+    keys: Option<Keys>,
+    /// stepping shift by shift, and skipping to the end
+    step: bool,
+    skip: bool,
 }
 
 impl Screen {
+    /// Wait `ms`, reading keys meanwhile.
+    fn pause(&mut self, ms: f64) {
+        let end = std::time::Instant::now() + std::time::Duration::from_millis(ms as u64);
+        loop {
+            let now = std::time::Instant::now();
+            if now >= end || self.skip {
+                return;
+            }
+            match self.keys.as_mut().and_then(|k| k.poll()) {
+                Some(b' ') => {
+                    self.step = true;
+                    SHIFT_ONLY.store(true, Ordering::Relaxed);
+                }
+                Some(b'q') => self.skip = true,
+                _ => {}
+            }
+            if self.keys.is_none() {
+                std::thread::sleep(end - now);
+                return;
+            }
+            std::thread::sleep((end - now).min(std::time::Duration::from_millis(20)));
+        }
+    }
+    /// Between shifts, when stepping: wait for space (the next shift), c (play on) or q (to the end).
+    fn between_shifts(&mut self) {
+        if !self.step || self.skip {
+            return;
+        }
+        let Some(k) = self.keys.as_mut() else { return };
+        match k.wait() {
+            b'c' => {
+                self.step = false;
+                SHIFT_ONLY.store(false, Ordering::Relaxed);
+            }
+            b'q' => self.skip = true,
+            _ => {}
+        }
+    }
+    /// After a skip to the end: draw the last frame.
+    fn caught_up(&mut self, last: &[String]) {
+        if self.skip {
+            SHIFT_ONLY.store(false, Ordering::Relaxed);
+            self.skip = false;
+            self.emit(last, 0.0);
+        }
+    }
+    /// At the end, with a terminal: keep the last screen until q.
+    fn hold_end(&mut self, footer: &str) -> bool {
+        let Some(k) = self.keys.as_mut() else { return false };
+        // \r and clear: a key echoed meanwhile isn't left before the footer
+        print!("\r\x1b[K{footer}  \x1b[2mpress q to exit\x1b[0m");
+        use std::io::Write as _;
+        std::io::stdout().flush().ok();
+        while !matches!(k.wait(), b'q' | b'Q' | 27) {}
+        println!();
+        self.keys = None;
+        true
+    }
     fn emit(&mut self, lines: &[String], wait: f64) {
         self.height = self.height.max(lines.len());
         self.width = self.width.max(lines.iter().map(|l| strip(l).chars().count()).max().unwrap_or(0));
@@ -885,12 +1041,15 @@ impl Screen {
             print!("{text}");
             use std::io::Write as _;
             std::io::stdout().flush().ok();
-            std::thread::sleep(std::time::Duration::from_millis(wait as u64));
+            self.pause(wait);
         }
     }
     /// Show a frame; `render(k)` draws it with the newest log line cut to k characters (None: whole),
     /// and `typed` is how long that line is, if it is to be typed out.
     fn show(&mut self, render: &dyn Fn(Option<usize>) -> Vec<String>, typed: Option<usize>, hold: f64) {
+        if self.skip {
+            return;
+        }
         if self.plain {
             println!("{}\n", strip(&render(None).join("\n")));
             return;
@@ -898,7 +1057,7 @@ impl Screen {
         if let (Some(n), true) = (typed, self.type_ms > 0.0) {
             // two characters a tick
             let mut k = 0;
-            while k < n {
+            while k < n && !self.skip {
                 self.emit(&render(Some(k)), 2.0 * self.type_ms);
                 k += 2;
             }
@@ -938,12 +1097,26 @@ impl Screen {
 /// The run drawn on `screen`, frame by frame: one frame per action, the newest line typed out.
 fn show_run(screen: &mut Screen, ctx: &Ctx, r: &Play, h: usize, header: &str, card: &[String]) -> Vec<String> {
     let mut last = vec![];
+    let mut shift = 0;
     for sn in &r.snaps {
+        if sn.shift != shift {
+            screen.between_shifts();
+            shift = sn.shift;
+        }
         let log = &r.log[..sn.log_len];
         let typed = sn.fresh.then(|| strip(log.last().map_or("", |l| l.as_str())).chars().count());
         let render = |k: Option<usize>| frame(ctx, sn, h, header, card, log, k);
         screen.show(&render, typed, screen.hold);
         last = render(None);
+    }
+    if screen.skip {
+        // skipped to the end: the last frame, with the whole log's tail
+        SHIFT_ONLY.store(false, Ordering::Relaxed);
+        if let Some(sn) = r.snaps.last() {
+            last = frame(ctx, sn, h, header, card, &r.log[..sn.log_len], None);
+            screen.skip = false;
+            screen.emit(&last, 0.0);
+        }
     }
     last
 }
@@ -1120,7 +1293,11 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         t: 0.0,
         width: 0,
         height: 0,
+        keys: if plain || cast.is_some() || flag("--no-keys") { None } else { Keys::open() },
+        step: flag("--step"),
+        skip: false,
     };
+    SHIFT_ONLY.store(screen.step && screen.keys.is_some(), Ordering::Relaxed);
     let intro_ms = num("--intro", 9000.0);
     if flag("--mixed") {
         let h = opt("--h").map_or(6, |v| v.parse().unwrap());
@@ -1129,9 +1306,17 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     if let (Some(vs), Some(ctx2)) = (opt("--vs"), ctx2.as_ref()) {
         return split(&mut screen, &ctx, ctx2, h, seed, pick, (book, book2), &vs, intro_ms, cast.as_deref());
     }
-    let header = format!("seed {seed}  {} miners, {} rogue{}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
+    let keys_hint = if screen.keys.is_some() { "   \x1b[2mspace: step · c: play on · q: to the end\x1b[0m" } else { "" };
+    let header = format!("seed {seed}  {} miners, {} rogue{}{keys_hint}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
     let run1 = play(&ctx, h, seed, pick, book);
     let card = card_lines(&ctx.p, book, 110);
+    if screen.keys.is_some() {
+        // the log takes the rows the frame and the closing lines leave
+        if let (Some(rows), Some(sn)) = (Keys::rows(), run1.snaps.first()) {
+            let fixed = frame(&ctx, sn, h, &header, &card, &run1.log[..sn.log_len], None).len() - LOG_ROWS;
+            LOG_ROWS_NOW.store(rows.saturating_sub(fixed + 8).max(LOG_ROWS), Ordering::Relaxed);
+        }
+    }
     screen.start();
     if intro_ms > 0.0 && !plain {
         let lines = intro(&ctx, h, &[("RULES".to_string(), card_items(&ctx.p, book))]);
@@ -1153,8 +1338,11 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         writeln!(out, "  {DIM}every frame is a state the engine allows; this world is too large to count every run here{OFF}").unwrap();
     }
     writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}{OFF}", again(&[("--seed", true)])).unwrap();
-    writeln!(out, "  {DIM}corporations and ore are the display's; the engine models neither{OFF}").unwrap();
+    writeln!(out, "  {DIM}more shifts: --h N (this run: {h}); step through the shifts: --step, or space while it plays{OFF}").unwrap();
     let out = screen.finish(cast.as_deref(), &last, &out, num("--end", 8000.0));
+    if screen.hold_end(&out) {
+        return String::new();
+    }
     if plain {
         strip(&out)
     } else {
@@ -1283,8 +1471,11 @@ fn split(screen: &mut Screen, ctx: &Ctx, ctx2: &Ctx, h: usize, seed: u64, pick: 
         }
     }
     writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}{OFF}", again(&[("--seed", true)])).unwrap();
-    writeln!(out, "  {DIM}corporations and ore are the display's; the engine models neither{OFF}").unwrap();
+    screen.caught_up(&last);
     let out = screen.finish(cast, &last, &out, 8000.0);
+    if screen.hold_end(&out) {
+        return String::new();
+    }
     if screen.plain {
         strip(&out)
     } else {
@@ -1719,7 +1910,7 @@ fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, 
             if lines.is_empty() {
                 lines.push(match (policy, r) {
                     (Policy::Common, 0) => format!("R7′ lets {} surcharge {RED}D{OFF}, R7 forbids it: no one does", name(0)),
-                    _ => format!("{DIM}nothing contested: the crew digs{OFF}"),
+                    _ => format!("{DIM}nothing contested: everyone mines{OFF}"),
                 });
             }
             shifts.push((lines, aggr));
@@ -1801,7 +1992,11 @@ fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, 
     writeln!(out, "  common ground: no force between the miners and nothing unjust under either reading (`common_never_grows`);").unwrap();
     writeln!(out, "    D isn't surcharged, which R7′ permits and doesn't require, so nothing is lost").unwrap();
     writeln!(out, "  {DIM}every reading and the full counts: ae variation mixed{OFF}").unwrap();
+    screen.caught_up(&last);
     let out = screen.finish(cast, &last, &out, end);
+    if screen.hold_end(&out) {
+        return String::new();
+    }
     if screen.plain {
         strip(&out)
     } else {

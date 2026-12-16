@@ -53,6 +53,7 @@ cargo build --release
 ./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
 ./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
 ./target/release/ae sim --seed 7 --preempt first     # the same world where robots strike first: every run fails
+./target/release/ae sim --seed 7 --h 8 --step         # 8 shifts, one at a time: space for the next, c plays on, q to the end
 ./target/release/ae sample --nf 6 --nd 2 --classes 1 --h 3 --stories 1000   # sampled stories in a world too large to search; --replay K tells one
 ./target/release/ae sim --showcase                   # 4 miners, radiation faults, threats, 8 shifts, the eventful turns favoured
 ./target/release/ae sim --showcase --hunt dismantle  # seeds whose run mentions the text (log or verdict), for picking clips
