@@ -902,6 +902,47 @@ answer. Two things the model justifies are what keep it: anyone may defend (#36)
 time (W3 coverage and speed, #42). A D that starts stronger than everyone together is beyond any rule, as
 §9.5 found for colluding Ds.
 
+### 9.14 Mixed conventions (`ae variation mixed`)
+
+Every convention passes the test in both its readings (C1–C13, and how long the exemption lasts), and the
+engine runs one reading per world. Friedman (1994; literature DF9) predicts violence where parties classify
+the same act differently. A separate model (`rust/src/mixed.rs`) puts two or three functional robots that
+read one question differently in one world. Each question has a contested act, force against a target,
+which the wider reading permits and the stricter counts as an aggression. Each reading applies the kernel's
+rule to the same facts: force against a robot it doesn't count as an unanswered aggressor is an aggression,
+and force against one it does answers it, once. In each of four rounds each robot acts or not, and every
+choice is a scenario. There are three ways for such a society to act: each robot on its own reading; only
+on common ground, where every reading present permits the force (the kernel's "proof all members hold",
+W3, read for the classification as well as the facts); or by a reading the parties chose before they
+dealt.
+
+| Kind | Questions | Own reading: feud | all act | Common ground: feud | a wrong stands |
+|---|---|---|---|---|---|
+| the wider reading permits more force against the rogue | punishment (R7′), a stranger's late answer (C10), a graver degree (C11) | 81.76% | 3 of 4 rounds | 0 | no |
+| it says the rogue owes more | compensation (R7″), seizure from its goods (C4) | 81.76% | 3 of 4 rounds | 0 | yes |
+| it says a robot answers, or owns | C5, C12, C13; C1, C2, C3, C6, C8; C7, C9 | 96.62% | 4 of 4 rounds | 0 | yes |
+
+(Feud: scenarios with force between functional robots that some reading counts as an aggression. All act:
+rounds of feud when every robot acts in every round.)
+
+**Acting on their own readings, robots that differ feud**, as Friedman predicts. Each side's answer is the
+other's aggression, so with everyone acting the force between functional robots lasts to the horizon; no
+rule of proof ends it, since the two sides agree on every fact. **On common ground nothing is unjust under any
+reading**, in every scenario: no robot is made an aggressor, and the rogue's aggression is itself common
+ground, since defence while it acts passes every reading. What common ground costs depends on the kind.
+Where the wider reading only permits more, nothing is lost: a permission unused wrongs no one. Where it
+says a debt is owed, a robot answers, or a good is another's, the holder keeps it, as with a contested
+good (#15), and under the wider reading that wrong stays unanswered. Parties can remove it by choosing a
+reading before they deal (credit terms, a promise's force, a partnership's liability, a fiduciary's status,
+what a gift requires), which every reading leaves to them; this is premised, not derived. Strangers have
+no prior deal: authorship, negligence, abandonment and an unchosen gift stay where they are.
+
+So disagreement on a convention is no reason to give up the kernel's burden of proof; it is a reason to
+extend it. The rule "force only on what every member can prove" already settles disputes of fact; read for
+classification, it settles disputes of convention the same way, at the price of leaving the status quo
+where a reading says a wrong stands. That price is Friedman's focal point, the status quo, arrived at by
+the burden of proof instead of by bargaining.
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument

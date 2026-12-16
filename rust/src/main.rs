@@ -7,7 +7,7 @@
 //!   ae reach   [options] [--maxd D]         the states reachable in any number of rounds (closure)
 //!   ae example [options] H TEXT             one scenario whose conclusion contains TEXT
 //!   ae table   [options] H                  TSV: parameters, outcome, failure atoms, count
-//!   ae variation NAME                       world, mistakes, coalition, defence, evidence, conventions, drones, fleets
+//!   ae variation NAME                       world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, revision, dominance, conventions, mixed, drones, fleets
 //!   ae evidence NF ND H                     the rules of proof without a shared record
 //!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|premises]
 //!              [--rounds T --standard S --defence --copyable --gifts
@@ -46,7 +46,7 @@ fn main() {
                 println!("{row}");
             }
         }
-        "variation" => print!("{}", ae::experiments::by_name(&rest[0]).expect("variation: world mistakes coalition defence evidence conventions drones fleets")),
+        "variation" => print!("{}", ae::experiments::by_name(&rest[0]).expect("variation: world mistakes coalition defence evidence authority coverage deterrable revision dominance conventions mixed drones fleets")),
         "revision" => print!("{}", ae::evidence::revision_nd(rest[0].parse().unwrap(), rest[1].parse().unwrap(), rest[2].parse().unwrap())),
         "evidence" => print!("{}", ae::evidence::table(rest[0].parse().unwrap(), rest[1].parse().unwrap(), rest[2].parse().unwrap())),
         "write-golden" => {
