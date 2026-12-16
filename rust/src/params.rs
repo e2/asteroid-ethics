@@ -246,7 +246,7 @@ pub struct Params {
     pub nl: u8,
     pub defence: Defence,
     /// a victim may take back up to twice what was taken (restitution and as much again): punishment, which
-    /// the justification model refutes, kept to test whether survival can tell a just rule from an unjust one
+    /// the justification model refutes under R7 and R7″ (only R7′ permits it), kept to test whether survival can tell a just rule from an unjust one
     pub punish: bool,
     /// a D may disguise a Forbidden proposal as a Neutral one, and who answers for it (Disguise)
     pub disguise: Disguise,

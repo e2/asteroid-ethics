@@ -16,6 +16,9 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Rule** (or norm): a candidate answer to *who may use each resource after each history*. Rules are
   checked against the dialogues a standard counts. "Might makes right" and "the majority decides" are
   rules, not standards, and are refuted with witnesses (`ae justify`, `ae justify parties`).
+- **Punishment:** force against an aggressor after its act. Beyond the act's degree it is refuted under every
+  reading; up to the degree it is consistent only under the lasting exemption (R7′, #24), which nothing
+  selects. Proportionate defence is force while the act lasts, not punishment.
 - **Reading:** a premise about what arguing presupposes (R1–R14 in premises.md; R1 and R4 derived, as
   above). Where both readings pass the test, it is a **convention** the parties choose (C1–C13).
 - **Dialectically necessary** (Beyleveld): what an agent must accept from within its own standpoint,

@@ -34,7 +34,7 @@ The enumeration shows that a world as in §1, with units that follow the law and
 suffices; that part rests on the world and on character (§10).
 
 **The criterion is justice, not survival** (§8.1). Part (b) of the question is kept as corroboration: a
-community can survive under a rule the justification model refutes (punishment, §9.12), and lose every
+community can survive under a rule the justification model refutes under R7 and R7″ (punishment, §9.12), and lose every
 member without anyone acting unjustly (§9.9). What the engine must show is that its members never use force the
 law doesn't permit, checked at every step, not by counting scenarios.
 
@@ -1105,13 +1105,13 @@ coverage. Failure grows from the first missed act, and no rule of proof makes up
 leaves its victim's word alone, or nothing if the victim is dead. The kernel deters no one, because every D
 strategy counts, so coverage buys stoppability, not deterrence. Criminology's finding is the human analogue:
 the certainty of being caught deters far more than the severity of punishment (Nagin 2013), and police
-deter most as visible sentinels. The kernel's design matches it. Punishment is refuted (severity adds
-nothing that is just), and everything rests on the record (certainty). The kernel's removal of killers is
+deter most as visible sentinels. The kernel's design matches it. Punishment is outside the kernel's common ground (beyond the degree refuted, up to it
+permitted only under R7′), and everything rests on the record (certainty). The kernel's removal of killers is
 incapacitation, not deterrence: E2 allows it only for a kill.
 
 **A deterrable D** (`ae variation deterrable`). This D chooses its strategy instead of trying every one. It
 weighs a gain G, kept if it goes free, against a cost c of acting. If stopped, it loses the gain (the just
-response) and, under a punishment the model refutes, s·G more. Let p be the measured share of aggressing
+response) and, under punishment, which only R7′ permits up to the degree, s·G more. Let p be the measured share of aggressing
 strategies that end free: 0.48% (two testimonies) to 1.91% (own sight) with a tenth of acts missed, and
 9.28% to 59.20% with all of them missed. Under the just response the D is deterred exactly when p < c/G, so
 certainty is the only lever. Severity would add one, but every degree of it beyond return is punishment.

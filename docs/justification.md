@@ -52,7 +52,7 @@ and every named rival rule is refuted by a concrete history.
    an aggressor) fails the self-application test; plain answerability (no force at all) passes it but is
    unenforceable: the arguer may not even free itself from a robot silencing it. Proportionate defence is the only
    reading that passes both, and it is also the one that survives (§4). Force beyond the act's degree
-   (punishment, excessive defence) is refuted under every duration of the exemption. Force after the act
+   (punishment beyond the degree, excessive defence) is refuted under every duration of the exemption. Force after the act
    up to its degree (Kinsella's estoppel) is consistent only if the exemption outlasts the act (R7′), which
    nothing selects (§4). The kernel's two clocks follow: removing a killer in the round after the kill is
    defence; removing it later, once a weaker record's proof completes, rests on R7′ (kernel.md §5.3).
@@ -496,11 +496,12 @@ against any force beyond the degree of its own aggression.
 | forfeiture | fails: B only restrains (`[-r]`), and a strike against B is permitted | permitted | 0 | no defence, proportionate, excessive |
 | proportionate defence | passes | permitted, up to the aggression's degree | 0 | no defence, proportionate |
 
-Punishment (force after the aggression ends) is refuted under all three. So is punishment in goods
+Punishment (force after the aggression ends) is refuted under all three, each read with the exemption while
+it acts (R7); under the lasting exemption, up to the act's degree, it is consistent (#24). So is punishment in goods under R7
 (`ae justify --gifts --rounds 4`): under *punitive forfeiture* a robot that once took the other's good
 forfeits to its victim whatever it later acquires; it is refuted at `[AAA AAB AAA >AAB]`, where B, given
 the good after returning what it took, argues from it. Restitution (the good back) is all a taking costs;
-taking back more is a new aggression. In Lean, for every history:
+taking back more is a new aggression under R7 and R7″ (under R7′ punitive seizure is consistent, below). In Lean, for every history:
 `proportionate_passes`, `plain_passes`, `proportionate_cap` (the force permitted is exactly the
 aggression's degree), and `forfeiture_fails` on the one-round witness. With enforceability (below), argument alone selects
 proportionate defence, which makes proportionality derived, not a convention. The test's exemption is the
@@ -1049,7 +1050,7 @@ testing:
 
 - **Defence, from the self-application test alone.** Without defence as a reading, the aggressor's own
   dialogue protects its body, so even defence is refuted. With it, defence is permitted, not required,
-  and punishment stays refuted. Both readings pass the test; enforceability decides between them (§4).
+  and punishment beyond the act's degree stays refuted. Both readings pass the test; enforceability decides between them (§4).
 - **Sales on credit.** Delivery and retention of title both pass the test (§3), so when title passes is
   the parties' convention.
   - Title without delivery is refuted only because reliance is physical, which is stricter than the
