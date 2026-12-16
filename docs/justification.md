@@ -505,8 +505,9 @@ forfeits to its victim whatever it later acquires; it is refuted at `[AAA AAB AA
 the good after returning what it took, argues from it. Restitution (the good back) is all a taking costs;
 taking back more is a new aggression under R7 and R7″ (under R7′ a surcharge is consistent, below). In Lean, for every history:
 `proportionate_passes`, `plain_passes`, `proportionate_cap` (the force permitted is exactly the
-aggression's degree), and `forfeiture_fails` on the one-round witness. With enforceability (below), argument alone selects
-proportionate defence, which makes proportionality derived, not a convention. The test's exemption is the
+aggression's degree), and `forfeiture_fails` on the one-round witness. With enforceability (below), the test selects
+proportionate defence given the exemption (R6, R7), which makes proportionality derived from those readings,
+not a free convention. The test's exemption is the
 proportionate defence principle stated once: a proposer can't consistently object to the kind and degree of act it is
 doing, and can to anything more.
 
@@ -551,7 +552,8 @@ violated, the norms permit stopping the aggressor with at least the force it use
 | forfeiture | fails | passes |
 | proportionate defence | passes | passes |
 
-Proportionate defence is selected by argument alone, without survival; in Lean, `proportionate_unique`.
+Proportionate defence is selected without survival, given the exemption (without it the test and
+enforceability can't both hold, `strict_impossible`); in Lean, `proportionate_unique`.
 
 **Every rival reading.** A reading is any rule for how much force an aggressor can't object to, by the
 degree of its act: 9 with two degrees. The test has its own reading too, the *exemption*: what a
