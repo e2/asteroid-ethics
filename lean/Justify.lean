@@ -1120,11 +1120,11 @@ theorem covered_admits_every : SelfApplicationCovered (R := Bool) selEvery ∧ F
 
 /-! ### "Alone" from rivalry
 
-Where "alone" comes from, if not from F4: a dialogue presupposes exclusive use of what it argues from (R2),
-and a verdict that meets every counted dialogue's presupposition leaves at most one robot covered. So a
-standard under which the first holder is covered, and some verdict refutes no counted dialogue, passes the
-full test (`covered_survives_alone`). Without exclusive presuppositions (a copyable good) the step fails,
-as `--copyable` shows. -/
+Not from F4, but from the test's demand that some verdict survive: if a dialogue presupposes exclusive use of
+what it argues from (R2), a verdict meeting every counted dialogue's presupposition exists exactly where at
+most one robot is covered (take `V := coversAt` for the other direction). So `covered_survives_alone`
+restates "alone" as that demand, a condition on the standard; it derives it from nothing weaker. Without
+exclusive presuppositions (a copyable good) the demand is met with two covered (`rivalry_vs_copies`). -/
 
 /-- If each covering dialogue presupposes that its robot may use the good and no other may, and the
 verdict `perm` meets them all, then the covered robot is covered alone. -/

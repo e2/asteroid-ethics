@@ -72,10 +72,12 @@ robot covered there (exclusivity, R2). "Alone" is part of the hypothesis, not a 
 holding a resource at a time (F4). F4 says who holds a good; two counted dialogues can still cover one
 holding, and that conflict is what the rival standards decide. With "alone" dropped, the standard that
 counts every dialogue passes and starts afresh, and after a taking it covers taker and holder both
-(`covered_admits_every`). What supplies "alone" is rivalry: a dialogue presupposes exclusive use of what it
-argues from (R2), so if the proposer is covered and some rule refutes no counted dialogue, it is covered
-alone (`covered_survives_alone`). The premise is about what arguing presupposes, not about the standard;
-for a copyable good it lapses, and so does the exclusive right.
+(`covered_admits_every`). "Alone" is the test's demand that some rule survive where the proposer stands, read
+with exclusive presuppositions (R2): if each counted dialogue presupposes that what it argues from is its
+alone, a rule refuting none of them exists exactly where at most one robot is covered
+(`covered_survives_alone` states one direction). So it is a condition on the standard, that no two counted
+dialogues conflict, which every dialogue counting breaks (`every_no_verdict`). For a copyable good the
+presupposition isn't exclusive, and the exclusive right lapses with it (`rivalry_vs_copies`).
 
 The agents are robots. This is not decoration. Robots differ from humans exactly where objections bite:
 they can be copied (intellectual property), reset (identity and memory), paused (lapsing dialogues),
