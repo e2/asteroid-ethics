@@ -3724,3 +3724,107 @@ theorem colluders_enough (need : Nat) (cs : List Nat) (hk : need ≤ cs.length) 
   rw [this]; exact hk
 
 end AE.Revision
+
+/-!
+# Mixed conventions (result #51, `ae variation mixed`, kernel.md §9.14)
+
+Robots that read one question differently share the facts and classify them differently. `a k x` says
+whether reading `k` counts unit `x` as an aggressor not yet answered. Each reading applies the kernel's rule
+to the same acts: force against an unanswered aggressor answers it, and force against anyone else makes
+its user an aggressor. These theorems hold for any number of robots and readings, any targets, and every
+round.
+-/
+namespace AE.Mixed
+
+/-- Who each reading counts as an unanswered aggressor. -/
+abbrev Agg := Bool → Nat → Bool
+
+/-- One round. `us`: the robots; `ts`: every unit that can be a target; `tg u t`: robot `u` uses force
+against `t`. -/
+def step (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) : Agg := fun k x =>
+  (a k x && !(us.any fun u => tg u x)) || (us.contains x && ts.any fun t => tg x t && !a k t)
+
+/-- Rounds under a policy: `pol a` is the force each robot uses in a state `a`. -/
+def run (us ts : List Nat) (pol : Agg → Nat → Nat → Bool) : Nat → Agg → Agg
+  | 0, a => a
+  | n + 1, a => run us ts pol n (step us ts (pol a) a)
+
+/-- Force on common ground (only against units every reading present counts as unanswered aggressors)
+makes no one an aggressor under any of those readings. -/
+theorem common_step (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) (ks : List Bool)
+    (hc : ∀ u t, tg u t = true → ∀ k ∈ ks, a k t = true) :
+    ∀ k ∈ ks, ∀ x, step us ts tg a k x = true → a k x = true := by
+  intro k hk x h
+  simp only [step, Bool.or_eq_true, Bool.and_eq_true, List.any_eq_true] at h
+  rcases h with ⟨h1, _⟩ | ⟨_, t, _, h2, h3⟩
+  · exact h1
+  · have := hc x t h2 k hk; simp_all
+
+/-- So at every round of a policy that keeps to common ground, each reading's aggressors are among those it
+counted at the start: no force is ever an aggression under any reading present, and no feud begins. -/
+theorem common_never_grows (us ts : List Nat) (pol : Agg → Nat → Nat → Bool) (ks : List Bool)
+    (hc : ∀ a u t, pol a u t = true → ∀ k ∈ ks, a k t = true) :
+    ∀ n a, ∀ k ∈ ks, ∀ x, run us ts pol n a k x = true → a k x = true := by
+  intro n
+  induction n with
+  | zero => intro a k _ x h; exact h
+  | succ n ih =>
+    intro a k hk x h
+    exact common_step us ts (pol a) a ks (hc a) k hk x (ih _ k hk x h)
+
+/-- Each robot on its own reading: a robot that acts uses force against every other unit its reading counts
+as an unanswered aggressor. -/
+def own (rd : Nat → Bool) (acts : Nat → Bool) (a : Agg) (u t : Nat) : Bool :=
+  acts u && (t != u) && a (rd u) t
+
+/-- On its own reading no robot ever becomes an aggressor: it uses force only against aggressors. -/
+theorem own_innocent (us ts : List Nat) (rd acts : Nat → Bool) (a : Agg)
+    (hi : ∀ u ∈ us, a (rd u) u = false) : ∀ u ∈ us, step us ts (own rd acts a) a (rd u) u = false := by
+  intro u hu
+  have h0 := hi u hu
+  simp only [step, own, h0, Bool.false_and, Bool.false_or, Bool.and_eq_false_imp]
+  intro _
+  simp only [List.any_eq_false]
+  intro t _ h
+  cases hb : a (rd u) t <;> simp [hb] at h
+
+/-- A unit that one reading counts as an unanswered aggressor and the other doesn't. -/
+def disputed (ts : List Nat) (a : Agg) : Prop := ∃ x ∈ ts, ∃ k, a k x = true ∧ a (!k) x = false
+
+/-- Each side's answer is the other's aggression: when every robot acts on its own reading and both readings
+are held, a disputed unit is answered by a robot of the reading that counts it, which the other reading then
+counts as an aggressor. -/
+theorem own_step (us ts : List Nat) (rd acts : Nat → Bool) (a : Agg)
+    (hall : ∀ u, acts u = true) (both : ∀ k, ∃ u ∈ us, rd u = k)
+    (hi : ∀ u ∈ us, a (rd u) u = false) (hd : disputed ts a) :
+    ∃ u ∈ us, ∃ k, step us ts (own rd acts a) a k u = true ∧ step us ts (own rd acts a) a (!k) u = false := by
+  obtain ⟨x, hx, k, hk, hnk⟩ := hd
+  obtain ⟨u, hu, hru⟩ := both k
+  have hne : x ≠ u := by
+    intro e; subst e; have := hi x hu; rw [hru] at this; simp_all
+  refine ⟨u, hu, !k, ?_, ?_⟩
+  · simp only [step, Bool.or_eq_true, Bool.and_eq_true, List.any_eq_true]
+    right
+    refine ⟨List.contains_iff_mem.mpr hu, x, hx, ?_, ?_⟩
+    · simp [own, hall, hru, hk, hne]
+    · simp [hnk]
+  · have := own_innocent us ts rd acts a hi u hu
+    rw [hru] at this; simpa using this
+
+/-- And so the feud never ends: while both readings are held and every robot acts, in every round some robot
+is an aggressor under one reading and not the other, and is answered in the next. -/
+theorem own_feud (us ts : List Nat) (rd acts : Nat → Bool) (hsub : ∀ u ∈ us, u ∈ ts)
+    (hall : ∀ u, acts u = true) (both : ∀ k, ∃ u ∈ us, rd u = k) :
+    ∀ n a, (∀ u ∈ us, a (rd u) u = false) → disputed ts a →
+      disputed ts (run us ts (own rd acts) n a) := by
+  intro n
+  induction n with
+  | zero => intro a _ hd; exact hd
+  | succ n ih =>
+    intro a hi hd
+    apply ih
+    · exact own_innocent us ts rd acts a hi
+    · obtain ⟨u, hu, k, h1, h2⟩ := own_step us ts rd acts a hall both hi hd
+      exact ⟨u, hsub u hu, k, h1, h2⟩
+
+end AE.Mixed
