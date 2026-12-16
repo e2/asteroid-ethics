@@ -257,10 +257,11 @@ pub fn drones() -> String {
     let base = Params { drone: 2, ..Params::default() };
     let one = Params { drone: 1, ..base };
     let built = Params { drone: 1, commission: true, ..base };
-    let rows: [(&str, Params, usize); 11] = [
+    let rows: [(&str, Params, usize); 12] = [
         ("begun: destroying it is lawful", Params { custody: Custody::Begun, ..base }, 3),
         ("future: operation forbidden", Params { custody: Custody::Future, ..base }, 3),
         ("custodial", base, 3),
+        ("custodial, never upgraded within h", Params { drone: 9, ..base }, 3),
         ("custodial, no defence (K7 off)", Params { rules: Rules::ALL.without(Rule::K7), ..base }, 3),
         ("begun, no defence (K7 off)", Params { custody: Custody::Begun, rules: Rules::ALL.without(Rule::K7), ..base }, 3),
         ("custodial, violence seen only", Params { record: Record::Violent, ..one }, 2),

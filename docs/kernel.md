@@ -691,6 +691,14 @@ the drone is upgraded at round 2, or round 1 at h=2):
 | custodial, violence seen only | 2 | 37.24% | 0 | 0 | 0 |
 | custodial, nothing seen by others | 2 | 73.49% | 0 | 11.60% | 7.73% |
 | custodial, 3F | 2 | 0 | 0 | 0 | 0 |
+| custodial, never upgraded within h | 3 | 20.18% | 0.23% | 19.95% | 0.23% |
+
+No functional unit ever strikes a drone, whether it will be upgraded or not: force needs proof of an
+aggression (E1), which a drone, unable to act, never gives, so the units' rule is the same whatever the
+upgrade round, as a rule a robot can know must be (justification.md §4, `ae justify drones` part 1b).
+What changes is strength. A drone never upgraded within the horizon never joins the defence, and stays
+exposed for every round, so a D destroys it in 19.95% of the scenarios, against almost none when it
+upgrades at round 2. That is the cost of a defender missing, not of a weaker protection.
 
 **Reproduction** (`--commission on`): the drone is commissioned during the scenario, at the start of any
 round a working functional unit chooses, and upgraded a round later (h=3):

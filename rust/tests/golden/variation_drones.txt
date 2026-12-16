@@ -3,6 +3,7 @@ drones: the last F is a drone until round 2 (round 1 at h=2); share of scenarios
   begun: destroying it is lawful       3    2.32%      0.00%     6.92%    2.32%     0.00%
   future: operation forbidden          3   33.79%    100.00%     0.00%   33.79%     0.00%
   custodial                            3    0.00%      0.00%     0.00%    0.00%     0.00%
+  custodial, never upgraded within h   3   20.18%      0.23%    19.95%    0.23%     0.00%
   custodial, no defence (K7 off)       3   41.44%      0.00%     1.26%    0.80%     0.00%
   begun, no defence (K7 off)           3   40.20%      0.00%     6.84%    2.65%     0.00%
   custodial, violence seen only        2   37.24%      0.00%     0.00%    0.00%     0.00%

@@ -666,7 +666,8 @@ proven permitted, and in practice custody covers every drone whose future is ope
 the engine (`ae justify drones`, part 1b): the drone and the never-upgraded B share every history before
 round 1, so a rule that depends only on what has happened gives both one verdict, at most the lesser of the
 two, which under custody is restraint. Permitting less than the most wrongs no one, since no dialogue
-presupposes striking B. In `ae variation drones` the upgrade round is still fixed in advance.
+presupposes striking B. In the engine (kernel.md §9.10) no functional unit strikes a drone whatever its upgrade round, since force
+needs proof of an aggression (E1), which a drone never gives.
 
 **Prevention under risk** (`ae justify drones`, part 5). Force may only risk destroying a drone: each act
 has a chance of it. Operation itself may carry some risk (a drone can crash while operated); rough
