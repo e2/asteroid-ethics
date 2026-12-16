@@ -54,6 +54,15 @@ obliged to argue. In that sense the is–ought gap is not bridged but bounded. A
 facts. It shows that a certain class of "oughts" can't be consistently asserted, and that the class
 includes every permission of unprovoked coercion.
 
+Stayton's objection that one can justify privately, outside any argument, has less force than it seems.
+In the model a dialogue is one robot's use of its own means, not an exchange (AE-M F1), so justifying in
+private counts as arguing in the same way. Private justification also has argument's structure: a claim
+and an objection to it, held by one mind, as when an agent weighs an option against its doubt, or tests
+its reasoning with a tool or a machine. An agent cut off from every other still meets the conditions of
+argument whenever it is in conflict with itself. That is a reason to accept that justification is
+argumentative, not a proof of it: no facts about how justifying works yield the step from "fails" to
+"unjustified" (AE-M `bridge_needed`).
+
 Sections 2 and 3 delimit the scope of justification and answer the silent coercer. Sections 4 and 5 state
 the strategy `justify-first → respond`, with its response bounded, and argue that symmetry needs no
 equality of power. Section 6 takes up pre-emption under uncertainty. It replaces three strategic
