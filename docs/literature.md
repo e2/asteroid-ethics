@@ -93,7 +93,7 @@ K4 was first quoted through Eabrasu (2009, 19); the text itself is read below (K
 
 | | Claim | Kind | Where it stands |
 |---|---|---|---|
-| K1 | Universalisability is "a purely formal criterion" (quoting Hoppe), a first filter only | (reply) | Not needed as a separate filter for what the model uses: every norm that agrees with the counted dialogues is rename-invariant, and one that isn't disagrees with them somewhere (#23); caste and privilege rules are refuted by a separate exhaustive check, not by this |
+| K1 | Universalisability is "a purely formal criterion" (quoting Hoppe), a first filter only | (reply) | Not needed as a separate filter for what the model uses: every norm that agrees with the counted dialogues is rename-invariant, and one that isn't disagrees with them somewhere (#23); a rule handing every held good to one robot is refuted in general (`sovereign_refuted`), other caste and privilege rules by an exhaustive check |
 | K2 | An objective link between owner and resource is required: first use, not verbal decree | (reply) | Agreed: title by declaration is refuted (#8) |
 | K3 | Aristotle granting rights to Greeks only would be particularistic | (reply) | Agreed (#23) |
 | K4 | Estoppel: an aggressor can't object to force proportionate to his act, after it (Kinsella 1996b, 1997; KP1) | B | **reading**: consistent if the exemption lasts (R7′), refuted if it lasts only while he acts (#24) |

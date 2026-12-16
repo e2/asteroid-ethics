@@ -606,6 +606,23 @@ theorem impartial_fixed (N : Hist R → Holder R)
   rw [r_rename σ hσ, hz] at hz'
   simpa using hz'.symm
 
+/-- **A sovereign or caste rule is refuted.** A norm that gives every held good to one robot `a`, whatever the
+history, disagrees with a counted dialogue as soon as there is a second robot: on the history where `b` takes
+the good up in the first round, `b`'s counted dialogue covers it. For any number of robots and any norm of
+that form, not only the rules enumerated in `ae justify` (#23). -/
+theorem sovereign_refuted (N : Hist R → Holder R) (a b : R) (hab : b ≠ a)
+    (sov : ∀ q : Hist R, holder q ≠ none → N q = some a) :
+    ∃ q z, holder q ≠ none ∧ covers z q ∧ N q ≠ some z := by
+  have held : holder ([some b] : Hist R) ≠ none := by simp [holder]
+  obtain ⟨z, hz, cz, _⟩ := verdict [some b] held
+  have hr : r ([some b] : Hist R) = some b := by simp [r]
+  rw [hr] at hz
+  cases hz
+  refine ⟨[some b], b, held, cz, ?_⟩
+  rw [sov _ held]
+  intro h
+  exact hab (Option.some.inj h).symm
+
 /-- **A discriminating rule is refuted.** A norm that treats some renaming of the robots differently on a
 history where the good is held disagrees, somewhere a good is held, with a counted dialogue covering it. -/
 theorem discrimination_refuted (N : Hist R → Holder R) (σ : R → R) (hσ : Function.Injective σ)
