@@ -5,10 +5,13 @@
 //!
 //! A norm says, after each history, who may use each unit: A, B, anyone, or no one. Dialogues count as in
 //! `justify` (answerability: earlier binds later; a dialogue stands on what it holds and presupposes no one
-//! else uses it until it lets go). Two readings of prevention (R8):
+//! else uses it until it lets go). Three readings of prevention (R8):
 //! - **force:** an argument not yet begun may not be prevented by force; withholding is no force;
 //! - **omission too:** nor by withholding the means to argue. Each robot's dialogue begun before the first
 //!   round then presupposes that it may use some unit at every later point (it alone, or anyone).
+//!
+//! - **omission by the taker:** withholding counts only against the robot that took up a unit the needy
+//!   robot let go (stranding: the need the holder's act completed).
 //!
 //! And two readings of what a dialogue stands on:
 //! - **all it holds** (uniformity, R11): every unit the robot holds;
@@ -82,6 +85,11 @@ fn released_to(h: &[Round], u: usize) -> Option<u8> {
         prev = g;
     }
     (from != 0 && r != 0).then(|| from - 1)
+}
+
+/// Robot x is stranded at the end of h: entitled to no unit, and the other holds one x let go of.
+fn stranded(h: &[Round], n: usize, x: u8) -> bool {
+    entitled(h, n, x) == 0 && (0..n).any(|u| released_to(h, u) == Some(x))
 }
 
 const RULES: [Rule; 5] = [
@@ -177,7 +185,7 @@ fn stances(h: &[Round], n: usize, x: u8, all_held: bool) -> Vec<Vec<usize>> {
 /// Under the omission reading every dialogue, standing on something or not, presupposes that its robot
 /// may use some unit at every later point; under answerability counterfactual dialogues count, so every
 /// robot has one from every round after every history.
-fn build(n: usize, rounds: usize, omission: bool, all_held: bool, from: isize) -> World {
+fn build(n: usize, rounds: usize, omission: u8, all_held: bool, from: isize) -> World {
     let points = histories(n, rounds);
     let na = 4usize.pow(n as u32);
     let full: u32 = (1u32 << na) - 1;
@@ -195,7 +203,7 @@ fn build(n: usize, rounds: usize, omission: bool, all_held: bool, from: isize) -
             continue;
         }
         for x in [A, B] {
-            if omission {
+            if omission != 0 {
                 ds.push(Dialogue { start: h.len() as isize - 1, robot: x, prefix: Some(pi), stance: vec![] });
             }
             for st in stances(h, n, x, all_held) {
@@ -211,7 +219,11 @@ fn build(n: usize, rounds: usize, omission: bool, all_held: bool, from: isize) -
                 return None;
             }
         }
-        let mut m = if omission { some[d.robot as usize] } else { full };
+        let mut m = match omission {
+            0 => full,
+            1 => some[d.robot as usize],
+            _ => if stranded(q, n, d.robot) { some[d.robot as usize] } else { full },
+        };
         for &u in &d.stance {
             let let_go = (d.start as usize + 1..q.len()).any(|i| q[i - 1][u] == d.robot + 1 && q[i][u] == 0);
             if !let_go {
@@ -241,7 +253,7 @@ fn build(n: usize, rounds: usize, omission: bool, all_held: bool, from: isize) -
 
 /// The self-application test: proposed by a robot in round s after any history, standing on what it holds,
 /// do the norms surviving the dialogues begun from s on leave it that at every later point until it lets go?
-fn test(n: usize, rounds: usize, omission: bool, all_held: bool) -> Result<(), String> {
+fn test(n: usize, rounds: usize, omission: u8, all_held: bool) -> Result<(), String> {
     for s in 0..rounds as isize {
         let w = build(n, rounds, omission, all_held, s);
         for (pi, p) in w.points.iter().enumerate().filter(|(_, p)| p.len() as isize == s + 1) {
@@ -299,12 +311,12 @@ pub fn report() -> String {
     out += "A and B hold one each). Can a robot that never held a unit claim one?\n";
     for (n, label) in [(1, "the last unit: one unit"), (2, "surplus: two units, one to spare")] {
         writeln!(out, "\n{label}").unwrap();
-        for (omission, stand) in [(false, true), (true, true), (true, false), (false, false)] {
+        for (omission, stand) in [(0u8, true), (1, true), (1, false), (0, false), (2, true)] {
             if n == 1 && !stand {
                 continue;
             }
             let w = build(n, rounds, omission, stand, -1);
-            let reading = format!("prevention by {}; a dialogue stands on {}", if omission { "omission too" } else { "force only" }, if stand { "all it holds" } else { "what it needs" });
+            let reading = format!("prevention by {}; a dialogue stands on {}", ["force only", "omission too", "omission by the robot that took up what the needy let go"][omission as usize], if stand { "all it holds" } else { "what it needs" });
             writeln!(out, "  reading: {reading}").unwrap();
             match test(n, rounds, omission, stand) {
                 Ok(()) => writeln!(out, "    self-application test: passes").unwrap(),
@@ -325,5 +337,7 @@ pub fn report() -> String {
     out += "one unit it needs: any unit it holds could be the one it needs, so each is protected, the surplus too. Need\n";
     out += "gives no title, and a robot that never held a unit has no claim to one. Nor does a robot whose need its own\n";
     out += "release left, once the other took the unit up (stranding, refuted at [A _ B]): the taker argues from it.\n";
+    out += "Read as prevention, a duty only on the robot that took up what the needy let go fails the test too, with a\n";
+    out += "surplus as well: the taker, proposing on what it took up, is left nothing.\n";
     out
 }
