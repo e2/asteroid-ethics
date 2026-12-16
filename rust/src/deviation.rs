@@ -238,6 +238,9 @@ pub fn deviations(p: Params, h: usize) -> (Vec<Found>, FxHashSet<End>) {
             let ours = enforce_options_at(&ctx, st, rnd);
             let extra: Vec<State> = enforce_options_at(&lax, st, rnd).into_iter().filter(|e| !ours.contains(e)).collect();
             if !extra.is_empty() {
+                // with one D the round in character pardons nobody here (J3 refuses the killer's pardon):
+                // the base is the community enforcing instead of pardoning
+                assert!(ctx.nd > 1 || ours.iter().all(|o| !pardons(st, o)), "an in-character pardon at {st:?}");
                 let base: Vec<State> = round_moves_with(&ctx, st, rnd, &|s| enforce_options_at(&ctx, s, rnd), &|s| f_options(&ctx, s, rnd)).into_iter().map(|m| m.4).collect();
                 let b = ends.all(&base, rnd + 1);
                 for e in extra {
@@ -263,12 +266,26 @@ pub enum Character {
     Lenient,
     /// the Ds only take (no kill, preparation or burden); out of character: one other strike
     Taker,
+    /// in a world that permits a surcharge (R7′), the community surcharges whenever it may; out of
+    /// character: collecting once without it
+    Vindictive,
 }
 
-pub const CHARACTERS: [(Character, &str, &str); 3] = [
+impl Character {
+    /// The world the character lives in: a vindictive community needs a surcharge to be on offer.
+    pub fn world(self, p: Params) -> Params {
+        match self {
+            Character::Vindictive => Params { surcharge: true, ..p },
+            _ => p,
+        }
+    }
+}
+
+pub const CHARACTERS: [(Character, &str, &str); 4] = [
     (Character::Strict, "a strict community (never forgives or pardons)", "forgives or pardons once"),
     (Character::Lenient, "a lenient community (forgives or pardons whenever it may)", "collects once instead"),
     (Character::Taker, "a D that only takes", "kills, arms or imposes once"),
+    (Character::Vindictive, "a vindictive community (surcharges whenever it may; R7′)", "collects plainly once"),
 ];
 
 /// Whether an enforcement option `e` from `s` pardons or forgives.
@@ -286,6 +303,11 @@ pub(crate) fn enforce_of(ctx: &Ctx, s: &State, rnd: usize, ch: Character, out: b
             all.iter().map(|e| !any || pardons(s, e)).collect()
         }
         Character::Taker => vec![true; all.len()],
+        Character::Vindictive => {
+            let surcharges = |e: &State| e.flags & !s.flags & flag::SURCHARGED != 0;
+            let any = all.iter().any(surcharges);
+            all.iter().map(|e| !any || surcharges(e)).collect()
+        }
     };
     all.into_iter().zip(inside).filter(|(_, i)| *i != out).map(|(e, _)| e).collect()
 }
@@ -336,7 +358,7 @@ fn characters(label: &str, p: Params, h: usize) -> String {
     let mut out = format!("\n{label}, h={h}\n");
     writeln!(out, "  {:<58} {:<26} {:>9} {:>8} {:>8} {:>8}", "character", "out of character", "instances", "new ends", "new fail", "others").unwrap();
     for (ch, name, dev) in CHARACTERS {
-        let (found, base) = character_deviations(p, h, ch);
+        let (found, base) = character_deviations(ch.world(p), h, ch);
         let answered = base.iter().any(|e| e.f_revealed != 0);
         let with_new = found.iter().filter(|f| !f.new.is_empty()).count();
         let with_fail = found.iter().filter(|f| f.new.iter().any(|e| !e.outcome.is_success())).count();
@@ -410,8 +432,9 @@ pub fn report() -> String {
     out += "is for. No deviation, unjust or imprudent, is answered beyond the mistake's own repayment, and no one else\n";
     out += "is ever answered for it\n";
     out += "\nIn each narrower character, one act out of it opens no failure and makes no functional unit an aggressor:\n";
-    out += "a strict community that forgives once, a lenient one that collects once, a D that only takes killing once.\n";
-    out += "Their new ends are the act's own (a pardon, a collection, a unit lost to a kill), and none fails\n";
+    out += "a strict community that forgives once, a lenient one that collects once, a D that only takes killing once,\n";
+    out += "a vindictive community (where R7′ offers a surcharge) collecting plainly once. Their new ends are the act's\n";
+    out += "own (a pardon, a collection, a surcharge forgone, a unit lost to a kill), and none fails\n";
     out += "\ninstances: deviations (an act out of character by one unit, in one round, from one state); new ends:\n";
     out += "those after which an outcome is reachable that the in-character counterpart can't reach (new fail: one\n";
     out += "of them a failure); deviant, others: those after which the deviant, or another functional unit, is\n";
@@ -447,7 +470,7 @@ mod character_tests {
     #[test]
     fn one_act_out_of_character_opens_no_failure() {
         for (ch, _, _) in CHARACTERS {
-            let (found, base) = character_deviations(Params::default(), 2, ch);
+            let (found, base) = character_deviations(ch.world(Params::default()), 2, ch);
             assert!(base.iter().all(|e| e.f_revealed == 0), "{ch:?}");
             assert!(!found.is_empty(), "{ch:?}");
             assert!(found.iter().all(|f| !f.others_answered && f.new.iter().all(|e| e.outcome.is_success())), "{ch:?}");

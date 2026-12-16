@@ -44,6 +44,7 @@ compared with that round's in-character options):
   a strict community (never forgives or pardons)             forgives or pardons once        2846      984        0        0
   a lenient community (forgives or pardons whenever it may)  collects once instead           1006      900        0        0
   a D that only takes                                        kills, arms or imposes once      5794     5794        0        0
+  a vindictive community (surcharges whenever it may; R7′)   collects plainly once           1006      984        0        0
 
 No mistake opens an outcome its in-character counterpart can't reach, and none makes any functional unit
 an aggressor: an honest mistake is confessed, paid and absorbed. A single imprudent norm opens nothing new
@@ -53,8 +54,9 @@ is for. No deviation, unjust or imprudent, is answered beyond the mistake's own 
 is ever answered for it
 
 In each narrower character, one act out of it opens no failure and makes no functional unit an aggressor:
-a strict community that forgives once, a lenient one that collects once, a D that only takes killing once.
-Their new ends are the act's own (a pardon, a collection, a unit lost to a kill), and none fails
+a strict community that forgives once, a lenient one that collects once, a D that only takes killing once,
+a vindictive community (where R7′ offers a surcharge) collecting plainly once. Their new ends are the act's
+own (a pardon, a collection, a surcharge forgone, a unit lost to a kill), and none fails
 
 instances: deviations (an act out of character by one unit, in one round, from one state); new ends:
 those after which an outcome is reachable that the in-character counterpart can't reach (new fail: one

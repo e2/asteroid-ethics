@@ -1018,7 +1018,8 @@ round: an honest mistake (a taking, a breach of a cover, or with `--prepared` wh
 for a kill), or an imprudent but permitted act, which is a norm, a cut or a pardon the engine offers with
 J3 off and not with it on. Each is compared with the same round played in character from the same state:
 for a mistake, the round without it; for an imprudent proposal, the proposer doing nothing; for a pardon,
-the round's in-character options. Both continue in character to the horizon, with every move of the Ds.
+the round's in-character options, which with one D pardon nobody (J3 refuses the killer's pardon, and the
+code asserts it): the community enforcing instead. Both continue in character to the horizon, with every move of the Ds.
 
 | | 2F 1D, h=3 | 3F 1D, h=2 | 2F 1D, `--prepared`, h=3 |
 |---|---|---|---|
@@ -1039,9 +1040,12 @@ are never offered in these worlds.
 Narrower characters get the same test: in-character runs and the continuation keep the character, and one
 round from each in-character state is played out of it (2F 1D, h=3). A strict community, which never
 forgives or pardons, forgiving once (2,846 instances); a lenient one, which forgives or pardons whenever it
-may, collecting once instead (1,006); a D that only takes, killing, arming or imposing once (5,794). None
-opens a failure or makes a functional unit an aggressor; the new ends are the act's own (a pardon, a
-collection, a unit lost to a kill). This tests the rules against conduct, not the rules' justification, and
+may, collecting once instead (1,006); a D that only takes, killing, arming or imposing once (5,794); and,
+where a surcharge is on offer (R7′), a vindictive community, which surcharges whenever it may, collecting
+plainly once (1,006). None opens a failure or makes a functional unit an aggressor; the new ends are the
+act's own (a pardon, a collection, a surcharge forgone, a unit lost to a kill). A community that strikes
+first and a D that kills only unseen are not yet characters here: their acts are made in the engine's
+pre-emption and record steps, which take no character. This tests the rules against conduct, not the rules' justification, and
 proves nothing beyond these sizes (`rust/src/deviation.rs` tests `in_character_no_functional_unit_is_answered`,
 `one_act_out_of_character_opens_no_failure`).
 
