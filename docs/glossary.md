@@ -22,7 +22,8 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   - **late force:** force against an aggressor after its act, up to the act's degree (estoppel). It is
     consistent only under the lasting exemption (R7′, #24), which nothing selects; restraint until
     settlement is the one form R7‴ permits (incapacitation);
-  - **excess force:** force beyond the act's degree, at any time. It is refuted under every reading (#5, #24);
+  - **excess force:** force on a body beyond the act's degree, at any time. It is refuted under every reading
+    (#5, #24); in goods the counterpart is a surcharge, below;
   - **surcharge:** taking more from an aggressor's goods than the damage it did. It is refuted under R7 and
     R7″ and consistent only under R7′ (#17, #35);
   - **incapacitation:** restraint of an aggressor after its act until it **settles**: its victims are made

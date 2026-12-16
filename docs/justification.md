@@ -52,7 +52,8 @@ and every named rival rule is refuted by a concrete history.
    an aggressor) fails the self-application test; plain answerability (no force at all) passes it but is
    unenforceable: the arguer may not even free itself from a robot silencing it. Proportionate defence is the only
    reading that passes both, and it is also the one that survives (§4). Force beyond the act's degree
-   (excess force (beyond the degree), excessive defence) is refuted under every duration of the exemption. Force after the act
+   on a body (excess force, excessive defence) is refuted under every duration of the exemption; a surcharge in
+   goods is refuted under R7 and R7″ and passes under R7′ (#17, #35). Force after the act
    up to its degree (Kinsella's estoppel) is consistent only if the exemption outlasts the act (R7′), which
    nothing selects (§4). The kernel's two clocks follow: removing a killer in the round after the kill is
    defence; removing it later, once a weaker record's proof completes, rests on R7′ (kernel.md §5.3).

@@ -27,8 +27,9 @@ within stated bounds. The model confirms one classic objection precisely: posses
 of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
 principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
-consistent and enforceable while the aggressor acts; force beyond the act's degree is refuted however long
-the exemption lasts; and force after the act, up to its degree (Kinsella's estoppel), holds only if the
+consistent and enforceable while the aggressor acts; force on a body beyond the act's degree is refuted
+however long the exemption lasts, while a surcharge in goods is refuted under R7 and R7″ and passes under
+R7′; and force after the act, up to its degree (Kinsella's estoppel), holds only if the
 exemption outlasts the act, a reading that nothing selects; compensation for a destroyed good needs a weaker reading (liability)
 that still refutes a surcharge after the act; anyone may stop an aggression, but force adds up, so only one at a time; a
 forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
@@ -190,8 +191,9 @@ can object to. Under the reading that it can't object to force up to its own act
 that one may resist being silenced (enforceability), proportionate defence is the unique standard that
 passes the test and is enforceable, at any scale of force and for any number of robots (`window`,
 `proportionate_onlyN`). Forfeiture of all protection fails the test; no force at all is unenforceable.
-Excess force (beyond the act's degree), of the body or in goods, is refuted under every duration of the
-exemption; force after the act up to its degree turns on that duration, as follows. Kinsella's estoppel (1996b, 1997) licenses force proportionate
+Excess force on a body (beyond the act's degree) is refuted under every duration of the exemption
+(`excess_fails_lasting`, `excess_fails_settled`). In goods the split differs: a surcharge, more than the
+damage, is refuted under R7 and R7″ and passes under R7′ (#17, #35); force after the act up to its degree turns on that duration, as follows. Kinsella's estoppel (1996b, 1997) licenses force proportionate
 to the act after it has ended; whether that is consistent turns on how long the exemption lasts. If an
 aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
 only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
