@@ -1068,6 +1068,56 @@ theorem test_needed : FreshStart (R := Bool) selNone ∧
   · rintro ⟨n, hn, -⟩
     exact hn
 
+/-! ### "Alone" can't be dropped (review 2026-12-16 §2)
+
+`SelfApplication` asks that the proposer be covered and that no other robot be. Weakened to the first part,
+the proposer covered, the test is met by the standard under which every dialogue counts, and that standard
+starts afresh too. Its verdict isn't `r`: after a robot takes the good from its holder, both are covered
+(`covered_admits_every`). So exclusive cover is part of the hypothesis, not a consequence of one robot
+holding the good at a time. -/
+
+/-- The test weakened to its first half: the first holder's dialogue covers each point it hasn't let go. -/
+def SelfApplicationCovered (sel : Hist R → Nat → Prop) : Prop :=
+  ∀ (q : Hist R) (x : R), holder (q.drop (q.length - 1)) = some x → ∀ k, k < q.length →
+    ¬ lets x (q.drop k) (q.length - 1 - k) → coversAt q (sel q) k x
+
+/-- Every dialogue counts. -/
+def selEvery (_ : Hist R) (_ : Nat) : Prop := True
+
+theorem every_fresh : FreshStart (R := R) selEvery := by
+  intro a c e _ lapsed k hk y
+  have hdk : ∀ (l : Hist R), (a ++ l).drop k = a.drop k ++ l := fun l => List.drop_append_of_le_length hk
+  have agree : ∀ n, k ≤ n → n ≤ a.length →
+      (holder ((a ++ c :: e).drop n) = some y ∧ ¬ lets y ((a ++ c :: e).drop k) (n - k) ↔
+       holder ((a ++ [c]).drop n) = some y ∧ ¬ lets y ((a ++ [c]).drop k) (n - k)) := by
+    intro n hkn hna
+    have hd : holder ((a ++ c :: e).drop n) = holder ((a ++ [c]).drop n) := by
+      rw [List.drop_append_of_le_length hna, List.drop_append_of_le_length hna, holder_append_cons]
+    have hl : lets y (a.drop k ++ c :: e) (n - k) ↔ lets y (a.drop k ++ [c]) (n - k) :=
+      lets_app y (by simp [holder]) (a.drop k) (n - k) (by simp; omega)
+    rw [hd, hdk, hdk, hl]
+  constructor
+  · rintro ⟨n, -, hkn, hnl, hh, nl⟩
+    by_cases hna : n ≤ a.length
+    · obtain ⟨hh', nl'⟩ := (agree n hkn hna).1 ⟨hh, nl⟩
+      exact ⟨n, trivial, hkn, by simp; omega, hh', nl'⟩
+    · exact absurd (lapsed n (by omega) hnl trivial y hh k hk) nl
+  · rintro ⟨n, -, hkn, hnl, hh, nl⟩
+    have hna : n ≤ a.length := by simp at hnl; omega
+    obtain ⟨hh', nl'⟩ := (agree n hkn hna).2 ⟨hh, nl⟩
+    exact ⟨n, trivial, hkn, by simp; omega, hh', nl'⟩
+
+/-- With "alone" dropped, every dialogue counting passes and starts afresh, yet after `true` takes the good
+from `false` both are covered where `r` names `false`. -/
+theorem covered_admits_every : SelfApplicationCovered (R := Bool) selEvery ∧ FreshStart (R := Bool) selEvery ∧
+    coversAt [some true, some false] (selEvery [some true, some false]) 0 true ∧
+    coversAt [some true, some false] (selEvery [some true, some false]) 0 false ∧
+    r [some true, some false] = some false := by
+  refine ⟨?_, every_fresh, ⟨0, trivial, Nat.le_refl _, by decide, rfl, by simp [lets]⟩,
+    ⟨1, trivial, by decide, by decide, rfl, by simp [lets, holder]⟩, by decide⟩
+  intro q x hx k hk nl
+  exact ⟨q.length - 1, trivial, by omega, by omega, hx, nl⟩
+
 end Characterise
 
 /-! ## R4 from openness (`ae justify openness`)

@@ -67,8 +67,12 @@ further premise, the bridge (§9).
 before some round has lapsed, counting starts again from that round as if the history began there: lapsed
 claims leave no trace. It is a time-invariance of when counting begins, and it mentions no robot and no
 good. Without it, standards that freeze the first dialogue forever pass the test (§3.6). The test itself
-asks that the proposer be left what it argues from, alone; since one robot holds a resource at a time and
-control is observable (F4), "alone" is the same as "unhindered by any other".
+asks that the proposer be left what it argues from, alone: covered by the counted dialogues, and no other
+robot covered there (exclusivity, R2). "Alone" is part of the hypothesis, not a consequence of one robot
+holding a resource at a time (F4). F4 says who holds a good; two counted dialogues can still cover one
+holding, and that conflict is what the rival standards decide. With "alone" dropped, the standard that
+counts every dialogue passes and starts afresh, and after a taking it covers taker and holder both
+(`covered_admits_every`).
 
 The agents are robots. This is not decoration. Robots differ from humans exactly where objections bite:
 they can be copied (intellectual property), reset (identity and memory), paused (lapsing dialogues),
@@ -449,7 +453,8 @@ break its assumption of one holder at a time (F4), which is a limit, not a refut
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its core, self-ownership and
 first possession of what arguing uses, follows from one standard of rational criticism, the only one of
-all standards that survives its own test and starts afresh, and the facts of arguing. Its persistence
+all standards that survives its own test and starts afresh, and the facts of arguing, given that the test
+leaves the proposer its means alone (R2, §3.6). Its persistence
 over time follows from openness. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
 theorists disagree among themselves, on punishment, compensation, who may defend, title transfer, forced
