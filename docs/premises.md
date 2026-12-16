@@ -51,6 +51,7 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | C11 | an aggression's degree: its act's, or its consequences' (a taking that silences its victim is a strike) | `ae justify consequences` |
 | C12 | negligence: a hazard its holder didn't contain spreads by its holder's act, or by no one's | `ae justify burdens` |
 | C13 | partnership: a common project's acts are, or aren't, each partner's | `ae justify parties` (projects) |
+| C14 | an aggressor's goods among its victims: first to collect (a later victim taking from an earlier one is a taking, R1), by the age of each claim, or a share for each | argued, not checked: under liability (R7″) the exemption waives the aggressor's objection and gives no victim a requirement, so the model's default is first to collect, and the other two are choices (justification.md §4) |
 
 ### Facts
 

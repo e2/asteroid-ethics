@@ -37,7 +37,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Covenant:** a contract by which some robots choose a reading among themselves. Every reading defers to
   it for a signer, and everyone else stays on common ground (#53).
 - **Reading:** a premise about what arguing presupposes (R1–R15 in premises.md; R1 and R4 derived, as
-  above). Where both readings pass the test, it is a **convention** the parties choose (C1–C13).
+  above). Where both readings pass the test, it is a **convention** the parties choose (C1–C14).
 - **Dialectically necessary** (Beyleveld): what an agent must accept from within its own standpoint,
   not what is asserted about the world. The self-application test is such a method (justification.md §8).
 - **Fact** (F1–F8): a premise about the world. **Design choice** (D1–D5): a premise about the model.

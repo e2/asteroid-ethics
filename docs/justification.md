@@ -654,7 +654,11 @@ Three consequences hold without further premises:
 **The aggressor that can't pay.** An aggressor whose goods can't make its victims whole stays
 unsettled under R7‴, and may be held until they pardon it. Its body is never an asset: it can't be let
 go (R5, #8), so it can't be sold or made to work for its victims, which would be late force for good. Its
-goods go to its victims, first to the earliest claim (by analogy with first possession; not checked). It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
+goods go to its victims. Which victim first is not a matter of whose claim is older: liability is an
+exemption (the aggressor can't object to the use of its goods), not a requirement held by a victim. So
+between two victims the first to take a good holds it and argues from it (R1), and a later victim taking it
+from the first is a taking. The model gives "first to collect". Priority by the age of the claim, or a
+share for each (as in bankruptcy law), is a convention the victims or a covenant can choose. It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
 it held. Holding it costs whoever holds it, so a prudent victim pardons when holding costs more than the
 risk of release, as a prudent heir pardons a killer (kernel.md §5.5). For a robot no other outcome makes
 sense: damage to it beyond what stops it or restores its victims fixes nothing. The cost of an
