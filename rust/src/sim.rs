@@ -32,7 +32,7 @@
 //! what the shift made known, and the mining. An opening screen explains the robots, the numbers and
 //! the words.
 //!
-//!   ae sim [--seed N] [--h N shifts, 3] [--step] [--pick options|outcomes|drama] [--showcase] [--plain]
+//!   ae sim [--seed N] [--h N shifts, 3] [--step] [--pick options|outcomes|drama|typical] [--showcase] [--plain]
 //!          [--speed MS a frame, 900] [--type MS a character, 18; 0 for none] [--intro MS, 9000; 0 for none]
 //!          [--cast FILE [--end MS, 8000]]   write an asciicast instead of animating the terminal
 //!          [--rogues-mine] [--no-compensate] [--count | --no-count] [any `ae report` world option]
@@ -107,6 +107,8 @@ enum Pick {
     Options,
     Outcomes,
     Drama,
+    /// whole runs in proportion to how many scenarios they stand for (approximately: one of DRAWS weighted runs)
+    Typical,
 }
 
 /// The display's own rules for the ore, which the engine doesn't model.
@@ -710,13 +712,22 @@ struct Play {
 
 fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick, book: Book) -> Play {
     let mut rng = Rng(seed | 1);
-    let starts = crate::engine::initial_states(ctx);
-    let s0 = starts[rng.below(starts.len())];
+    let typical = (pick == Pick::Typical).then(|| typical_run(ctx, h, &mut rng));
+    let s0 = match &typical {
+        Some((s0, _)) => *s0,
+        None => {
+            let starts = crate::engine::initial_states(ctx);
+            starts[rng.below(starts.len())]
+        }
+    };
     let mut b = Builder { ctx, log: vec![], snaps: vec![], ore: Ore::new(ctx, book), ps: s0, shift: 0, done: 0 };
     b.beat(format!("{DIM}the crews land, {} ore each{OFF}", ore(STAKE)));
     let mut s = s0;
     for rnd in 0..h {
-        let step = choose(&mut rng, pick, ctx, &s, rnd);
+        let step = match &typical {
+            Some((_, steps)) => steps[rnd].clone(),
+            None => choose(&mut rng, pick, ctx, &s, rnd),
+        };
         b.shift = rnd + 1;
         b.shift(s, &step, yield_at(rnd, h));
         s = step.4;
@@ -1558,9 +1569,19 @@ fn score(before: &State, step: &Step) -> u64 {
 /// slip), as `search::round_moves` enumerates them, without listing them all: a world where every
 /// functional unit may strike first has tens of thousands of options a shift.
 fn sample_step(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> Step {
+    sample_step_w(ctx, st, rnd, rng).0
+}
+
+/// A step drawn part by part, with its weight: the product of each part's option count and the drawn
+/// option's multiplicity, as the exhaustive search counts (`sample::draw_weighted`).
+fn sample_step_w(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> (Step, f64) {
     use crate::engine::*;
     use crate::state::Move;
-    let mut one = |n: usize| rng.below(n);
+    let mut wt = 1.0;
+    let mut one = |n: usize| {
+        wt *= n as f64;
+        rng.below(n)
+    };
     let ds = drone_options(ctx, st);
     let st = ds[one(ds.len())];
     let es = enforce_options_at(ctx, &st, rnd);
@@ -1569,8 +1590,11 @@ fn sample_step(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> Step {
     let fs = f_options(ctx, &st2, rnd);
     let fopt = fs[one(fs.len())];
     let mut mv: Moves = [Move::NONE; crate::params::MAX_D];
+    let mut mult = 1.0;
     for (i, (rs, ps, ks)) in all_choices(ctx, &st, &st2, fopt.proposer).iter().enumerate() {
-        mv[i] = Move { resp: rs[one(rs.len())].0, prop: ps[one(ps.len())].0, strike: ks[one(ks.len())] };
+        let (r, p) = (rs[one(rs.len())], ps[one(ps.len())]);
+        mult *= (r.1 * p.1) as f64;
+        mv[i] = Move { resp: r.0, prop: p.0, strike: ks[one(ks.len())] };
     }
     let props: Vec<DProp> = mv[..ctx.na as usize].iter().map(|m| m.prop).collect();
     let lots = lot_orders(fopt.act, &props);
@@ -1587,7 +1611,33 @@ fn sample_step(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> Step {
     let sl = sls[one(sls.len())];
     let mut s = aftermath(ctx, slip(ctx, pre, sl));
     s.alive &= !strip;
-    (fopt, mv, sl, w, s, st2)
+    ((fopt, mv, sl, w, s, st2), wt * mult)
+}
+
+/// With `--pick typical`: DRAWS whole runs, each with its weight, and one of them chosen in proportion to
+/// it (sampling-importance-resampling): as DRAWS grows, runs are shown as often as they are scenarios.
+fn typical_run(ctx: &Ctx, h: usize, rng: &mut Rng) -> (State, Vec<Step>) {
+    let starts = crate::engine::initial_states(ctx);
+    let mut runs: Vec<(State, Vec<Step>, f64)> = Vec::with_capacity(DRAWS);
+    for _ in 0..DRAWS {
+        let s0 = starts[rng.below(starts.len())];
+        let (mut s, mut steps, mut w) = (s0, vec![], 1.0);
+        for rnd in 0..h {
+            let (st, wr) = sample_step_w(ctx, &s, rnd, rng);
+            s = st.4;
+            w *= wr;
+            steps.push(st);
+        }
+        runs.push((s0, steps, w));
+    }
+    let total: f64 = runs.iter().map(|r| r.2).sum();
+    let mut x = (rng.below(1 << 30) as f64 / (1u64 << 30) as f64) * total;
+    let k = runs.iter().position(|r| {
+        x -= r.2;
+        x < 0.0
+    });
+    let (s0, steps, _) = runs.swap_remove(k.unwrap_or(runs.len() - 1));
+    (s0, steps)
 }
 
 /// How many candidate steps a shift draws before `--pick outcomes` or `drama` chooses among them.
@@ -1713,9 +1763,10 @@ fn setup(mut p: Params, rest: &[String], given: &[String]) -> Setup {
         Some("options") => Pick::Options,
         Some("drama") => Pick::Drama,
         Some("outcomes") => Pick::Outcomes,
+        Some("typical") => Pick::Typical,
         None if showcase => Pick::Drama,
         None => Pick::Outcomes,
-        Some(x) => panic!("--pick options|outcomes|drama, not {x}"),
+        Some(x) => panic!("--pick options|outcomes|drama|typical, not {x}"),
     };
     Setup { p, h, pick }
 }
@@ -1845,6 +1896,20 @@ fn strip(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Typical runs fail as often as the exhaustive count says (with the record private, 2F 1D h=3: 63.2%),
+    /// within 8 points over 200 seeds.
+    #[test]
+    fn typical_runs_fail_as_often_as_scenarios() {
+        let ctx = Ctx::new(Params { record: crate::params::Record::Private, ..Params::default() });
+        let (counts, _) = run(&ctx, 3);
+        let all: u128 = counts.values().sum();
+        let bad: u128 = counts.iter().filter(|(o, _)| !o.is_success()).map(|(_, c)| c).sum();
+        let book = Book { rogues_mine: false, compensate: true };
+        let failed = (1..=200).filter(|&seed| !play(&ctx, 3, seed, Pick::Typical, book).end.is_success()).count();
+        let (share, want) = (failed as f64 / 200.0, bad as f64 / all as f64);
+        assert!((share - want).abs() < 0.08, "{share} vs {want}");
+    }
 
     /// The report note fires on what the model says no run shows, and not on ordinary runs.
     #[test]
