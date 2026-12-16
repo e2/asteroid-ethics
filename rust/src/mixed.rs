@@ -83,6 +83,22 @@ pub struct Run {
 
 /// `wide`: the robots that read W (of `n`); `choice`: bit r*n+u says robot u acts in round r.
 pub fn play(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: u32) -> Run {
+    play_rec(q, n, wide, policy, h, choice, None)
+}
+
+/// One act of force in a run, for showing it: the round, the robot, its targets (bits; the rogue is bit
+/// 7), the readings under which it is an aggression (bit 0: S, bit 1: W), and each reading's unanswered
+/// aggressors after the round.
+pub type Event = (usize, usize, u8, u8, [u8; 2]);
+
+/// `play`, recording each act of force with every robot acting in every round.
+pub fn trace(q: &Question, n: usize, wide: u8, policy: Policy, h: usize) -> Vec<Event> {
+    let mut v = vec![];
+    play_rec(q, n, wide, policy, h, u32::MAX, Some(&mut v));
+    v
+}
+
+fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: u32, mut rec: Option<&mut Vec<Event>>) -> Run {
     let fs: u8 = (1 << n) - 1;
     let present = [wide != fs, wide != 0];
     // the target: the rogue, or the first robot that reads S (the holder, the author), else robot 0
@@ -94,6 +110,7 @@ pub fn play(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
         let common = (0..2).filter(|&k| present[k]).fold(D | fs, |m, k| m & a0[k]);
         let (mut answered, mut new) = ([0u8; 2], [0u8; 2]);
         let mut ff = false;
+        let start = rec.as_ref().map_or(0, |v| v.len());
         for u in 0..n {
             if choice >> (r * n + u) & 1 == 0 {
                 continue;
@@ -106,17 +123,27 @@ pub fn play(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
             if tg == 0 {
                 continue;
             }
+            let mut against = 0u8;
             for j in 0..2 {
                 answered[j] |= tg & a0[j];
                 if tg & !a0[j] != 0 && present[j] {
                     new[j] |= 1 << u;
                     run.unjust = true;
                     ff |= tg & fs != 0;
+                    against |= 1 << j;
                 }
+            }
+            if let Some(v) = rec.as_deref_mut() {
+                v.push((r, u, tg, against, [0; 2]));
             }
         }
         for j in 0..2 {
             aggr[j] = (a0[j] & !answered[j]) | new[j];
+        }
+        if let Some(v) = rec.as_deref_mut() {
+            for e in &mut v[start..] {
+                e.4 = aggr;
+            }
         }
         run.feud += ff as usize;
     }

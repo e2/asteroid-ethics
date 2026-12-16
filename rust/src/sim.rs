@@ -38,6 +38,7 @@
 //!          [--rogues-mine] [--no-compensate] [--count | --no-count] [any `ae report` world option]
 //!   ae sim --vs "OPTIONS" [...]   the same seed with and without OPTIONS, side by side
 //!   ae sim --vs "--punish on" [...]   restitution beside punishment
+//!   ae sim --mixed [--h N, 6] [...]   two miners reading one rule differently: own readings beside common ground
 //!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
 
 use crate::ctx::{bit, members_of, Ctx};
@@ -1121,6 +1122,10 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         height: 0,
     };
     let intro_ms = num("--intro", 9000.0);
+    if flag("--mixed") {
+        let h = opt("--h").map_or(6, |v| v.parse().unwrap());
+        return mixed_demo(&mut screen, h, intro_ms, cast.as_deref(), num("--end", 8000.0));
+    }
     if let (Some(vs), Some(ctx2)) = (opt("--vs"), ctx2.as_ref()) {
         return split(&mut screen, &ctx, ctx2, h, seed, pick, (book, book2), &vs, intro_ms, cast.as_deref());
     }
@@ -1666,5 +1671,140 @@ mod tests {
                 }
             }
         }
+    }
+}
+
+/// `ae sim --mixed`: two miners that read one rule differently (#51, `ae variation mixed`), side by side:
+/// each acting on its own reading, and force only on common ground. The question is how long an
+/// aggressor answers: F1 reads R7′ (for good, so it may be punished later), F2 reads R7 (only while it
+/// acts). Every act shown after the first shift is a step of `mixed::trace`.
+fn mixed_demo(screen: &mut Screen, h: usize, intro_ms: f64, cast: Option<&str>, end: f64) -> String {
+    use crate::mixed::{trace, Policy, QUESTIONS};
+    let q = &QUESTIONS[0];
+    let wide = 0b01; // F1 reads W (R7′), F2 reads S (R7)
+    let reading = |j: usize| if j == 1 { "R7′" } else { "R7" };
+    let rd = |u: usize| (wide >> u & 1) as usize;
+    let name = |u: usize| format!("{}F{}{OFF}", CORP[u % 2], u + 1);
+    let who = |tg: u8| if tg & 0x80 != 0 { format!("{RED}D{OFF}") } else { (0..2).filter(|u| tg >> u & 1 != 0).map(name).collect::<Vec<_>>().join(" and ") };
+    // the lines each side adds in each shift, and the aggressors after it
+    let opening = vec![
+        format!("{RED}D{OFF} takes 2 of {}'s 4 ore", name(0)),
+        format!("{} and {} stop {RED}D{OFF} as it takes: both readings agree", name(0), name(1)),
+        format!("{RED}D{OFF} gives the 2 ore back (restitution)"),
+    ];
+    let side = |policy: Policy| {
+        let ev = trace(q, 2, wide, policy, h - 1);
+        let mut shifts: Vec<(Vec<String>, [u8; 2])> = vec![(opening.clone(), [0, 0x80])];
+        let mut aggr = [0u8, 0x80];
+        let mut did = ["".to_string(), "".to_string()];
+        for r in 0..h - 1 {
+            let mut lines = vec![];
+            for &(_, u, tg, against, after) in ev.iter().filter(|e| e.0 == r) {
+                if tg & 0x80 != 0 {
+                    lines.push(format!("{} punishes {RED}D{OFF}: 2 ore more ({}: D answers)", name(u), reading(rd(u))));
+                    did[u] = format!("{RED}D{OFF}'s punishment");
+                } else {
+                    let v = (0..2).find(|v| tg >> v & 1 != 0).unwrap();
+                    lines.push(format!("{} stops {} for {}", name(u), who(tg), did[v]));
+                    did[u] = format!("stopping {}", name(v));
+                }
+                for j in 0..2 {
+                    if against >> j & 1 != 0 {
+                        let why = if tg & 0x80 != 0 { format!("{RED}D{OFF}'s act was over") } else { format!("{} was in its right", who(tg)) };
+                        lines.push(format!("  {RED}an aggression under {}{OFF}: {why}", reading(j)));
+                    }
+                }
+                aggr = after;
+            }
+            if lines.is_empty() {
+                lines.push(match (policy, r) {
+                    (Policy::Common, 0) => format!("R7′ lets {} punish {RED}D{OFF}, R7 forbids it: no one does", name(0)),
+                    _ => format!("{DIM}nothing contested: the crew digs{OFF}"),
+                });
+            }
+            shifts.push((lines, aggr));
+        }
+        shifts
+    };
+    let (a, b) = (side(Policy::Own), side(Policy::Common));
+    let w = 52;
+    let pane = |title: &str, log: &[String], aggr: [u8; 2], shift: usize, typed: Option<usize>| -> Vec<String> {
+        let mut out = vec![fit(&format!("{BOLD}{title}{OFF}"), w)];
+        out.push(String::new());
+        for u in 0..2 {
+            let marks: Vec<String> = (0..2).filter(|&j| aggr[j] >> u & 1 != 0).map(|j| format!("{RED}! aggressor under {}{OFF}", reading(j))).collect();
+            let st = if marks.is_empty() { format!("{DIM}@ mining{OFF}") } else { marks.join(", ") };
+            out.push(fit(&format!("{} {:<13} reads {:<4} {st}", name(u), CORP_NAME[u % 2], reading(rd(u))), w));
+        }
+        let d = if aggr[1] & 0x80 != 0 && shift > 0 { format!("{DIM}answers under R7′ only{OFF}") } else { format!("{DIM}answered{OFF}") };
+        out.push(fit(&format!("{RED}D{OFF}  {ROGUE_CORP:<17}      {d}"), w));
+        out.push(String::new());
+        out.extend(log_lines(log, LOG_ROWS + 2, typed).into_iter().map(|l| fit(&l, w)));
+        out
+    };
+    let header = |shift: usize| format!("{BOLD}ASTEROID ETHICS{OFF}  two readings of one rule  shift {}/{h}", shift + 1);
+    screen.start();
+    if intro_ms > 0.0 && !screen.plain {
+        let lines = vec![
+            format!("{DIM}    .-\"\"-.{OFF}"),
+            format!("{DIM}   / o  # \\{OFF}    {BOLD}ASTEROID ETHICS{OFF}   one rule, two readings"),
+            format!("{DIM}   \\ #  o /{OFF}    How long does a thief answer for its act? Both readings pass the test."),
+            format!("{DIM}    '-..-'{OFF}     So two miners may read it differently. What happens when they share a rock?"),
+            String::new(),
+            format!("  {}  {:<14} reads {BOLD}R7′{OFF}: the thief answers for good, so it may be punished later", name(0), CORP_NAME[0]),
+            format!("  {}  {:<14} reads {BOLD}R7{OFF}:  the thief answers only while it acts", name(1), CORP_NAME[1]),
+            format!("  {RED}D{OFF}   {ROGUE_CORP:<14} the rogue"),
+            String::new(),
+            format!("  {BOLD}left{OFF}:  each miner acts on its own reading"),
+            format!("  {BOLD}right{OFF}: force only where both readings permit it (common ground)"),
+            format!("  {RED}! aggressor under R7{OFF}: what that reading counts as force without right, not yet answered"),
+        ];
+        screen.emit(&lines, intro_ms);
+    }
+    let (mut la, mut lb): (Vec<String>, Vec<String>) = (vec![], vec![]);
+    let mut last = vec![];
+    for s in 0..h {
+        let (ea, eb) = (&a[s], &b[s]);
+        let sep = format!("{DIM}── shift {} ──{OFF}", s + 1);
+        la.push(sep.clone());
+        lb.push(sep);
+        let (pa, pb) = (if s == 0 { [0, 0x80] } else { a[s - 1].1 }, if s == 0 { [0, 0x80] } else { b[s - 1].1 });
+        for i in 0..ea.0.len().max(eb.0.len()) {
+            let (fa, fb) = (i < ea.0.len(), i < eb.0.len());
+            if fa {
+                la.push(ea.0[i].clone());
+            }
+            if fb {
+                lb.push(eb.0[i].clone());
+            }
+            let done_a = if i + 1 >= ea.0.len() { ea.1 } else { pa };
+            let done_b = if i + 1 >= eb.0.len() { eb.1 } else { pb };
+            let n = |f: bool, l: &[String]| if f { strip(l.last().unwrap()).chars().count() } else { 0 };
+            let typed = n(fa, &la).max(n(fb, &lb));
+            let render = |k: Option<usize>| {
+                let ka = if fa { k } else { None };
+                let kb = if fb { k } else { None };
+                let left = pane("each on its own reading", &la, done_a, s, ka);
+                let right = pane("force only on common ground", &lb, done_b, s, kb);
+                let mut out = vec![header(s)];
+                out.extend(left.iter().zip(right.iter()).map(|(x, y)| format!("{x} {DIM}│{OFF} {y}")));
+                out
+            };
+            screen.show(&render, Some(typed), screen.hold);
+            last = render(None);
+        }
+    }
+    let feud = a.iter().skip(1).filter(|(l, _)| l.iter().any(|x| x.contains(" stops "))).count();
+    let mut out = String::new();
+    writeln!(out, "  each on its own reading: force between the miners in {feud} of {} shifts after the first, and it never", h - 1).unwrap();
+    writeln!(out, "    ends while both act: each side's answer is the other's aggression (Lean `own_feud`)").unwrap();
+    writeln!(out, "  common ground: no force between the miners and nothing unjust under either reading (`common_never_grows`);").unwrap();
+    writeln!(out, "    D isn't punished, which R7′ permits and doesn't require, so nothing is lost").unwrap();
+    writeln!(out, "  {DIM}every reading and the full counts: ae variation mixed{OFF}").unwrap();
+    let out = screen.finish(cast, &last, &out, end);
+    if screen.plain {
+        strip(&out)
+    } else {
+        out
     }
 }
