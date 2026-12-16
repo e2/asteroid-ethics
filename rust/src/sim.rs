@@ -49,6 +49,10 @@
 //! first strikes, no miner is proven an aggressor or destroyed by another; where every run was counted, the
 //! run's end is among them. A run that breaks either ends with a note asking for a report, with its replay
 //! line: in worlds too large to search, the sim is a sample, and such a run would be a finding.
+//!
+//! `--pick typical` shows runs about as often as they occur among the world's scenarios (one of 200 weighted
+//! runs, chosen in proportion to its weight). With `--vs` each side is typical of its own world, so the two
+//! runs differ beyond the options added; the other picks keep the same draws on both sides where they can.
 
 use crate::ctx::{bit, members_of, Ctx};
 use crate::engine::settle;
