@@ -71,6 +71,12 @@ And, unlike Asimov's, these come with proofs.
   all, are outside it. Every result is tied to the assumptions it needs in
   [`docs/premises.md`](docs/premises.md).
 
+Two miners that read one rule differently (how long a thief answers for its act), from `ae sim --mixed`:
+each acting on its own reading feuds to the end; keeping to what both readings permit, nobody fights
+(premises #51).
+
+![Two miners reading one rule differently: own readings feud, common ground doesn't](docs/img/mixed-conventions.gif)
+
 Every refutation comes with a *witness*: a concrete history where the rule breaks down. For example,
 from `ae justify --gifts`:
 
