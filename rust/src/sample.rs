@@ -345,14 +345,20 @@ pub fn cli(p: Params, rest: &[String]) -> String {
         writeln!(out, "  end: {}; events: {}", conclusion(&ctx, &end).render(), flag_names(end.flags)).unwrap();
         return out;
     }
-    // --reference-world NF H: a further exhaustive world (1 D) for the reference, to confirm sampled signatures
+    // --reference-world NF H [--reference-nd ND, 1]: a further exhaustive world for the reference, to confirm
+    // sampled signatures
     let mut refs = reference();
     if let Some(i) = rest.iter().position(|a| a == "--reference-world") {
         let (nf, rh): (Unit, usize) = (rest[i + 1].parse().expect("--reference-world NF H"), rest[i + 2].parse().expect("--reference-world NF H"));
-        let more = world_signatures(Params { nf, ..Params::default() }, rh);
+        let nd: Unit = rest.iter().position(|a| a == "--reference-nd").map_or(1, |j| rest[j + 1].parse().expect("--reference-nd ND"));
+        let rp = Params { nf, nd, ..Params::default() };
+        let units = (rp.nf + rp.nd + rp.nl) as usize;
+        let rp = Params { classes: if units * units * 2 * rp.classes as usize > 128 { 1 } else { rp.classes }, ..rp };
+        let more = world_signatures(rp, rh);
         let before = refs.len();
         refs.extend(more.iter().copied());
-        let mut out = format!("reference with {nf}F 1D h={rh}: {} signatures, {} not in the small worlds\n", more.len(), refs.len() - before);
+        let mut out = format!("reference with {nf}F {nd}D (classes {}) h={rh}:", rp.classes);
+        out += &format!(" {} signatures, {} not in the small worlds\n", more.len(), refs.len() - before);
         out += &sample("sample", p, h, n, seed, &refs);
         return out;
     }

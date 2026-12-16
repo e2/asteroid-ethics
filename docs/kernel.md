@@ -1084,7 +1084,8 @@ The repeat aggressor is confirmed exhaustively one round further: 2F 1D at h=4 (
 allowed; 129 signatures, 43 beyond the small worlds) reaches every signature of the 4F 1D sample, leaving
 none unseen (`ae sample --nf 4 --h 4 --stories 2000 --seed 1 --reference-world 2 4`: 33 minutes and 6.3 GB,
 the last round streamed in chunks). The two-D signatures of the other samples stay sampled, to confirm on a
-larger machine.
+larger machine: 2F 2D at h=3 (`--reference-world 2 3 --reference-nd 2`) needs more than 16 GB even with
+its last round streamed.
 
 ## 10. Relation to argumentation ethics
 
