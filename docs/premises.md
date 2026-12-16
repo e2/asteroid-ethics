@@ -158,6 +158,33 @@ paper cites its own items as §3.n and ledger results as #n.
 | §3.6 Answerability, characterised | #32 |
 | §3.7 Persistence, from openness | #33 |
 
+### What each result asks of the bridge
+
+The bridge has two halves. The **negative** half: a norm that refutes itself in a counted dialogue can't be
+justified. The **positive** half: a norm that passes the test is justified, or at least permitted. Only the
+positive half is in real dispute: denying the negative one means holding that a norm can be justified while
+its proposer can't consistently propose it. Each result, or each part of one, needs one half, both, or
+neither:
+
+- **Negative half only** (a refutation: some norm, or every rival, is unjustified): #2, #6 (the
+  pre-emptive strike), #7, #8 (title by declaration, voluntary slavery), #14, #16 (limited liability
+  toward victims), #17 (the surcharge, under R7 and R7″), #18, #19 (need as title), #20, #24 (two teeth
+  for a tooth, excess force), #26, #28, #35 (compensation under R7), #37, #39 (treating a wall as a
+  threat), #44, #50, #52 (incapacitation under R7). With it alone, every uniqueness result below also
+  says that **no rival** is justified: what survives is the only candidate.
+- **Both halves** (that the survivor, or a convention's options, are justified or permitted): the
+  uniqueness results #1, #3, #4, #5, #11, #13, #15, #17 (restitution), #23, #29, #32, #33, #36; and the
+  results that something is consistent, or a convention: #9, #10, #12, #19, #24 (estoppel under R7′),
+  #25, #27, #30, #34, #35 (liability), #38, #40, #47, #48, #52 (R7‴), #53, #54, #56.
+- **Neither** (engine studies of what happens under the rules, true whatever justifies them): #22, #31,
+  #41, #42, #43, #45, #46, #49, #51, #55, #57, #58; and #21's E1–E5 as properties of the engine's step
+  (that they are *just* needs both halves).
+
+So a critic who rejects only the positive half keeps every refutation and every engine study, and of the
+uniqueness results keeps "nothing else is justified": the libertarian core then stands as the only
+candidate, not as proved right. (Sorted by hand from the result texts; a result's refuted part and its
+permitted part are listed separately.)
+
 ## 3. What rejecting a premise costs
 
 | Rejected | Lost | Kept |
