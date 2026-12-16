@@ -4004,8 +4004,9 @@ theorem own_feud (us ts : List Nat) (rd acts : Nat → Bool) (hsub : ∀ u ∈ u
       exact ⟨u, hsub u hu, k, h1, h2⟩
 
 /-- The aggressor's risk (R15): force goes either where every reading counts the target, or against a unit in
-`R`, the common aggressors (whose act every reading counted). Then every new aggressor under any reading used
-force against a common aggressor: the contested wrong falls on them alone. -/
+`R`. Then every new aggressor under any reading used force against a unit in `R`. The theorem holds for any
+`R`; reading `R` as the common aggressors (whose act every reading counted) is the intended instantiation,
+assumed, not checked here. -/
 theorem risk_step (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) (ks : List Bool) (R : Nat → Bool)
     (hc : ∀ u t, tg u t = true → (∀ k ∈ ks, a k t = true) ∨ R t = true) :
     ∀ k ∈ ks, ∀ x, step us ts tg a k x = true → a k x = true ∨ ∃ t, tg x t = true ∧ R t = true := by

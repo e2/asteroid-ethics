@@ -30,7 +30,9 @@
 //!   choose. Only between parties; a stranger, an unchosen gift or a hazard has no prior deal;
 //! - **aggressor's risk** (R15): where the contested target is the rogue, whose act every reading counts as an
 //!   aggression, force follows the wider reading; elsewhere, common ground. The dispute is then only over the
-//!   answer to a common aggression, and its risk falls on the aggressor;
+//!   answer to a common aggression, and its risk falls on the aggressor. The contested act stands for the
+//!   answer R15 bounds (restraint until settlement, liability up to the damage): a surcharge or a later
+//!   strike, which some wider readings permit, is outside R15 and not modelled here;
 //! - **covenant**: some robots signed a contract choosing W among themselves; every reading defers to it for
 //!   a signer (the parties' prior choice, as under agreed), and force keeps to common ground on that view.
 

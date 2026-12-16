@@ -674,31 +674,41 @@ differ only in how far they let victims protect themselves from it meanwhile. Bo
 it can be required in advance by contract (a covenant, below).
 
 **The aggressor's risk (R15, #53).** The test passes R7, R7‴ and R7′ alike, so it can't say which one an a
-priori model uses. The choice can't be avoided either: a society that answers a common aggression no
-further than common ground has chosen R7. Common ground (force only where every reading present permits
-it: W3 read for the classification as well as the facts) wrongs no one under any reading where the wider
-reading only permits more, since a permission left unused wrongs no one. Where the wider reading makes the
-answer owed to the victim (compensation as a claim it holds), common ground leaves that claim standing, so
-the victim bears the wrong under that reading (`ae variation mixed`, "W says the rogue owes its victim").
-There every resolution leaves a wrong under some reading, and the only question is whom it falls on
-(Lean `owed_dilemma`, `common_leaves_owed`: any number of robots and rounds). R15
-puts it on the aggressor. It is a premise, argued for, not derived:
+priori model uses, and a society can't avoid acting on some answer: one that keeps to common ground acts as
+R7 does on every disputed answer. Common ground (force only where every reading present permits it: W3 read
+for the classification as well as the facts) wrongs no one under any reading where the wider reading only
+permits more, since a permission left unused wrongs no one. Suppose instead the wider reading makes the
+answer owed to the victim (compensation as a claim it holds). That is a premise about the wider reading,
+not something the model shows: in `ae variation mixed` the "owes its victim" kind is the same question with
+the unanswered claim counted as a standing wrong. Then, unless the aggressor pays or the victim pardons,
+common ground leaves the claim standing, and in every round either it stands or whoever answers is an
+aggressor under the stricter reading (Lean `owed_dilemma`, `common_leaves_owed`: any number of robots and
+rounds; the proof holds as well where nothing is owed, and only the premise makes the first case a wrong
+to the victim). The only question is whom the wrong falls on. R15 puts it on the aggressor, up to a bound. It is
+a premise, argued for, not derived, and each argument has a limit:
 - *avoidability*: the aggressor could have avoided the whole dispute by an act every reading permits, and
-  the victim couldn't avoid it by any act of its own;
+  the victim couldn't avoid it by any act of its own. This favours the aggressor's side of every dispute,
+  R7′ for good included, so it can't supply the bound;
 - *known guilt*: common ground rests on proof (W3), since force needs proof all hold because its target may
-  be innocent. Here every reading agrees the target aggressed. The doubt is about the remedy, not the fact,
-  so the presumption that protects the innocent has no one to protect;
-- *bound*: the answer stays within a reading that passes the test. It never goes beyond the act's degree,
-  and it ends at settlement. After settlement the victim bears no risk, and R15 leaves the dispute over late
-  force for good to common ground.
+  be innocent. Here every reading agrees the target aggressed, so that rationale doesn't apply. It shows
+  only that W3's reason for common ground is missing, not that the aggressor is liable to the disputed
+  answer, which is the point in dispute;
+- *bound*: a separate premise. The answer follows the wider reading no further than R7‴ on bodies
+  (restraint until settlement) and liability in goods (up to the damage): nothing beyond what stops the
+  next act or restores the victim. After settlement the victim bears no risk, and the dispute over late
+  force for good is left to common ground.
 
-What it costs is exact (`ae variation mixed`): under R15 no functional robot meets contested force and none
-feud, and no wrong against a victim stands. The stricter reading counts the answers to the rogue as
-aggressions, against the rogue only (Lean `risk_run`). Where the wider reading only permits more, that is all
-R15 does: it moves no wrong off a victim and adds one against the aggressor. There its case rests on prudence:
-an aggressor left free may strike again. That is a consequence, which the model doesn't treat as a ground
-(literature KP2). So R15 is strongest for what is owed: making the victim whole, and holding the aggressor
-until it is.
+What it costs, for the kinds with a common aggressor (`ae variation mixed`): under R15 no functional robot
+meets contested force and none feud, and no wrong against a victim stands. The stricter reading counts the
+answers to the rogue as aggressions, in 99.97% of scenarios, against the rogue only (Lean `risk_run`, where
+the set of targets is assumed to be the common aggressors). Where the act itself is disputed (a good is
+another's), there is no common aggressor, R15 is common ground, and that wrong still stands. In the mixed
+model the contested act stands for the bounded answer: a surcharge or a later strike is outside R15 even
+where the wider reading permits it. Where the wider reading only permits more, R15 moves no wrong off a
+victim and adds one against the aggressor, and its case rests on prudence: an aggressor left free may
+strike again. That is a consequence, which the model doesn't treat as a ground (literature KP2). So R15 is
+strongest for what is owed, making the victim whole. Holding the aggressor meanwhile is a permission, and
+rests on prudence (`ae variation custody`, #55).
 
 R15 can be replaced by two readings of what a claim is (#54). If an unpaid claim is its debtor's
 continuing act, R7 itself keeps the exemption while the debt is unpaid. Alone that reading is refuted once

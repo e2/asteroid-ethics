@@ -33,8 +33,9 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   (literature KP2), and for a robot, damage beyond what stops or restores fixes nothing. Where a source
   speaks of punishment, the model reads it as defence, late force, excess force or a surcharge.
 - **The aggressor's risk** (R15): where readings that pass the test differ only on the answer to a common
-  aggression, the answer follows the wider reading until the aggressor settles; otherwise force keeps to
-  **common ground** (what every reading present permits). Premised, not derived (#53).
+  aggression, the answer follows the wider reading, no further than restraint until settlement (R7‴) or
+  liability up to the damage; otherwise force keeps to **common ground** (what every reading present
+  permits). Premised, not derived, its bound a premise of its own (#53).
 - **Covenant:** a contract by which some robots choose a reading among themselves. Every reading defers to
   it for a signer, and everyone else stays on common ground (#53).
 - **Reading:** a premise about what arguing presupposes (R1–R15 in premises.md; R1 and R4 derived, as

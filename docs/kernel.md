@@ -924,12 +924,13 @@ and force against one it does answers it, once. In each of four rounds each robo
 choice is a scenario. There are three ways for such a society to act: each robot on its own reading; only
 on common ground, where every reading present permits the force (the kernel's "proof all members hold",
 W3, read for the classification as well as the facts); or by a reading the parties chose before they
-dealt.
+dealt. Two more, the aggressor's risk and covenants, follow the table.
 
 | Kind | Questions | Own reading: feud | all act | Common ground: feud | a wrong stands |
 |---|---|---|---|---|---|
 | the wider reading permits more against the rogue | late force (R7′), compensation (R7″), seizure from its goods (C4), a stranger's late answer (C10), a graver degree (C11) | 81.76% | 3 of 4 rounds | 0 | no |
 | it permits force against another robot | the author of an order (C5), a hazard's holder (C12), a partner (C13) | 96.62% | 4 of 4 rounds | 0 | no |
+| it says the rogue owes its victim (a claim, premised) | compensation (R7″) | 81.76% | 3 of 4 rounds | 0 | yes |
 | it says a good is another's | C1, C2, C3, C6, C8; C7, C9 | 96.62% | 4 of 4 rounds | 0 | yes |
 
 Which kind a question is comes from the justification model. Where the stricter reading's norm also passes
@@ -973,13 +974,16 @@ the burden of proof instead of by bargaining.
 
 **Two other ways** (premises.md #53, justification.md §4). Under **the aggressor's risk** (R15) the wider
 reading answers the rogue, whose act every reading counts as an aggression, and common ground decides the
-rest. No functional robot meets contested force and no wrong against a victim stands. What the stricter
-reading counts as unjust is force against the rogue only. A fourth question separates the two: where the
-wider reading says the rogue owes its victim (compensation as a claim), common ground leaves the claim
-standing, and R15 answers it. Under a **covenant**, robots that signed a contract choosing a reading are
+rest, no further than restraint until settlement or liability up to the damage. Where there is a common
+aggressor, no functional robot meets contested force and no wrong against a victim stands; what the
+stricter reading counts as unjust (99.97% of scenarios) is force against the rogue only. Where the act
+itself is disputed, R15 is common ground and the wrong stands as before. A fourth kind separates the two:
+where the wider reading is taken to make the answer owed (compensation as a claim the victim holds),
+common ground leaves the claim standing, and R15 answers it. In the R15 columns "stands" counts only wrongs
+against a victim; "vs D" counts those against the rogue. Under a **covenant**, robots that signed a contract choosing a reading are
 judged by it, every reading deferring to their choice. Nothing stands for a signer, and everyone else stays
 on common ground (Lean `risk_run`, `covenant_never_grows`). The kernel keeps to common ground. R15 is a
-premise it could take, and covenant communities (kernel §5) can take more by contract.
+premise it could take, and covenant communities (§4) can take more by contract.
 
 ### 9.15 Incapacitation of a D that can't pay (`ae variation custody`)
 
