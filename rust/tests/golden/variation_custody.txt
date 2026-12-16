@@ -43,14 +43,14 @@ until its victims pardon it, after t rounds. Holding costs the victims c a round
     R7‴, pardon after 2       2.676  0.867  0.648   1.595   0.932  1.029  1.191  1.353  1.515
     R7‴, pardon after 3       2.630  0.822  0.739   1.550   0.895  1.006  1.191  1.376  1.561
     R7‴, held to the horizon  2.630  0.822  0.739   1.550   0.895  1.006  1.191  1.376  1.561
-    least cost: c=0.1: a tie (every t costs the same); c=0.25: a tie (every t costs the same); c=0.5: a tie (every t costs the same); c=0.75: R7: free after its act; c=1: R7: free after its act
+    least cost: c=0.1: R7‴, pardon after 3 or R7‴, held to the horizon; c=0.25: R7‴, pardon after 3 or R7‴, held to the horizon; c=0.5: a tie (every t costs the same); c=0.75: R7: free after its act; c=1: R7: free after its act
   the persistent D
     R7: free after its act    6.000  4.000  0.000   4.889   4.000  4.000  4.000  4.000  4.000
     R7‴, pardon after 1       4.352  2.353  1.648   3.241   2.517  2.764  3.176  3.588  4.000
     R7‴, pardon after 2       4.061  2.061  1.939   2.950   2.255  2.546  3.030  3.515  4.000
     R7‴, pardon after 3       3.332  1.332  2.668   2.221   1.599  1.999  2.666  3.333  4.000
     R7‴, held to the horizon  3.332  1.332  2.668   2.221   1.599  1.999  2.666  3.333  4.000
-    least cost: c=0.1: a tie (every t costs the same); c=0.25: a tie (every t costs the same); c=0.5: a tie (every t costs the same); c=0.75: a tie (every t costs the same); c=1: a tie (every t costs the same)
+    least cost: c=0.1: R7‴, pardon after 3 or R7‴, held to the horizon; c=0.25: R7‴, pardon after 3 or R7‴, held to the horizon; c=0.5: R7‴, pardon after 3 or R7‴, held to the horizon; c=0.75: R7‴, pardon after 3 or R7‴, held to the horizon; c=1: a tie (every t costs the same)
 
 A D that can pay is held for nothing: it settles at once, and holding never starts. For one that can't, a
 round of holding prevents the loss it would cause if free that round, and costs c. So prudence holds it

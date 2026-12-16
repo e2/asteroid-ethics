@@ -624,7 +624,7 @@ pub fn coverage(nf: u8, h: usize) -> String {
 /// costs to act (c) and what it loses if stopped: the gain itself (returned, the just response) and e times the
 /// gain more. It aggresses iff p G - (1 - p) e G > c, with p the chance an aggression goes free, measured as the
 /// share of D's aggressing strategies that end free. Under R7, e = 0; under liability (R7″, and R15 where it
-/// applies) e may be what enforcement cost its victims (a destroyed good: their time, the search, the
+/// applies) e may be what enforcement cost its victims, if that counts as damage (a premise: their time, the search, the
 /// collection), up to that and no more; beyond it, e is a surcharge, consistent only under R7′.
 pub fn deterrable(nf: u8, h: usize) -> String {
     let mut out = format!("deterrable D: {nf} functional units + D, h={h}, burden of proof. p: share of D's aggressing strategies\n");
@@ -642,12 +642,13 @@ pub fn deterrable(nf: u8, h: usize) -> String {
     }
     out += "\nunder return alone (R7) a D is deterred exactly when the chance it goes free is below what acting costs it,\n";
     out += "relative to the gain: certainty is the only lever. A loss beyond return also deters, and it needn't be a\n";
-    out += "surcharge. Under liability (R7″) the victims may recover what the aggression cost them beyond the good\n";
-    out += "itself: their time, the search, the collection. That is compensation, up to the damage. It deters a D that\n";
-    out += "acts for free whenever it exceeds p/(1-p) of the gain: 0.5-1.9% where a tenth of acts are missed, 10-145%\n";
-    out += "where all are. So the cycle of aggression and bare return, cheap for the aggressor and costly for its\n";
-    out += "victims, is closed by liability with full costs, not by severity. Beyond those costs a loss is a surcharge:\n";
-    out += "refuted under R7 and R7″, consistent only under R7′ (#35).\n";
+    out += "surcharge. If what the aggression cost its victims beyond the good itself (their time, the search, the\n";
+    out += "collection) counts as damage, liability (R7″) lets them recover it as compensation; the model checks\n";
+    out += "compensation only for a destroyed good (#35), so counting these costs is a premise. Recovered, they deter a\n";
+    out += "D that acts for free whenever they exceed p/(1-p) of the gain: 0.5-1.9% where a tenth of acts are missed,\n";
+    out += "10-145% where all are. So liability with full costs can close the cycle of aggression and bare return,\n";
+    out += "cheap for the aggressor and costly for its victims, without severity. Beyond the damage a loss is a\n";
+    out += "surcharge: refuted under R7 and R7″, consistent only under R7′ (#35).\n";
     out += "A D with nothing beyond what it took can pay no costs (judgment-proof): for it e is 0 whatever is owed,\n";
     out += "and only certainty deters. What remains against it is incapacitation until it settles (R7‴, #52), which\n";
     out += "stops the next act rather than deterring the first; or, by covenant, a bond or insurance required before\n";

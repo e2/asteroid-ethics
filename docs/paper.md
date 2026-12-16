@@ -347,8 +347,8 @@ Four further studies bear on deterrence and authority (kernel.md §9.3, §11):
   strategies go free.
 - A D that chooses, weighing gain against the cost of acting, is deterred under the just response exactly
   when its chance of going free is below that cost relative to its gain. A loss beyond return also
-  deters, and under liability (R7″) it needn't be a surcharge: the victims may recover what enforcement cost
-  them, which deters a D that acts for free once it exceeds p/(1−p) of the gain (0.5–1.9% with a tenth missed).
+  deters, and under liability (R7″) it needn't be a surcharge: if what enforcement cost the victims counts as damage
+  (a premise), they may recover it, which deters a D that acts for free once it exceeds p/(1−p) of the gain (0.5–1.9% with a tenth missed).
   Beyond the damage a loss is a surcharge, which only the lasting exemption permits. A D with nothing to pay
   is left to certainty, and to incapacitation until it settles (#52).
 

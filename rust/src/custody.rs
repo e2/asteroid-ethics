@@ -86,20 +86,22 @@ pub fn custody(h: usize) -> String {
             if which == 1 {
                 writeln!(out, "  the persistent D").unwrap();
             }
-            let mut best = vec![(f64::MAX, String::new()); cs.len()];
+            let costs_of = |v: &[f64; 4]| -> Vec<f64> { cs.iter().map(|c| v[1] + c * v[2]).collect() };
             for (name, a, p) in &rows {
                 let v = if which == 0 { a } else { p };
-                let costs: Vec<f64> = cs.iter().map(|c| v[1] + c * v[2]).collect();
-                for (i, &x) in costs.iter().enumerate() {
-                    if x < best[i].0 - 1e-9 {
-                        best[i] = (x, name.clone());
-                    } else if (x - best[i].0).abs() <= 1e-9 && !best[i].1.starts_with("a tie") {
-                        best[i].1 = "a tie (every t costs the same)".into();
-                    }
-                }
+                let costs = costs_of(v);
                 writeln!(out, "    {name:<24} {:>6.3} {:>6.3} {:>6.3} {:>7.3}   {}", v[0], v[1], v[2], v[3], costs.iter().map(|x| format!("{x:.3}")).collect::<Vec<_>>().join("  ")).unwrap();
             }
-            writeln!(out, "    least cost: {}", cs.iter().zip(&best).map(|(c, b)| format!("c={c}: {}", b.1)).collect::<Vec<_>>().join("; ")).unwrap();
+            // the cheapest policies at each c: one, several (named), or every one alike
+            let best: Vec<String> = (0..cs.len())
+                .map(|i| {
+                    let all: Vec<(String, f64)> = rows.iter().map(|(name, a, p)| (name.clone(), costs_of(if which == 0 { a } else { p })[i])).collect();
+                    let min = all.iter().map(|x| x.1).fold(f64::MAX, f64::min);
+                    let at: Vec<&str> = all.iter().filter(|x| x.1 <= min + 1e-9).map(|x| x.0.as_str()).collect();
+                    if at.len() == all.len() { "a tie (every t costs the same)".to_string() } else { at.join(" or ") }
+                })
+                .collect();
+            writeln!(out, "    least cost: {}", cs.iter().zip(&best).map(|(c, b)| format!("c={c}: {b}")).collect::<Vec<_>>().join("; ")).unwrap();
         }
     }
     out += "\nA D that can pay is held for nothing: it settles at once, and holding never starts. For one that can't, a\n";

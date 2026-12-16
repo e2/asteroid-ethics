@@ -1150,9 +1150,10 @@ strategies that end free: 0.48% (two testimonies) to 1.91% (own sight) with a te
 9.28% to 59.20% with all of them missed. Under return alone (R7) the D is deterred exactly when p < c/G, so
 certainty is the only lever. The loss beyond return that would deter a D that acts for free, p/(1−p), is
 small where coverage is high (0.005–0.02 at a tenth missed) and above 1 where a private act goes unseen and
-only one's own sight counts. Under liability it needn't be a surcharge: what enforcement cost the victims
-(their time, the search, the collection) usually exceeds a few percent of the gain, so full costs deter
-where coverage is high, and close the cycle of aggression and bare return. A D with nothing beyond what it
+only one's own sight counts. Under liability it needn't be a surcharge: if what enforcement cost the victims
+(their time, the search, the collection) counts as damage, a premise the model doesn't check, they may
+recover it, and where those costs exceed p/(1−p) of the gain they deter even a D that acts for free. Then
+full costs can close the cycle of aggression and bare return. A D with nothing beyond what it
 took can pay no costs; for it only certainty deters, and incapacitation until settlement (R7‴, premises.md
 #52) stops its next act. Criminology finds certainty deters more than severity (Nagin 2013); here severity
 beyond the damage is excluded, not weak. This is a study of a chooser placed in the kernel's

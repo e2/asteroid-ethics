@@ -16,12 +16,13 @@ loss beyond return, in multiples of G, that deters a D whose act costs nothing, 
 
 under return alone (R7) a D is deterred exactly when the chance it goes free is below what acting costs it,
 relative to the gain: certainty is the only lever. A loss beyond return also deters, and it needn't be a
-surcharge. Under liability (R7″) the victims may recover what the aggression cost them beyond the good
-itself: their time, the search, the collection. That is compensation, up to the damage. It deters a D that
-acts for free whenever it exceeds p/(1-p) of the gain: 0.5-1.9% where a tenth of acts are missed, 10-145%
-where all are. So the cycle of aggression and bare return, cheap for the aggressor and costly for its
-victims, is closed by liability with full costs, not by severity. Beyond those costs a loss is a surcharge:
-refuted under R7 and R7″, consistent only under R7′ (#35).
+surcharge. If what the aggression cost its victims beyond the good itself (their time, the search, the
+collection) counts as damage, liability (R7″) lets them recover it as compensation; the model checks
+compensation only for a destroyed good (#35), so counting these costs is a premise. Recovered, they deter a
+D that acts for free whenever they exceed p/(1-p) of the gain: 0.5-1.9% where a tenth of acts are missed,
+10-145% where all are. So liability with full costs can close the cycle of aggression and bare return,
+cheap for the aggressor and costly for its victims, without severity. Beyond the damage a loss is a
+surcharge: refuted under R7 and R7″, consistent only under R7′ (#35).
 A D with nothing beyond what it took can pay no costs (judgment-proof): for it e is 0 whatever is owed,
 and only certainty deters. What remains against it is incapacitation until it settles (R7‴, #52), which
 stops the next act rather than deterring the first; or, by covenant, a bond or insurance required before
