@@ -9,6 +9,14 @@ agents who can't argue: A autonomous, B a drone upgraded at round 1, or never; 3
   never upgraded, future     before it argues: a strike   test: passes
   never upgraded, custodial  before it argues: a strike   test: passes
 
+(1b) what a robot acting before round 1 can know: the drone and the never-upgraded B share every history up
+to then, so a rule that depends only on what has happened gives both one verdict: at most the lesser of the two
+  begun         drone: a strike   never: a strike   knowable: a strike
+  future        drone: nothing    never: a strike   knowable: nothing
+  custodial     drone: restraint  never: a strike   knowable: restraint
+  permitting less than the most wrongs no one (no dialogue presupposes striking B), so under custody every B
+  whose future is open is restrained at most
+
 (2) every autonomous robot was once a drone: possible: operation is permitted, so drones can be made autonomous; guarantee: a strike
 against a drone is an aggression, so it can be stopped
   begun         possible: yes  guarantee: no

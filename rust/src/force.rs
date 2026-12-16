@@ -420,6 +420,15 @@ pub fn drones(rounds: usize) -> String {
             writeln!(out, "  {label:<26} before it argues: {:<10} test: {}", DEGREES[m as usize], match test(&w, rounds) { Ok(()) => "passes".into(), Err(e) => format!("FAILS: {e}") }).unwrap();
         }
     }
+    out += "\n(1b) what a robot acting before round 1 can know: the drone and the never-upgraded B share every history up\n";
+    out += "to then, so a rule that depends only on what has happened gives both one verdict: at most the lesser of the two\n";
+    for custody in CUSTODIES {
+        let m = |b| shield(&World { reading: Reading::Proportionate, b, custody }, 1, 0);
+        let (d, n) = (m(Agent::Drone(1)), m(Agent::Never));
+        writeln!(out, "  {:<13} drone: {:<10} never: {:<10} knowable: {}", custody.name(), DEGREES[d as usize], DEGREES[n as usize], DEGREES[d.min(n) as usize]).unwrap();
+    }
+    out += "  permitting less than the most wrongs no one (no dialogue presupposes striking B), so under custody every B\n";
+    out += "  whose future is open is restrained at most\n";
     out += "\n(2) every autonomous robot was once a drone: possible: operation is permitted, so drones can be made autonomous; guarantee: a strike\n";
     out += "against a drone is an aggression, so it can be stopped\n";
     for custody in CUSTODIES {
