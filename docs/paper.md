@@ -329,10 +329,11 @@ Four further studies bear on deterrence and authority (kernel.md §9.3, §11):
 - Failure grows from the first act the record misses. With a tenth missed, 0.48–1.91% of an aggressor's
   strategies go free.
 - A D that chooses, weighing gain against the cost of acting, is deterred under the just response exactly
-  when its chance of going free is below that cost relative to its gain. Severity, the other lever, is
-  force beyond return: beyond the act's degree it is refuted, and up to it it rests on the lasting exemption, which no
-  reading obliges anyone to share. So on common ground (#51) the just order deters through certainty alone, which
-  is what criminology finds works best (Nagin 2013), here because severity is excluded rather than weak.
+  when its chance of going free is below that cost relative to its gain. A loss beyond return also
+  deters, and under liability (R7″) it needn't be a surcharge: the victims may recover what enforcement cost
+  them, which deters a D that acts for free once it exceeds p/(1−p) of the gain (0.5–1.9% with a tenth missed).
+  Beyond the damage a loss is a surcharge, which only the lasting exemption permits. A D with nothing to pay
+  is left to certainty, and to incapacitation until it settles (#52).
 
 Two more concern the limits of defence (kernel.md §9.6, §9.13):
 - A unit that stopped another on evidence it can no longer prove lets it go. Innocents still stopped at

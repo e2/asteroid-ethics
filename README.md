@@ -51,6 +51,10 @@ And, unlike Asimov's, these come with proofs.
   - force beyond what the aggressor used is refuted; force after the act, up to what it used (Kinsella's
     estoppel), is consistent only if an aggressor's exemption outlasts its act, which nothing selects;
   - compensation for a destroyed good holds without licensing a surcharge, on a liability reading;
+  - an aggressor may be held until its victims are made whole or pardon it, on a reading that ends the
+    exemption at settlement; once they are, nothing more may be done to it. Where the readings disagree
+    on the answer to an aggression, the model can resolve it against the aggressor (a stated premise,
+    not derived), and contracts settle the rest for those who sign them;
   - anyone may stop an aggression in progress, one responder at a time, since force adds up;
   - a forced sale (a taking paid for) is refuted, whatever the price;
   - a promise doesn't transfer title;
@@ -61,9 +65,9 @@ And, unlike Asimov's, these come with proofs.
   - whether a gift needs the receiver's acceptance, and whether an aggression is graded by its
     consequences, are conventions too; a need never counts as an aggression.
 - **In a running community of robots** (the engine), the same rules hold up:
-  - a just community deters only through the certainty of being caught, since severity beyond return is
-    excess force, refuted beyond the act's degree and, up to it, unless an aggressor's exemption outlasts its act, a
-    reading no one is bound to share;
+  - a just community deters through the certainty of being caught and, on a liability reading, through the
+    victims' full costs; severity beyond the damage is a surcharge, which no reading but the lasting
+    exemption permits;
   - a unit that can no longer prove why it stopped another lets it go, which frees almost every innocent
     wrongly stopped;
   - an aggressor that grows by taking is stopped exactly when everyone answers it together, and in time.

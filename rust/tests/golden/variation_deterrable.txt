@@ -1,8 +1,8 @@
 deterrable D: 2 functional units + D, h=3, burden of proof. p: share of D's aggressing strategies
-that end with it free. A D that weighs gain G against an act cost c is deterred under the just response
-(restitution, no surcharge) iff p < c/G. s: the surcharge, in multiples of G, that would deter a D whose act
-costs nothing (p/(1-p)); beyond the act's degree it is refuted, up to it only R7′ permits it (#24): for comparison
-  missed proof                  p    s needed
+that end with it free. A D that weighs gain G against an act cost c, and loses e G beyond the gain when
+stopped, is deterred iff p G < c + (1-p) e G. Under R7 (return only, e = 0) that is p < c/G. e needed: the
+loss beyond return, in multiples of G, that deters a D whose act costs nothing, p/(1-p)
+  missed proof                  p    e needed
       0% two testimonies    0.00%       0.000
       0% own sight          0.00%       0.000
      10% two testimonies    0.48%       0.005
@@ -14,8 +14,16 @@ costs nothing (p/(1-p)); beyond the act's degree it is refuted, up to it only R7
     100% two testimonies    9.28%       0.102
     100% own sight         59.20%       1.451
 
-under the just response a D is deterred exactly when the chance it goes free is below what acting costs it,
-relative to the gain: certainty is the only lever. Severity would also deter, but every degree of it beyond
-return is a surcharge: refuted beyond the act's degree, and up to it permitted only under R7′, which common
-ground excludes (#51). So on common ground the just order deters through certainty alone. That is what
-criminology finds works best (Nagin 2013), here for a different reason: severity is excluded, not weak
+under return alone (R7) a D is deterred exactly when the chance it goes free is below what acting costs it,
+relative to the gain: certainty is the only lever. A loss beyond return also deters, and it needn't be a
+surcharge. Under liability (R7″) the victims may recover what the aggression cost them beyond the good
+itself: their time, the search, the collection. That is compensation, up to the damage. It deters a D that
+acts for free whenever it exceeds p/(1-p) of the gain: 0.5-1.9% where a tenth of acts are missed, 10-145%
+where all are. So the cycle of aggression and bare return, cheap for the aggressor and costly for its
+victims, is closed by liability with full costs, not by severity. Beyond those costs a loss is a surcharge:
+refuted under R7 and R7″, consistent only under R7′ (#35).
+A D with nothing beyond what it took can pay no costs (judgment-proof): for it e is 0 whatever is owed,
+and only certainty deters. What remains against it is incapacitation until it settles (R7‴, #52), which
+stops the next act rather than deterring the first; or, by covenant, a bond or insurance required before
+it may deal (#53). Criminology finds certainty deters more than severity (Nagin 2013); here severity
+beyond the damage is excluded, not weak.

@@ -1121,14 +1121,18 @@ incapacitation, not deterrence: E2 allows it only for a kill.
 
 **A deterrable D** (`ae variation deterrable`). This D chooses its strategy instead of trying every one. It
 weighs a gain G, kept if it goes free, against a cost c of acting. If stopped, it loses the gain (the just
-response) and, under a surcharge, which only R7′ permits, s·G more. Let p be the measured share of aggressing
+response) and e·G more: under liability (R7″) what enforcement cost its victims, up to that; beyond it, a
+surcharge, which only R7′ permits. Let p be the measured share of aggressing
 strategies that end free: 0.48% (two testimonies) to 1.91% (own sight) with a tenth of acts missed, and
-9.28% to 59.20% with all of them missed. Under the just response the D is deterred exactly when p < c/G, so
-certainty is the only lever. Severity would add one, but every degree of it beyond return is a surcharge.
-The surcharge that would deter a D that acts for free, p/(1−p), is small where coverage is high (0.005–0.02
-at a tenth missed) and above 1 where a private act goes unseen and only one's own sight counts. So the just
-order deters through certainty alone, which is what criminology finds works best (Nagin 2013). Here the
-reason is different: severity is excluded, not weak. This is a study of a chooser placed in the kernel's
+9.28% to 59.20% with all of them missed. Under return alone (R7) the D is deterred exactly when p < c/G, so
+certainty is the only lever. The loss beyond return that would deter a D that acts for free, p/(1−p), is
+small where coverage is high (0.005–0.02 at a tenth missed) and above 1 where a private act goes unseen and
+only one's own sight counts. Under liability it needn't be a surcharge: what enforcement cost the victims
+(their time, the search, the collection) usually exceeds a few percent of the gain, so full costs deter
+where coverage is high, and close the cycle of aggression and bare return. A D with nothing beyond what it
+took can pay no costs; for it only certainty deters, and incapacitation until settlement (R7‴, premises.md
+#52) stops its next act. Criminology finds certainty deters more than severity (Nagin 2013); here severity
+beyond the damage is excluded, not weak. This is a study of a chooser placed in the kernel's
 world, not a kernel premise: the kernel still assumes the worst D (W5).
 
 For robots, then, the witness can be assumed as infrastructure (W3 integrity), and the model's scope stays
