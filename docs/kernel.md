@@ -1064,7 +1064,15 @@ character: J3 off throughout and one mistake allowed.
 What a story shows is sound: it is a scenario of the engine. In the 2F world every sampled end is an end of
 the exhaustive search (`sampled_ends_are_engine_ends`), and a story that broke an invariant could be
 replayed (`ae sample ... --replay K`). What no story breaks is only "not found". Parts are drawn uniformly,
-so stories aren't uniform over scenarios, and the samples estimate no shares.
+so stories aren't uniform over scenarios, and these samples estimate no shares.
+
+Shares are estimated by weighted stories of the plain world (`ae sample --estimate`, no cast): each part's
+draw multiplies the story's weight by the number of options there and the drawn option's own multiplicity
+(an answer's or proposal's weight, a lot order), as the exhaustive search counts them, so the mean weight is
+the number of scenarios and weighted shares are unbiased (Knuth's estimator). With the record private, 2F
+1D h=3 has 1.369·10¹² scenarios, 63.2% failing; three runs of 200,000 stories estimate 1.37–1.39·10¹² and
+61.9–63.4% (`--check` adds the exhaustive count; test `weighted_stories_estimate_the_exhaustive_counts`). In
+worlds too large to search the estimate is the only share there is, with its spread over seeds as its error.
 
 | | 4F 1D, h=4 | 5F 2D, one class, h=3 | 6F 2D, one class, h=3 |
 |---|---|---|---|

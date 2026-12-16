@@ -314,6 +314,72 @@ fn args_of(p: &Params, h: usize, n: u64, seed: u64) -> String {
     format!("--nf {} --nd {} --classes {} --h {h} --stories {n} --seed {seed}", p.nf, p.nd, p.classes)
 }
 
+/// One round of the plain world (no cast, no deviation), drawn part by part as the engine enumerates it, with
+/// the round's weight: the product, over the parts, of the number of options and the drawn option's own
+/// multiplicity. The mean of a story's product of weights is the number of scenarios (Knuth's estimator), so
+/// weighted shares estimate the exhaustive search's shares without bias.
+fn draw_weighted(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> (State, f64) {
+    let mut w = 1.0;
+    let pick = |v: &[State], w: &mut f64, rng: &mut Rng| {
+        *w *= v.len() as f64;
+        rng.pick(v)
+    };
+    let st = pick(&drone_options(ctx, st), &mut w, rng);
+    let st2 = pick(&enforce_options_at(ctx, &st, rnd), &mut w, rng);
+    let strip = ctx.agents & !st2.alive;
+    let fopts = f_options(ctx, &st2, rnd);
+    w *= fopts.len() as f64;
+    let fopt = rng.pick(&fopts);
+    let mut mv: Moves = [Move::NONE; MAX_D];
+    for (i, (rs, ps, ks)) in all_choices(ctx, &st, &st2, fopt.proposer).iter().enumerate() {
+        let (resp, rw) = rng.pick(rs);
+        let (prop, pw) = rng.pick(ps);
+        let strike = rng.pick(ks);
+        w *= (rs.len() as u64 * rw * ps.len() as u64 * pw * ks.len() as u64) as f64;
+        mv[i] = Move { resp, prop, strike };
+    }
+    let props: Vec<_> = mv[..ctx.na as usize].iter().map(|m| m.prop).collect();
+    let orders = lot_orders(fopt.act, &props);
+    w *= orders.len() as f64;
+    let first = rng.pick(&orders);
+    let k = if ctx.p.preempt.in_round(rnd) {
+        let n = preempt_choices(ctx, to_strikes(ctx, &st2, fopt, mv, first)).len();
+        w *= n as f64;
+        Some(rng.below(n))
+    } else {
+        None
+    };
+    let pre = pre_slip_with(ctx, &st2, fopt, mv, first, k);
+    let sls = slips_of(ctx, &pre.s);
+    w *= sls.len() as f64;
+    let sl = rng.pick(&sls);
+    let mut s = aftermath(ctx, slip(ctx, pre, sl));
+    s.alive &= !strip;
+    (s, w)
+}
+
+/// Estimates over `n` weighted stories of world `p` at horizon `h`: the number of scenarios, and the share that
+/// fails (weighted), with the end states as the exhaustive search counts them.
+pub fn estimate(p: Params, h: usize, n: u64, seed: u64) -> (f64, f64) {
+    let ctx = Ctx::new(p);
+    let starts = initial_states(&ctx);
+    let (mut total, mut failed) = (0.0, 0.0);
+    for i in 0..n {
+        let mut rng = Rng::new(seed, i);
+        let mut w = starts.len() as f64;
+        let mut s = rng.pick(&starts);
+        for rnd in 0..h {
+            let (s2, wr) = draw_weighted(&ctx, &s, rnd, &mut rng);
+            (s, w) = (s2, w * wr);
+        }
+        total += w;
+        if !conclusion(&ctx, &settle(&ctx, &s)).is_success() {
+            failed += w;
+        }
+    }
+    (total / n as f64, if total > 0.0 { failed / total } else { 0.0 })
+}
+
 /// `ae variation sampled`
 pub fn report() -> String {
     let refs = reference();
@@ -345,6 +411,18 @@ pub fn cli(p: Params, rest: &[String]) -> String {
         writeln!(out, "  end: {}; events: {}", conclusion(&ctx, &end).render(), flag_names(end.flags)).unwrap();
         return out;
     }
+    // --estimate: weighted stories of the plain world; --check: against the exhaustive count
+    if rest.iter().any(|a| a == "--estimate") {
+        let (total, fail) = estimate(p, h, n, seed);
+        let mut out = format!("estimate from {n} weighted stories (seed {seed}, h={h}): {total:.4e} scenarios, {:.3}% fail\n", 100.0 * fail);
+        if rest.iter().any(|a| a == "--check") {
+            let (counts, _) = crate::search::run(&Ctx::new(p), h);
+            let all: u128 = counts.values().sum();
+            let bad: u128 = counts.iter().filter(|(o, _)| !o.is_success()).map(|(_, c)| c).sum();
+            out += &format!("exhaustive: {all} scenarios ({:.4e}), {:.3}% fail\n", all as f64, 100.0 * bad as f64 / all as f64);
+        }
+        return out;
+    }
     // --reference-world NF H [--reference-nd ND, 1]: a further exhaustive world for the reference, to confirm
     // sampled signatures
     let mut refs = reference();
@@ -368,6 +446,19 @@ pub fn cli(p: Params, rest: &[String]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Weighted stories estimate the exhaustive count and its failure share (Knuth's estimator): within 3% of
+    /// the count and 2 points of the share, at 50,000 stories, where the share is far from 0 and 100%.
+    #[test]
+    fn weighted_stories_estimate_the_exhaustive_counts() {
+        let p = Params { record: crate::params::Record::Private, ..Params::default() };
+        let (counts, _) = crate::search::run(&Ctx::new(p), 2);
+        let all: u128 = counts.values().sum();
+        let bad: u128 = counts.iter().filter(|(o, _)| !o.is_success()).map(|(_, c)| c).sum();
+        let (total, fail) = estimate(p, 2, 50_000, 9);
+        assert!((total / all as f64 - 1.0).abs() < 0.03, "{total} vs {all}");
+        assert!((fail - bad as f64 / all as f64).abs() < 0.02, "{fail} vs {}", bad as f64 / all as f64);
+    }
 
     /// In a world small enough to search, every sampled end lies among the exhaustive ends: the sampler draws
     /// only scenarios the engine has.
