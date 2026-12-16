@@ -318,9 +318,10 @@ the holder's contradicts the holder's dialogue, which stands on it. Need gives n
 What protects a robot that never held sustenance is the dialogue it could begin; whether one it can't
 begin for lack of means, not for force, counts is the open part of the lifeboat case.
 
-Stranding (`ae justify necessity`): a robot that let go of its unit, which the other then took up, has no
-claim to it back while it holds none. The rule is refuted under every reading, at `[A _ B]` with one unit:
-B argues from what it took up. So need that a robot's own release left gives no title either. Read as
+Own release (`ae justify necessity`): a robot that let go of its unit, which the other then took up, has no
+claim to it back while it holds none. The rule is refuted under both readings that pass the test (force
+only), at `[A _ B]` with one unit: B argues from what it took up. Under the omission readings the test
+itself fails, and the rule fails where every rule does. So need that a robot's own release left gives no title either. Read as
 prevention instead, a duty to sustain owed only by the robot that took up what the needy one let go (a
 consensual act that completes the other's need), the reading fails the test, with a surplus too: B,
 proposing on what it took up, is left nothing. Need that the holder caused by force is answered by

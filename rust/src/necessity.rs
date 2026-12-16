@@ -11,7 +11,7 @@
 //!   round then presupposes that it may use some unit at every later point (it alone, or anyone).
 //!
 //! - **omission by the taker:** withholding counts only against the robot that took up a unit the needy
-//!   robot let go (stranding: the need the holder's act completed).
+//!   robot let go (the need the holder's taking-up completed; not stranding by the holder's own act).
 //!
 //! And two readings of what a dialogue stands on:
 //! - **all it holds** (uniformity, R11): every unit the robot holds;
@@ -121,7 +121,7 @@ const RULES: [Rule; 5] = [
         },
     },
     Rule {
-        name: "stranding: a robot that let go of a unit the other then took up gets it back while it is entitled to none",
+        name: "own release: a robot that let go of a unit the other then took up gets it back while it is entitled to none",
         f: |h, n| {
             let mut v: Verdicts = (0..n).map(|u| ae(h, u)).collect();
             for u in 0..n {
@@ -336,7 +336,7 @@ pub fn report() -> String {
     out += "moment. With force only, possession is the only verdict, whether a dialogue stands on all it holds or on the\n";
     out += "one unit it needs: any unit it holds could be the one it needs, so each is protected, the surplus too. Need\n";
     out += "gives no title, and a robot that never held a unit has no claim to one. Nor does a robot whose need its own\n";
-    out += "release left, once the other took the unit up (stranding, refuted at [A _ B]): the taker argues from it.\n";
+    out += "release left, once the other took the unit up (own release, refuted at [A _ B] under the readings that pass).\n";
     out += "Read as prevention, a duty only on the robot that took up what the needy let go fails the test too, with a\n";
     out += "surplus as well: the taker, proposing on what it took up, is left nothing.\n";
     out
