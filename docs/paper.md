@@ -200,8 +200,8 @@ too, and nothing selects between it and defence (`lasting_not_unique`). Kinsella
 exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
 exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
-that an act states its author's view and binds it later; that premise is R7′ itself, stated for acts, and the
-model neither uses nor encodes it. Rothbard's "two teeth for a tooth"
+that an act states its author's view and binds it later, a ground for R7′ stated for acts; the model encodes
+R7′ as a reading (`PassesLasting`) but not this ground. Rothbard's "two teeth for a tooth"
 and punishment beyond the act's degree fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
 struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
 only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never
@@ -223,7 +223,7 @@ compensation and still refutes punishment in goods. On a body that reading is R7
 nothing. Whoever holds compensation owed gives up R7, and the choice left is the dispute between
 restitution and retribution. Whose force an aggressor can't object to is settled while it acts: anyone's,
 since otherwise an aggression on a robot that can't answer can't be stopped. After the act, whether a
-lasting exemption is against anyone (so strangers may punish) or the victim only (Rothbard) is a
+lasting exemption is against anyone (so strangers may use force after the act, up to its degree) or the victim only (Rothbard) is a
 convention (`ae justify strangers`). Dominiak, Wysocki and Wójtowicz (2023) argue for anyone from
 estoppel; the model reaches anyone while the act lasts from enforceability alone, and leaves the scope after
 it open. Their referee's worry, that the first punisher exhausts what the victim could punish or forgive,
@@ -535,7 +535,7 @@ switches.
 - Habermas, J. (1990). *Moral Consciousness and Communicative Action.* MIT Press.
 - Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
 - Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Kluwer.
-- Kinsella, N. S. (1996). "New Rationalist Directions in Libertarian Rights Theory." *Journal of
+- Kinsella, N. S. (1996a). "New Rationalist Directions in Libertarian Rights Theory." *Journal of
   Libertarian Studies* 12(2).
 - Kinsella, N. S. (2003). "A Libertarian Theory of Contract: Title Transfer, Binding Promises, and
   Inalienability." *Journal of Libertarian Studies* 17(2).
