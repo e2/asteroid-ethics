@@ -1152,6 +1152,15 @@ theorem every_no_verdict : ¬ ∃ V : Hist Bool → Nat → Bool → Prop, ∀ q
   obtain ⟨-, -, ht, hf, -⟩ := covered_admits_every
   exact (hV _ _ _ ht).2 false (by decide) (hV _ _ _ hf).1
 
+/-- Where rivalry fails, so does "alone": two robots covering one point have no verdict when each
+dialogue presupposes the good is its alone, and one ("anyone") when each stands on its own copy
+(`copies_force_anyone`). So the exclusive right lapses with the exclusive presupposition. -/
+theorem rivalry_vs_copies (x y : R) (hxy : x ≠ y) :
+    ¬ (∃ v : Verdict R, v = .to x ∧ v = .to y) ∧ (∃ v : Verdict R, usesCopy x v ∧ usesCopy y v) := by
+  refine ⟨?_, ⟨.anyone, Or.inr rfl, Or.inr rfl⟩⟩
+  rintro ⟨v, rfl, e⟩
+  exact hxy (Verdict.to.inj e)
+
 end Characterise
 
 /-! ## R4 from openness (`ae justify openness`)
