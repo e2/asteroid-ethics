@@ -948,6 +948,13 @@ fiduciary's status, what a gift requires, whether fraud voids it), which every r
 is premised, not derived. Strangers have no prior deal: an abandoned good and an unchosen gift stay where
 they are.
 
+**In the engine.** Per-reading classification doesn't fit the engine, where the revealed set is one record
+every member must prove, so the duration question is checked by composition. With one D and `--punish on`,
+a victim punishes in 39.50% of the scenarios (2F, h=3; 23.08% for 3F at h=2). Where the victim reads R7′ and
+another unit R7, each of those is a contested act, and `own_feud` says what follows while both act. On
+common ground the kernel is the world without punishment, which fails in none; the world with it fails in
+none either, so survival alone doesn't see the dispute.
+
 So disagreement on a convention is no reason to give up the kernel's burden of proof; it is a reason to
 extend it. The rule "force only on what every member can prove" already settles disputes of fact; read for
 classification, it settles disputes of convention the same way, at the price of leaving the status quo

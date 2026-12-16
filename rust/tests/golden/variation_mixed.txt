@@ -22,6 +22,12 @@ robots, every mix of readings, h=4; each robot acts or not in each round, every 
     a dropped good one worked on (C7)
     a gift its receiver didn't choose (C9)
 
+in the engine, for the duration question (one D; a victim reading R7′ may punish, under --punish on):
+  2F, h=3: a victim punishes in 39.50% of scenarios; failing with punishment 0.00%, on common ground (none) 0.00%
+  3F, h=2: a victim punishes in 23.08% of scenarios; failing with punishment 0.00%, on common ground (none) 0.00%
+with a robot reading R7 beside it, each of those punishments starts a feud that lasts while both act (Lean
+`own_feud`); on common ground the kernel is the world without punishment, and fails in none
+
 feud: scenarios with force between functional robots that some reading counts as an aggression;
 unjust: with an act some reading present counts as a functional robot's aggression; all: rounds of feud
 when every robot acts in every round; stands: with every robot acting, a wrong stands under the wider

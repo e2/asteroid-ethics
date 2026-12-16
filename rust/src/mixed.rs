@@ -168,6 +168,25 @@ pub fn tally(q: &Question, policy: Policy, h: usize, uniform: bool) -> Tally {
     }
 }
 
+/// The engine's side of the duration question, for `nf` functional units and one D at horizon `h`: the share
+/// of scenarios in which a victim punishes under `--punish on` (the contested act, taken by a victim reading
+/// R7′), and the share failing in that world and in the world without punishment (common ground, since R7
+/// forbids it). With a unit reading R7 beside the punisher, each punishment starts a feud (`own_feud`).
+pub fn engine_duration(nf: u8, h: usize) -> (f64, f64, f64) {
+    use crate::ctx::Ctx;
+    use crate::params::Params;
+    let on = Ctx::new(Params { nf, punish: true, ..Params::default() });
+    let ends = crate::search::end_states(&on, h);
+    let tot: u128 = ends.values().sum();
+    let punished: u128 = ends.iter().filter(|(s, _)| s.flags & crate::state::flag::PUNISHED != 0).map(|(_, c)| *c).sum();
+    let failing = |p: Params| {
+        let (res, _) = crate::search::run(&Ctx::new(p), h);
+        let all: u128 = res.values().sum();
+        100.0 * res.iter().filter(|(o, _)| !o.is_success()).map(|(_, c)| *c).sum::<u128>() as f64 / all as f64
+    };
+    (100.0 * punished as f64 / tot as f64, failing(Params { nf, punish: true, ..Params::default() }), failing(Params { nf, ..Params::default() }))
+}
+
 /// `ae variation mixed`. The questions fall into three kinds, which the model can't tell apart within a
 /// kind: the wider reading permits more against the rogue; it permits force against another robot (an
 /// author, a partner, a hazard's holder); it says a good is another's.
@@ -200,6 +219,13 @@ pub fn mixed(h: usize) -> String {
             out += &format!("    {} ({}){agreed}\n", q.name, q.conv);
         }
     }
+    out += "\nin the engine, for the duration question (one D; a victim reading R7′ may punish, under --punish on):\n";
+    for (nf, eh) in [(2u8, 3usize), (3, 2)] {
+        let (p, on, off) = engine_duration(nf, eh);
+        out += &format!("  {nf}F, h={eh}: a victim punishes in {p:.2}% of scenarios; failing with punishment {on:.2}%, on common ground (none) {off:.2}%\n");
+    }
+    out += "with a robot reading R7 beside it, each of those punishments starts a feud that lasts while both act (Lean\n";
+    out += "`own_feud`); on common ground the kernel is the world without punishment, and fails in none\n";
     out += "\nfeud: scenarios with force between functional robots that some reading counts as an aggression;\n";
     out += "unjust: with an act some reading present counts as a functional robot's aggression; all: rounds of feud\n";
     out += "when every robot acts in every round; stands: with every robot acting, a wrong stands under the wider\n";
