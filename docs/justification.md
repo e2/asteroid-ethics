@@ -1181,8 +1181,8 @@ an act needs, fiduciary far goods (F8 with R10), and the force clocks, which tur
 how long an exemption lasts. That narrows the "why argue at all?" gap: any agent that acts uses means, as any arguer does.
 It doesn't close it. Gewirth still needs the step from "I need my freedom" to "I must claim a right to it",
 and the model has the same step in the test itself: a proposer must be guaranteed what proposing
-presupposes. That shared step is where both arguments meet the is–ought objection (§9 of paper.md;
-premises.md R1, kind E).
+presupposes. That shared step is where both arguments meet the is–ought objection: it is the bridge, that a justified
+rule passes the test (§9 below; paper.md §9), which stays a premise.
 
 **Where they part: positive rights.** The formalised core gives only a negative claim right: others must
 not interfere with one's freedom and well-being. So far the two arguments agree. For Gewirth, well-being includes basic goods, and the PGC requires

@@ -383,12 +383,12 @@ holder keeps a good until it lets go (§3.7, ledger #33); with losing hold, poss
 exactly R5. Kheir bridges it through arbitration, which he argues presupposes that future use can be
 controlled. That premise does the work openness does here, for argument in general.
 
-Three recent defences each keep one normative step, and in each it is the model's bridge. Dominiak (2023)
+Three recent defences each keep one normative step, each at a different premise of the model. Dominiak (2023)
 puts the contradiction in Hohfeld's terms: the act of arguing presupposes the proponent's duty not to
 interfere, the denial's content its liberty to interfere. The duty follows only if the "ought" is moral,
-which he takes from its grounds; and his step from the proponent's duty to every duty-bearer is R1's
+which he takes from its grounds: that is the model's bridge (§9); and his step from the proponent's duty to every duty-bearer is R1's
 counterfactual clause. Theodoro (2026) rests on a duty to argue given the end of justifying, and his step
-from the body to external goods is uniformity (ledger #4). Kinsella's own defence of estoppel against the
+from the body to external goods is uniformity (ledger #4), a premise the model names separately. Kinsella's own defence of estoppel against the
 time objection (1997), that responsibility for an act stays imputed, is the lasting exemption argued for;
 imputing an act and exempting its author are different things.
 
@@ -417,8 +417,9 @@ break its assumption of one holder at a time (F4), which is a limit, not a refut
 - **Readings.** Enforceability, the exemption, prevention, duress, the letting-go readings, fresh start and
   openness are readings of the presupposition, stated as premises (premises.md); the model shows what
   follows from each, not which is the concept of arguing.
-- **The bridge.** Answerability and its persistence are derived, given the test as formalised (§3.6–3.7, ledger #32–33). What they rest on
-  isn't: the self-application test, fresh start and openness. Openness fixes the proposer's horizon at
+- **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as formalised (§3.6–3.7, ledger #32–33). What they rest on
+  isn't: the self-application test, fresh start and openness. (The bridge, that a justified rule passes the
+  test, is a separate premise: §9 and justification.md §9.) Openness fixes the proposer's horizon at
   "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
   shares with discourse ethics (Apel, Habermas).
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in; the
