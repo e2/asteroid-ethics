@@ -91,6 +91,11 @@ estoppel: does an aggressor's exemption outlast its act? 3 rounds, two autonomou
     two teeth for a tooth (Rothbard): one degree more, at any later time   refuted after [-r]: it permits a strike against B, which can object to more than restraint
     punishment: a strike at any later time after any aggression            refuted after [-r]: it permits a strike against B, which can object to more than restraint
     outlaw: after a strike, a strike at any later time; else defence       passes the test and is enforceable
+  an act read as a claim that binds its author later (Kinsella's premise, literature KE2), its exemption
+  being the strongest claim of its own still in force:
+    lapsing as a dialogue does, when it lets go of what it used (R4)   the exemption while it acts (R7) at every history: yes
+    never lapsing                                                      the exemption lasting (R7′) at every history: yes
+  so the premise selects R7′ only if an act's claim, unlike a dialogue, outlives the use it made.
   while it acts, proportionate defence alone (Lean: now_unique, estoppel_fails_now); with a lasting
   exemption estoppel is consistent too, and not selected (lasting_not_unique); punishment beyond the
   act's degree is refuted under both (punishment_fails_lasting). Estoppel needs the lasting reading of R7.

@@ -305,6 +305,33 @@ pub fn estoppel(rounds: usize) -> String {
             writeln!(out, "    {:<70} {verdict}", r.name).unwrap();
         }
     }
+    // an act read as a standing claim (literature KE2): robot x's act of degree d in round i claims that force
+    // of degree d against bodies is permitted, and binds x's later dialogues while the claim is in force
+    out += "  an act read as a claim that binds its author later (Kinsella's premise, literature KE2), its exemption\n";
+    out += "  being the strongest claim of its own still in force:\n";
+    for (cname, lapses, other) in [("lapsing as a dialogue does, when it lets go of what it used (R4)", true, false), ("never lapsing", false, true)] {
+        let mut same = true;
+        for h in &hs {
+            let t = trace_retaliation(RETALIATIONS[0].g, h);
+            let mut worst = [0u8; 2];
+            for (j, (k, _)) in t.iter().enumerate() {
+                for x in 0..2 {
+                    worst[x] = worst[x].max(k[x]);
+                    // claims of degree d made at round i, in force at j if never lapsing, or if x used at least
+                    // degree d in every round from i to j (it hasn't let go of what the act used)
+                    let e = (0..=j)
+                        .flat_map(|i| (1..=t[i].0[x]).map(move |d| (i, d)))
+                        .filter(|&(i, d)| !lapses || (i..=j).all(|m| t[m].0[x] >= d))
+                        .map(|(_, d)| d)
+                        .max()
+                        .unwrap_or(0);
+                    same &= e == if other { worst[x] } else { k[x] };
+                }
+            }
+        }
+        writeln!(out, "    {cname:<66} the exemption {} at every history: {}", if other { "lasting (R7′)" } else { "while it acts (R7)" }, if same { "yes" } else { "no" }).unwrap();
+    }
+    out += "  so the premise selects R7′ only if an act's claim, unlike a dialogue, outlives the use it made.\n";
     out += "  while it acts, proportionate defence alone (Lean: now_unique, estoppel_fails_now); with a lasting\n";
     out += "  exemption estoppel is consistent too, and not selected (lasting_not_unique); punishment beyond the\n";
     out += "  act's degree is refuted under both (punishment_fails_lasting). Estoppel needs the lasting reading of R7.\n";

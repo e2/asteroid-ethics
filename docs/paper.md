@@ -201,7 +201,9 @@ exemption (1992, 1996b) don't select it either: a change of mind admits the act 
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
 exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
 that an act states its author's view and binds it later, a ground for R7′ stated for acts; the model encodes
-R7′ as a reading (`PassesLasting`) but not this ground. Rothbard's "two teeth for a tooth"
+R7′ as a reading (`PassesLasting`). Encoded too, the ground decides nothing alone: an act's claim that lapses
+as a dialogue does under openness, when its author lets go of what it used, gives exactly the exemption
+while it acts, and only a claim that never lapses gives the lasting one (`ae justify force`). Rothbard's "two teeth for a tooth"
 and punishment beyond the act's degree fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
 struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
 only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never

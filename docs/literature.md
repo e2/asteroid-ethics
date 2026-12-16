@@ -147,8 +147,10 @@ What it adds: Kinsella's three arguments for the lasting exemption, the change o
 force licensed after it (KE4), a sanction can be defence and restitution (KE5), and the exemption ends with
 the act, not with a moment (KE6). None of them refutes R7, so #24 stands as a reading. The one premise that
 would select R7′ is KE2, that an act states its author's view and the view binds the author later, as an
-earlier dialogue binds whoever argues afterwards (KE7). The model doesn't take it (AV8); a reader who does
-gets estoppel, and needs it for punishment after the act, including the removal of a killer once a slower
+earlier dialogue binds whoever argues afterwards (KE7). The model doesn't take it (AV8), and encoded, it
+doesn't decide alone (`ae justify force`): an act's claim lapsing as a dialogue does, when its author lets go
+of what it used (R4), gives exactly R7 at every history; only a claim that never lapses gives R7′. A reader
+who takes the premise with claims that never lapse gets estoppel, and needs it for punishment after the act, including the removal of a killer once a slower
 proof completes (KP14, kernel.md §5.3).
 
 ## Slenzok (2022)

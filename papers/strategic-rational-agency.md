@@ -342,7 +342,8 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   changed mind admits the act was wrong, not that force after it is permitted; a norm's sanction can be
   defence and restitution; and the exemption ends with the act, not at a moment (AE-M literature KE4–KE6).
   What would select it is the premise that an act states its author's view and binds the author later,
-  which is the lasting exemption stated for acts. Dominiak, Wysocki and Wójtowicz (2023) argue from estoppel that anyone may; the
+  and only if that claim, unlike an argument, never lapses: lapsing when its author lets go of what the
+  act used, it gives the exemption while it acts (AE-M `ae justify force`). Dominiak, Wysocki and Wójtowicz (2023) argue from estoppel that anyone may; the
   model agrees while the act lasts, on other grounds, and leaves the scope after it open. The necessity claimed here covers excluding unprovoked force and bounding the
   response, not these.
 * **The cost of stalemate.** Which acts of deterrence are aggressions is settled (section 2). Its cost
