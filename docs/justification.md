@@ -624,22 +624,27 @@ defence). A standing licence fails it (`estoppel_fails_sum`). Estoppel used once
 deferred: the same permission, taken later instead of now. So under this reading the duration question is
 settled for R7, and what remains of R7′ is when the response is taken, a convention.
 
-**Until settlement (R7‴, #52).** A fourth duration ends the exemption when the aggressor settles: its
-victims are made whole, or they pardon it. The readings nest, R7 within R7‴ within R7′ (Lean
+**Until settlement (R7‴, #52).** Another duration ends the exemption when the aggressor settles: its
+victims are made whole, or they pardon it. While the aggressor acts the exemption is its act's degree, as
+under R7. After the act, until it settles, it covers restraint only. That cap is part of the reading:
+holding an aggressor stops its next act, and more than restraint neither stops nor restores anything. On
+bodies R7″ is R7, so the durations there are three: R7, R7‴ and R7′. The readings nest, R7 within R7‴ within R7′ (Lean
 `settled_nest`), and `ae justify force` checks every history of three rounds with every settlement:
 
 | answer after an aggression | R7 | R7‴ | R7′ |
 |---|---|---|---|
 | defence | passes | passes | passes |
 | incapacitation: defence now, restraint until it settles | refuted at `[-r --]` | passes | passes |
-| late force until it settles | refuted | passes | passes |
+| late force until it settles (up to the unsettled act's degree) | refuted | refuted at `[-S --]` | passes |
 | late force for good (estoppel) | refuted | refuted at `[-r -~-]` | passes |
 | excess force | refuted | refuted | refuted |
 
-So R7‴ permits incapacitation without permitting anything for its own sake: once the victims are whole,
-nothing is held against the aggressor. It doesn't select incapacitation (`settled_not_unique`), and it is
-itself a reading, not derived: the test passes R7, R7‴ and R7′ alike. What can select it is a premise on how an
-a priori model resolves that ambiguity (R15, the aggressor's risk).
+So R7‴ permits holding an aggressor and nothing beyond it: no later strike, and once the victims are
+whole, nothing at all. Without the cap at restraint, late force up to the unsettled degree would pass as
+well. It doesn't select incapacitation (`settled_not_unique`), and it is
+itself a reading, not derived: the test passes R7, R7‴ and R7′ alike. A premise on how an a priori model resolves
+that ambiguity can choose R7‴ over R7 (R15, the aggressor's risk); even then nothing selects
+incapacitation over defence within it.
 
 Three consequences hold without further premises:
 - only an aggressor's own unsettled act is ever held against it, so a robot that never aggressed meets
@@ -653,7 +658,8 @@ Three consequences hold without further premises:
 
 **The aggressor that can't pay.** An aggressor whose goods can't make its victims whole stays
 unsettled under R7‴, and may be held until they pardon it. Its body is never an asset: it can't be let
-go (R5, #8), so it can't be sold or made to work for its victims, which would be late force for good. Its
+go (R5, #8), so it can't be sold, and it can't be made to work for its victims: that uses its body beyond
+restraint, which R7‴ doesn't permit, and for good, which only R7′ would. Its
 goods go to its victims. Which victim first is not a matter of whose claim is older: liability is an
 exemption (the aggressor can't object to the use of its goods), not a requirement held by a victim. So
 between two victims the first to take a good holds it and argues from it (R1), and a later victim taking it

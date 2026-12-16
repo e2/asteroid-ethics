@@ -2721,9 +2721,10 @@ theorem excess_fails_lasting : ¬ PassesLasting (fun ks => if ks.any (· > 0) th
 
 /-! ### Until settlement (R7‴)
 
-A third duration: the exemption lasts until the aggressor settles (its victims made whole, or they pardon).
-A ledger lists, newest first, each round's aggression degree and whether the robot settled before that
-round; a settlement ends the exemption of every earlier aggression. -/
+Another duration: the exemption lasts until the aggressor settles (its victims made whole, or they pardon),
+and after the act it covers restraint (degree 1) only: holding an aggressor stops its next act, and more than
+restraint neither stops nor restores. A ledger lists, newest first, each round's aggression degree and whether
+the robot settled before that round; a settlement ends the exemption of every earlier aggression. -/
 
 /-- The worst aggression since the robot last settled, the settling round's own act included. -/
 def unsettled : List (Nat × Bool) → Nat
@@ -2734,57 +2735,72 @@ def unsettled : List (Nat × Bool) → Nat
 def nowS : List (Nat × Bool) → Nat := fun l => defence (l.map Prod.fst)
 def everS : List (Nat × Bool) → Nat := fun l => estoppel (l.map Prod.fst)
 
-def PassesSettled (g : List (Nat × Bool) → Nat) : Prop := ∀ l, g l ≤ unsettled l
+/-- The exemption until settlement: the act's degree now, and restraint while any aggression is unsettled. -/
+def untilS : List (Nat × Bool) → Nat := fun l => max (nowS l) (min 1 (unsettled l))
+
+def PassesSettled (g : List (Nat × Bool) → Nat) : Prop := ∀ l, g l ≤ untilS l
 def EnforcesS (g : List (Nat × Bool) → Nat) : Prop := ∀ l, nowS l ≤ g l
 
-/-- The readings nest: the act now, then the unsettled acts, then every act. -/
-theorem settled_nest : ∀ l, nowS l ≤ unsettled l ∧ unsettled l ≤ everS l
-  | [] => by simp [nowS, everS, unsettled, defence, estoppel]
+theorem unsettled_le_ever : ∀ l, unsettled l ≤ everS l
+  | [] => by simp [everS, unsettled, estoppel]
   | (k, true) :: l => by
-    simp only [nowS, everS, unsettled, defence, estoppel, List.map, List.foldr]
-    exact ⟨Nat.le_refl _, Nat.le_max_left _ _⟩
+    simp only [everS, unsettled, estoppel, List.map, List.foldr]; exact Nat.le_max_left _ _
   | (k, false) :: l => by
-    have ih := (settled_nest l).2
-    simp only [nowS, everS, unsettled, defence, estoppel, List.map, List.foldr] at ih ⊢
-    exact ⟨Nat.le_max_left _ _, Nat.max_le.mpr ⟨Nat.le_max_left _ _, Nat.le_trans ih (Nat.le_max_right _ _)⟩⟩
+    have ih := unsettled_le_ever l
+    simp only [everS, unsettled, estoppel, List.map, List.foldr] at ih ⊢
+    exact Nat.max_le.mpr ⟨Nat.le_max_left _ _, Nat.le_trans ih (Nat.le_max_right _ _)⟩
 
-/-- Incapacitation: defence now, and restraint (degree 1) until the robot settles. -/
-def incap : List (Nat × Bool) → Nat := fun l => max (nowS l) (min 1 (unsettled l))
+theorem now_le_ever (l : List (Nat × Bool)) : nowS l ≤ everS l := defence_le_estoppel _
 
-/-- Incapacitation passes until settlement and is enforceable. -/
+/-- The readings nest: the act now, then the exemption until settlement, then every act. -/
+theorem settled_nest (l : List (Nat × Bool)) : nowS l ≤ untilS l ∧ untilS l ≤ everS l :=
+  ⟨Nat.le_max_left _ _, Nat.max_le.mpr ⟨now_le_ever l, Nat.le_trans (Nat.min_le_right _ _) (unsettled_le_ever l)⟩⟩
+
+/-- Incapacitation: defence now, and restraint until the robot settles. It is the exemption itself. -/
+def incap : List (Nat × Bool) → Nat := untilS
+
 theorem incap_settled : PassesSettled incap ∧ EnforcesS incap :=
-  ⟨fun l => Nat.max_le.mpr ⟨(settled_nest l).1, Nat.min_le_right _ _⟩, fun _ => Nat.le_max_left _ _⟩
+  ⟨fun _ => Nat.le_refl _, fun l => (settled_nest l).1⟩
 
 /-- It fails while the robot acts: one that restrained and then stopped, unsettled, is still held. -/
 theorem incap_fails_now : ¬ ∀ l, incap l ≤ nowS l := by
-  intro h; have := h [(0, false), (1, false)]; simp [incap, nowS, unsettled, defence] at this
+  intro h; have := h [(0, false), (1, false)]; simp [incap, untilS, nowS, unsettled, defence] at this
+
+/-- Late force up to the unsettled degree fails: after a strike, a strike later is more than restraint. -/
+theorem late_fails_settled : ¬ PassesSettled unsettled := by
+  intro h; have := h [(0, false), (2, false)]; simp [untilS, nowS, unsettled, defence] at this
 
 /-- Late force for good fails once the robot settles. -/
 theorem estoppel_fails_settled : ¬ PassesSettled everS := by
-  intro h; have := h [(0, true), (1, false)]; simp [everS, unsettled, estoppel] at this
+  intro h; have := h [(0, true), (1, false)]; simp [everS, untilS, nowS, unsettled, estoppel, defence] at this
 
 /-- Excess force fails until settlement too. -/
 theorem excess_fails_settled : ¬ PassesSettled (fun l => if l.any (·.1 > 0) then 2 else 0) := by
-  intro h; have := h [(1, false)]; simp [unsettled] at this
+  intro h; have := h [(1, false)]; simp [untilS, nowS, unsettled, defence] at this
 
-/-- Until settlement nothing is selected: defence, incapacitation and late force up to the unsettled degree all
-pass and are enforceable, and they differ. -/
+/-- Until settlement nothing is selected: defence and incapacitation both pass and are enforceable, and they
+differ. -/
 theorem settled_not_unique :
-    (PassesSettled nowS ∧ EnforcesS nowS) ∧ (PassesSettled incap ∧ EnforcesS incap) ∧
-    (PassesSettled unsettled ∧ EnforcesS unsettled) ∧ nowS ≠ incap ∧ incap ≠ unsettled := by
-  refine ⟨⟨fun l => (settled_nest l).1, fun _ => Nat.le_refl _⟩, incap_settled,
-    ⟨fun _ => Nat.le_refl _, fun l => (settled_nest l).1⟩, ?_, ?_⟩
-  · intro h; have := congrFun h [(0, false), (1, false)]; simp [incap, nowS, unsettled, defence] at this
-  · intro h; have := congrFun h [(0, false), (2, false)]; simp [incap, nowS, unsettled, defence] at this
+    (PassesSettled nowS ∧ EnforcesS nowS) ∧ (PassesSettled incap ∧ EnforcesS incap) ∧ nowS ≠ incap := by
+  refine ⟨⟨fun l => (settled_nest l).1, fun _ => Nat.le_refl _⟩, incap_settled, ?_⟩
+  intro h; have := congrFun h [(0, false), (1, false)]; simp [incap, untilS, nowS, unsettled, defence] at this
 
-/-- A robot that never aggressed meets no force under any of them: what is held against a robot is only ever
-its own unsettled act. -/
-theorem settled_spares_innocent : ∀ l : List (Nat × Bool), (∀ p ∈ l, p.1 = 0) → unsettled l = 0
+/-- A robot that never aggressed meets no force under it: what is held against a robot is only ever its own
+unsettled act. -/
+theorem unsettled_innocent : ∀ l : List (Nat × Bool), (∀ p ∈ l, p.1 = 0) → unsettled l = 0
   | [] => fun _ => rfl
   | (k, b) :: l => fun h => by
     have hk : k = 0 := h (k, b) (List.mem_cons_self ..)
-    have ih := settled_spares_innocent l (fun p hp => h p (List.mem_cons_of_mem _ hp))
+    have ih := unsettled_innocent l (fun p hp => h p (List.mem_cons_of_mem _ hp))
     cases b <;> simp [unsettled, hk, ih]
+
+theorem settled_spares_innocent (l : List (Nat × Bool)) (h : ∀ p ∈ l, p.1 = 0) : untilS l = 0 := by
+  have hu := unsettled_innocent l h
+  have hn : nowS l = 0 := by
+    cases l with
+    | nil => rfl
+    | cons p l => simp [nowS, defence, h p (List.mem_cons_self ..)]
+  simp [untilS, hu, hn]
 
 /-! ### A failed accusation (premises.md #48; Hoppe 2016, literature HO8)
 

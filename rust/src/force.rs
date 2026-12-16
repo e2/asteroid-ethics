@@ -396,6 +396,15 @@ fn trace_settled(g: fn(&Ledger) -> u8, h: &[SRound]) -> Vec<([Vec<(u8, bool)>; 2
     let (mut permitted, mut led): ([u8; 2], [Vec<(u8, bool)>; 2]) = ([0, 0], [vec![], vec![]]);
     let mut out = vec![];
     for (act, settles) in h {
+        // a robot that settles does so before it acts: the force permitted against it this round already
+        // reflects the settlement
+        for x in 0..2 {
+            if settles[x] {
+                let mut l = led[x].clone();
+                l.push((0, true));
+                permitted[x] = g(&l);
+            }
+        }
         for x in 0..2 {
             let k = if act[x] > permitted[1 - x] { act[x] } else { 0 };
             led[x].push((k, settles[x]));
@@ -406,17 +415,25 @@ fn trace_settled(g: fn(&Ledger) -> u8, h: &[SRound]) -> Vec<([Vec<(u8, bool)>; 2
     out
 }
 
-/// `ae justify force`, settlement: a fourth duration of the exemption, until the aggressor settles (R7‴).
-/// The exemption lasts while the aggressor's victims are not made whole and haven't pardoned it.
+/// The exemption until settlement (R7‴): the act's degree while it acts, and after it, until the robot
+/// settles, restraint (degree 1) at most. Holding an aggressor stops its next act; more than restraint
+/// neither stops nor restores anything.
+fn until_settled(l: &Ledger) -> u8 {
+    l[l.len() - 1].0.max(unsettled(l).min(1))
+}
+
+/// `ae justify force`, settlement: another duration of the exemption, until the aggressor settles (R7‴).
+/// The exemption lasts while the aggressor's victims are not made whole and haven't pardoned it, and after
+/// the act covers restraint only.
 pub fn settlement(rounds: usize) -> String {
     let hs = settled_histories(rounds);
-    let mut out = format!("settlement: an exemption that lasts until the aggressor settles (R7‴), {rounds} rounds, two autonomous\n");
-    out += "robots; before each round each may settle (~: its victims made whole, or they pardon), which ends its\n";
-    out += "earlier aggressions' exemption\n";
+    let mut out = format!("settlement: an exemption that lasts until the aggressor settles (R7‴): its act's degree while it acts,\n");
+    out += &format!("then restraint at most until it settles. {rounds} rounds, two autonomous robots; before each round each may\n");
+    out += "settle (~: its victims made whole, or they pardon), which ends its earlier aggressions' exemption\n";
     // the exemption of a robot, from its ledger, under each duration
     let durations: [(&str, fn(&Ledger) -> u8); 3] = [
         ("while it acts (R7)", |l| l[l.len() - 1].0),
-        ("until it settles (R7‴)", unsettled),
+        ("until it settles (R7‴)", until_settled),
         ("lasting (R7′)", |l| l.iter().map(|&(k, _)| k).max().unwrap_or(0)),
     ];
     writeln!(out, "  {:<70} {:<10} {:<10} R7′", "", "R7", "R7‴").unwrap();
@@ -464,15 +481,15 @@ pub fn settlement(rounds: usize) -> String {
     // mistaken custody: restraint of a robot that did nothing is itself an aggression
     let t = trace_settled(incap, &[([1, 0], [false, false]), ([0, 0], [false, false])]);
     writeln!(out, "  mistaken custody [r- --]: A restrained B, which had done nothing; A is the aggressor ({}), and B may restrain it\n  until it settles ({} permitted against A after the next round)", DEGREES[t[0].0[0][0].0 as usize], DEGREES[t[1].1[0] as usize]).unwrap();
-    out += "  Until settlement, defence and incapacitation both pass and are enforceable, and so does late force up to\n";
-    out += "  the unsettled degree: the reading doesn't select among them. Late force for good is refuted once the\n";
-    out += "  aggressor settles, and excess force under every duration. The readings nest (R7 within R7‴ within R7′,\n";
-    out += "  Lean `settled_nest`), so every answer that passes under R7 passes under R7‴, and every answer that passes\n";
-    out += "  under R7‴ passes under R7′. Custody of a robot that did nothing is itself an aggression whatever the\n";
-    out += "  custodian believed (AV4), so a mistaken custodian is liable until it settles, under the same rule.\n";
-    out += "  Proportion over time refutes incapacitation that outlasts the act's degree-rounds: under it, custody\n";
-    out += "  can't wait for a settlement that doesn't come, and an aggressor that can't settle can be held only as\n";
-    out += "  long as its act's degree allows.\n";
+    out += "  Until settlement, defence and incapacitation both pass and are enforceable, so the reading doesn't select\n";
+    out += "  between them. After the act it covers restraint only: holding an aggressor stops its next act, and more\n";
+    out += "  than restraint neither stops nor restores anything, so late force up to a strike's degree is refuted\n";
+    out += "  under it, late force for good once the aggressor settles, and excess force under every duration. The\n";
+    out += "  readings nest (R7 within R7‴ within R7′, Lean `settled_nest`), so every answer that passes under R7 passes\n";
+    out += "  under R7‴, and every answer that passes under R7‴ passes under R7′. Custody of a robot that did nothing is\n";
+    out += "  itself an aggression whatever the custodian believed (AV4), so a mistaken custodian is held, under the\n";
+    out += "  same rule, until it settles. Proportion over time refutes incapacitation that outlasts the act's\n";
+    out += "  degree-rounds: under it custody can't wait for a settlement that doesn't come.\n";
     out
 }
 

@@ -218,10 +218,11 @@ and estoppel survives only as defence deferred (`sum_unique`, `estoppel_fails_su
 forced by the test, so it narrows the duration convention without settling it. With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
-A fourth duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
-(R7‴). It lies between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until
-it settles, and nothing is held against it after: incapacitation passes, late force for good is refuted,
-and defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A
+Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
+(R7‴), and after the act covers restraint only, since more neither stops nor restores anything. It lies
+between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until it settles,
+and nothing more: incapacitation passes, a later strike is refuted, and so is late force for good once it
+settles. Defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A
 mistaken custodian is itself an aggressor, whatever it believed, and is held to the same rule. The test passes
 all three durations, so an a priori model must still choose. Common ground, the answer every reading
 permits, wrongs no one where the wider reading only permits more. Where the wider reading says the
