@@ -566,8 +566,9 @@ GB since the last round is streamed). Share of the Ds' strategies that end in ea
 
 Three things follow.
 - **28.01% is strength, not evidence.** With everything observed, every rule of proof fails alike: two Ds
-  that strike both units in the same round leave no one to answer. That is #46 with two aggressors as
-  strong as the defenders together, and no rule of proof can help.
+  that strike both units in the same round leave no one to answer. It is the same kind of failure as a margin of zero in #46, but #46 (`AE.Dominance`)
+  has one aggressor and doesn't state two simultaneous strikes, so the figure rests on this table alone. No
+  rule of proof can help.
 - **Collusion defeats "two testimonies".** With one D, two testimonies never cascade. With two, two false
   testimonies stop an innocent in 0.20% (violence observed) and 0.77% (private) of strategies. Three
   testimonies, or own sight, never cascade. So the number of testimonies a finding needs must exceed the
