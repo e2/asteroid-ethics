@@ -193,7 +193,9 @@ paper cites its own items as §3.n and ledger results as #n.
   time. No result covers them; a tie rule would be a convention.
 - **Adequacy:** whether robot dialogue as modelled is argumentation; the model shows only that results
   don't depend on the details a critic targets.
-- **Which reading of the exemption's duration** (R7 or R7′) is the concept of arguing: the test passes both.
+- **Which reading of the exemption's duration** (R7, R7″, R7‴ or R7′) is the concept of arguing: the test
+  passes each, and R7‴'s cap at restraint is part of that reading (open question 012). R15 chooses among
+  them, its own bound included, and is premised.
 - **The engine's world** (kernel.md W1–W5): its assumptions that force works (W4) and that aggressors
   are few (W5) are one condition, a margin of joint strength over what an aggressor can take before the
   answer comes (#46). The model doesn't show that any society keeps that margin.

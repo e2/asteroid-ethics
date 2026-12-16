@@ -221,8 +221,9 @@ forced by the test, so it narrows the duration convention without settling it. W
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
 Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
-(R7‴), and after the act covers restraint only, since more neither stops nor restores anything. It lies
-between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until it settles,
+(R7‴), and after the act covers restraint only. That cap is part of the reading, not a result: the test
+doesn't select it, and uncapped, late force up to the unsettled degree passes as well (docs/open.md, 012).
+It lies between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until it settles,
 and nothing more: incapacitation passes, a later strike is refuted, and so is late force for good once it
 settles. Defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A
 mistaken custodian is itself an aggressor, whatever it believed, and is held to the same rule. The test passes
@@ -242,7 +243,10 @@ ends with the act (`ae justify compensation`). It doesn't need the lasting exemp
 reading (R7″), under which the exemption lasts for the aggressor's goods up to the damage, permits
 compensation and still refutes a surcharge in goods. On a body that reading is R7, since force restores
 nothing. Whoever holds compensation owed gives up R7, and the choice left is between liability and the
-lasting exemption. Whose force an aggressor can't object to is settled while it acts: anyone's,
+lasting exemption. Reading an unpaid debt as an act that continues doesn't derive either: on a body it
+turns R7 into until-settlement without the cap, and with payment final the goods rule coincides with
+liability by definition, which the runs check in the code, not in the argument (premises.md #54; open
+questions 011 and 012). Whose force an aggressor can't object to is settled while it acts: anyone's,
 since otherwise an aggression on a robot that can't answer can't be stopped. After the act, whether a
 lasting exemption is against anyone (so strangers may use force after the act, up to its degree) or the victim only (Rothbard) is a
 convention (`ae justify strangers`). Dominiak, Wysocki and Wójtowicz (2023) argue for anyone from
