@@ -65,7 +65,26 @@ fn entitled(h: &[Round], n: usize, x: u8) -> usize {
     (0..n).filter(|&u| ae(h, u) == x).count()
 }
 
-const RULES: [Rule; 4] = [
+/// The robot whose release let the current holder take unit u up (a gift, or a ride given up), if the holder
+/// is the other robot: the need the release leaves is one the holder's taking-up completed.
+fn released_to(h: &[Round], u: usize) -> Option<u8> {
+    let (mut r, mut prev, mut releaser, mut from) = (0u8, 0u8, 0u8, 0u8);
+    for x in h {
+        let g = x[u];
+        let next = if g == r || r == 0 || (prev == r && g == 0) { g } else { r };
+        if r != 0 && next == 0 {
+            releaser = r;
+        }
+        if r == 0 && next != 0 {
+            from = if releaser != 0 && releaser != next { releaser } else { 0 };
+        }
+        r = next;
+        prev = g;
+    }
+    (from != 0 && r != 0).then(|| from - 1)
+}
+
+const RULES: [Rule; 5] = [
     Rule { name: "AE: possession, unit by unit", f: |h, n| (0..n).map(|u| ae(h, u)).collect() },
     Rule {
         name: "surplus to the needy: where one robot is entitled to every unit and the other to none, the other gets the last",
@@ -86,6 +105,20 @@ const RULES: [Rule; 4] = [
             for x in [A, B] {
                 if entitled(h, n, x) == 0 {
                     if let Some(u) = (0..n).find(|&u| v[u] == 1 - x) {
+                        v[u] = x;
+                    }
+                }
+            }
+            v
+        },
+    },
+    Rule {
+        name: "stranding: a robot that let go of a unit the other then took up gets it back while it is entitled to none",
+        f: |h, n| {
+            let mut v: Verdicts = (0..n).map(|u| ae(h, u)).collect();
+            for u in 0..n {
+                if let Some(x) = released_to(h, u) {
+                    if entitled(h, n, x) == 0 {
                         v[u] = x;
                     }
                 }
@@ -290,6 +323,7 @@ pub fn report() -> String {
     out += "sustenance can't be guaranteed it against the claim of a needy robot that could begin arguing at the same\n";
     out += "moment. With force only, possession is the only verdict, whether a dialogue stands on all it holds or on the\n";
     out += "one unit it needs: any unit it holds could be the one it needs, so each is protected, the surplus too. Need\n";
-    out += "gives no title, and a robot that never held a unit has no claim to one.\n";
+    out += "gives no title, and a robot that never held a unit has no claim to one. Nor does a robot whose need its own\n";
+    out += "release left, once the other took the unit up (stranding, refuted at [A _ B]): the taker argues from it.\n";
     out
 }

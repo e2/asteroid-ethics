@@ -318,6 +318,12 @@ the holder's contradicts the holder's dialogue, which stands on it. Need gives n
 What protects a robot that never held sustenance is the dialogue it could begin; whether one it can't
 begin for lack of means, not for force, counts is the open part of the lifeboat case.
 
+Stranding (`ae justify necessity`): a robot that let go of its unit, which the other then took up, has no
+claim to it back while it holds none. The rule is refuted under every reading, at `[A _ B]` with one unit:
+B argues from what it took up. So need that a robot's own release left gives no title either. Need that the
+holder's act caused by force is answered by restitution (#17); need after the holder's consensual act (an
+invitation, a ride) has no place in this world, which has no locations (open 010).
+
 **Three parties** (`ae justify parties`, `rust/src/parties.rs`). Robots A, B and C and one good, under
 answerability with reliance. In the goods world (3 rounds) bodies stay their robots' and a round may carry
 a gift (`>`), a ruling by C as arbiter (`=A`, `=B`) or a majority's vote (`vA`, `vB`, `vC`):
