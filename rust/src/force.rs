@@ -427,8 +427,8 @@ pub fn drones(rounds: usize) -> String {
         let (d, n) = (m(Agent::Drone(1)), m(Agent::Never));
         writeln!(out, "  {:<13} drone: {:<10} never: {:<10} knowable: {}", custody.name(), DEGREES[d as usize], DEGREES[n as usize], DEGREES[d.min(n) as usize]).unwrap();
     }
-    out += "  permitting less than the most wrongs no one (no dialogue presupposes striking B), so under custody every B\n";
-    out += "  whose future is open is restrained at most\n";
+    out += "  an argument, not a run of the test: permitting less than the most wrongs no one (no dialogue presupposes\n";
+    out += "  striking B), so under custody every B whose future is open is restrained at most\n";
     out += "\n(2) every autonomous robot was once a drone: possible: operation is permitted, so drones can be made autonomous; guarantee: a strike\n";
     out += "against a drone is an aggression, so it can be stopped\n";
     for custody in CUSTODIES {

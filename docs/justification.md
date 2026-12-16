@@ -664,8 +664,8 @@ a slave's body (§1), extended from arguments stopped to arguments never begun.
 never-arguer depends on whether it argues later, which no robot can know when it acts. The kernel's burden of
 proof settles this. Force needs proof of what permits it (E1, kernel.md §8.1), and while B is a drone nothing
 proves it will never argue, unless it has lost the ability for good (AR2). So a strike against it is never
-proven permitted, and in practice custody covers every drone whose future is open. The same follows without
-the engine (`ae justify drones`, part 1b): the drone and the never-upgraded B share every history before
+proven permitted, and in practice custody covers every drone whose future is open. The same follows by argument,
+without the engine (`ae justify drones`, part 1b, prints the verdicts; the lesser isn't run through the test): the drone and the never-upgraded B share every history before
 round 1, so a rule that depends only on what has happened gives both one verdict, at most the lesser of the
 two, which under custody is restraint. Permitting less than the most wrongs no one, since no dialogue
 presupposes striking B. In the engine (kernel.md §9.10) no functional unit strikes a drone whatever its upgrade round, since force

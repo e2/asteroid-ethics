@@ -3824,7 +3824,7 @@ end AE.Revision
 Robots that read one question differently share the facts and classify them differently. `a k x` says
 whether reading `k` counts unit `x` as an aggressor not yet answered. Each reading applies the kernel's rule
 to the same acts: force against an unanswered aggressor answers it, and force against anyone else makes
-its user an aggressor. These theorems hold for any number of robots and readings, any targets, and every
+its user an aggressor. These theorems hold for any number of robots and two readings, any targets, and every
 round.
 -/
 namespace AE.Mixed

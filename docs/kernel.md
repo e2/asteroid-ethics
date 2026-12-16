@@ -945,8 +945,8 @@ different owners: credit, promises, consent, fiduciary status, fraud, labour and
 rounds of feud when every robot acts in every round.)
 
 **Acting on their own readings, robots that differ feud**, as Friedman predicts. Each side's answer is the
-other's aggression, so with everyone acting the force between functional robots lasts to the horizon
-(proved for any number of robots and rounds: Lean `AE.Mixed`, `own_feud`); no
+other's aggression, so with everyone acting the force between functional robots lasts from the first contested answer to the
+horizon (proved for any number of robots and rounds: Lean `AE.Mixed`, `own_feud`); no
 rule of proof ends it, since the two sides agree on every fact. **On common ground nothing is unjust under any
 reading**, in every scenario (Lean `common_never_grows`: no reading ever counts a new aggressor): no robot is made an aggressor, and the rogue's aggression is itself common
 ground, since defence while it acts passes every reading. What common ground costs depends on the kind.

@@ -14,8 +14,8 @@ to then, so a rule that depends only on what has happened gives both one verdict
   begun         drone: a strike   never: a strike   knowable: a strike
   future        drone: nothing    never: a strike   knowable: nothing
   custodial     drone: restraint  never: a strike   knowable: restraint
-  permitting less than the most wrongs no one (no dialogue presupposes striking B), so under custody every B
-  whose future is open is restrained at most
+  an argument, not a run of the test: permitting less than the most wrongs no one (no dialogue presupposes
+  striking B), so under custody every B whose future is open is restrained at most
 
 (2) every autonomous robot was once a drone: possible: operation is permitted, so drones can be made autonomous; guarantee: a strike
 against a drone is an aggression, so it can be stopped
