@@ -24,7 +24,6 @@ use crate::deviation::{enforce_of, Character};
 use crate::engine::{aftermath, all_choices, drone_options, enforce_options_at, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, to_strikes};
 use crate::outcome::conclusion;
 use crate::params::{Params, Rule, Unit, Units, MAX_D};
-use crate::search::end_states;
 use crate::state::{FOpt, Move, Moves, Slip, State, Strike};
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::fmt::Write;
@@ -244,16 +243,31 @@ pub fn reference() -> FxHashSet<(u16, u32)> {
 pub fn world_signatures(p: Params, h: usize) -> FxHashSet<(u16, u32)> {
     let p = Params { slips: 1, rules: p.rules.without(Rule::J3), ..p };
     let ctx = Ctx::new(p);
-    if h == 0 {
-        return end_states(&ctx, 0).keys().map(|s| signature(&ctx, s)).collect();
-    }
-    // the last round streamed in chunks: its states are never held all at once
-    let before: Vec<(State, u128)> = end_states(&ctx, h - 1).into_iter().collect();
+    // every round is expanded a few states at a time, depth first, so only one small chunk per round is held:
+    // with two Ds a single state has millions of successors. States already expanded at a round before the
+    // last two are skipped (their layers are small); later ones may be expanded twice
     let mut out = FxHashSet::default();
-    for chunk in before.chunks(20_000) {
-        out.extend(crate::search::expand(&ctx, chunk, h - 1).keys().map(|s| signature(&ctx, s)));
-    }
+    let mut seen: Vec<FxHashSet<State>> = vec![FxHashSet::default(); h];
+    let layer: Vec<(State, u128)> = initial_states(&ctx).into_iter().map(|s| (s, 1)).collect();
+    signatures_from(&ctx, &layer, 0, h, &mut out, &mut seen);
     out
+}
+
+fn signatures_from(ctx: &Ctx, layer: &[(State, u128)], rnd: usize, h: usize, out: &mut FxHashSet<(u16, u32)>, seen: &mut Vec<FxHashSet<State>>) {
+    if rnd == h {
+        out.extend(layer.iter().map(|(s, _)| signature(ctx, s)));
+        return;
+    }
+    let layer: Vec<(State, u128)> = if rnd + 2 < h { layer.iter().copied().filter(|(s, _)| seen[rnd].insert(*s)).collect() } else { layer.to_vec() };
+    let size = if ctx.nd > 1 { 16 } else { 1_000 };
+    let progress = rnd == 1 && std::env::var("AE_PROGRESS").is_ok();
+    for (i, chunk) in layer.chunks(size).enumerate() {
+        if progress {
+            eprintln!("round 1: chunk {} of {}, {} signatures so far", i + 1, layer.len().div_ceil(size), out.len());
+        }
+        let next: Vec<(State, u128)> = crate::search::expand(ctx, chunk, rnd).into_iter().map(|(s, _)| (s, 1)).collect();
+        signatures_from(ctx, &next, rnd + 1, h, out, seen);
+    }
 }
 
 fn flag_names(f: u32) -> String {
@@ -468,7 +482,7 @@ mod tests {
         let p = Params::default();
         let h = 3;
         let lax = Ctx::new(Params { slips: 1, rules: p.rules.without(Rule::J3), ..p });
-        let all: FxHashSet<State> = end_states(&lax, h).into_keys().map(|s| State { slips: 0, ..s }).collect();
+        let all: FxHashSet<State> = crate::search::end_states(&lax, h).into_keys().map(|s| State { slips: 0, ..s }).collect();
         for i in 0..300 {
             let s = story(p, h, 7, i);
             assert!(all.contains(&State { slips: 0, ..s.end }), "story {i}");
