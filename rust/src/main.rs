@@ -8,6 +8,7 @@
 //!   ae example [options] H TEXT             one scenario whose conclusion contains TEXT
 //!   ae table   [options] H                  TSV: parameters, outcome, failure atoms, count
 //!   ae variation NAME                       world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, revision, dominance, conventions, mixed, drones, fleets
+//!   ae sample  [options] [--h H --stories N --seed S --replay K]   sampled stories (kernel.md §9.17)
 //!   ae evidence NF ND H                     the rules of proof without a shared record
 //!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|premises]
 //!              [--rounds T --standard S --defence --copyable --gifts
@@ -37,6 +38,7 @@ fn main() {
     let known: &[&str] = match cmd {
         "report" => &["--ablations"],
         "reach" => &["--maxd"],
+        "sample" => &["--h", "--stories", "--seed", "--replay"],
         // `ae sim`'s own options (kept here: sim.rs is open in an editor)
         "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--seed", "--showcase", "--speed", "--tries", "--type", "--vs"],
         _ => &[],
@@ -48,6 +50,7 @@ fn main() {
     match cmd {
         "report" => print!("{}", ae::report::report_from_args(tail)),
         "sim" => print!("{}", ae::sim::sim(p, &rest)),
+        "sample" => print!("{}", ae::sample::cli(p, &rest)),
         "reach" => {
             let maxd = rest.iter().position(|a| a == "--maxd").map(|i| rest[i + 1].parse().unwrap());
             print!("{}", show_reach(&format!("{p:?}"), &reach(&Ctx::new(p), maxd)));

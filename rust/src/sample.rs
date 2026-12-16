@@ -1,0 +1,356 @@
+//! Sampled stories (`ae sample`, `ae variation sampled`, ../docs/kernel.md §9.17): random scenarios in
+//! worlds too large to search, each a cast of characters with at most one act out of character.
+//!
+//! A story draws each round part by part (the drone's fate, enforcement, the functional proposer's act, each
+//! D's answer, proposal and strike, the lot, a mistake) through the same engine stages as `round_moves`, so
+//! a round with millions of combinations costs one draw. Parts are drawn uniformly, so stories are not drawn
+//! uniformly over scenarios: the samples check invariants and find kinds of outcome, they don't estimate
+//! shares.
+//!
+//! A cast gives the community and the Ds a character (deviation.rs): the kernel's default, a strict or
+//! lenient community, a D that only takes. A story has no deviation, or one in one round: a mistake, an
+//! imprudent proposal or pardon (J3 would refuse it), the community acting out of its character, or a D
+//! striking out of its. A tenth of the stories are controls with no character: J3 off in every round, and
+//! one mistake allowed (more would put the exhaustive reference beyond memory).
+//!
+//! What a story can show is sound: a story that breaks an invariant is a scenario of the engine, replayable
+//! from its seed and number (`ae sample ... --replay K`). What no story breaks is only "not found in N".
+//! Invariants: no functional unit is ever revealed as an aggressor (whatever anyone did), and none is killed
+//! by another. Each end gets a signature (its failure atoms and the events that happened); signatures the
+//! exhaustive small worlds never reach are listed: variations the small models don't cover.
+
+use crate::ctx::Ctx;
+use crate::deviation::{enforce_of, Character};
+use crate::engine::{aftermath, all_choices, drone_options, enforce_options_at, f_options, initial_states, lot_orders, pre_slip_with, preempt_choices, settle, slip, slips_of, to_strikes};
+use crate::outcome::conclusion;
+use crate::params::{Params, Rule, Unit, Units, MAX_D};
+use crate::search::end_states;
+use crate::state::{FOpt, Move, Moves, Slip, State, Strike};
+use rustc_hash::{FxHashMap, FxHashSet};
+use std::fmt::Write;
+
+/// xorshift64*: small, deterministic, good enough for drawing parts of a round.
+pub struct Rng(u64);
+
+impl Rng {
+    pub fn new(seed: u64, story: u64) -> Rng {
+        let mut r = Rng(seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ story.wrapping_add(1).wrapping_mul(0xD1B5_4A32_D192_ED03) | 1);
+        for _ in 0..4 {
+            r.next();
+        }
+        r
+    }
+    pub fn next(&mut self) -> u64 {
+        self.0 ^= self.0 >> 12;
+        self.0 ^= self.0 << 25;
+        self.0 ^= self.0 >> 27;
+        self.0.wrapping_mul(0x2545_F491_4F6C_DD1D)
+    }
+    pub fn below(&mut self, n: usize) -> usize {
+        (self.next() % n as u64) as usize
+    }
+    pub fn pick<T: Copy>(&mut self, v: &[T]) -> T {
+        v[self.below(v.len())]
+    }
+}
+
+/// What a story deviates by, if anything.
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Dev {
+    Mistake,
+    Imprudent,
+    Community,
+    DStrike,
+}
+
+/// A cast: the community's character and the Ds' (None: the kernel's default, every option it offers).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Cast {
+    pub community: Option<Character>,
+    pub d: Option<Character>,
+}
+
+/// One sampled story.
+pub struct Story {
+    pub cast: Cast,
+    pub control: bool,
+    /// the deviation applied: its kind, round and deviant (None: the community, or the heir)
+    pub dev: Option<(Dev, usize, Option<Unit>)>,
+    pub rounds: Vec<String>,
+    pub end: State,
+    /// a functional unit revealed as an aggressor in some round
+    pub f_revealed: Units,
+}
+
+/// The signature of an end: its failure atoms and the events that happened (the history flags).
+pub fn signature(ctx: &Ctx, s: &State) -> (u16, u32) {
+    let s = settle(ctx, s);
+    (conclusion(ctx, &s).fails, s.flags)
+}
+
+fn strike_in(ch: Option<Character>, k: Strike) -> bool {
+    ch != Some(Character::Taker) || matches!(k, Strike::None | Strike::Take(_))
+}
+
+/// One round, drawn part by part. `dev`: the deviation to make in this round, if any; returns the new state,
+/// a description, and the deviation made (None if it wasn't possible here).
+fn draw_round(ctx: &Ctx, lax: &Ctx, st: &State, rnd: usize, rng: &mut Rng, cast: Cast, control: bool, dev: Option<Dev>) -> (State, String, Option<(Dev, Option<Unit>)>) {
+    let c = if control { lax } else { ctx };
+    let st = rng.pick(&drone_options(c, st));
+    let mut made: Option<(Dev, Option<Unit>)> = None;
+    // enforcement
+    let mut enf: Vec<State> = match cast.community {
+        Some(ch) if !control => enforce_of(c, &st, rnd, ch, false),
+        _ => enforce_options_at(c, &st, rnd),
+    };
+    if dev == Some(Dev::Community) {
+        if let Some(ch) = cast.community {
+            let out = enforce_of(c, &st, rnd, ch, true);
+            if !out.is_empty() {
+                enf = out;
+                made = Some((Dev::Community, None));
+            }
+        }
+    }
+    if dev == Some(Dev::Imprudent) && rng.below(2) == 0 {
+        let ours = enforce_options_at(ctx, &st, rnd);
+        let extra: Vec<State> = enforce_options_at(lax, &st, rnd).into_iter().filter(|e| !ours.contains(e)).collect();
+        if !extra.is_empty() {
+            enf = extra;
+            made = Some((Dev::Imprudent, None));
+        }
+    }
+    if enf.is_empty() {
+        enf = enforce_options_at(c, &st, rnd);
+    }
+    let st2 = rng.pick(&enf);
+    let strip = c.agents & !st2.alive;
+    // the functional proposer's act
+    let mut fopts: Vec<FOpt> = f_options(c, &st2, rnd);
+    if dev == Some(Dev::Imprudent) && made.is_none() {
+        let extra: Vec<FOpt> = f_options(lax, &st2, rnd).into_iter().filter(|o| !fopts.contains(o)).collect();
+        if !extra.is_empty() {
+            fopts = extra;
+            made = Some((Dev::Imprudent, None));
+        }
+    }
+    let fopt = rng.pick(&fopts);
+    // an imprudent proposal's deviant is its proposer (an imprudent pardon's, the heir: None)
+    if made == Some((Dev::Imprudent, None)) && !f_options(ctx, &st2, rnd).contains(&fopt) {
+        made = Some((Dev::Imprudent, fopt.proposer));
+    }
+    // the Ds' moves
+    let choices = all_choices(c, &st, &st2, fopt.proposer);
+    let deviant_d = if dev == Some(Dev::DStrike) && cast.d.is_some() { Some(rng.below(choices.len().max(1))) } else { None };
+    let mut mv: Moves = [Move::NONE; MAX_D];
+    for (i, (rs, ps, ks)) in choices.iter().enumerate() {
+        let resp = rng.pick(rs).0;
+        let prop = rng.pick(ps).0;
+        let inside: Vec<Strike> = ks.iter().copied().filter(|k| control || strike_in(cast.d, *k)).collect();
+        let outside: Vec<Strike> = ks.iter().copied().filter(|k| !strike_in(cast.d, *k)).collect();
+        let strike = if deviant_d == Some(i) && !outside.is_empty() {
+            made = Some((Dev::DStrike, Some(ctx.d_unit(i))));
+            rng.pick(&outside)
+        } else {
+            rng.pick(&inside)
+        };
+        mv[i] = Move { resp, prop, strike };
+    }
+    let props: Vec<_> = mv[..c.na as usize].iter().map(|m| m.prop).collect();
+    let first = rng.pick(&lot_orders(fopt.act, &props));
+    let k = if c.p.preempt.in_round(rnd) {
+        let n = preempt_choices(c, to_strikes(c, &st2, fopt, mv, first)).len();
+        Some(rng.below(n))
+    } else {
+        None
+    };
+    let mut pre = pre_slip_with(c, &st2, fopt, mv, first, k);
+    // a mistake: in a control, possibly in any round; as a deviation, exactly one
+    let sl = if control {
+        rng.pick(&slips_of(c, &pre.s))
+    } else if dev == Some(Dev::Mistake) {
+        pre.s.slips = 1;
+        let v: Vec<Slip> = slips_of(c, &pre.s).into_iter().filter(|s| *s != Slip::None).collect();
+        pre.s.slips = 0;
+        if v.is_empty() {
+            Slip::None
+        } else {
+            let sl = rng.pick(&v);
+            pre.s.slips = 1;
+            made = Some((Dev::Mistake, Some(match sl {
+                Slip::Take(f, _) | Slip::Breach(f, _) | Slip::Arm(f) => f,
+                Slip::None => unreachable!(),
+            })));
+            sl
+        }
+    } else {
+        Slip::None
+    };
+    let mut s = aftermath(c, slip(c, pre, sl));
+    s.alive &= !strip;
+    if !control {
+        s.slips = 0;
+    }
+    let strikes: Vec<String> = mv[..c.na as usize].iter().map(|m| format!("{:?}", m.strike)).collect();
+    let desc = format!("round {rnd}: proposer {:?} {:?}; Ds strike {}; mistake {sl:?}", fopt.proposer, fopt.act, strikes.join(", "));
+    (s, desc, made)
+}
+
+/// Story number `i` of a sample with `seed`, in world `p` at horizon `h`.
+pub fn story(p: Params, h: usize, seed: u64, i: u64) -> Story {
+    let ctx = Ctx::new(Params { slips: 0, ..p });
+    let lax = Ctx::new(Params { slips: 1, rules: p.rules.without(Rule::J3), ..p });
+    let mut rng = Rng::new(seed, i);
+    let control = rng.below(10) == 0;
+    let community = [None, Some(Character::Strict), Some(Character::Lenient)][rng.below(3)];
+    let d = [None, Some(Character::Taker)][rng.below(2)];
+    let cast = if control { Cast { community: None, d: None } } else { Cast { community, d } };
+    // the deviation: none, or one kind in one round
+    let mut kinds = vec![None, Some(Dev::Mistake), Some(Dev::Imprudent)];
+    if cast.community.is_some() {
+        kinds.push(Some(Dev::Community));
+    }
+    if cast.d.is_some() {
+        kinds.push(Some(Dev::DStrike));
+    }
+    let want = if control { None } else { kinds[rng.below(kinds.len())] };
+    let at = rng.below(h);
+    let mut st = if control { rng.pick(&initial_states(&lax)) } else { rng.pick(&initial_states(&ctx)) };
+    let (mut rounds, mut dev, mut f_revealed) = (vec![], None, 0);
+    for rnd in 0..h {
+        let (s, desc, made) = draw_round(&ctx, &lax, &st, rnd, &mut rng, cast, control, if rnd == at { want } else { None });
+        if let Some((k, u)) = made {
+            dev = Some((k, rnd, u));
+        }
+        f_revealed |= s.revealed & ctx.fs;
+        rounds.push(desc);
+        st = s;
+    }
+    Story { cast, control, dev, rounds, end: st, f_revealed }
+}
+
+/// The signatures of the exhaustive small worlds every story could fall in (none uses `--prepared`): 2F 1D at h=3 and 3F 1D at h=2,
+/// with J3 off and one mistake allowed (a superset of every cast and deviation).
+pub fn reference() -> FxHashSet<(u16, u32)> {
+    let mut out = FxHashSet::default();
+    for (p, h) in [(Params::default(), 3usize), (Params { nf: 3, ..Params::default() }, 2)] {
+        let p = Params { slips: 1, rules: p.rules.without(Rule::J3), ..p };
+        let ctx = Ctx::new(p);
+        for s in end_states(&ctx, h).keys() {
+            out.insert(signature(&ctx, s));
+        }
+    }
+    out
+}
+
+fn flag_names(f: u32) -> String {
+    const NAMES: [&str; 25] = [
+        "took", "D removed", "F killed F", "F infected", "F self-destroyed", "gap", "pardoned", "paid", "resisted", "mistake", "threat", "seized", "stopped", "L killed", "surcharged", "unattended",
+        "restored", "drone destroyed", "commissioned", "transferred", "unpaid", "uncollected", "imposed", "returned", "too strong",
+    ];
+    let v: Vec<&str> = (0..25).filter(|i| f & (1 << i) != 0).map(|i| NAMES[i]).collect();
+    if v.is_empty() { "nothing".to_string() } else { v.join(", ") }
+}
+
+/// A sample of `n` stories in world `p` at horizon `h`: the invariants, and the signatures not in `reference`.
+pub fn sample(label: &str, p: Params, h: usize, n: u64, seed: u64, reference: &FxHashSet<(u16, u32)>) -> String {
+    let ctx = Ctx::new(Params { slips: 0, ..p });
+    let mut out = format!("\n{label}, h={h}: SAMPLED, {n} stories, seed {seed} (not exhaustive; replay: ae sample {} --replay K)\n", args_of(&p, h, n, seed));
+    let (mut controls, mut devs, mut broken) = (0, FxHashMap::<Dev, u64>::default(), vec![]);
+    let mut new: FxHashMap<(u16, u32), (u64, u64)> = FxHashMap::default();
+    for i in 0..n {
+        let s = story(p, h, seed, i);
+        controls += s.control as u64;
+        if let Some((k, _, _)) = s.dev {
+            *devs.entry(k).or_default() += 1;
+        }
+        let killed_f = conclusion(&ctx, &settle(&ctx, &s.end)).fails & (1 << 2) != 0;
+        if s.f_revealed != 0 || killed_f {
+            broken.push((i, if killed_f { "a functional unit killed another" } else { "a functional unit revealed as an aggressor" }));
+        }
+        let sig = signature(&ctx, &s.end);
+        if !reference.contains(&sig) {
+            let e = new.entry(sig).or_insert((0, i));
+            e.0 += 1;
+        }
+    }
+    let kinds: Vec<String> = [(Dev::Mistake, "a mistake"), (Dev::Imprudent, "imprudent"), (Dev::Community, "the community out of character"), (Dev::DStrike, "a D out of character")]
+        .iter()
+        .map(|(k, name)| format!("{name} {}", devs.get(k).copied().unwrap_or(0)))
+        .collect();
+    let nodev = n - controls - devs.values().sum::<u64>();
+    writeln!(out, "  stories: {controls} controls (no character), {nodev} in character, one deviation: {}", kinds.join(", ")).unwrap();
+    if broken.is_empty() {
+        out += "  invariants: no functional unit revealed as an aggressor, none killed by another: not broken in any story\n";
+    } else {
+        for (i, what) in broken.iter().take(5) {
+            writeln!(out, "  BROKEN in story {i}: {what}").unwrap();
+        }
+    }
+    let mut v: Vec<((u16, u32), (u64, u64))> = new.into_iter().collect();
+    v.sort_by_key(|(sig, (c, _))| (std::cmp::Reverse(*c), *sig));
+    writeln!(out, "  signatures the small exhaustive worlds never reach: {}", v.len()).unwrap();
+    for ((fails, flags), (c, i)) in v.iter().take(6) {
+        let atoms: Vec<&str> = (0..9).filter(|a| fails & (1 << a) != 0).map(|a| crate::outcome::FAIL_TEXT[a]).collect();
+        writeln!(out, "    {c:>5} stories, e.g. {i}: {}; events: {}", if atoms.is_empty() { "success".to_string() } else { atoms.join("; ") }, flag_names(*flags)).unwrap();
+    }
+    out
+}
+
+fn args_of(p: &Params, h: usize, n: u64, seed: u64) -> String {
+    format!("--nf {} --nd {} --classes {} --h {h} --stories {n} --seed {seed}", p.nf, p.nd, p.classes)
+}
+
+/// `ae variation sampled`
+pub fn report() -> String {
+    let refs = reference();
+    let mut out = String::from("sampled stories: casts of characters with at most one act out of character, in worlds too large to\n");
+    out += "search. Each round is drawn part by part; a broken invariant is a real, replayable scenario, and none\n";
+    out += "found proves nothing\n";
+    writeln!(out, "reference: {} signatures in the exhaustive small worlds (2F 1D h=3, 3F 1D h=2; J3 off, one mistake\nallowed)", refs.len()).unwrap();
+    out += &sample("4F 1D", Params { nf: 4, ..Params::default() }, 4, 2000, 1, &refs);
+    out += &sample("5F 2D, one class", Params { nf: 5, nd: 2, classes: 1, ..Params::default() }, 3, 1000, 2, &refs);
+    out += &sample("6F 2D, one class", Params { nf: 6, nd: 2, classes: 1, ..Params::default() }, 3, 1000, 3, &refs);
+    out += "\nsignatures: an end's failure atoms and the events that happened; those listed are reached here and in no\n";
+    out += "exhaustive small world: kinds of story the small models don't cover\n";
+    out
+}
+
+/// `ae sample [params] --h H --stories N --seed S [--replay K]`
+pub fn cli(p: Params, rest: &[String]) -> String {
+    let get = |k: &str, d: u64| rest.iter().position(|a| a == k).map_or(d, |i| rest[i + 1].parse().expect(k));
+    let (h, n, seed) = (get("--h", 3) as usize, get("--stories", 1000), get("--seed", 1));
+    if let Some(i) = rest.iter().position(|a| a == "--replay") {
+        let k: u64 = rest[i + 1].parse().expect("--replay K");
+        let s = story(p, h, seed, k);
+        let ctx = Ctx::new(Params { slips: 0, ..p });
+        let mut out = format!("story {k} (seed {seed}): cast {:?}{}; deviation {:?}\n", s.cast, if s.control { ", control" } else { "" }, s.dev);
+        for r in &s.rounds {
+            writeln!(out, "  {r}").unwrap();
+        }
+        let end = settle(&ctx, &s.end);
+        writeln!(out, "  end: {}; events: {}", conclusion(&ctx, &end).render(), flag_names(end.flags)).unwrap();
+        return out;
+    }
+    sample("sample", p, h, n, seed, &reference())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// In a world small enough to search, every sampled end lies among the exhaustive ends: the sampler draws
+    /// only scenarios the engine has.
+    #[test]
+    fn sampled_ends_are_engine_ends() {
+        let p = Params::default();
+        let h = 3;
+        let lax = Ctx::new(Params { slips: 1, rules: p.rules.without(Rule::J3), ..p });
+        let all: FxHashSet<State> = end_states(&lax, h).into_keys().map(|s| State { slips: 0, ..s }).collect();
+        for i in 0..300 {
+            let s = story(p, h, 7, i);
+            assert!(all.contains(&State { slips: 0, ..s.end }), "story {i}");
+            assert_eq!(s.f_revealed, 0, "story {i}");
+        }
+    }
+}

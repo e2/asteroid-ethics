@@ -1045,6 +1045,35 @@ collection, a unit lost to a kill). This tests the rules against conduct, not th
 proves nothing beyond these sizes (`rust/src/deviation.rs` tests `in_character_no_functional_unit_is_answered`,
 `one_act_out_of_character_opens_no_failure`).
 
+### 9.17 Sampled stories (`ae variation sampled`, `ae sample`)
+
+Worlds with more units can't be searched: with two Ds one round has millions of combinations (4.6 million
+for 4F 2D). A sampled story draws each round part by part instead (the drone's fate, enforcement, the
+proposer's act, each D's answer, proposal and strike, the lot, a mistake) through the engine's own stages,
+so a round costs one draw. Each story has a cast: the community default, strict or lenient, and the Ds
+default or takers only (§9.16). It has no deviation, or one act out of character in one round: a mistake,
+an imprudent proposal or pardon, the community or a D out of its character. A tenth are controls with no
+character: J3 off throughout and one mistake allowed.
+
+What a story shows is sound: it is a scenario of the engine. In the 2F world every sampled end is an end of
+the exhaustive search (`sampled_ends_are_engine_ends`), and a story that broke an invariant could be
+replayed (`ae sample ... --replay K`). What no story breaks is only "not found". Parts are drawn uniformly,
+so stories aren't uniform over scenarios, and the samples estimate no shares.
+
+| | 4F 1D, h=4 | 5F 2D, one class, h=3 | 6F 2D, one class, h=3 |
+|---|---|---|---|
+| stories (controls / in character / one deviation) | 2,000 (205 / 857 / 938) | 1,000 (93 / 439 / 468) | 1,000 (108 / 452 / 440) |
+| a functional unit revealed as an aggressor, or killed by another | in none | in none | in none |
+| end signatures no exhaustive small world reaches | 14 | 25 | 24 |
+
+A signature is an end's failure atoms and the events that happened. The reference is every signature of
+the exhaustive small worlds with J3 off and one mistake allowed (2F 1D h=3, 3F 1D h=2; 88 signatures), a
+superset of every cast. The new signatures are all successes that combine several settlements of debts in
+one story: a D that takes again and again, with one taking paid, another pardoned, another resisted (story
+213 of the 4F sample, a lenient community and a taker). One D in three rounds can't do that. These are the
+variations the small models don't cover: a repeat aggressor with mixed settlements, and two Ds' debts at
+once.
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument

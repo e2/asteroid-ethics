@@ -48,11 +48,12 @@ cargo build --release
 ./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text
 ./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
-./target/release/ae variation world                 # world, mistakes, deviations, coalition, defence, evidence, authority, coverage, deterrable, custody, revision, dominance, conventions, mixed, drones, fleets
+./target/release/ae variation world                 # world, mistakes, deviations, sampled, coalition, defence, evidence, authority, coverage, deterrable, custody, revision, dominance, conventions, mixed, drones, fleets
 ./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
 ./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
 ./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
 ./target/release/ae sim --seed 7 --preempt first     # the same world where robots strike first: every run fails
+./target/release/ae sample --nf 6 --nd 2 --classes 1 --h 3 --stories 1000   # sampled stories in a world too large to search; --replay K tells one
 ./target/release/ae sim --showcase                   # 4 miners, radiation faults, threats, 8 shifts, the eventful turns favoured
 ./target/release/ae sim --showcase --hunt dismantle  # seeds whose run mentions the text (log or verdict), for picking clips
 ./target/release/ae sim --seed 4 --vs "--preempt first"  # the same seed under these rules and with the options added, side by side
@@ -89,6 +90,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |
+| `sample` | sampled stories in worlds too large to search: casts of characters, at most one act out of character, invariants and signatures (`ae sample`, `ae variation sampled`, kernel.md §9.17) |
 | `deviation` | single deviations: every functional unit in character but one unit, once, compared with the same round in character (`ae variation deviations`, kernel.md §9.16) |
 | `mixed` | robots that read one convention differently, in one world: own readings, common ground, prior agreement (`ae variation mixed`, a separate model; docs/kernel.md §9.14) |
 | `force` | degrees of force (../docs/justification.md §4): proportionality and agents who can't argue |

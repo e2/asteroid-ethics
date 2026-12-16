@@ -38,6 +38,7 @@ pub mod openness;
 pub mod outcome;
 pub mod params;
 pub mod report;
+pub mod sample;
 pub mod search;
 pub mod sim;
 pub mod state;

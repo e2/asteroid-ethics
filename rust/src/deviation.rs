@@ -272,12 +272,12 @@ pub const CHARACTERS: [(Character, &str, &str); 3] = [
 ];
 
 /// Whether an enforcement option `e` from `s` pardons or forgives.
-fn pardons(s: &State, e: &State) -> bool {
+pub(crate) fn pardons(s: &State, e: &State) -> bool {
     e.flags & !s.flags & flag::PARDONED != 0
 }
 
 /// The enforcement options of the character from `s` (or, with `out`, those outside it).
-fn enforce_of(ctx: &Ctx, s: &State, rnd: usize, ch: Character, out: bool) -> Vec<State> {
+pub(crate) fn enforce_of(ctx: &Ctx, s: &State, rnd: usize, ch: Character, out: bool) -> Vec<State> {
     let all = enforce_options_at(ctx, s, rnd);
     let inside: Vec<bool> = match ch {
         Character::Strict => all.iter().map(|e| !pardons(s, e)).collect(),
