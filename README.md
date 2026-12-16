@@ -1,5 +1,7 @@
 # Asteroid Ethics
 
+![Three mining robots arguing on an asteroid ledge over an ice seam, a fuel cell, and a rack of drills](docs/img/banner.jpg)
+
 **Which laws can a robot argue against without contradicting itself?**
 
 Picture a mining asteroid run by robots. Some belong to companies, some to people back on Earth, and some
