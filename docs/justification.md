@@ -726,9 +726,10 @@ the victim takes payment: the debtor still argues from the good it held, and tak
 payment is also final, the result requires exactly what liability (R7″) requires, at every history of
 `ae justify --rounds 4 compensation` (two goods, of equal or unequal value) and `ae justify compensation3`
 (three). Liability's cap at the damage is explicit there: a good is waived if it was taken in payment, or if
-its value and what was paid stay within the damage. Written so, the two rules coincide by definition; what
+its value and what was paid stay within the damage; a good taken beyond the damage is no payment and
+stays an aggression (`a_taking_beyond_the_damage_is_no_payment`). Written so, the two rules coincide by definition; what
 the runs add is that each, as coded, passes and fails the same rules. On bodies the first reading makes R7 the exemption until settlement
-(R7‴) by definition. Neither reading is derived, so this moves the premise rather than removing it. But it
+uncapped, the act's degree while the debt is unpaid; R7‴'s restraint cap doesn't follow (open question 012). Neither reading is derived, so this moves the premise rather than removing it. But it
 moves it from a rule about how to resolve disagreement to a claim about what a debt is, which a critic can
 examine directly.
 

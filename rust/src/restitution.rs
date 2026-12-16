@@ -339,8 +339,20 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
         let mut path: Vec<usize> = std::iter::successors(Some(q), |&p| parent[p]).collect();
         path.reverse();
         let d = path.iter().position(|&p| destroys(p, x))?;
-        let damage = (0..ng).filter(|&k| path.iter().any(|&p| destroys_k(p, x, k))).map(|k| value[k]).sum();
-        Some((damage, std::array::from_fn(|k| k < ng && path[d..].iter().any(|&p| took(p, x, k)))))
+        let damage: u32 = (0..ng).filter(|&k| path.iter().any(|&p| destroys_k(p, x, k))).map(|k| value[k]).sum();
+        // goods taken in payment, in the order taken, each only while what was paid stays within the damage:
+        // a good worth more than is still owed is no payment, and stays an aggression
+        let mut t = [false; NG];
+        let mut sum = 0;
+        for &p in &path[d..] {
+            for k in 0..ng {
+                if !t[k] && took(p, x, k) && sum + value[k] <= damage {
+                    t[k] = true;
+                    sum += value[k];
+                }
+            }
+        }
+        Some((damage, t))
     };
     let paid = |t: &[bool; NG]| -> u32 { (0..NG).filter(|&k| t[k]).map(|k| value[k]).sum() };
     // still owed, and good k fits in it
@@ -460,13 +472,14 @@ fn compensation_in(worlds: &[(Goods, usize)]) -> String {
     for (g, r, same) in verdicts {
         writeln!(out, "  {} goods worth {:?}, {r} rounds: {}", g.n, &g.value[..g.n], if same { "yes" } else { "no" }).unwrap();
     }
-    out += "liability waives a good of the aggressor's taken in payment, or one whose value, with what was paid, stays\n";
-    out += "within the damage. An unpaid claim read as its debtor's continuing act keeps R7 and waives, while something\n";
-    out += "is owed, each good whose value fits in what is owed; alone it is refuted once the victim takes payment,\n";
-    out += "since the debtor still argues from the good it held, and taking is not letting go (R5). With payment final\n";
-    out += "as well, the two waive the same goods at every ledger, by their definitions, with any goods and values; the\n";
-    out += "runs check the code, not the identity. So the two premises together give R7″ from R7. Neither is derived:\n";
-    out += "each is a reading of what a claim is (open question 011)\n";
+    out += "liability waives a good of the aggressor's taken in payment (counted, in the order taken, only while\n";
+    out += "what was paid stays within the damage), or one whose value, with what was paid, stays within the damage.\n";
+    out += "An unpaid claim read as its debtor's continuing act keeps R7 and waives, while something is owed, each\n";
+    out += "good whose value fits in what is owed; alone it refutes compensation once the victim takes payment,\n";
+    out += "since the debtor still argues from the good it held, and taking is not letting go (R5). With payment\n";
+    out += "final as well, the two waive the same goods at every ledger, by their definitions, with any goods and\n";
+    out += "values; the runs check the code, not the identity. So the two premises together give R7″ from R7.\n";
+    out += "Neither is derived: each is a reading of what a claim is (open question 011)\n";
     out += "\ncompensation is refuted while the exemption lasts only as long as the act: the act is over once the good is\n";
     out += "destroyed, and the aggressor argues anew from what it holds. Both later readings permit compensation up to\n";
     out += "the damage. Uncapped, compensation takes more than the damage where the aggressor's good is worth more, or\n";
@@ -514,4 +527,37 @@ fn compensation_world(rounds: usize, first: bool) -> (String, bool) {
         }
     }
     (out, sets[0] == sets[1])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The victim keeps every good of the aggressor's it took after the destruction, whatever its value.
+    fn keeps_what_it_took(h: &[Round], x: u8, k: usize) -> bool {
+        let Some(first) = (0..NG).filter_map(|j| destroyed_at(h, x, j)).min() else { return false };
+        let last = h.len() - 1;
+        h[last].good[k] == 2 - x && (first.max(1)..h.len()).any(|i| h[i].good[k] == 2 - x && h[i - 1].good[k] == x + 1)
+    }
+
+    const OVER_TAKE: Rule = Rule {
+        name: "over-take",
+        ae: false,
+        f: |h, res| {
+            let v = ae(h, res);
+            if res >= 2 && v < 2 && keeps_what_it_took(h, v, res - 2) { 1 - v } else { v }
+        },
+    };
+
+    #[test]
+    fn a_taking_beyond_the_damage_is_no_payment() {
+        GOODS.with(|c| c.set(Goods { n: 2, value: [1, 2, 0] }));
+        for e in [Exempt::Liability, Exempt::OwingPaid] {
+            let w = build(4, true, e);
+            assert!(check(&w, &OVER_TAKE).is_err());
+            assert!(check(&w, &COMPENSATION_CAPPED).is_ok());
+        }
+        assert!(check(&build(4, true, Exempt::Lasting), &OVER_TAKE).is_ok());
+        GOODS.with(|c| c.set(TWO));
+    }
 }
