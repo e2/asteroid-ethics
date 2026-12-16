@@ -70,7 +70,7 @@ fn golden() {
         let args = first.strip_prefix("# report ").or(first.strip_prefix("# justify ")).unwrap_or("").to_string();
         let selected = match &only {
             Some(s) => name.contains(s.as_str()),
-            None => all || name.starts_with("justify_") && name != "justify_gifts4.txt" || quick(&name, &args),
+            None => all || name.starts_with("justify_") && name != "justify_gifts4.txt" && name != "justify_compensation3.txt" || quick(&name, &args),
         };
         if !selected {
             skipped += 1;

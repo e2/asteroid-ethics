@@ -93,7 +93,7 @@ each body (`A` or `B`), and who holds the good (`A`, `B`, `_` nobody, `*` copied
 | `A!`, `B!`, `C!` | the round's changes were made under A's (B's, C's) threat |
 
 **`ae justify restitution`** (two goods). A round is `A's body, B's body, good 1, good 2`, e.g. `[ABA_]`.
-In `ae justify compensation` a good may also be destroyed: `x`, e.g. `[AB_x]`.
+In `ae justify compensation` a good may also be destroyed: `x`, e.g. `[AB_x]`. `ae justify compensation3` has a third good: `[AB__A]`.
 
 **`ae justify consequences`** (sustenance, degrees of force). A round is who holds the sustenance (`_`, `A`,
 `B`), then what A does to B and B to A (`-`, `r`, `S`), e.g. `[A--]`.

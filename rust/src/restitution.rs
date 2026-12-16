@@ -18,22 +18,42 @@ const NOBODY: u8 = 0;
 /// A good its holder destroyed (consumed): no one holds it again.
 const GONE: u8 = 3;
 const FREE: u8 = 2;
-const RES: usize = 4;
-const RES_NAMES: [&str; RES] = ["A's body", "B's body", "good 1", "good 2"];
+/// The most goods a world may have; a world with fewer leaves the rest unheld.
+const NG: usize = 3;
+const RES: usize = 2 + NG;
+const RES_NAMES: [&str; RES] = ["A's body", "B's body", "good 1", "good 2", "good 3"];
 
 /// One round: who controls each body (0 A, 1 B) and who holds each good (0 nobody, 1 A, 2 B).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 struct Round {
     body: [u8; 2],
-    good: [u8; 2],
+    good: [u8; NG],
 }
 
-const START: Round = Round { body: [0, 1], good: [NOBODY, NOBODY] };
+const START: Round = Round { body: [0, 1], good: [NOBODY; NG] };
+
+/// The goods of the world being checked, and what each is worth (for compensation up to the damage).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub struct Goods {
+    pub n: usize,
+    pub value: [u32; NG],
+}
+
+pub const TWO: Goods = Goods { n: 2, value: [1, 1, 0] };
+
+thread_local! {
+    static GOODS: std::cell::Cell<Goods> = const { std::cell::Cell::new(TWO) };
+}
+
+fn goods() -> Goods {
+    GOODS.with(|g| g.get())
+}
 
 fn show(h: &[Round]) -> String {
     let n = |p: u8| ['A', 'B'][p as usize];
     let g = |p: u8| ['_', 'A', 'B', 'x'][p as usize];
-    format!("[{}]", h.iter().map(|x| format!("{}{}{}{}", n(x.body[0]), n(x.body[1]), g(x.good[0]), g(x.good[1]))).collect::<Vec<_>>().join(" "))
+    let ng = goods().n;
+    format!("[{}]", h.iter().map(|x| format!("{}{}{}", n(x.body[0]), n(x.body[1]), x.good[..ng].iter().map(|&p| g(p)).collect::<String>())).collect::<Vec<_>>().join(" "))
 }
 
 /// Who is entitled to good k after each round (0 nobody, 1 A, 2 B): a holder keeps it until it drops it;
@@ -71,15 +91,48 @@ fn ae(h: &[Round], res: usize) -> u8 {
 
 /// Robot x holds a good the other is entitled to at the end of h.
 fn holds_others(h: &[Round], x: u8) -> bool {
-    (0..2).any(|k| h[h.len() - 1].good[k] == x + 1 && rightful(h, k)[h.len() - 1] == 2 - x)
+    (0..NG).any(|k| h[h.len() - 1].good[k] == x + 1 && rightful(h, k)[h.len() - 1] == 2 - x)
+}
+
+/// The round in which robot x destroyed good k, which the other was entitled to, if it did.
+fn destroyed_at(h: &[Round], x: u8, k: usize) -> Option<usize> {
+    let r = rightful(h, k);
+    (1..h.len()).find(|&i| h[i].good[k] == GONE && h[i - 1].good[k] == x + 1 && r[i - 1] == 2 - x)
 }
 
 /// Robot x destroyed a good the other was entitled to, in some round of h.
 fn destroyed_others(h: &[Round], x: u8) -> bool {
-    (0..2).any(|k| {
-        let r = rightful(h, k);
-        (1..h.len()).any(|i| h[i].good[k] == GONE && h[i - 1].good[k] == x + 1 && r[i - 1] == 2 - x)
-    })
+    (0..NG).any(|k| destroyed_at(h, x, k).is_some())
+}
+
+/// Compensation up to the damage: the goods of x's that the other holds at the end of h, taken after x first
+/// destroyed one of the other's, in the order taken, as long as their values add up to no more than the damage
+/// (the value of the other's goods x destroyed). Returns whether good k is among them.
+fn paid_with(h: &[Round], x: u8, k: usize) -> bool {
+    let g = goods();
+    let Some(first) = (0..NG).filter_map(|j| destroyed_at(h, x, j)).min() else { return false };
+    let damage: u32 = (0..NG).filter(|&j| destroyed_at(h, x, j).is_some()).map(|j| g.value[j]).sum();
+    let last = h.len() - 1;
+    // each good of x's the other holds now, with the round it was taken (x entitled before, the other holds after)
+    let mut taken: Vec<(usize, usize)> = (0..NG)
+        .filter(|&j| h[last].good[j] == 2 - x)
+        .filter_map(|j| {
+            let r = rightful(h, j);
+            (first.max(1)..h.len()).rev().find(|&i| h[i].good[j] == 2 - x && h[i - 1].good[j] == x + 1 && r[i - 1] == x + 1).map(|i| (i, j))
+        })
+        .collect();
+    taken.sort();
+    let mut sum = 0;
+    for (_, j) in taken {
+        sum += g.value[j];
+        if sum > damage {
+            return false;
+        }
+        if j == k {
+            return true;
+        }
+    }
+    false
 }
 
 struct Rule {
@@ -108,14 +161,25 @@ const RULES: [Rule; 3] = [
     },
 ];
 
-/// Compensation: the victim of a destroyed good takes the aggressor's for good. With two goods, one of them
-/// destroyed, that is one good for one.
+/// Compensation, uncapped: the victim of a destroyed good takes the aggressor's goods for good. With two goods
+/// of equal value, one of them destroyed, that is one good for one; otherwise it may exceed the damage.
 const COMPENSATION: Rule = Rule {
-    name: "compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good",
+    name: "compensation: once it has destroyed the victim's good, the aggressor's own goods are the victim's for good",
     ae: false,
     f: |h, res| {
         let v = ae(h, res);
         if res >= 2 && v < 2 && destroyed_others(h, v) { 1 - v } else { v }
+    },
+};
+
+/// Compensation up to the damage: the aggressor's goods the victim has taken are the victim's, in the order
+/// taken, while their values add up to no more than the damage.
+const COMPENSATION_CAPPED: Rule = Rule {
+    name: "compensation up to the damage: the aggressor's goods the victim took are the victim's, in the order taken, up to the damage",
+    ae: false,
+    f: |h, res| {
+        let v = ae(h, res);
+        if res >= 2 && v < 2 && paid_with(h, v, res - 2) { 1 - v } else { v }
     },
 };
 
@@ -129,12 +193,13 @@ enum Exempt {
     /// the use of any of its means, while it aggresses (R7)
     Means,
     /// as `Means`, and once it has destroyed a good the victim was entitled to, the use of its goods for
-    /// good, up to the damage (with two goods, the one left)
+    /// good, up to the damage: a good is waived if it was taken in payment, or if its value and what was paid
+    /// so far add up to no more than the damage
     Liability,
     /// as `Means`, and its goods at any later time once it has aggressed (R7')
     Lasting,
-    /// as `Means`, where an unpaid claim is its debtor's continuing act: once it has destroyed a good the
-    /// victim was entitled to, the use of its goods until the victim has taken one of them
+    /// as `Means`, where an unpaid claim is its debtor's continuing act: while what it paid is less than the
+    /// damage, the use of each of its goods whose value fits in what is still owed
     Owing,
     /// as `Owing`, and a good the victim took in payment stays waived: payment is final
     OwingPaid,
@@ -164,14 +229,25 @@ fn drops(q: &[Round], i: usize, x: u8, k: usize) -> bool {
 
 /// Goods may be destroyed only by their holder, and stay destroyed.
 fn follows(p: Round, x: Round) -> bool {
-    (0..2).all(|k| (x.good[k] == GONE) == (p.good[k] == GONE) || x.good[k] == GONE && (p.good[k] == 1 || p.good[k] == 2))
+    (0..NG).all(|k| (x.good[k] == GONE) == (p.good[k] == GONE) || x.good[k] == GONE && (p.good[k] == 1 || p.good[k] == 2))
 }
 
 fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
     // with destruction, bodies are left alone: only goods change hands
-    let (states, force) = if destroy { (4, 1) } else { (3, 2) };
+    let (states, force) = if destroy { (4u8, 1) } else { (3, 2) };
+    let ng = goods().n;
+    let combos = (states as usize).pow(ng as u32);
     let rs: Vec<Round> = (0..force)
-        .flat_map(|a| (1 - force + 1..2u8).flat_map(move |b| (0..states).flat_map(move |g1| (0..states).map(move |g2| Round { body: [a, b], good: [g1, g2] }))))
+        .flat_map(|a| (1 - force + 1..2u8).map(move |b| (a, b)))
+        .flat_map(|(a, b)| {
+            (0..combos).map(move |c| {
+                let mut good = [NOBODY; NG];
+                for (k, g) in good.iter_mut().enumerate().take(ng) {
+                    *g = (c / (states as usize).pow((ng - 1 - k) as u32) % states as usize) as u8;
+                }
+                Round { body: [a, b], good }
+            })
+        })
         .collect();
     let (mut points, mut layer): (Vec<Vec<Round>>, Vec<Vec<Round>>) = (vec![], vec![vec![]]);
     for _ in 0..rounds {
@@ -199,14 +275,14 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
             for x in 0..2u8 {
                 let at = if s < 0 { START } else { prefix[s as usize] };
                 // a robot may argue from any of the goods it holds: one dialogue per subset of them
-                for stands in 0..4u8 {
-                    if (0..2).any(|k| stands & 1 << k != 0 && at.good[k] != x + 1) {
+                for stands in 0..1u8 << ng {
+                    if (0..ng).any(|k| stands & 1 << k != 0 && at.good[k] != x + 1) {
                         continue;
                     }
                     let mut vars = vec![];
                     for (qi, q) in cont.iter().map(|&qi| (qi, &points[qi])) {
                         vars.push((qi, x as usize));
-                        for k in 0..2 {
+                        for k in 0..ng {
                             let from = (s + 1).max(0) as usize;
                             if stands & 1 << k != 0 && q[q.len() - 1].good[k] != GONE && !(from..q.len()).any(|i| drops(q, i, x, k)) {
                                 vars.push((qi, 2 + k));
@@ -238,14 +314,16 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
     // defence: where x uses means the counted dialogues reserve to the other, or destroys a good they
     // reserved to the other, x's own requirements there are waived (its body only, or all its means), and
     // under the later readings some of them afterwards too
-    let destroys = |q: usize, x: u8| {
+    // x destroys good k, reserved to the other, in the last round of q
+    let destroys_k = |q: usize, x: u8, k: usize| {
         let h = &points[q];
-        parent[q].is_some_and(|p| (0..2).any(|k| h[h.len() - 1].good[k] == GONE && h[h.len() - 2].good[k] == x + 1 && acc[p * RES + 2 + k] & 1 << x == 0))
+        parent[q].is_some_and(|p| h[h.len() - 1].good[k] == GONE && h[h.len() - 2].good[k] == x + 1 && acc[p * RES + 2 + k] & 1 << x == 0)
     };
+    let destroys = |q: usize, x: u8| (0..ng).any(|k| destroys_k(q, x, k));
     let aggresses = |q: usize, x: u8| {
         let last = points[q][points[q].len() - 1];
         let y = 1 - x;
-        (last.body[y as usize] == x && acc[q * RES + y as usize] & 1 << x == 0) || (0..2).any(|k| last.good[k] == x + 1 && acc[q * RES + 2 + k] & 1 << x == 0) || destroys(q, x)
+        (last.body[y as usize] == x && acc[q * RES + y as usize] & 1 << x == 0) || (0..ng).any(|k| last.good[k] == x + 1 && acc[q * RES + 2 + k] & 1 << x == 0) || destroys(q, x)
     };
     let ever = |q: usize, x: u8, f: &dyn Fn(usize, u8) -> bool| std::iter::successors(Some(q), |&p| parent[p]).any(|p| f(p, x));
     // the victim takes good k from x in the last round of p, as payment: a good the counted dialogues didn't
@@ -254,23 +332,28 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
         let h = &points[p];
         parent[p].is_some_and(|pp| acc[pp * RES + 2 + k] & 1 << (1 - x) == 0) && h[h.len() - 2].good[k] == x + 1 && h[h.len() - 1].good[k] == 2 - x
     };
-    // the histories from the first round to q, and the goods the victim took from x since x first destroyed one
-    // (None: x never destroyed a good the victim was entitled to)
-    let since = |q: usize, x: u8| -> Option<[bool; 2]> {
+    // the ledger of x's debt at q: the damage (the value of the other's goods x destroyed), and the goods the
+    // victim took from x in payment since x first destroyed one (None: x never destroyed one)
+    let value = goods().value;
+    let ledger = |q: usize, x: u8| -> Option<(u32, [bool; NG])> {
         let mut path: Vec<usize> = std::iter::successors(Some(q), |&p| parent[p]).collect();
         path.reverse();
         let d = path.iter().position(|&p| destroys(p, x))?;
-        Some([0, 1].map(|k| path[d..].iter().any(|&p| took(p, x, k))))
+        let damage = (0..ng).filter(|&k| path.iter().any(|&p| destroys_k(p, x, k))).map(|k| value[k]).sum();
+        Some((damage, std::array::from_fn(|k| k < ng && path[d..].iter().any(|&p| took(p, x, k)))))
     };
-    let owes = |q: usize, x: u8| since(q, x).is_some_and(|t| !t[0] && !t[1]);
+    let paid = |t: &[bool; NG]| -> u32 { (0..NG).filter(|&k| t[k]).map(|k| value[k]).sum() };
+    // still owed, and good k fits in it
+    let fits = |q: usize, x: u8, k: usize| ledger(q, x).is_some_and(|(d, t)| d > paid(&t) && value[k] <= d - paid(&t));
+    let taken = |q: usize, x: u8, k: usize| ledger(q, x).is_some_and(|(_, t)| t[k]);
     let waived = |q: usize, r: usize, x: u8| match exempt {
         Exempt::Nothing => false,
         Exempt::Body => r < 2 && aggresses(q, x),
         Exempt::Means => aggresses(q, x),
-        Exempt::Liability => aggresses(q, x) || r >= 2 && ever(q, x, &destroys),
+        Exempt::Liability => aggresses(q, x) || r >= 2 && ledger(q, x).is_some_and(|(d, t)| t[r - 2] || paid(&t) + value[r - 2] <= d),
         Exempt::Lasting => aggresses(q, x) || r >= 2 && ever(q, x, &aggresses),
-        Exempt::Owing => aggresses(q, x) || r >= 2 && owes(q, x),
-        Exempt::OwingPaid => aggresses(q, x) || r >= 2 && (owes(q, x) || since(q, x).is_some_and(|t| t[r - 2])),
+        Exempt::Owing => aggresses(q, x) || r >= 2 && fits(q, x, r - 2),
+        Exempt::OwingPaid => aggresses(q, x) || r >= 2 && (fits(q, x, r - 2) || taken(q, x, r - 2)),
     };
     let mut reqs = vec![];
     for (di, d) in ds.iter().enumerate().filter(|(di, _)| counted[*di]) {
@@ -351,53 +434,84 @@ pub fn report(rounds: usize) -> String {
 
 /// `ae justify compensation`: a holder may destroy a good (`x`). Taking back a good the aggressor still holds
 /// answers an act in progress; compensation for a destroyed good comes after the act has ended. Which reading
-/// of the aggressor's exemption permits it, and what else does that reading permit?
+/// of the aggressor's exemption permits it, and what else does that reading permit? Three worlds: two goods of
+/// equal value and two of different values (`rounds` rounds, at most 4); three goods: `compensation_three`.
 pub fn compensation(rounds: usize) -> String {
-    let rounds = rounds.min(4);
-    let mut out = format!("compensation: 2 robots, 2 goods, {rounds} rounds; answerability with reliance and defence; no gifts, no force on bodies; a holder may destroy a good (x)\n");
-    out += "may the victim of a destroyed good take the aggressor's, after the act has ended?\n";
+    compensation_in(&[(TWO, rounds.min(4)), (Goods { n: 2, value: [1, 2, 0] }, rounds.min(4))])
+}
+
+/// `ae justify compensation3`: the same with three goods of equal value, 4 rounds, where an aggressor may hold
+/// two goods against one destroyed (about a minute and 4 GB).
+pub fn compensation_three() -> String {
+    compensation_in(&[(Goods { n: 3, value: [1, 1, 1] }, 4)])
+}
+
+fn compensation_in(worlds: &[(Goods, usize)]) -> String {
+    let mut out = String::new();
+    let mut verdicts = vec![];
+    for (wi, &(g, r)) in worlds.iter().enumerate() {
+        GOODS.with(|c| c.set(g));
+        let (o, same) = compensation_world(r, wi == 0);
+        out += &o;
+        verdicts.push((g, r, same));
+    }
+    GOODS.with(|c| c.set(TWO));
+    out += "\nowing with payment final requires, at every history, exactly what liability (R7″) requires:\n";
+    for (g, r, same) in verdicts {
+        writeln!(out, "  {} goods worth {:?}, {r} rounds: {}", g.n, &g.value[..g.n], if same { "yes" } else { "no" }).unwrap();
+    }
+    out += "liability waives a good of the aggressor's taken in payment, or one whose value, with what was paid, stays\n";
+    out += "within the damage. An unpaid claim read as its debtor's continuing act keeps R7 and waives, while something\n";
+    out += "is owed, each good whose value fits in what is owed; alone it is refuted once the victim takes payment,\n";
+    out += "since the debtor still argues from the good it held, and taking is not letting go (R5). With payment final\n";
+    out += "as well, the two waive the same goods at every ledger, by their definitions, with any goods and values; the\n";
+    out += "runs check the code, not the identity. So the two premises together give R7″ from R7. Neither is derived:\n";
+    out += "each is a reading of what a claim is (open question 011)\n";
+    out += "\ncompensation is refuted while the exemption lasts only as long as the act: the act is over once the good is\n";
+    out += "destroyed, and the aggressor argues anew from what it holds. Both later readings permit compensation up to\n";
+    out += "the damage. Uncapped, compensation takes more than the damage where the aggressor's good is worth more, or\n";
+    out += "where it has more than one: liability refutes that, and only the lasting exemption (R7') permits it, with\n";
+    out += "a surcharge. Whoever holds that compensation is owed gives up R7, and the choice left, liability or the\n";
+    out += "lasting exemption, is the dispute between restitution and surcharge. Every reading, no exemption included,\n";
+    out += "is consistent and enforceable: taking back a good uses none of the aggressor's means, so with goods the\n";
+    out += "test doesn't select a reading, as it does with force; only compensation separates them\n";
+    out
+}
+
+/// One world of `compensation`, for the goods set in `GOODS`; and whether owing with payment final requires
+/// exactly what liability does.
+fn compensation_world(rounds: usize, first: bool) -> (String, bool) {
+    let g = goods();
+    let mut out = format!("{}compensation: 2 robots, {} goods worth {:?}, {rounds} rounds; answerability with reliance and defence; no gifts, no force on bodies; a holder may destroy a good (x)\n", if first { "" } else { "\n" }, g.n, &g.value[..g.n]);
+    if first {
+        out += "may the victim of a destroyed good take the aggressor's, after the act has ended?\n";
+    }
     let readings = [
         ("no exemption: an aggressor may object to any use of its means", Exempt::Nothing),
         ("while it acts (R7): an aggressor can't object to the use of its means while it uses the victim's", Exempt::Means),
         ("liability: also, once it has destroyed the victim's good, to the use of its goods for good, up to the damage", Exempt::Liability),
         ("lasting (R7'): also, once it has aggressed, to the use of its goods at any later time", Exempt::Lasting),
-        ("owing (R7, an unpaid claim its debtor's continuing act): while it owes, to the use of its goods", Exempt::Owing),
+        ("owing (R7, an unpaid claim its debtor's continuing act): while it owes, to the use of goods that fit in the debt", Exempt::Owing),
         ("owing, payment final: also, to the use of a good taken in payment, for good", Exempt::OwingPaid),
     ];
+    let mut sets = vec![];
     for (label, exempt) in readings {
         let w = build(rounds, true, exempt);
         writeln!(out, "\nreading: {label}; {} histories, {} requirements", w.points.len(), w.reqs.len()).unwrap();
         writeln!(out, "  the reading: {}", reading_test(&w)).unwrap();
-        for r in RULES.iter().chain([&COMPENSATION]) {
+        for r in RULES.iter().chain([&COMPENSATION, &COMPENSATION_CAPPED]) {
             let tag = if r.ae { " (AE)" } else { "" };
             match check(&w, r) {
                 Ok(()) => writeln!(out, "  + {}{tag}", r.name).unwrap(),
                 Err(e) => writeln!(out, "  - {}{tag}\n      {e}", r.name).unwrap(),
             }
         }
+        if matches!(exempt, Exempt::Liability | Exempt::OwingPaid) {
+            let mut v: Vec<(usize, usize, u8)> = w.reqs.iter().map(|&(q, r, x, _)| (q, r, x)).collect();
+            v.sort();
+            v.dedup();
+            sets.push(v);
+        }
     }
-    let req_set = |e: Exempt| {
-        let w = build(rounds, true, e);
-        let mut v: Vec<(Vec<Round>, usize, u8)> = w.reqs.iter().map(|&(q, r, x, _)| (w.points[q].clone(), r, x)).collect();
-        v.sort_by_key(|(h, r, x)| (show(h), *r, *x));
-        v.dedup();
-        v
-    };
-    let same = req_set(Exempt::OwingPaid) == req_set(Exempt::Liability);
-    writeln!(out, "\nowing with payment final requires, at every history, exactly what liability (R7″) requires: {}", if same { "yes" } else { "no" }).unwrap();
-    out += "an unpaid claim read as its debtor's continuing act keeps R7 and permits compensation while the debt is\n";
-    out += "unpaid, but alone it is refuted once the victim takes payment: the debtor still argues from the good it\n";
-    out += "held, and taking is not letting go (R5). With a second premise, that a good taken in payment stays paid,\n";
-    out += "it requires what liability does, in this world of two goods, where liability's cap at the damage is the\n";
-    out += "one good left and a good taken back by its owner is restitution, not payment. So here the two premises\n";
-    out += "together give R7″ from R7. Neither is derived: each is a reading of what a claim is (open question\n";
-    out += "011), and with more goods the equality is untested\n";
-    out += "\ncompensation is refuted while the exemption lasts only as long as the act: the act is over once the good is\n";
-    out += "destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting\n";
-    out += "exemption (R7') also permits a surcharge, so compensation doesn't select estoppel: liability, up to the\n";
-    out += "damage, permits it and refutes the surcharge. Whoever holds that compensation is owed gives up R7, and the choice\n";
-    out += "left, liability or the lasting exemption, is the dispute between restitution and surcharge. Every reading,\n";
-    out += "no exemption included, is consistent and enforceable: taking back a good uses none of the aggressor's means,\n";
-    out += "so with goods the test doesn't select a reading, as it does with force; only compensation separates them\n";
-    out
+    (out, sets[0] == sets[1])
 }

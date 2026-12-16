@@ -29,6 +29,7 @@ cargo build --release
 ./target/release/ae justify firms                  # limited liability toward creditors, victims and officers
 ./target/release/ae justify restitution            # two goods: which of an aggressor's goods answer to its victim
 ./target/release/ae justify --rounds 4 compensation # a destroyed good: is compensation owed, and under which reading?
+./target/release/ae justify compensation3          # the same with three goods (about a minute, 4 GB)
 ./target/release/ae justify strangers              # three robots: who may stop an aggression, and who may answer it after the act?
 ./target/release/ae justify --rounds 4 consequences # may an aggression's degree count what it causes?
 ./target/release/ae justify promises               # a promise of a future good under two readings of letting go
@@ -90,7 +91,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `mixed` | robots that read one convention differently, in one world: own readings, common ground, prior agreement (`ae variation mixed`, a separate model; docs/kernel.md §9.14) |
 | `force` | degrees of force (../docs/justification.md §4): proportionality and agents who can't argue |
 | `justify` | the justification model (../docs/justification.md): two robots, every norm for both bodies and one good, answerability and its rivals, the self-application test, copyable goods, viability through the engine, and the check against ../lean/Justify.lean |
-| `restitution` | two goods: which of an aggressor's goods answer to its victim (`ae justify restitution`), and compensation for a destroyed one (`ae justify compensation`) |
+| `restitution` | two or three goods, with values: which of an aggressor's goods answer to its victim (`ae justify restitution`), and compensation for a destroyed one, up to the damage (`ae justify compensation`, `compensation3`) |
 | `strangers` | three robots, degrees of force: whom an aggressor's exemption is against (`ae justify strangers`) |
 | `parties` | three robots: good faith, arbiters, majorities, orders, threats (`ae justify parties`) |
 | `necessity` | units of sustenance: the last unit and a surplus, under two readings of prevention (`ae justify necessity`) |

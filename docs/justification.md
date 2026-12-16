@@ -714,8 +714,10 @@ R15 can be replaced by two readings of what a claim is (#54). If an unpaid claim
 continuing act, R7 itself keeps the exemption while the debt is unpaid. Alone that reading is refuted once
 the victim takes payment: the debtor still argues from the good it held, and taking is not letting go. If
 payment is also final, the result requires exactly what liability (R7″) requires, at every history of
-`ae justify --rounds 4 compensation`. That world has two goods, so liability's cap at the damage is the one
-good left; with more goods the equality is untested. On bodies the first reading makes R7 the exemption until settlement
+`ae justify --rounds 4 compensation` (two goods, of equal or unequal value) and `ae justify compensation3`
+(three). Liability's cap at the damage is explicit there: a good is waived if it was taken in payment, or if
+its value and what was paid stay within the damage. Written so, the two rules coincide by definition; what
+the runs add is that each, as coded, passes and fails the same rules. On bodies the first reading makes R7 the exemption until settlement
 (R7‴) by definition. Neither reading is derived, so this moves the premise rather than removing it. But it
 moves it from a rule about how to resolve disagreement to a claim about what a debt is, which a critic can
 examine directly.
@@ -942,7 +944,8 @@ progress. Compensation for a destroyed good comes after the act has ended, so it
 exemption lasts. Three readings of what an aggressor can't object to:
 - **while it acts** (R7): the use of its means while it uses the victim's;
 - **liability** (R7″): also, once it has destroyed a good the victim was entitled to, the use of its goods
-  for good, up to the damage (with two goods, the one left);
+  for good, up to the damage: a good taken in payment, or one whose value and what was paid stay within
+  the damage;
 - **lasting** (R7′): also, once it has aggressed, the use of its goods at any later time.
 
 | Rule | while it acts (R7) | liability (R7″) | lasting (R7′) |
@@ -951,6 +954,13 @@ exemption lasts. Three readings of what an aggressor can't object to:
 | substitute restitution | consistent | consistent | consistent |
 | a surcharge | refuted at `[AB_A AB_B ABB_]` | refuted at `[AB_A AB_B ABB_]` | consistent |
 | compensation: once the aggressor destroyed the victim's good, its own good is the victim's for good | refuted at `[AB_A AB_B AB_x ABBx]` | consistent | consistent |
+| compensation up to the damage: the aggressor's goods the victim took, in the order taken, up to the damage | refuted at `[AB_A AB_B ABBx ABAx]` | consistent | consistent |
+
+With two goods of equal value, the one good left is the damage, so the two compensation rules agree. Where
+the aggressor's good is worth more than the victim's it destroyed (values 1 and 2), or it has two goods
+against one destroyed (three goods, `ae justify compensation3`), uncapped compensation takes more than the
+damage: liability refutes it (at `[ABA_ ABB_ ABx_ ABxB]` and `[AB__A AB__B AB_Bx ABBAx]`), and only the
+lasting exemption permits it. Compensation up to the damage passes under liability in every world.
 
 In the witness, B takes A's good 2, destroys it, then takes up good 1, which nobody holds. The act is over,
 and B argues anew from good 1, so under R7 A gets nothing for the good B destroyed. Devrim (2026,
@@ -969,8 +979,8 @@ The readings themselves pass the goods analogue of the force window's test: each
 counted dialogues require one good for different robots) and enforceable (restitution in kind meets every
 requirement). So does no exemption at all, since taking back a good uses none of the aggressor's means.
 With goods the test is a floor every reading clears, not a selector, unlike with force, where no exemption
-is unenforceable. Telling the readings apart with goods would need a degree bound in goods, which two goods
-can't express.
+is unenforceable. With values, liability's cap is a degree bound in goods, and it separates compensation up to
+the damage from more; the test itself still doesn't select a reading.
 
 **The cost of a failed accusation** (Hoppe 2016, literature HO8). Hoppe holds that an accuser who can't
 prove a claim owes the accused compensation for the time spent defending. In the model, time is a means
