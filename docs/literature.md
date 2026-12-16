@@ -98,7 +98,7 @@ K4 was first quoted through Eabrasu (2009, 19); the text itself is read below (K
 of a Free Society* (Papinian Press, 2023), reposted on the author's site (2021). Read in full, notes
 included; sections are the chapter's, pages its own (66–109). "Punishment and Proportionality: The Estoppel
 Approach" (*Journal of Libertarian Studies* 12(1), 1996) is the expanded version of the same argument and
-was not reachable. Rows are KP1–KP14.
+was read later in translation (KE rows). Rows are KP1–KP14.
 
 | | Claim | § (p.) | Kind | Where it stands |
 |---|---|---|---|---|
@@ -121,6 +121,35 @@ What it adds: the attribution is now from the text. Kinsella's own defence again
 is R7′ argued for, and the model's answer is that imputing an act and exempting its author are different
 things. Two discrepancies are new: the burden of proof shifting to the proven aggressor (KP10) and
 enhancements beyond the act's degree (KP8, KP9).
+
+### "Estoppel: A New Justification for Individual Rights" (1992), and the 1996 paper on time
+
+*Reason Papers* 17 (Fall 1992): 61–74, read in full from the journal's scan. The first statement of the
+argument, short enough to show its joints. "Punishment and Proportionality: The Estoppel Approach" (1996) is
+read here in the Portuguese translation (*MISES* 4(1): 239–60, 2016), so rows citing it paraphrase; its
+section on time (III.4.3) is the fullest defence of the lasting exemption in Kinsella's work. Rows are
+KE1–KE9.
+
+| | Claim | Where | Kind | Where it stands |
+|---|---|---|---|---|
+| KE1 | Estoppel is consistency applied to arguers: a claim inconsistent with what the arguer necessarily holds isn't heard, and denying estoppel is itself inconsistent | 1992 §2 (62–64) | B | **the same form as the test** (KP3) |
+| KE2 | During the act a murderer must implicitly hold that "murder is not wrong"; the link to rights is his later arguing about it | 1992 §3.A (64–65), n. 9 | B | **not used** (KP4, AV8): the exemption comes from the victim's counted dialogue, not from what the act shows. This is where the duration question is decided, if anywhere: KE5 |
+| KE3 | Universalisation blocks "for me only", but a candy-bar thief may narrow his implicit claim to what he did, so he may resist execution, and the state is estopped from denying it | 1992 §3.D (68–69) | (reply) | **agreed**: the bound is the act's degree (#5, `window`) |
+| KE4 | Change of mind: an aggressor who now condemns aggression denounces his own act, so admits that punishing it is proper; one who never approved it admits the same | 1992 §3.B.1 (65–66); 1996 III.4.3 | A | **doesn't select R7′**. The step from "the act was wrong" to "punishing it is proper" is KE5. Under R7 the aggressor admits the act was wrong and that it could rightly have been stopped, and it owes restitution; none of that needs force against it after the act |
+| KE5 | A norm that must not be broken "contemplates sanctions"; one with no consequences for its violation is purposeless | 1992 n. 11 (73) | A | **this is enforceability** (R6, `Enforces`), and proportionate defence meets it (`now_unique`): the sanction can be the answer while the act lasts, and restitution after it. Enforceability over the whole life doesn't separate R7 from R7′ (`lasting_not_unique`) |
+| KE6 | Time: if its passage mattered, a punisher could punish and then call it past; and at every moment the aggressor's resistance answers the immediate past. So whoever objects presumes time makes no difference to imputation | 1996 III.4.3 | A | **doesn't reach R7**, as D5: R7 ends the exemption with the act, which lasts its rounds, not with a moment or a change of mind. The punisher's act is resisted while it lasts, the aggressor's was; afterwards neither may strike the other. Imputation stays (restitution, liability: KP6) |
+| KE7 | Hoppe's before–after distinction (the earlier appropriator wins) is an argument of the same kind: no arguer can deny that earlier acts count | 1996 n. 29 | A | **what the model's before–after decides is whose dialogue counts when two use the same means** (answerability: the earlier). After the act the aggressor argues from its own body, which no earlier dialogue claims, so the rule leaves the body with it (R7). The earlier act still counts, as a debt |
+| KE8 | Third parties may object to what the aggressor can't: the danger to the innocent of state execution, or of using illegally seized evidence | 1992 n. 10 (72–73); 1996 III.4.3 | C | **agreed in form**: procedure is separate from right. In the model force needs proof (E1) and a mistake is repaid (E5); the engine's burden of proof is the third parties' complaint made a rule |
+| KE9 | A state punishing a non-aggressor is estopped from denying her right to resist, and so is anyone who supports it | 1992 §3.C (67–69) | B | **agreed**: anyone may stop an aggression in progress (#36) |
+
+What it adds: Kinsella's three arguments for the lasting exemption, the change of mind (KE4), sanctions
+(KE5) and time (KE6), each rest on a step the model reads differently: an act's wrongness admitted is not
+force licensed after it (KE4), a sanction can be defence and restitution (KE5), and the exemption ends with
+the act, not with a moment (KE6). None of them refutes R7, so #24 stands as a reading. The one premise that
+would select R7′ is KE2, that an act states its author's view and the view binds the author later, as an
+earlier dialogue binds whoever argues afterwards (KE7). The model doesn't take it (AV8); a reader who does
+gets estoppel, and needs it for punishment after the act, including the removal of a killer once a slower
+proof completes (KP14, kernel.md §5.3).
 
 ## Slenzok (2022)
 
@@ -623,7 +652,7 @@ Next to read and encode:
 - Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
 - Kinsella, "Punishment and Proportionality: the Estoppel Approach" (*Journal of Libertarian Studies* 12(1),
-  1996): the same argument as KP1–KP14, expanded; its host refused the download;
+  1996) in English: read in the Portuguese translation (KE4, KE6–KE8); its host refused the download;
 - Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
 - Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): no longer available; Armoutidis (AR1–AR4)
   makes the same argument in print.

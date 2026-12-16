@@ -187,7 +187,12 @@ to the act after it has ended; whether that is consistent turns on how long the 
 aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
 only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
 then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption lasts, estoppel passes
-too, and nothing selects between it and defence (`lasting_not_unique`). Rothbard's "two teeth for a tooth"
+too, and nothing selects between it and defence (`lasting_not_unique`). Kinsella's own arguments for the lasting
+exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
+after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
+exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
+that an act states its author's view and binds it later; that premise is R7′ itself, stated for acts, and the
+model neither uses nor encodes it. Rothbard's "two teeth for a tooth"
 and punishment beyond the act's degree fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
 struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
 only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never
@@ -503,8 +508,10 @@ switches.
   *Le Banquet* 21. (via Eabrasu)
 - Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
   30: 607–45; rev. as ch. 5 of *Legal Foundations of a Free Society* (2023). (read)
+- Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74.
+  (read)
 - Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
-  Studies* 12(1): 51–74. (via Eabrasu)
+  Studies* 12(1): 51–73. (read in Portuguese translation, *MISES* 4(1): 239–60, 2016)
 - Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language,
   and the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64. (read)
 - Terrell, T. D. (2000). "The Origin of Property Rights: A Critique of Rothbard and Hoppe on Natural
