@@ -1078,6 +1078,12 @@ one story: a D that takes again and again, with one taking paid, another pardone
 variations the small models don't cover: a repeat aggressor with mixed settlements, and two Ds' debts at
 once.
 
+The repeat aggressor is confirmed exhaustively one round further: 2F 1D at h=4 (J3 off, one mistake
+allowed; 129 signatures, 43 beyond the small worlds) reaches every signature of the 4F 1D sample, leaving
+none unseen (`ae sample --nf 4 --h 4 --stories 2000 --seed 1 --reference-world 2 4`: 33 minutes and 6.3 GB,
+the last round streamed in chunks). The two-D signatures of the other samples stay sampled, to confirm on a
+larger machine.
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument

@@ -234,11 +234,24 @@ pub fn story(p: Params, h: usize, seed: u64, i: u64) -> Story {
 pub fn reference() -> FxHashSet<(u16, u32)> {
     let mut out = FxHashSet::default();
     for (p, h) in [(Params::default(), 3usize), (Params { nf: 3, ..Params::default() }, 2)] {
-        let p = Params { slips: 1, rules: p.rules.without(Rule::J3), ..p };
-        let ctx = Ctx::new(p);
-        for s in end_states(&ctx, h).keys() {
-            out.insert(signature(&ctx, s));
-        }
+        out.extend(world_signatures(p, h));
+    }
+    out
+}
+
+/// The signatures of every end of world `p` at horizon `h`, searched exhaustively with J3 off and one
+/// mistake allowed: as the sampler's stories are drawn.
+pub fn world_signatures(p: Params, h: usize) -> FxHashSet<(u16, u32)> {
+    let p = Params { slips: 1, rules: p.rules.without(Rule::J3), ..p };
+    let ctx = Ctx::new(p);
+    if h == 0 {
+        return end_states(&ctx, 0).keys().map(|s| signature(&ctx, s)).collect();
+    }
+    // the last round streamed in chunks: its states are never held all at once
+    let before: Vec<(State, u128)> = end_states(&ctx, h - 1).into_iter().collect();
+    let mut out = FxHashSet::default();
+    for chunk in before.chunks(20_000) {
+        out.extend(crate::search::expand(&ctx, chunk, h - 1).keys().map(|s| signature(&ctx, s)));
     }
     out
 }
@@ -332,7 +345,18 @@ pub fn cli(p: Params, rest: &[String]) -> String {
         writeln!(out, "  end: {}; events: {}", conclusion(&ctx, &end).render(), flag_names(end.flags)).unwrap();
         return out;
     }
-    sample("sample", p, h, n, seed, &reference())
+    // --reference-world NF H: a further exhaustive world (1 D) for the reference, to confirm sampled signatures
+    let mut refs = reference();
+    if let Some(i) = rest.iter().position(|a| a == "--reference-world") {
+        let (nf, rh): (Unit, usize) = (rest[i + 1].parse().expect("--reference-world NF H"), rest[i + 2].parse().expect("--reference-world NF H"));
+        let more = world_signatures(Params { nf, ..Params::default() }, rh);
+        let before = refs.len();
+        refs.extend(more.iter().copied());
+        let mut out = format!("reference with {nf}F 1D h={rh}: {} signatures, {} not in the small worlds\n", more.len(), refs.len() - before);
+        out += &sample("sample", p, h, n, seed, &refs);
+        return out;
+    }
+    sample("sample", p, h, n, seed, &refs)
 }
 
 #[cfg(test)]

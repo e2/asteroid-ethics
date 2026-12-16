@@ -38,7 +38,7 @@ fn main() {
     let known: &[&str] = match cmd {
         "report" => &["--ablations"],
         "reach" => &["--maxd"],
-        "sample" => &["--h", "--stories", "--seed", "--replay"],
+        "sample" => &["--h", "--stories", "--seed", "--replay", "--reference-world"],
         // `ae sim`'s own options (kept here: sim.rs is open in an editor)
         "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--tries", "--type", "--vs"],
         _ => &[],
