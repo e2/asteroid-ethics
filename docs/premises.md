@@ -82,7 +82,7 @@ engine studies (corroboration only).
 
 | # | Result | Premises | Evidence | Criticisms answered |
 |---|---|---|---|---|
-| 1 | Self-ownership: each body its robot's, for every horizon and number of robots | R1–R3 (R1's counterfactual dialogue, by definition), F1, F2; not R4: a dialogue that could have begun at each round protects the body then | L `self_ownership`, `passes`; E 1–4 rounds | "a slave can argue"; Murphy and Callahan (only during argument); Godefridi (control isn't appropriation: the step is R1 with R4) |
+| 1 | Self-ownership: each body its robot's, for every horizon and number of robots | R1–R3 (R1's counterfactual dialogue, by definition), F1, F2; not R4: a dialogue that could have begun at each round protects the body then | L `self_ownership`, `passes`; E 1–4 rounds | "a slave can argue"; Murphy and Callahan (only during argument); Godefridi, as Eabrasu reports him (EA2: control isn't appropriation; for bodies the step is R1's counterfactual dialogue, `actual_fails`) |
 | 2 | Every rival standard fails the self-application test | R1–R3, F1, F2 | L `rivals_every_length`, `*_fails_every` | "why the first user, not latecomers or a privileged robot?" (the strongest: "might makes right", #1; the majority: #20); Terrell (faith, not logic: logic, given R1–R3) |
 | 3 | Possession of goods arguing needs (room, sustenance) | R1–R5, F3 | L `no_reliance_fails`, `counts_iff`, `verdict`; E `ae justify reliance` | "standing room only": answered for room and sustenance |
 | 4 | Possession of far goods | 3 + R11, or 3 + R10 | L `duress_forces_reliance` (with R10); E `ae justify reliance` | "standing room only": answered given uniformity, or for fiduciary robots (F8) |

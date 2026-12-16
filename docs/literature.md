@@ -24,7 +24,9 @@ force** (after the act, up to its degree), **excess force** (beyond the degree) 
 than the damage, in goods). The model needs no other.
 
 Every row below cites a text that was read. Rows taken from a source through another author's quotation say
-so. Sources not yet read are listed at the end. Page numbers are the journal's.
+so. Sources not yet read are listed at the end. Page numbers are the journal's, except where a source's section says
+otherwise: the Kinsella 1997 rows (KP) cite the 2023 book chapter's pages, and the 1996 rows (KE) paraphrase a
+translation.
 
 ## Murphy and Callahan (2006)
 
@@ -56,7 +58,7 @@ collide with the justice properties E1–E5 (kernel.md §8).
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
 | EA1 | Against Terrell (2000): the axiom is a matter of logic, not faith | 7–8 | (reply) | Made exact: proved, but given R1–R4 (#2). Terrell is right that there are premises, and the ledger lists them |
-| EA2 | Against Godefridi (2004): the claim is descriptive, so no "ought" is derived from an "is" | 11–12 | (reply) | Agreed: refutation is defined (R3). Godefridi's gap between control and appropriation lands on R1 and R4, which the reply leaves unnamed |
+| EA2 | Against Godefridi (2004): the claim is descriptive, so no "ought" is derived from an "is" | 11–12 | (reply) | Agreed: refutation is defined (R3). Godefridi's gap between control and appropriation lands, for bodies, on R1's counterfactual dialogue (#1, `actual_fails`), which the reply leaves unnamed; R4 enters only for goods (#33) |
 | EA3 | Who counts (the criterion) is separate from the justification | 9–11 | (reply) | The model shows more: for those who can argue, no criterion is needed (#23). Only the boundary is left (#11) |
 | EA4 | Against MC1: the body is the arguer's as a whole, by definition | 13–15 | (reply) | The model needs no definition for a part in the body (#27). Eabrasu's fallback, that a part is "a fortiori homesteaded", is #4 for a part taken out |
 | EA5 | Against MC2: the contradiction lies between a claim and its conditions, so absent persons are covered | 15–17 | (reply) | Holds given R1 (counterfactual dialogues count) and R4 |
@@ -91,7 +93,7 @@ K4 was first quoted through Eabrasu (2009, 19); the text itself is read below (K
 
 | | Claim | Kind | Where it stands |
 |---|---|---|---|
-| K1 | Universalisability is "a purely formal criterion" (quoting Hoppe), a first filter only | (reply) | Not needed as a separate filter: it follows (#23) |
+| K1 | Universalisability is "a purely formal criterion" (quoting Hoppe), a first filter only | (reply) | Not needed as a separate filter for what the model uses: every norm that agrees with the counted dialogues is rename-invariant, and one that isn't disagrees with them somewhere (#23); caste and privilege rules are refuted by a separate exhaustive check, not by this |
 | K2 | An objective link between owner and resource is required: first use, not verbal decree | (reply) | Agreed: title by declaration is refuted (#8) |
 | K3 | Aristotle granting rights to Greeks only would be particularistic | (reply) | Agreed (#23) |
 | K4 | Estoppel: an aggressor can't object to force proportionate to his act, after it (Kinsella 1996b, 1997; KP1) | B | **reading**: consistent if the exemption lasts (R7′), refuted if it lasts only while he acts (#24) |
@@ -110,7 +112,7 @@ was read later in translation (KE rows). Rows are KP1–KP14.
 | KP2 | The effects of force after the act (deterrence, restitution, revenge) don't justify it | Intro | (reply) | **agreed**: no result rests on an effect. The engine's finding that a just order deters through certainty alone (#43) is a consequence, not a ground |
 | KP3 | Estoppel is a rule of discourse: a claim inconsistent with what the arguer necessarily maintains or presupposes is excluded | III.B (75) | B | **the same form as the test** (R3): a norm is refuted if it contradicts what proposing it presupposes. The difference is what is presupposed (KP4) |
 | KP4 | A murderer's act manifests the view that aggression isn't wrong, so objecting to force after the act contradicts it | III.C (79) | B | **not used**: an act states no view (AV8). The model gets the exemption from the victim's counted dialogue (R1) and enforceability, not from what the act manifests. So it agrees on defence while the act lasts and stays neutral after it |
-| KP5 | If the aggressor can't object to being killed, a fortiori not to lesser force; self-defence follows | III.C (79), n. 43 | (reply) | **agreed within the degree**: any force up to the act's degree passes (the window, `windowN`) |
+| KP5 | If the aggressor can't object to being killed, a fortiori not to lesser force; self-defence follows | III.C (79), n. 43 | (reply) | **agreed within the degree**: any force up to the act's degree passes while the exemption covers the act (the window, `windowN`); under R7 a later blow within the degree fails (`estoppel_fails_now`) |
 | KP6 | Time makes no difference: responsibility for an act stays imputed, so the estoppel lasts | III.D.3 | A | **this is R7′, argued for**. Imputing the act forever isn't the same as an exemption lasting forever: under R7 the act stays the aggressor's (restitution, #24), while force against its body ends with the act. The test passes both readings and doesn't select. Read proportion as a bound over time (#39, `sum_unique`) and estoppel survives only as defence deferred |
 | KP7 | Only initiated force estops: retaliation and consented force don't | III.E (88) | (reply) | **agreed**: defence is no aggression (#36), and consent is delivery (#8) |
 | KP8 | Proportion is measured by the consequences, enhanced for fear, uncertainty, interest and prevention costs; a permanent arm injury may warrant both arms or all limbs; theft that endangers life may be answered by death | IV.A–C (93–99), n. 71–76 | C | **split**: grading an act by its consequences is a convention (C11, #38). Enhancements beyond the act's degree are force beyond it, refuted under every duration (#5, #24) |
@@ -463,7 +465,7 @@ reading of universalisation makes both true and the conclusion follow. Rows are 
 | ST5 | Only a strong, Kantian principle (SPAU: every actor in every context can follow N and keep its ability to argue) yields unconditional self-ownership, the NAP and homesteading | 1.2.2 | A | **this is R1**: every dialogue counts, actual or prevented, and a norm that forbids what a counted dialogue uses is refuted. "Keep its ability to argue" is prevention, R1's clause for robots and R8 for drones. It isn't assumed outright: for goods it is the only standard that passes the test and starts afresh (#32); for bodies the counterfactual clause is definitional (premises.md §3) |
 | ST6 | AE as two premises: (P1) whatever can be justified can be argumentatively justified; (P2) whatever can be argumentatively justified is consistent with argument's norms | 1.2.3 | (method) | **the model's split**: P2 is the self-application test and R3; P1 is the bridge, a justified rule passes the test (justification.md §9) |
 | ST7 | P1 is undefended: one can justify privately, and Hoppe's "one can't argue that one can't argue" equivocates between rational and public argumentative means | 2.1 | E | **agreed that it is a premise** (AV12, S1). The model doesn't derive the bridge, and by Russell's barrier no facts could (`bridge_needed`). Private justification is no counterexample here: a dialogue is one robot's use of its own means (F1), so justifying privately counts as arguing; Baginski's paper (§1) adds that an agent in conflict with itself meets argument's conditions, a reason for P1, not a proof |
-| ST8 | The double bind: with a weak principle P1 is plausible but the libertarian conclusion doesn't follow; with SPAU it follows but P1 has no support | 2.1 | B | **conceded in form, and located**. The model's conclusions follow from the test with R1, the strong side, and its normative step is the bridge, stated as a premise. What it adds: the strong side is not a choice made to reach the conclusion, since among all standards R1 is the one that passes the test (#32). The bridge stays unargued, as Stayton says |
+| ST8 | The double bind: with a weak principle P1 is plausible but the libertarian conclusion doesn't follow; with SPAU it follows but P1 has no support | 2.1 | B | **conceded in form, and located**. The model's conclusions follow from the test with R1, the strong side, and its normative step is the bridge, stated as a premise. What it adds: the strong side is not a choice made to reach the conclusion, since among all standards that apply to themselves and start afresh, for one good, R1 is the one that passes the test (#32, with those hypotheses printed). The bridge stays unargued, as Stayton says |
 | ST9 | P2 is a definition. Stipulated, it is trivial (red-shirt argumentation); discovered in argument's nature (Van Dun), the work is not done | 2.2 | A | **stipulated** (AV9): the test is a norm the model doesn't establish. What keeps it from being a red shirt is that it mentions no aggression, body or good (AV5), and the conclusion is checked against every rival, not written in |
 
 What it adds: the double bind is the model's own division. Its conclusions need the test with R1, which
@@ -545,7 +547,7 @@ adds. Rows are VC1–VC3.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| VC1 | A judge who acquits and hangs anyway contradicts himself: a justified conclusion stays justified after the argument ends | 7 | A | **R1 with R4**: the standard counting only dialogues in progress fails its own test (`actual`, #2; MC2) |
+| VC1 | A judge who acquits and hangs anyway contradicts himself: a justified conclusion stays justified after the argument ends | 7 | A | **R1**: the standard counting only dialogues in progress fails its own test (`actual_fails`, #2; MC2); for bodies R1's counterfactual dialogue does it (#1), and R4 is the goods counterpart (#33) |
 | VC2 | The I–You symmetry: what is a good reason for me is one for you; denying it to "them" is scientism | 2–4 | A | **impartiality** (#23): renaming robots renames the verdict |
 | VC3 | "I was born with it" ends any request to justify a body part; an artificial part needs a history | 12 | A | **body parts** (#27): a part in the body is protected by self-ownership, one taken out is a far good |
 
@@ -576,7 +578,7 @@ of universalisation against temporal and scope critiques; Stayton (ST) is the re
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| KA1 | Temporal: a norm unjustifiable in argument is unjustifiable later too; argument aims at a norm to adopt | 6–9 | A | **R1 with R4** (#1, MC2); "the norm is adopted after" is not used |
+| KA1 | Temporal: a norm unjustifiable in argument is unjustifiable later too; argument aims at a norm to adopt | 6–9 | A | **R1**: its counterfactual dialogue, begun at each round (#1, `actual_fails`; MC2); R4 is the goods counterpart (#33); "the norm is adopted after" is not used |
 | KA2 | Scope: Aristotle must ground any Greek–barbarian distinction "in the nature of things"; "I am me" isn't a reason | 9–12 | A | **impartiality** (#23); Stayton's objection that impartiality is cheap stands (ST3), and the work is done by R1 |
 | KA3 | Those who can't argue are a technical problem; children hold latent rights, as an encrypted will (Hersum) held in trust | 13–18 | A | **custody** (#11): under prevention (R8) restraint of a future arguer is permitted and harm forbidden; never-arguers are unprotected |
 | KA4 | Block: one who has ever argued is estopped from violating rights | 15 | B | **a reading**: estoppel is consistent only under the lasting exemption (#24) |
@@ -639,7 +641,7 @@ DF1–DF12.
 | | Claim | Part | Kind | Where it stands |
 |---|---|---|---|---|
 | DF1 | Rights are a consequence of strategic behaviour, with no moral or legal support; the essay answers "why do people (often) not steal?", and its "ought" is the author's intuitions | intro, III, IV | E | **outside**: the model asks which norm can be proposed consistently, not why a norm is respected. The two answer different questions |
-| DF2 | A Schelling point: an outcome chosen because both sides see it as unique. Which outcome is unique depends on the players' categories; "to a mind of sufficient scope every number is unique" | I.A | (method) | **a conjecture the model supports**: first possession is the only standard among all that passes the test (#32, T2), found by exhaustive enumeration, not by shared categories. So it is unique for every arguer. That this makes it focal in practice is Friedman's mechanism, not a model result |
+| DF2 | A Schelling point: an outcome chosen because both sides see it as unique. Which outcome is unique depends on the players' categories; "to a mind of sufficient scope every number is unique" | I.A | (method) | **a conjecture the model supports**: first possession is the only standard among all that passes the test, given self-application (an exclusive first-holder cover) and a fresh start, for one good (#32, T2; without "alone" the test admits every dialogue counting, `covered_admits_every`), found by exhaustive enumeration, not by shared categories. So it is unique for every arguer. That this makes it focal in practice is Friedman's mechanism, not a model result |
 | DF3 | Refusing even a small tribute is credible: conceding any gives up the only focal line, and nothing limits what follows | I.B | B | **agreed, by another route**: a levy is refuted (#27), and so is "might makes right" (#1) |
 | DF4 | An agreement is a new focal point, so "the contract enforces itself". The axe and the orchard: the axeman cut the tree and wasn't paid, so his threat to cut down the orchard is credible | I.B | B/C | **split**. Whether the promise binds is a convention (C2): on the physical reading nothing is owed; on the title-transfer reading the apples are the axeman's when due, withholding them is a continuing taking, and he may seize them (C4). Cutting down the orchard is a surcharge, refuted under R7 and R7″ (#17, #35). Ending dealings, the engine's cut ties, is the response no reading forbids |
 | DF5 | "Always enforce" is credible because it is focal, not because it is more consistent than enforcing every other time | I.B | (reply) | **compatible**: the kernel's enforcement is one rule applied to every aggressor (K7) |
