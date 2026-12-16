@@ -1074,6 +1074,20 @@ the number of scenarios and weighted shares are unbiased (Knuth's estimator). Wi
 61.9–63.4% (`--check` adds the exhaustive count; test `weighted_stories_estimate_the_exhaustive_counts`). In
 worlds too large to search the estimate is the only share there is, with its spread over seeds as its error.
 
+| world (100,000 stories, seeds 1–3) | scenarios | failing | stories that failed |
+|---|---|---|---|
+| 4F 1D, h=4 | 0.8–1.2·10²⁰ | 0% | none |
+| 4F 1D, h=4, record private | 4.5–4.6·10¹⁸ | 88–94% | about 72% |
+| 4F 1D, h=4, two mistakes, preparations visible | 1.5–6.4·10²³ | 0% | none |
+| 5F 2D, one class, h=3 | 0.3–4.0·10²⁷ | 0% | none |
+| 5F 2D, one class, h=3, record private | 2.8–3.4·10²⁵ | 100% | all |
+| 6F 2D, one class, h=3 | 1.9–2.3·10²⁷ | 0% | none |
+
+No story of the default worlds fails, so their share is below what 300,000 stories can see, not shown to be
+zero. Without a shared record almost everything fails once there are two Ds; the exhaustive 2F 2D worlds
+agree (96.0% at h=1, 99.5% at h=2, against estimates of 96.1% and 99.2%). The spread of the counts over
+seeds is the estimator's heavy tail; the shares are steadier.
+
 | | 4F 1D, h=4 | 5F 2D, one class, h=3 | 6F 2D, one class, h=3 |
 |---|---|---|---|
 | stories (controls / in character / one deviation) | 2,000 (205 / 857 / 938) | 1,000 (93 / 439 / 468) | 1,000 (108 / 452 / 440) |

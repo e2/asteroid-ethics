@@ -359,11 +359,11 @@ fn draw_weighted(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> (State, f6
 }
 
 /// Estimates over `n` weighted stories of world `p` at horizon `h`: the number of scenarios, and the share that
-/// fails (weighted), with the end states as the exhaustive search counts them.
-pub fn estimate(p: Params, h: usize, n: u64, seed: u64) -> (f64, f64) {
+/// fails (weighted), with the end states as the exhaustive search counts them, and the stories that failed.
+pub fn estimate(p: Params, h: usize, n: u64, seed: u64) -> (f64, f64, u64) {
     let ctx = Ctx::new(p);
     let starts = initial_states(&ctx);
-    let (mut total, mut failed) = (0.0, 0.0);
+    let (mut total, mut failed, mut k) = (0.0, 0.0, 0);
     for i in 0..n {
         let mut rng = Rng::new(seed, i);
         let mut w = starts.len() as f64;
@@ -375,9 +375,10 @@ pub fn estimate(p: Params, h: usize, n: u64, seed: u64) -> (f64, f64) {
         total += w;
         if !conclusion(&ctx, &settle(&ctx, &s)).is_success() {
             failed += w;
+            k += 1;
         }
     }
-    (total / n as f64, if total > 0.0 { failed / total } else { 0.0 })
+    (total / n as f64, if total > 0.0 { failed / total } else { 0.0 }, k)
 }
 
 /// `ae variation sampled`
@@ -413,8 +414,8 @@ pub fn cli(p: Params, rest: &[String]) -> String {
     }
     // --estimate: weighted stories of the plain world; --check: against the exhaustive count
     if rest.iter().any(|a| a == "--estimate") {
-        let (total, fail) = estimate(p, h, n, seed);
-        let mut out = format!("estimate from {n} weighted stories (seed {seed}, h={h}): {total:.4e} scenarios, {:.3}% fail\n", 100.0 * fail);
+        let (total, fail, k) = estimate(p, h, n, seed);
+        let mut out = format!("estimate from {n} weighted stories (seed {seed}, h={h}): {total:.4e} scenarios, {:.3}% fail ({k} stories failed)\n", 100.0 * fail);
         if rest.iter().any(|a| a == "--check") {
             let (counts, _) = crate::search::run(&Ctx::new(p), h);
             let all: u128 = counts.values().sum();
@@ -455,7 +456,7 @@ mod tests {
         let (counts, _) = crate::search::run(&Ctx::new(p), 2);
         let all: u128 = counts.values().sum();
         let bad: u128 = counts.iter().filter(|(o, _)| !o.is_success()).map(|(_, c)| c).sum();
-        let (total, fail) = estimate(p, 2, 50_000, 9);
+        let (total, fail, _) = estimate(p, 2, 50_000, 9);
         assert!((total / all as f64 - 1.0).abs() < 0.03, "{total} vs {all}");
         assert!((fail - bad as f64 / all as f64).abs() < 0.02, "{fail} vs {}", bad as f64 / all as f64);
     }
