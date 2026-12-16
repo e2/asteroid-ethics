@@ -14,6 +14,7 @@
 //!               --credit --retain --resets --lapse]
 //!                                           the justification model (../docs/justification.md)
 //!   ae write-golden DIR                     golden files not yet in DIR
+//! An option a command doesn't know is an error (exit 2), so a renamed flag can't pass silently.
 //! Threads: RAYON_NUM_THREADS.
 
 use ae::ctx::Ctx;
@@ -32,6 +33,18 @@ fn main() {
         return;
     }
     let (p, rest) = Params::parse(tail);
+    // an option the command doesn't know is an error, not a default: a renamed flag must not pass silently
+    let known: &[&str] = match cmd {
+        "report" => &["--ablations"],
+        "reach" => &["--maxd"],
+        // `ae sim`'s own options (kept here: sim.rs is open in an editor)
+        "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--seed", "--showcase", "--speed", "--tries", "--type", "--vs"],
+        _ => &[],
+    };
+    if let Some(a) = rest.iter().find(|a| a.starts_with("--") && !a.contains(' ') && !known.contains(&a.as_str())) {
+        eprintln!("ae {cmd}: unknown option {a}");
+        std::process::exit(2);
+    }
     match cmd {
         "report" => print!("{}", ae::report::report_from_args(tail)),
         "sim" => print!("{}", ae::sim::sim(p, &rest)),
