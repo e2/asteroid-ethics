@@ -660,7 +660,8 @@ between two victims the first to take a good holds it and argues from it (R1), a
 from the first is a taking. The model gives "first to collect". Priority by the age of the claim, or a
 share for each (as in bankruptcy law), is a convention the victims or a covenant can choose. It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
 it held. Holding it costs whoever holds it, so a prudent victim pardons when holding costs more than the
-risk of release, as a prudent heir pardons a killer (kernel.md §5.5). For a robot no other outcome makes
+risk of release, as a prudent heir pardons a killer (kernel.md §5.5). Measured (`ae variation custody`, #55),
+the threshold is the chance the D aggresses when free times what an aggression costs. For a robot no other outcome makes
 sense: damage to it beyond what stops it or restores its victims fixes nothing. The cost of an
 aggressor that causes more than it can pay is borne by its victims under every reading. The readings
 differ only in how far they let victims protect themselves from it meanwhile. Bonds and insurance against

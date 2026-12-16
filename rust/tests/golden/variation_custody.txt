@@ -1,0 +1,62 @@
+incapacitation until settlement (#52): one D, h=6; each round a free D aggresses or not (every strategy a
+scenario; the persistent D aggresses whenever free). An aggression takes a good worth 1, which D consumes.
+Seen, it is owed: D pays from its wealth while it has any, else the loss stands and D is unsettled. Under
+R7 an unsettled D is free after its act; under R7‴ it may be held until it settles, and since it can't pay,
+until its victims pardon it, after t rounds. Holding costs the victims c a round.
+
+10% of aggressions missed, D's wealth 0 (it can't pay):
+  every strategy               acts   lost   held repeats   victims' cost at c = 0.1, 0.25, 0.5, 0.75, 1
+    R7: free after its act    3.000  3.000  0.000   1.920   3.000  3.000  3.000  3.000  3.000
+    R7‴, pardon after 1       2.175  2.175  1.650   1.095   2.340  2.588  3.000  3.412  3.825
+    R7‴, pardon after 2       1.757  1.757  2.486   0.677   2.006  2.379  3.000  3.621  4.243
+    R7‴, pardon after 3       1.553  1.553  2.894   0.472   1.842  2.276  3.000  3.724  4.447
+    R7‴, held to the horizon  1.080  1.080  3.839   0.000   1.464  2.040  3.000  3.960  4.920
+    least cost: c=0.1: R7‴, held to the horizon; c=0.25: R7‴, held to the horizon; c=0.5: a tie (every t costs the same); c=0.75: R7: free after its act; c=1: R7: free after its act
+  the persistent D
+    R7: free after its act    6.000  6.000  0.000   4.889   6.000  6.000  6.000  6.000  6.000
+    R7‴, pardon after 1       3.275  3.275  2.725   2.164   3.547  3.956  4.637  5.319  6.000
+    R7‴, pardon after 2       2.218  2.218  3.782   1.107   2.596  3.164  4.109  5.055  6.000
+    R7‴, pardon after 3       2.191  2.191  3.809   1.080   2.572  3.143  4.096  5.048  6.000
+    R7‴, held to the horizon  1.111  1.111  4.889   0.000   1.600  2.333  3.556  4.778  6.000
+    least cost: c=0.1: R7‴, held to the horizon; c=0.25: R7‴, held to the horizon; c=0.5: R7‴, held to the horizon; c=0.75: R7‴, held to the horizon; c=1: a tie (every t costs the same)
+
+50% of aggressions missed, D's wealth 0 (it can't pay):
+  every strategy               acts   lost   held repeats   victims' cost at c = 0.1, 0.25, 0.5, 0.75, 1
+    R7: free after its act    3.000  3.000  0.000   1.356   3.000  3.000  3.000  3.000  3.000
+    R7‴, pardon after 1       2.480  2.480  1.040   0.836   2.584  2.740  3.000  3.260  3.520
+    R7‴, pardon after 2       2.167  2.167  1.665   0.523   2.334  2.584  3.000  3.416  3.833
+    R7‴, pardon after 3       1.957  1.957  2.087   0.312   2.165  2.478  3.000  3.522  4.043
+    R7‴, held to the horizon  1.644  1.644  2.712   0.000   1.915  2.322  3.000  3.678  4.356
+    least cost: c=0.1: R7‴, held to the horizon; c=0.25: R7‴, held to the horizon; c=0.5: a tie (every t costs the same); c=0.75: R7: free after its act; c=1: R7: free after its act
+  the persistent D
+    R7: free after its act    6.000  6.000  0.000   4.031   6.000  6.000  6.000  6.000  6.000
+    R7‴, pardon after 1       4.219  4.219  1.781   2.250   4.397  4.664  5.109  5.555  6.000
+    R7‴, pardon after 2       3.344  3.344  2.656   1.375   3.609  4.008  4.672  5.336  6.000
+    R7‴, pardon after 3       2.969  2.969  3.031   1.000   3.272  3.727  4.484  5.242  6.000
+    R7‴, held to the horizon  1.969  1.969  4.031   0.000   2.372  2.977  3.984  4.992  6.000
+    least cost: c=0.1: R7‴, held to the horizon; c=0.25: R7‴, held to the horizon; c=0.5: R7‴, held to the horizon; c=0.75: R7‴, held to the horizon; c=1: a tie (every t costs the same)
+
+10% of aggressions missed, D's wealth 2:
+  every strategy               acts   lost   held repeats   victims' cost at c = 0.1, 0.25, 0.5, 0.75, 1
+    R7: free after its act    3.000  1.191  0.000   1.920   1.191  1.191  1.191  1.191  1.191
+    R7‴, pardon after 1       2.776  0.967  0.448   1.696   1.012  1.079  1.191  1.303  1.415
+    R7‴, pardon after 2       2.676  0.867  0.648   1.595   0.932  1.029  1.191  1.353  1.515
+    R7‴, pardon after 3       2.630  0.822  0.739   1.550   0.895  1.006  1.191  1.376  1.561
+    R7‴, held to the horizon  2.630  0.822  0.739   1.550   0.895  1.006  1.191  1.376  1.561
+    least cost: c=0.1: a tie (every t costs the same); c=0.25: a tie (every t costs the same); c=0.5: a tie (every t costs the same); c=0.75: R7: free after its act; c=1: R7: free after its act
+  the persistent D
+    R7: free after its act    6.000  4.000  0.000   4.889   4.000  4.000  4.000  4.000  4.000
+    R7‴, pardon after 1       4.352  2.353  1.648   3.241   2.517  2.764  3.176  3.588  4.000
+    R7‴, pardon after 2       4.061  2.061  1.939   2.950   2.255  2.546  3.030  3.515  4.000
+    R7‴, pardon after 3       3.332  1.332  2.668   2.221   1.599  1.999  2.666  3.333  4.000
+    R7‴, held to the horizon  3.332  1.332  2.668   2.221   1.599  1.999  2.666  3.333  4.000
+    least cost: c=0.1: a tie (every t costs the same); c=0.25: a tie (every t costs the same); c=0.5: a tie (every t costs the same); c=0.75: a tie (every t costs the same); c=1: a tie (every t costs the same)
+
+A D that can pay is held for nothing: it settles at once, and holding never starts. For one that can't, a
+round of holding prevents the loss it would cause if free that round, and costs c. So prudence holds it
+while c is below the chance it aggresses in a free round, times what an aggression costs its victims: for
+the persistent D that is the whole good (hold to the horizon whenever c < 1), for the average over every
+strategy about half. Under R7 there is no choice: the D is free after each act and every repeat is lost.
+Holding never recovers a loss; it prevents the next. Missing more acts weakens it, since only a seen act
+can start a hold. A D with some wealth is held only once it runs out. The model is corroboration: it
+measures prudence under R7‴, it selects no reading.

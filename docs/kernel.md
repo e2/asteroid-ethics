@@ -981,6 +981,25 @@ judged by it, every reading deferring to their choice. Nothing stands for a sign
 on common ground (Lean `risk_run`, `covenant_never_grows`). The kernel keeps to common ground. R15 is a
 premise it could take, and covenant communities (kernel §5) can take more by contract.
 
+### 9.15 Incapacitation of a D that can't pay (`ae variation custody`)
+
+The kernel treats goods abstractly: a D's debt is always paid, by its pledge or by seizure, so a D that
+can't pay never arises here. A separate model (`rust/src/custody.rs`) isolates it. One D and its victims,
+six rounds. Each round a free D aggresses or not: every strategy is a scenario, and the persistent D, which
+aggresses whenever free, is shown apart. An aggression consumes a good worth 1. A seen one is owed: D pays
+from its wealth while it has any; otherwise the loss stands and D is unsettled. Under R7 it is free after its
+act. Under R7‴ (premises.md #52) it may be held until it settles, and since it can't pay, until its victims
+pardon it, after `t` rounds. Holding costs the victims `c` a round.
+
+With a tenth of acts missed and a D that can't pay, holding to the horizon cuts what is lost from 3.00 to
+1.08 goods over every strategy (6.00 to 1.11 for the persistent D), and repeats from 1.92 to none. It costs
+3.84 rounds of holding (4.89). So prudence holds while `c` is below the chance the D aggresses in a free
+round times what an aggression costs. That is 1 for the persistent D and 0.5 averaged over every strategy;
+at the threshold every `t` costs the same. Above it, pardon at once. Missing half the acts weakens holding
+(1.64 lost), since only a seen act can start one. A D with wealth is held only once it runs out. Under R7
+there is no choice: every repeat is lost. Holding never recovers a loss; it prevents the next. This measures
+prudence under R7‴, a reading the test passes; it selects none.
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument
