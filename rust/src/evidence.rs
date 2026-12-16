@@ -622,13 +622,13 @@ pub fn coverage(nf: u8, h: usize) -> String {
 /// A deterrable D (docs/kernel.md §11): the kernel's D tries every strategy, so nothing in the kernel is
 /// deterred. Here a D that chooses weighs what an aggression gains it (G, kept if it goes free) against what it
 /// costs to act (c) and what it loses if stopped: the gain itself (returned, the just response) and, under a
-/// punishment the model refutes (#24), s times the gain more. It aggresses iff p G - (1 - p) s G > c, with p the
+/// punishment (refuted beyond the act's degree, permitted up to it only under R7′: #24), s times the gain more. It aggresses iff p G - (1 - p) s G > c, with p the
 /// chance an aggression goes free, measured as the share of D's aggressing strategies that end free.
 pub fn deterrable(nf: u8, h: usize) -> String {
     let mut out = format!("deterrable D: {nf} functional units + D, h={h}, burden of proof. p: share of D's aggressing strategies\n");
     out += "that end with it free. A D that weighs gain G against an act cost c is deterred under the just response\n";
     out += "(restitution, no punishment) iff p < c/G. s: the punishment, in multiples of G, that would deter a D whose act\n";
-    out += "costs nothing (p/(1-p)); it is refuted (#24), so it is shown only for comparison\n";
+    out += "costs nothing (p/(1-p)); beyond the act's degree it is refuted, up to it only R7′ permits it (#24): for comparison\n";
     out += &format!("  {:>6} {:16} {:>7}  {:>10}\n", "missed", "proof", "p", "s needed");
     for k in [0u8, 1, 2, 5, 10] {
         for (pn, pr) in [("two testimonies", Proof::Two), ("own sight", Proof::Own)] {
@@ -640,7 +640,8 @@ pub fn deterrable(nf: u8, h: usize) -> String {
     }
     out += "\nunder the just response a D is deterred exactly when the chance it goes free is below what acting costs it,\n";
     out += "relative to the gain: certainty is the only lever. Severity would also deter, but every degree of it beyond\n";
-    out += "return is punishment, which the test refutes. So the just order deters through certainty alone. That is what\n";
+    out += "return is punishment: refuted beyond the act's degree, and up to it permitted only under R7′, which common\n";
+    out += "ground excludes (#51). So on common ground the just order deters through certainty alone. That is what\n";
     out += "criminology finds works best (Nagin 2013), here for a different reason: severity is excluded, not weak\n";
     out
 }

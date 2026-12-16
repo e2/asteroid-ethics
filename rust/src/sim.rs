@@ -18,7 +18,7 @@
 //! (strikes, faults, or answers an aggressor) mines half. Rogues only take, unless `--rogues-mine`. A
 //! taking moves half the victim's ore; when the engine says it is answered, the taker gives it back
 //! (restitution), pays its victims for the work they lost answering it (compensation; `--no-compensate`
-//! for none), and under `--punish on` as much again (punishment, which the model refutes). Compensation
+//! for none), and under `--punish on` as much again (punishment, refuted under R7 and R7″ and permitted only under R7′). Compensation
 //! for lost work is a convention of the display: the model finds compensation for a destroyed good
 //! consistent under liability (R7″, #35) and refuted under R7, and lost work is not a good that existed,
 //! so counting it is a further step (a consequence, as in C11) the model hasn't tested. Defenders who
