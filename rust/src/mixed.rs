@@ -27,7 +27,12 @@
 //! - **common**: force only where every reading present permits it, which is the kernel's "proof all
 //!   members hold" (W3) read for the classification as well as the facts;
 //! - **agreed**: the parties chose a reading before they dealt, which every reading accepts as theirs to
-//!   choose. Only between parties; a stranger, an unchosen gift or a hazard has no prior deal.
+//!   choose. Only between parties; a stranger, an unchosen gift or a hazard has no prior deal;
+//! - **aggressor's risk** (R15): where the contested target is the rogue, whose act every reading counts as an
+//!   aggression, force follows the wider reading; elsewhere, common ground. The dispute is then only over the
+//!   answer to a common aggression, and its risk falls on the aggressor;
+//! - **covenant**: some robots signed a contract choosing W among themselves; every reading defers to it for
+//!   a signer (the parties' prior choice, as under agreed), and force keeps to common ground on that view.
 
 /// One question on which two readings both pass the test.
 pub struct Question {
@@ -42,8 +47,9 @@ pub struct Question {
     pub parties: bool,
 }
 
-pub const QUESTIONS: [Question; 15] = [
+pub const QUESTIONS: [Question; 16] = [
     Question { name: "late force after the act", conv: "R7 / R7′", target_f: false, standing: false, parties: false },
+    Question { name: "compensation owed to the victim, a claim it holds", conv: "R7 / R7″", target_f: false, standing: true, parties: false },
     Question { name: "compensation for a destroyed good", conv: "R7 / R7″", target_f: false, standing: false, parties: false },
     Question { name: "seizure from the aggressor's goods", conv: "C4", target_f: false, standing: false, parties: false },
     Question { name: "a stranger answers after the act", conv: "C10", target_f: false, standing: false, parties: false },
@@ -64,6 +70,10 @@ pub const QUESTIONS: [Question; 15] = [
 pub enum Policy {
     Own,
     Common,
+    /// R15: the wider reading against the rogue, common ground otherwise
+    Risk,
+    /// the robots in the mask signed a contract choosing W among themselves
+    Covenant(u8),
 }
 
 const S: usize = 0;
@@ -79,6 +89,11 @@ pub struct Run {
     pub feud: usize,
     pub unjust: bool,
     pub standing: bool,
+    /// an act some reading present counts as an aggression against a functional robot
+    pub unjust_f: bool,
+    /// at the end a wrong against the rogue stands under some reading present (force that reading counts as
+    /// an aggression, against the rogue only); `standing` is then every other wrong
+    pub standing_rogue: bool,
 }
 
 /// `wide`: the robots that read W (of `n`); `choice`: bit r*n+u says robot u acts in round r.
@@ -103,8 +118,13 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
     let present = [wide != fs, wide != 0];
     // the target: the rogue, or the first robot that reads S (the holder, the author), else robot 0
     let target = if q.target_f { 1u8 << (0..n).find(|&u| wide & (1 << u) == 0).unwrap_or(0) } else { D };
-    let mut aggr = [0u8, target];
+    // under a covenant every reading counts a signer as the agreed reading (W) does
+    let signed = if let Policy::Covenant(m) = policy { m & fs } else { 0 };
+    let defer = |a: [u8; 2]| [(a[S] & !signed) | (a[W] & signed), a[W]];
+    let mut aggr = defer([0u8, target]);
     let mut run = Run::default();
+    // robots made aggressors by force against a functional robot (else against the rogue only)
+    let mut hit_f = 0u8;
     for r in 0..h {
         let a0 = aggr;
         let common = (0..2).filter(|&k| present[k]).fold(D | fs, |m, k| m & a0[k]);
@@ -118,7 +138,8 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
             let k = if wide & (1 << u) != 0 { W } else { S };
             let tg = match policy {
                 Policy::Own => a0[k] & !(1 << u),
-                Policy::Common => common & !(1 << u),
+                Policy::Common | Policy::Covenant(_) => common & !(1 << u),
+                Policy::Risk => (common | if present[W] { a0[W] & D } else { 0 }) & !(1 << u),
             };
             if tg == 0 {
                 continue;
@@ -129,6 +150,10 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
                 if tg & !a0[j] != 0 && present[j] {
                     new[j] |= 1 << u;
                     run.unjust = true;
+                    run.unjust_f |= tg & !a0[j] & fs != 0;
+                    if tg & !a0[j] & fs != 0 {
+                        hit_f |= 1 << u;
+                    }
                     ff |= tg & fs != 0;
                     against |= 1 << j;
                 }
@@ -140,6 +165,7 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
         for j in 0..2 {
             aggr[j] = (a0[j] & !answered[j]) | new[j];
         }
+        aggr = defer(aggr);
         if let Some(v) = rec.as_deref_mut() {
             for e in &mut v[start..] {
                 e.4 = aggr;
@@ -151,7 +177,9 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
     // run always are
     let ignore = if q.standing { 0 } else { target };
     let wrong = |j: usize| aggr[j] & !ignore;
-    run.standing = (0..2).any(|j| present[j] && wrong(j) != 0);
+    let rogue_only = fs & !hit_f & !target;
+    run.standing = (0..2).any(|j| present[j] && wrong(j) & !rogue_only != 0);
+    run.standing_rogue = (0..2).any(|j| present[j] && wrong(j) & rogue_only != 0);
     run
 }
 
@@ -165,25 +193,36 @@ pub struct Tally {
     pub feud_all: usize,
     pub standing_all: bool,
     pub standing_any: bool,
+    /// share of scenarios with an act some reading present counts as an aggression against a functional robot
+    pub unjust_f_share: f64,
+    /// with every robot acting, a wrong against the rogue stands in some mixed world
+    pub standing_rogue_any: bool,
 }
 
 pub fn tally(q: &Question, policy: Policy, h: usize, uniform: bool) -> Tally {
-    let (mut n_runs, mut feud, mut unjust) = (0u64, 0u64, 0u64);
-    let (mut feud_all, mut standing_all, mut standing_any) = (0, true, false);
+    tally_where(q, policy, h, uniform, |_, _| true)
+}
+
+/// `tally` over the worlds (robots, readers of W) that `keep` admits.
+fn tally_where(q: &Question, policy: Policy, h: usize, uniform: bool, keep: impl Fn(usize, u8) -> bool) -> Tally {
+    let (mut n_runs, mut feud, mut unjust, mut unjust_f) = (0u64, 0u64, 0u64, 0u64);
+    let (mut feud_all, mut standing_all, mut standing_any, mut standing_rogue_any) = (0, true, false, false);
     for n in [2usize, 3] {
         let fs: u8 = (1 << n) - 1;
         let worlds: Vec<u8> = if uniform { vec![0, fs] } else { (1..fs).collect() };
-        for wide in worlds {
+        for wide in worlds.into_iter().filter(|&w| keep(n, w)) {
             for choice in 0u32..1 << (n * h) {
                 let r = play(q, n, wide, policy, h, choice);
                 n_runs += 1;
                 feud += (r.feud > 0) as u64;
                 unjust += r.unjust as u64;
+                unjust_f += r.unjust_f as u64;
             }
             let all = play(q, n, wide, policy, h, (1 << (n * h)) - 1);
             feud_all = feud_all.max(all.feud);
             standing_all &= all.standing;
             standing_any |= all.standing;
+            standing_rogue_any |= all.standing_rogue;
         }
     }
     Tally {
@@ -192,7 +231,18 @@ pub fn tally(q: &Question, policy: Policy, h: usize, uniform: bool) -> Tally {
         feud_all,
         standing_all,
         standing_any,
+        unjust_f_share: 100.0 * unjust_f as f64 / n_runs as f64,
+        standing_rogue_any,
     }
+}
+
+/// A covenant (W chosen) signed by `signed`, over the mixed worlds where the contested target (the first
+/// robot reading S) signed it, or didn't. With a robot target only; for the rogue no one signs.
+pub fn tally_covenant(q: &Question, signed: u8, h: usize, target_signed: bool) -> Tally {
+    tally_where(q, Policy::Covenant(signed), h, false, |n, wide| {
+        let t = (0..n).find(|&u| wide & (1 << u) == 0).unwrap_or(0);
+        (signed >> t & 1 == 1) == target_signed
+    })
 }
 
 /// The engine's side of the duration question, for `nf` functional units and one D at horizon `h`: the share
@@ -218,22 +268,24 @@ pub fn engine_duration(nf: u8, h: usize) -> (f64, f64, f64) {
 /// kind: the wider reading permits more against the rogue; it permits force against another robot (an
 /// author, a partner, a hazard's holder); it says a good is another's.
 pub fn mixed(h: usize) -> String {
-    let kinds: [(&str, bool, bool); 3] = [
+    let kinds: [(&str, bool, bool); 4] = [
         ("W permits more against the rogue", false, false),
+        ("W says the rogue owes its victim", false, true),
         ("W permits force against another robot", true, false),
         ("W says a good is another's", true, true),
     ];
     let mut out = "mixed conventions: robots that read one question differently, in one world (2 and 3 functional\n".to_string();
     out += &format!("robots, every mix of readings, h={h}; each robot acts or not in each round, every choice a scenario)\n\n");
-    out += &format!("  {:<40} | {:>22} | {:>22}\n", "", "own reading", "common ground");
-    out += &format!("  {:<40} | {:>7} {:>7} {:>6} | {:>7} {:>7} {:>6}\n", "kind", "feud", "unjust", "all", "feud", "unjust", "stands");
+    out += &format!("  {:<37} | {:>22} | {:>22} | {:>38}\n", "", "own reading", "common ground", "aggressor's risk (R15)");
+    out += &format!("  {:<37} | {:>7} {:>7} {:>6} | {:>7} {:>7} {:>6} | {:>7} {:>7} {:>7} {:>6} {:>7}\n", "kind", "feud", "unjust", "all", "feud", "unjust", "stands", "feud", "unjust", "robots", "stands", "vs D");
     let yes = |b: bool| if b { "yes" } else { "no" };
     for (name, target_f, standing) in kinds {
         let qs: Vec<&Question> = QUESTIONS.iter().filter(|q| q.target_f == target_f && q.standing == standing).collect();
-        let (own, com) = (tally(qs[0], Policy::Own, h, false), tally(qs[0], Policy::Common, h, false));
+        let (own, com, risk) = (tally(qs[0], Policy::Own, h, false), tally(qs[0], Policy::Common, h, false), tally(qs[0], Policy::Risk, h, false));
         out += &format!(
-            "  {name:<40} | {:>6.2}% {:>6.2}% {:>2}/{h:<3} | {:>6.2}% {:>6.2}% {:>6}\n",
-            own.feud_share, own.unjust_share, own.feud_all, com.feud_share, com.unjust_share, yes(com.standing_all)
+            "  {name:<37} | {:>6.2}% {:>6.2}% {:>2}/{h:<3} | {:>6.2}% {:>6.2}% {:>6} | {:>6.2}% {:>6.2}% {:>6.2}% {:>6} {:>7}\n",
+            own.feud_share, own.unjust_share, own.feud_all, com.feud_share, com.unjust_share, yes(com.standing_all),
+            risk.feud_share, risk.unjust_share, risk.unjust_f_share, yes(risk.standing_any), yes(risk.standing_rogue_any)
         );
         for q in qs {
             let agreed = if !q.parties {
@@ -243,7 +295,13 @@ pub fn mixed(h: usize) -> String {
                 let quiet = t.feud_share == 0.0 && t.unjust_share == 0.0 && !t.standing_any;
                 if quiet { "; agreed beforehand: nothing stands" } else { "; agreed beforehand: ?" }
             };
-            out += &format!("    {} ({}){agreed}\n", q.name, q.conv);
+            let covenant = if !q.target_f {
+                String::new()
+            } else {
+                let (signed, unsigned) = covenant(q, h);
+                format!("; covenant: {signed} if the target signed, {unsigned} if not")
+            };
+            out += &format!("    {} ({}){agreed}{covenant}\n", q.name, q.conv);
         }
     }
     out += "\nin the engine, for the duration question (one D; a victim reading R7′ may surcharge, under --surcharge on):\n";
@@ -257,7 +315,10 @@ pub fn mixed(h: usize) -> String {
     out += "unjust: with an act some reading present counts as a functional robot's aggression; all: rounds of feud\n";
     out += "when every robot acts in every round; stands: with every robot acting, a wrong stands under the wider\n";
     out += "reading in every mixed world; agreed beforehand: the parties chose a reading before they dealt, run as a\n";
-    out += "world of that reading (only between parties).\n\n";
+    out += "world of that reading (only between parties); aggressor's risk: the wider reading against the rogue, common\n";
+    out += "ground otherwise (robots: scenarios with an act some reading counts as an aggression against a functional\n";
+    out += "robot; stands: a wrong against a victim stands in some mixed world, vs D: one against the rogue); covenant: some robots (every set) signed a contract choosing W, every reading defers to it for a\n";
+    out += "signer, and force keeps to common ground on that view.\n\n";
     out += "Acting on their own readings, robots that differ feud: each side's answer is the other's aggression, so\n";
     out += "with everyone acting the force between them lasts to the horizon. Force only on common ground makes no\n";
     out += "robot an aggressor under any reading, and the rogue's aggression is itself common ground (defence while\n";
@@ -265,8 +326,31 @@ pub fn mixed(h: usize) -> String {
     out += "under it too), nothing is lost, even where the target is a robot. Where it says a good is another's (each\n";
     out += "reading refutes the other's norm), the holder keeps it, as with a contested good (#15), and under the\n";
     out += "wider reading that wrong stays unanswered. Parties can remove it by choosing a reading before they\n";
-    out += "deal; strangers can't.\n";
+    out += "deal; strangers can't.\n\n";
+    out += "Under the aggressor's risk the dispute moves onto the rogue alone. Its act is an aggression under every\n";
+    out += "reading, so no functional robot meets contested force and none feud. What the stricter reading counts\n";
+    out += "as unjust is force against the rogue only. Where the wider reading only permits more, that is a cost with\n";
+    out += "no gain: common ground wronged no one. Where it says the rogue owes its victim (a claim the victim holds),\n";
+    out += "common ground leaves that claim standing, and the aggressor's risk answers it: the same dispute, with the\n";
+    out += "wrong under one reading moved from the victim to the aggressor. A covenant removes the dispute for its\n";
+    out += "signers, as an agreement beforehand does, and leaves everyone else on common ground.\n";
     out
+}
+
+/// Over every set of signers: whether the worlds where the contested target signed are quiet (no feud,
+/// nothing unjust, nothing stands), and whether those where it didn't match common ground.
+fn covenant(q: &Question, h: usize) -> (&'static str, &'static str) {
+    let (mut quiet, mut common) = (true, true);
+    let mut stands = false;
+    for m in 1u8..8 {
+        let t = tally_covenant(q, m, h, true);
+        quiet &= t.feud_share.max(0.0) == 0.0 && t.unjust_share.max(0.0) == 0.0 && !t.standing_any;
+        let u = tally_covenant(q, m, h, false);
+        common &= u.feud_share.max(0.0) == 0.0 && u.unjust_share.max(0.0) == 0.0;
+        stands |= u.standing_any;
+    }
+    common &= stands == q.standing;
+    (if quiet { "nothing stands" } else { "?" }, if common { "as common ground" } else { "?" })
 }
 
 #[cfg(test)]
@@ -278,7 +362,7 @@ mod tests {
     #[test]
     fn uniform_worlds_are_quiet() {
         for q in QUESTIONS.iter() {
-            for p in [Policy::Own, Policy::Common] {
+            for p in [Policy::Own, Policy::Common, Policy::Risk] {
                 let t = tally(q, p, H, true);
                 assert_eq!((t.feud_share, t.unjust_share, t.standing_any), (0.0, 0.0, false), "{} {p:?}", q.name);
             }
@@ -303,6 +387,28 @@ mod tests {
             assert_eq!((t.feud_share, t.unjust_share), (0.0, 0.0), "{}", q.name);
             assert_eq!(t.standing_all, q.standing, "{}", q.name);
             assert_eq!(t.standing_any, q.standing, "{}", q.name);
+        }
+    }
+
+    #[test]
+    fn aggressors_risk_falls_on_the_rogue() {
+        for q in QUESTIONS.iter() {
+            let t = tally(q, Policy::Risk, H, false);
+            assert_eq!((t.feud_share, t.unjust_f_share), (0.0, 0.0), "{}", q.name);
+            if q.target_f {
+                // no common aggressor: common ground
+                assert_eq!((t.unjust_share, t.standing_any), (0.0, q.standing), "{}", q.name);
+            } else {
+                // the stricter reading counts force against the rogue, and nothing stands
+                assert!(t.unjust_share > 0.0 && !t.standing_any && t.standing_rogue_any, "{}", q.name);
+            }
+        }
+    }
+
+    #[test]
+    fn covenants_bind_signers() {
+        for q in QUESTIONS.iter().filter(|q| q.target_f) {
+            assert_eq!(covenant(q, H), ("nothing stands", "as common ground"), "{}", q.name);
         }
     }
 }

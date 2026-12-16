@@ -660,7 +660,43 @@ risk of release, as a prudent heir pardons a killer (kernel.md §5.5). For a rob
 sense: damage to it beyond what stops it or restores its victims fixes nothing. The cost of an
 aggressor that causes more than it can pay is borne by its victims under every reading. The readings
 differ only in how far they let victims protect themselves from it meanwhile. Bonds and insurance against
-it can be required in advance by contract (R15, kernel.md §5.4).
+it can be required in advance by contract (a covenant, below).
+
+**The aggressor's risk (R15, #53).** The test passes R7, R7‴ and R7′ alike, so it can't say which one an a
+priori model uses. The choice can't be avoided either: a society that answers a common aggression no
+further than common ground has chosen R7. Common ground (force only where every reading present permits
+it: W3 read for the classification as well as the facts) wrongs no one under any reading where the wider
+reading only permits more, since a permission left unused wrongs no one. Where the wider reading makes the
+answer owed to the victim (compensation as a claim it holds), common ground leaves that claim standing, so
+the victim bears the wrong under that reading (`ae variation mixed`, "W says the rogue owes its victim").
+There every resolution leaves a wrong under some reading, and the only question is whom it falls on. R15
+puts it on the aggressor. It is a premise, argued for, not derived:
+- *avoidability*: the aggressor could have avoided the whole dispute by an act every reading permits, and
+  the victim couldn't avoid it by any act of its own;
+- *known guilt*: common ground rests on proof (W3), since force needs proof all hold because its target may
+  be innocent. Here every reading agrees the target aggressed. The doubt is about the remedy, not the fact,
+  so the presumption that protects the innocent has no one to protect;
+- *bound*: the answer stays within a reading that passes the test. It never goes beyond the act's degree,
+  and it ends at settlement. After settlement the victim bears no risk, and R15 leaves the dispute over late
+  force for good to common ground.
+
+What it costs is exact (`ae variation mixed`): under R15 no functional robot meets contested force and none
+feud, and no wrong against a victim stands. The stricter reading counts the answers to the rogue as
+aggressions, against the rogue only (Lean `risk_run`). Where the wider reading only permits more, that is all
+R15 does: it moves no wrong off a victim and adds one against the aggressor. There its case rests on prudence:
+an aggressor left free may strike again. That is a consequence, which the model doesn't treat as a ground
+(literature KP2). So R15 is strongest for what is owed: making the victim whole, and holding the aggressor
+until it is.
+
+Where the classification of the act itself is disputed (credit, promises, fraud, authorship, a hazard), there
+is no common aggressor and R15 doesn't apply. There the remedy is a **covenant**: robots that choose a
+reading by contract are judged by it, and every reading defers to their choice (premised in #51). For
+signers nothing is left standing, and everyone else stays on common ground (Lean `covenant_never_grows`,
+any number of robots and rounds). Terms that go beyond every passing reading are then contractual only:
+custody for dangerousness after settlement, compensation to third parties for what an aggression cost
+them, damages multiplied for the chance of going free, a bond or insurance required of members, and
+automatic pardons for ambiguous cases. A robot that deals with a signer without a contract stays on common
+ground, and R15 applies to it only as a common aggressor.
 
 For drones, two
 internal premises, since every autonomous robot was once a drone:

@@ -3987,4 +3987,65 @@ theorem own_feud (us ts : List Nat) (rd acts : Nat → Bool) (hsub : ∀ u ∈ u
     · obtain ⟨u, hu, k, h1, h2⟩ := own_step us ts rd acts a hall both hi hd
       exact ⟨u, hsub u hu, k, h1, h2⟩
 
+/-- The aggressor's risk (R15): force goes either where every reading counts the target, or against a unit in
+`R`, the common aggressors (whose act every reading counted). Then every new aggressor under any reading used
+force against a common aggressor: the contested wrong falls on them alone. -/
+theorem risk_step (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) (ks : List Bool) (R : Nat → Bool)
+    (hc : ∀ u t, tg u t = true → (∀ k ∈ ks, a k t = true) ∨ R t = true) :
+    ∀ k ∈ ks, ∀ x, step us ts tg a k x = true → a k x = true ∨ ∃ t, tg x t = true ∧ R t = true := by
+  intro k hk x h
+  simp only [step, Bool.or_eq_true, Bool.and_eq_true, List.any_eq_true] at h
+  rcases h with ⟨h1, _⟩ | ⟨_, t, _, h2, h3⟩
+  · exact Or.inl h1
+  · rcases hc x t h2 with hall | hr
+    · have := hall k hk; simp_all
+    · exact Or.inr ⟨t, h2, hr⟩
+
+/-- So at every round: a robot that any reading present counts as an aggressor was one at the start, or used
+force against a common aggressor at some point. -/
+theorem risk_run (us ts : List Nat) (pol : Agg → Nat → Nat → Bool) (ks : List Bool) (R : Nat → Bool)
+    (hc : ∀ a u t, pol a u t = true → (∀ k ∈ ks, a k t = true) ∨ R t = true) :
+    ∀ n a, ∀ k ∈ ks, ∀ x, run us ts pol n a k x = true →
+      a k x = true ∨ ∃ a' t, pol a' x t = true ∧ R t = true := by
+  intro n
+  induction n with
+  | zero => intro a k _ x h; exact Or.inl h
+  | succ n ih =>
+    intro a k hk x h
+    rcases ih _ k hk x h with h1 | h1
+    · rcases risk_step us ts (pol a) a ks R (hc a) k hk x h1 with h2 | ⟨t, h2, h3⟩
+      · exact Or.inl h2
+      · exact Or.inr ⟨a, t, h2, h3⟩
+    · exact Or.inr h1
+
+/-- A covenant: the robots `sg` signed a contract choosing the reading `ag`, and every reading defers to it
+for a signer. -/
+def defer (sg : Nat → Bool) (ag : Bool) (a : Agg) : Agg := fun k x => if sg x then a ag x else a k x
+
+/-- Rounds under a covenant: each round's counts, with every reading deferring to the agreed one for signers. -/
+def runC (us ts : List Nat) (sg : Nat → Bool) (ag : Bool) (pol : Agg → Nat → Nat → Bool) : Nat → Agg → Agg
+  | 0, a => a
+  | n + 1, a => runC us ts sg ag pol n (defer sg ag (step us ts (pol a) a))
+
+/-- Force on common ground, read with the covenant, makes no one an aggressor under any reading: signers are
+judged by the reading they chose, everyone else as before (`common_never_grows`). -/
+theorem covenant_never_grows (us ts : List Nat) (sg : Nat → Bool) (ag : Bool) (pol : Agg → Nat → Nat → Bool)
+    (ks : List Bool) (hag : ag ∈ ks) (hc : ∀ a u t, pol a u t = true → ∀ k ∈ ks, a k t = true) :
+    ∀ n a, (∀ k x, sg x = true → a k x = a ag x) →
+      ∀ k ∈ ks, ∀ x, runC us ts sg ag pol n a k x = true → a k x = true := by
+  intro n
+  induction n with
+  | zero => intro a _ k _ x h; exact h
+  | succ n ih =>
+    intro a hd k hk x h
+    have hd1 : ∀ k x, sg x = true → defer sg ag (step us ts (pol a) a) k x = defer sg ag (step us ts (pol a) a) ag x := by
+      intro k x hx; simp [defer, hx]
+    have h1 := ih _ hd1 k hk x h
+    have cs := common_step us ts (pol a) a ks (hc a)
+    by_cases hx : sg x = true
+    · simp only [defer, hx, ite_true] at h1
+      rw [hd k x hx]; exact cs ag hag x h1
+    · simp only [defer, hx] at h1
+      exact cs k hk x (by simpa using h1)
+
 end AE.Mixed

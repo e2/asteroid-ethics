@@ -1,26 +1,28 @@
 mixed conventions: robots that read one question differently, in one world (2 and 3 functional
 robots, every mix of readings, h=4; each robot acts or not in each round, every choice a scenario)
 
-                                           |            own reading |          common ground
-  kind                                     |    feud  unjust    all |    feud  unjust stands
-  W permits more against the rogue         |  81.76%  96.62%  3/4   |   0.00%   0.00%     no
+                                        |            own reading |          common ground |                 aggressor's risk (R15)
+  kind                                  |    feud  unjust    all |    feud  unjust stands |    feud  unjust  robots stands    vs D
+  W permits more against the rogue      |  81.76%  96.62%  3/4   |   0.00%   0.00%     no |   0.00%  99.97%   0.00%     no     yes
     late force after the act (R7 / R7′)
     compensation for a destroyed good (R7 / R7″)
     seizure from the aggressor's goods (C4)
     a stranger answers after the act (C10)
     a silencing taking answered as a strike (C11)
-  W permits force against another robot    |  96.62%  96.62%  4/4   |   0.00%   0.00%     no
-    the author of an order answers (C5)
-    an uncontained hazard's holder answers (C12)
-    a partner answers for the project (C13); agreed beforehand: nothing stands
-  W says a good is another's               |  96.62%  96.62%  4/4   |   0.00%   0.00%    yes
-    credit: title on delivery or payment (C1); agreed beforehand: nothing stands
-    a promise binds (C2); agreed beforehand: nothing stands
-    a gift of the means to argue (C3); agreed beforehand: nothing stands
-    a robot holds for an owner (C6); agreed beforehand: nothing stands
-    a gift obtained by fraud (C8); agreed beforehand: nothing stands
-    a dropped good one worked on (C7)
-    a gift its receiver didn't choose (C9)
+  W says the rogue owes its victim      |  81.76%  96.62%  3/4   |   0.00%   0.00%    yes |   0.00%  99.97%   0.00%     no     yes
+    compensation owed to the victim, a claim it holds (R7 / R7″)
+  W permits force against another robot |  96.62%  96.62%  4/4   |   0.00%   0.00%     no |   0.00%   0.00%   0.00%     no      no
+    the author of an order answers (C5); covenant: nothing stands if the target signed, as common ground if not
+    an uncontained hazard's holder answers (C12); covenant: nothing stands if the target signed, as common ground if not
+    a partner answers for the project (C13); agreed beforehand: nothing stands; covenant: nothing stands if the target signed, as common ground if not
+  W says a good is another's            |  96.62%  96.62%  4/4   |   0.00%   0.00%    yes |   0.00%   0.00%   0.00%    yes      no
+    credit: title on delivery or payment (C1); agreed beforehand: nothing stands; covenant: nothing stands if the target signed, as common ground if not
+    a promise binds (C2); agreed beforehand: nothing stands; covenant: nothing stands if the target signed, as common ground if not
+    a gift of the means to argue (C3); agreed beforehand: nothing stands; covenant: nothing stands if the target signed, as common ground if not
+    a robot holds for an owner (C6); agreed beforehand: nothing stands; covenant: nothing stands if the target signed, as common ground if not
+    a gift obtained by fraud (C8); agreed beforehand: nothing stands; covenant: nothing stands if the target signed, as common ground if not
+    a dropped good one worked on (C7); covenant: nothing stands if the target signed, as common ground if not
+    a gift its receiver didn't choose (C9); covenant: nothing stands if the target signed, as common ground if not
 
 in the engine, for the duration question (one D; a victim reading R7′ may surcharge, under --surcharge on):
   2F, h=3: a victim surcharges in 39.50% of scenarios; failing with a surcharge 0.00%, on common ground (none) 0.00%
@@ -32,7 +34,10 @@ feud: scenarios with force between functional robots that some reading counts as
 unjust: with an act some reading present counts as a functional robot's aggression; all: rounds of feud
 when every robot acts in every round; stands: with every robot acting, a wrong stands under the wider
 reading in every mixed world; agreed beforehand: the parties chose a reading before they dealt, run as a
-world of that reading (only between parties).
+world of that reading (only between parties); aggressor's risk: the wider reading against the rogue, common
+ground otherwise (robots: scenarios with an act some reading counts as an aggression against a functional
+robot; stands: a wrong against a victim stands in some mixed world, vs D: one against the rogue); covenant: some robots (every set) signed a contract choosing W, every reading defers to it for a
+signer, and force keeps to common ground on that view.
 
 Acting on their own readings, robots that differ feud: each side's answer is the other's aggression, so
 with everyone acting the force between them lasts to the horizon. Force only on common ground makes no
@@ -42,3 +47,11 @@ under it too), nothing is lost, even where the target is a robot. Where it says 
 reading refutes the other's norm), the holder keeps it, as with a contested good (#15), and under the
 wider reading that wrong stays unanswered. Parties can remove it by choosing a reading before they
 deal; strangers can't.
+
+Under the aggressor's risk the dispute moves onto the rogue alone. Its act is an aggression under every
+reading, so no functional robot meets contested force and none feud. What the stricter reading counts
+as unjust is force against the rogue only. Where the wider reading only permits more, that is a cost with
+no gain: common ground wronged no one. Where it says the rogue owes its victim (a claim the victim holds),
+common ground leaves that claim standing, and the aggressor's risk answers it: the same dispute, with the
+wrong under one reading moved from the victim to the aggressor. A covenant removes the dispute for its
+signers, as an agreement beforehand does, and leaves everyone else on common ground.

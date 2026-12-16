@@ -971,6 +971,16 @@ classification, it settles disputes of convention the same way, at the price of 
 where the readings disagree on who owns a good. That price is Friedman's focal point, the status quo, arrived at by
 the burden of proof instead of by bargaining.
 
+**Two other ways** (premises.md #53, justification.md §4). Under **the aggressor's risk** (R15) the wider
+reading answers the rogue, whose act every reading counts as an aggression, and common ground decides the
+rest. No functional robot meets contested force and no wrong against a victim stands. What the stricter
+reading counts as unjust is force against the rogue only. A fourth question separates the two: where the
+wider reading says the rogue owes its victim (compensation as a claim), common ground leaves the claim
+standing, and R15 answers it. Under a **covenant**, robots that signed a contract choosing a reading are
+judged by it, every reading deferring to their choice. Nothing stands for a signer, and everyone else stays
+on common ground (Lean `risk_run`, `covenant_never_grows`). The kernel keeps to common ground. R15 is a
+premise it could take, and covenant communities (kernel §5) can take more by contract.
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument
