@@ -338,7 +338,11 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   only show that its conclusions don't depend on the details a critic targets.
 * **Conventions remain.** Whether an aggressor's exemption ends with its act or lasts (so that punishment
   or estoppel is consistent), and who may punish after the act (the victim only, or anyone): both readings
-  of each pass the test. Dominiak, Wysocki and Wójtowicz (2023) argue from estoppel that anyone may; the
+  of each pass the test. Kinsella's own arguments for the lasting reading (1992, 1996) don't select it: a
+  changed mind admits the act was wrong, not that force after it is permitted; a norm's sanction can be
+  defence and restitution; and the exemption ends with the act, not at a moment (AE-M literature KE4–KE6).
+  What would select it is the premise that an act states its author's view and binds the author later,
+  which is the lasting exemption stated for acts. Dominiak, Wysocki and Wójtowicz (2023) argue from estoppel that anyone may; the
   model agrees while the act lasts, on other grounds, and leaves the scope after it open. The necessity claimed here covers excluding unprovoked force and bounding the
   response, not these.
 * **The cost of stalemate.** Which acts of deterrence are aggressions is settled (section 2). Its cost
@@ -402,6 +406,7 @@ can't carry it. What remains open is stated, along with what it would take to se
 * Habermas, J. (1983). *Moralbewußtsein und kommunikatives Handeln*. Suhrkamp.
 * Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2 (September 1988).
 * Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism*. Kluwer.
+* Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74.
 * Kinsella, N. S. (1996). "Punishment and Proportionality: The Estoppel Approach." *Journal of
   Libertarian Studies* 12(1): 51–73.
 * Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
