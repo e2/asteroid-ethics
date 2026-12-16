@@ -27,6 +27,7 @@ pub mod experiments;
 pub mod grammar;
 pub mod justice;
 pub mod parties;
+pub mod priority;
 pub mod restitution;
 pub mod strangers;
 pub mod force;

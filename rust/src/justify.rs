@@ -1728,6 +1728,7 @@ pub fn run(args: &[String]) -> String {
         Some("restitution") => crate::restitution::report(o.rounds),
         Some("compensation") => crate::restitution::compensation(o.rounds),
         Some("compensation3") => crate::restitution::compensation_three(),
+        Some("priority") => crate::priority::report(o.rounds),
         Some("strangers") => crate::strangers::report(o.rounds),
         Some("consequences") => crate::consequences::report(o.rounds),
         Some("burdens") => crate::burdens::report(o.rounds),
@@ -1744,12 +1745,12 @@ pub fn run(args: &[String]) -> String {
         Some("premises") => premises(),
         Some("characterise") => crate::characterise::report(o.rounds),
         Some("openness") => crate::openness::report(o.rounds),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|premises] [options], not {x}"),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|premises] [options], not {x}"),
     }
 }
 
 /// Golden files `justify_NAME.txt`: (name, arguments of `ae justify`).
-pub const JOBS: [(&str, &str); 38] = [
+pub const JOBS: [(&str, &str); 39] = [
     ("default", ""),
     ("rounds4", "--rounds 4"),
     ("defence", "--defence"),
@@ -1773,6 +1774,7 @@ pub const JOBS: [(&str, &str); 38] = [
     ("restitution", "restitution"),
     ("compensation", "--rounds 4 compensation"),
     ("compensation3", "compensation3"),
+    ("priority", "--rounds 4 priority"),
     ("strangers", "strangers"),
     ("consequences", "--rounds 4 consequences"),
     ("burdens", "burdens"),

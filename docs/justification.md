@@ -663,8 +663,13 @@ restraint, which R7‴ doesn't permit, and for good, which only R7′ would. Its
 goods go to its victims. Which victim first is not a matter of whose claim is older: liability is an
 exemption (the aggressor can't object to the use of its goods), not a requirement held by a victim. So
 between two victims the first to take a good holds it and argues from it (R1), and a later victim taking it
-from the first is a taking. The model gives "first to collect". Priority by the age of the claim, or a
-share for each (as in bankruptcy law), is a convention the victims or a covenant can choose. It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
+from the first is a taking. `ae justify --rounds 4 priority` (#56) checks this with three robots: the claim's
+age and shares (as in bankruptcy law) are refuted, so they bind only victims who agree to them, as a
+covenant binds its signers. What a taking from the aggressor itself gives is a premise of its own. If a
+waived presupposition still binds the dialogues after it, as the compensation model reads the waiver, the
+aggressor's earlier dialogues still count, and a good is held against the other victim only once the
+aggressor has let go of it. If it doesn't, the first to take it from the aggressor holds it. Each reading
+refutes the other's rule. It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
 it held. Holding it costs whoever holds it, so a prudent victim pardons when holding costs more than the
 risk of release, as a prudent heir pardons a killer (kernel.md §5.5). Measured (`ae variation custody`, #55),
 the threshold is the chance the D aggresses when free times what an aggression costs. For a robot no other outcome makes

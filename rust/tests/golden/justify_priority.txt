@@ -1,0 +1,47 @@
+# justify --rounds 4 priority
+priority: an aggressor A and two victims, V1 (the older claim) and V2; A destroyed goods of each worth at
+least all of A's own, so under liability (R7″) A can't object to either victim's use of them. No gifts, so a
+change of holder is a taking. Which order among the victims passes the test?
+
+1 good of A's, 4 rounds; the waiver applies after counting: A's dialogues still bind those begun later; 340 histories, 80 victims' requirements
+  the victims' requirements: consistent
+  - first to collect: a victim that takes one of A's goods, from A or after A let go, keeps it
+      good 1 in round 3 after [1 A _ 2]: it says V1; but V2 argues from round 3 after [1 A _ 2], which presupposes that no one else may use it
+  + first after release: a victim that takes up a good A let go keeps it; taken from A, it is no one's against the other
+  - by the claim's age: A's goods are V1's, the older claim, while V1 is owed (here, all of them)
+      good 1 in round 1 after [_ 2]: it says V1; but V2 argues from round 1 after [_ 2], which presupposes that no one else may use it
+
+1 good of A's, 4 rounds; the waiver applies before counting: a presupposition A can't hold binds no one; 340 histories, 372 victims' requirements
+  the victims' requirements: consistent
+  + first to collect: a victim that takes one of A's goods, from A or after A let go, keeps it
+  - first after release: a victim that takes up a good A let go keeps it; taken from A, it is no one's against the other
+      good 1 in round 0 after [1]: it says any victim; but V1 argues from round 0 after [1], which presupposes that no one else may use it
+  - by the claim's age: A's goods are V1's, the older claim, while V1 is owed (here, all of them)
+      good 1 in round 0 after [2]: it says V1; but V2 argues from round 0 after [2], which presupposes that no one else may use it
+
+2 goods of A's, 3 rounds; the waiver applies after counting: A's dialogues still bind those begun later; 4368 histories, 1364 victims' requirements
+  the victims' requirements: consistent
+  + first to collect: a victim that takes one of A's goods, from A or after A let go, keeps it
+  + first after release: a victim that takes up a good A let go keeps it; taken from A, it is no one's against the other
+  - by the claim's age: A's goods are V1's, the older claim, while V1 is owed (here, all of them)
+      good 1 in round 1 after [__ 2_]: it says V1; but V2 argues from round 1 after [__ 2_], which presupposes that no one else may use it
+  - shares: each victim keeps one of A's two goods; a second good a victim took is the other's
+      good 2 in round 1 after [__ 11]: it says V2; but V1 argues from round 1 after [__ 11], which presupposes that no one else may use it
+
+2 goods of A's, 3 rounds; the waiver applies before counting: a presupposition A can't hold binds no one; 4368 histories, 9400 victims' requirements
+  the victims' requirements: consistent
+  + first to collect: a victim that takes one of A's goods, from A or after A let go, keeps it
+  - first after release: a victim that takes up a good A let go keeps it; taken from A, it is no one's against the other
+      good 1 in round 0 after [1_]: it says any victim; but V1 argues from round 0 after [1_], which presupposes that no one else may use it
+  - by the claim's age: A's goods are V1's, the older claim, while V1 is owed (here, all of them)
+      good 1 in round 0 after [2_]: it says V1; but V2 argues from round 0 after [2_], which presupposes that no one else may use it
+  - shares: each victim keeps one of A's two goods; a second good a victim took is the other's
+      good 2 in round 0 after [11]: it says V2; but V1 argues from round 0 after [11], which presupposes that no one else may use it
+
+No order is a free choice: in each reading the first taker's dialogue counts, and binds the other victim.
+The readings differ on what a taking from A gives. Waived after counting, A's earlier dialogues still bind,
+so a victim that takes a good from A argues from nothing that counts; only once A lets go does the first to
+take it up hold it against the other. Waived before counting, a taking from A counts as well. Either way the
+claim's age and shares are refuted wherever the first taker would have to yield: they bind only victims who
+agree to them, as a covenant binds its signers. Which version of first to collect holds is whether a
+waived presupposition still binds those that come after it, a premise of its own (#56)
