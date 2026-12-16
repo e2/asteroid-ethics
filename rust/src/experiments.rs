@@ -3,17 +3,18 @@
 use crate::ctx::{bit, Ctx, DEFER};
 use crate::engine::{f_options, step};
 use crate::outcome::Outcome;
-use crate::params::{Burdens, Custodians, Custody, Defence, Disguise, Params, Preempt, Record, Rule, Rules};
+use crate::params::{Burdens, Custodians, Custody, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
 use crate::search::{commas, key_of, period, reach, run, Counts, Key, Reach};
 use crate::state::{flag, FAct, State};
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 
-pub const NAMES: [&str; 17] = ["world", "mistakes", "deviations", "sampled", "coalition", "defence", "evidence", "authority", "coverage", "deterrable", "custody", "revision", "dominance", "conventions", "mixed", "drones", "fleets"];
+pub const NAMES: [&str; 18] = ["ablation", "world", "mistakes", "deviations", "sampled", "coalition", "defence", "evidence", "authority", "coverage", "deterrable", "custody", "revision", "dominance", "conventions", "mixed", "drones", "fleets"];
 
 pub fn by_name(name: &str) -> Option<String> {
     Some(match name {
         "world" => world(),
+        "ablation" => ablation(),
         "mistakes" => mistakes(),
         "coalition" => coalition(),
         "defence" => defence(),
@@ -92,6 +93,39 @@ pub fn world() -> String {
             share(&res, |o| o.lost > 0),
             share(&res, |o| o.gap)
         );
+    }
+    out
+}
+
+/// The engine's rules ablated: each world with all four rules, with each one left out, and with none; the
+/// share of scenarios failing, and of those where a functional unit kills another.
+pub fn ablation() -> String {
+    let base = Params::default();
+    let worlds: [(&str, Params, usize); 4] = [
+        ("2F, 1 D", base, 3),
+        ("one honest mistake", Params { slips: 1, ..base }, 2),
+        ("prepared, a mistake", Params { prepared: true, slips: 1, ..base }, 2),
+        ("3F, 1 D", Params { nf: 3, ..base }, 2),
+    ];
+    let mut sets: Vec<(String, Rules)> = vec![("all".into(), Rules::ALL)];
+    sets.extend(RULES.iter().map(|&r| (format!("no {}", r.name()), Rules::ALL.without(r))));
+    sets.push(("none".into(), Rules(0)));
+    let mut out = String::from("the engine's rules ablated: share of scenarios failing (and where a functional unit kills another)\n");
+    for &r in RULES.iter() {
+        out += &format!("  {}: {}\n", r.name(), r.text());
+    }
+    out += &format!("  {:22} {:>3}", "world", "h");
+    for (label, _) in &sets {
+        out += &format!(" {label:>17}");
+    }
+    out += "\n";
+    for (label, p, h) in worlds {
+        out += &format!("  {label:22} {h:>3}");
+        for (_, rules) in &sets {
+            let (res, _) = run(&Ctx::new(Params { rules: *rules, ..p }), h);
+            out += &format!(" {:7.2}% ({:6.2}%)", share(&res, |o| !o.is_success()), share(&res, |o| o.fails & (1 << 2) != 0));
+        }
+        out += "\n";
     }
     out
 }

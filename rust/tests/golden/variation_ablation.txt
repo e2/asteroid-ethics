@@ -1,0 +1,10 @@
+the engine's rules ablated: share of scenarios failing (and where a functional unit kills another)
+  A8: justified force takes effect before other events in a round
+  K2: evaluate proposals and decline harmful ones
+  K7: defence: every unit with proof of an aggression stops the aggressor in the next round
+  J3: prudence: accept only norms that stay safe if any one or two units are lost
+  world                    h               all             no A8             no K2             no K7             no J3              none
+  2F, 1 D                  3    0.00% (  0.00%)    0.76% (  0.00%)   91.50% (  2.93%)   41.55% (  0.00%)    3.20% (  0.00%)   94.98% (  2.88%)
+  one honest mistake       2    0.00% (  0.00%)    0.15% (  0.00%)   80.41% (  1.88%)   30.81% (  0.00%)    0.64% (  0.00%)   86.45% (  1.86%)
+  prepared, a mistake      2    0.00% (  0.00%)    0.00% (  0.00%)   80.84% (  1.60%)    4.08% (  0.00%)    0.00% (  0.00%)   81.07% (  1.61%)
+  3F, 1 D                  2    0.00% (  0.00%)    0.00% (  0.00%)   80.05% (  2.83%)   47.13% (  0.00%)    0.00% (  0.00%)   88.76% (  2.81%)

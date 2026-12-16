@@ -1119,6 +1119,24 @@ than 16 GB held as layers. Searched depth first, a few states at a time, it fits
 chunk of 16 states at round 1 takes over five minutes and there are 821 such chunks: some 70 hours
 (`AE_PROGRESS=1` prints the progress). The one-D reference now takes 0.7 GB instead of 5 GB.
 
+### 9.18 The rules ablated (`ae variation ablation`)
+
+Each of the engine's four rules (A8, K2, K7, J3) left out in turn, and all of them, in four small worlds
+(exhaustive; the worlds with a mistake at h=2, since without K2 or J3 their h=3 searches exceed 14 GB):
+
+| world | all | no A8 | no K2 | no K7 | no J3 | none |
+|---|---|---|---|---|---|---|
+| 2F 1D, h=3 | 0% | 0.76% | 91.50% | 41.55% | 3.20% | 94.98% |
+| one honest mistake, h=2 | 0% | 0.15% | 80.41% | 30.81% | 0.64% | 86.45% |
+| prepared, a mistake, h=2 | 0% | 0% | 80.84% | 4.08% | 0% | 81.07% |
+| 3F 1D, h=2 | 0% | 0% | 80.05% | 47.13% | 0% | 88.76% |
+
+Every rule fails some world when left out, so none is idle; K2 (evaluating proposals) carries the most,
+and only without it does a functional unit kill another (1.6–2.9%). A8 and J3 cost little where they are
+missing (under 3.2%), and only at h=3 in the smallest world: what they guard against needs time. These
+are the engine's rules, not the readings: R1–R15 are how the justification models are defined, so leaving
+one out is a different model, which the ledger's §3 sets out by hand.
+
 ## 10. Relation to argumentation ethics
 
 **Derived (justification.md §1):** the ban on aggression against bodies, from the presuppositions of argument
