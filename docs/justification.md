@@ -649,6 +649,13 @@ permitted before the drone argues (Lean: `prevention_shield`, for every k). If e
 future protection would follow; if nothing did, begun protection; the fact assumed gives custody. The prevention reading is the same counterfactual clause that already protects
 a slave's body (§1), extended from arguments stopped to arguments never begun.
 
+**What the robot acting knows.** The verdicts above are read off whole histories: whether B is a drone or a
+never-arguer depends on whether it argues later, which no robot can know when it acts. The kernel's burden of
+proof settles this. Force needs proof of what permits it (E1, kernel.md §8.1), and while B is a drone nothing
+proves it will never argue, unless it has lost the ability for good (AR2). So a strike against it is never
+proven permitted, and in practice custody covers every drone whose future is open. This is the engine's rule
+applied, not a run: in `ae variation drones` the drone's upgrade round is fixed in advance.
+
 **Prevention under risk** (`ae justify drones`, part 5). Force may only risk destroying a drone: each act
 has a chance of it. Operation itself may carry some risk (a drone can crash while operated); rough
 handling more; a strike is certain. Three readings of prevention:
