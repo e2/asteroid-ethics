@@ -688,6 +688,15 @@ an aggressor left free may strike again. That is a consequence, which the model 
 (literature KP2). So R15 is strongest for what is owed: making the victim whole, and holding the aggressor
 until it is.
 
+R15 can be replaced by two readings of what a claim is (#54). If an unpaid claim is its debtor's
+continuing act, R7 itself keeps the exemption while the debt is unpaid. Alone that reading is refuted once
+the victim takes payment: the debtor still argues from the good it held, and taking is not letting go. If
+payment is also final, the result requires exactly what liability (R7″) requires, at every history of
+`ae justify --rounds 4 compensation`. On bodies the first reading makes R7 the exemption until settlement
+(R7‴) by definition. Neither reading is derived, so this moves the premise rather than removing it. But it
+moves it from a rule about how to resolve disagreement to a claim about what a debt is, which a critic can
+examine directly.
+
 Where the classification of the act itself is disputed (credit, promises, fraud, authorship, a hazard), there
 is no common aggressor and R15 doesn't apply. There the remedy is a **covenant**: robots that choose a
 reading by contract are judged by it, and every reading defers to their choice (premised in #51). For

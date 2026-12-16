@@ -36,6 +36,30 @@ reading: lasting (R7'): also, once it has aggressed, to the use of its goods at 
   + punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
   + compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
 
+reading: owing (R7, an unpaid claim its debtor's continuing act): while it owes, to the use of its goods; 12804 histories, 170734 requirements
+  the reading: consistent and enforceable
+  + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
+  + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
+  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+      good 1 in round 2 after [AB_A AB_B ABB_]: it says A; but B argues from round 2 after [AB_A AB_B ABB_], which presupposes that no one else may use good 1 while the dialogue goes on
+  - compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
+      good 1 in round 3 after [AB_A AB_B ABBx ABAx]: it says A; but B argues from round 2 after [AB_A AB_B ABBx], which presupposes that no one else may use good 1 while the dialogue goes on
+
+reading: owing, payment final: also, to the use of a good taken in payment, for good; 12804 histories, 170650 requirements
+  the reading: consistent and enforceable
+  + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
+  + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
+  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+      good 1 in round 2 after [AB_A AB_B ABB_]: it says A; but B argues from round 2 after [AB_A AB_B ABB_], which presupposes that no one else may use good 1 while the dialogue goes on
+  + compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
+
+owing with payment final requires, at every history, exactly what liability (R7″) requires: yes
+an unpaid claim read as its debtor's continuing act keeps R7 and permits compensation while the debt is
+unpaid, but alone it is refuted once the victim takes payment: the debtor still argues from the good it
+held, and taking is not letting go (R5). With a second premise, that a good taken in payment stays paid,
+it is liability exactly. So the two premises together give R7″ from R7, and neither is derived: each is a
+reading of what a claim is (open question 011)
+
 compensation is refuted while the exemption lasts only as long as the act: the act is over once the good is
 destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting
 exemption (R7') also permits a surcharge, so compensation doesn't select estoppel: liability, up to the

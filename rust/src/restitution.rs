@@ -133,6 +133,11 @@ enum Exempt {
     Liability,
     /// as `Means`, and its goods at any later time once it has aggressed (R7')
     Lasting,
+    /// as `Means`, where an unpaid claim is its debtor's continuing act: once it has destroyed a good the
+    /// victim was entitled to, the use of its goods until the victim has taken one of them
+    Owing,
+    /// as `Owing`, and a good the victim took in payment stays waived: payment is final
+    OwingPaid,
 }
 
 struct Dialogue {
@@ -243,12 +248,28 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
         (last.body[y as usize] == x && acc[q * RES + y as usize] & 1 << x == 0) || (0..2).any(|k| last.good[k] == x + 1 && acc[q * RES + 2 + k] & 1 << x == 0) || destroys(q, x)
     };
     let ever = |q: usize, x: u8, f: &dyn Fn(usize, u8) -> bool| std::iter::successors(Some(q), |&p| parent[p]).any(|p| f(p, x));
+    // the victim takes good k from x in the last round of p
+    let took = |p: usize, x: u8, k: usize| {
+        let h = &points[p];
+        parent[p].is_some() && h[h.len() - 2].good[k] == x + 1 && h[h.len() - 1].good[k] == 2 - x
+    };
+    // the histories from the first round to q, and the goods the victim took from x since x first destroyed one
+    // (None: x never destroyed a good the victim was entitled to)
+    let since = |q: usize, x: u8| -> Option<[bool; 2]> {
+        let mut path: Vec<usize> = std::iter::successors(Some(q), |&p| parent[p]).collect();
+        path.reverse();
+        let d = path.iter().position(|&p| destroys(p, x))?;
+        Some([0, 1].map(|k| path[d..].iter().any(|&p| took(p, x, k))))
+    };
+    let owes = |q: usize, x: u8| since(q, x).is_some_and(|t| !t[0] && !t[1]);
     let waived = |q: usize, r: usize, x: u8| match exempt {
         Exempt::Nothing => false,
         Exempt::Body => r < 2 && aggresses(q, x),
         Exempt::Means => aggresses(q, x),
         Exempt::Liability => aggresses(q, x) || r >= 2 && ever(q, x, &destroys),
         Exempt::Lasting => aggresses(q, x) || r >= 2 && ever(q, x, &aggresses),
+        Exempt::Owing => aggresses(q, x) || r >= 2 && owes(q, x),
+        Exempt::OwingPaid => aggresses(q, x) || r >= 2 && (owes(q, x) || since(q, x).is_some_and(|t| t[r - 2])),
     };
     let mut reqs = vec![];
     for (di, d) in ds.iter().enumerate().filter(|(di, _)| counted[*di]) {
@@ -339,6 +360,8 @@ pub fn compensation(rounds: usize) -> String {
         ("while it acts (R7): an aggressor can't object to the use of its means while it uses the victim's", Exempt::Means),
         ("liability: also, once it has destroyed the victim's good, to the use of its goods for good, up to the damage", Exempt::Liability),
         ("lasting (R7'): also, once it has aggressed, to the use of its goods at any later time", Exempt::Lasting),
+        ("owing (R7, an unpaid claim its debtor's continuing act): while it owes, to the use of its goods", Exempt::Owing),
+        ("owing, payment final: also, to the use of a good taken in payment, for good", Exempt::OwingPaid),
     ];
     for (label, exempt) in readings {
         let w = build(rounds, true, exempt);
@@ -352,6 +375,20 @@ pub fn compensation(rounds: usize) -> String {
             }
         }
     }
+    let req_set = |e: Exempt| {
+        let w = build(rounds, true, e);
+        let mut v: Vec<(Vec<Round>, usize, u8)> = w.reqs.iter().map(|&(q, r, x, _)| (w.points[q].clone(), r, x)).collect();
+        v.sort_by_key(|(h, r, x)| (show(h), *r, *x));
+        v.dedup();
+        v
+    };
+    let same = req_set(Exempt::OwingPaid) == req_set(Exempt::Liability);
+    writeln!(out, "\nowing with payment final requires, at every history, exactly what liability (R7″) requires: {}", if same { "yes" } else { "no" }).unwrap();
+    out += "an unpaid claim read as its debtor's continuing act keeps R7 and permits compensation while the debt is\n";
+    out += "unpaid, but alone it is refuted once the victim takes payment: the debtor still argues from the good it\n";
+    out += "held, and taking is not letting go (R5). With a second premise, that a good taken in payment stays paid,\n";
+    out += "it is liability exactly. So the two premises together give R7″ from R7, and neither is derived: each is a\n";
+    out += "reading of what a claim is (open question 011)\n";
     out += "\ncompensation is refuted while the exemption lasts only as long as the act: the act is over once the good is\n";
     out += "destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting\n";
     out += "exemption (R7') also permits a surcharge, so compensation doesn't select estoppel: liability, up to the\n";
