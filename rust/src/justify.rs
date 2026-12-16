@@ -1715,7 +1715,8 @@ pub fn premises() -> String {
 pub fn run(args: &[String]) -> String {
     let (o, rest) = Opts::parse(args);
     if let Some(a) = rest.iter().find(|a| a.starts_with("--")) {
-        panic!("ae justify: unknown option {a}");
+        eprintln!("ae justify: unknown option {a}");
+        std::process::exit(2);
     }
     match rest.first().map(String::as_str) {
         None => report(&o),

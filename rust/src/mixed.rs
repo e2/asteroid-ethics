@@ -365,7 +365,8 @@ pub fn mixed(h: usize) -> String {
     out += "held: rounds of restraint, which the stricter reading counts as force against the rogue; late: force after\n";
     out += "it settled, in any scenario. Restraint stops at settlement in every scenario, no functional robot feuds,\n";
     out += "and the victim's claim stands only while the rogue hasn't settled: restraint holds the rogue, it doesn't\n";
-    out += "make the victim whole\n";
+    out += "make the victim whole. These hold by construction (the policy encodes settlement); the model has no\n";
+    out += "degrees or goods, so the bound itself is checked in ae justify force and compensation\n";
     out += "\nin the engine, for the duration question (one D; a victim reading R7′ may surcharge, under --surcharge on):\n";
     for (nf, eh) in [(2u8, 3usize), (3, 2)] {
         let (p, on, off) = engine_duration(nf, eh);

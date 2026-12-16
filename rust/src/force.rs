@@ -488,8 +488,8 @@ pub fn settlement(rounds: usize) -> String {
     let uncapped_ok = passes_under(unsettled, unsettled);
     writeln!(out, "  uncapped until settlement (its worst unsettled act's degree, after the act too): {} pass under it;", uncapped.join(", ")).unwrap();
     writeln!(out, "  each reading, as its own answer, passes and is enforceable: capped {}, uncapped {}, so the test doesn't", if capped_ok { "yes" } else { "no" }, if uncapped_ok { "yes" } else { "no" }).unwrap();
-    out += "  select the cap. Proportion over time doesn't either: it bounds the sum of degree-rounds, and refutes long\n";
-    out += "  restraint as well as late force. The cap is the reading's own, argued from what force after the act can do\n";
+    out += "  select the cap. Proportion over time doesn't either: it bounds the sum of degree-rounds, refuting long\n";
+    out += "  restraint as well as repeated late force, and permits a single late strike for a strike, which the cap forbids. The cap is the reading's own, argued from what force after the act can do\n";
     out += "  (stop the next act; restore nothing), a consequence the model doesn't treat as a ground (open question 012)\n";
     // mistaken custody: restraint of a robot that did nothing is itself an aggression
     let t = trace_settled(incap, &[([1, 0], [false, false]), ([0, 0], [false, false])]);

@@ -40,7 +40,8 @@ acting; settles at round s (never: not within the horizon):
 held: rounds of restraint, which the stricter reading counts as force against the rogue; late: force after
 it settled, in any scenario. Restraint stops at settlement in every scenario, no functional robot feuds,
 and the victim's claim stands only while the rogue hasn't settled: restraint holds the rogue, it doesn't
-make the victim whole
+make the victim whole. These hold by construction (the policy encodes settlement); the model has no
+degrees or goods, so the bound itself is checked in ae justify force and compensation
 
 in the engine, for the duration question (one D; a victim reading R7′ may surcharge, under --surcharge on):
   2F, h=3: a victim surcharges in 39.50% of scenarios; failing with a surcharge 0.00%, on common ground (none) 0.00%

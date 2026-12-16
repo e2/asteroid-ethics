@@ -343,7 +343,7 @@ Still, the thesis doesn't depend on it: it is corroboration, not proof.
   defence and restitution; and the exemption ends with the act, not at a moment (AE-M literature KE4–KE6).
   What would select it is the premise that an act states its author's view and binds the author later,
   and only if that claim, unlike an argument, never lapses: lapsing when its author lets go of what the
-  act used, it gives the exemption while it acts (AE-M `ae justify force`). Dominiak, Wysocki and Wójtowicz (2023) argue from estoppel that anyone may; the
+  act used, it gives the exemption while it acts (AE-M `ae justify force`). Dominiak, Wysocki and Wójtowicz (2023) argue from estoppel that anyone may use force against an aggressor after its act; the
   model agrees while the act lasts, on other grounds, and leaves the scope after it open. A third duration, until the
   aggressor settles (its victims made whole, or pardoning it) and covering restraint only, permits holding
   it meanwhile and nothing more (AE-M #52). An a priori model must still choose among the three. If the

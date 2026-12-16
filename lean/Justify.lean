@@ -4019,7 +4019,8 @@ theorem risk_step (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) (ks :
     · exact Or.inr ⟨t, h2, hr⟩
 
 /-- So at every round: a robot that any reading present counts as an aggressor was one at the start, or used
-force against a common aggressor at some point. -/
+force against a unit of R at some point. R is arbitrary: that it is the set of common aggressors (the rogue)
+is assumed when the theorem is applied, not proved here. -/
 theorem risk_run (us ts : List Nat) (pol : Agg → Nat → Nat → Bool) (ks : List Bool) (R : Nat → Bool)
     (hc : ∀ a u t, pol a u t = true → (∀ k ∈ ks, a k t = true) ∨ R t = true) :
     ∀ n a, ∀ k ∈ ks, ∀ x, run us ts pol n a k x = true →

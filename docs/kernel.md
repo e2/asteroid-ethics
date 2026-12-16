@@ -983,7 +983,10 @@ common ground leaves the claim standing, and R15 answers it. In the R15 columns 
 against a victim; "vs D" counts those against the rogue. A second table runs R15 with its bound: restraint
 each round until the rogue settles at round s. It holds the rogue in exactly the s rounds before settlement
 and never after, in every scenario, without feud; the victim's claim stands only if the rogue never settles,
-since restraint holds the aggressor and doesn't make the victim whole. Under a **covenant**, robots that signed a contract choosing a reading are
+since restraint holds the aggressor and doesn't make the victim whole. These hold by construction (the
+policy encodes settlement, and only functional robots act), so the run checks the code; and the model has no
+degrees or goods, so "restraint" and "up to the damage" are labels here, checked in `ae justify force` and
+`compensation`. Under a **covenant**, robots that signed a contract choosing a reading are
 judged by it, every reading deferring to their choice. Nothing stands for a signer, and everyone else stays
 on common ground (Lean `risk_run`, `covenant_never_grows`). The kernel keeps to common ground. R15 is a
 premise it could take, and covenant communities (§4) can take more by contract.

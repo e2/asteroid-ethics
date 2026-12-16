@@ -65,8 +65,8 @@ And, unlike Asimov's, these come with proofs.
   - whether a gift needs the receiver's acceptance, and whether an aggression is graded by its
     consequences, are conventions too; a need never counts as an aggression.
 - **In a running community of robots** (the engine), the same rules hold up:
-  - a just community deters through the certainty of being caught and, on a liability reading, through the
-    victims' full costs; severity beyond the damage is a surcharge, which no reading but the lasting
+  - a just community deters through the certainty of being caught and, on a liability reading, if
+    the victims' enforcement costs count as damage (a premise), through those costs; severity beyond the damage is a surcharge, which no reading but the lasting
     exemption permits;
   - a unit that can no longer prove why it stopped another lets it go, which frees almost every innocent
     wrongly stopped;

@@ -238,12 +238,14 @@ pub fn report(rounds: usize) -> String {
             }
         }
     }
-    out += "\nNo order is a free choice: in each reading the first taker's dialogue counts, and binds the other victim.\n";
+    out += "\nNo order is a free choice here: in each reading the first taker's dialogue counts, and binds the other\n";
+    out += "victim. That is close to built in: answerability counts dialogues in the order they begin, and under the\n";
+    out += "exemption a victim's claim raises no presupposition, only its holding does (the owing reading isn't modelled).\n";
     out += "The readings differ on what a taking from A gives. Waived after counting, A's earlier dialogues still bind,\n";
     out += "so a victim that takes a good from A argues from nothing that counts; only once A lets go does the first to\n";
     out += "take it up hold it against the other. Waived before counting, a taking from A counts as well. Either way the\n";
-    out += "claim's age and shares are refuted wherever the first taker would have to yield: they bind only victims who\n";
-    out += "agree to them, as a covenant binds its signers. Which version of first to collect holds is whether a\n";
+    out += "claim's age and shares are refuted wherever the first taker would have to yield; that they bind victims who\n";
+    out += "agree to them, as a covenant binds its signers, is argued, not modelled. Which version of first to collect holds is whether a\n";
     out += "waived presupposition still binds those that come after it, a premise of its own (#56)\n";
     out
 }

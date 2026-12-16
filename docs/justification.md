@@ -629,7 +629,7 @@ victims are made whole, or they pardon it. While the aggressor acts the exemptio
 under R7. After the act, until it settles, it covers restraint only. That cap is part of the reading:
 holding an aggressor stops its next act, and more than restraint neither stops nor restores anything. The
 test doesn't select it: uncapped, the reading permits late force until settlement and still passes, and
-proportion over time refutes long restraint as much as late force (open question 012). On
+proportion over time refutes long restraint as much as repeated late force (open question 012). On
 bodies R7″ is R7, so the durations there are three: R7, R7‴ and R7′. The readings nest, R7 within R7‴ within R7′ (Lean
 `settled_nest`), and `ae justify force` checks every history of three rounds with every settlement:
 
@@ -664,14 +664,17 @@ go (R5, #8), so it can't be sold, and it can't be made to work for its victims: 
 restraint, which R7‴ doesn't permit, and for good, which only R7′ would. Its
 goods go to its victims. Which victim first is not a matter of whose claim is older: liability is an
 exemption (the aggressor can't object to the use of its goods), not a requirement held by a victim. So
-between two victims the first to take a good holds it and argues from it (R1), and a later victim taking it
-from the first is a taking. `ae justify --rounds 4 priority` (#56) checks this with three robots: the claim's
-age and shares (as in bankruptcy law) are refuted, so they bind only victims who agree to them, as a
-covenant binds its signers. What a taking from the aggressor itself gives is a premise of its own. If a
-waived presupposition still binds the dialogues after it, as the compensation model reads the waiver, the
-aggressor's earlier dialogues still count, and a good is held against the other victim only once the
-aggressor has let go of it. If it doesn't, the first to take it from the aggressor holds it. Each reading
-refutes the other's rule. It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
+between two victims a good is held by whoever first argues from it in a dialogue that counts (R1), and a
+later victim taking it from that one is a taking. `ae justify --rounds 4 priority` (#56) checks this with
+three robots: the claim's age and shares (as in bankruptcy law) are refuted. That is close to built in:
+answerability counts dialogues in the order they begin, and on the exemption reading a victim's claim raises
+no presupposition, only its holding does. Under the owing reading (#54), where the claim is the victim's,
+priority isn't modelled, and neither is a covenant among victims; that they bind only by agreement is
+argued. What a taking from the aggressor itself gives is a premise of its own. If a waived presupposition
+still binds the dialogues after it, as the compensation model reads the waiver, the aggressor's earlier
+dialogues still count, and a good is held against the other victim only once the aggressor has let go of
+it. If it doesn't, the first to take it from the aggressor holds it. With one good each reading refutes the
+other's rule; with two goods over three rounds, waived after counting, both pass. It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
 it held. Holding it costs whoever holds it, so a prudent victim pardons when holding costs more than the
 risk of release, as a prudent heir pardons a killer (kernel.md §5.5). Measured (`ae variation custody`, #55),
 the threshold is the chance the D aggresses when free times what an aggression costs. For a robot no other outcome makes
@@ -714,7 +717,9 @@ model the contested act stands for the bounded answer: a surcharge or a later st
 where the wider reading permits it. Run with its bound, restraint each round until the rogue settles,
 R15 holds the rogue in exactly the rounds before it settles and never after, in every scenario, and no
 functional robot feuds. The victim's claim stands only while the rogue hasn't settled: restraint holds the
-aggressor, it doesn't make the victim whole (`ae variation mixed`, `bounded_risk_holds_until_settlement_and_no_later`). Where the wider reading only permits more, R15 moves no wrong off a
+aggressor, it doesn't make the victim whole (`ae variation mixed`, `bounded_risk_holds_until_settlement_and_no_later`).
+This holds by construction, and the mixed model has no degrees or goods: the bound itself is checked in `ae
+justify force` (restraint) and `compensation` (up to the damage). Where the wider reading only permits more, R15 moves no wrong off a
 victim and adds one against the aggressor, and its case rests on prudence: an aggressor left free may
 strike again. That is a consequence, which the model doesn't treat as a ground (literature KP2). So R15 is
 strongest for what is owed, making the victim whole. Holding the aggressor meanwhile is a permission, and

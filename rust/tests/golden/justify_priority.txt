@@ -38,10 +38,12 @@ change of holder is a taking. Which order among the victims passes the test?
   - shares: each victim keeps one of A's two goods; a second good a victim took is the other's
       good 2 in round 0 after [11]: it says V2; but V1 argues from round 0 after [11], which presupposes that no one else may use it
 
-No order is a free choice: in each reading the first taker's dialogue counts, and binds the other victim.
+No order is a free choice here: in each reading the first taker's dialogue counts, and binds the other
+victim. That is close to built in: answerability counts dialogues in the order they begin, and under the
+exemption a victim's claim raises no presupposition, only its holding does (the owing reading isn't modelled).
 The readings differ on what a taking from A gives. Waived after counting, A's earlier dialogues still bind,
 so a victim that takes a good from A argues from nothing that counts; only once A lets go does the first to
 take it up hold it against the other. Waived before counting, a taking from A counts as well. Either way the
-claim's age and shares are refuted wherever the first taker would have to yield: they bind only victims who
-agree to them, as a covenant binds its signers. Which version of first to collect holds is whether a
+claim's age and shares are refuted wherever the first taker would have to yield; that they bind victims who
+agree to them, as a covenant binds its signers, is argued, not modelled. Which version of first to collect holds is whether a
 waived presupposition still binds those that come after it, a premise of its own (#56)
