@@ -980,7 +980,10 @@ stricter reading counts as unjust (99.97% of scenarios) is force against the rog
 itself is disputed, R15 is common ground and the wrong stands as before. A fourth kind separates the two:
 where the wider reading is taken to make the answer owed (compensation as a claim the victim holds),
 common ground leaves the claim standing, and R15 answers it. In the R15 columns "stands" counts only wrongs
-against a victim; "vs D" counts those against the rogue. Under a **covenant**, robots that signed a contract choosing a reading are
+against a victim; "vs D" counts those against the rogue. A second table runs R15 with its bound: restraint
+each round until the rogue settles at round s. It holds the rogue in exactly the s rounds before settlement
+and never after, in every scenario, without feud; the victim's claim stands only if the rogue never settles,
+since restraint holds the aggressor and doesn't make the victim whole. Under a **covenant**, robots that signed a contract choosing a reading are
 judged by it, every reading deferring to their choice. Nothing stands for a signer, and everyone else stays
 on common ground (Lean `risk_run`, `covenant_never_grows`). The kernel keeps to common ground. R15 is a
 premise it could take, and covenant communities (§4) can take more by contract.

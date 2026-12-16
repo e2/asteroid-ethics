@@ -709,7 +709,10 @@ answers to the rogue as aggressions, in 99.97% of scenarios, against the rogue o
 the set of targets is assumed to be the common aggressors). Where the act itself is disputed (a good is
 another's), there is no common aggressor, R15 is common ground, and that wrong still stands. In the mixed
 model the contested act stands for the bounded answer: a surcharge or a later strike is outside R15 even
-where the wider reading permits it. Where the wider reading only permits more, R15 moves no wrong off a
+where the wider reading permits it. Run with its bound, restraint each round until the rogue settles,
+R15 holds the rogue in exactly the rounds before it settles and never after, in every scenario, and no
+functional robot feuds. The victim's claim stands only while the rogue hasn't settled: restraint holds the
+aggressor, it doesn't make the victim whole (`ae variation mixed`, `bounded_risk_holds_until_settlement_and_no_later`). Where the wider reading only permits more, R15 moves no wrong off a
 victim and adds one against the aggressor, and its case rests on prudence: an aggressor left free may
 strike again. That is a consequence, which the model doesn't treat as a ground (literature KP2). So R15 is
 strongest for what is owed, making the victim whole. Holding the aggressor meanwhile is a permission, and

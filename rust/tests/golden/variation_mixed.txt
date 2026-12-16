@@ -24,6 +24,24 @@ robots, every mix of readings, h=4; each robot acts or not in each round, every 
     a dropped good one worked on (C7); covenant: nothing stands if the target signed, as common ground if not
     a gift its receiver didn't choose (C9); covenant: nothing stands if the target signed, as common ground if not
 
+the aggressor's risk with its bound (restraint each round until the rogue settles, then nothing), every robot
+acting; settles at round s (never: not within the horizon):
+  kind                                  |     s |  feud  late   held stands  vs D
+  W permits more against the rogue      |     0 |    no    no      0     no    no
+  W permits more against the rogue      |     1 |    no    no      1     no   yes
+  W permits more against the rogue      |     2 |    no    no      2     no   yes
+  W permits more against the rogue      |     3 |    no    no      3     no   yes
+  W permits more against the rogue      | never |    no    no      4     no   yes
+  W says the rogue owes its victim      |     0 |    no    no      0     no    no
+  W says the rogue owes its victim      |     1 |    no    no      1     no   yes
+  W says the rogue owes its victim      |     2 |    no    no      2     no   yes
+  W says the rogue owes its victim      |     3 |    no    no      3     no   yes
+  W says the rogue owes its victim      | never |    no    no      4    yes   yes
+held: rounds of restraint, which the stricter reading counts as force against the rogue; late: force after
+it settled, in any scenario. Restraint stops at settlement in every scenario, no functional robot feuds,
+and the victim's claim stands only while the rogue hasn't settled: restraint holds the rogue, it doesn't
+make the victim whole
+
 in the engine, for the duration question (one D; a victim reading R7′ may surcharge, under --surcharge on):
   2F, h=3: a victim surcharges in 39.50% of scenarios; failing with a surcharge 0.00%, on common ground (none) 0.00%
   3F, h=2: a victim surcharges in 23.08% of scenarios; failing with a surcharge 0.00%, on common ground (none) 0.00%

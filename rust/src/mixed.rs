@@ -32,7 +32,8 @@
 //!   aggression, force follows the wider reading; elsewhere, common ground. The dispute is then only over the
 //!   answer to a common aggression, and its risk falls on the aggressor. The contested act stands for the
 //!   answer R15 bounds (restraint until settlement, liability up to the damage): a surcharge or a later
-//!   strike, which some wider readings permit, is outside R15 and not modelled here;
+//!   strike, which some wider readings permit, is outside R15. With its bound (`RiskSettled`), the answer
+//!   is restraint held each round until the rogue settles, and nothing after;
 //! - **covenant**: some robots signed a contract choosing W among themselves; every reading defers to it for
 //!   a signer (the parties' prior choice, as under agreed), and force keeps to common ground on that view.
 
@@ -74,6 +75,10 @@ pub enum Policy {
     Common,
     /// R15: the wider reading against the rogue, common ground otherwise
     Risk,
+    /// R15 with its bound: the answer to the rogue is restraint, held each round while it is unsettled, and
+    /// the rogue settles (makes its victim whole, or is pardoned) at the start of the given round; a round
+    /// past the horizon is never
+    RiskSettled(usize),
     /// the robots in the mask signed a contract choosing W among themselves
     Covenant(u8),
 }
@@ -93,6 +98,10 @@ pub struct Run {
     pub standing: bool,
     /// an act some reading present counts as an aggression against a functional robot
     pub unjust_f: bool,
+    /// rounds with force against the rogue
+    pub held: usize,
+    /// force against the rogue after it settled (RiskSettled)
+    pub late: bool,
     /// at the end a wrong against the rogue stands under some reading present (force that reading counts as
     /// an aggression, against the rogue only); `standing` is then every other wrong
     pub standing_rogue: bool,
@@ -127,11 +136,16 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
     let mut run = Run::default();
     // robots made aggressors by force against a functional robot (else against the rogue only)
     let mut hit_f = 0u8;
+    let settle = if let Policy::RiskSettled(s) = policy { Some(s) } else { None };
     for r in 0..h {
+        // settlement takes effect before anyone acts in its round: no reading counts the rogue any longer
+        if settle == Some(r) {
+            aggr = [aggr[S] & !D, aggr[W] & !D];
+        }
         let a0 = aggr;
         let common = (0..2).filter(|&k| present[k]).fold(D | fs, |m, k| m & a0[k]);
         let (mut answered, mut new) = ([0u8; 2], [0u8; 2]);
-        let mut ff = false;
+        let (mut ff, mut held_now) = (false, false);
         let start = rec.as_ref().map_or(0, |v| v.len());
         for u in 0..n {
             if choice >> (r * n + u) & 1 == 0 {
@@ -141,12 +155,16 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
             let tg = match policy {
                 Policy::Own => a0[k] & !(1 << u),
                 Policy::Common | Policy::Covenant(_) => common & !(1 << u),
-                Policy::Risk => (common | if present[W] { a0[W] & D } else { 0 }) & !(1 << u),
+                Policy::Risk | Policy::RiskSettled(_) => (common | if present[W] { a0[W] & D } else { 0 }) & !(1 << u),
             };
             if tg == 0 {
                 continue;
             }
             let mut against = 0u8;
+            if tg & D != 0 {
+                held_now = true;
+                run.late |= settle.is_some_and(|s| r >= s);
+            }
             for j in 0..2 {
                 answered[j] |= tg & a0[j];
                 if tg & !a0[j] != 0 && present[j] {
@@ -167,7 +185,12 @@ fn play_rec(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
         for j in 0..2 {
             aggr[j] = (a0[j] & !answered[j]) | new[j];
         }
+        // restraint doesn't settle: the rogue stays unanswered under W until it settles
+        if settle.is_some() {
+            aggr[W] |= a0[W] & D;
+        }
         aggr = defer(aggr);
+        run.held += held_now as usize;
         if let Some(v) = rec.as_deref_mut() {
             for e in &mut v[start..] {
                 e.4 = aggr;
@@ -247,6 +270,28 @@ pub fn tally_covenant(q: &Question, signed: u8, h: usize, target_signed: bool) -
     })
 }
 
+/// R15 with its bound, the rogue settling at round `s` (at or past `h`: never), over every mixed world and
+/// every choice: (any feud, any force after settlement, most rounds held with every robot acting, a wrong
+/// against a victim stands with every robot acting in some world, one against the rogue does).
+pub fn settled(q: &Question, s: usize, h: usize) -> (bool, bool, usize, bool, bool) {
+    let (mut feud, mut late, mut held, mut stands, mut rogue) = (false, false, 0, false, false);
+    for n in [2usize, 3] {
+        let fs: u8 = (1 << n) - 1;
+        for wide in 1..fs {
+            for choice in 0u32..1 << (n * h) {
+                let r = play(q, n, wide, Policy::RiskSettled(s), h, choice);
+                feud |= r.feud > 0;
+                late |= r.late;
+            }
+            let all = play(q, n, wide, Policy::RiskSettled(s), h, (1 << (n * h)) - 1);
+            held = held.max(all.held);
+            stands |= all.standing;
+            rogue |= all.standing_rogue;
+        }
+    }
+    (feud, late, held, stands, rogue)
+}
+
 /// The engine's side of the duration question, for `nf` functional units and one D at horizon `h`: the share
 /// of scenarios in which a victim surcharges under `--surcharge on` (the contested act, taken by a victim reading
 /// R7′), and the share failing in that world and in the world without a surcharge (common ground, since R7
@@ -306,6 +351,21 @@ pub fn mixed(h: usize) -> String {
             out += &format!("    {} ({}){agreed}{covenant}\n", q.name, q.conv);
         }
     }
+    out += "\nthe aggressor's risk with its bound (restraint each round until the rogue settles, then nothing), every robot\n";
+    out += "acting; settles at round s (never: not within the horizon):\n";
+    out += &format!("  {:<37} | {:>5} | {:>5} {:>5} {:>6} {:>6} {:>5}\n", "kind", "s", "feud", "late", "held", "stands", "vs D");
+    for (name, standing) in [("W permits more against the rogue", false), ("W says the rogue owes its victim", true)] {
+        let q = QUESTIONS.iter().find(|q| !q.target_f && q.standing == standing).unwrap();
+        for s in 0..=h {
+            let (feud, late, held, stands, rogue) = settled(q, s, h);
+            let at = if s == h { "never".to_string() } else { s.to_string() };
+            out += &format!("  {name:<37} | {at:>5} | {:>5} {:>5} {:>6} {:>6} {:>5}\n", yes(feud), yes(late), held, yes(stands), yes(rogue));
+        }
+    }
+    out += "held: rounds of restraint, which the stricter reading counts as force against the rogue; late: force after\n";
+    out += "it settled, in any scenario. Restraint stops at settlement in every scenario, no functional robot feuds,\n";
+    out += "and the victim's claim stands only while the rogue hasn't settled: restraint holds the rogue, it doesn't\n";
+    out += "make the victim whole\n";
     out += "\nin the engine, for the duration question (one D; a victim reading R7′ may surcharge, under --surcharge on):\n";
     for (nf, eh) in [(2u8, 3usize), (3, 2)] {
         let (p, on, off) = engine_duration(nf, eh);
@@ -403,6 +463,20 @@ mod tests {
             } else {
                 // the stricter reading counts force against the rogue, and nothing stands
                 assert!(t.unjust_share > 0.0 && !t.standing_any && t.standing_rogue_any, "{}", q.name);
+            }
+        }
+    }
+
+    #[test]
+    fn bounded_risk_holds_until_settlement_and_no_later() {
+        for q in QUESTIONS.iter().filter(|q| !q.target_f) {
+            for s in 0..=H {
+                let (feud, late, held, stands, rogue) = settled(q, s, H);
+                assert!(!feud && !late, "{} {s}", q.name);
+                // the rogue is unanswered from the first round: held in each round before it settles
+                assert_eq!(held, s.min(H), "{} {s}", q.name);
+                assert_eq!(stands, q.standing && s == H, "{} {s}", q.name);
+                assert_eq!(rogue, held > 0, "{} {s}", q.name);
             }
         }
     }
