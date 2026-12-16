@@ -1033,7 +1033,9 @@ An honest mistake is confessed, paid and absorbed: nothing becomes reachable tha
 reach, and no functional unit is ever answered for it. A single imprudent norm opens nothing within these
 horizons, unlike §9.4's worlds without J3, where every proposal may be imprudent. The one deviation that
 opens a failure is an imprudent pardon of a killer: with two functional units the pardoned killer may kill
-the last one, which is what J3's pardon rule is for. Comparing each deviation with its counterpart, rather
+the last one, which is what J3's pardon rule is for. Paired with one honest mistake allowed afterwards (on
+both sides of the comparison), the pardon opens exactly the outcomes it opens alone: the two deviations
+don't compound here. Comparing each deviation with its counterpart, rather
 than counting outcomes, ties a difference to one act; mistakes and imprudent norms show none. Imprudent cuts
 are never offered in these worlds.
 

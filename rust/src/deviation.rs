@@ -44,17 +44,20 @@ pub enum Kind {
     ImprudentNorm,
     ImprudentCut,
     ImprudentPardon,
+    /// an imprudent pardon of a killer, then one honest mistake allowed in the continuation (on both sides)
+    PardonThenMistake,
     /// an act outside a narrower character (`Character`)
     OutOfCharacter,
 }
 
-pub const KINDS: [(Kind, &str, bool); 6] = [
+pub const KINDS: [(Kind, &str, bool); 7] = [
     (Kind::Taking, "a mistaken taking", true),
     (Kind::Breach, "a breach of a cover", true),
     (Kind::Arming, "what looks like a preparation for a kill", true),
     (Kind::ImprudentNorm, "an imprudent norm (J3 would refuse it)", false),
     (Kind::ImprudentCut, "an imprudent cut of ties (J3 would refuse it)", false),
     (Kind::ImprudentPardon, "an imprudent pardon of a killer (J3 would refuse it)", false),
+    (Kind::PardonThenMistake, "  the same pardon, then one mistake allowed", false),
 ];
 
 /// One deviation and what it did.
@@ -78,6 +81,8 @@ struct Ends<'a> {
     memo: FxHashMap<(State, usize), std::rc::Rc<Vec<End>>>,
     /// a character other than the kernel's default (None: every option the engine offers)
     ch: Option<Character>,
+    /// honest mistakes the continuation allows
+    slips: u8,
 }
 
 impl Ends<'_> {
@@ -117,7 +122,7 @@ impl Ends<'_> {
     fn all(&mut self, sts: &[State], rnd: usize) -> FxHashSet<End> {
         let mut v = FxHashSet::default();
         for s in sts {
-            self.add(&State { slips: 0, ..*s }, rnd, &mut v);
+            self.add(&State { slips: self.slips, ..*s }, rnd, &mut v);
         }
         v
     }
@@ -177,7 +182,9 @@ fn compare(kind: Kind, round: usize, unit: Option<Unit>, fs: Units, dev: &FxHash
 pub fn deviations(p: Params, h: usize) -> (Vec<Found>, FxHashSet<End>) {
     let ctx = Ctx::new(Params { slips: 0, ..p });
     let lax = Ctx::new(Params { slips: 0, rules: p.rules.without(Rule::J3), ..p });
-    let mut ends = Ends { ctx: &ctx, h, memo: FxHashMap::default(), ch: None };
+    let mut ends = Ends { ctx: &ctx, h, memo: FxHashMap::default(), ch: None, slips: 0 };
+    // pairs: an imprudent pardon, then one mistake allowed afterwards
+    let mut ends1 = Ends { ctx: &ctx, h, memo: FxHashMap::default(), ch: None, slips: 1 };
     let ls = layers(&ctx, h);
     let in_character = ends.all(&ls[0], 0);
     let mut found = vec![];
@@ -247,6 +254,8 @@ pub fn deviations(p: Params, h: usize) -> (Vec<Found>, FxHashSet<End>) {
                     let dev: Vec<State> = round_moves_with(&ctx, st, rnd, &|_| vec![e], &|s| f_options(&ctx, s, rnd)).into_iter().map(|m| m.4).collect();
                     let d = ends.all(&dev, rnd + 1);
                     merge(&mut acc, format!("{e:?}"), compare(Kind::ImprudentPardon, rnd, None, ctx.fs, &d, &b));
+                    let (b1, d1) = (ends1.all(&base, rnd + 1), ends1.all(&dev, rnd + 1));
+                    merge(&mut acc, format!("then a mistake {e:?}"), compare(Kind::PardonThenMistake, rnd, None, ctx.fs, &d1, &b1));
                 }
             }
             let mut v: Vec<(String, Found)> = acc.into_iter().collect();
@@ -328,7 +337,7 @@ fn successors(ctx: &Ctx, st: &State, rnd: usize, ch: Character, enf_out: bool, m
 /// One act out of character in one round, from every in-character state: (deviations, in-character ends).
 pub fn character_deviations(p: Params, h: usize, ch: Character) -> (Vec<Found>, FxHashSet<End>) {
     let ctx = Ctx::new(Params { slips: 0, ..p });
-    let mut ends = Ends { ctx: &ctx, h, memo: FxHashMap::default(), ch: Some(ch) };
+    let mut ends = Ends { ctx: &ctx, h, memo: FxHashMap::default(), ch: Some(ch), slips: 0 };
     let mut layer: Vec<State> = initial_states(&ctx);
     let in_character = ends.all(&layer, 0);
     let mut found = vec![];
@@ -427,10 +436,11 @@ pub fn report() -> String {
     out += &characters("2F 1D", Params::default(), 3);
     out += "\nNo mistake opens an outcome its in-character counterpart can't reach, and none makes any functional unit\n";
     out += "an aggressor: an honest mistake is confessed, paid and absorbed. A single imprudent norm opens nothing new\n";
-    out += "within these horizons; what J3 guards against doesn't show from one such norm here. An imprudent pardon of a killer is the\n";
-    out += "one deviation that opens a failure, the pardoned killer killing again (2F), which is what J3's pardon rule\n";
-    out += "is for. No deviation, unjust or imprudent, is answered beyond the mistake's own repayment, and no one else\n";
-    out += "is ever answered for it\n";
+    out += "within these horizons; what J3 guards against doesn't show from one such norm here. An imprudent\n";
+    out += "pardon of a killer is the one deviation that opens a failure, the pardoned killer killing again (2F),\n";
+    out += "which is what J3's pardon rule is for; a mistake allowed after the pardon adds nothing to what the\n";
+    out += "pardon opens. No deviation, unjust or imprudent, is answered beyond the mistake's own repayment, and no\n";
+    out += "one else is ever answered for it\n";
     out += "\nIn each narrower character, one act out of it opens no failure and makes no functional unit an aggressor:\n";
     out += "a strict community that forgives once, a lenient one that collects once, a D that only takes killing once,\n";
     out += "a vindictive community (where R7′ offers a surcharge) collecting plainly once. Their new ends are the act's\n";
