@@ -1019,7 +1019,10 @@ propagated by fresh start, answerability's verdict is the only one (`characteris
 and R4 is the only lapse rule (`openness`, `r4_unique`). Each hypothesis is needed (`fresh_start_needed`,
 `test_needed`, `openness_needed`), and so is the word "alone": weakened to "the first holder is covered",
 the test is met by every dialogue counting, which starts afresh and covers a taker beside the holder
-(`covered_admits_every`). What is derived is that nothing beyond these hypotheses is needed: no
+(`covered_admits_every`). "Alone" comes from R2: if each counted dialogue presupposes exclusive use of what
+it argues from and some verdict refutes none of them, the weakened test gives the full one
+(`covered_survives_alone`, via `alone_of_rivalry`); every dialogue counting has no such verdict
+(`every_no_verdict`). What is derived is that nothing beyond these hypotheses is needed: no
 order of standards, no pairwise rule, no neutrality between robots. What is not derived is the hypothesis
 itself, which states, for the first holder, what the proposer's dialogue presupposes. "Neither mentions
 property" is true of the words "property" and "title", not of the content: the hypothesis mentions holding

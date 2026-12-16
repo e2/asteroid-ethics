@@ -1118,6 +1118,40 @@ theorem covered_admits_every : SelfApplicationCovered (R := Bool) selEvery ∧ F
   intro q x hx k hk nl
   exact ⟨q.length - 1, trivial, by omega, by omega, hx, nl⟩
 
+/-! ### "Alone" from rivalry
+
+Where "alone" comes from, if not from F4: a dialogue presupposes exclusive use of what it argues from (R2),
+and a verdict that meets every counted dialogue's presupposition leaves at most one robot covered. So a
+standard under which the first holder is covered, and some verdict refutes no counted dialogue, passes the
+full test (`covered_survives_alone`). Without exclusive presuppositions (a copyable good) the step fails,
+as `--copyable` shows. -/
+
+/-- If each covering dialogue presupposes that its robot may use the good and no other may, and the
+verdict `perm` meets them all, then the covered robot is covered alone. -/
+theorem alone_of_rivalry {S : Type} (covers perm : S → Prop)
+    (hV : ∀ z, covers z → perm z ∧ ∀ w, w ≠ z → ¬ perm w) (x : S) (hx : covers x) :
+    ∀ y, covers y ↔ y = x := by
+  intro y
+  constructor
+  · intro hy
+    exact Classical.byContradiction fun hne => (hV y hy).2 x (Ne.symm hne) (hV x hx).1
+  · rintro rfl; exact hx
+
+/-- The weakened test plus a verdict that refutes no counted dialogue, under exclusive presuppositions,
+gives the full test. -/
+theorem covered_survives_alone (sel : Hist R → Nat → Prop) (hC : SelfApplicationCovered sel)
+    (V : Hist R → Nat → R → Prop)
+    (hV : ∀ q k z, coversAt q (sel q) k z → V q k z ∧ ∀ w, w ≠ z → ¬ V q k w) : SelfApplication sel := by
+  intro q x hx k hk nl
+  exact alone_of_rivalry _ _ (hV q k) x (hC q x hx k hk nl)
+
+/-- Every dialogue counting has no such verdict: after a taking, holder and taker both cover a point. -/
+theorem every_no_verdict : ¬ ∃ V : Hist Bool → Nat → Bool → Prop, ∀ q k z,
+    coversAt q (selEvery q) k z → V q k z ∧ ∀ w, w ≠ z → ¬ V q k w := by
+  rintro ⟨V, hV⟩
+  obtain ⟨-, -, ht, hf, -⟩ := covered_admits_every
+  exact (hV _ _ _ ht).2 false (by decide) (hV _ _ _ hf).1
+
 end Characterise
 
 /-! ## R4 from openness (`ae justify openness`)
