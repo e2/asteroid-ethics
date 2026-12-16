@@ -29,7 +29,7 @@ cargo build --release
 ./target/release/ae justify firms                  # limited liability toward creditors, victims and officers
 ./target/release/ae justify restitution            # two goods: which of an aggressor's goods answer to its victim
 ./target/release/ae justify --rounds 4 compensation # a destroyed good: is compensation owed, and under which reading?
-./target/release/ae justify strangers              # three robots: who may stop an aggression, and who may punish it?
+./target/release/ae justify strangers              # three robots: who may stop an aggression, and who may answer it after the act?
 ./target/release/ae justify --rounds 4 consequences # may an aggression's degree count what it causes?
 ./target/release/ae justify promises               # a promise of a future good under two readings of letting go
 ./target/release/ae justify capability             # giving away, or claiming by need, the means to argue
@@ -46,7 +46,7 @@ cargo build --release
 ./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text
 ./target/release/ae table 2 > rows.tsv              # parameters x outcome x failure atoms x count
-./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, revision, dominance, conventions, mixed, drones, fleets
+./target/release/ae variation world                 # world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, custody, revision, dominance, conventions, mixed, drones, fleets
 ./target/release/ae evidence 2 1 3                  # rules of proof without a shared record (2F, 1 D, h=3)
 ./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
 ./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
@@ -54,12 +54,12 @@ cargo build --release
 ./target/release/ae sim --showcase                   # 4 miners, radiation faults, threats, 8 shifts, the eventful turns favoured
 ./target/release/ae sim --showcase --hunt dismantle  # seeds whose run mentions the text (log or verdict), for picking clips
 ./target/release/ae sim --seed 4 --vs "--preempt first"  # the same seed under these rules and with the options added, side by side
-./target/release/ae sim --seed 4 --vs "--punish on"     # restitution and compensation beside punishment (victims take as much again)
-./target/release/ae sim --seed 4 --vs "--punish on" --cast out.cast  # write an asciicast (fixed size, exact timing); then e.g.
+./target/release/ae sim --seed 4 --vs "--surcharge on"  # restitution and compensation beside a surcharge (victims take as much again)
+./target/release/ae sim --seed 4 --vs "--surcharge on" --cast out.cast  # write an asciicast (fixed size, exact timing); then e.g.
 agg --idle-time-limit 10 --last-frame-duration 8 out.cast out.gif    # agg's default 5 s idle limit would cut the intro
 ./target/release/ae sim --seed 5 --vs "--no-compensate"  # victims paid for lost work (a convention) beside not
 ./target/release/ae sim --mixed                        # two miners reading one rule differently: own readings feud, common ground doesn't (#51)
-./target/release/ae sim --vs "--punish on" --hunt punishment  # with --vs, --hunt searches the second run and lists both
+./target/release/ae sim --vs "--surcharge on" --hunt surcharge  # with --vs, --hunt searches the second run and lists both
 cargo test --release                                # justice properties (src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)
 AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
@@ -69,7 +69,7 @@ cargo test --release --test justice -- --ignored    # justice properties with tw
 Options (every command): `--nf N --nd N --nl N --classes C --j3 ORDER --without A8|K2|K7|J3`
 `--record possession|violent|private --prepared on|off --late on|off --slips N --pledge N`
 `--drone M --custody begun|future|custodial --commission on|off --drones N --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off`
-`--defence all|choice|hired --punish on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off`.
+`--defence all|choice|hired --surcharge on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off`.
 Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ulimit -v`.
 
 ## Modules, in dependency order
@@ -83,7 +83,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `engine` | one round: `enforce_options`, `f_options`, `d_choices`, the stages `answer` → `propose` → `strike_d` → `f_strikes` → `slip` → `aftermath`, and `step` |
 | `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
 | `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
-| `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal a frame per action (typed out, after an opening legend), with plain-word events and verdict, an ore ledger kept by the display (stakes, mining that halves for a robot that acts, restitution, compensation to victims for lost work, a convention; defenders who lost nothing bear their own cost; punishment), a ledger test that ore is never made or lost, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--rogues-mine`, `--no-compensate`, `--plain`, `--speed`, `--type`, `--intro`, `--cast FILE`, `--end`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; `--mixed` shows two readings of one rule, own readings beside common ground (#51); a rules card heads every frame, with only what differs from the defaults) |
+| `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal a frame per action (typed out, after an opening legend), with plain-word events and verdict, an ore ledger kept by the display (stakes, mining that halves for a robot that acts, restitution, compensation to victims for lost work, a convention; defenders who lost nothing bear their own cost; a surcharge), a ledger test that ore is never made or lost, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--rogues-mine`, `--no-compensate`, `--plain`, `--speed`, `--type`, `--intro`, `--cast FILE`, `--end`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; `--mixed` shows two readings of one rule, own readings beside common ground (#51); a rules card heads every frame, with only what differs from the defaults) |
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |
