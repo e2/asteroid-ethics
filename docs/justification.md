@@ -624,6 +624,44 @@ defence). A standing licence fails it (`estoppel_fails_sum`). Estoppel used once
 deferred: the same permission, taken later instead of now. So under this reading the duration question is
 settled for R7, and what remains of R7′ is when the response is taken, a convention.
 
+**Until settlement (R7‴, #52).** A fourth duration ends the exemption when the aggressor settles: its
+victims are made whole, or they pardon it. The readings nest, R7 within R7‴ within R7′ (Lean
+`settled_nest`), and `ae justify force` checks every history of three rounds with every settlement:
+
+| answer after an aggression | R7 | R7‴ | R7′ |
+|---|---|---|---|
+| defence | passes | passes | passes |
+| incapacitation: defence now, restraint until it settles | refuted at `[-r --]` | passes | passes |
+| late force until it settles | refuted | passes | passes |
+| late force for good (estoppel) | refuted | refuted at `[-r -~-]` | passes |
+| excess force | refuted | refuted | refuted |
+
+So R7‴ permits incapacitation without permitting anything for its own sake: once the victims are whole,
+nothing is held against the aggressor. It doesn't select incapacitation (`settled_not_unique`), and it is
+itself a reading, not derived: the test passes R7, R7‴ and R7′ alike. What can select it is a premise on how an
+a priori model resolves that ambiguity (R15, the aggressor's risk).
+
+Three consequences hold without further premises:
+- only an aggressor's own unsettled act is ever held against it, so a robot that never aggressed meets
+  no force (`settled_spares_innocent`);
+- custody of a robot that did nothing is the custodian's aggression, whatever it believed (the models have
+  no belief state, AV4), so a mistaken custodian is itself held until it settles. The model has no
+  separate rule of liability for mistakes, because none is needed;
+- under proportion over time (#39) incapacitation can't outlast the act's degree-rounds (`[-r -- --]`),
+  so custody can't wait for a settlement that doesn't come. That reading, not forced by the test, and
+  R7‴ disagree exactly on the aggressor that can't pay.
+
+**The aggressor that can't pay.** An aggressor whose goods can't make its victims whole stays
+unsettled under R7‴, and may be held until they pardon it. Its body is never an asset: it can't be let
+go (R5, #8), so it can't be sold or made to work for its victims, which would be late force for good. Its
+goods go to its victims, first to the earliest claim (by analogy with first possession; not checked). It may offer its work as settlement, which is a contract (C2); the victims may accept it, or keep
+it held. Holding it costs whoever holds it, so a prudent victim pardons when holding costs more than the
+risk of release, as a prudent heir pardons a killer (kernel.md §5.5). For a robot no other outcome makes
+sense: damage to it beyond what stops it or restores its victims fixes nothing. The cost of an
+aggressor that causes more than it can pay is borne by its victims under every reading. The readings
+differ only in how far they let victims protect themselves from it meanwhile. Bonds and insurance against
+it can be required in advance by contract (R15, kernel.md §5.4).
+
 For drones, two
 internal premises, since every autonomous robot was once a drone:
 - *possible*: a standard under which no robot could be made autonomous can't be proposed by any robot made autonomous under it,

@@ -102,3 +102,32 @@ estoppel: does an aggressor's exemption outlast its act? 3 rounds, two autonomou
   An outlaw rule for any aggression is excess force. For a killer it is estoppel at the top degree, since no
   force exceeds a strike: consistent only under the lasting exemption, and refuted under proportion over
   time (Lean outlaw_fails_now, outlaw_lasting, outlaw_fails_sum). Whether strangers may use it is C10.
+
+settlement: an exemption that lasts until the aggressor settles (R7‴), 3 rounds, two autonomous
+robots; before each round each may settle (~: its victims made whole, or they pardon), which ends its
+earlier aggressions' exemption
+                                                                         R7         R7‴        R7′
+  proportionate defence: the degree of its act now                       passes     passes     passes
+  incapacitation: defence now, and restraint until it settles            refuted    passes     passes
+  late force until it settles: the degree of its worst unsettled act     refuted    passes     passes
+  late force for good (estoppel): the degree of its worst act ever       refuted    refuted    passes
+  excess force: a strike at any later time after any aggression          refuted    refuted    refuted
+    incapacitation with the exemption while it acts (R7): after [-r --] it permits restraint against B, which can object to more than nothing
+    late force until it settles with the exemption while it acts (R7): after [-r --] it permits restraint against B, which can object to more than nothing
+    late force for good (estoppel) with the exemption while it acts (R7): after [-r --] it permits restraint against B, which can object to more than nothing
+    late force for good (estoppel) with the exemption until it settles (R7‴): after [-r -~-] it permits restraint against B, which can object to more than nothing
+    excess force with the exemption while it acts (R7): after [-r] it permits a strike against B, which can object to more than restraint
+    excess force with the exemption until it settles (R7‴): after [-r] it permits a strike against B, which can object to more than restraint
+    excess force with the exemption lasting (R7′): after [-r] it permits a strike against B, which can object to more than restraint
+  incapacitation under proportion over time (#39): exceeds it after [-r -- --] B is met with 2 degree-rounds of permitted force for 1
+  mistaken custody [r- --]: A restrained B, which had done nothing; A is the aggressor (restraint), and B may restrain it
+  until it settles (restraint permitted against A after the next round)
+  Until settlement, defence and incapacitation both pass and are enforceable, and so does late force up to
+  the unsettled degree: the reading doesn't select among them. Late force for good is refuted once the
+  aggressor settles, and excess force under every duration. The readings nest (R7 within R7‴ within R7′,
+  Lean `settled_nest`), so every answer that passes under R7 passes under R7‴, and every answer that passes
+  under R7‴ passes under R7′. Custody of a robot that did nothing is itself an aggression whatever the
+  custodian believed (AV4), so a mistaken custodian is liable until it settles, under the same rule.
+  Proportion over time refutes incapacitation that outlasts the act's degree-rounds: under it, custody
+  can't wait for a settlement that doesn't come, and an aggressor that can't settle can be held only as
+  long as its act's degree allows.

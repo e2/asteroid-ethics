@@ -24,6 +24,9 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   - **excess force:** force beyond the act's degree, at any time. It is refuted under every reading (#5, #24);
   - **surcharge:** taking more from an aggressor's goods than the damage it did. It is refuted under R7 and
     R7″ and consistent only under R7′ (#17, #35).
+  - **incapacitation:** restraint of an aggressor after its act until it **settles**: its victims are made
+    whole, or they pardon it. It is consistent under R7‴ (the exemption until settlement) and R7′, refuted
+    under R7 (#52).
   The model has no term for punishment and no use for one. Its norms say what force may be used against
   whom, never why: a purpose such as retribution or deterrence adds no permission the test doesn't give
   (literature KP2), and for a robot, damage beyond what stops or restores fixes nothing. Where a source

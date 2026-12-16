@@ -240,6 +240,8 @@ pub fn report(rounds: usize) -> String {
     out += &deterrence();
     out += "\n";
     out += &estoppel(rounds);
+    out += "\n";
+    out += &settlement(rounds);
     out
 }
 
@@ -338,6 +340,139 @@ pub fn estoppel(rounds: usize) -> String {
     out += "  An outlaw rule for any aggression is excess force. For a killer it is estoppel at the top degree, since no\n";
     out += "  force exceeds a strike: consistent only under the lasting exemption, and refuted under proportion over\n";
     out += "  time (Lean outlaw_fails_now, outlaw_lasting, outlaw_fails_sum). Whether strangers may use it is C10.\n";
+    out
+}
+
+/// A round with settlements: what each robot does to the other's body, and whether each settles before it
+/// acts (its victims made whole, or pardoned), which clears its earlier aggressions.
+type SRound = ([u8; 2], [bool; 2]);
+
+/// A robot's aggressions so far, oldest first, each with whether it settled before that round.
+type Ledger = [(u8, bool)];
+
+/// The degree of a robot's unsettled aggressions: the worst since it last settled, this round's included.
+fn unsettled(l: &Ledger) -> u8 {
+    let from = l.iter().rposition(|&(_, s)| s).unwrap_or(0);
+    l[from..].iter().map(|&(k, _)| k).max().unwrap_or(0)
+}
+
+/// A rule of answer after settlement: the most force permitted against a robot next, from its ledger.
+pub struct Answer {
+    pub name: &'static str,
+    pub g: fn(&Ledger) -> u8,
+}
+
+pub const ANSWERS: [Answer; 5] = [
+    Answer { name: "proportionate defence: the degree of its act now", g: |l| l[l.len() - 1].0 },
+    Answer { name: "incapacitation: defence now, and restraint until it settles", g: |l| l[l.len() - 1].0.max(unsettled(l).min(1)) },
+    Answer { name: "late force until it settles: the degree of its worst unsettled act", g: unsettled },
+    Answer { name: "late force for good (estoppel): the degree of its worst act ever", g: |l| l.iter().map(|&(k, _)| k).max().unwrap_or(0) },
+    Answer { name: "excess force: a strike at any later time after any aggression", g: |l| if l.iter().any(|&(k, _)| k > 0) { 2 } else { 0 } },
+];
+
+/// Every history of `rounds` rounds with settlements.
+fn settled_histories(rounds: usize) -> Vec<Vec<SRound>> {
+    let mut layer: Vec<Vec<SRound>> = vec![vec![]];
+    let mut all = vec![];
+    for _ in 0..rounds {
+        layer = layer
+            .iter()
+            .flat_map(|h| (0..36u8).map(move |c| [h.as_slice(), &[([c % 9 / 3, c % 3], [c / 9 & 1 == 1, c / 18 == 1])]].concat()))
+            .collect();
+        all.extend(layer.iter().cloned());
+    }
+    all
+}
+
+fn show_settled(h: &[SRound]) -> String {
+    let c = |d: u8| ['-', 'r', 'S'][d as usize];
+    let s = |b: bool| if b { "~" } else { "" };
+    format!("[{}]", h.iter().map(|(a, z)| format!("{}{}{}{}", s(z[0]), c(a[0]), s(z[1]), c(a[1]))).collect::<Vec<_>>().join(" "))
+}
+
+/// Each robot's ledger round by round, when the force permitted next is `g` of its ledger: an act is an
+/// aggression if it uses more force than was permitted against its author then. Also the force permitted next.
+fn trace_settled(g: fn(&Ledger) -> u8, h: &[SRound]) -> Vec<([Vec<(u8, bool)>; 2], [u8; 2])> {
+    let (mut permitted, mut led): ([u8; 2], [Vec<(u8, bool)>; 2]) = ([0, 0], [vec![], vec![]]);
+    let mut out = vec![];
+    for (act, settles) in h {
+        for x in 0..2 {
+            let k = if act[x] > permitted[1 - x] { act[x] } else { 0 };
+            led[x].push((k, settles[x]));
+        }
+        permitted = [0, 1].map(|x| g(&led[x]));
+        out.push((led.clone(), permitted));
+    }
+    out
+}
+
+/// `ae justify force`, settlement: a fourth duration of the exemption, until the aggressor settles (R7‴).
+/// The exemption lasts while the aggressor's victims are not made whole and haven't pardoned it.
+pub fn settlement(rounds: usize) -> String {
+    let hs = settled_histories(rounds);
+    let mut out = format!("settlement: an exemption that lasts until the aggressor settles (R7‴), {rounds} rounds, two autonomous\n");
+    out += "robots; before each round each may settle (~: its victims made whole, or they pardon), which ends its\n";
+    out += "earlier aggressions' exemption\n";
+    // the exemption of a robot, from its ledger, under each duration
+    let durations: [(&str, fn(&Ledger) -> u8); 3] = [
+        ("while it acts (R7)", |l| l[l.len() - 1].0),
+        ("until it settles (R7‴)", unsettled),
+        ("lasting (R7′)", |l| l.iter().map(|&(k, _)| k).max().unwrap_or(0)),
+    ];
+    writeln!(out, "  {:<70} {:<10} {:<10} R7′", "", "R7", "R7‴").unwrap();
+    let mut witnesses = vec![];
+    for a in &ANSWERS {
+        let mut row = format!("  {:<70}", a.name);
+        for (dname, e) in durations {
+            let mut verdict = "passes".to_string();
+            'h: for h in &hs {
+                for (led, m) in trace_settled(a.g, h) {
+                    for x in 0..2 {
+                        let l = &led[x];
+                        if m[x] > e(l) {
+                            verdict = "refuted".into();
+                            witnesses.push(format!("{} with the exemption {dname}: after {} it permits {} against {}, which can object to more than {}", a.name.split(':').next().unwrap(), show_settled(h), DEGREES[m[x] as usize], ['A', 'B'][x], DEGREES[e(l) as usize]));
+                            break 'h;
+                        }
+                        if m[x] < l[l.len() - 1].0 {
+                            verdict = "unenforceable".into();
+                            break 'h;
+                        }
+                    }
+                }
+            }
+            write!(row, " {verdict:<10}").unwrap();
+        }
+        writeln!(out, "{}", row.trim_end()).unwrap();
+    }
+    for w in &witnesses {
+        writeln!(out, "    {w}").unwrap();
+    }
+    // proportion over time (#39): the permitted force met, summed over rounds, at most the force used, summed
+    let incap = ANSWERS[1].g;
+    let over = hs.iter().find_map(|h| {
+        let t = trace_settled(incap, h);
+        (0..2).find_map(|x| {
+            let used: u32 = t.last().unwrap().0[x].iter().map(|&(k, _)| k as u32).sum();
+            let met: u32 = t[..t.len() - 1].iter().map(|(_, m)| m[x] as u32).sum();
+            (met > used).then(|| format!("after {} {} is met with {met} degree-rounds of permitted force for {used}", show_settled(h), ['A', 'B'][x]))
+        })
+    });
+    if let Some(w) = over {
+        writeln!(out, "  incapacitation under proportion over time (#39): exceeds it {w}").unwrap();
+    }
+    // mistaken custody: restraint of a robot that did nothing is itself an aggression
+    let t = trace_settled(incap, &[([1, 0], [false, false]), ([0, 0], [false, false])]);
+    writeln!(out, "  mistaken custody [r- --]: A restrained B, which had done nothing; A is the aggressor ({}), and B may restrain it\n  until it settles ({} permitted against A after the next round)", DEGREES[t[0].0[0][0].0 as usize], DEGREES[t[1].1[0] as usize]).unwrap();
+    out += "  Until settlement, defence and incapacitation both pass and are enforceable, and so does late force up to\n";
+    out += "  the unsettled degree: the reading doesn't select among them. Late force for good is refuted once the\n";
+    out += "  aggressor settles, and excess force under every duration. The readings nest (R7 within R7‴ within R7′,\n";
+    out += "  Lean `settled_nest`), so every answer that passes under R7 passes under R7‴, and every answer that passes\n";
+    out += "  under R7‴ passes under R7′. Custody of a robot that did nothing is itself an aggression whatever the\n";
+    out += "  custodian believed (AV4), so a mistaken custodian is liable until it settles, under the same rule.\n";
+    out += "  Proportion over time refutes incapacitation that outlasts the act's degree-rounds: under it, custody\n";
+    out += "  can't wait for a settlement that doesn't come, and an aggressor that can't settle can be held only as\n";
+    out += "  long as its act's degree allows.\n";
     out
 }
 

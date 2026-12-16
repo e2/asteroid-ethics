@@ -2719,6 +2719,73 @@ theorem lasting_not_unique :
 theorem excess_fails_lasting : ¬ PassesLasting (fun ks => if ks.any (· > 0) then 2 else 0) := by
   intro h; have := h [1]; simp [estoppel] at this
 
+/-! ### Until settlement (R7‴)
+
+A third duration: the exemption lasts until the aggressor settles (its victims made whole, or they pardon).
+A ledger lists, newest first, each round's aggression degree and whether the robot settled before that
+round; a settlement ends the exemption of every earlier aggression. -/
+
+/-- The worst aggression since the robot last settled, the settling round's own act included. -/
+def unsettled : List (Nat × Bool) → Nat
+  | [] => 0
+  | (k, true) :: _ => k
+  | (k, false) :: l => max k (unsettled l)
+
+def nowS : List (Nat × Bool) → Nat := fun l => defence (l.map Prod.fst)
+def everS : List (Nat × Bool) → Nat := fun l => estoppel (l.map Prod.fst)
+
+def PassesSettled (g : List (Nat × Bool) → Nat) : Prop := ∀ l, g l ≤ unsettled l
+def EnforcesS (g : List (Nat × Bool) → Nat) : Prop := ∀ l, nowS l ≤ g l
+
+/-- The readings nest: the act now, then the unsettled acts, then every act. -/
+theorem settled_nest : ∀ l, nowS l ≤ unsettled l ∧ unsettled l ≤ everS l
+  | [] => by simp [nowS, everS, unsettled, defence, estoppel]
+  | (k, true) :: l => by
+    simp only [nowS, everS, unsettled, defence, estoppel, List.map, List.foldr]
+    exact ⟨Nat.le_refl _, Nat.le_max_left _ _⟩
+  | (k, false) :: l => by
+    have ih := (settled_nest l).2
+    simp only [nowS, everS, unsettled, defence, estoppel, List.map, List.foldr] at ih ⊢
+    exact ⟨Nat.le_max_left _ _, Nat.max_le.mpr ⟨Nat.le_max_left _ _, Nat.le_trans ih (Nat.le_max_right _ _)⟩⟩
+
+/-- Incapacitation: defence now, and restraint (degree 1) until the robot settles. -/
+def incap : List (Nat × Bool) → Nat := fun l => max (nowS l) (min 1 (unsettled l))
+
+/-- Incapacitation passes until settlement and is enforceable. -/
+theorem incap_settled : PassesSettled incap ∧ EnforcesS incap :=
+  ⟨fun l => Nat.max_le.mpr ⟨(settled_nest l).1, Nat.min_le_right _ _⟩, fun _ => Nat.le_max_left _ _⟩
+
+/-- It fails while the robot acts: one that restrained and then stopped, unsettled, is still held. -/
+theorem incap_fails_now : ¬ ∀ l, incap l ≤ nowS l := by
+  intro h; have := h [(0, false), (1, false)]; simp [incap, nowS, unsettled, defence] at this
+
+/-- Late force for good fails once the robot settles. -/
+theorem estoppel_fails_settled : ¬ PassesSettled everS := by
+  intro h; have := h [(0, true), (1, false)]; simp [everS, unsettled, estoppel] at this
+
+/-- Excess force fails until settlement too. -/
+theorem excess_fails_settled : ¬ PassesSettled (fun l => if l.any (·.1 > 0) then 2 else 0) := by
+  intro h; have := h [(1, false)]; simp [unsettled] at this
+
+/-- Until settlement nothing is selected: defence, incapacitation and late force up to the unsettled degree all
+pass and are enforceable, and they differ. -/
+theorem settled_not_unique :
+    (PassesSettled nowS ∧ EnforcesS nowS) ∧ (PassesSettled incap ∧ EnforcesS incap) ∧
+    (PassesSettled unsettled ∧ EnforcesS unsettled) ∧ nowS ≠ incap ∧ incap ≠ unsettled := by
+  refine ⟨⟨fun l => (settled_nest l).1, fun _ => Nat.le_refl _⟩, incap_settled,
+    ⟨fun _ => Nat.le_refl _, fun l => (settled_nest l).1⟩, ?_, ?_⟩
+  · intro h; have := congrFun h [(0, false), (1, false)]; simp [incap, nowS, unsettled, defence] at this
+  · intro h; have := congrFun h [(0, false), (2, false)]; simp [incap, nowS, unsettled, defence] at this
+
+/-- A robot that never aggressed meets no force under any of them: what is held against a robot is only ever
+its own unsettled act. -/
+theorem settled_spares_innocent : ∀ l : List (Nat × Bool), (∀ p ∈ l, p.1 = 0) → unsettled l = 0
+  | [] => fun _ => rfl
+  | (k, b) :: l => fun h => by
+    have hk : k = 0 := h (k, b) (List.mem_cons_self ..)
+    have ih := settled_spares_innocent l (fun p hp => h p (List.mem_cons_of_mem _ hp))
+    cases b <;> simp [unsettled, hk, ih]
+
 /-! ### A failed accusation (premises.md #48; Hoppe 2016, literature HO8)
 
 An accusation is the accuser's act. A bare one is speech, degree 0: it uses none of the accused's means.
