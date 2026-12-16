@@ -99,7 +99,7 @@ const RULES: [Rule; 3] = [
         },
     },
     Rule {
-        name: "punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good",
+        name: "surcharge by seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good",
         ae: false,
         f: |h, res| {
             let v = ae(h, res);
@@ -248,10 +248,11 @@ fn build(rounds: usize, destroy: bool, exempt: Exempt) -> World {
         (last.body[y as usize] == x && acc[q * RES + y as usize] & 1 << x == 0) || (0..2).any(|k| last.good[k] == x + 1 && acc[q * RES + 2 + k] & 1 << x == 0) || destroys(q, x)
     };
     let ever = |q: usize, x: u8, f: &dyn Fn(usize, u8) -> bool| std::iter::successors(Some(q), |&p| parent[p]).any(|p| f(p, x));
-    // the victim takes good k from x in the last round of p
+    // the victim takes good k from x in the last round of p, as payment: a good the counted dialogues didn't
+    // reserve to the victim (taking back its own good is restitution, not payment)
     let took = |p: usize, x: u8, k: usize| {
         let h = &points[p];
-        parent[p].is_some() && h[h.len() - 2].good[k] == x + 1 && h[h.len() - 1].good[k] == 2 - x
+        parent[p].is_some_and(|pp| acc[pp * RES + 2 + k] & 1 << (1 - x) == 0) && h[h.len() - 2].good[k] == x + 1 && h[h.len() - 1].good[k] == 2 - x
     };
     // the histories from the first round to q, and the goods the victim took from x since x first destroyed one
     // (None: x never destroyed a good the victim was entitled to)
@@ -387,8 +388,10 @@ pub fn compensation(rounds: usize) -> String {
     out += "an unpaid claim read as its debtor's continuing act keeps R7 and permits compensation while the debt is\n";
     out += "unpaid, but alone it is refuted once the victim takes payment: the debtor still argues from the good it\n";
     out += "held, and taking is not letting go (R5). With a second premise, that a good taken in payment stays paid,\n";
-    out += "it is liability exactly. So the two premises together give R7″ from R7, and neither is derived: each is a\n";
-    out += "reading of what a claim is (open question 011)\n";
+    out += "it requires what liability does, in this world of two goods, where liability's cap at the damage is the\n";
+    out += "one good left and a good taken back by its owner is restitution, not payment. So here the two premises\n";
+    out += "together give R7″ from R7. Neither is derived: each is a reading of what a claim is (open question\n";
+    out += "011), and with more goods the equality is untested\n";
     out += "\ncompensation is refuted while the exemption lasts only as long as the act: the act is over once the good is\n";
     out += "destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting\n";
     out += "exemption (R7') also permits a surcharge, so compensation doesn't select estoppel: liability, up to the\n";

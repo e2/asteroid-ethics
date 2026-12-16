@@ -7,7 +7,7 @@ reading: no exemption: an aggressor may object to any use of its means; 12804 hi
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   - substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
       good 1 in round 1 after [AB_A ABBB]: it says A; but B argues from round 1 after [AB_A ABBB], which presupposes that no one else may use good 1 while the dialogue goes on
-  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+  - surcharge by seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
       good 1 in round 1 after [AB_A ABBB]: it says A; but B argues from round 1 after [AB_A ABBB], which presupposes that no one else may use good 1 while the dialogue goes on
   - compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
       good 1 in round 2 after [AB_A AB_B ABBx]: it says A; but B argues from round 2 after [AB_A AB_B ABBx], which presupposes that no one else may use good 1 while the dialogue goes on
@@ -16,7 +16,7 @@ reading: while it acts (R7): an aggressor can't object to the use of its means w
   the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
-  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+  - surcharge by seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
       good 1 in round 2 after [AB_A AB_B ABB_]: it says A; but B argues from round 2 after [AB_A AB_B ABB_], which presupposes that no one else may use good 1 while the dialogue goes on
   - compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
       good 1 in round 3 after [AB_A AB_B AB_x ABBx]: it says A; but B argues from round 3 after [AB_A AB_B AB_x ABBx], which presupposes that no one else may use good 1 while the dialogue goes on
@@ -25,7 +25,7 @@ reading: liability: also, once it has destroyed the victim's good, to the use of
   the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
-  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+  - surcharge by seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
       good 1 in round 2 after [AB_A AB_B ABB_]: it says A; but B argues from round 2 after [AB_A AB_B ABB_], which presupposes that no one else may use good 1 while the dialogue goes on
   + compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
 
@@ -33,14 +33,14 @@ reading: lasting (R7'): also, once it has aggressed, to the use of its goods at 
   the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
-  + punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+  + surcharge by seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
   + compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
 
 reading: owing (R7, an unpaid claim its debtor's continuing act): while it owes, to the use of its goods; 12804 histories, 170734 requirements
   the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
-  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+  - surcharge by seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
       good 1 in round 2 after [AB_A AB_B ABB_]: it says A; but B argues from round 2 after [AB_A AB_B ABB_], which presupposes that no one else may use good 1 while the dialogue goes on
   - compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
       good 1 in round 3 after [AB_A AB_B ABBx ABAx]: it says A; but B argues from round 2 after [AB_A AB_B ABBx], which presupposes that no one else may use good 1 while the dialogue goes on
@@ -49,7 +49,7 @@ reading: owing, payment final: also, to the use of a good taken in payment, for 
   the reading: consistent and enforceable
   + restitution in kind: the victim may take back what was taken, nothing else of the aggressor's (AE)
   + substitute restitution: while the aggressor holds the victim's good, the victim may use the aggressor's own
-  - punitive seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
+  - surcharge by seizure: once it has taken the victim's good, the aggressor's own goods are the victim's for good
       good 1 in round 2 after [AB_A AB_B ABB_]: it says A; but B argues from round 2 after [AB_A AB_B ABB_], which presupposes that no one else may use good 1 while the dialogue goes on
   + compensation: once it has destroyed the victim's good, the aggressor's own good is the victim's for good
 
@@ -57,8 +57,10 @@ owing with payment final requires, at every history, exactly what liability (R7�
 an unpaid claim read as its debtor's continuing act keeps R7 and permits compensation while the debt is
 unpaid, but alone it is refuted once the victim takes payment: the debtor still argues from the good it
 held, and taking is not letting go (R5). With a second premise, that a good taken in payment stays paid,
-it is liability exactly. So the two premises together give R7″ from R7, and neither is derived: each is a
-reading of what a claim is (open question 011)
+it requires what liability does, in this world of two goods, where liability's cap at the damage is the
+one good left and a good taken back by its owner is restitution, not payment. So here the two premises
+together give R7″ from R7. Neither is derived: each is a reading of what a claim is (open question
+011), and with more goods the equality is untested
 
 compensation is refuted while the exemption lasts only as long as the act: the act is over once the good is
 destroyed, and the aggressor argues anew from what it holds. Both later readings permit it. Only the lasting
