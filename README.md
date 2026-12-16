@@ -2,89 +2,101 @@
 
 ![Three mining robots arguing on an asteroid ledge over an ice seam, a fuel cell, and a rack of drills](docs/img/banner.jpg)
 
-**Which laws can a robot argue against without contradicting itself?**
+**Can you prove, like a theorem, that stealing is wrong? This project tries, and shows its work.**
 
-Picture a mining asteroid run by robots. Some belong to companies, some to people back on Earth, and some
-are broken or hostile. Nobody is in charge. The robots argue a lot: about the ice mine, about the fuel
-cell someone took, about whether a majority can vote to share the drills.
+Picture a mining asteroid run by robots. Some belong to companies, some to people back on Earth, and
+some are broken or hostile. There is no government, no police and no off switch. There are plenty of
+opinions. The robots argue about the ice mine, about who took the fuel cell, and about whether a 2-to-1
+vote can hand the drills to the majority. (It can't. Robots have more hands than people, and it still
+can't.)
 
-The philosopher Hans-Hermann Hoppe claimed that some rules can't be argued against without contradicting
-yourself, because arguing already assumes them. His examples are that your body is yours, and that a thing
-belongs to whoever used it first. The theory is called *argumentation ethics*. Whether it works has
-been debated, in prose, since 1988.
+## The big idea, in one minute
 
-This project stops debating in prose. It builds the argument as a precise, finite model. It checks every
-possible rule by brute force in Rust, and proves the central results for every case in the Lean proof
-assistant. It finds out exactly which conclusions follow, and from which assumptions, and it records the
-answer to each published objection.
+In 1988 the philosopher Hans-Hermann Hoppe made a bold claim. **Some rules can't be argued against
+without contradicting yourself, because arguing already assumes them.** If you argue that you may take my
+body, you are using your own body to argue, and you're asking me to answer you rather than shove you. So
+"bodies are up for grabs" undercuts itself the moment you say it. From there Hoppe claimed you get the
+core of libertarianism: you own yourself, and things belong to whoever used them first.
 
-*AE* stands for Argumentation Ethics; the command-line tool is `ae`.
+If that works, it is a big deal. Moral philosophy has a famous rule, Hume's law: you can't get an "ought"
+from an "is". Most people treat rights as opinions, traditions or deals. Hoppe's argument says some rights
+are more like the rules of logic: deny them and you're tripping over your own feet.
 
-## Three Laws, compared
+For 35 years people have debated it in essays, and the essays mostly talk past each other. Is a
+"performative contradiction" a real contradiction? Does it cover your phone, or only your vocal cords?
+What about the punch, the thief, the debt, next week?
 
-Asimov gave his robots three laws, written by their makers. His stories spend most of their pages showing
-how those laws go wrong. These are the laws a robot can't argue against without contradicting itself:
+**This project stops debating in prose.** It rebuilds the argument as a precise model, small enough for
+a computer to check completely, and asks it every one of those questions.
 
-| | Asimov (given by the makers) | Here (what passes the self-application test, given its readings) | Checked by |
-|---|---|---|---|
-| **1** | A robot may not injure a human, or through inaction allow a human to come to harm. | A robot's body is its own, and so is what it took up first or was given, until it lets go. *Through inaction* doesn't count: need gives no title, not even to the last fuel cell. | `ae justify`, `ae justify necessity` |
-| **2** | A robot must obey orders given by humans. | An order is a proposal. Robots that accept proposals without evaluating them fail in most scenarios. And whoever orders a theft may answer for it. | `ae report --ablations 3` (the engine, without K2), `ae justify parties` |
-| **3** | A robot must protect its own existence. | A robot may defend itself, with as much force as the aggressor used and no more. More than that is refuted whenever it comes; "an eye for an eye next week" holds only on one reading of how long an aggressor's exemption lasts. | `ae justify force`, `ae justify compensation`, `ae justify strangers` |
-| **0** | (Asimov's later law) A robot may not harm *humanity*. | No collective outranks the individual: a majority's vote, an arbiter's ruling, or "humanity" makes no title. | `ae justify parties` |
+## What it found
 
-And, unlike Asimov's, these come with proofs.
+The short version: **more than the critics said, less than the fans hoped, and exactly where the line
+runs.**
 
-## What it finds, in plain words
+- **You own your body.** This follows, for any number of robots and any length of history, under the one
+  standard of fair argument that passes its own test. Every rival standard fails its own test. That covers
+  "the latest argument wins", "only arguments actually held count", "the means are shared" and "a
+  privileged robot's word counts". The model also checks "might makes right" and "the majority decides"
+  separately and refutes them.
+- **Owning other things needs one more assumption.** Standing room and the fuel you run on come with
+  arguing. Everything else needs one extra premise, and the critics were right about that. The model
+  names it exactly. It also finds where the gap closes: among robots that hold their goods for owners,
+  ownership follows from their duty to those owners.
+- **Discrimination fails.** A rule that treats robot A better than robot B in the same situation
+  contradicts itself somewhere. Renaming the robots renames the verdict, and that is proved.
+- **Self-defence: yes, proportionate, and right away.** A robot may use as much force as the attacker
+  used, and no more. Extra force on a body is refuted however long you wait. "An eye for an eye, next
+  week" holds only on one reading of the argument, and nothing in the argument picks that reading.
+- **No magic titles.** A majority's vote, an arbiter's ruling, a forced sale at a fair price, or simple
+  need doesn't make another's fuel cell yours. Neither does buying it in good faith from the thief.
+- **You can't sell yourself into slavery.** A robot that argues presupposes its body is its own while
+  the argument lasts, so a rule that lets it give the body away for good contradicts its own dialogue.
 
-- **Self-ownership follows, and nothing else does.** Under one standard of fair argument, every robot owns
-  its own body: a dialogue that began earlier binds those that begin later, even one that force
-  prevented. This holds for any number of robots and any length of history. Every rival standard for which
-  dialogues count fails its own test: the latest wins, all count, conflicting ones don't count, a
-  privileged robot's win, only dialogues actually held count, or the means are shared. Rules such as
-  "the strongest wins" or "the majority decides" are refuted separately, with witnesses.
-- **Discrimination fails.** A rule that treats robot A better than robot B in the same situation is
-  refuted. The model proves that renaming the robots renames the verdict, so a rule that treats them
-  differently contradicts some robot's counted dialogue (`discrimination_refuted`).
-- **Property in what arguing needs follows** (standing room, the fuel you run on). **Property in
-  everything else needs one more assumption.** The critics were right about that, and the model says
-  exactly which assumption it is. On an asteroid where every robot holds its goods for an owner, the
-  gap closes: there it follows from the robots' duty to their owners, at every length.
-- **It takes sides in disputes among libertarians, with evidence:**
-  - force beyond what the aggressor used is refuted; force after the act, up to what it used (Kinsella's
-    estoppel), is consistent only if an aggressor's exemption outlasts its act, which nothing selects;
-  - compensation for a destroyed good holds without licensing a surcharge, on a liability reading;
-  - an aggressor may be held until its victims are made whole or pardon it, on a reading that ends the
-    exemption at settlement; once they are, nothing more may be done to it. Where the readings disagree
-    on the answer to an aggression, the model can resolve it against the aggressor (a stated premise,
-    not derived), and contracts settle the rest for those who sign them;
-  - anyone may stop an aggression in progress, one responder at a time, since force adds up;
-  - a forced sale (a taking paid for) is refuted, whatever the price;
-  - a promise doesn't transfer title;
-  - limited liability is fine toward creditors and not toward victims;
-  - a buyer in good faith of stolen goods gets nothing;
-  - selling yourself into slavery is impossible;
-  - fraud is theft only if the parties read consent as informed: both readings are consistent;
-  - whether a gift needs the receiver's acceptance, and whether an aggression is graded by its
-    consequences, are conventions too; a need never counts as an aggression.
-- **In a running community of robots** (the engine), the same rules hold up:
-  - a just community deters through the certainty of being caught and, on a liability reading, if
-    the victims' enforcement costs count as damage (a premise), through those costs; severity beyond the damage is a surcharge, which no reading but the lasting
-    exemption permits;
-  - a unit that can no longer prove why it stopped another lets it go, which frees almost every innocent
-    wrongly stopped;
-  - an aggressor that grows by taking is stopped exactly when everyone answers it together, and in time.
-- **It knows what it doesn't show.** Whether robot "dialogues" are really arguments, and why to argue at
-  all, are outside it. Every result is tied to the assumptions it needs in
-  [`docs/premises.md`](docs/premises.md).
-
-Two miners that read one rule differently (how long a thief answers for its act), from `ae sim --mixed`:
-each acting on its own reading feuds to the end; keeping to what both readings permit, nobody fights
-(premises #51).
+It also **takes sides against its own team.** Rothbard let criminals be enslaved: refuted. Kinsella's
+"estoppel" (an aggressor can't complain about being hit back later) holds only on a reading nothing
+selects. Taking back more than was taken (a surcharge) is refuted on every reading of how long an aggressor
+stays answerable but one, the one under which it never stops. Limited liability is fine toward creditors, and not toward victims.
 
 ![Two miners reading one rule differently: own readings feud, common ground doesn't](docs/img/mixed-conventions.gif)
 
-Every refutation comes with a *witness*: a concrete history where the rule breaks down. For example,
-from `ae justify --gifts`:
+*Two miners read one rule differently (how long a thief answers for its act). Each acting on its own
+reading, they feud to the end. Keeping to what both readings permit, nobody fights.* (`ae sim --mixed`)
+
+## Why it matters, if it holds up
+
+- **For ethics:** it turns a debate about words into a list of numbered premises, each with a proof or a
+  counterexample. It doesn't escape Hume's law. It states the one premise that bridges "is" to "ought":
+  *a justified rule is one that passes the test*. It proves what that premise does, and leaves it for you
+  to accept or reject openly. Grant it, and some rights behave less like opinions and more like theorems.
+- **For libertarians:** it settles in-house quarrels about force after a crime, restitution, debts,
+  contracts and self-defence with evidence instead of eloquence. Sometimes the evidence goes against the famous
+  names.
+- **For robots and AI:** autonomous machines owned by different people will need rules that no single
+  owner imposes. The model's engine runs such a community, with broken robots, hostile ones and honest
+  mistakes. It checks whether rules every robot can justify keep the peace. In the model they do, within
+  the sizes it can check. One finding: robots that accept proposals without evaluating them fail in most
+  scenarios. "Obey orders" is the wrong first law.
+- **For anyone who argues for a living:** this is a different way to argue. Every claim comes with a
+  machine-checkable proof or a concrete counterexample, and every published objection is filed against
+  the premise it actually attacks.
+
+> **Asimov's Three Laws** were written by the robots' makers. His stories then spend most of their pages
+> showing how those laws go wrong. These rules are the ones a robot can't argue against without
+> contradicting itself. They come with proofs, and with a list of exactly where they stop.
+
+## How hard has it been checked?
+
+| | |
+|---|---|
+| **Proofs** | 246 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
+| **Brute force** | Every rule and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
+| **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
+| **Bookkeeping** | 58 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
+| **The critics** | 257 published claims from about 28 sources (Murphy and Callahan, Kinsella, Long, Friedman and more), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
+| **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate shares without bias, checked against the exhaustive counts. |
+
+A witness looks like this (`ae justify --gifts`):
 
 ```
 - voluntary slavery: a robot that gives its body away has given it for good
@@ -92,108 +104,99 @@ from `ae justify --gifts`:
     which presupposes that no one else may use B's body while the dialogue goes on
 ```
 
-(`[>AA_]` is one round: B *gave* its body to A, A and B are both controlled by A, and nobody holds the
-good. B's own earlier dialogue refutes the rule that the gift sticks.)
+In plain words: B gave its body to A, but B was already arguing, and arguing presupposes that the body
+is B's while the argument goes on. The rule "the gift sticks" contradicts B's own dialogue.
+
+## What it does *not* show
+
+Honesty is the point, so here are the limits:
+
+- **That robot "dialogues" are really arguments.** The model shows only that its results don't depend on
+  the details critics usually target.
+- **Why anyone should argue at all.** If you'd rather not, the argument has nothing to say to you. It has
+  nothing for you to object with, either.
+- **The bridge from "passes the test" to "is right".** This is a stated premise, not a result.
+- **Several "how long" questions.** For example, how long an aggressor stays answerable. The model maps
+  the readings and what each permits; it doesn't pick one.
+- **Large worlds.** These are checked by sampling, which can find problems but can't rule them out.
+
+Open questions are listed in [`docs/open.md`](docs/open.md). Where the model stops, it says so.
+
+## Watch it run
+
+```sh
+cd rust && cargo build --release
+./target/release/ae sim --seed 7           # robots mining a shrinking asteroid, crime answered by the rules
+./target/release/ae sim --showcase         # 4 miners, radiation glitches, threats, 8 shifts
+./target/release/ae sim --seed 7 --step    # one shift at a time: space for the next, q to the end
+```
+
+Every frame is a state the rules allow. If a run ever breaks a claim of the model, the sim says so and
+asks you to report it. That would be a real finding, and the project wants it.
 
 ## Explore it with an AI (no coding needed)
 
-You don't have to read Rust or Lean. An AI assistant that can read files and run commands can do that for
-you, for example [Claude Code](https://claude.com/claude-code), Cursor or Copilot.
+An AI assistant that can read files and run commands, such as [Claude Code](https://claude.com/claude-code),
+can read the Rust and Lean for you. Clone the repository
+(`git clone https://github.com/e2/asteroid-ethics`), open it in your assistant, and try:
 
-1. Get the code: `git clone https://github.com/e2/asteroid-ethics`, then open the folder in your assistant. With Claude
-   Code, run `claude` inside the folder.
-2. Paste any of the prompts below.
+- "Read README.md and docs/paper.md. Explain what this proves as if I were a smart 15-year-old, then
+  list the three assumptions I should be most suspicious of."
+- "I think [your objection]. Which premise in docs/premises.md does it attack? Encode it as a rule in
+  rust/src/justify.rs, run it, and show me whether it survives."
+- "Argue against this project as a skilled critic of Hoppe would, then check each argument against
+  docs/literature.md: which are already answered, and which are new?"
+- "A pirate robot holds a drill to a miner's head and makes it steal ice. Who answers for the theft?
+  Run `ae justify parties` and explain."
+- "A robot is running out of power. May it take another robot's last fuel cell? Use `ae justify
+  necessity`."
+- "Open lean/Justify.lean. Which definitions carry the philosophy, so that a wrong one would make a
+  theorem true but irrelevant?"
 
 With a chat-only AI, upload [`docs/paper.md`](docs/paper.md) and [`docs/premises.md`](docs/premises.md)
-instead, and skip the prompts that run code.
+instead.
 
-**To understand it:**
-- "Read README.md and docs/paper.md. Explain what this project proves to me as if I were a smart
-  15-year-old, then list the three assumptions I should be most suspicious of."
-- "Pick one result from docs/premises.md, run the command that checks it, and walk me through the
-  witness it prints: what happened in that history, and why the rule fails there."
-- "What is a performative contradiction? Show me the simplest example in this repository."
+## Run the checks
 
-**To challenge it** (the most useful thing you can do):
-- "I think [your objection, e.g. 'a robot that saves another's life is owed something']. Which premise in
-  docs/premises.md does it attack, and which kind of objection is it (docs/strategy.md §2)? If it's a
-  rule, encode it next to the others in rust/src/justify.rs, run it, and show me whether it survives."
-- "Argue against this project as a skilled critic of Hoppe would. Then check each of your arguments
-  against docs/literature.md: which are already answered, and which are new?"
-- "Find the weakest premise in docs/premises.md and tell me what the project loses if it is dropped."
-
-**Asteroid scenarios:**
-- "A pirate robot holds a drill to a mining robot's head and makes it steal ice. Who answers for the
-  theft? Run `ae justify parties` and explain the threats section."
-- "A robot is running out of power. May it take another robot's last fuel cell? What if the other has
-  two? Use `ae justify necessity`."
-- "The asteroid's robots vote 2 to 1 to give the ice mine to the majority. Is that title? Find the witness."
-- "May a drone that will one day become autonomous be scrapped? May a working robot be stripped for
-  spare parts? Use `ae justify drones` and `ae justify parts`."
-- "A robot is reset and forgets everything. Does it still own its tools? Use `ae justify --resets`."
-- "Robot A steals from B. Next week, may B strike A back? Explain the two readings in `ae justify force`."
-
-**For mathematicians:**
-- "Open lean/Justify.lean. Explain the statement of `passes` and `self_ownership` in standard
-  mathematical notation, then the proof strategy. Which definitions carry the philosophy, so that a
-  wrong definition would make the theorem true but irrelevant?"
-- "Check whether `impartial` really says what docs/paper.md claims it says. Is anything weaker than
-  advertised?"
-- "Which results in docs/premises.md are checked only within bounds (E), not proved (L)? Propose a Lean
-  statement for one of them."
-
-## Run it yourself
-
-You need [Rust](https://rustup.rs) to run the checks, and optionally [Lean 4](https://lean-lang.org) (via
-`elan`) to check the proofs.
+You need [Rust](https://rustup.rs), and optionally [Lean 4](https://lean-lang.org) (via `elan`) for the
+proofs.
 
 ```sh
 cd rust
 cargo build --release
 ./target/release/ae justify               # the core claim: bodies, then goods
 ./target/release/ae justify parties       # three robots: good faith, arbiters, majorities, orders, threats
-./target/release/ae justify necessity     # the last fuel cell, and a spare one
+./target/release/ae justify force         # defence, late force, excess force, and how long each lasts
 cargo test --release                      # every report against its golden file (about a minute)
 
 cd ../lean
 lean Justify.lean                         # no output means every proof checks (about 15 s)
-./axioms.sh                               # the axioms each theorem rests on (about a minute)
+./axioms.sh                               # the axioms each theorem rests on
 ```
 
-The proofs use no `sorry`, declare no axioms of their own and don't use `native_decide`, so nothing rests
-on trusting compiled code. Lean's kernel reports that every theorem depends on at most its three standard
-axioms: propositional extensionality, quotient soundness and choice. Choice enters only through proofs
-by contradiction (`Classical.byContradiction`).
-
-Every command is listed in [`rust/README.md`](rust/README.md).
+Every command is listed in [`rust/README.md`](rust/README.md). *AE* stands for Argumentation Ethics; the
+tool is `ae`.
 
 ## Map
 
 | Where | What |
 |---|---|
 | [`docs/paper.md`](docs/paper.md) | the paper draft: start here for the argument |
-| [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, and the criticisms it answers |
-| [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim, with page numbers |
-| [`docs/strategy.md`](docs/strategy.md) | the method, the objections and where each stands, next steps |
+| [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, the criticisms it answers |
+| [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
+| [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`) |
-| [`docs/glossary.md`](docs/glossary.md) | standards, rules and readings; how to read a witness; which command checks what |
-| [`docs/kernel.md`](docs/kernel.md) | the kernel engine: robots, some dysfunctional, coordinating under the derived rules |
+| [`docs/kernel.md`](docs/kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
+| [`docs/strategy.md`](docs/strategy.md) | the method, and where each kind of objection stands |
 | [`lean/Justify.lean`](lean/Justify.lean) | the proofs (Lean 4, no libraries) |
-| [`rust/`](rust/README.md) | the exhaustive checks and the engine |
+| [`rust/`](rust/README.md) | the exhaustive checks, the sampler and the engine |
 
 ## Contributing
 
-Objections, sources, proofs, scenarios and plain-language questions are all welcome. See
-[`CONTRIBUTING.md`](CONTRIBUTING.md). The project's one rule: **every claim comes with a witness or a
-proof.**
-
-## Ideas
-
-- **An asteroid sandbox:** a visual, playable society of robots under these rules. You could try a
-  scenario, see what the rules say and why, and submit the edge cases you find.
-- **More of the literature:** the reading queue is at the end of
-  [`docs/literature.md`](docs/literature.md).
+Objections are the most useful thing you can bring, especially ones the model can't answer yet. Sources,
+proofs, scenarios and plain-language questions are welcome too. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+The project's one rule: **every claim comes with a witness or a proof.**
 
 ## License
 
