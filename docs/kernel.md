@@ -448,6 +448,10 @@ the D. Three functional units don't change the verdict, only who is left: every 
 become an aggressor. Striking in every round changes nothing, because after the first round nothing
 unproven is left to strike. `ae example --preempt first 3 "no functional unit left"` shows a trace.
 
+**Striking first at will** (`--preempt may`): each functional unit may strike an unproven unit, in any
+round, or hold back. It is the world of a patient community (§9.16): one that never strikes first, tested
+with one unit striking once.
+
 **Striking the armed** (`--preempt armed`, with `--prepared on`): every unit seen preparing a kill is struck
 down at once, instead of being asked to stand down. This is pre-emption against a threat, which the
 justification model refutes (`threat_answer`: a threat may be met with a threat, never a strike). It also
@@ -1045,9 +1049,13 @@ forgives or pardons, forgiving once (2,846 instances); a lenient one, which forg
 may, collecting once instead (1,006); a D that only takes, killing, arming or imposing once (5,794); and,
 where a surcharge is on offer (R7′), a vindictive community, which surcharges whenever it may, collecting
 plainly once (1,006). None opens a failure or makes a functional unit an aggressor; the new ends are the
-act's own (a pardon, a collection, a surcharge forgone, a unit lost to a kill). A community that strikes
-first and a D that kills only unseen are not yet characters here: their acts are made in the engine's
-pre-emption and record steps, which take no character. This tests the rules against conduct, not the rules' justification, and
+act's own (a pardon, a collection, a surcharge forgone, a unit lost to a kill). A patient community, where
+striking first is open to it (`--preempt may`), is the exception that shows what the others are not: one
+unit striking one unproven unit, once, opens a failure every time (a unit destroyed by a unit, a job left
+uncovered), and every time the striker, and no one else, is answered as an aggressor (11,588 instances at
+h=3; the report runs h=2, since optional strikes in every round multiply the moves; test
+`a_first_strike_is_answered_on_the_striker`). A D that kills only unseen is no character here: whether a
+kill is seen is the record's, all or none. This tests the rules against conduct, not the rules' justification, and
 proves nothing beyond these sizes (`rust/src/deviation.rs` tests `in_character_no_functional_unit_is_answered`,
 `one_act_out_of_character_opens_no_failure`).
 

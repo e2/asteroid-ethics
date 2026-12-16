@@ -154,6 +154,9 @@ pub enum Preempt {
     /// every unit seen preparing a kill is struck down at once, not asked to stand down (with
     /// Params.prepared)
     Armed,
+    /// each functional unit may strike an unproven unit first, in any round, or not: the choice a
+    /// patient community refuses (`deviation::Character::Patient`)
+    May,
 }
 
 impl Preempt {
@@ -163,13 +166,14 @@ impl Preempt {
             "first" | "on" => Preempt::First,
             "always" => Preempt::Always,
             "armed" => Preempt::Armed,
+            "may" => Preempt::May,
             _ => return None,
         })
     }
 
     /// Whether units strike pre-emptively in round `rnd` (from 0).
     pub fn in_round(self, rnd: usize) -> bool {
-        self == Preempt::Always || self == Preempt::First && rnd == 0
+        matches!(self, Preempt::Always | Preempt::May) || self == Preempt::First && rnd == 0
     }
 }
 
@@ -325,7 +329,7 @@ impl Default for Params {
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
-    /// --nf N --nd N --nl N --defence all|choice|hired --surcharge on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
+    /// --nf N --nd N --nl N --defence all|choice|hired --surcharge on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed|may --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
     /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
@@ -354,7 +358,7 @@ impl Params {
                 "--consequence" => p.consequence = on(&val(&mut i)),
                 "--strength" => p.strength = val(&mut i).parse().unwrap(),
                 "--delay" => p.delay = on(&val(&mut i)),
-                "--preempt" => p.preempt = Preempt::parse(&val(&mut i)).expect("preempt: off first always"),
+                "--preempt" => p.preempt = Preempt::parse(&val(&mut i)).expect("preempt: off first always armed may"),
                 "--wills" => p.wills = on(&val(&mut i)),
                 "--ostracism" => p.ostracism = on(&val(&mut i)),
                 "--admission" => p.admission = on(&val(&mut i)),

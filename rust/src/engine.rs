@@ -1032,7 +1032,9 @@ pub fn preempt_choices(ctx: &Ctx, mid: Mid) -> Vec<(Vec<(Unit, Unit)>, Mid)> {
         out = out
             .iter()
             .flat_map(|(w, m)| {
-                targets.iter().map(move |&v| {
+                // under May a unit may also hold back: its choices keep the history without its strike
+                let hold = (ctx.p.preempt == Preempt::May).then(|| (w.clone(), *m));
+                hold.into_iter().chain(targets.iter().map(move |&v| {
                     let mut m = *m;
                     let mut w = w.clone();
                     w.push((f, v));
@@ -1044,7 +1046,7 @@ pub fn preempt_choices(ctx: &Ctx, mid: Mid) -> Vec<(Vec<(Unit, Unit)>, Mid)> {
                     s.revealed |= bit(f) & s.alive;
                     s.flags |= if v >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
                     (w, m)
-                })
+                }))
             })
             .collect();
     }

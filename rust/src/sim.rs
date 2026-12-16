@@ -1769,6 +1769,7 @@ fn card(p: &Params) -> Vec<String> {
         Preempt::First => "everyone strikes first in shift 1",
         Preempt::Always => "everyone strikes first, every shift",
         Preempt::Armed => "anyone seen arming is struck at once",
+        Preempt::May => "anyone may strike first, any shift",
     }
     .into());
     if p.prepared && p.preempt != Preempt::Armed {

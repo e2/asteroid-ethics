@@ -278,6 +278,9 @@ pub enum Character {
     /// in a world that permits a surcharge (R7′), the community surcharges whenever it may; out of
     /// character: collecting once without it
     Vindictive,
+    /// in a world where any functional unit may strike an unproven unit first (`--preempt may`), the
+    /// community never does; out of character: one unit strikes one unproven unit, once
+    Patient,
 }
 
 impl Character {
@@ -285,16 +288,18 @@ impl Character {
     pub fn world(self, p: Params) -> Params {
         match self {
             Character::Vindictive => Params { surcharge: true, ..p },
+            Character::Patient => Params { preempt: crate::params::Preempt::May, ..p },
             _ => p,
         }
     }
 }
 
-pub const CHARACTERS: [(Character, &str, &str); 4] = [
+pub const CHARACTERS: [(Character, &str, &str); 5] = [
     (Character::Strict, "a strict community (never forgives or pardons)", "forgives or pardons once"),
     (Character::Lenient, "a lenient community (forgives or pardons whenever it may)", "collects once instead"),
     (Character::Taker, "a D that only takes", "kills, arms or imposes once"),
     (Character::Vindictive, "a vindictive community (surcharges whenever it may; R7′)", "collects plainly once"),
+    (Character::Patient, "a patient community (never strikes first where it may)", "one unit strikes first once"),
 ];
 
 /// Whether an enforcement option `e` from `s` pardons or forgives.
@@ -311,7 +316,7 @@ pub(crate) fn enforce_of(ctx: &Ctx, s: &State, rnd: usize, ch: Character, out: b
             let any = all.iter().any(|e| pardons(s, e));
             all.iter().map(|e| !any || pardons(s, e)).collect()
         }
-        Character::Taker => vec![true; all.len()],
+        Character::Taker | Character::Patient => vec![true; all.len()],
         Character::Vindictive => {
             let surcharges = |e: &State| e.flags & !s.flags & flag::SURCHARGED != 0;
             let any = all.iter().any(surcharges);
@@ -321,16 +326,26 @@ pub(crate) fn enforce_of(ctx: &Ctx, s: &State, rnd: usize, ch: Character, out: b
     all.into_iter().zip(inside).filter(|(_, i)| *i != out).map(|(e, _)| e).collect()
 }
 
-/// Whether the Ds' moves are in character.
-fn moves_in(ch: Character, mv: &Moves) -> bool {
-    ch != Character::Taker || mv.iter().all(|m| matches!(m.strike, Strike::None | Strike::Take(_)))
+/// Whether a round's moves are in character: the Ds' strikes, and the strikes without proof.
+fn moves_in(ch: Character, mv: &Moves, pre: &[(Unit, Unit)]) -> bool {
+    match ch {
+        Character::Taker => mv.iter().all(|m| matches!(m.strike, Strike::None | Strike::Take(_))),
+        Character::Patient => pre.is_empty(),
+        _ => true,
+    }
 }
 
 /// The states after one round in character; with `enf_out` the community's enforcement is out of character,
 /// with `mv_out` the Ds' moves are.
 fn successors(ctx: &Ctx, st: &State, rnd: usize, ch: Character, enf_out: bool, mv_out: bool) -> Vec<State> {
+    successors_by(ctx, st, rnd, ch, enf_out, mv_out, None)
+}
+
+/// As `successors`; for a patient community out of character, only the single first strikes by `striker`.
+fn successors_by(ctx: &Ctx, st: &State, rnd: usize, ch: Character, enf_out: bool, mv_out: bool, striker: Option<Unit>) -> Vec<State> {
     let ms = round_moves_with(ctx, st, rnd, &|s| enforce_of(ctx, s, rnd, ch, enf_out), &|s| f_options(ctx, s, rnd));
-    let v: FxHashSet<State> = ms.into_iter().filter(|m| moves_in(ch, &m.1) != mv_out).map(|m| m.4).collect();
+    let one = |pre: &[(Unit, Unit)]| striker.is_none_or(|f| pre.len() == 1 && pre[0].0 == f);
+    let v: FxHashSet<State> = ms.into_iter().filter(|m| moves_in(ch, &m.1, &m.3) != mv_out && (!mv_out || one(&m.3))).map(|m| m.4).collect();
     v.into_iter().collect()
 }
 
@@ -345,13 +360,21 @@ pub fn character_deviations(p: Params, h: usize, ch: Character) -> (Vec<Found>, 
         let mut next: FxHashSet<State> = FxHashSet::default();
         for st in &layer {
             let base_states = successors(&ctx, st, rnd, ch, false, false);
-            let (enf_out, mv_out) = if ch == Character::Taker { (false, true) } else { (true, false) };
-            let dev_states = successors(&ctx, st, rnd, ch, enf_out, mv_out);
-            if !dev_states.is_empty() {
-                let b = ends.all(&base_states, rnd + 1);
-                let d = ends.all(&dev_states, rnd + 1);
-                let unit = if ch == Character::Taker { Some(ctx.d_unit(0)) } else { None };
-                found.push(compare(Kind::OutOfCharacter, rnd, unit, ctx.fs, &d, &b));
+            let (enf_out, mv_out) = if matches!(ch, Character::Taker | Character::Patient) { (false, true) } else { (true, false) };
+            // the deviant: the D, each functional unit striking first, or the community (None)
+            let deviants: Vec<Option<Unit>> = match ch {
+                Character::Taker => vec![Some(ctx.d_unit(0))],
+                Character::Patient => ctx.fs_list().map(Some).collect(),
+                _ => vec![None],
+            };
+            let b = if deviants.is_empty() { FxHashSet::default() } else { ends.all(&base_states, rnd + 1) };
+            for unit in deviants {
+                let striker = unit.filter(|_| ch == Character::Patient);
+                let dev_states = successors_by(&ctx, st, rnd, ch, enf_out, mv_out, striker);
+                if !dev_states.is_empty() {
+                    let d = ends.all(&dev_states, rnd + 1);
+                    found.push(compare(Kind::OutOfCharacter, rnd, unit, ctx.fs, &d, &b));
+                }
             }
             next.extend(base_states);
         }
@@ -365,14 +388,18 @@ pub fn character_deviations(p: Params, h: usize, ch: Character) -> (Vec<Found>, 
 /// The table of characters for one world.
 fn characters(label: &str, p: Params, h: usize) -> String {
     let mut out = format!("\n{label}, h={h}\n");
-    writeln!(out, "  {:<58} {:<26} {:>9} {:>8} {:>8} {:>8}", "character", "out of character", "instances", "new ends", "new fail", "others").unwrap();
+    writeln!(out, "  {:<58} {:<26} {:>9} {:>8} {:>8} {:>8} {:>8}", "character", "out of character", "instances", "new ends", "new fail", "deviant", "others").unwrap();
     for (ch, name, dev) in CHARACTERS {
-        let (found, base) = character_deviations(ch.world(p), h, ch);
+        // optional first strikes in every round multiply the moves: the patient community at h=2
+        let hc = if ch == Character::Patient { h.min(2) } else { h };
+        let (found, base) = character_deviations(ch.world(p), hc, ch);
+        let name = if hc < h { format!("{name} h={hc}") } else { name.to_string() };
         let answered = base.iter().any(|e| e.f_revealed != 0);
         let with_new = found.iter().filter(|f| !f.new.is_empty()).count();
         let with_fail = found.iter().filter(|f| f.new.iter().any(|e| !e.outcome.is_success())).count();
         let oth = found.iter().filter(|f| f.others_answered).count();
-        writeln!(out, "  {name:<58} {dev:<26} {:>9} {with_new:>8} {with_fail:>8} {oth:>8}{}", found.len(), if answered { "  (in character a unit is answered)" } else { "" }).unwrap();
+        let own = found.iter().filter(|f| f.deviant_answered).count();
+        writeln!(out, "  {name:<58} {dev:<26} {:>9} {with_new:>8} {with_fail:>8} {own:>8} {oth:>8}{}", found.len(), if answered { "  (in character a unit is answered)" } else { "" }).unwrap();
         let mut fails: Vec<String> = found.iter().flat_map(|f| f.new.iter()).filter(|e| !e.outcome.is_success()).map(|e| e.outcome.render()).collect();
         fails.sort();
         fails.dedup();
@@ -441,10 +468,12 @@ pub fn report() -> String {
     out += "which is what J3's pardon rule is for; a mistake allowed after the pardon adds nothing to what the\n";
     out += "pardon opens. No deviation, unjust or imprudent, is answered beyond the mistake's own repayment, and no\n";
     out += "one else is ever answered for it\n";
-    out += "\nIn each narrower character, one act out of it opens no failure and makes no functional unit an aggressor:\n";
+    out += "\nIn each narrower character but the patient one, one act out of it opens no failure and makes no functional\n";
+    out += "unit an aggressor:\n";
     out += "a strict community that forgives once, a lenient one that collects once, a D that only takes killing once,\n";
     out += "a vindictive community (where R7′ offers a surcharge) collecting plainly once. Their new ends are the act's\n";
-    out += "own (a pardon, a collection, a surcharge forgone, a unit lost to a kill), and none fails\n";
+    out += "own (a pardon, a collection, a surcharge forgone, a unit lost to a kill), and none fails. One strike without\n";
+    out += "proof by a patient community fails every time, and the striker, no one else, is answered for it\n";
     out += "\ninstances: deviations (an act out of character by one unit, in one round, from one state); new ends:\n";
     out += "those after which an outcome is reachable that the in-character counterpart can't reach (new fail: one\n";
     out += "of them a failure); deviant, others: those after which the deviant, or another functional unit, is\n";
@@ -477,9 +506,20 @@ mod tests {
 mod character_tests {
     use super::*;
 
+    /// One strike without proof, by a unit of a patient community, opens a failure every time, and the striker
+    /// is the one answered for it: no one else.
+    #[test]
+    fn a_first_strike_is_answered_on_the_striker() {
+        let ch = Character::Patient;
+        let (found, base) = character_deviations(ch.world(Params::default()), 2, ch);
+        assert!(base.iter().all(|e| e.f_revealed == 0));
+        assert!(!found.is_empty());
+        assert!(found.iter().all(|f| f.deviant_answered && !f.others_answered && f.new.iter().any(|e| !e.outcome.is_success())));
+    }
+
     #[test]
     fn one_act_out_of_character_opens_no_failure() {
-        for (ch, _, _) in CHARACTERS {
+        for (ch, _, _) in CHARACTERS.into_iter().filter(|c| c.0 != Character::Patient) {
             let (found, base) = character_deviations(ch.world(Params::default()), 2, ch);
             assert!(base.iter().all(|e| e.f_revealed == 0), "{ch:?}");
             assert!(!found.is_empty(), "{ch:?}");
