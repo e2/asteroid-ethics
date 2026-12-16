@@ -268,7 +268,7 @@ struct Waiver {
     /// also the taker's partner in the round's project, since a common project's acts are each partner's
     project: bool,
     /// also the robot whose lie made it, since an act done on a lie is its author's too (never instead: the
-    /// deceived robot used another's means, and aggression doesn't depend on belief, #36)
+    /// deceived robot used another's means, and a lie uses none of its own)
     deceit: bool,
 }
 
@@ -448,7 +448,7 @@ pub fn report() -> String {
     out += "Under threat, the hand answers unless duress holds; under duress the threatener answers and the hand is\n";
     out += "excused. The victim may take its good back from the hand either way: the good stays the victim's. The\n";
     out += "threat itself is force against the hand, which the hand may answer in kind (ae justify force: threats).\n";
-    out += "Deceived, the hand answers: it used another's means, and aggression doesn't depend on belief (#36), so\n";
+    out += "Deceived, the hand answers: it used another's means, and a lie uses none of its own (premises #50), so\n";
     out += "no reading forbids answering it (a rule excusing it permits less defence, which violates nothing). The\n";
     out += "deceiver answers too only if an act done on a lie is its author's, a reading like authorship (C5): a lie\n";
     out += "uses none of the deceived robot's means, so unlike duress (R10) nothing in the test moves the act to it.\n";

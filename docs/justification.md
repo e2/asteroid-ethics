@@ -378,8 +378,8 @@ robot making them (`A?`, `B?`, `C?`): B is told that A's good is its own, or tha
 | both answer: the hand and its deceiver | refuted at `[ABCA C?ABCB]` | consistent |
 
 Deception is not duress (#25). A threat is force against the hand, so under R10 the act moves to the
-threatener and the hand is excused. A lie uses none of the deceived robot's means, and aggression doesn't
-depend on belief (#36), so the deceived hand is still using another's means and the victim may answer it
+threatener and the hand is excused. A lie uses none of the deceived robot's means, and aggression is use of
+another's means, whatever the hand believed (no model has a belief state: literature AV4), so the deceived hand is still using another's means and the victim may answer it
 under every reading. Whether the deceiver answers too is the authorship reading (C5) again: consistent if
 an act done on a lie is its author's, refuted if only the hand acts. Excusing the hand passes under that
 reading only because it permits less defence, which violates nothing; no reading requires it. This is
