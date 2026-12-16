@@ -82,12 +82,16 @@ the model, wherever two robots hold copies only "anyone may use it" meets both t
 giving the first holder control of every copy (intellectual property) is refuted (AE-M #7,
 `copies_force_anyone`, `ip_refuted`). The scope of AE is exactly the scope of rivalrous control.
 
-Within a conflict, three ways of settling it are available:
+Within a conflict, five ways of settling it are available:
 
 1. **Unilateral coercion:** settling the conflict by force or a credible threat of it.
 2. **Stalemate:** mutual deterrence, such as fortified positions or standing threats, which avoids active
    violence at an ongoing cost and with latent risk.
-3. **Argumentation:** settling the conflict by an exchange of reasons, without physical interference.
+3. **Separation:** disengaging, with distance or a buffer zone between the sides, and leaving the contested
+   means where it is.
+4. **Consensual contest:** a fight both sides agreed to, as between boxers, whose outcome both accept in
+   advance.
+5. **Argumentation:** settling the conflict by an exchange of reasons, without physical interference.
 
 These are not equally open to justification. Coercion, as a *permission*, is the subject of section 3.
 Stalemate divides in two. A standing threat is a prepared strike, and so an aggression (section 6.3).
@@ -95,8 +99,14 @@ Passive defence that threatens no one, such as a wall around what one holds, use
 is not a threat. A counter-threat answers a threat while the threat stands. Kept up after the threat is
 withdrawn, it becomes an aggression, unless an aggressor's exemption is read as lasting beyond its act. So
 a mutual armed peace that never stands down is coercion on one reading and permitted on the other (AE-M
-#39). Argumentation is the only way of settling a conflict that takes from neither side
-anything its dialogue presupposes.
+#39). Separation takes nothing from either side, but it settles nothing: whoever holds the contested means
+keeps it, as in any dispute without an arbiter (AE-M #15). A consensual contest is no aggression, since
+consented force is a delivery (AE-M #8); whether consent can give away the means to argue itself is a
+convention (AE-M C3). So argumentation is not the only way that takes nothing. It is the only way to
+*change* the status quo that takes from neither side anything its dialogue presupposes: an agreement
+moves the contested means by delivery, where separation leaves it where it was. The same holds when the
+sides disagree even on which convention applies. Force only where every reading permits it is just under
+each, leaves the status quo in place, and only an agreement made before they deal changes it (AE-M #51).
 
 ---
 
