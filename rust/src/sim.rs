@@ -44,6 +44,11 @@
 //! In a terminal: space steps shift by shift (the log then shows the shift under way), c plays on by
 //! itself, q skips to the end; at the end the last screen stays until q. The log fills the terminal's
 //! height. `--step` starts stepping.
+//!
+//! A single run is checked against what the model claims for every run: under the default rules with no
+//! first strikes, no miner is proven an aggressor or destroyed by another; where every run was counted, the
+//! run's end is among them. A run that breaks either ends with a note asking for a report, with its replay
+//! line: in worlds too large to search, the sim is a sample, and such a run would be a finding.
 
 use crate::ctx::{bit, members_of, Ctx};
 use crate::engine::settle;
@@ -1251,6 +1256,36 @@ impl Play {
     }
 }
 
+/// Where the issues for the model are reported.
+const REPORT_TO: &str = "https://github.com/e2/asteroid-ethics/issues";
+
+/// What a run shows that the model says no run can: under the default rules with no first strikes, a miner
+/// proven an aggressor or destroyed by a miner (the invariants of `ae variation deviations` and `sampled`,
+/// checked exhaustively only in small worlds); and, where every run was counted, an end the count lacks.
+fn anomaly(ctx: &Ctx, r: &Play, counted: Option<&rustc_hash::FxHashMap<Outcome, u128>>) -> Option<String> {
+    let claimed = ctx.p.rules == Params::default().rules && ctx.p.preempt == crate::params::Preempt::Off;
+    if claimed {
+        let shown = r.snaps.iter().fold(0, |m, sn| m | sn.s.revealed) & ctx.fs;
+        if shown != 0 {
+            return Some(format!("a miner ({}) proven an aggressor under rules that should never make one", names(ctx, shown)));
+        }
+        if r.end.atoms().any(|a| a == 2) {
+            return Some("a miner destroyed by a miner under rules that should never let one".into());
+        }
+    }
+    match counted {
+        Some(c) if !c.contains_key(&r.end) => Some(format!("an end the exhaustive count of this world never reaches ({})", r.end.render())),
+        _ => None,
+    }
+}
+
+/// The note for a run that shows an anomaly: what it is, and where to report it.
+fn report_note(what: &str) -> String {
+    format!(
+        "  {RED}{BOLD}this run breaks a claim of the model{OFF}: {what}.\n  {RED}Worlds this size are only sampled, so this may be a new finding or a bug. Please report it to the author,\n  with the replay line below: {REPORT_TO}{OFF}\n"
+    )
+}
+
 pub fn sim(p: Params, rest: &[String]) -> String {
     let opt = |k: &str| rest.iter().position(|a| a == k).map(|i| rest[i + 1].clone());
     let flag = |k: &str| rest.iter().any(|a| a == k);
@@ -1329,13 +1364,18 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         writeln!(out, "  {DIM}{n}{OFF}").unwrap();
     }
     let small = nu(&ctx) <= 4 && h <= 3;
+    let mut counted = None;
     if flag("--count") || (small && !flag("--no-count")) {
         let (counts, _) = run(&ctx, h);
         let total: u128 = counts.values().sum();
         let failed: u128 = counts.iter().filter(|(o, _)| !o.is_success()).map(|(_, n)| n).sum();
         writeln!(out, "  {DIM}every possible run of this world: {total} scenarios, {} fail{OFF}", pct(failed, total)).unwrap();
+        counted = Some(counts);
     } else if !flag("--no-count") {
         writeln!(out, "  {DIM}every frame is a state the engine allows; this world is too large to count every run here{OFF}").unwrap();
+    }
+    if let Some(what) = anomaly(&ctx, &run1, counted.as_ref()) {
+        out += &report_note(&what);
     }
     writeln!(out, "  {DIM}replay: ae sim --seed {seed} {}{OFF}", again(&[("--seed", true)])).unwrap();
     writeln!(out, "  {DIM}more shifts: --h N (this run: {h}); step through the shifts: --step, or space while it plays{OFF}").unwrap();
@@ -1804,6 +1844,29 @@ fn strip(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The report note fires on what the model says no run shows, and not on ordinary runs.
+    #[test]
+    fn anomalies_are_flagged_and_ordinary_runs_are_not() {
+        let ctx = Ctx::new(Params::default());
+        let (counts, _) = run(&ctx, 3);
+        let book = Book { rogues_mine: false, compensate: true };
+        for seed in 1..30 {
+            let r = play(&ctx, 3, seed, Pick::Outcomes, book);
+            assert_eq!(anomaly(&ctx, &r, Some(&counts)), None, "seed {seed}");
+        }
+        let mut r = play(&ctx, 3, 5, Pick::Outcomes, book);
+        // an end the count lacks
+        let mut fewer = counts.clone();
+        fewer.remove(&r.end);
+        assert!(anomaly(&ctx, &r, Some(&fewer)).is_some());
+        // a miner proven an aggressor under the default rules
+        r.snaps.last_mut().unwrap().s.revealed |= bit(0);
+        assert!(anomaly(&ctx, &r, None).unwrap().contains("proven an aggressor"));
+        // the same under first strikes is no claim of the model
+        let pre = Ctx::new(Params { preempt: crate::params::Preempt::First, ..Params::default() });
+        assert_eq!(anomaly(&pre, &r, None), None);
+    }
 
     /// Every drawn step is one of the engine's options for the shift, in worlds with pre-emption, slips,
     /// threats and two Ds.

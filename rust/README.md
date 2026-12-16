@@ -54,6 +54,7 @@ cargo build --release
 ./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
 ./target/release/ae sim --seed 7 --preempt first     # the same world where robots strike first: every run fails
 ./target/release/ae sim --seed 7 --h 8 --step         # 8 shifts, one at a time: space for the next, c plays on, q to the end
+                                                    # a run that breaks a claim of the model ends with a note to report it
 ./target/release/ae sample --nf 6 --nd 2 --classes 1 --h 3 --stories 1000   # sampled stories in a world too large to search; --replay K tells one
 ./target/release/ae sample --nf 4 --h 4 --stories 2000 --reference-world 2 4  # confirm a sample's signatures against 2F 1D h=4 (33 min, 6.3 GB)
 ./target/release/ae sim --showcase                   # 4 miners, radiation faults, threats, 8 shifts, the eventful turns favoured
