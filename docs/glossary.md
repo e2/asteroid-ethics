@@ -23,20 +23,20 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
     consistent only under the lasting exemption (R7′, #24), which nothing selects;
   - **excess force:** force beyond the act's degree, at any time. It is refuted under every reading (#5, #24);
   - **surcharge:** taking more from an aggressor's goods than the damage it did. It is refuted under R7 and
-    R7″ and consistent only under R7′ (#17, #35).
-  - **the aggressor's risk** (R15): where readings that pass the test differ only on the answer to a
-    common aggression, the answer follows the wider reading until the aggressor settles; otherwise force
-    keeps to **common ground** (what every reading present permits). Premised, not derived (#53);
-  - **covenant:** a contract by which some robots choose a reading among themselves; every reading defers
-    to it for a signer, and leaves everyone else on common ground (#53);
+    R7″ and consistent only under R7′ (#17, #35);
   - **incapacitation:** restraint of an aggressor after its act until it **settles**: its victims are made
     whole, or they pardon it. It is consistent under R7‴ (the exemption until settlement) and R7′, refuted
     under R7 (#52).
   The model has no term for punishment and no use for one. Its norms say what force may be used against
   whom, never why: a purpose such as retribution or deterrence adds no permission the test doesn't give
   (literature KP2), and for a robot, damage beyond what stops or restores fixes nothing. Where a source
-  speaks of punishment, the model reads it as one of the four above.
-- **Reading:** a premise about what arguing presupposes (R1–R14 in premises.md; R1 and R4 derived, as
+  speaks of punishment, the model reads it as defence, late force, excess force or a surcharge.
+- **The aggressor's risk** (R15): where readings that pass the test differ only on the answer to a common
+  aggression, the answer follows the wider reading until the aggressor settles; otherwise force keeps to
+  **common ground** (what every reading present permits). Premised, not derived (#53).
+- **Covenant:** a contract by which some robots choose a reading among themselves. Every reading defers to
+  it for a signer, and everyone else stays on common ground (#53).
+- **Reading:** a premise about what arguing presupposes (R1–R15 in premises.md; R1 and R4 derived, as
   above). Where both readings pass the test, it is a **convention** the parties choose (C1–C13).
 - **Dialectically necessary** (Beyleveld): what an agent must accept from within its own standpoint,
   not what is asserted about the world. The self-application test is such a method (justification.md §8).

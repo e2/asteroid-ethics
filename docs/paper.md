@@ -218,12 +218,26 @@ and estoppel survives only as defence deferred (`sum_unique`, `estoppel_fails_su
 forced by the test, so it narrows the duration convention without settling it. With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
+A fourth duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
+(R7‴). It lies between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until
+it settles, and nothing is held against it after: incapacitation passes, late force for good is refuted,
+and defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A
+mistaken custodian is itself an aggressor, whatever it believed, and is held to the same rule. The test passes
+all three durations, so an a priori model must still choose. Common ground, the answer every reading
+permits, wrongs no one where the wider reading only permits more. Where the wider reading says the
+aggressor owes its victim, common ground leaves the victim's claim standing, and every resolution leaves a
+wrong under some reading. A stated premise, the aggressor's risk (R15), puts that wrong on the aggressor.
+Every reading agrees it aggressed, and it alone could have avoided the dispute, so the presumption that protects the
+possibly innocent has nothing to protect (`ae variation mixed`; Lean `risk_run`). Where the act itself is
+disputed there is no common aggressor, and contracts settle it for those who sign them
+(`covenant_never_grows`; premises.md #52, #53).
+
 Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
 ends with the act (`ae justify compensation`). It doesn't need the lasting exemption, though: a liability
 reading (R7″), under which the exemption lasts for the aggressor's goods up to the damage, permits
 compensation and still refutes a surcharge in goods. On a body that reading is R7, since force restores
-nothing. Whoever holds compensation owed gives up R7, and the choice left is the dispute between
-restitution and retribution. Whose force an aggressor can't object to is settled while it acts: anyone's,
+nothing. Whoever holds compensation owed gives up R7, and the choice left is between liability and the
+lasting exemption. Whose force an aggressor can't object to is settled while it acts: anyone's,
 since otherwise an aggression on a robot that can't answer can't be stopped. After the act, whether a
 lasting exemption is against anyone (so strangers may use force after the act, up to its degree) or the victim only (Rothbard) is a
 convention (`ae justify strangers`). Dominiak, Wysocki and Wójtowicz (2023) argue for anyone from
