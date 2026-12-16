@@ -52,11 +52,11 @@ other characters, each with one act out of character in one round (from every in
 compared with that round's in-character options):
 
 2F 1D, h=3
-  character                                                  out of character           instances new ends new fail  deviant   others
-  a strict community (never forgives or pardons)             forgives or pardons once        2846      984        0        0        0
-  a lenient community (forgives or pardons whenever it may)  collects once instead           1006      900        0        0        0
+  character                                                  out of character            instances new ends new fail  deviant   others
+  a strict community (never forgives or pardons)             forgives or pardons once         2846      984        0        0        0
+  a lenient community (forgives or pardons whenever it may)  collects once instead            1006      900        0        0        0
   a D that only takes                                        kills, arms or imposes once      5794     5794        0        0        0
-  a vindictive community (surcharges whenever it may; R7′)   collects plainly once           1006      984        0        0        0
+  a vindictive community (surcharges whenever it may; R7′)   collects plainly once            1006      984        0        0        0
   a patient community (never strikes first where it may) h=2 one unit strikes first once       260      260      260      260        0
       new failure: FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); F4 stall (task class uncovered)
       new failure: FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left

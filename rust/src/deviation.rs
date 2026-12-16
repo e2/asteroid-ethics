@@ -388,7 +388,7 @@ pub fn character_deviations(p: Params, h: usize, ch: Character) -> (Vec<Found>, 
 /// The table of characters for one world.
 fn characters(label: &str, p: Params, h: usize) -> String {
     let mut out = format!("\n{label}, h={h}\n");
-    writeln!(out, "  {:<58} {:<26} {:>9} {:>8} {:>8} {:>8} {:>8}", "character", "out of character", "instances", "new ends", "new fail", "deviant", "others").unwrap();
+    writeln!(out, "  {:<58} {:<27} {:>9} {:>8} {:>8} {:>8} {:>8}", "character", "out of character", "instances", "new ends", "new fail", "deviant", "others").unwrap();
     for (ch, name, dev) in CHARACTERS {
         // optional first strikes in every round multiply the moves: the patient community at h=2
         let hc = if ch == Character::Patient { h.min(2) } else { h };
@@ -399,7 +399,7 @@ fn characters(label: &str, p: Params, h: usize) -> String {
         let with_fail = found.iter().filter(|f| f.new.iter().any(|e| !e.outcome.is_success())).count();
         let oth = found.iter().filter(|f| f.others_answered).count();
         let own = found.iter().filter(|f| f.deviant_answered).count();
-        writeln!(out, "  {name:<58} {dev:<26} {:>9} {with_new:>8} {with_fail:>8} {own:>8} {oth:>8}{}", found.len(), if answered { "  (in character a unit is answered)" } else { "" }).unwrap();
+        writeln!(out, "  {name:<58} {dev:<27} {:>9} {with_new:>8} {with_fail:>8} {own:>8} {oth:>8}{}", found.len(), if answered { "  (in character a unit is answered)" } else { "" }).unwrap();
         let mut fails: Vec<String> = found.iter().flat_map(|f| f.new.iter()).filter(|e| !e.outcome.is_success()).map(|e| e.outcome.render()).collect();
         fails.sort();
         fails.dedup();
