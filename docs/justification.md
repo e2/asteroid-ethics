@@ -627,7 +627,9 @@ settled for R7, and what remains of R7′ is when the response is taken, a conve
 **Until settlement (R7‴, #52).** Another duration ends the exemption when the aggressor settles: its
 victims are made whole, or they pardon it. While the aggressor acts the exemption is its act's degree, as
 under R7. After the act, until it settles, it covers restraint only. That cap is part of the reading:
-holding an aggressor stops its next act, and more than restraint neither stops nor restores anything. On
+holding an aggressor stops its next act, and more than restraint neither stops nor restores anything. The
+test doesn't select it: uncapped, the reading permits late force until settlement and still passes, and
+proportion over time refutes long restraint as much as late force (open question 012). On
 bodies R7″ is R7, so the durations there are three: R7, R7‴ and R7′. The readings nest, R7 within R7‴ within R7′ (Lean
 `settled_nest`), and `ae justify force` checks every history of three rounds with every settlement:
 

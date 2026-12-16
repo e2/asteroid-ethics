@@ -121,6 +121,11 @@ settle (~: its victims made whole, or they pardon), which ends its earlier aggre
     excess force with the exemption until it settles (R7‴): after [-r] it permits a strike against B, which can object to more than restraint
     excess force with the exemption lasting (R7′): after [-r] it permits a strike against B, which can object to more than restraint
   incapacitation under proportion over time (#39): exceeds it after [-r -- --] B is met with 2 degree-rounds of permitted force for 1
+  uncapped until settlement (its worst unsettled act's degree, after the act too): proportionate defence, incapacitation, late force until it settles pass under it;
+  each reading, as its own answer, passes and is enforceable: capped yes, uncapped yes, so the test doesn't
+  select the cap. Proportion over time doesn't either: it bounds the sum of degree-rounds, and refutes long
+  restraint as well as late force. The cap is the reading's own, argued from what force after the act can do
+  (stop the next act; restore nothing), a consequence the model doesn't treat as a ground (open question 012)
   mistaken custody [r- --]: A restrained B, which had done nothing; A is the aggressor (restraint), and B may restrain it
   until it settles (restraint permitted against A after the next round)
   Until settlement, defence and incapacitation both pass and are enforceable, so the reading doesn't select
