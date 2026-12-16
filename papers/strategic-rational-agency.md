@@ -220,6 +220,18 @@ That makes it a truce, not an ethical constraint. The strategy that keeps AE's c
   response comes from one at a time, the victim first, otherwise another (AE-M `anyone_unbounded`,
   `one_responder`).
 
+**Proposing is inviting.** The opening move is addressed to someone, and asks for an answer. An invitation
+that blocks the answer it asks for undermines itself, so a claim stays open to criticism for as long as
+it is asserted. The invitation also exposes the one who makes it: it puts the claim at stake, to be
+withdrawn if the answer defeats it. That is conditional yielding, not submission. What the proposer yields
+is its claim, never its body, since title over a body never passes (AE-M #8). Together these are the
+model's premise of openness: a claim stays open to criticism until its proposer withdraws it, and the
+proposer answers with the means it argued from (AE-M R13, shared with discourse ethics). Openness carries
+real weight. With letting go (R5) it yields that dialogues don't lapse, and with that, property over time
+(AE-M #33, `r4_unique`). Without it the test accepts every lapse rule, "only while arguing" among them.
+The invitation reading doesn't derive openness, and the model keeps it a premise; it is the reason offered
+here for accepting it: a proposer that denied it would be inviting an answer while refusing to hear one.
+
 ---
 
 ## 6. Pre-emption Under Uncertainty
