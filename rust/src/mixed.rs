@@ -11,8 +11,12 @@
 //! the kernel's rule (force only on proof, proportionate, once) applied by each reading to the same facts.
 //! The questions differ in two ways:
 //! - the target: the rogue (D), which never defends, or a functional robot;
-//! - whether, under W, an unanswered target leaves a wrong standing (a good held that is another's, an
-//!   author who answers), or only a permission unused (punishment that may, not must, be taken).
+//! - whether, under W, an unanswered target leaves a wrong standing, or only a permission unused. This is
+//!   read off the justification model: where S's norm also passes under W (`ae justify compensation`,
+//!   `restitution`, `strangers`, `consequences`, `parties`, `burdens`: W only says the target can't object
+//!   to more), nothing stands; where each reading refutes the other's norm (`--credit`, `promises`,
+//!   `capability`, `fiduciary`, `fraud`, `labour`, `imposed`: they assign the good to different owners), a
+//!   good held is another's under W.
 //!
 //! The functional robots, two or three, each hold one reading; every assignment with both readings
 //! present is a world. In each round each robot acts or doesn't (every combination is a scenario): acting,
@@ -31,7 +35,8 @@ pub struct Question {
     pub conv: &'static str,
     /// the contested act's target is a functional robot (else the rogue)
     pub target_f: bool,
-    /// under W an unanswered target is a wrong that stands (else a permission unused)
+    /// under W an unanswered target is a wrong that stands (each reading refutes the other's norm), else a
+    /// permission unused (S's norm passes under W too)
     pub standing: bool,
     /// the dispute is between parties who could have chosen a reading before they dealt
     pub parties: bool,
@@ -39,13 +44,13 @@ pub struct Question {
 
 pub const QUESTIONS: [Question; 15] = [
     Question { name: "punishment after the act", conv: "R7 / R7′", target_f: false, standing: false, parties: false },
-    Question { name: "compensation for a destroyed good", conv: "R7 / R7″", target_f: false, standing: true, parties: false },
-    Question { name: "seizure from the aggressor's goods", conv: "C4", target_f: false, standing: true, parties: false },
+    Question { name: "compensation for a destroyed good", conv: "R7 / R7″", target_f: false, standing: false, parties: false },
+    Question { name: "seizure from the aggressor's goods", conv: "C4", target_f: false, standing: false, parties: false },
     Question { name: "a stranger answers after the act", conv: "C10", target_f: false, standing: false, parties: false },
     Question { name: "a silencing taking answered as a strike", conv: "C11", target_f: false, standing: false, parties: false },
-    Question { name: "the author of an order answers", conv: "C5", target_f: true, standing: true, parties: false },
-    Question { name: "an uncontained hazard's holder answers", conv: "C12", target_f: true, standing: true, parties: false },
-    Question { name: "a partner answers for the project", conv: "C13", target_f: true, standing: true, parties: true },
+    Question { name: "the author of an order answers", conv: "C5", target_f: true, standing: false, parties: false },
+    Question { name: "an uncontained hazard's holder answers", conv: "C12", target_f: true, standing: false, parties: false },
+    Question { name: "a partner answers for the project", conv: "C13", target_f: true, standing: false, parties: true },
     Question { name: "credit: title on delivery or payment", conv: "C1", target_f: true, standing: true, parties: true },
     Question { name: "a promise binds", conv: "C2", target_f: true, standing: true, parties: true },
     Question { name: "a gift of the means to argue", conv: "C3", target_f: true, standing: true, parties: true },
@@ -115,7 +120,10 @@ pub fn play(q: &Question, n: usize, wide: u8, policy: Policy, h: usize, choice: 
         }
         run.feud += ff as usize;
     }
-    let wrong = |j: usize| if q.standing { aggr[j] } else { aggr[j] & fs };
+    // a target left unanswered is a wrong only where W says a wrong stands; robots made aggressors in the
+    // run always are
+    let ignore = if q.standing { 0 } else { target };
+    let wrong = |j: usize| aggr[j] & !ignore;
     run.standing = (0..2).any(|j| present[j] && wrong(j) != 0);
     run
 }
@@ -161,13 +169,13 @@ pub fn tally(q: &Question, policy: Policy, h: usize, uniform: bool) -> Tally {
 }
 
 /// `ae variation mixed`. The questions fall into three kinds, which the model can't tell apart within a
-/// kind: what the wider reading permits beyond the other, against the rogue; a debt it says the rogue
-/// owes; a robot it says answers, or a good it says is another's.
+/// kind: the wider reading permits more against the rogue; it permits force against another robot (an
+/// author, a partner, a hazard's holder); it says a good is another's.
 pub fn mixed(h: usize) -> String {
     let kinds: [(&str, bool, bool); 3] = [
-        ("W permits more force against the rogue", false, false),
-        ("W says the rogue owes more", false, true),
-        ("W says a robot answers, or owns", true, true),
+        ("W permits more against the rogue", false, false),
+        ("W permits force against another robot", true, false),
+        ("W says a good is another's", true, true),
     ];
     let mut out = "mixed conventions: robots that read one question differently, in one world (2 and 3 functional\n".to_string();
     out += &format!("robots, every mix of readings, h={h}; each robot acts or not in each round, every choice a scenario)\n\n");
@@ -200,10 +208,11 @@ pub fn mixed(h: usize) -> String {
     out += "Acting on their own readings, robots that differ feud: each side's answer is the other's aggression, so\n";
     out += "with everyone acting the force between them lasts to the horizon. Force only on common ground makes no\n";
     out += "robot an aggressor under any reading, and the rogue's aggression is itself common ground (defence while\n";
-    out += "it acts passes every reading). Where the wider reading only permits more, nothing is lost. Where it says\n";
-    out += "the rogue owes, or a robot answers or holds another's good, the holder keeps it, as with a contested good\n";
-    out += "(#15), and under the wider reading that wrong stays unanswered. Parties can remove it by choosing a\n";
-    out += "reading before they deal; strangers can't.\n";
+    out += "it acts passes every reading). Where the wider reading only permits more (the stricter norm passes\n";
+    out += "under it too), nothing is lost, even where the target is a robot. Where it says a good is another's (each\n";
+    out += "reading refutes the other's norm), the holder keeps it, as with a contested good (#15), and under the\n";
+    out += "wider reading that wrong stays unanswered. Parties can remove it by choosing a reading before they\n";
+    out += "deal; strangers can't.\n";
     out
 }
 

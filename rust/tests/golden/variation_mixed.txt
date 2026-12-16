@@ -3,17 +3,17 @@ robots, every mix of readings, h=4; each robot acts or not in each round, every 
 
                                            |            own reading |          common ground
   kind                                     |    feud  unjust    all |    feud  unjust stands
-  W permits more force against the rogue   |  81.76%  96.62%  3/4   |   0.00%   0.00%     no
+  W permits more against the rogue         |  81.76%  96.62%  3/4   |   0.00%   0.00%     no
     punishment after the act (R7 / R7′)
-    a stranger answers after the act (C10)
-    a silencing taking answered as a strike (C11)
-  W says the rogue owes more               |  81.76%  96.62%  3/4   |   0.00%   0.00%    yes
     compensation for a destroyed good (R7 / R7″)
     seizure from the aggressor's goods (C4)
-  W says a robot answers, or owns          |  96.62%  96.62%  4/4   |   0.00%   0.00%    yes
+    a stranger answers after the act (C10)
+    a silencing taking answered as a strike (C11)
+  W permits force against another robot    |  96.62%  96.62%  4/4   |   0.00%   0.00%     no
     the author of an order answers (C5)
     an uncontained hazard's holder answers (C12)
     a partner answers for the project (C13); agreed beforehand: nothing stands
+  W says a good is another's               |  96.62%  96.62%  4/4   |   0.00%   0.00%    yes
     credit: title on delivery or payment (C1); agreed beforehand: nothing stands
     a promise binds (C2); agreed beforehand: nothing stands
     a gift of the means to argue (C3); agreed beforehand: nothing stands
@@ -31,7 +31,8 @@ world of that reading (only between parties).
 Acting on their own readings, robots that differ feud: each side's answer is the other's aggression, so
 with everyone acting the force between them lasts to the horizon. Force only on common ground makes no
 robot an aggressor under any reading, and the rogue's aggression is itself common ground (defence while
-it acts passes every reading). Where the wider reading only permits more, nothing is lost. Where it says
-the rogue owes, or a robot answers or holds another's good, the holder keeps it, as with a contested good
-(#15), and under the wider reading that wrong stays unanswered. Parties can remove it by choosing a
-reading before they deal; strangers can't.
+it acts passes every reading). Where the wider reading only permits more (the stricter norm passes
+under it too), nothing is lost, even where the target is a robot. Where it says a good is another's (each
+reading refutes the other's norm), the holder keeps it, as with a contested good (#15), and under the
+wider reading that wrong stays unanswered. Parties can remove it by choosing a reading before they
+deal; strangers can't.
