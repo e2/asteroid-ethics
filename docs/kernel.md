@@ -115,9 +115,10 @@ the reading just named). If the D consumed it, the seizure is compensation after
 liability (R7″: the exemption lasts for the aggressor's goods, up to the damage; `ae justify
 compensation`). E4 caps every settlement at what was taken, which is that bound. So the engine's
 settlements rest on R7″ for goods, never on the lasting exemption R7′, and they take nothing for punishment.
-The justification model refutes punishment of the body under every reading, and punishment in goods
-(punitive forfeiture, justification.md §4), so the kernel has no punishment; `--punish` adds it only to
-test whether survival notices (§9.12), and E4 rejects it (§8.1). Force goes no further:
+The justification model refutes punishment beyond the act's degree under every reading, and punishment up to
+it, of the body or in goods (punitive seizure, justification.md §4), under R7 and R7″; it is consistent only
+under the lasting exemption R7′, which nothing selects. So the kernel keeps to common ground (§9.14) and has
+no punishment; `--punish` adds it to test whether survival notices (§9.12), and E4 rejects it (§8.1). Force goes no further:
 
 | Aggression | Consequence |
 |---|---|
@@ -360,7 +361,7 @@ The tests check them on every step reachable within three rounds: the kernel; wi
 evaluation; under every record; with visible preparation; pledges; disguises under both readings; drones under every
 custody; owners with transfers and prices (two aggressors: `--ignored`). Every step passes, removals and
 disablings occur (the checks aren't vacuous), and a test confirms each check catches its violation. With
-`--punish on` E4 fails, as it should: punishment is unjust even where nothing fails (§9.12).
+`--punish on` E4 fails, as it should: punishment is outside the kernel's common ground even where nothing fails (§9.12).
 
 What became of the aggressions is a fact about who was able to act, not about the rules. Each report ends
 with a **remedy** line: remedied (or none), proven but unremedied (nobody able was left), or unproven (no
@@ -792,7 +793,7 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   again. Nothing fails: the states close at round 10 with 39,328 states and no failure (`ae reach --punish
   on`), and in `ae variation world` the row "victims may punish" fails in 0.00% at h=3. Without defence it
   changes little (`ae variation conventions`: 41.20% failing, against 41.55% for the core alone). So survival can't tell a just rule
-  from one the justification model refutes; the justice check can, and E4 rejects it (§8.1).
+  from one the justification model refutes under R7 and R7″; the justice check can, and E4 rejects it (§8.1).
 - **Disguised proposals** (`--disguise speech|author`). The kernel's record of never failing rests on
   transparency (W10): K2 declines a Forbidden item because it can see what the item does. With
   `--disguise`, a D may present any Forbidden item as a Neutral one. Every unit it reaches then accepts it,

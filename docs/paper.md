@@ -30,7 +30,7 @@ libertarian theory, some against their authors: proportionate defence is the uni
 consistent and enforceable while the aggressor acts; force beyond the act's degree is refuted however long
 the exemption lasts; and force after the act, up to its degree (Kinsella's estoppel), holds only if the
 exemption outlasts the act, a reading that nothing selects; compensation for a destroyed good needs a weaker reading (liability)
-that still refutes punishment; anyone may stop an aggression, but force adds up, so only one at a time; a
+that still refutes punishment after the act; anyone may stop an aggression, but force adds up, so only one at a time; a
 forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
@@ -188,7 +188,7 @@ aggressor can't object to force up to its act's degree only while it acts, propo
 only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
 then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption lasts, estoppel passes
 too, and nothing selects between it and defence (`lasting_not_unique`). Rothbard's "two teeth for a tooth"
-and punishment fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
+and punishment beyond the act's degree fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
 struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
 only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never
 a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
@@ -287,7 +287,7 @@ at every length, `consent_test`, `consent_enf`).
 
 The second model (kernel.md) is an engine in which functional and dysfunctional robots coordinate under a
 kernel of rules the first model justifies. Survival turned out to be the wrong criterion: a community
-survives under a rule the first model refutes (punishment) and may die under just ones. The kernel is
+survives under a rule the first model refutes on every reading but one (punishment, consistent only under the lasting exemption) and may die under just ones. The kernel is
 instead judged by justice at every step: force only on proof, proportionate force, and claims with living
 holders. These are proved in Lean for an abstract enforcement step at every length (`e1`, `e2`, `e3`): the object
 proved is any step that respects the engine's response table, not the Rust engine itself, which is checked
@@ -312,8 +312,9 @@ Four further studies bear on deterrence and authority (kernel.md §9.3, §11):
   strategies go free.
 - A D that chooses, weighing gain against the cost of acting, is deterred under the just response exactly
   when its chance of going free is below that cost relative to its gain. Severity, the other lever, is
-  punishment, which is refuted. So the just order deters through certainty alone, which is what criminology
-  finds works best (Nagin 2013), here because severity is excluded rather than weak.
+  punishment: beyond the act's degree it is refuted, and up to it it rests on the lasting exemption, which no
+  reading obliges anyone to share. So on common ground (#51) the just order deters through certainty alone, which
+  is what criminology finds works best (Nagin 2013), here because severity is excluded rather than weak.
 
 Two more concern the limits of defence (kernel.md §9.6, §9.13):
 - A unit that stopped another on evidence it can no longer prove lets it go. Innocents still stopped at

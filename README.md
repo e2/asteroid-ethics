@@ -62,7 +62,7 @@ And, unlike Asimov's, these come with proofs.
     consequences, are conventions too; a need never counts as an aggression.
 - **In a running community of robots** (the engine), the same rules hold up:
   - a just community deters only through the certainty of being caught, since severity beyond return is
-    punishment;
+    punishment, refuted unless an aggressor's exemption outlasts its act, a reading no one is bound to share;
   - a unit that can no longer prove why it stopped another lets it go, which frees almost every innocent
     wrongly stopped;
   - an aggressor that grows by taking is stopped exactly when everyone answers it together, and in time.
