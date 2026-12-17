@@ -1,0 +1,56 @@
+<!-- Part of the justification model: ../justification.md is the index. -->
+
+## 6. What isn't derived
+
+What the self-application test leaves to a reading, or to the parties, and what the model assumes without
+testing:
+
+- **Defence, from the self-application test alone.** Without defence as a reading, the aggressor's own
+  dialogue protects its body, so even defence is refuted. With it, defence is permitted, not required,
+  and excess force (beyond the act's degree) stays refuted. Both readings pass the test; enforceability decides between them (§4).
+- **Sales on credit.** Delivery and retention of title both pass the test (§3), so when title passes is
+  the parties' convention.
+  - Title without delivery is refuted only because reliance is physical, which is stricter than the
+    title-transfer theories of Rothbard and Kinsella. Read their way, a promise lets go, but then it
+    abandons the good rather than passing it to the promisee (`ae justify promises`, §3).
+- **Dialogues that lapse.** This model has no record of pauses, so no dialogue lapses here. That
+  dialogues don't lapse (R4) is derived elsewhere, from openness and R5, given openness as formalised
+  (§5, "The characterisation, as stated"; `ae justify openness`; Lean `openness`, `r4_unique`; premises.md
+  #33):
+  - with pauses, the self-application test as it stands accepts every local lapse rule;
+  - openness (a claim stays open to criticism until withdrawn) leaves R4 alone among rules that end at
+    letting go.
+
+  "Self-ownership only while arguing" is also refuted separately: the `actual` standard fails the
+  self-application test (§4).
+- **Far goods without `reliance`.** For goods arguing doesn't need, `reliance` isn't forced (§4), and no
+  dialogue uses a good no one stands on, so nothing constrains it.
+  - Hoppe's extension to all goods says a rule for goods may not depend on whether a good is argued
+    from. That is `reliance` applied to every good: the same premise stated generally.
+- **Renaming the robots** (universality) was never needed: role symmetry is built in, since either
+  robot may propose.
+
+**Hoppe's presuppositions, one by one.** What arguing presupposes on Hoppe's account, and what stands for
+each here (literature ids from literature.md):
+
+| presupposition | in the model | status |
+|---|---|---|
+| exclusive control of one's own body (self-ownership) | F1; a counted dialogue's exclusive presuppositions (R2) | derived given R1–R3 (#1, #2) |
+| use of scarce means: standing room, sustenance | F3, reliance | derived for near goods (#3); far goods need R10 or R11 (#4) |
+| arguing is public, between real others (S3) | F2, two robots in symmetric roles | a fact, not argued |
+| universalisability, identical rights (S6, S16) | renaming robots renames the verdict | derived (#23, `impartial`); for potential arguers a discrepancy (S16, #11) |
+| prior and later: the first user's claim (S15) | `r`, who holds without force | derived, unique given the test and fresh start (#32, any number of goods: `characteriseS`) |
+| a claim stays open to the indefinite community (S5, S7) | R1 counterfactual dialogues; openness (R13) | premised (R1), R4 derived from openness (#33) |
+| agreement not under threat of violence (S4) | duress, R10 | premised, with textual support |
+| truthfulness, competence, dedication (S4) | none: a history records control, not statements | not modelled; deception is C8, a convention |
+| conflict-freedom (S10, S11) | the test, and one holder at a time (F4) | built in by F4; the test and conflict-freedom come apart both ways (S10) |
+| that one ought to settle disputes by argument | the bridge | a premise (§9, premises.md) |
+
+Two variants of the dialogue itself:
+- *asynchronous turns.* A history of one good records one holder a round, so at most one control change a
+  round: for one good the model is already sequential. Every positive result holds on every history, so on
+  any subset of them, interleaved turns included. A refutation transfers if its witness changes no two
+  goods in one round, which holds for every one-good witness.
+- *many parties.* The Lean results hold for any number of robots; a dialogue is one robot's, and any
+  number of others may criticise it. A dialogue several robots conduct from goods they hold together has no
+  counterpart: F4 gives a good one holder at a time, and pooling a good gives no joint title (#28, S14).

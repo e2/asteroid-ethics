@@ -143,10 +143,12 @@ fn documents_cite_only_what_exists() {
     let lit = read("docs/literature.md");
     let rows: BTreeSet<String> = lit.lines().filter_map(|l| l.strip_prefix("| ")).map(|l| l.split(" |").next().unwrap().to_string()).collect();
     let mut docs: Vec<(String, String)> = vec![("README.md".into(), read("README.md"))];
-    for e in std::fs::read_dir(format!("{dir}/docs")).unwrap() {
-        let p = e.unwrap().path();
-        if p.extension().is_some_and(|x| x == "md") {
-            docs.push((p.file_name().unwrap().to_string_lossy().into(), std::fs::read_to_string(&p).unwrap()));
+    for sub in ["docs", "docs/justification"] {
+        for e in std::fs::read_dir(format!("{dir}/{sub}")).unwrap() {
+            let p = e.unwrap().path();
+            if p.extension().is_some_and(|x| x == "md") {
+                docs.push((format!("{sub}/{}", p.file_name().unwrap().to_string_lossy()), std::fs::read_to_string(&p).unwrap()));
+            }
         }
     }
     let mut bad = BTreeSet::new();

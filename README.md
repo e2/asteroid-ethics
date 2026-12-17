@@ -200,7 +200,7 @@ tool is `ae`.
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
-| [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`) |
+| [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its ten parts, in [`docs/justification/`](docs/justification/) |
 | [`docs/kernel.md`](docs/kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
 | [`docs/assurance.md`](docs/assurance.md) | what supports each headline claim: Lean theorems, exhaustive checks and bounds, assumptions, premises |
 | [`docs/review-guide.md`](docs/review-guide.md) | for outside reviewers, Lean and philosophy: where to start, the definitions and premises that carry the weight, the questions most worth an answer |

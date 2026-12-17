@@ -1,0 +1,45 @@
+<!-- Part of the justification model: ../justification.md is the index. -->
+
+## 10. Performative contradiction: the test among rival accounts
+
+AE's critics and defenders mean different things by a performative contradiction, and the model's test is
+one of them made exact. This section states which, and, account by account, whether its holder should
+accept the test and where it parts. Each account is cited through the rows of literature.md, which have the
+pages. Habermas is read so far only through the *Stanford Encyclopedia*'s account (HB1–HB5), and his row
+says so.
+
+**The model's account.** A norm is refuted if it forbids what a counted dialogue uses (R3), where every
+dialogue that has begun counts, and every one that force prevented (R1). The self-application test applies
+that to a standard: whoever proposes it, in any round after any history, its survivors must guarantee the
+proposer what proposing uses (§4). Three features set it apart:
+- *What is presupposed is a use of means, not a belief, an intention or a view an act manifests.* No step
+  depends on what a robot means (AV8). The facts of use (F1, F3) say what a dialogue uses.
+- *The contradiction is between a norm and someone's counted dialogue, not between a speaker's words and
+  its act.* "I may club you", argued, is a consistent act. The norm argued for is refuted by its victim's
+  counted dialogue (MC4), so the test needs no claim about the proposer's own consistency.
+- *It refutes by modus tollens, and only a description.* What a witness history falsifies is "this rule
+  guarantees its proposer what proposing uses" (AV3). The step from failing that to being unjustified is the
+  bridge, a premise (§9). The test is checked over every candidate of the model's form (D3), so it also
+  yields uniqueness, not only the failure of listed rivals.
+
+| Account | What contradicts what | Would it accept the test? | Where it parts |
+|---|---|---|---|
+| Hoppe, in Apel's transcendental pragmatics (Slenzok 2022, 2024; Theodoro 2026) | The content of a claim and the presuppositions of claiming, which can't be denied without contradiction or proved without circularity | **Yes, as an instance**: R3 is the contradiction between a norm and what claiming presupposes, with the presuppositions listed (R1–R4, F1–F8) instead of discovered | On the ground. Apel and Slenzok ground the test in a theory of truth as consensus and a duty to argue (S1, S5, SB7, SB8); Theodoro in what is shown, not deduced (TH1). The model takes the test as the bridge, a premise, and claims no ultimate justification (SB9). It also parts on what the test protects: conflict-freedom and the test come apart both ways (S10) |
+| Habermas's discourse ethics (via the SEP entry, 2023) | Denying a rule of discourse and the rule one invokes in arguing; the contradiction identifies the rule rather than justifying it (HB1) | **Yes**, and on the same terms: the test identifies, its necessity is weak and rests on empirical facts (HB2), and taking part and freedom from coercion are R1 (HB3) | At (U): validity by consequences all could accept (HB5) is a test of another kind, which the model doesn't run. Its (D), agreement of all affected, has the test's shape with agreement where the model has use (HB4) |
+| Kinsella's estoppel (1992, 1996b, 1997) | A claim and what the arguer necessarily holds, the view its own act manifests included | **Yes in form** (KP3, KE1): a claim inconsistent with what the arguer must hold isn't heard | On what is held. Kinsella counts the view an aggressor's act manifests (KP4, KE2), which binds it later; the model counts only uses. That is the whole difference over force after the act: with acts' views that never lapse, the exemption lasts (R7′) and estoppel follows; with uses, it ends with the act (R7), and the test doesn't choose (#24, `ae justify force`) |
+| Van Dun's dialogue ethics (2009) | A norm and the presumptions of dialogue (rationality, innocence, self-ownership), which hold until rebutted | **Yes**: his elimination of the six alternatives (V2) is the test run on a short list, which the model runs on every norm (D3) | On forfeiture: an outlaw who won't make restitution loses every claim (V3), which fails the test (`forfeiture_fails`) |
+| Eabrasu's reply (2009) | A claim and its conditions, so absent persons are covered (EA5) | **Yes**: this is R3, and his absent persons are R1's counterfactual dialogues | Little: he leaves the counterfactual clause unnamed (EA2), and treats authorship under coercion as necessary, which the model finds is a reading (EA6, #25) |
+| Gewirth's dialectical necessity (via Fuenmayor and Benzmüller 2018) | What an agent must accept from its own standpoint and what it denies | **Yes**: the test asks what a proposer must be guaranteed from its own standpoint (§8) | On whose claims count: Gewirth checks one agent's standpoint at a time; the test counts every dialogue begun at once, and these conflict over the same unit, which refutes positive duties (#26, §8) |
+| Frederick (2013), a critic | A pragmatic contradiction argument is invalid: from "if someone argues, q" nothing follows about q (FR4) | **Yes as a conditional**: the test infers no norm from the occurrence of argument; R1 makes the verdict hold at every point, not only where a dialogue is under way | At the bridge, which he can deny (FR3, kind E), and at R1, which is a premise. The mutual-recognition argument he refutes is not used (FR2) |
+| Murphy and Callahan (2006), critics | A rule and the possibility of debating it now | **Yes**: the clubbing norm is refuted all the same, by its victim's dialogue (MC4) | At R1: they read the presupposition as lasting only while debate goes on (MC2), which is the standard `actual`, refuted by its own test (`actual_fails_every`) |
+| Avalos (2026), a critic | Only an act and a description: a performative contradiction falsifies by modus tollens, and no norm is a precondition of an act (AV3) | **Yes**: that is how the test works. It falsifies a description of a rule, and the norm follows only with the bridge | At the bridge (AV1, AV9), and at illocutionary commitments, which the model doesn't use (AV8) |
+| Stayton (2025), a critic | A norm and argument's own norms, conditioned on arguing and on interlocutors (ST2) | **Yes on the strong side**: his strong principle (SPAU, ST5) is R1 with the test | At P1, the bridge (ST6–ST8), and at the test as a stipulation (ST9). The model concedes both are premises, and derives R1 for goods (#32), so the strong side isn't chosen to reach the conclusion |
+
+**What follows.** Every account above either is the test with a different ground, or accepts it as a valid
+conditional and denies a premise. Each defender's account accepts R3 and parts on what grounds it (Apel,
+Slenzok, Theodoro: kind E; Habermas grounds it no more than the model does, and parts at (U)) or on what counts as presupposed (Kinsella: acts' views; Van Dun: forfeiture).
+Each critic accepts the inference and denies the bridge (kind E), or R1 (MC2, FR4), or the idea that a
+norm can be a precondition of an act (AV3), which the model grants. No account found denies that the test
+is well defined, or that its verdicts are what the proofs and searches say. The disputes are over the two
+named premises the test rests on, R1 and the bridge, and over the one reading where the test leaves a
+choice: how long the exemption lasts.

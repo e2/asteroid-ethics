@@ -1,0 +1,92 @@
+<!-- Part of the justification model: ../justification.md is the index. -->
+
+## 9. The logical form
+
+Each result is a fact about a rule, a function from histories to verdicts: that it passes or fails the
+self-application test, or that it is enforceable. None says what is justified. The normative step is one
+premise, the **bridge**: a justified rule passes the test. Lean `AE.Form.refuted` is that step.
+
+**Russell's barrier.** Russell (2022) proves Hume's law in a limited form. A sentence is *normative* if its
+truth can change when only the norms change: the same worlds, other ideal ones (an S-shift, p. 625). Premises
+no such shift can falsify entail a normative conclusion only if every shift of every model of the premises
+satisfies it (the Limited Normative Barrier, p. 626, an instance of her Theorem 2, p. 614).
+
+What Lean proves (`AE.Form`) is a two-field version of that idea, an analogue, not her theorem. A `Model`
+has two fields: `passes`, the facts about rules, and `just`, an assignment of which rules are justified. A
+`Shift` keeps `passes` and may change `just`, for instance to true everywhere. Then:
+- `barrier`: a premise closed under shifts can't entail "this rule is unjustified", because the
+  constant-true assignment is a shift;
+- `bridge_needed`: such an assignment exists that ignores every failure;
+- `unless_met`: given "justified implies passes", failing implies unjustified, which is modus tollens;
+- `forfeiture_unjustified`: that modus tollens applied to one failing reading.
+
+None of this is deep. Its use is to make the shape of the step exact: from facts alone no verdict of
+"unjustified" follows, and with the bridge it follows at once. That Russell's Theorem 2, over her full
+semantics of worlds and ideal worlds, has the same shape is an analogy the two-field model illustrates,
+not something Lean proves.
+
+**The unless clause, and ought implies can.** Russell's own example of an argument that meets the clause is
+Mavrodes' "ought implies can": ¬◇p ⊢ ¬Op (§2.1, p. 605; §5.5, p. 627). It is valid in her deontic logic
+because the logic admits only models whose ideal worlds are possible ones. Then no shift can make an
+impossible act obligatory. The bridge has exactly this form: "justified implies passes the test". Read as a
+constraint on which assignments of "justified" are admissible, as "ideal worlds are possible" is in her
+logic, it makes "fails the test ⊢ unjustified" valid. In the two-field model it holds in every admissible model and
+every admissible shift (`unless_met`), which by the analogy above is how it would meet the clause. So there are two ways to state the model's normative step, and both
+are honest about Hume's law:
+- as a premise, the bridge, which the barrier shows can't be dropped;
+- as part of the logic of justification, where it has the standing of ought-implies-can. Russell notes that
+  principle is widely held, but a critic may still reject it.
+
+Avalos (2026, AV1) says AE doesn't meet the unless clause. That holds of Hoppe's statement, which treats a
+norm as made true by an act's presuppositions. In the model the clause is met in the second way, at the price
+of that clause: the bridge is the one thing a metaethical critic has to deny. Formal deontic logic routinely takes this route: in
+Carmo and Jones's logic "ought implies can" is a theorem of the semantics, and Fuenmayor and Benzmüller add
+"ought implies ought-to-can" as an axiom to make Gewirth's proof go through (§8). The bridge isn't the conclusion
+in disguise. Graf (2011, GR1) draws the same line inside the tradition: AE's results are *is* statements about
+what can be justified, and the step to what is justified needs something further. It mentions no aggression, property or body, and holds for any rule. It selects self-ownership
+and possession among rivals stated in the same terms (#1–2). So every metaethical objection has one place to
+land, kind E:
+- the is–ought objection (Avalos AV1, AV9);
+- the duty to argue (Slenzok S1);
+- Gewirth's step from what one needs to what one may claim (§8).
+
+An objection anywhere else has to name a premise of premises.md or a step of a proof.
+
+**Decided: the bridge stays a premise.** The two statements carry the same commitment. Building
+"justified implies passes" into the logic restricts which assignments of "justified" are admissible, and
+that restriction is the bridge, so the logic route only moves it out of sight. The model states it as a
+premise, for three reasons:
+- **Auditability.** A premise is listed, named and cited by every result that uses it (`AE.Form.refuted`);
+  a constraint of the semantics is easy to forget and hard to point at.
+- **Nothing is gained.** Ought-implies-can is accepted as logic because almost everyone accepts it; the
+  bridge has no such standing yet, and claiming it would invite the charge of begging the question.
+- **It is where the critics stand.** Dominiak's moral ought (DO5), Stayton's P1 (ST1–ST9) and Ashbach's
+  moral-person patch (AS1–AS12) all aim at this step. As a premise it gives them one target, which they can
+  deny without disputing any result.
+
+The analogy with ought-implies-can stays as the case for accepting the premise, not as a reason to call it
+logic.
+
+**The bridge, decomposed** (Lean `AE.Form`, section Publicity). The bridge splits into three parts, and
+only one of them is normative:
+- **Publicity**, the premise: a justified rule permits its own advocacy. Wherever anyone it applies to
+  proposes it, the rule permits that proposal, with everything proposing it uses.
+- **Use**, a fact: proposing uses at least the proposer's means, its body and what it argues from (F1, F3).
+- **Closure**, logic: the model's rules give each use of a resource a verdict, and a rule permits an act
+  exactly when it permits every use the act makes. So whatever permits an act permits what the act needs:
+  permission is closed under necessary means, the RM rule of deontic logic, true here by the form of the
+  rules.
+
+The test asks whether a rule permits, at every proposal, the proposer's means. With use and closure,
+publicity gives the bridge (`bridge_of_publicity`), and every rule that fails the test is one that forbids
+some proposal of itself, by someone it applies to (`fails_forbids_advocacy`). Publicity can't be dropped
+(`publicity_needed`): the barrier applies to it as it did to the bridge, so it is still the one normative
+step, and it is still a premise.
+
+What changes is what a critic has to deny. Before, it was "a justified rule passes this test", which reads
+as the model's own invention. Now it is "a justified rule may be openly advocated by everyone it applies
+to": to reject it, a critic has to hold that some justified rule forbids its own advocacy, that a rule can
+be right while those it binds may not say so and argue for it. Metaethical critics can still deny it (kind
+E), and the decomposition doesn't make it logic. But it is a premise many ethical theories share, and it
+mentions no body, good or aggression. A comparison with other publicity conditions (Kant's transcendental
+formula of public right, Rawls's publicity condition) waits on reading them (literature.md, "Not yet read").

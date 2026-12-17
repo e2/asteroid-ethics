@@ -1,0 +1,101 @@
+<!-- Part of the justification model: ../justification.md is the index. -->
+
+## 8. Gewirth and dialectical necessity
+
+Gewirth (1978) argues from action, not from argument. Every agent acts for purposes it regards as good, so
+from its own standpoint it must regard its freedom and well-being, the generic features of agency, as
+necessary goods. So it must claim rights to them. The sufficient reason for its claim is that it is a
+prospective purposive agent, so it must grant the same rights to every such agent: the Principle of Generic
+Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
+*dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
+assertion about the world. (The steps below follow Beyleveld's summary, ch. 2 of the 1991 book, as
+Fuenmayor and Benzmüller (2018) quote it; Gewirth's and Beyleveld's books themselves are still in the
+reading queue.)
+
+**A machine-checked Gewirth.** Fuenmayor and Benzmüller (2018) formalise the argument in Isabelle/HOL. They
+use a dyadic deontic logic (Carmo and Jones), with Kaplan's contexts standing for an agent's standpoint, so
+that dialectical necessity becomes truth in every context (indexical validity). Their proof follows
+Beyleveld's steps:
+1. I act for a purpose.
+2. It is good for me.
+3. Freedom and well-being (FWB) are needed for any purpose.
+4. So they are necessary goods for me.
+5. So I have a claim right to them.
+13. So every agent has.
+
+It goes through only with premises they had to add, and each has a counterpart in the model:
+- *Necessary goods ground an instrumental "ought"* (their `explicationGoodness3`, which they call the
+  weakest premise they could find). This is the prudential-to-deontic step, so it is the model's bridge
+  (§9), and it is where both arguments meet the is–ought objection.
+- *Ought implies ought-to-can* (`OIOAC`), in Gewirth's words: if I ought to do X, I ought "not to be
+  prevented from doing X". This is the model's prevention reading. R1 counts a dialogue that force
+  prevented, and such a dialogue presupposes that no one may prevent it. What they postulate, the model
+  takes as a reading, and the test selects answerability, the standard that contains it: among seven
+  (#2), and for goods among all standards, given the test as formalised (#32, §5).
+- *Being an agent is essential* (`essentialPPA`): one is an agent even when not acting. Without it a right
+  would last only while one acts, which is Murphy and Callahan's objection (MC2) in Gewirth's setting. The
+  model derives the same persistence: the standard counting only dialogues in progress fails its own test
+  (`actual_fails_every`), and openness gives R4 (#33).
+- *A claim right is an obligation on everyone not to interfere* (`RightTo`), addressed to no one in
+  particular ("other-directed"). That is the form of the model's verdict, "no robot but x may use x's
+  body", and why anyone may stop an aggression (#36).
+
+Their first theorem (`PGC_weak`) says that from each agent's own standpoint, that agent has the right. The
+step Chitty disputes is that each agent must grant the right to *others* from its own standpoint. A
+stronger theorem added in 2019 (`PGC_strong`) proves it: from every standpoint, every agent has the right. It
+goes through because the a priori premises hold of every individual, not only of the speaker. So the step
+Gewirth calls purely logical rests on how widely its premises are quantified. The model is in the same
+position, and says so. A proposer's norm is tested against every robot's counted dialogue, its victim's
+included, and renaming the robots renames the verdict (#23). In both, regard for others is a universally
+quantified premise in plain view: there the explications, here the body argument, under which every
+robot's dialogue counts, the one force prevented included. That argument is `self_ownership`, and the
+counterfactual dialogue in it is part of its definitions, not the R1 that #32 derives for goods (premises.md
+R1). Lean `regard_for_others` is a corollary of `self_ownership`: whoever proposes a norm, a norm that gives
+another robot's body to the proposer contradicts that robot's counted dialogue at every point of its life.
+The proposer's standpoint doesn't enter.
+
+**The self-application test is a dialectically necessary method.** It asks what a proposer must be
+guaranteed from its own standpoint, given what its proposing presupposes (§4). It doesn't ask what is true
+of the world. So the model makes Beyleveld's method exact for one kind of act. Impartiality needs no
+premise beyond agreeing with the counted dialogues (renaming, #23), and regard for others comes from the
+body argument, as above.
+
+**From argument to action changes nothing formal.** The model's dialogue is a use of means by a robot for a
+purpose; nothing in it depends on the content of speech. Read "dialogue" as "purposive action" and the
+results about which dialogues count stand: self-ownership, the rivals' failure, the closed form and the
+characterisation. Results that use more than counting don't carry over unchanged: reliance and the goods
+an act needs, fiduciary far goods (F8 with R10), and the force clocks, which turn on degrees of force and
+how long an exemption lasts. That narrows the "why argue at all?" gap: any agent that acts uses means, as any arguer does.
+It doesn't close it. Gewirth still needs the step from "I need my freedom" to "I must claim a right to it",
+and the model has the same step in the test itself: a proposer must be guaranteed what proposing
+presupposes. That shared step is where both arguments meet the is–ought objection: it is the bridge, that a justified
+rule passes the test (§9 below; paper.md §9), which stays a premise.
+
+**Where they part: positive rights.** The formalised core gives only a negative claim right: others must
+not interfere with one's freedom and well-being. So far the two arguments agree. For Gewirth, well-being includes basic goods, and the PGC requires
+assisting others to them when one can at no comparable cost. In the model that is the omission reading of
+prevention: withholding what another needs to argue prevents its argument. It fails the self-application
+test, whatever settles which simultaneous dialogues count. Where the needy robot's claim counts at a point
+where the proposer holds every unit, the proposer isn't guaranteed what it stands on, for the last unit
+and for a surplus alike. The only escape is a rule under which need yields to possession, and then the duty
+adds nothing (#26, Lean `omission_dilemma`, `guaranteed_excludes`). "At no comparable cost" doesn't help:
+the surplus case is the cost-free case, and it fails too. So the model takes Hoppe's side against Gewirth on
+positive rights, and the reason is exact. Gewirth's test checks a claim against the claimant's own
+standpoint, one agent at a time. The model's test also counts the dialogues of others begun at the same
+moment, and these conflict over the same unit.
+
+**Precaution about agency.** Beyleveld and Pattinson argue that a being that may be an agent should be
+treated with a protection proportional to the chance that it is one. The model's drones are the case: a
+robot that isn't yet autonomous is protected by custody (F7, R8). Under risk, custody permits exactly the
+risk operation needs (`risk_necessary`). Both are precautionary in structure, though the model grounds them
+in possibility and prevention, not probability of agency. Grading protection by the probability that a
+being is a robot that argues is not modelled.
+
+**Scrutiny that carries over.** The standard objections to Gewirth bear on the model where it shares his
+steps:
+- from "I need X" to "others ought not interfere with X", the prudential-to-moral step: here, the test as a
+  premise (kind E);
+- whether the generic features are what every agent must value: here, whether every proposer relies on
+  its body and the means it argues from, F1 and F3, facts of the model;
+- whether a conflict of claims can be settled from one agent's standpoint: here the model's answer is that
+  it can't, and why positive duties fail.

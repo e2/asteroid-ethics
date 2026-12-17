@@ -69,7 +69,7 @@ prose, the results built on it say something else too:
 1. [paper.md](paper.md): the argument, its premises and its results, in about 8,000 words.
 2. [premises.md](premises.md): every premise, named. R1–R15 are readings of what arguing presupposes; C1–C13
    conventions; F1–F8 facts; D1–D5 modelling choices. Each result says which it uses.
-3. [justification.md](justification.md) §1 (the claim and its form), §4 (the self-application test), §9
+3. [justification.md](justification.md), an index of ten parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
 4. [literature.md](literature.md): about 280 claims from 30 sources, each with its page and where the model
