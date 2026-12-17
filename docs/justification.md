@@ -19,7 +19,9 @@ part of an agent that never argues. Readings of a drone's protection: *begun*, *
 
 **Its form.** Every result is a conditional: *if* arguing presupposes the readings R and the facts F hold,
 *then* the norms that survive are N. The conditionals are proved in Lean or checked exhaustively, so they
-hold a priori. Whether R is part of the concept of arguing, and whether F holds, is not settled by the
+hold a priori in one precise sense: in every model where R and F hold, whatever else is true there. That
+is not independence from experience: the facts F (bodies, scarcity, one holder at a time) are empirical,
+and some readings are conventions. Whether R is part of the concept of arguing, and whether F holds, is not settled by the
 model (§7).
 
 | Result | Readings R | Facts F |

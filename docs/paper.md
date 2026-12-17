@@ -44,7 +44,8 @@ mapping published objections and replies, with page numbers, to the results.
 
 ## 1. Introduction
 
-Argumentation ethics (Hoppe 1988, 1989) is an attempt to ground libertarian rights a priori: arguing over
+Argumentation ethics (Hoppe 1988, 1989) is an attempt to ground libertarian rights a priori (here: true in
+every model of the premises, which include empirical facts about bodies and scarcity): arguing over
 norms is itself an activity with presuppositions, and a norm that contradicts them can't be consistently
 proposed. Its critics press four kinds of objection. Some deny that the presupposition is what Hoppe says
 (Murphy and Callahan 2006: non-interference is presupposed only during the argument). Some deny the
@@ -390,14 +391,14 @@ name (literature.md):
 Where Eabrasu leaves force after the act to a separate theory, the model decides it given a reading of the
 exemption's duration (section 4). Van Dun (2009) lists the alternatives to self-ownership two arguers
 might consider (each owns itself, each the other, one both, both both, no one either) and finds only
-self-ownership "argumentatively robust"; the model makes his list exhaustive, every norm over every
-history, and the conclusion a theorem. It parts with him on outlaws: forfeiting all protection fails the
+self-ownership "argumentatively robust"; the model makes his list exhaustive, every norm of the model's form (who may use each resource after
+each history: one robot, anyone or no one) over every history, and the conclusion a theorem. It parts with him on outlaws: forfeiting all protection fails the
 test, while proportionate force to recover what was taken is permitted for as long as it is withheld.
 
 Slenzok (2022) reads argumentation ethics as a theory of conflict-freedom, resting on Apel's consensus
 theory of truth. His "indefinite community of arguers" is what the model calls R1: dialogues never held
-count. In the model, R1 is not taken from a theory of truth; it is the only standard that passes its own
-test. The model also separates two things Slenzok joins. A norm with one decision-maker for everything is
+count. In the model, R1 is not taken from a theory of truth; it is the verdict of every standard that passes its
+own test and starts afresh. The model also separates two things Slenzok joins. A norm with one decision-maker for everything is
 conflict-free, and Slenzok concedes it is consistent; the test refutes it all the same ("sovereign",
 ledger #23). AE itself leaves an unheld good to anyone, and a fact, not the norm, settles who takes it first.
 So the test, not conflict-freedom, does the selecting. His ventilator example, a right to care for two
@@ -502,8 +503,13 @@ not common ground. Every result is tied to its premises in a ledger, so a critic
 ## Reproducibility
 
 `cargo test --release` (in `rust/`) checks every report against golden files; `AE_GOLDEN_ALL=1` adds the
-slow ones. `lean Justify.lean` (in `lean/`) checks every theorem. `ae justify premises` lists the model's
-switches.
+slow ones. `lean Justify.lean` (in `lean/`) checks every theorem, and `lean/axioms.sh` lists the axioms
+each depends on. `ae justify premises` lists the model's switches. Toolchains: Lean is pinned by
+`lean/lean-toolchain` (v4.36.0); the Rust dependencies by `rust/Cargo.lock` (edition 2021, checked with
+rustc 1.93.1). The numbers in this draft are those of the commit it is read at; the counts in the README
+(theorems, results, claims) are checked against their files by `cargo test --test ledger`. Sampled
+estimates are printed with standard errors and effective sample sizes, and differ by seed; exhaustive
+counts don't.
 
 ## References (to verify)
 
