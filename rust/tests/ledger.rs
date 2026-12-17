@@ -92,7 +92,8 @@ fn number_before(text: &str, phrase: &str) -> usize {
 }
 
 /// README's counts are the sources' own: theorems in the Lean file, results in the ledger, and claims and
-/// sources in the literature file (up to its list of sources not yet read).
+/// sources in the literature file (up to its list of sources not yet read). Every other document that
+/// states one of these counts agrees.
 #[test]
 fn readme_counts_match_sources() {
     let readme = read("README.md");
@@ -111,6 +112,34 @@ fn readme_counts_match_sources() {
     assert_eq!(number_before(&readme, " results, each listing"), results, "results");
     assert_eq!(number_before(&readme, " published claims"), claims, "claims");
     assert_eq!(number_before(&readme, " sources ("), sources, "sources");
+    // Every other document that states a count states the same one ("333 theorems", "283 claims", "31
+    // sources", "60 results"), so the summaries can't drift apart.
+    let dir = format!("{}/..", env!("CARGO_MANIFEST_DIR"));
+    let mut docs = vec![("README.md".to_string(), readme.clone())];
+    for sub in ["docs", "docs/justification", "papers"] {
+        for e in std::fs::read_dir(format!("{dir}/{sub}")).unwrap() {
+            let p = e.unwrap().path();
+            let name = format!("{sub}/{}", p.file_name().unwrap().to_string_lossy());
+            if p.extension().is_some_and(|x| x == "md") && name != "docs/literature.md" {
+                docs.push((name, std::fs::read_to_string(&p).unwrap()));
+            }
+        }
+    }
+    let expected = [(" theorems", theorems), (" published claims", claims), (" claims from", claims), (" sources", sources), (" results, each", results)];
+    let mut bad = Vec::new();
+    for (name, text) in &docs {
+        for (word, n) in expected {
+            for (i, _) in text.match_indices(word) {
+                let digits: String = text[..i].chars().rev().take_while(|c| c.is_ascii_digit() || *c == ',').collect::<Vec<_>>().into_iter().rev().filter(|c| *c != ',').collect();
+                if let Ok(k) = digits.parse::<usize>() {
+                    if k != n {
+                        bad.push(format!("{name}: {k}{word} (the source says {n})"));
+                    }
+                }
+            }
+        }
+    }
+    assert!(bad.is_empty(), "counts that disagree with their sources:\n{}", bad.join("\n"));
 }
 
 /// Names from other people's formalisations, cited as theirs: Fuenmayor and Benzmüller's Isabelle theorems,
