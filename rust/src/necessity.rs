@@ -87,6 +87,12 @@ fn released_to(h: &[Round], u: usize) -> Option<u8> {
     (from != 0 && r != 0).then(|| from - 1)
 }
 
+/// Robot x is precluded at the end of h: entitled to no unit, and the other is entitled to one it took up
+/// first, not from x's release (the Lockean proviso's case: the holder's lawful appropriation left x none).
+fn precluded(h: &[Round], n: usize, x: u8) -> bool {
+    entitled(h, n, x) == 0 && (0..n).any(|u| ae(h, u) == 1 - x && released_to(h, u).is_none())
+}
+
 /// Robot x is stranded at the end of h: entitled to no unit, and the other holds one x let go of.
 fn stranded(h: &[Round], n: usize, x: u8) -> bool {
     entitled(h, n, x) == 0 && (0..n).any(|u| released_to(h, u) == Some(x))
@@ -222,7 +228,8 @@ fn build(n: usize, rounds: usize, omission: u8, all_held: bool, from: isize) -> 
         let mut m = match omission {
             0 => full,
             1 => some[d.robot as usize],
-            _ => if stranded(q, n, d.robot) { some[d.robot as usize] } else { full },
+            2 => if stranded(q, n, d.robot) { some[d.robot as usize] } else { full },
+            _ => if precluded(q, n, d.robot) { some[d.robot as usize] } else { full },
         };
         for &u in &d.stance {
             let let_go = (d.start as usize + 1..q.len()).any(|i| q[i - 1][u] == d.robot + 1 && q[i][u] == 0);
@@ -311,12 +318,12 @@ pub fn report() -> String {
     out += "A and B hold one each). Can a robot that never held a unit claim one?\n";
     for (n, label) in [(1, "the last unit: one unit"), (2, "surplus: two units, one to spare")] {
         writeln!(out, "\n{label}").unwrap();
-        for (omission, stand) in [(0u8, true), (1, true), (1, false), (0, false), (2, true)] {
+        for (omission, stand) in [(0u8, true), (1, true), (1, false), (0, false), (2, true), (3, true)] {
             if n == 1 && !stand {
                 continue;
             }
             let w = build(n, rounds, omission, stand, -1);
-            let reading = format!("prevention by {}; a dialogue stands on {}", ["force only", "omission too", "omission by the robot that took up what the needy let go"][omission as usize], if stand { "all it holds" } else { "what it needs" });
+            let reading = format!("prevention by {}; a dialogue stands on {}", ["force only", "omission too", "omission by the robot that took up what the needy let go", "omission by the robot that first took up a unit while the needy had none (the proviso)"][omission as usize], if stand { "all it holds" } else { "what it needs" });
             writeln!(out, "  reading: {reading}").unwrap();
             match test(n, rounds, omission, stand) {
                 Ok(()) => writeln!(out, "    self-application test: passes").unwrap(),
@@ -338,6 +345,9 @@ pub fn report() -> String {
     out += "gives no title, and a robot that never held a unit has no claim to one. Nor does a robot whose need its own\n";
     out += "release left, once the other took the unit up (own release, refuted at [A _ B] under the readings that pass).\n";
     out += "Read as prevention, a duty only on the robot that took up what the needy let go fails the test too, with a\n";
-    out += "surplus as well: the taker, proposing on what it took up, is left nothing.\n";
+    out += "surplus as well: the taker, proposing on what it took up, is left nothing. The same holds for the proviso's\n";
+    out += "case, a duty only on the robot whose first appropriation left the needy none: the appropriator, proposing on\n";
+    out += "what it appropriated, is left nothing. Within the model's acts (taking up, letting go, taking) these are the\n";
+    out += "ways one robot's act leaves another without sustenance, besides a taking, which is owed restitution (#17).\n";
     out
 }

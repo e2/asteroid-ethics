@@ -286,7 +286,9 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   escape is a rule under which need yields to possession, and then the reading adds nothing
   (`omission_dilemma`, `guaranteed_excludes`). That a robot which never held a unit is never entitled to it
   is proved at every length too (`never_held`). Because any unit a robot holds could be the one it needs,
-  every unit is protected, the surplus with the last.
+  every unit is protected, the surplus with the last. Need caused by another robot's lawful act gives no
+  claim: a duty on the robot whose first appropriation left the needy none (the Lockean proviso's case), or
+  on the robot that took up what the needy let go, read as prevention, fails the test in the same way.
 - **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership
   forbids it with no premise about goods; a part already out is a far good (§3.4, ledger #4).
 - **Joint ownership.** Two robots that agree to own a good jointly gain no joint title. A co-owner's right
