@@ -745,6 +745,9 @@ On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three
 *Leviathan* ch. 13–14 (assurance). Technology the witness can rest on: Lamport, Shostak and Pease (1982,
 *ACM TOPLAS* 4(3): 382–401), Castro and Liskov (OSDI 1999), Nakamoto (2008); the first two verified.
 
+Publicity conditions, to compare with the bridge's publicity premise (justification.md §9): Kant's
+transcendental formula of public right (*Perpetual Peace*, appendix II) and Rawls's publicity condition.
+
 From discourse ethics: Habermas's *Moral Consciousness and Communicative Action* (1990) itself, read so far
 only through the SEP entry (HB1–HB5), and Habermas and Apel on whether argument yields democracy or welfare
 rights (#20 and #26 bear on both).

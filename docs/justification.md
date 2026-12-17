@@ -1480,6 +1480,30 @@ premise, for three reasons:
 The analogy with ought-implies-can stays as the case for accepting the premise, not as a reason to call it
 logic.
 
+**The bridge, decomposed** (Lean `AE.Form`, section Publicity). The bridge splits into three parts, and
+only one of them is normative:
+- **Publicity**, the premise: a justified rule permits its own advocacy. Wherever anyone it applies to
+  proposes it, the rule permits that proposal, with everything proposing it uses.
+- **Use**, a fact: proposing uses at least the proposer's means, its body and what it argues from (F1, F3).
+- **Closure**, logic: the model's rules give each use of a resource a verdict, and a rule permits an act
+  exactly when it permits every use the act makes. So whatever permits an act permits what the act needs:
+  permission is closed under necessary means, the RM rule of deontic logic, true here by the form of the
+  rules.
+
+The test asks whether a rule permits, at every proposal, the proposer's means. With use and closure,
+publicity gives the bridge (`bridge_of_publicity`), and every rule that fails the test is one that forbids
+some proposal of itself, by someone it applies to (`fails_forbids_advocacy`). Publicity can't be dropped
+(`publicity_needed`): the barrier applies to it as it did to the bridge, so it is still the one normative
+step, and it is still a premise.
+
+What changes is what a critic has to deny. Before, it was "a justified rule passes this test", which reads
+as the model's own invention. Now it is "a justified rule may be openly advocated by everyone it applies
+to": to reject it, a critic has to hold that some justified rule forbids its own advocacy, that a rule can
+be right while those it binds may not say so and argue for it. Metaethical critics can still deny it (kind
+E), and the decomposition doesn't make it logic. But it is a premise many ethical theories share, and it
+mentions no body, good or aggression. A comparison with other publicity conditions (Kant's transcendental
+formula of public right, Rawls's publicity condition) waits on reading them (literature.md, "Not yet read").
+
 ## 10. Performative contradiction: the test among rival accounts
 
 AE's critics and defenders mean different things by a performative contradiction, and the model's test is

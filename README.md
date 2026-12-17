@@ -94,7 +94,7 @@ reading, they feud to the end. Keeping to what both readings permit, nobody figh
 
 | | |
 |---|---|
-| **Proofs** | 253 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
+| **Proofs** | 257 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
 | **Brute force** | Every rule the model can state (one verdict per resource per history) and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
 | **Bookkeeping** | 58 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
@@ -120,7 +120,9 @@ Honesty is the point, so here are the limits:
   the details critics usually target.
 - **Why anyone should argue at all.** If you'd rather not, the argument has nothing to say to you. It has
   nothing for you to object with, either.
-- **The bridge from "passes the test" to "is right".** This is a stated premise, not a result.
+- **The bridge from "passes the test" to "is right".** This is a stated premise, not a result. It reduces
+  to publicity, that a justified rule permits its own advocacy by everyone it applies to, but that is a
+  premise too.
 - **Several "how long" questions.** For example, how long an aggressor stays answerable. The model maps
   the readings and what each permits; it doesn't pick one.
 - **Large worlds.** These are checked by sampling, which can find problems but can't rule them out.

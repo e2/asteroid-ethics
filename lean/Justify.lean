@@ -3827,6 +3827,65 @@ theorem forfeiture_unjustified (Justified : AE.Force.Reading → Prop)
     (bridge : ∀ rd, Justified rd → AE.Force.Passes rd) : ¬ Justified .forfeiture :=
   refuted _ _ bridge _ AE.Force.forfeiture_fails
 
+/-! ## The bridge, decomposed
+
+The bridge (a justified rule passes the test) splits into three parts, and only one is normative:
+* **publicity**, the premise: a justified rule permits its own advocacy. Wherever anyone it applies to
+  proposes it, the rule permits that proposal;
+* **use**, a fact (F1, F3): proposing uses at least the proposer's means, its body and what it argues from;
+* **closure**, logic, true of every rule of the model's form: a rule gives each use of a resource a
+  verdict, and permits an act exactly when it permits every use the act makes. So whatever permits an act
+  permits the uses it needs (the RM rule of deontic logic, permission closed under necessary means).
+
+The test asks whether a rule permits, at every proposal, the proposer's means (`passesT`). Then publicity
+with use and closure gives the bridge (`bridge_of_publicity`), and every failure of the test is a rule that
+forbids its own advocacy (`fails_forbids_advocacy`). Publicity can't be dropped: without it, every rule
+may be justified whatever the test says (`publicity_needed`, as `bridge_needed`). -/
+
+section Publicity
+
+variable {N P U : Type}
+
+/-- A rule permits an act if it permits every use the act makes: the form of the model's rules, which
+give each use a verdict. -/
+def permitsAct (allows : N → U → Prop) (n : N) (uses : U → Prop) : Prop := ∀ u, uses u → allows n u
+
+/-- The test: at every proposal, the rule permits the proposer's means. -/
+def passesT (allows : N → U → Prop) (means : P → U → Prop) (n : N) : Prop :=
+  ∀ p, permitsAct allows n (means p)
+
+/-- Publicity: a justified rule permits every proposal of it, with all that proposing it uses. -/
+def Publicity (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop) : Prop :=
+  ∀ n, Justified n → ∀ p, permitsAct allows n (proposing n p)
+
+/-- Closure: a rule that permits an act permits every part of it. -/
+theorem closure (allows : N → U → Prop) (n : N) (a b : U → Prop) (sub : ∀ u, b u → a u)
+    (h : permitsAct allows n a) : permitsAct allows n b :=
+  fun u hb => h u (sub u hb)
+
+/-- **The bridge from publicity.** If proposing a rule uses at least the proposer's means (F1, F3), and a
+justified rule permits its own advocacy, a justified rule passes the test. -/
+theorem bridge_of_publicity (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop)
+    (use : ∀ n p u, means p u → proposing n p u) (Justified : N → Prop)
+    (pub : Publicity allows proposing Justified) : ∀ n, Justified n → passesT allows means n :=
+  fun n j p => closure allows n _ _ (use n p) (pub n j p)
+
+/-- A rule that fails the test forbids some proposal of itself: it can't be openly advocated by everyone it
+applies to. -/
+theorem fails_forbids_advocacy (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop)
+    (use : ∀ n p u, means p u → proposing n p u) (n : N) (fails : ¬ passesT allows means n) :
+    ∃ p, ¬ permitsAct allows n (proposing n p) :=
+  Classical.byContradiction fun h =>
+    fails fun p => closure allows n _ _ (use n p) (Classical.byContradiction fun np => h ⟨p, np⟩)
+
+/-- Publicity is the normative premise: without it, counting every rule justified is consistent with every
+fact about the test, use and closure. -/
+theorem publicity_needed (allows : N → U → Prop) (means : P → U → Prop) :
+    ∃ Justified : N → Prop, (∀ n, Justified n) ∧ (∀ n, ¬ passesT allows means n → Justified n) :=
+  ⟨fun _ => True, fun _ => trivial, fun _ _ => trivial⟩
+
+end Publicity
+
 /-! ## Russell's barrier, for this model
 
 Russell (2022, Theorem 2, p. 614; the Limited Normative Barrier, p. 626): a sentence is normative if its
