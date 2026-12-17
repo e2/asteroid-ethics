@@ -35,6 +35,22 @@ proposer what proposing uses (§4). Three features set it apart:
 | Avalos (2026), a critic | Only an act and a description: a performative contradiction falsifies by modus tollens, and no norm is a precondition of an act (AV3) | **Yes**: that is how the test works. It falsifies a description of a rule, and the norm follows only with the bridge | At the bridge (AV1, AV9), and at illocutionary commitments, which the model doesn't use (AV8) | in full |
 | Stayton (2025), a critic | A norm and argument's own norms, conditioned on arguing and on interlocutors (ST2) | **Yes on the strong side**: his strong principle (SPAU, ST5) is R1 with the test | At P1, the bridge (ST6–ST8), and at the test as a stipulation (ST9). The model concedes both are premises, and derives R1 for goods (#32), so the strong side isn't chosen to reach the conclusion | in full |
 
+**The accounts as one family.** Several accounts differ only in whose means a proposal must leave
+permitted, and Lean states the test with that set as a parameter (`passesQ`):
+- *the speakers actually arguing* (Murphy and Callahan's debate under way, Frederick's "only for those who
+  take part"): the smallest set;
+- *the speaker and its challenger* (a reciprocal challenge, the challenger result of §9);
+- *every robot that could argue*, whether its dialogue was held or prevented (the model's test, R1; and
+  Habermas's (D), all affected, read as a set of arguers): the largest (`passesQ_all`).
+
+A refutation under a smaller set holds under every larger one (`refutation_monotone`), and what passes the
+largest passes every smaller (`passes_monotone`). So the model's refutations hold under every account in
+the family that protects at least the robots its witnesses use, and its uniqueness results are specific to
+the largest set: a smaller set can pass what the model's test refutes (`smaller_passes_more`), which is
+`actual_fails_every` seen from the other side. Two accounts are outside the family, because what they
+protect is not a set of robots' means: Kinsella's, which counts the view an act manifests (R7′), and
+Avalos's illocutionary commitments (AV8).
+
 **How the replies were found.** Each account's claim was read from the source (the last column says how
 much), written as a row of literature.md with its page, and then reconstructed in the model: as a standard
 of `ae justify` and the Lean standards, a reading of a premise, or a lapse or exemption rule. The

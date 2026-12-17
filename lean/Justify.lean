@@ -4662,6 +4662,39 @@ theorem bridge_on_challenged (allows : N → U → Prop) (means : P → U → Pr
   obtain ⟨p, hp⟩ := acc n c j
   exact closure allows n _ _ (use n q) (uni n j p q hp)
 
+/-! ### A family of tests (justification §10)
+
+The rival accounts of a performative contradiction differ in whose means a proposal must leave permitted:
+the speaker's alone (speaker consistency), the speaker's and a challenger's (reciprocal challenge), or every
+robot's that could argue, whether or not it does (the model's test, with R1's counterfactual dialogues).
+`passesQ` is the test parametrised by that set. A refutation under a smaller set holds under every larger one
+(`refutation_monotone`), and what passes a larger set passes a smaller (`passes_monotone`): refutations
+carry upward, uniqueness results don't carry downward. The model's test is the largest (`passesQ_all`), and
+a smaller one can pass what it refutes (`smaller_passes_more`). -/
+
+/-- The test, protecting the means of the robots in `Q`. -/
+def passesQ (allows : N → U → Prop) (means : P → U → Prop) (Q : P → Prop) (n : N) : Prop :=
+  ∀ p, Q p → permitsAct allows n (means p)
+
+theorem refutation_monotone (allows : N → U → Prop) (means : P → U → Prop) (Q Q' : P → Prop)
+    (sub : ∀ p, Q p → Q' p) (n : N) (h : ¬ passesQ allows means Q n) : ¬ passesQ allows means Q' n :=
+  fun h' => h fun p q => h' p (sub p q)
+
+theorem passes_monotone (allows : N → U → Prop) (means : P → U → Prop) (Q Q' : P → Prop)
+    (sub : ∀ p, Q p → Q' p) (n : N) (h : passesQ allows means Q' n) : passesQ allows means Q n :=
+  fun p q => h p (sub p q)
+
+theorem passesQ_all (allows : N → U → Prop) (means : P → U → Prop) (n : N) :
+    passesQ allows means (fun _ => True) n ↔ passesT allows means n :=
+  ⟨fun h p => h p trivial, fun h p _ => h p⟩
+
+/-- A rule that lets only one robot argue passes the test that protects that speaker alone and fails the
+model's: protecting fewer robots refutes less. -/
+theorem smaller_passes_more :
+    passesQ (fun (_ : Unit) (u : Bool) => u = true) (fun p u => u = p) (· = true) () ∧
+      ¬ passesT (fun (_ : Unit) (u : Bool) => u = true) (fun p u => u = p) () :=
+  ⟨fun p hp u hu => hu.trans hp, fun h => by simpa using h false false rfl⟩
+
 /-- The challenge premise is not derived from the facts: a rule that is challenged, counted justified and
 permits no proposal of itself is consistent with every fact about the test, use and closure. -/
 theorem challenge_premise_needed :
