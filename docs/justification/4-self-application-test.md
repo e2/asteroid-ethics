@@ -328,6 +328,27 @@ wider reading only permits more: both pass, and R15's extra force against the ro
 required. It doesn't supply the bound, since the mixed model has no degrees, and it is itself a premise.
 It is a weaker one than R15: it says nothing about who bears a dispute, only that the innocent don't.
 
+Lean proves the step over every resolution, not only the three modelled (`passes_iff`): a resolution
+passes exactly when it gives the answer wherever withholding it leaves a wrong standing. That is an
+inference. Its premises are what the abstraction takes as given: who is the common aggressor, and whether
+the answer is owed (`Question.standing`). The table says how concrete disputes map onto them, and where the
+mapping itself is contested:
+
+| Dispute | Common aggressor? | Owed (`standing`)? | What `passes_iff` then gives | Contested in the mapping |
+|---|---|---|---|---|
+| late force after a strike, R7 against R7′ | yes, the striker | no: under R7′ late force is permitted, not owed | either resolution passes (`withhold_unowed`) | nothing |
+| compensation for a destroyed good, R7 against R7″ | yes, the destroyer | yes, under R7″ the victim's claim stands | the answer must be given (`risk_passes`, `common_fails`) | that liability makes the claim owed, not only permitted (#53) |
+| restraint until settlement, R7 against R7‴ | yes | no: restraint is permitted | either passes | nothing |
+| uncertain evidence: is there an aggressor at all? | no: proof decides first (E1) | — | nothing: the abstraction assumes the aggressor is common to every reading | the rule of proof (#49), not R15 |
+| several victims of one act | yes | yes, for each victim | the answer to each | priority among victims (#56) |
+| partial payment | yes, until it settles | yes, for the rest | the answer up to the unpaid damage | where the cap falls (liability's damage, #35) |
+| an honest mistake | no: a mistake repaid is no aggression (E5) | — | nothing | whether the mistake is honest |
+| responsibility spread over several actors | only where every reading names the same one | per actor | the answer from each common aggressor | authorship (C5), joint liability (C13) |
+
+So `passes_iff` settles who bears a dispute once the dispute is a common aggressor's and the answer is
+owed; the rows where it gives nothing are decided elsewhere, and the ones marked contested carry the
+premise.
+
 R15 can be replaced by two readings of what a claim is (#54). If an unpaid claim is its debtor's
 continuing act, R7 itself keeps the exemption while the debt is unpaid. Alone that reading is refuted once
 the victim takes payment: the debtor still argues from the good it held, and taking is not letting go. If
