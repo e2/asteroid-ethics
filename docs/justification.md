@@ -697,7 +697,7 @@ the unanswered claim counted as a standing wrong. Then, unless the aggressor pay
 common ground leaves the claim standing, and in every round either it stands or whoever answers is an
 aggressor under the stricter reading (Lean `owed_dilemma`, `common_leaves_owed`: any number of robots and
 rounds; the proof holds as well where nothing is owed, and only the premise makes the first case a wrong
-to the victim). The only question is whom the wrong falls on. R15 puts it on the aggressor, up to a bound. It is
+to the victim). The only question is whom the wrong falls on. R15 puts it on the aggressor, up to a bound. Kinsella argues the same rule as a burden of proof: in a grey area doubt goes to the victim, since the aggressor made the grey (1996b, 70–72; literature KE15), with no bound. It is
 a premise, argued for, not derived, and each argument has a limit:
 - *avoidability*: the aggressor could have avoided the whole dispute by an act every reading permits, and
   the victim couldn't avoid it by any act of its own. This favours the aggressor's side of every dispute,

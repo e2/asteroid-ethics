@@ -25,8 +25,7 @@ than the damage, in goods). The model needs no other.
 
 Every row below cites a text that was read. Rows taken from a source through another author's quotation say
 so. Sources not yet read are listed at the end. Page numbers are the journal's, except where a source's section says
-otherwise: the Kinsella 1997 rows (KP) cite the 2023 book chapter's pages, and the 1996 rows (KE) paraphrase a
-translation.
+otherwise: the Kinsella 1997 rows (KP) cite the 2023 book chapter's pages.
 
 ## Murphy and Callahan (2006)
 
@@ -131,22 +130,30 @@ enhancements beyond the act's degree (KP8, KP9).
 ### "Estoppel: A New Justification for Individual Rights" (1992), and the 1996 paper on time
 
 *Reason Papers* 17 (Fall 1992): 61–74, read in full from the journal's scan. The first statement of the
-argument, short enough to show its joints. "Punishment and Proportionality: The Estoppel Approach" (1996) is
-read here in the Portuguese translation (*MISES* 4(1): 239–60, 2016), so rows citing it paraphrase; its
-section on time (III.4.3) is the fullest defence of the lasting exemption in Kinsella's work. Rows are
-KE1–KE9.
+argument, short enough to show its joints. "Punishment and Proportionality: The Estoppel Approach"
+(*Journal of Libertarian Studies* 12(1): 51–73, 1996) was first read in the Portuguese translation (*MISES*
+4(1): 239–60, 2016) and then in full in English; rows cite the English sections and pages. Its section on
+time (III.D.3) is the fullest defence of the lasting exemption in Kinsella's work. Rows are KE1–KE17.
 
 | | Claim | Where | Kind | Where it stands |
 |---|---|---|---|---|
 | KE1 | Estoppel is consistency applied to arguers: a claim inconsistent with what the arguer necessarily holds isn't heard, and denying estoppel is itself inconsistent | 1992 §2 (62–64) | B | **the same form as the test** (KP3) |
 | KE2 | During the act a murderer must implicitly hold that "murder is not wrong"; the link to rights is his later arguing about it | 1992 §3.A (64–65), n. 9 | B | **not used** (KP4, AV8): the exemption comes from the victim's counted dialogue, not from what the act shows. This is where the duration question is decided, if anywhere (with KE7) |
 | KE3 | Universalisation blocks "for me only", but a candy-bar thief may narrow his implicit claim to what he did, so he may resist execution, and the state is estopped from denying it | 1992 §3.D (68–69) | (reply) | **agreed**: the bound is the act's degree (#5, `window`) |
-| KE4 | Change of mind: an aggressor who now condemns aggression denounces his own act, so admits that force against it after the act is proper; one who never approved it admits the same | 1992 §3.B.1 (65–66); 1996b III.4.3 | A | **doesn't select R7′**. The step from "the act was wrong" to "force after it is proper" is KE5. Under R7 the aggressor admits the act was wrong and that it could rightly have been stopped, and it owes restitution; none of that needs force against it after the act |
+| KE4 | Change of mind: an aggressor who now condemns aggression denounces his own act, so admits that force against it after the act is proper; one who never approved it admits the same | 1992 §3.B.1 (65–66); 1996b III.D.3 (60–61) | A | **doesn't select R7′**. The step from "the act was wrong" to "force after it is proper" is KE5. Under R7 the aggressor admits the act was wrong and that it could rightly have been stopped, and it owes restitution; none of that needs force against it after the act |
 | KE5 | A norm that must not be broken "contemplates sanctions"; one with no consequences for its violation is purposeless | 1992 n. 11 (73) | A | **this is enforceability** (R6, `Enforces`), and proportionate defence meets it (`now_unique`): the sanction can be the answer while the act lasts, and restitution after it. Enforceability over the whole life doesn't separate R7 from R7′ (`lasting_not_unique`) |
-| KE6 | Time: if its passage mattered, one who answered an act could answer it and then call that past; and at every moment the aggressor's resistance answers the immediate past. So whoever objects presumes time makes no difference to imputation | 1996b III.4.3 | A | **doesn't reach R7**, as D5: R7 ends the exemption with the act, which lasts its rounds, not with a moment or a change of mind. The late answer is resisted while it lasts, the aggressor's was; afterwards neither may strike the other. Imputation stays (restitution, liability: KP6) |
-| KE7 | Hoppe's before–after distinction (the earlier appropriator wins) is an argument of the same kind: no arguer can deny that earlier acts count | 1996b n. 29 | A | **what the model's before–after decides is whose dialogue counts when two use the same means** (answerability: the earlier). After the act the aggressor argues from its own body, which no earlier dialogue claims, so the rule leaves the body with it (R7). The earlier act still counts, as a debt |
-| KE8 | Third parties may object to what the aggressor can't: the danger to the innocent of state execution, or of using illegally seized evidence | 1992 n. 10 (72–73); 1996b III.4.3 | C | **agreed in form**: procedure is separate from right. In the model force needs proof (E1) and a mistake is repaid (E5); the engine's burden of proof is the third parties' complaint made a rule |
+| KE6 | Time: if its passage mattered, one who answered an act could answer it and then call that past; and at every moment the aggressor's resistance answers the immediate past. So whoever objects presumes time makes no difference to imputation | 1996b III.D.3 (60–61) | A | **doesn't reach R7**, as D5: R7 ends the exemption with the act, which lasts its rounds, not with a moment or a change of mind. The late answer is resisted while it lasts, the aggressor's was; afterwards neither may strike the other. Imputation stays (restitution, liability: KP6) |
+| KE7 | Hoppe's before–after distinction (the earlier appropriator wins) is an argument of the same kind: no arguer can deny that earlier acts count | 1996b n. 30 (61) | A | **what the model's before–after decides is whose dialogue counts when two use the same means** (answerability: the earlier). After the act the aggressor argues from its own body, which no earlier dialogue claims, so the rule leaves the body with it (R7). The earlier act still counts, as a debt |
+| KE8 | Third parties may object to what the aggressor can't: the danger to the innocent of state execution, or of using illegally seized evidence | 1992 n. 10 (72–73); 1996b nn. 25, 29 (59, 61) | C | **agreed in form**: procedure is separate from right. In the model force needs proof (E1) and a mistake is repaid (E5); the engine's burden of proof is the third parties' complaint made a rule |
 | KE9 | A state using force against a non-aggressor is estopped from denying her right to resist, and so is anyone who supports it | 1992 §3.C (67–69) | B | **agreed**: anyone may stop an aggression in progress (#36) |
+| KE10 | Proportion by consequences: a slapper isn't estopped from objecting to being killed, since his implicit claim is narrowed "to the actual nature of the aggression and its necessary consequences"; the victim may at least slap back | 1996b IV.A (64–65) | B | **agreed for the bound** (#5, `window`): the answer is bounded by the act's degree. Grading by consequences is C11, a convention. "At least" leaves the upper bound open; the model closes it at the degree |
+| KE11 | The victim chooses the kind of answer: goods for a beating, another punishment where none is equivalent, and the aggressor can't complain | 1996b IV.B (65–68) | C | **reading**: goods for an act against the body is seizure (C4), a convention; another kind of answer of the same degree is within the bound |
+| KE12 | More than the act: to equalise felt harm (an aggressor used to violence), for fear, interest, the costs of crime prevention and uncertainty; both arms for one | 1996b IV.B (67–70) | B | **refuted** on bodies as excess force under every duration (#5), and in goods as a surcharge (#17); a surcharge passes only under the lasting exemption (R7′) |
+| KE13 | A threat (assault) may be answered with a threat, and the victim may carry out the threatened force to make its threat believed | 1996b IV.B (68–69) | B | **partly refuted**: a threat may be met with a threat, never with a strike before one (Lean `threat_answer`); force carried out against a robot that only threatened exceeds the threat's degree |
+| KE14 | Death for a theft that endangers life (the frontier horse thief), against Rothbard | 1996b IV.B (69), n. 46 | A | **convention** (C11): a taking that silences its victim graded as a strike |
+| KE15 | The burden of proof is on the aggressor: in a grey area doubt is resolved in favour of the victim, "for the aggressor is the one who brings the gray into existence" | 1996b IV.C (70–72) | A | **textual support for R15**, the aggressor's risk: where readings differ only on the answer, it follows the wider one. Kinsella sets no bound (enslavement, sale "for medical testing", 73); R15's bound is a premise of its own (open question 012) |
+| KE16 | The victim's right to punish may be delegated to an heir, a defence agency or a state | 1996b n. 22 (58) | C | **convention** (C10): who may use an exemption after the act |
+| KE17 | Rights in property stand level with rights in the body: depriving someone of food, air or space harms the body | 1996b III.F (63–64) | A | **agrees** for goods arguing needs (#3, F3); far goods need R10 or R11 (#4) |
 
 What it adds: Kinsella's three arguments for the lasting exemption, the change of mind (KE4), sanctions
 (KE5) and time (KE6), each rest on a step the model reads differently: an act's wrongness admitted is not
@@ -676,9 +683,6 @@ Next to read and encode:
 - Friedman, Yeager, Steele, Rasmussen and Rothbard in *Liberty* (November 1988), with Hoppe's replies;
 - Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
-- Kinsella, "Punishment and Proportionality: the Estoppel Approach" (*Journal of Libertarian Studies* 12(1),
-  1996) in English: read in the Portuguese translation (KE4, KE6–KE8); its host refused the download
-  again on 2026-12-17 (HTTP 403);
 - Slenzok (2024): only chapter II read, in translation; chapter I (epistemology) still to read;
 - Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): no longer available; Armoutidis (AR1–AR4)
   makes the same argument in print.
