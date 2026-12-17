@@ -1,0 +1,55 @@
+k holder _ title _
+tA holder A title A
+tB holder B title B
+k k holder _ title _
+k tA holder A title A
+k tB holder B title B
+tA k holder A title A
+tA r holder _ title _
+tA dB holder B title B
+tA sB holder B title A
+tB k holder B title B
+tB r holder _ title _
+tB dA holder A title A
+tB sA holder A title B
+k k k holder _ title _
+k k tA holder A title A
+k k tB holder B title B
+k tA k holder A title A
+k tA r holder _ title _
+k tA dB holder B title B
+k tA sB holder B title A
+k tB k holder B title B
+k tB r holder _ title _
+k tB dA holder A title A
+k tB sA holder A title B
+tA k k holder A title A
+tA k r holder _ title _
+tA k dB holder B title B
+tA k sB holder B title A
+tA r k holder _ title _
+tA r tA holder A title A
+tA r tB holder B title B
+tA dB k holder B title B
+tA dB r holder _ title _
+tA dB dA holder A title A
+tA dB sA holder A title B
+tA sB k holder B title A
+tA sB r holder _ title A
+tA sB dA holder A title A
+tA sB sA holder A title A
+tB k k holder B title B
+tB k r holder _ title _
+tB k dA holder A title A
+tB k sA holder A title B
+tB r k holder _ title _
+tB r tA holder A title A
+tB r tB holder B title B
+tB dA k holder A title A
+tB dA r holder _ title _
+tB dA dB holder B title B
+tB dA sB holder B title A
+tB sA k holder A title B
+tB sA r holder _ title B
+tB sA dB holder B title B
+tB sA sB holder B title B

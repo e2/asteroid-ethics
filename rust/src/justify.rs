@@ -1659,6 +1659,49 @@ pub fn coupling_check() -> Result<usize, String> {
 /// no defence) at 1 to 4 rounds, in the form `lean/exec_table.sh` prints from Lean's executable model
 /// (`AE.Exec.passesAll`), so that the two can be compared line by line (`lean/exec_table.txt`, test
 /// `rust_and_lean_agree_on_the_test`).
+/// Labelled title from Rust's own title function (`rightful`, which marks gifts as events): for every possible
+/// sequence of labelled events of two robots, 1 to 3 events long (keep, take up, release, deliver, seize), the
+/// holder and the entitled robot after it, in the form of ../lean/labelled_table.sh, whose output
+/// ../lean/labelled_table.txt the test rust_and_lean_agree_on_transfers compares with this.
+pub fn labelled_table() -> String {
+    // an event: (name, new holder given the current one, or None if impossible; gift)
+    let who = |g: u8| ["_", "A", "B"][g as usize];
+    let events: Vec<(String, Box<dyn Fn(u8) -> Option<u8>>, bool)> = vec![
+        ("k".into(), Box::new(|h| Some(h)), false),
+        ("tA".into(), Box::new(|h| (h == 0).then_some(1)), false),
+        ("tB".into(), Box::new(|h| (h == 0).then_some(2)), false),
+        ("r".into(), Box::new(|h| (h != 0).then_some(0)), false),
+        ("dA".into(), Box::new(|h| (h != 0 && h != 1).then_some(1)), true),
+        ("dB".into(), Box::new(|h| (h != 0 && h != 2).then_some(2)), true),
+        ("sA".into(), Box::new(|h| (h != 0 && h != 1).then_some(1)), false),
+        ("sB".into(), Box::new(|h| (h != 0 && h != 2).then_some(2)), false),
+    ];
+    let mut out = String::new();
+    let mut seqs: Vec<Vec<usize>> = vec![vec![]];
+    for _ in 1..=3 {
+        seqs = seqs.into_iter().flat_map(|s| (0..events.len()).map(move |e| { let mut s = s.clone(); s.push(e); s })).collect();
+        for s in &seqs {
+            let mut h = 0u8;
+            let mut syms = vec![];
+            let mut ok = true;
+            for &e in s {
+                match (events[e].1)(h) {
+                    Some(g) => {
+                        h = g;
+                        syms.push(Sym { a: 0, b: 1, g, ev: if events[e].2 { EV_GIFT } else { EV_NONE } });
+                    }
+                    None => ok = false,
+                }
+            }
+            if ok {
+                let names: Vec<&str> = s.iter().map(|&e| events[e].0.as_str()).collect();
+                writeln!(out, "{} holder {} title {}", names.join(" "), who(h), who(*rightful(&syms).last().unwrap())).unwrap();
+            }
+        }
+    }
+    out
+}
+
 pub fn exec_table() -> String {
     let mut out = String::new();
     for s in STANDARDS {
@@ -1810,6 +1853,7 @@ pub fn run(args: &[String]) -> String {
         Some("openness") => crate::openness::report(o.rounds),
         Some("cotenancy") => crate::cotenancy::report(o.rounds),
         Some("exec-table") => exec_table(),
+        Some("labelled-table") => labelled_table(),
         Some("witnesses") => STANDARDS.iter().map(|&s| {
             let o = Opts { standard: s, rounds: 2, ..Opts::default() };
             let w = |o: &Opts| reflect(o).err().unwrap_or_else(|| "passes".into());

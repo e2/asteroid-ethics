@@ -368,3 +368,12 @@ fn assurance_map_agrees_with_the_ledger() {
     }
     assert!(bad.is_empty(), "theorems the assurance map names that its results don't cite: {bad:?}");
 }
+
+/// Rust's title function and Lean's labelled title agree on every possible sequence of labelled events of two
+/// robots, 1 to 3 events long: lean/labelled_table.txt is Lean's output (reproduce.sh checks it).
+#[test]
+fn rust_and_lean_agree_on_transfers() {
+    let lean = read("lean/labelled_table.txt");
+    let rust = ae::justify::labelled_table();
+    assert_eq!(rust, lean, "ae justify labelled-table differs from lean/labelled_table.txt");
+}

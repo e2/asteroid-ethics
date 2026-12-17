@@ -41,6 +41,11 @@ echo "lean/exec_table.txt is Lean's output ($(wc -l < lean/exec_table.txt) cells
 (cd lean && sh premise_map.sh) > "$out/lean-premise-map.txt"
 if ! cmp -s "$out/lean-premise-map.txt" lean/premise_map.txt; then echo "lean/premise_map.txt is not Lean's output" >&2; exit 1; fi
 echo "lean/premise_map.txt is Lean's output ($(wc -l < lean/premise_map.txt) theorems)"
+# labelled title over every short sequence of events, which the Rust test rust_and_lean_agree_on_transfers
+# compares with Rust's own title function
+(cd lean && sh labelled_table.sh) > "$out/lean-labelled-table.txt"
+if ! cmp -s "$out/lean-labelled-table.txt" lean/labelled_table.txt; then echo "lean/labelled_table.txt is not Lean's output" >&2; exit 1; fi
+echo "lean/labelled_table.txt is Lean's output ($(wc -l < lean/labelled_table.txt) sequences)"
 
 # AE_MEMORY_KB caps the memory of what follows (ulimit -v); Lean can't run under such a cap, so it starts here
 if [ -n "${AE_MEMORY_KB:-}" ]; then ulimit -v "$AE_MEMORY_KB"; fi

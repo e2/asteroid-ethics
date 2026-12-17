@@ -304,7 +304,9 @@ built into one. The ones a reviewer should read as premises:
   release, delivery, seizure), title is exactly `r` of that encoding (`labelled_agrees`): a delivery passes
   title only from the entitled holder, and a seizure never does. The characterisation holds over labelled
   events directly (`characterise_labelled`), and for any number of goods, each round encoded as a release
-  phase and a take-up phase (`characteriseS_labelled`).
+  phase and a take-up phase (`characteriseS_labelled`). Rust's title function, which marks gifts as events,
+  gives labelled title on every possible sequence of up to three events of two robots
+  (`rust_and_lean_agree_on_transfers`, comparing `ae justify labelled-table` with Lean's table).
 - `counts` and `coversAt`: a dialogue stands on what its robot holds, and is in force until it lets go
   (R2, R4, F1).
 - the type of standards: any function from a history to the dialogues that count (D3), so standards that
