@@ -6,6 +6,7 @@
 *then* the norms that survive are N. The conditionals are proved in Lean or checked exhaustively, so they
 hold a priori in one precise sense: in every model where R and F hold, whatever else is true there. That
 is not independence from experience: the facts F (bodies, scarcity, one holder at a time) are empirical,
+and F4, one holder at a time, is assumed by the core and relaxed only in the joint-holding check (#59),
 and some readings are conventions. Whether R is part of the concept of arguing, and whether F holds, is not settled by the
 model (§7).
 

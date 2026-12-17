@@ -218,7 +218,8 @@ Whether dialogues as modelled are argumentation is a matter of fit, which the mo
 show only that results don't depend on the details a critic targets. The readings it uses (enforceability,
 the exemption, openness, fresh start) are premises, and the model shows what follows from each, not which
 is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
-use can't be stated, and one holder at a time is assumed, so goods two wills use at once are outside.
+use can't be stated. The core assumes one holder at a time; a good two robots hold at once is checked
+separately (#59), but a body part two arguers share is outside.
 Extensions beyond the core (contracts, institutions, three parties) are checked exhaustively within stated
 bounds rather than proved at every length. Why anyone should argue at all is outside the model.
 
