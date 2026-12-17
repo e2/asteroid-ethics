@@ -873,6 +873,58 @@ theorem criterion_separates_by_fact {T : Type} (held : T → Prop) (holderAt : T
   ⟨criterion_exclusive_for_own_body held holderAt v, fun ⟨t, h, sh⟩ =>
     joint_arguing_rules_out_exclusive held (fun t => ¬ sharedAt t) t h (fun n => n sh)⟩
 
+/-! ### Shares of a part: fractional permissions (review 2026-12-17, items 1 and A)
+
+The readings above are all or nothing: a dialogue presupposes the part's exclusive use, or its use. Separation
+logic's fractional permissions give a finer reading, with partial control. A part is held in shares out of a
+whole; using it as it is needs a positive share, and altering or stopping it needs the whole share. Then:
+* a robot holding the whole excludes every other user (`full_share_excludes`): an ordinary body, where F4
+  makes its robot the one holder, is the case of the whole share, so self-ownership is unchanged;
+* two users of one part, each with a positive share, can both use it and neither alone can alter or stop it
+  (`shared_neither_alters`): stopping the shared heart is refuted for either twin acting alone, as
+  `shared_stop_refuted`, and keeping it working is permitted to both;
+* acting together, two shares that make up the whole permit the alteration (`joint_alters`): what neither
+  twin may do alone, both together may, as a joint act, not as a transfer (a body is never let go, R5);
+* demands are met by some division exactly when they add up to no more than the whole (`needs_met_iff`); the
+  exclusive reading is the demand of the whole by each, which no division meets (`exclusive_needs_unmet`,
+  the counterpart of `shared_exclusive_impossible`).
+
+So the use reading is the shares reading with positive shares, and the exclusive reading is the shares
+reading with whole ones: partial control interpolates between them, and the verdicts of #60 hold under it. -/
+
+namespace AE.Shares
+
+/-- Using a part as it is needs a positive share. -/
+def CanUse (s : Nat) : Prop := 0 < s
+
+/-- Altering or stopping a part needs the whole share. -/
+def CanAlter (whole s : Nat) : Prop := s = whole
+
+theorem full_share_excludes (whole a b : Nat) (valid : a + b ≤ whole)
+    (full : CanAlter whole a) : ¬ CanUse b := by
+  unfold CanAlter CanUse at *; omega
+
+theorem shared_neither_alters (whole a b : Nat) (valid : a + b ≤ whole) (ua : CanUse a) (ub : CanUse b) :
+    ¬ CanAlter whole a ∧ ¬ CanAlter whole b := by
+  unfold CanAlter CanUse at *; omega
+
+theorem joint_alters (whole a b : Nat) (sum : a + b = whole) : CanAlter whole (a + b) := sum
+
+theorem needs_met_iff (whole na nb : Nat) :
+    (∃ a b, a + b ≤ whole ∧ na ≤ a ∧ nb ≤ b) ↔ na + nb ≤ whole :=
+  ⟨fun ⟨_, _, v, ha, hb⟩ => by omega, fun h => ⟨na, nb, h, Nat.le_refl _, Nat.le_refl _⟩⟩
+
+theorem exclusive_needs_unmet (whole : Nat) (pos : 0 < whole) :
+    ¬ ∃ a b, a + b ≤ whole ∧ whole ≤ a ∧ whole ≤ b := by
+  rintro ⟨a, b, v, ha, hb⟩; omega
+
+/-- The twins' case exists in every whole of at least two shares: both use, neither alone alters. -/
+theorem twins_shares (whole : Nat) (h : 2 ≤ whole) :
+    ∃ a b, a + b ≤ whole ∧ CanUse a ∧ CanUse b ∧ ¬ CanAlter whole a ∧ ¬ CanAlter whole b :=
+  ⟨1, 1, h, Nat.one_pos, Nat.one_pos, by unfold CanAlter; omega, by unfold CanAlter; omega⟩
+
+end AE.Shares
+
 /-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
 norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
 of `v`'s life contradicts `v`'s counted dialogue there. The proposer's standpoint doesn't enter: `v`'s
