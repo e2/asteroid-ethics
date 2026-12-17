@@ -1222,6 +1222,31 @@ testing:
 - **Renaming the robots** (universality) was never needed: role symmetry is built in, since either
   robot may propose.
 
+**Hoppe's presuppositions, one by one.** What arguing presupposes on Hoppe's account, and what stands for
+each here (literature ids from literature.md):
+
+| presupposition | in the model | status |
+|---|---|---|
+| exclusive control of one's own body (self-ownership) | F1; a counted dialogue's exclusive presuppositions (R2) | derived given R1–R3 (#1, #2) |
+| use of scarce means: standing room, sustenance | F3, reliance | derived for near goods (#3); far goods need R10 or R11 (#4) |
+| arguing is public, between real others (S3) | F2, two robots in symmetric roles | a fact, not argued |
+| universalisability, identical rights (S6, S16) | renaming robots renames the verdict | derived (#23, `impartial`); for potential arguers a discrepancy (S16, #11) |
+| prior and later: the first user's claim (S15) | `r`, who holds without force | derived, unique given the test and fresh start (#32, one good: open question 013) |
+| a claim stays open to the indefinite community (S5, S7) | R1 counterfactual dialogues; openness (R13) | premised (R1), R4 derived from openness (#33) |
+| agreement not under threat of violence (S4) | duress, R10 | premised, with textual support |
+| truthfulness, competence, dedication (S4) | none: a history records control, not statements | not modelled; deception is C8, a convention |
+| conflict-freedom (S10, S11) | the test, and one holder at a time (F4) | built in by F4; the test and conflict-freedom come apart both ways (S10) |
+| that one ought to settle disputes by argument | the bridge | a premise (§9, premises.md) |
+
+Two variants of the dialogue itself:
+- *asynchronous turns.* A history of one good records one holder a round, so at most one control change a
+  round: for one good the model is already sequential. Every positive result holds on every history, so on
+  any subset of them, interleaved turns included. A refutation transfers if its witness changes no two
+  goods in one round, which holds for every one-good witness.
+- *many parties.* The Lean results hold for any number of robots; a dialogue is one robot's, and any
+  number of others may criticise it. A dialogue several robots conduct from goods they hold together has no
+  counterpart: F4 gives a good one holder at a time, and pooling a good gives no joint title (#28, S14).
+
 ## 7. Assessment
 
 **What is shown.**
