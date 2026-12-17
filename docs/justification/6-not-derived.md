@@ -56,8 +56,8 @@ Two variants of the dialogue itself:
   counterpart: F4 gives a good one holder at a time, and pooling a good gives no joint title (#28, S14).
   A good two robots with separate bodies hold at once passes as joint use, and no rule passes for
   exclusive control of it (#59); a body shared by two arguers is narrowed, not settled (015, #60): under the criterion that decides copies, twins who
-  argue while the other uses the shared part take the use reading, and the verdicts hold under partial control read as fractional shares (`AE.Shares`); a twin who doesn't argue meanwhile, and
-  dependence and control apart from use, are still open.
+  argue while the other uses the shared part take the use reading, and the verdicts hold under partial control read as fractional shares (`AE.Shares`), and for a twin who never argues
+  while sharing but could (`AE.SharesTime`); dependence and control apart from use are still open.
 
 **Positive duties and causation.** The model's rules say who may use what, so a positive duty enters it in
 one of four forms, and each has a verdict. Each verdict has one of three statuses, kept apart throughout:

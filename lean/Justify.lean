@@ -925,6 +925,69 @@ theorem twins_shares (whole : Nat) (h : 2 ≤ whole) :
 
 end AE.Shares
 
+/-! ### Shares over time: the twin who doesn't argue (open question 015)
+
+Shares may change from round to round. A twin's dialogue is *in force* at a round if it is held then or
+could be begun then: R1's counterfactual dialogue, which protects a body whether or not its robot argues
+(`self_ownership`). Under the use reading each twin needs a positive share wherever its dialogue is in
+force. Then:
+* a schedule meeting both always exists when the whole has two shares (`schedule_exists`), whatever the
+  twins do;
+* stopping the part at a round refutes it for a twin whose dialogue is in force then
+  (`stop_violates_in_force`), whether or not that twin ever argues: what protects it is that it could;
+* while the other's dialogue is in force, neither twin holds the whole share, so neither alone may alter
+  the part (`not_alone_while_in_force`);
+* once the other can never argue again (it lost the ability for good, AR2), a schedule gives the survivor the
+  whole share from then on, so it may alter the part alone, for instance to separate (`alone_after_end`);
+* the criterion that picks the use reading needs no actual argument: if the other uses the part at every
+  round, a dialogue that could be begun at some round would be held while the part is shared, so exclusive
+  use is no presupposition of it (`could_argue_rules_out_exclusive`).
+
+So the case 015 left open, a twin that never argues while sharing, gets the same verdicts as a twin that
+does, as long as it could argue: the counterfactual clause does the work the actual dialogue did. A twin that
+never could argue is a never-arguer, unprotected as in #11. -/
+
+namespace AE.SharesTime
+
+/-- Each twin's share at each round. -/
+structure Schedule where
+  a : Nat → Nat
+  b : Nat → Nat
+
+def Valid (whole : Nat) (s : Schedule) : Prop := ∀ t, s.a t + s.b t ≤ whole
+
+/-- The use reading over time: a positive share wherever the twin's dialogue is in force. -/
+def Meets (inA inB : Nat → Prop) (s : Schedule) : Prop := ∀ t, (inA t → 0 < s.a t) ∧ (inB t → 0 < s.b t)
+
+theorem schedule_exists (whole : Nat) (h : 2 ≤ whole) (inA inB : Nat → Prop) :
+    ∃ s, Valid whole s ∧ Meets inA inB s :=
+  ⟨⟨fun _ => 1, fun _ => 1⟩, fun _ => h, fun _ => ⟨fun _ => Nat.one_pos, fun _ => Nat.one_pos⟩⟩
+
+theorem stop_violates_in_force (inA inB : Nat → Prop) (s : Schedule) (t : Nat) (stop : s.b t = 0)
+    (inForce : inB t) : ¬ Meets inA inB s := by
+  intro m; have := (m t).2 inForce; omega
+
+theorem not_alone_while_in_force (whole : Nat) (inA inB : Nat → Prop) (s : Schedule) (v : Valid whole s)
+    (m : Meets inA inB s) (t : Nat) (hb : inB t) : s.a t ≠ whole := by
+  have := v t; have := (m t).2 hb; omega
+
+theorem alone_after_end (whole k : Nat) (h : 2 ≤ whole) (inA inB : Nat → Prop)
+    (ended : ∀ t, k ≤ t → ¬ inB t) :
+    ∃ s, Valid whole s ∧ Meets inA inB s ∧ ∀ t, k ≤ t → s.a t = whole := by
+  refine ⟨⟨fun t => if k ≤ t then whole else 1, fun t => if k ≤ t then 0 else 1⟩, ?_, ?_, ?_⟩
+  · intro t; by_cases hk : k ≤ t <;> simp [hk] <;> omega
+  · intro t
+    by_cases hk : k ≤ t
+    · exact ⟨fun _ => by simp [hk]; omega, fun hb => absurd hb (ended t hk)⟩
+    · exact ⟨fun _ => by simp [hk], fun _ => by simp [hk]⟩
+  · intro t hk; simp [hk]
+
+theorem could_argue_rules_out_exclusive (couldB sharedAt : Nat → Prop) (always : ∀ t, sharedAt t)
+    (t : Nat) (h : couldB t) : ¬ Presupposes couldB (fun t => ¬ sharedAt t) :=
+  joint_arguing_rules_out_exclusive couldB (fun t => ¬ sharedAt t) t h (fun n => n (always t))
+
+end AE.SharesTime
+
 /-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
 norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
 of `v`'s life contradicts `v`'s counted dialogue there. The proposer's standpoint doesn't enter: `v`'s

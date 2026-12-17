@@ -460,7 +460,9 @@ refuted, and the criterion that decides copies picks this reading: twins who arg
 show that exclusive use is no condition of their arguing (ledger #60). Partial control, read as
 separation logic's fractional shares (using the heart needs a positive share, stopping or altering it the
 whole), gives the same verdicts: neither twin alone may stop it, both together may alter it as a joint act,
-and an ordinary body is the case of the whole share (`AE.Shares`). A good two robots with separate bodies hold at once gives the same split (#59).
+and an ordinary body is the case of the whole share (`AE.Shares`). The same holds for a twin who never
+argues while sharing but could: its counterfactual dialogue needs a positive share at every round, and only
+once it can never argue again may the other alter the heart alone (`AE.SharesTime`). A good two robots with separate bodies hold at once gives the same split (#59).
 
 ## 9. What is not shown
 
