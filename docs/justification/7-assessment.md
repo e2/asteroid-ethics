@@ -46,8 +46,9 @@
    exemption, nothing passes; with a wider one, it isn't unique (`window`). Prevention is not tested
    against its rivals by any self-application test: it remains a reading.
 5. **The last link is a check.** The executable Lean model is proved equal to the closed form at every
-   length; that the Rust code computes the same as it is checked, not proved. The coupling of body and good
-   in Rust isn't in Lean.
+   length; that the Rust code computes the same as it is checked, not proved. The Rust reports couple body
+   and good, which Lean doesn't; a split mode with Lean's structure is what is compared, and a test checks
+   the coupling changes no verdict (§4).
 6. **"A gift lets go" is a premise.** Transfers by delivery follow from it; for sales on credit either
    reading is consistent.
 7. **Identity is the body.** Persistence through resets rests on it; a memory view of identity escapes.

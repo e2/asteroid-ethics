@@ -1686,8 +1686,8 @@ every counted dialogue covering it allows.
 
 Each rival fails with a witness checked by `decide` below. `passes` above proves that answerability passes
 on every history, and the theorems at the end verify every history of up to 4 rounds (two robots) and 3
-(three robots) in the kernel. Rust couples a dialogue's body and good (a dialogue that loses on the good loses its body too); this model keeps them apart, so its
-witnesses are the simplest ones, not always those Rust prints.
+(three robots) in the kernel. Rust's reports couple a dialogue's body and good (a dialogue that loses on the good loses its body too); this model keeps them apart,
+as Rust's split mode does, which `ae justify exec-table` runs and whose witnesses are these (`ae justify witnesses`).
 -/
 
 namespace AE.Exec

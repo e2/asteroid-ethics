@@ -198,6 +198,15 @@ fn rust_and_lean_agree_on_the_test() {
     assert_eq!(rust, lean, "ae justify exec-table differs from lean/exec_table.txt");
 }
 
+/// Coupling a dialogue's body and good, as the reports do, changes nothing that matters: the test's verdicts
+/// agree with the split model (Lean's structure) for every standard, and under answerability the surviving
+/// norms are the same at every proposal point. `exec-table`, compared with Lean above, runs the split model.
+#[test]
+fn coupling_changes_nothing() {
+    let cells = ae::justify::coupling_check().unwrap_or_else(|e| panic!("{e}"));
+    assert!(cells > 40, "{cells}");
+}
+
 /// premises.md's table of the exemption's duration lists exactly the results whose premises name R7, R7′,
 /// R7″ or R7‴.
 #[test]

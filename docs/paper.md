@@ -113,9 +113,10 @@ from until it lets them go.
 
 **Evidence.** The model is enumerated in Rust (`ae justify`); its central theorems, and the failure of
 every rival, are proved in Lean (`lean/Justify.lean`), including that the executable model equals a closed
-form at every length and for any number of robots (`execN_counts_iff`). The Rust enumeration couples a dialogue's body and good (losing
-the good loses the body in the report) while Lean keeps the tracks apart; the witnesses can differ, and the
-pass or fail of every cell agrees (justification.md §4).
+form at every length and for any number of robots (`execN_counts_iff`). The Rust reports couple a dialogue's body and good (losing the good loses the body), as a
+dialogue is one act; Lean keeps them apart. Rust's split mode has Lean's structure, gives Lean's witnesses,
+and is the one compared with Lean; a test checks the coupled model gives the same verdicts and, under
+answerability, the same surviving norms (justification.md §4).
 
 ## 3. Core results
 

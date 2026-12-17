@@ -687,9 +687,13 @@ the good; an extension in which A takes it back can restore A's dialogue, so not
 Over every history of 1–4 rounds (two robots) and 1–3 (three robots), kernel-checked theorems prove that
 answerability passes, that every rival fails from 2 rounds on, and that the executable model counts exactly
 the dialogues `counts_iff` says (`exec_answerability_passes`, `exec_rivals`, `exec_closed_form`). Rust
-gives the same pass or fail in every cell. Rust couples a dialogue's body and good (losing on
-the good loses the body too); the Lean model keeps them apart, so its witnesses are the simplest, not
-always the ones Rust prints.
+gives the same pass or fail in every cell. The Rust reports couple a dialogue's body and good (losing on
+the good loses the body too); the Lean model keeps them apart. Rust's split mode (`Opts::split`) keeps them
+apart as Lean does: it is what `exec-table` runs, and its witnesses are Lean's (`ae justify witnesses`:
+`later`, `neither` and `authority` fail at the good, as in the table above, where coupled they fail at
+the body). The test `coupling_changes_nothing` checks that coupling changes no verdict of the test, for any
+standard at 1–4 rounds, with or without defence, and under answerability no surviving norm at any proposal
+point (1–3 rounds, with a copyable good too). So the coupling is a choice of report, not of result.
 
 **Defence and survival** (`ae justify reflexive`, the failing column). The engine runs a community whose only law is the
 derived core (2 functional units, 1 aggressor, h=3). Where the standard permits defence, every unit with

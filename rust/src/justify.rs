@@ -156,11 +156,15 @@ pub struct Opts {
     /// Duress: a far good, but a robot answers freely only while the other doesn't hold it hostage (a
     /// fiduciary must answer for its owner's property, so it can't bargain with the robot that holds it).
     duress: bool,
+    /// A dialogue's body and good count separately, as in Lean's `AE.Exec`: one that conflicts on the good
+    /// still protects its robot's body. Off, a dialogue counts on both or neither (the reports' model);
+    /// `coupling_changes_nothing` checks the two agree on every verdict that matters.
+    pub split: bool,
 }
 
 impl Default for Opts {
     fn default() -> Self {
-        Opts { rounds: 3, standard: Standard::Answerability, defence: false, reliance: true, copyable: false, gifts: false, credit: false, retain: false, resets: false, lapse: false, from: -1, guard_good: true, room: false, sustenance: false, duress: false, threats: false, owners: false, authority: false, disputes: false, promises: false, binding: false, keep_means: false, pool: false, joint: false, work: false, labour: false, fraud: false, informed: false, impose: false, accept: false, forced: false }
+        Opts { rounds: 3, standard: Standard::Answerability, defence: false, reliance: true, copyable: false, gifts: false, credit: false, retain: false, resets: false, lapse: false, from: -1, guard_good: true, room: false, sustenance: false, duress: false, threats: false, owners: false, authority: false, disputes: false, promises: false, binding: false, keep_means: false, pool: false, joint: false, work: false, labour: false, fraud: false, informed: false, impose: false, accept: false, forced: false, split: false }
     }
 }
 
@@ -583,15 +587,20 @@ fn build(o: &Opts) -> Problem {
                     continue;
                 }
                 let stands = o.reliance && s >= 0 && prefix[s as usize].holds(x);
-                let mut vars = vec![];
+                let (mut vars, mut goods) = (vec![], vec![]);
                 for &qi in &below {
                     vars.push(var(qi, x as usize));
                     if stands && holds_good(&sp.points[qi], s, x, title) {
-                        vars.push(var(qi, GOOD));
+                        goods.push(var(qi, GOOD));
                     }
                 }
                 let mask = if st.exclusive() { 1 << x } else { 1 << x | 1 << FREE };
                 let good_mask = if o.copyable { mask | 1 << FREE } else { mask };
+                if o.split && !goods.is_empty() {
+                    ds.push(Dialogue { start: s, robot: x, prefix: prefix.to_vec(), stands, mask, good_mask, vars: goods });
+                } else {
+                    vars.extend(goods);
+                }
                 ds.push(Dialogue { start: s, robot: x, prefix: prefix.to_vec(), stands, mask, good_mask, vars });
             }
         }
@@ -1611,6 +1620,41 @@ pub fn reflexive(o: &Opts) -> String {
     out
 }
 
+/// Whether coupling a dialogue's body and good changes anything: for every standard, 1 to 4 rounds, with
+/// and without defence, the self-application test gives the same verdict coupled and split; and under
+/// answerability, at 1 to 3 rounds, every proposal point leaves the same surviving norms coupled or split
+/// (with a copyable good too). The error names the first difference.
+pub fn coupling_check() -> Result<usize, String> {
+    let mut cells = 0;
+    for s in STANDARDS {
+        for n in 1..=4 {
+            for defence in [false, true] {
+                if defence && s != Standard::Answerability {
+                    continue;
+                }
+                let o = Opts { standard: s, defence, rounds: n, ..Opts::default() };
+                let (c, p) = (reflect(&o).is_ok(), reflect(&Opts { split: true, ..o }).is_ok());
+                if c != p {
+                    return Err(format!("{} at {n} rounds{}: coupled {c}, split {p}", s.name(), if defence { " with defence" } else { "" }));
+                }
+                cells += 1;
+                if s == Standard::Answerability && n <= 3 {
+                    for copyable in [false, true] {
+                        for from in -1..n as isize {
+                            let o = Opts { copyable, from, ..o };
+                            if build(&o).allowed != build(&Opts { split: true, ..o }).allowed {
+                                return Err(format!("answerability at {n} rounds from {from}: the surviving norms differ"));
+                            }
+                            cells += 1;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    Ok(cells)
+}
+
 /// `ae justify exec-table`: whether each standard passes the self-application test (two robots, reliance,
 /// no defence) at 1 to 4 rounds, in the form `lean/exec_table.sh` prints from Lean's executable model
 /// (`AE.Exec.passesAll`), so that the two can be compared line by line (`lean/exec_table.txt`, test
@@ -1619,7 +1663,7 @@ pub fn exec_table() -> String {
     let mut out = String::new();
     for s in STANDARDS {
         for n in 1..=4 {
-            let p = Opts { standard: s, defence: false, rounds: n, ..Opts::default() };
+            let p = Opts { standard: s, defence: false, rounds: n, split: true, ..Opts::default() };
             writeln!(out, "{} {n} {}", s.name(), if reflect(&p).is_ok() { "passes" } else { "fails" }).unwrap();
         }
     }
@@ -1765,7 +1809,12 @@ pub fn run(args: &[String]) -> String {
         Some("characterise") => crate::characterise::report(o.rounds),
         Some("openness") => crate::openness::report(o.rounds),
         Some("exec-table") => exec_table(),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|exec-table|premises] [options], not {x}"),
+        Some("witnesses") => STANDARDS.iter().map(|&s| {
+            let o = Opts { standard: s, rounds: 2, ..Opts::default() };
+            let w = |o: &Opts| reflect(o).err().unwrap_or_else(|| "passes".into());
+            format!("{}\n  coupled: {}\n  split:   {}\n", s.name(), w(&o), w(&Opts { split: true, ..o }))
+        }).collect(),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|exec-table|witnesses|premises] [options], not {x}"),
     }
 }
 
