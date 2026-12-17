@@ -477,6 +477,16 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
 - **Readings.** Enforceability, the exemption, prevention, duress, the letting-go readings, fresh start and
   openness are readings of the presupposition, stated as premises (premises.md); the model shows what
   follows from each, not which is the concept of arguing.
+- **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9):
+  the model's (a rule forbids some proposer's means), the logical one (it can't be justified together with
+  publicity), advocacy, the actual speaker's ("self") and all proposers' at once ("every"). The model's
+  coincides with the logical one when a proposal uses exactly its proposer's means (`some_iff_logical`), and
+  advocacy is weaker, so every result holds under all three. Under "self" a refutation holds when the robot
+  its witness names is the one arguing, which keeps every result in a debate where the one wronged can speak,
+  and loses the results against privilege when only the privileged speak (`privileged_split`). Under
+  "every" only rules forbidding all proposers' means are refuted, such as slavery for all
+  (`forbid_all_refuted_every_way`). A critic who reads the contradiction as the speaker's alone should say
+  which results that reading drops; premises.md lists them result by result.
 - **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as
   formalised (§3.6–3.7, ledger #32–33). What they rest on isn't: the self-application test, fresh start and
   openness. The test is one of a family, indexed by whose means a proposal must leave permitted; its

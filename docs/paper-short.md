@@ -235,7 +235,10 @@ Whether dialogues as modelled are argumentation is a matter of fit, which the mo
 show only that results don't depend on the details a critic targets. The readings it uses (enforceability,
 the exemption, openness, fresh start) are premises, and the model shows what follows from each, not which
 is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
-use can't be stated, nor can a duty to act except through its enforcement. The core assumes one holder at
+use can't be stated in the core; a richer layer states it, and directed duties, refuted only where
+performing them crowds out arguing. The model's refutation is a logical inconsistency with publicity
+(`some_iff_logical`); read as the actual speaker's only, it keeps slavery for all refuted and loses the
+results against privilege when only the privileged speak (`privileged_split`). The core assumes one holder at
 a time; a good two robots hold at once passes only as joint use (#59), and for a body part two arguers
 share the criterion that decides copies picks the use reading, under which stopping it is refuted (#60).
 Possession is fixed by three principles of control (`title_unique`), and the first, that title to an
