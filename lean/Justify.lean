@@ -17,6 +17,8 @@ Proved here, with no premise beyond these definitions:
   and each is needed (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`). With `characterise`, any
   standard that passes the test and starts afresh gives the verdict of that rule (`characterise_title`,
   and for several goods `characteriseS_title`);
+* `labelled_agrees`: over labelled events (take-up, release, delivery, seizure), title is `r` of the holder
+  sequence that writes a delivery as a release and a take-up, so the encoding loses nothing;
 * `title_moves_only_by_release`: whatever others do, title moves only by its holder's release (for
   several goods, `title_moves_only_by_releaseS`);
 * `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
@@ -477,6 +479,109 @@ theorem gift (x y : R) (h : Hist R) (hr : r h = some x) (hh : holder h = some x)
       else if holder (none :: h) = r (none :: h) ∧ some y = none then some y
       else r (none :: h)) from rfl, h1]
   simp
+
+/-! ### Labelled transitions
+
+A history of holders can't tell a gift from a taking: a change from one holder to another is read as a
+taking, and a gift is written as a release then a take-up (`gift`). Here each round is a labelled event
+instead: keeping, taking up an unheld good, releasing it, delivering it to another, or seizing it by force.
+`rE` is title over labelled events, and `labelled_agrees` proves it is `r` on the holder sequence that
+writes each delivery as a release and a take-up: the core's encoding loses nothing. In labelled terms, a
+delivery passes title only from the entitled holder (`deliver_passes`), and a seizure never passes it
+(`seize_passes_nothing`). -/
+
+inductive Ev (R : Type) where
+  | keep
+  | takeUp (x : R)
+  | release
+  | deliver (y : R)
+  | seize (y : R)
+
+/-- Who holds the good after a list of events, newest first. -/
+def holdE : List (Ev R) → Holder R
+  | [] => none
+  | .keep :: es => holdE es
+  | .takeUp x :: _ => some x
+  | .release :: _ => none
+  | .deliver y :: _ => some y
+  | .seize y :: _ => some y
+
+/-- Title over labelled events: an unclaimed good goes to whoever takes it up; the entitled holder's
+release ends title and its delivery passes it; a seizure, or a release or delivery by anyone else, changes
+nothing. -/
+def rE : List (Ev R) → Holder R
+  | [] => none
+  | .keep :: es => rE es
+  | .takeUp x :: es => if rE es = none then some x else rE es
+  | .release :: es => if holdE es = rE es then none else rE es
+  | .deliver y :: es => if holdE es = rE es then some y else rE es
+  | .seize _ :: es => rE es
+
+/-- The events possible in turn: take up only what nobody holds; release, deliver or seize only what someone
+holds, and deliver or seize only to another. -/
+def ValidE : List (Ev R) → Prop
+  | [] => True
+  | .keep :: es => ValidE es
+  | .takeUp _ :: es => ValidE es ∧ holdE es = none
+  | .release :: es => ValidE es ∧ holdE es ≠ none
+  | .deliver y :: es => ValidE es ∧ holdE es ≠ none ∧ holdE es ≠ some y
+  | .seize y :: es => ValidE es ∧ holdE es ≠ none ∧ holdE es ≠ some y
+
+/-- The holder sequence of labelled events, a delivery written as a release and a take-up. -/
+def encode : List (Ev R) → Hist R
+  | [] => []
+  | .keep :: es => holdE es :: encode es
+  | .takeUp x :: es => some x :: encode es
+  | .release :: es => none :: encode es
+  | .deliver y :: es => some y :: none :: encode es
+  | .seize y :: es => some y :: encode es
+
+theorem encode_holder : ∀ es : List (Ev R), holder (encode es) = holdE es
+  | [] => rfl
+  | .keep :: _ => rfl
+  | .takeUp _ :: _ => rfl
+  | .release :: _ => rfl
+  | .deliver _ :: _ => rfl
+  | .seize _ :: _ => rfl
+
+/-- **The encoding loses nothing.** On every possible sequence of labelled events, `r` of the encoded holder
+sequence is labelled title, and a good nobody is entitled to is held by nobody. -/
+theorem labelled_agrees : ∀ es : List (Ev R), ValidE es → r (encode es) = rE es ∧ (rE es = none → holdE es = none)
+  | [], _ => ⟨rfl, fun _ => rfl⟩
+  | .keep :: es, v => by
+    obtain ⟨ih, inv⟩ := labelled_agrees es v
+    have hh := encode_holder es
+    refine ⟨?_, inv⟩
+    simp only [encode, rE, r, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all
+  | .takeUp x :: es, ⟨v, hv⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees es v
+    have hh := encode_holder es
+    simp only [encode, rE, holdE, r, ih, hh]
+    cases ht : rE es <;> simp_all
+  | .release :: es, ⟨v, hv⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees es v
+    have hh := encode_holder es
+    simp only [encode, rE, holdE, r, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all
+  | .deliver y :: es, ⟨v, hv, hy⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees es v
+    have hh := encode_holder es
+    have hc : ∀ (g : Holder R) (h : Hist R), holder (g :: h) = g := fun _ _ => rfl
+    simp only [encode, rE, holdE, r, hc, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all <;> split <;> simp
+  | .seize y :: es, ⟨v, hv, hy⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees es v
+    have hh := encode_holder es
+    simp only [encode, rE, holdE, r, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all
+
+/-- A delivery passes title exactly when the entitled holder makes it. -/
+theorem deliver_passes (y : R) (es : List (Ev R)) :
+    rE (.deliver y :: es) = (if holdE es = rE es then some y else rE es) := rfl
+
+/-- A seizure never passes title. -/
+theorem seize_passes_nothing (y : R) (es : List (Ev R)) : rE (.seize y :: es) = rE es := rfl
 
 /-! ## The self-application test
 
