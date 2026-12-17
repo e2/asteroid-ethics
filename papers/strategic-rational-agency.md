@@ -419,7 +419,9 @@ answered. Two
   rule giving either exclusive control passes the test, whatever settles the tie, and joint use passes
   (AE-M #59). For a heart that is part of both bodies the model gives a split verdict (AE-M #60). If each
   twin presupposes the heart is its alone, no rule passes and any tie rule is a convention. If each
-  presupposes only that it may use it, the twin who would stop it is refuted.
+  presupposes only that it may use it, the twin who would stop it is refuted. The model's own criterion,
+  the one that decides copies, picks the second: twins who argue while sharing the heart show that their
+  arguing never needed it exclusively (AE-M `joint_arguing_rules_out_exclusive`).
 * **Fault.** Honest mistakes are repaid and never surcharged. A burden imposed on another must be accepted,
   if an act that leaves another unable to argue uses its body. Whether a holder answers for a hazard it
   didn't contain is a convention (AE-M #40).

@@ -456,7 +456,8 @@ Wollen's (2022) conjoined twins, who share one heart from the same moment, are o
 break its assumption that each robot argues with its own body (F1). Relaxed for one shared part, the test
 agrees with Wollen if each twin presupposes exclusive use: no verdict meets both, and a priority is a
 further premise. If each presupposes only use, joint use passes and the twin who would stop the heart is
-refuted (ledger #60). A good two robots with separate bodies hold at once gives the same split (#59).
+refuted, and the criterion that decides copies picks this reading: twins who argue while sharing the heart
+show that exclusive use is no condition of their arguing (ledger #60). A good two robots with separate bodies hold at once gives the same split (#59).
 
 ## 9. What is not shown
 

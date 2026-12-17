@@ -746,7 +746,8 @@ for one robot, which meets that robot's demand alone (`shared_priority`), is a p
 use (it may use the part), joint use meets both (`shared_use_joint`), and then an act that ends the other's
 use contradicts that robot's dialogue while keeping the part working contradicts none
 (`shared_stop_refuted`, `shared_keep_passes`). The formal content is small; the classification is the
-result. -/
+result. The model's own notion of presupposition picks the reading: a twin that argues while the other uses
+the part shows exclusive use is no condition of its dialogue (`joint_arguing_rules_out_exclusive`). -/
 
 /-- The exclusive reading: the cover of the part is `x` alone. -/
 def SharedExclusive (cover : R → Prop) (x : R) : Prop := ∀ y, cover y ↔ y = x
@@ -774,6 +775,18 @@ def sharedRefuted : SharedAct → Prop
 theorem shared_stop_refuted : sharedRefuted .stop := trivial
 
 theorem shared_keep_passes : ¬ sharedRefuted .keep := id
+
+/-- A presupposition of a dialogue is a condition that holds wherever the dialogue is held: what it uses, as
+for copies (#7), where another's copy doesn't keep a robot from arguing. -/
+def Presupposes {T : Type} (held : T → Prop) (c : T → Prop) : Prop := ∀ t, held t → c t
+
+/-- **Which reading a shared body takes.** If a twin's dialogue is held at a point where the other twin also
+uses the shared part, exclusive use is not a presupposition of it: the dialogue went on without it. So,
+under the criterion that decides copies, the use reading holds for twins who argue at all, and with it
+`shared_stop_refuted`. -/
+theorem joint_arguing_rules_out_exclusive {T : Type} (held exclusive : T → Prop) (t : T) (h : held t)
+    (shared : ¬ exclusive t) : ¬ Presupposes held exclusive :=
+  fun p => shared (p t h)
 
 /-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
 norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
