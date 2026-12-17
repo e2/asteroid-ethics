@@ -1,0 +1,64 @@
+# What supports each headline claim
+
+For each claim made in the README and the paper's abstract: the Lean theorems that prove it, the Rust
+checks and their bounds, what is assumed about how the two match, and the premises beyond the common base.
+Result numbers (#n) and premise ids are those of premises.md, which has the full ledger. This file is a
+map for reviewers; where it and the ledger differ, the ledger is right and this file is stale.
+
+**Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
+otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
+justification model, every rule of the model's form, D3) within the stated bounds. *Sampled*: estimates
+from weighted stories, with standard errors (kernel.md §9.17); they can find a failure, not rule one out.
+*Engine study*: a share of an exhaustive engine search, corroboration only.
+
+**The common base** of the justification results: R1–R3 (answerability, exclusivity, refutation as
+performative contradiction), F1 (a robot argues with its own body) and F2 (role symmetry). R1's
+counterfactual dialogue (one prevented by force counts) is part of the definitions for bodies. Each row
+names only what it adds. Every justification result also assumes the bridge (a justified rule is one that
+passes the test), which premises.md states as the one normative premise and divides into what each
+result needs of it.
+
+## The justification model
+
+| claim | Lean | exhaustive (Rust) | how Lean and Rust are matched | premises beyond the base |
+|---|---|---|---|---|
+| each robot owns its body (#1) | `self_ownership`, `passes` | `ae justify`, 2 robots 1–4 rounds | Lean's model is the reference; `ae justify closed` checks the Rust enumeration against Lean's definitions (2 robots, one good, 1–4 rounds) | none |
+| the six rival standards fail their own test (#2) | `rivals_every_length`, `*_fails_every` (in `AE.Exec`) | 2 robots 1–4 rounds, 3 robots 1–3 | `AE.Exec` transcribes the standards of `rust/src/justify.rs` by hand; the transcription isn't extracted or proved equal to the Rust | none; the claim is about the six rivals named, not every standard |
+| for a good, every standard that passes the test and starts afresh gives answerability's verdict (#32) | `characterise`, `answerability_unique` | not needed | none | the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. One good only (open question 013) |
+| a dialogue stays in force until its robot lets go (#33) | `openness`, `r4_unique` | `ae justify openness`: 256 lapse rules with pauses | `ae justify openness` encodes the lapse rules independently | openness (R13), R5, R12 |
+| goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5; taking up and letting go are modelled (D2) |
+| goods arguing doesn't need (#4) | `duress_forces_reliance` (with R10); `r_relabel_goods` (R11 reduced to a definition) | `ae justify reliance` | as above | R10 or R11, or for fiduciary robots F8 |
+| discrimination, sovereign and caste rules fail (#23) | `r_rename`, `impartial`, `discrimination_refuted`, `sovereign_refuted` | caste and privilege witnesses in `ae justify` | none | none |
+| gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
+| forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
+| good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |
+| proportionate defence, unique while the aggressor acts; more force on a body refuted however long the exemption lasts (#5) | `window`, `windowN`, `proportionate_only(N)`, `forfeiture_fails` | `ae justify force`, 3 rounds | `ae justify force` and `AE.Force` encode the waiver separately | R4, enforceability (R6), the exemption while it acts (R7) |
+| force after the act (Kinsella's estoppel) holds only under the lasting exemption (#24) | `now_unique`, `estoppel_fails_now`, `lasting_not_unique`, `excess_fails_lasting` | `ae justify force`, 3 rounds | as above | R6; R7 or R7′, which the test doesn't choose between |
+| a surcharge in goods refuted under R7 and R7″ (#17, #35) | — | `ae justify restitution`, `compensation` | — | R7 or R7″, C4 for seizure |
+| robots that will argue get custody; those that never will are unprotected (#11) | `commissioning`, `prevention_selects_custody`, `prevention_thresholds` | `ae justify drones` | as for #1 | R8, R9, F7 |
+| disagreements between readings: own readings feud, common ground doesn't, R15 puts the dispute on the aggressor (#51, #53) | `AE.Mixed`: `common_never_grows`, `own_feud`, `owed_dilemma`, `common_leaves_owed`, `risk_run` | `ae variation mixed`, `ae variation resolutions`, 2–3 robots, h=4 | the mixed model is a separate small model; it has no degrees or goods | W3, R15 (premised; selected among three resolutions by a weaker premise), that each reading leaves the parties' prior choice to them |
+
+## The kernel engine
+
+| claim | Lean | exhaustive (Rust) | how Lean and Rust are matched | premises beyond the engine's world (W1–W10) |
+|---|---|---|---|---|
+| force only on proof, proportionate, claims with holders (E1–E3, #21) | `e1`, `e2`, `e2_window`, `e3`, `engine_force_permitted`, for an abstract enforcement step | `cargo test --test justice`: every step reachable within 3 rounds, in each listed world | that each Rust step is such an abstract step is tested, not proved | #5, D5. Dismantling a killer after the round that follows the kill rests on the lasting exemption (R7′) |
+| restitution and no more; honest mistakes repaid, never surcharged (E4, E5) | none | as above | — | D5, W8 |
+| in-character play never fails | none (open question 014) | the small worlds of kernel.md §9 (2F 1D at h=3, 3F 1D at h=2, and their variants); single deviations in 2F 1D, h=3 (§9.16) | — | the four engine rules (A8, K2, K7, J3); the ablation (kernel.md §9.18) shows each is needed |
+| robots that accept proposals without evaluating them fail ("obey orders" is the wrong first law) | none | ablation without K2: 80–92% of scenarios fail in four small worlds | — | W1–W10 |
+| survival doesn't select rules (#22) | none | engine study (kernel.md §9.9, §9.12) | — | D5 |
+| larger worlds (4F 1D h=4, 5F and 6F 2D h=3) | none | none | — | sampled: no failing story in the default worlds; shares are rough figures, with effective samples of 10–122 stories (kernel.md §9.17) |
+
+## What is assumed rather than checked
+
+- **The hand transcriptions.** `AE.Exec` restates the standards and the counting algorithm of
+  `rust/src/justify.rs` in Lean by hand. `exec_counts_iff` proves the transcribed algorithm right; that
+  the transcription matches the Rust is checked by `ae justify closed` (two robots, one good, 1–4 rounds),
+  not proved.
+- **The engine's steps.** E1–E3 are proved of an abstract step; the Rust engine's steps are tested to be
+  such steps within three rounds, in the listed worlds.
+- **The sampler.** The weighted estimator's count is unbiased given uniform draws (`Rng::below` uses
+  rejection, so draws are uniform given a uniform generator; the generator is xorshift64*). Its shares are
+  consistent, not unbiased.
+- **Every exhaustive count** is of the Rust code at the commit it is run at; the golden files pin the
+  outputs, and `cargo test --release` (with `AE_GOLDEN_ALL=1` for the slow ones) checks them.

@@ -198,6 +198,7 @@ tool is `ae`.
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`) |
 | [`docs/kernel.md`](docs/kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
+| [`docs/assurance.md`](docs/assurance.md) | what supports each headline claim: Lean theorems, exhaustive checks and bounds, assumptions, premises |
 | [`docs/strategy.md`](docs/strategy.md) | the method, and where each kind of objection stands |
 | [`lean/Justify.lean`](lean/Justify.lean) | the proofs (Lean 4, no libraries) |
 | [`rust/`](rust/README.md) | the exhaustive checks, the sampler and the engine |
