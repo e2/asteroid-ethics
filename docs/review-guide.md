@@ -88,7 +88,10 @@ use it are about some other theory:
    mean (EA5, V2), or something stronger?
 2. **R3, refutation.** A norm is refuted if it forbids what a counted dialogue uses. Is this a fair
    rendering of a performative contradiction, given that it is the victim's dialogue, not the speaker's,
-   that refutes (justification.md §10, MC4)?
+   that refutes (justification.md §10, MC4)? Five readings are now compared (justification.md §9, section
+   Refutation; premises.md, "Which readings of refutation each result survives"): the model's coincides
+   with the logical one (`some_iff_logical`), and the results against privilege need refutation over every
+   possible proposer (`privileged_split`).
 3. **The bridge.** A justified rule passes the test. The model states it as a premise (justification.md
    §9), and every metaethical objection lands on it. Is it stated at the right strength?
 4. **The facts F1–F8**, especially F1 (a robot argues with its own body) and F3 (arguing uses the goods it
@@ -114,7 +117,23 @@ an outside view:
 4. **Shared bodies** (#60, open question 015). For an organ part of two arguers' bodies, the exclusive
    reading lets no rule pass and the use reading refutes the twin who would stop it; the model picks the
    use reading by the criterion that decides copies (`joint_arguing_rules_out_exclusive`). Is that
-   criterion, "a presupposition is what the dialogue in fact needed", right for bodies?
+   criterion, "a presupposition is what the dialogue in fact needed", right for bodies? Partial control
+   (fractional shares, `AE.Shares`) and a twin who never argues but could (`AE.SharesTime`) give the same
+   verdicts; is the counterfactual dialogue doing honest work there?
+
+**Three newer questions**, on results added after the review of 2026-12-17:
+1. **Readings of refutation** (`AE.Form`, section Refutation). Are the five readings (some, every, self,
+   advocacy, logical) the ones the literature uses, and is "self" (only the actual speaker's dialogue
+   counts) the reading critics such as Murphy and Callahan have in mind? Under it the results against
+   privilege hold only when the unprivileged robot speaks.
+2. **Ought implies may** (`AE.Form`, section Directed). A rule that imposes a duty is read as permitting
+   its performance, and a duty is refuted only where performing it excludes a use arguing makes
+   (`crowding_out_refuted`). Is that the right deontic link, and is a duty compatible with arguing rightly
+   left open rather than counted as justified?
+3. **Substitutes** (`AE.Reach`, `ae justify reach`). Dependence protects only what every way of going on
+   with a dialogue uses, so a good with substitutes is unprotected on its own. Is "one of several
+   alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
+   good that is cheaper, nearer, or already in hand)?
 
 **Questions most worth an answer.**
 - Is a result anywhere stated more strongly than its premises allow? The paper's abstract and conclusion
