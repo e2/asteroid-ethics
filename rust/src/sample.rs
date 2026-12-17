@@ -436,6 +436,76 @@ pub fn estimate_with_error(p: Params, h: usize, n: u64, seed: u64) -> Estimate {
     }
 }
 
+/// One run of sequential importance resampling: `n` stories of the plain world advance a round at a time, and
+/// after each round but the last they are redrawn in proportion to that round's weight (systematic
+/// resampling), so the sample follows the parts of the tree that branch most instead of leaving them to a few
+/// heavy stories. Returns the count estimate, |starts| times the product over rounds of the mean round weight,
+/// which is unbiased (the standard result for a sequential Monte Carlo normalising constant, given unbiased
+/// resampling); the last round's weights; and whether each final story fails.
+fn resampled_run(ctx: &Ctx, starts: &[State], h: usize, n: usize, rng: &mut Rng) -> (f64, Vec<f64>, Vec<bool>) {
+    let mut z = starts.len() as f64;
+    let mut ss: Vec<State> = (0..n).map(|_| rng.pick(starts)).collect();
+    let mut ws = vec![1.0; n];
+    for rnd in 0..h {
+        if rnd > 0 {
+            // systematic resampling: one uniform offset, n evenly spaced points on the cumulative weights
+            let sum: f64 = ws.iter().sum();
+            let u = (rng.next() >> 11) as f64 / (1u64 << 53) as f64;
+            let (mut next, mut acc, mut i) = (Vec::with_capacity(n), ws[0], 0);
+            for j in 0..n {
+                let t = (u + j as f64) / n as f64 * sum;
+                while acc < t && i + 1 < n {
+                    i += 1;
+                    acc += ws[i];
+                }
+                next.push(ss[i]);
+            }
+            ss = next;
+        }
+        for (s, w) in ss.iter_mut().zip(ws.iter_mut()) {
+            let (s2, wr) = draw_weighted(ctx, s, rnd, rng);
+            (*s, *w) = (s2, wr);
+        }
+        z *= ws.iter().sum::<f64>() / n as f64;
+    }
+    let fails = ss.iter().map(|s| !conclusion(ctx, &settle(ctx, s)).is_success()).collect();
+    (z, ws, fails)
+}
+
+/// The count and failing share by `reps` independent runs of sequential importance resampling, `n` stories in
+/// all (`n / reps` a run). A run's share is its last round's weighted failure share. The count is the mean of
+/// the runs' counts, the share their count-weighted mean, and the standard errors are those of `reps`
+/// independent estimates (the share's by the delta method), which, unlike a single run's, need no model of
+/// how resampling correlates the stories. The effective sample size is the last round's, summed over runs.
+pub fn estimate_resampled(p: Params, h: usize, n: u64, reps: u64, seed: u64) -> Estimate {
+    let ctx = Ctx::new(p);
+    let starts = initial_states(&ctx);
+    let per = (n / reps).max(1) as usize;
+    let (mut runs, mut failed, mut ess) = (Vec::new(), 0, 0.0);
+    for r in 0..reps {
+        let mut rng = Rng::new(seed, (1 << 40) + r);
+        let (z, ws, fails) = resampled_run(&ctx, &starts, h, per, &mut rng);
+        let (sum, sum2): (f64, f64) = (ws.iter().sum(), ws.iter().map(|w| w * w).sum());
+        let fail: f64 = ws.iter().zip(&fails).filter(|(_, &f)| f).map(|(w, _)| w).sum();
+        runs.push((z, if sum > 0.0 { fail / sum } else { 0.0 }));
+        failed += fails.iter().filter(|&&f| f).count() as u64;
+        ess += if sum2 > 0.0 { sum * sum / sum2 } else { 0.0 };
+    }
+    let rf = runs.len() as f64;
+    let total = runs.iter().map(|&(z, _)| z).sum::<f64>() / rf;
+    let share = if total > 0.0 { runs.iter().map(|&(z, s)| z * s).sum::<f64>() / rf / total } else { 0.0 };
+    let var_z = if runs.len() > 1 { runs.iter().map(|&(z, _)| (z - total).powi(2)).sum::<f64>() / (rf - 1.0) } else { 0.0 };
+    let var_r = if runs.len() > 1 { runs.iter().map(|&(z, s)| (z * s - share * z).powi(2)).sum::<f64>() / (rf - 1.0) } else { 0.0 };
+    Estimate {
+        total,
+        total_se: (var_z / rf).sqrt(),
+        share,
+        share_se: if total > 0.0 { (var_r / rf).sqrt() / total } else { 0.0 },
+        failed,
+        ess,
+    }
+}
+
 /// `ae variation sampled`
 pub fn report() -> String {
     let refs = reference();
@@ -469,9 +539,15 @@ pub fn cli(p: Params, rest: &[String]) -> String {
     }
     // --estimate: weighted stories of the plain world; --check: against the exhaustive count
     if rest.iter().any(|a| a == "--estimate") {
-        let e = estimate_with_error(p, h, n, seed);
+        // --resample R: sequential importance resampling, R independent runs sharing the N stories
+        let reps = get("--resample", 0);
+        let (e, how) = if reps > 0 {
+            (estimate_resampled(p, h, n, reps, seed), format!("{n} stories resampled each round, in {reps} runs"))
+        } else {
+            (estimate_with_error(p, h, n, seed), format!("{n} weighted stories"))
+        };
         let mut out = format!(
-            "estimate from {n} weighted stories (seed {seed}, h={h}): {:.4e} ± {:.1e} scenarios, {:.3}% ± {:.3} fail ({} stories failed; effective sample size {:.0})\n",
+            "estimate from {how} (seed {seed}, h={h}): {:.4e} ± {:.1e} scenarios, {:.3}% ± {:.3} fail ({} stories failed; effective sample size {:.0})\n",
             e.total, e.total_se, 100.0 * e.share + 0.0, 100.0 * e.share_se, e.failed, e.ess
         );
         if rest.iter().any(|a| a == "--check") {
@@ -521,6 +597,22 @@ mod tests {
         let e = estimate_with_error(p, 2, 50_000, 9);
         assert!((e.total - all as f64).abs() < 4.0 * e.total_se, "{} ± {} vs {all}", e.total, e.total_se);
         assert!((e.share - bad as f64 / all as f64).abs() < 4.0 * e.share_se, "{} ± {} vs {}", e.share, e.share_se, bad as f64 / all as f64);
+    }
+
+    /// Resampling where plain weighting fails: at h=3 (2F 1D, record private; exhaustively 1,369,430,389,401
+    /// scenarios, 63.200% failing, by `ae sample --record private --h 3 --estimate --check`), 20,000 stories
+    /// in 20 runs put the exact count and share within four standard errors, with an effective sample over
+    /// ten times plain weighting's at the same cost.
+    #[test]
+    fn resampled_stories_estimate_the_exhaustive_counts_at_h3() {
+        let p = Params { record: crate::params::Record::Private, ..Params::default() };
+        let (all, share) = (1_369_430_389_401.0, 0.632);
+        let e = estimate_resampled(p, 3, 20_000, 20, 1);
+        assert!((e.total - all).abs() < 4.0 * e.total_se, "{} ± {} vs {all}", e.total, e.total_se);
+        assert!((e.share - share).abs() < 4.0 * e.share_se + 0.0005, "{} ± {} vs {share}", e.share, e.share_se);
+        let plain = estimate_with_error(p, 3, 20_000, 1);
+        assert!(e.ess > 10.0 * plain.ess, "{} vs {}", e.ess, plain.ess);
+        assert!(e.share_se < plain.share_se, "{} vs {}", e.share_se, plain.share_se);
     }
 
     /// In a world small enough to search, every sampled end lies among the exhaustive ends: the sampler draws

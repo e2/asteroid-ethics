@@ -47,7 +47,7 @@ result needs of it.
 | in-character play never fails | none (open question 014) | the small worlds of kernel.md §9 (2F 1D at h=3, 3F 1D at h=2, and their variants); single deviations in 2F 1D, h=3 (§9.16) | — | the four engine rules (A8, K2, K7, J3); the ablation (kernel.md §9.18) shows each is needed |
 | robots that accept proposals without evaluating them fail ("obey orders" is the wrong first law) | none | ablation without K2: 80–92% of scenarios fail in four small worlds | — | W1–W10 |
 | survival doesn't select rules (#22) | none | engine study (kernel.md §9.9, §9.12) | — | D5 |
-| larger worlds (4F 1D h=4, 5F and 6F 2D h=3) | none | none | — | sampled: no failing story in the default worlds; shares are rough figures, with effective samples of 10–122 stories (kernel.md §9.17) |
+| larger worlds (4F 1D h=4, 5F and 6F 2D h=3) | none | none | — | sampled: no failing story in the default worlds; shares and counts by resampled stories, each count within 2–8% and agreeing over seeds, with effective samples of 870–18,000 (kernel.md §9.17) |
 
 ## What is assumed rather than checked
 
@@ -59,6 +59,7 @@ result needs of it.
   such steps within three rounds, in the listed worlds.
 - **The sampler.** The weighted estimator's count is unbiased given uniform draws (`Rng::below` uses
   rejection, so draws are uniform given a uniform generator; the generator is xorshift64*). Its shares are
-  consistent, not unbiased.
+  consistent, not unbiased. The resampled estimator's count is unbiased too (sequential Monte Carlo), and
+  its standard errors come from independent runs; it is checked against the exhaustive counts at h=2 and 3.
 - **Every exhaustive count** is of the Rust code at the commit it is run at; the golden files pin the
   outputs, and `cargo test --release` (with `AE_GOLDEN_ALL=1` for the slow ones) checks them.

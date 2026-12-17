@@ -1110,23 +1110,34 @@ effective sample of 3,418. At h=3 the weights concentrate: 20,000 stories are wo
 carries about ±3.5 points, and six seeds give 63.2–71.6%, all at or above the exact share (`--check` adds
 the exhaustive count; test `weighted_stories_estimate_the_exhaustive_counts`, which also checks that the
 exact values lie within four standard errors). With weights this heavy-tailed the standard error itself is
-an underestimate, so in worlds too large to search an estimated share is a rough figure, to be read with
-its error and its spread over seeds.
+an underestimate: in the exhaustive 2F 2D world at h=2 (8.0% failing) 20,000 stories give 2.9% ± 1.0.
 
-| world (100,000 stories, seeds 1–3) | scenarios | failing | stories that failed |
-|---|---|---|---|
-| 4F 1D, h=4 | 0.8–1.2·10²⁰ | 0% | none |
-| 4F 1D, h=4, record private | 4.5–4.6·10¹⁸ | 88–94% | about 72% |
-| 4F 1D, h=4, two mistakes, preparations visible | 1.5–6.4·10²³ | 0% | none |
-| 5F 2D, one class, h=3 | 0.3–4.0·10²⁷ | 0% | none |
-| 5F 2D, one class, h=3, record private | 2.8–3.4·10²⁵ | 100% | all |
-| 6F 2D, one class, h=3 | 1.9–2.3·10²⁷ | 0% | none |
+Resampling fixes most of this (`--resample R`, `estimate_resampled`). The stories advance a round at a
+time, and after each round but the last they are redrawn in proportion to that round's weight (systematic
+resampling), so more of the sample follows the parts of the tree that branch most, instead of a few stories
+carrying all the weight. The count is the number of starts times the product of each round's mean weight,
+which is unbiased (the standard result for sequential Monte Carlo); the share is the last round's weighted
+share. The stories are split among R independent runs, and the standard errors are those of the R runs'
+estimates, which need no model of how resampling correlates stories. At h=3 above, 20,000 stories in 20
+runs give 62.7–63.9% over the same six seeds, each ± 0.9–1.3, with effective samples of about 2,800
+(test `resampled_stories_estimate_the_exhaustive_counts_at_h3`). In the exhaustive 2F 2D worlds at h=2
+they give 6.2% ± 1.1 (exact 8.0%), 10.4% ± 1.6 with two classes (exact 8.0%), and 99.19% ± 0.34 with the
+record private (exact 99.46%), each count within two standard errors.
 
-Effective samples are small here: 56 of 100,000 stories for 4F 1D h=4, 122 with the record private (90.9%
-± 1.5), 10 for 5F 2D h=3 and 49 with the record private (seed 1). No story of the default worlds fails, so
-their share is below what 300,000 stories can see, not shown to be zero. Without a shared record almost everything fails once there are two Ds; the exhaustive 2F 2D worlds
-agree (96.0% at h=1, 99.5% at h=2, against estimates of 96.1% and 99.2%). The spread of the counts over
-seeds is the estimator's heavy tail; the shares are steadier.
+| world (100,000 stories in 50 runs, seeds 1–3) | scenarios | failing | stories that failed | effective sample | plain weighting: scenarios, failing |
+|---|---|---|---|---|---|
+| 4F 1D, h=4 | 0.92–1.01·10²⁰ | 0% | none | 8,300–8,700 | 0.8–1.2·10²⁰, 0% |
+| 4F 1D, h=4, record private | 4.14–4.31·10¹⁸ | 91.2–91.5% ± 0.2 | 83% | 17,800–18,200 | 4.5–4.6·10¹⁸, 88–94% |
+| 4F 1D, h=4, two mistakes, preparations visible | 2.36–2.45·10²³ | 0% | none | 3,700–4,400 | 1.5–6.4·10²³, 0% |
+| 5F 2D, one class, h=3 | 0.99–1.04·10²⁷ | 0% | none | 980–1,050 | 0.3–4.0·10²⁷, 0% |
+| 5F 2D, one class, h=3, record private | 3.55–3.76·10²⁵ | 100% | all but one | 5,500–5,700 | 2.8–3.4·10²⁵, 100% |
+| 6F 2D, one class, h=3 | 5.1–5.9·10²⁷ | 0% | none | 870–920 | 1.9–2.3·10²⁷, 0% |
+
+Each count's standard error is 2–8% of it, and the three seeds agree within it; plain weighting, with
+effective samples of 10–122 here, put the 6F 2D count at under half of this, which is what a heavy-tailed
+estimator usually does (most runs fall below its mean). No story of the default worlds fails, so their
+share is below what 300,000 stories can see, not shown to be zero. Without a shared record almost
+everything fails once there are two Ds; the exhaustive 2F 2D worlds agree (96.0% at h=1, 99.5% at h=2).
 
 | | 4F 1D, h=4 | 5F 2D, one class, h=3 | 6F 2D, one class, h=3 |
 |---|---|---|---|
