@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 4,200 lines, 326 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 5,300 lines, 326 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -73,7 +73,7 @@ prose, the results built on it say something else too:
 3. [justification.md](justification.md), an index of ten parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
-4. [literature.md](literature.md): about 280 claims from 30 sources, each with its page and where the model
+4. [literature.md](literature.md): about 280 claims from 31 sources, each with its page and where the model
    stands on it: answered, conceded, a reading, a convention, or outside the model (kind E).
 5. [open.md](open.md): what is unresolved, by the project's own account.
 
@@ -98,6 +98,23 @@ use it are about some other theory:
 6. **R7 and its variants**, how long an aggressor's exemption lasts. The test leaves this open between the
    exemption while the act lasts (R7) and a lasting one (R7′, Kinsella's estoppel). Is that the right place
    for the disagreement to land?
+
+**Four questions first.** Each is where a critic's objection would land, and where the project most needs
+an outside view:
+1. **The bridge** (justification.md §9). The refutations need only that a justified rule permits each
+   proposer's means (`means_refutes`). Is that premise argumentation ethics' own, or is the step to it from
+   "a justified rule permits its own advocacy" (`bridge_of_publicity`) one Hoppe doesn't take?
+2. **Publicity's variants** (justification.md §9). Publicity, the challenge premise (`bridge_on_challenged`),
+   the bridge itself and a protected set's version (`bridge_Q`) are different premises. Which does the
+   literature use, and does the paper ever cite a stronger one than its results need?
+3. **Acquisition** (premises.md D2, P1). Title to an unclaimed good begins with control: the first of the
+   three principles that fix possession (`title_unique`), each needed. Is homesteading stated at the strength
+   Hoppe needs, and is it fair that the model takes it as a premise and derives only first possession of
+   what arguing uses?
+4. **Shared bodies** (#60, open question 015). For an organ part of two arguers' bodies, the exclusive
+   reading lets no rule pass and the use reading refutes the twin who would stop it; the model picks the
+   use reading by the criterion that decides copies (`joint_arguing_rules_out_exclusive`). Is that
+   criterion, "a presupposition is what the dialogue in fact needed", right for bodies?
 
 **Questions most worth an answer.**
 - Is a result anywhere stated more strongly than its premises allow? The paper's abstract and conclusion
