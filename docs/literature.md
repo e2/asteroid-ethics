@@ -196,9 +196,11 @@ from Hoppe 2016b ("On the Ethics of Argumentation").
 ## Slenzok (2024)
 
 *Filozofia polityczna Hansa-Hermanna Hoppego. Studium krytyczne* (Zielona Góra: Oficyna Wydawnicza, 2024).
-Read: chapter II ("Ethics", §§2–4) in the AI-assisted English translation by Joseph Britton (hanshoppe.com,
-2025); page numbers are the translation's. Chapter I (epistemology) and the rest of the book weren't
-read. Much of chapter II restates Slenzok (2022) (S5–S9 and S16 reappear at 124–131); the
+Read: chapter I §2 (the a priori of argumentation) and chapter II ("Ethics", §§2–4), in the AI-assisted
+English translation by Joseph Britton (hanshoppe.com, 2025), with the Polish original at hand; the
+translation keeps the original's page numbers (checked at 105–106, 110, 125 and 132), so pages here are
+both. Chapter I §§1 and 3 (the a priori of action; Hoppe's apriorism assessed) and chapters III–VII
+(the state, anarchy, monarchy, culture, politics) weren't read. Much of chapter II restates Slenzok (2022) (S5–S9 and S16 reappear at 124–131); the
 rows below are what it adds.
 
 | | Claim | p. | Kind | Where it stands |
@@ -209,6 +211,10 @@ rows below are what it adds.
 | SB4 | Hoppe rejects strict liability (with Reinach): an act and an appropriation have an intentional component, so there is no liability without intent or negligence | 110 | A | **discrepancy, in part**. The models have no belief states: a deceived or mistaken robot answers for its act (#50), and custody of a robot that did nothing is an aggression whatever the custodian believed. Intent changes the answer's size, not whether there is one: an honest mistake is repaid, never surcharged (E5). Negligence is open question 008 |
 | SB5 | AE is for arguers, not humans: infants and people who will never argue aren't covered, and it is unclear how rights extend to them (with Nowakowski) | 125, fn. 175 | D | **conceded**, as for S16: a potential arguer gets custody, not self-ownership (#11, R8), and a never-arguer is unprotected |
 | SB6 | The argument standardised: one should argue; argument is peaceful interaction between autonomous agents; practical argument aims at norms that enable peace; such norms should be followed; libertarian justice is the only set that enables peace under scarcity. A conditional defence: it holds if Hoppe's epistemology and the uniqueness premise (P5) hold | 132–133 | E | **same form**: every result here is a conditional, and the bridge is a premise (premises.md). P5 is the model's uniqueness results (#32, #23) for goods and bodies; Slenzok asks for it to be checked "using the analytical tools of Hohfeldian legal logic", which is what the model's refutations with witnesses do in a small world |
+| SB7 | The "must" of the a priori of argumentation is deontic: every truth claim must be judged in argument, so there is a duty to argue, and denying it contradicts the duty one acts on in denying it | 55–56 | E | **outside**, as S1: the model takes the step from arguing to justification as the bridge, a premise |
+| SB8 | Truth as consensus: objectively justified is what every autonomous subject, "not under threat of violence", could agree to; and Hoppe: "What is valid or true is to be defined as that upon which everyone according to this principle [non-aggression] can possibly agree" | 57, n. 149 | E | **outside** for the theory of truth; the first is S4, support for R10. Read literally, the second makes non-aggression part of what "valid" means, which would make the bridge a definition. The model keeps it a premise (justification.md §9) |
+| SB9 | Ultimate justification refers to an act (arguing), not to further statements, so Albert's Münchhausen trilemma (dogma, regress or circle) doesn't arise | 62 | E | **outside**: the model claims no ultimate justification; every result is a conditional on named premises |
+| SB10 | Arguing presupposes other minds and a real world: one who argues for solipsism has already rejected it (Apel, Wittgenstein on private language) | 59–63 | A | **a fact** in the model (F2), as S3 |
 
 ## "Hoppe's Argument, Checked by Machine" (2026)
 
@@ -683,7 +689,7 @@ Next to read and encode:
 - Friedman, Yeager, Steele, Rasmussen and Rothbard in *Liberty* (November 1988), with Hoppe's replies;
 - Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
-- Slenzok (2024): only chapter II read, in translation; chapter I (epistemology) still to read;
+- Slenzok (2024): chapter I §§1 and 3 (the a priori of action, Hoppe's apriorism assessed);
 - Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): no longer available; Armoutidis (AR1–AR4)
   makes the same argument in print.
 
