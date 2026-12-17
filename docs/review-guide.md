@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 4,200 lines, 266 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 4,200 lines, 283 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -47,7 +47,8 @@ prose, the results built on it say something else too:
    dialogues it counts. The claim "among all standards" rests on this type. Is every standard a philosopher
    would propose expressible as such a function? premises.md D3 says what the model leaves out.
 6. `AE.Exec.counted` and `guaranteed`: the executable test. `exec_counts_iff` ties it to the closed form on
-   every good track of any length.
+   every good track of any length; `AE.ExecN` repeats the counting for any number of robots
+   (`execN_counts_iff`), and `execN_agrees` checks its three-robot instance is `AE.Exec`'s.
 
 **Questions most worth an answer.**
 - Do the theorem statements say what the header comment and justification.md §5 say? A proof can be

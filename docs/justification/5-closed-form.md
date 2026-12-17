@@ -26,7 +26,8 @@ The link to Rust is checked, not proved; a proof would need a verified Rust. In 
   and resets;
 - the executable Lean model, which follows the Rust algorithm (greedy counting in order of start),
   provably counts exactly the dialogues `counts_iff` says, on every good track of any length with up to
-  three robots (`exec_counts_iff`);
+  three robots (`exec_counts_iff`); written for any number of robots, the same algorithm does too
+  (`execN_counts_iff`), and its three-robot instance is checked to be `AE.Exec`'s (`execN_agrees`);
 - the executable model and Rust agree on the self-application test (§4).
 
 `ae justify closed` checks:

@@ -67,7 +67,7 @@ from until it lets them go, and leave them to it alone.
 
 **Evidence.** The model is enumerated in Rust and its central results are proved in Lean, using only Lean's
 standard axioms. An executable transcription of the Rust in Lean is proved equal to the closed form at
-every length for up to three robots, and the two sides' verdicts of the test agree cell by cell, checked by a test.
+every length and for any number of robots, and the two sides' verdicts of the test agree cell by cell, checked by a test.
 
 ## 3. Self-ownership, and why the rivals fail
 

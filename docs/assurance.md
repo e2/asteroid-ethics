@@ -57,7 +57,7 @@ result needs of it.
   #10 (resets) omitting fresh start and openness. Premises that are part of a theorem's definitions rather
   than its hypotheses (R1 for bodies, the facts) are checked by reading only.
 - **The hand transcriptions.** `AE.Exec` restates the standards and the counting algorithm of
-  `rust/src/justify.rs` in Lean by hand. `exec_counts_iff` proves the transcribed algorithm right; that
+  `rust/src/justify.rs` in Lean by hand. `exec_counts_iff` proves the transcribed algorithm right, and `execN_counts_iff` proves the same algorithm for any number of robots (its three-robot instance checked to be `AE.Exec`'s by `execN_agrees`, on every track of up to three rounds); that
   the transcription matches the Rust is checked, not proved, in two ways: `ae justify closed` compares the
   Rust enumeration with the closed form (two robots, one good, 1–4 rounds), and the test
   `rust_and_lean_agree_on_the_test` compares the two sides' verdicts of the self-application test, every

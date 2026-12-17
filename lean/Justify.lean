@@ -41,7 +41,8 @@ Proved here, with no premise beyond these definitions:
 The second part, `AE.Exec`, makes every standard of `rust/src/justify.rs` executable and proves each rival
 fails the self-application test on a concrete history and on a history of every length (`rivals_every_length`);
 exhaustive checks cover two robots at 1–4 rounds and three at 1–3. It also tests `reliance` (`no_reliance_fails`), and proves the executable answerability (the Rust
-algorithm) equal to the closed form on every good track of any length (`exec_counts_iff`). `AE.Force` proves that proportionate defence
+algorithm) equal to the closed form on every good track of any length (`exec_counts_iff`), and `AE.ExecN` the
+same algorithm for any number of robots (`execN_counts_iff`). `AE.Force` proves that proportionate defence
 is the only reading of the waiver that passes the self-application test with degrees of force and is
 enforceable, for any scale of force and any number of robots (`window`, `windowN`).
 The section Necessity, at the end of `AE`, decides necessity at every length, whatever rule settles ties
@@ -2582,6 +2583,340 @@ theorem rivals_every_length (t : Track) (n : Nat) (H : Track) (hH : 3 ≤ H.leng
     actual_fails_every H hH, shared_fails_every H (by omega)⟩
 
 end AE.Exec
+
+/-!
+# The executable answerability for any number of robots
+
+`AE.Exec` fixes three robots, as the Rust enumeration does. The same greedy algorithm, written for `k`
+robots (`Fin k`), counts exactly the dialogues the closed form says, on every good track of any length
+(`execN_counts_iff`), so the link between the executable model and the closed form holds for any number of
+robots. `execN_agrees` checks, by `decide`, that the three-robot instance is `AE.Exec`'s own answerability
+on every track of up to three rounds (two robots up to four).
+-/
+
+namespace AE.ExecN
+
+variable {k : Nat}
+
+abbrev Track (k : Nat) := List (Option (Fin k))
+
+def get (H : Track k) (i : Nat) : Option (Fin k) := H.getD i none
+def last (H : Track k) : Nat := H.length - 1
+def points (H : Track k) : List Nat := (List.range (last H)).map (· + 1)
+def released (H : Track k) (x : Fin k) (i : Nat) : Bool := get H (i - 1) == some x && get H i == none
+/-- A dialogue of `x` on the good, begun at `s`, is in force at `m`: it hasn't let go since. -/
+def alive (H : Track k) (x : Fin k) (s m : Nat) : Bool := (List.range (m - s)).all fun j => !released H x (s + 1 + j)
+def covers (H : Track k) (d : Fin k × Nat) (m : Nat) : Bool := d.2 ≤ m && alive H d.1 d.2 m
+
+/-- The values a resource may take: some of the robots, anyone, no one. -/
+structure Vals (k : Nat) where
+  has : Fin k → Bool
+  free : Bool
+  none : Bool
+
+def Vals.top : Vals k := ⟨fun _ => true, true, true⟩
+def Vals.inter (u v : Vals k) : Vals k := ⟨fun x => u.has x && v.has x, u.free && v.free, u.none && v.none⟩
+def Vals.empty (v : Vals k) : Bool := !((List.finRange k).any v.has || v.free || v.none)
+def only (x : Fin k) : Vals k := ⟨fun y => y == x, false, false⟩
+
+def acc (H : Track k) (c : List (Fin k × Nat)) (m : Nat) : Vals k :=
+  c.foldl (fun v d => if covers H d m then v.inter (only d.1) else v) Vals.top
+
+def admit (H : Track k) (c : List (Fin k × Nat)) (d : Fin k × Nat) : Bool :=
+  (points H).all fun m => !covers H d m || !((acc H c m).inter (only d.1)).empty
+
+def grow (H : Track k) (l : List (Fin k × Nat)) : List (Fin k × Nat) :=
+  l.foldl (fun c d => if admit H c d then c ++ [d] else c) []
+
+/-- The dialogues on the good begun before `s`, earliest first: the holder's, at each round. -/
+def upTo (H : Track k) (s : Nat) : List (Fin k × Nat) :=
+  ((List.range s).flatMap fun s => (List.finRange k).map fun x => (x, s)).filter fun d => get H d.2 == some d.1
+
+/-- Answerability, executable, for `k` robots: each dialogue counts if it conflicts with none counted
+before it. -/
+def counted (H : Track k) : List (Fin k × Nat) := grow H (upTo H (last H + 1))
+
+def pre (H : Track k) : Nat → Hist (Fin k)
+  | 0 => []
+  | s + 1 => get H (s + 1) :: pre H s
+
+theorem length_pre (H : Track k) : ∀ s, (pre H s).length = s
+  | 0 => rfl
+  | s + 1 => by simp [pre, length_pre H s]
+
+theorem holder_pre (H : Track k) (h0 : get H 0 = none) : ∀ s, holder (pre H s) = get H s
+  | 0 => by simp [pre, holder, h0]
+  | _ + 1 => rfl
+
+theorem drop_pre (H : Track k) : ∀ n s, n ≤ s → (pre H s).drop n = pre H (s - n)
+  | 0, s, _ => by simp
+  | n + 1, 0, h => by omega
+  | n + 1, s + 1, h => by
+    simp only [pre, List.drop_succ_cons]
+    rw [drop_pre H n s (by omega)]
+    congr 1
+    omega
+
+theorem released_iff (H : Track k) (x : Fin k) (i : Nat) :
+    released H x i = true ↔ get H (i - 1) = some x ∧ get H i = none := by
+  simp [released]
+
+theorem lets_pre (H : Track k) (h0 : get H 0 = none) (y : Fin k) :
+    ∀ n s, n ≤ s → (lets y (pre H s) n ↔ ∃ i, s - n < i ∧ i ≤ s ∧ released H y i = true)
+  | 0, s, _ => by
+    constructor
+    · intro h; simp [lets] at h
+    · rintro ⟨i, h1, h2, _⟩; omega
+  | n + 1, 0, h => by omega
+  | n + 1, s + 1, h => by
+    simp only [pre, lets]
+    rw [lets_pre H h0 y n s (by omega), holder_pre H h0 s]
+    constructor
+    · rintro (⟨a, b⟩ | ⟨i, h1, h2, h3⟩)
+      · exact ⟨s + 1, by omega, Nat.le_refl _, (released_iff H y (s + 1)).2 ⟨by simpa using a, b⟩⟩
+      · exact ⟨i, by omega, by omega, h3⟩
+    · rintro ⟨i, h1, h2, h3⟩
+      by_cases hi : i = s + 1
+      · subst hi
+        left
+        have := (released_iff H y (s + 1)).1 h3
+        simpa using this
+      · right
+        exact ⟨i, by omega, by omega, h3⟩
+
+theorem alive_iff (H : Track k) (x : Fin k) (s m : Nat) :
+    alive H x s m = true ↔ ∀ i, s < i → i ≤ m → released H x i = false := by
+  simp only [alive, List.all_eq_true, List.mem_range]
+  constructor
+  · intro h i h1 h2
+    have := h (i - s - 1) (by omega)
+    rw [show s + 1 + (i - s - 1) = i by omega] at this
+    simpa using this
+  · intro h j hj
+    have := h (s + 1 + j) (by omega) (by omega)
+    simp [this]
+
+theorem alive_lets (H : Track k) (h0 : get H 0 = none) (y : Fin k) (s' s : Nat) (hs : s' ≤ s) :
+    alive H y s' s = true ↔ ¬ lets y (pre H s) (s - s') := by
+  rw [alive_iff, lets_pre H h0 y (s - s') s (by omega)]
+  constructor
+  · rintro h ⟨i, h1, h2, h3⟩
+    have := h i (by omega) h2
+    rw [this] at h3
+    exact absurd h3 (by simp)
+  · intro h i h1 h2
+    cases e : released H y i
+    · rfl
+    · exact absurd ⟨i, by omega, h2, e⟩ h
+
+theorem inter_only_empty (v : Vals k) (x : Fin k) : (v.inter (only x)).empty = !v.has x := by
+  simp only [Vals.empty, Vals.inter, only, Bool.and_false, Bool.or_false]
+  congr 1
+  cases h : v.has x
+  · simp only [List.any_eq_false]
+    intro y _ hy
+    rw [Bool.and_eq_true, beq_iff_eq] at hy
+    rw [hy.2, h] at hy
+    exact absurd hy.1 (by simp)
+  · exact List.any_eq_true.2 ⟨x, List.mem_finRange x, by simp [h]⟩
+
+theorem has_acc (H : Track k) (m : Nat) (x : Fin k) :
+    ∀ (c : List (Fin k × Nat)) (v : Vals k),
+      (c.foldl (fun v d => if covers H d m then v.inter (only d.1) else v) v).has x =
+        (v.has x && c.all fun e => !covers H e m || x == e.1) := by
+  intro c
+  induction c with
+  | nil => intro v; simp
+  | cons e c ih =>
+    intro v
+    simp only [List.foldl_cons, List.all_cons]
+    rw [ih]
+    by_cases hc : covers H e m = true
+    · simp [hc, Vals.inter, only, Bool.and_assoc]
+    · simp at hc
+      simp [hc]
+
+theorem admit_iff (H : Track k) (c : List (Fin k × Nat)) (d : Fin k × Nat) :
+    admit H c d = true ↔ ∀ m ∈ points H, covers H d m = true → ∀ e ∈ c, covers H e m = true → e.1 = d.1 := by
+  simp only [admit, List.all_eq_true]
+  apply forall_congr'; intro m
+  apply forall_congr'; intro _
+  have hm : ((acc H c m).inter (only d.1)).empty = !(c.all fun e => !covers H e m || d.1 == e.1) := by
+    rw [inter_only_empty]
+    unfold acc
+    rw [has_acc]
+    simp [Vals.top]
+  rw [hm]
+  simp only [Bool.not_not, Bool.or_eq_true, Bool.not_eq_true', List.all_eq_true, beq_iff_eq]
+  constructor
+  · intro h hd e he hce
+    rcases h with h | h
+    · rw [hd] at h; exact absurd h (by simp)
+    · have := h e he; simp [hce] at this; exact this.symm
+  · intro h
+    by_cases hd : covers H d m = true
+    · right; intro e he; by_cases hce : covers H e m = true
+      · simp [hce, h hd e he hce]
+      · simp at hce; simp [hce]
+    · left; simpa using hd
+
+theorem upTo_succ (H : Track k) (s : Nat) :
+    upTo H (s + 1) = upTo H s ++ (match get H s with | none => [] | some x => [(x, s)]) := by
+  simp only [upTo, List.range_succ, List.flatMap_append, List.filter_append]
+  congr 1
+  simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil, List.filter_map]
+  cases hg : get H s with
+  | none => simp [Function.comp_def]; intro a; simp [hg]
+  | some x =>
+    have hf : (List.finRange k).filter (fun y => y == x) = [x] := by
+      rw [List.filter_beq, (List.nodup_finRange k).count]
+      simp [List.mem_finRange]
+    have : (List.filter ((fun d : Fin k × Nat => get H d.2 == some d.1) ∘ fun y => (y, s)) (List.finRange k))
+        = (List.finRange k).filter (fun y => y == x) := by
+      congr 1; funext y
+      by_cases h : x = y
+      · subst h; simp [hg]
+      · show (get H s == some y) = (y == x)
+        rw [hg, beq_eq_false_iff_ne.2 (Ne.symm h)]
+        simp [h]
+    rw [this, hf]; rfl
+
+theorem grow_append (H : Track k) (l : List (Fin k × Nat)) (d : Fin k × Nat) :
+    grow H (l ++ [d]) = if admit H (grow H l) d then grow H l ++ [d] else grow H l := by
+  unfold grow
+  rw [List.foldl_append]
+  rfl
+
+theorem mem_points (H : Track k) (m : Nat) : m ∈ points H ↔ 1 ≤ m ∧ m ≤ last H := by
+  simp only [points, List.mem_map, List.mem_range]
+  constructor
+  · rintro ⟨j, hj, rfl⟩; omega
+  · intro h; exact ⟨m - 1, by omega, by omega⟩
+
+theorem covers_iff (H : Track k) (d : Fin k × Nat) (m : Nat) :
+    covers H d m = true ↔ d.2 ≤ m ∧ alive H d.1 d.2 m = true := by
+  simp [covers]
+/-- The invariant of the greedy count: after the dialogues begun before `s`, those counted are exactly the
+ones `counts` says. -/
+theorem grow_upTo (H : Track k) (h0 : get H 0 = none) :
+    ∀ s, s ≤ last H + 1 → ∀ e, e ∈ grow H (upTo H s) ↔ e.2 < s ∧ get H e.2 = some e.1 ∧ counts e.1 (pre H e.2) := by
+  intro s
+  induction s with
+  | zero => intro _ e; simp [upTo, grow]
+  | succ s ih =>
+    intro hs e
+    have ih := ih (by omega)
+    rw [upTo_succ]
+    cases hg : get H s with
+    | none =>
+      simp only [List.append_nil]
+      rw [ih e]
+      constructor
+      · rintro ⟨a, b, c⟩; exact ⟨by omega, b, c⟩
+      · rintro ⟨a, b, c⟩
+        refine ⟨?_, b, c⟩
+        rcases Nat.lt_succ_iff_lt_or_eq.1 a with a | a
+        · exact a
+        · rw [a, hg] at b; exact absurd b (by simp)
+    | some x =>
+      have s1 : 1 ≤ s := by
+        rcases Nat.eq_zero_or_pos s with h | h
+        · subst h; rw [h0] at hg; exact absurd hg (by simp)
+        · exact h
+      -- the holder's dialogue is admitted exactly when `counts` says
+      have key : admit H (grow H (upTo H s)) (x, s) = true ↔ counts x (pre H s) := by
+        rw [admit_iff]
+        unfold counts
+        have hst : stands x (pre H s) := by simp [stands, holder_pre H h0, hg]
+        constructor
+        · intro h
+          refine ⟨hst, ?_⟩
+          intro n hn0 hnl y hyx cy
+          have hnl' : n < s := by simpa [length_pre] using hnl
+          rw [drop_pre H n s (by omega)] at cy
+          have gy : get H (s - n) = some y := by
+            have := counts_stands cy; simpa [stands, holder_pre H h0] using this
+          have hmem := (ih (y, s - n)).2 ⟨by omega, gy, cy⟩
+          have hn : s - (s - n) = n := by omega
+          rw [← hn]
+          apply Classical.byContradiction
+          intro nl
+          have al := (alive_lets H h0 y (s - n) s (by omega)).2 nl
+          exact hyx (h s ((mem_points H s).2 ⟨s1, by omega⟩) ((covers_iff H _ s).2 ⟨Nat.le_refl _, by simp [alive]⟩)
+            (y, s - n) hmem ((covers_iff H _ s).2 ⟨by simp, al⟩))
+        · rintro ⟨_, c⟩ m hm hd e he hce
+          obtain ⟨y, s'⟩ := e
+          obtain ⟨hlt, gy, cy⟩ := (ih (y, s')).1 he
+          simp only at hlt gy cy ⊢
+          apply Classical.byContradiction
+          intro hyx
+          have s'1 : 1 ≤ s' := by
+            rcases Nat.eq_zero_or_pos s' with h | h
+            · subst h; rw [h0] at gy; exact absurd gy (by simp)
+            · exact h
+          have l := c (s - s') (by omega) (by simp [length_pre]; omega) y hyx
+            (by rw [drop_pre H _ s (by omega), show s - (s - s') = s' by omega]; exact cy)
+          obtain ⟨_, hal⟩ := (covers_iff H _ m).1 hce
+          obtain ⟨hsm, _⟩ := (covers_iff H _ m).1 hd
+          have hals : alive H y s' s = true := by
+            rw [alive_iff] at hal ⊢
+            intro i h1 h2
+            exact hal i h1 (by simp at hsm; omega)
+          exact (alive_lets H h0 y s' s (by omega)).1 hals l
+      rw [grow_append]
+      split
+      · rename_i ha
+        simp only [List.mem_append, List.mem_singleton]
+        rw [ih e]
+        constructor
+        · rintro (⟨a, b, c⟩ | rfl)
+          · exact ⟨by omega, b, c⟩
+          · exact ⟨by simp, hg, key.1 ha⟩
+        · rintro ⟨a, b, c⟩
+          rcases Nat.lt_succ_iff_lt_or_eq.1 a with a | a
+          · left; exact ⟨a, b, c⟩
+          · right
+            obtain ⟨y, s'⟩ := e
+            simp only at a b
+            subst a
+            rw [hg] at b
+            cases b
+            rfl
+      · rename_i ha
+        rw [ih e]
+        constructor
+        · rintro ⟨a, b, c⟩; exact ⟨by omega, b, c⟩
+        · rintro ⟨a, b, c⟩
+          refine ⟨?_, b, c⟩
+          rcases Nat.lt_succ_iff_lt_or_eq.1 a with a | a
+          · exact a
+          · obtain ⟨y, s'⟩ := e
+            simp only at a b c
+            subst a
+            rw [hg] at b
+            cases b
+            exact absurd (key.2 c) ha
+
+/-- **The link at every length.** On any good track, the executable answerability (the Rust algorithm)
+counts the holder's dialogue begun at `s` if and only if the holder is `r`, who would hold the good there
+without force. -/
+theorem execN_counts_iff (H : Track k) (h0 : get H 0 = none) (x : Fin k) (s : Nat) (hs : s ≤ last H)
+    (hx : get H s = some x) : (x, s) ∈ counted H ↔ r (pre H s) = some x := by
+  rw [counted, grow_upTo H h0 _ (Nat.le_refl _)]
+  have hst : stands x (pre H s) := by simp [stands, holder_pre H h0, hx]
+  rw [← counts_iff _ _ (Nat.le_refl _) x hst]
+  simp [hx]
+  omega
+
+/-- The three-robot instance is `AE.Exec`'s answerability: the same dialogues counted on every good track
+of up to three rounds (two robots, up to four). -/
+theorem execN_agrees :
+    [1, 2, 3, 4].all (fun n => (AE.Exec.goodTracks 2 n).all fun H =>
+      AE.Exec.counted AE.Exec.answerability .good H 0 == counted H) = true ∧
+    [1, 2, 3].all (fun n => (AE.Exec.goodTracks 3 n).all fun H =>
+      AE.Exec.counted AE.Exec.answerability .good H 0 == counted H) = true := by decide
+
+end AE.ExecN
 
 /-!
 # Degrees of force (`rust/src/force.rs`)

@@ -23,7 +23,7 @@ stands leaves open, follows from openness: a claim stays open to criticism until
 central results are proved in Lean for every horizon and any number of robots: self-ownership, the
 counted dialogues' closed form (for any number of goods), the self-application test for answerability, its
 characterisation (for any number of goods) and its persistence from openness; that the executable
-model equals the closed form is proved for up to three robots; the extensions are checked exhaustively
+model equals the closed form is proved for any number of robots; the extensions are checked exhaustively
 within stated bounds. The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
 principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
@@ -113,7 +113,7 @@ from until it lets them go.
 
 **Evidence.** The model is enumerated in Rust (`ae justify`); its central theorems, and the failure of
 every rival, are proved in Lean (`lean/Justify.lean`), including that the executable model equals a closed
-form at every length for up to three robots. The Rust enumeration couples a dialogue's body and good (losing
+form at every length and for any number of robots (`execN_counts_iff`). The Rust enumeration couples a dialogue's body and good (losing
 the good loses the body in the report) while Lean keeps the tracks apart; the witnesses can differ, and the
 pass or fail of every cell agrees (justification.md §4).
 

@@ -20,7 +20,7 @@ paper draft: paper.md.
 Two things enumeration can't settle: whether the model captures argumentation (adequacy), and whether
 the results extend beyond its finite bounds (generalisation). In Lean, `countsS_iff` and `verdictS` are
 general in horizon, robots and goods; `passes` is proved for one good and any number of robots;
-`exec_counts_iff` holds at every horizon for up to three robots and one good. M2's results hold for its
+`exec_counts_iff` holds at every horizon for up to three robots and one good, and `execN_counts_iff`, the same algorithm written for `k` robots, for any number. M2's results hold for its
 enumerated unit and class counts.
 
 ## 2. Kinds of objection
