@@ -102,7 +102,9 @@ why the victim's dialogue counts even when force prevented it (AE-M #2, `actual_
 
 Goods are the same in this respect. Control of an unclaimed good begins with one's own act of taking it
 up, and lasts until one lets it go. The model's possession rule is the only rule that fits these
-principles, and each one is needed (AE-M `title_unique`). Any standard that passes the test and starts
+principles, and each one is needed (AE-M `title_unique`). These principles are premises, not conclusions:
+that title begins with control, homesteading, is stated, not derived from arguing; what is proved is that
+the test's verdict is the rule they fix. Any standard that passes the test and starts
 afresh gives that rule's verdict (AE-M `characterise_title`).
 
 Then a second robot arrives. Neither can justify taking what the other controls, and title moves only by

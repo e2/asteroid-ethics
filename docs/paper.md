@@ -9,8 +9,8 @@ paper-short.md.*
 Hoppe's argumentation ethics claims that whoever argues presupposes self-ownership and the property of
 first users, so that any norm denying them is refuted by the act of proposing it. The debate about the
 claim has stalled on whether such "performative contradictions" are real contradictions, which dialogues
-they bind, and whether they reach beyond the body. We make the claim exact. A finite model of two or three
-robots, their bodies and goods over a few rounds represents dialogues as uses of means, norms as
+they bind, and whether they reach beyond the body. We make the claim exact. A model of robots, their bodies and
+goods over rounds represents dialogues as uses of means, norms as
 assignments of who may use each resource after each history, and refutation as a norm forbidding what a
 counted dialogue presupposes. Seven standards for which dialogues count are put to a self-application
 test: proposed in a dialogue, a standard must guarantee the proposer what proposing presupposes. Only
@@ -24,7 +24,9 @@ central results are proved in Lean for every horizon and any number of robots: s
 counted dialogues' closed form (for any number of goods), the self-application test for answerability, its
 characterisation (for any number of goods) and its persistence from openness; that the executable
 model equals the closed form is proved for any number of robots; the extensions are checked exhaustively
-within stated bounds. The model confirms one classic objection precisely: possession
+within stated bounds, mostly two or three robots over a few rounds. Every result is conditional on named
+premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
+and the principles of control that define possession. The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
 principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
