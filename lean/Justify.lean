@@ -15,6 +15,7 @@ Proved here, with no premise beyond these definitions:
 * `title_unique`: `r` is the only ownership rule meeting three principles of control (nobody entitled before
   the first round; an unclaimed good passes to whoever takes control of it; title persists until release),
   and each is needed (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`);
+* `title_moves_only_by_release`: whatever others do, title moves only by its holder's release;
 * `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
   for every good it stands on. `r` is who would hold the good without force: a holder keeps a good until
   it releases it, and a good nobody is entitled to passes to whoever takes it up;
@@ -153,6 +154,17 @@ theorem title_needs_p0 (a b : R) (hab : a ≠ b) : rFrom a [some b] = some a ∧
   constructor
   · simp [rFrom, hba, holder]
   · simp [r]
+
+/-- **Deadlock.** Whatever anyone else does in a round, a robot's title moves only by its own release: it held
+the good and then nobody did. So no robot can change another's entitlement without force (taking changes
+holding, not title) except by bringing the entitled robot to act, which a proposal asks for without using
+its means. -/
+theorem title_moves_only_by_release (a : R) (g : Holder R) (h : Hist R) (e : r h = some a)
+    (moved : r (g :: h) ≠ some a) : holder h = some a ∧ g = none := by
+  rw [r_title.p2 g h a e] at moved
+  by_cases hn : holder h = some a ∧ g = none
+  · exact hn
+  · exact absurd (by simp only [hn, ↓reduceIte]) moved
 
 /-- Robot `x` let go of the good in one of the last `n` rounds of `h`: it held it, then nobody did. -/
 def lets (x : R) : Hist R → Nat → Prop
