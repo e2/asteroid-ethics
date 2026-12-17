@@ -36,6 +36,11 @@ tail -6 "$out/lean-axioms.txt"
 (cd lean && sh exec_table.sh) > "$out/lean-exec-table.txt"
 if ! cmp -s "$out/lean-exec-table.txt" lean/exec_table.txt; then echo "lean/exec_table.txt is not Lean's output" >&2; exit 1; fi
 echo "lean/exec_table.txt is Lean's output ($(wc -l < lean/exec_table.txt) cells)"
+# the premises each theorem takes as hypotheses, which the Rust test
+# results_name_the_premises_their_theorems_assume checks against the results that cite them
+(cd lean && sh premise_map.sh) > "$out/lean-premise-map.txt"
+if ! cmp -s "$out/lean-premise-map.txt" lean/premise_map.txt; then echo "lean/premise_map.txt is not Lean's output" >&2; exit 1; fi
+echo "lean/premise_map.txt is Lean's output ($(wc -l < lean/premise_map.txt) theorems)"
 
 # AE_MEMORY_KB caps the memory of what follows (ulimit -v); Lean can't run under such a cap, so it starts here
 if [ -n "${AE_MEMORY_KB:-}" ]; then ulimit -v "$AE_MEMORY_KB"; fi

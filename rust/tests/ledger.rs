@@ -217,3 +217,36 @@ fn exemption_table_lists_every_result() {
         .collect();
     assert_eq!(listed, named, "the duration table and the results naming R7 differ");
 }
+
+/// A result names every premise its theorems assume. `lean/premise_map.txt` lists, from Lean itself, the
+/// theorems that take a premise as a hypothesis and which (`a|b`: either name will do); every result of
+/// docs/premises.md that cites one of them in its evidence column names those premises in its premise
+/// column.
+#[test]
+fn results_name_the_premises_their_theorems_assume() {
+    let map = read("lean/premise_map.txt");
+    let assumed: Vec<(&str, Vec<&str>)> = map.lines().filter(|l| !l.is_empty()).map(|l| {
+        let (name, ids) = l.split_once(' ').unwrap();
+        (name, ids.split(", ").collect())
+    }).collect();
+    assert!(assumed.len() >= 5, "{map}");
+    let ledger = read("docs/premises.md");
+    let mut bad = vec![];
+    let mut cited = 0;
+    for row in ledger.lines().filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit())) {
+        let cols: Vec<&str> = row.split(" | ").collect();
+        let names: BTreeSet<&str> = cols[3].split('`').skip(1).step_by(2).collect();
+        for (thm, ids) in &assumed {
+            if names.contains(thm) {
+                cited += 1;
+                for id in ids {
+                    if !id.split('|').any(|alt| cols[2].contains(alt)) {
+                        bad.push(format!("#{}: cites `{thm}`, which assumes {id}, but its premises are \"{}\"", cols[0].trim_start_matches("| "), cols[2]));
+                    }
+                }
+            }
+        }
+    }
+    assert!(cited >= 3, "only {cited} citations found");
+    assert!(bad.is_empty(), "{}", bad.join("\n"));
+}

@@ -51,6 +51,11 @@ result needs of it.
 
 ## What is assumed rather than checked
 
+- **The premise columns.** Which premises a result uses is written by hand in premises.md. Where a
+  premise is a hypothesis of a Lean theorem (the test, fresh start, openness, R5, publicity), Lean lists it
+  (`lean/premise_map.sh`) and a test checks that every result citing the theorem names it; the check found
+  #10 (resets) omitting fresh start and openness. Premises that are part of a theorem's definitions rather
+  than its hypotheses (R1 for bodies, the facts) are checked by reading only.
 - **The hand transcriptions.** `AE.Exec` restates the standards and the counting algorithm of
   `rust/src/justify.rs` in Lean by hand. `exec_counts_iff` proves the transcribed algorithm right; that
   the transcription matches the Rust is checked, not proved, in two ways: `ae justify closed` compares the

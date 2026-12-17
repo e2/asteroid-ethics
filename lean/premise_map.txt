@@ -1,0 +1,9 @@
+answerabilityS_unique R12, the test|R13
+answerability_unique R12, the test
+bridge_of_publicity publicity
+characterise R12, the test
+characteriseS R12, the test|R13
+covered_survives_alone the test
+openness R12, R5, the test|R13
+r4_unique R12, R5, the test|R13
+resets_change_nothing R12, R5, the test|R13

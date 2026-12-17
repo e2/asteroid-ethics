@@ -9,6 +9,11 @@ what goes with it.
 Sources: justification.md (the justification model), kernel.md (the kernel engine), `lean/Justify.lean`,
 `ae justify …` and `ae variation …` (`rust/`). The criticisms, source by source, with page numbers: literature.md.
 
+Checked by tests (`rust/tests/ledger.rs`): every premise column names only defined premises; every result
+names the premises its Lean theorems take as hypotheses (`lean/premise_map.txt`, which Lean itself
+generates: the test, fresh start, openness, R5, publicity); and the table of the exemption's duration lists
+every result that uses it.
+
 ## 1. Premises
 
 ### Readings (what arguing presupposes)
@@ -101,7 +106,7 @@ engine studies (corroboration only).
 | 7 | No intellectual property | R1–R5, F5 | E `ae justify --copyable`; L `copies_force_anyone`, `ip_refuted` (any length, any robots: F5 makes the presupposition non-exclusive, and the rest is immediate) | IP defenders |
 | 8 | Transfers by delivery; title by declaration and voluntary slavery refuted | R1–R5, F2 | L `gift`; E `ae justify --gifts` | Rothbard and Kinsella (title transfer); voluntary slavery |
 | 9 | Credit terms a convention | R1–R5, C1 | E `ae justify --credit` | contract theories |
-| 10 | Property through resets | R1–R5, F6 | E `ae justify --resets`; L `resets_change_nothing` (every lapse rule meeting openness ignores resets), `reset_lapse_fails` (lapse at a reset fails openness, whatever counts) | memory views of identity (escapes only by rejecting F6) |
+| 10 | Property through resets | R1–R5, R12, R13, F6 | E `ae justify --resets`; L `resets_change_nothing` (every lapse rule meeting openness ignores resets), `reset_lapse_fails` (lapse at a reset fails openness, whatever counts) | memory views of identity (escapes only by rejecting F6) |
 | 11 | Custody of drones: restraint permitted, harm forbidden; never-arguers unprotected | R1, R8, R9, F7 | L `commissioning`, `prevention_selects_custody`, `prevention_thresholds`; E `ae justify drones` | infants, animals, the comatose |
 | 12 | Only custody of a drone can be sold; under risk, custody permits the risk operation needs | #11 | L `exchange`, `risk_necessary` | sale of persons |
 | 13 | Fiduciary robots keep their autonomy; an owner's link is delivery and estates only; instructions are proposals | R1–R5, C6 | E `ae justify fiduciary`; S `ae variation fleets` | "whose rights are these?" |
