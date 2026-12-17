@@ -916,6 +916,24 @@ answer. Two things the model justifies are what keep it: anyone may defend (#36)
 time (W3 coverage and speed, #42). A D that starts stronger than everyone together is beyond any rule, as
 §9.5 found for colluding Ds.
 
+The same cut in the full engine (`--strength`), estimated from 20,000 weighted stories a world (`ae sample
+--estimate`, §9.17; checked exhaustively at h=3 for 2F 1D, 0% at strength 2 and 62.96% at 3 against
+the estimate's 58.93%, and for 3F 1D at strength 4, 0%). The share of scenarios failing, by each D's starting strength (each F has 2):
+
+| world | h | stopped (0% failing) | first failing strength | failing there |
+|---|---|---|---|---|
+| 2F 1D | 3 / 4 | 2 | 3 | 58.9% / 72.5% |
+| 3F 1D | 3 / 4 | 2–4 | 5 | 70.5% / 70.5% |
+| 4F 1D | 3 / 4 | 2–6 | 7 | 70.7% / 83.3% |
+| 3F 2D | 3 / 4 | 2 | 3 | 12.6% / 85.1% |
+
+With one D the cut is where §9.13's model puts it: stopped iff it starts at most two below the Fs' joint
+strength (2·nf − 2), and strengths come in pairs (3 and 4, 5 and 6 give the same counts), since a taking
+moves the margin by two. With two Ds it falls to 2: two Ds of strength 3 against three Fs fail, as the
+Ds' strengths summed (6) exceed 2·nf − 2 (4), though each alone wouldn't. That fits the Ds' strengths
+adding up, as W5's margin asks (fewer Ds by a margin), on the one two-D world the engine can hold: its
+state packs at most five units (nf + nd ≤ 5), so 5F and 4F 2D are out of reach without a wider encoding.
+
 ### 9.14 Mixed conventions (`ae variation mixed`)
 
 Every convention passes the test in both its readings (C1–C13, and how long the exemption lasts), and the
