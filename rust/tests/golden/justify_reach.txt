@@ -1,0 +1,15 @@
+# justify reach
+how far dependence reaches: four resources a-d; a use may need one of a set of alternatives
+an act is a set of uses with the direct means and, for each use, one alternative it needs; a rule passes
+if some act stays within it; a resource is necessary if every act uses it
+
+4096 need structures, 983040 (structure, direct means, rule) cases
+  chain: a rule forbidding a necessary resource passes in 0 cases
+  silence: forbidding one unnecessary resource alone fails in 0 cases
+  Reach: in the 256 structures without substitutes, necessary differs from Lean's closure in 0 cases
+  substitutes: of 73728 resources needed by a direct means as one of several alternatives, 60288 are unprotected alone; the rest are necessary through another need
+    e.g. needs [a:bc b:- c:- d:-], direct a: forbidding b alone passes
+
+dependence protects exactly the resources every act uses: a chain of needs without substitutes reaches
+them (Lean `chain_refutes`), and a resource outside every chain, or one of several substitutes, leaves the
+test silent (`unreached_silent`, `substitute_not_protected`). Far goods need R10 or R11 (#4)

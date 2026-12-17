@@ -45,6 +45,7 @@ cargo build --release
 ./target/release/ae justify imposed                # does a gift need its receiver's acceptance?
 ./target/release/ae justify burdens                # a good that costs its holder: consent, negligence
 ./target/release/ae justify sale                   # may a non-holder take a held good if it pays?
+./target/release/ae justify reach                  # how far dependence reaches: chains of needs, substitutes (AE.Reach)
 ./target/release/ae justify premises                # the standards, world switches, readings and premises
 ./target/release/ae reach [--maxd D]                # closure: does the result hold for every horizon?
 ./target/release/ae example 3 "seized"              # one scenario whose conclusion contains the text

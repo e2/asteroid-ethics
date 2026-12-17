@@ -10,7 +10,7 @@
 //!   ae variation NAME                       world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, revision, dominance, conventions, mixed, drones, fleets
 //!   ae sample  [options] [--h H --stories N --seed S --replay K]   sampled stories (kernel.md §9.17)
 //!   ae evidence NF ND H                     the rules of proof without a shared record
-//!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|cotenancy|labelled-table|premises]
+//!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|cotenancy|reach|labelled-table|premises]
 //!              [--rounds T --standard S --defence --copyable --gifts
 //!               --credit --retain --resets --lapse]
 //!                                           the justification model (../docs/justification.md)
