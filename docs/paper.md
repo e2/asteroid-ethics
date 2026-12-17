@@ -504,6 +504,8 @@ not common ground. Every result is tied to its premises in a ledger, so a critic
 
 ## Reproducibility
 
+`./reproduce.sh` (at the top of the repository) runs every step below and regenerates every reported
+table into `out/`, comparing each with the golden file that pins it; `--all` includes the slow ones.
 `cargo test --release` (in `rust/`) checks every report against golden files; `AE_GOLDEN_ALL=1` adds the
 slow ones. `lean Justify.lean` (in `lean/`) checks every theorem, and `lean/axioms.sh` lists the axioms
 each depends on. `ae justify premises` lists the model's switches. Toolchains: Lean is pinned by

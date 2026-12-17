@@ -1,0 +1,69 @@
+#!/bin/sh
+# Reproduce every reported result: check the Lean proofs and their axioms, build and test the Rust code, and
+# regenerate every report that a golden file pins (tests/golden), writing each into OUT and comparing it with
+# its golden file.
+#
+#   ./reproduce.sh            the quick reports (the golden test's default selection is a subset; this
+#                             regenerates all but the slow ones: engine reports at h=4 and over, and the
+#                             variation studies)
+#   ./reproduce.sh --all      every report, about 15 minutes and up to 14 GB
+#   ./reproduce.sh --all OUT  write the reports into OUT (default: out/)
+#
+# Needs lean (the version in lean/lean-toolchain, via elan) and cargo. The figures in docs/img are not
+# regenerated: the banner is an illustration, and the GIF is a recording of `ae sim --mixed`.
+set -eu
+cd "$(dirname "$0")"
+all=no
+if [ "${1:-}" = "--all" ]; then all=yes; shift; fi
+out=$(realpath -m "${1:-out}")
+mkdir -p "$out"
+
+{
+	echo "commit: $(git rev-parse HEAD 2>/dev/null || echo unknown)$(git diff --quiet 2>/dev/null || echo ' (with uncommitted changes)')"
+	echo "date: $(date -u +%Y-%m-%dT%H:%MZ)"
+	echo "lean: $(cat lean/lean-toolchain)"
+	echo "rustc: $(rustc --version)"
+} > "$out/VERSION"
+cat "$out/VERSION"
+
+echo "== Lean: every theorem, and the axioms each depends on"
+# no pipe around a step that can fail: sh's set -e doesn't see a failure inside a pipeline
+(cd lean && lean Justify.lean)
+(cd lean && sh axioms.sh) > "$out/lean-axioms.txt"
+tail -6 "$out/lean-axioms.txt"
+
+echo "== Rust: build and tests"
+cd rust
+cargo build --release --quiet
+if [ $all = yes ]; then export AE_GOLDEN_ALL=1; fi
+if ! cargo test --release > "$out/tests-full.txt" 2>&1; then
+	grep -E "test result|FAILED|panicked" "$out/tests-full.txt" >&2; echo "tests failed" >&2; exit 1
+fi
+grep -E "test result" "$out/tests-full.txt" | tee "$out/tests.txt"
+
+echo "== Reports, against their golden files"
+ae=./target/release/ae
+same=0; reordered=0; differ=0; skipped=0
+for g in tests/golden/*.txt; do
+	name=$(basename "$g" .txt)
+	first=$(head -1 "$g")
+	case "$name" in
+		variation_*) cmd="variation ${name#variation_}"; header=no ;;
+		justify_*) cmd="justify ${first#\# justify }"; header=yes ;;
+		*) cmd="report ${first#\# report }"; header=yes ;;
+	esac
+	if [ $all = no ]; then
+		case "$name" in variation_*|*_h4*|*_h5*|*_h6*|justify_gifts4|justify_compensation3) skipped=$((skipped + 1)); continue ;; esac
+	fi
+	{
+		if [ $header = yes ]; then echo "$first"; fi
+		# shellcheck disable=SC2086
+		$ae $cmd 2>/dev/null | grep -v '^\[[0-9.]*s\]$'
+	} > "$out/$name.txt"
+	if cmp -s "$out/$name.txt" "$g"; then same=$((same + 1))
+	elif [ "$(sort "$out/$name.txt")" = "$(sort "$g")" ]; then reordered=$((reordered + 1))
+	else differ=$((differ + 1)); echo "DIFFERS: $name ($cmd)"; fi
+done
+echo "reports: $same identical, $reordered identical up to line order, $differ different, $skipped skipped (run with --all)"
+echo "written to $out"
+[ $differ = 0 ]
