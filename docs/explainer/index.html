@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-application test explorer</title>
+<meta name="claude:search" content="An interactive explainer of the self-application test from argumentation ethics. You write a short history of two robots and one good, round by round, and a grid shows which robot each standard for counting dialogues protects in each round, and where the proposer loses its good. It also checks every short history exhaustively and loads the shortest counterexample, like a model checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f1ea,#15161b);--panel:light-dark(#ffffff,#1f2027);--ink:light-dark(#17171c,#eeece6);--mute:light-dark(#5d5b57,#a7a49c);--rule:light-dark(#d9d4c8,#34353e);
+--a:light-dark(#0b7a75,#3cc8c0);--b:light-dark(#c2410c,#ff8a4c);--ab:light-dark(#7c3aed,#b28cff);--fail:light-dark(#c8102e,#ff5d73);--ok:light-dark(#0b7a75,#3cc8c0);--rock:light-dark(#2a2a31,#0c0d10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--rock);color:#f4f1ea}
+h1,h2{font-family:Unbounded,"Instrument Sans",sans-serif;font-weight:700;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(30px,5vw,50px);max-width:20ch}
+h2{font-size:clamp(22px,3vw,32px)}
+header p{max-width:68ch;color:#d8d4ca;margin:0}
+header b{color:#fff}
+.lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:end}
+@media(max-width:800px){.lede{grid-template-columns:minmax(0,1fr)}}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#d8d4ca}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:4px;display:inline-block}
+main .wrap>p{max-width:70ch}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--ab);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:16px}
+table{border-collapse:separate;border-spacing:6px;width:100%;min-width:640px}
+th{font-weight:600;text-align:left;font-size:14px;color:var(--mute);vertical-align:bottom}
+th.r{text-align:center}
+td{height:46px;text-align:center;border-radius:8px;font-weight:600;font-size:15px}
+td.name{text-align:left;font-weight:400;padding-right:8px;width:30%}
+td.name small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+td.ev{height:auto}
+td.ev select{width:100%;padding:6px 4px;font-size:15px}
+td.ev .fixed{display:block;font-size:14px;color:var(--mute);font-weight:400;line-height:1.3}
+.cA{background:var(--a);color:#fff}.cB{background:var(--b);color:#fff}.cAB{background:var(--ab);color:#fff}.c0{background:transparent;border:1px dashed var(--rule);color:var(--mute)}
+td.lost{box-shadow:0 0 0 3px var(--fail)}
+td.out{opacity:.35}
+.v{font-size:14px;white-space:nowrap}
+.v.pass{color:var(--ok)}.v.fail{color:var(--fail)}
+tr.sep td{height:10px;padding:0}
+tr.sep td:first-child{border-top:1px solid var(--rule);border-radius:0}
+.dlg td{height:28px;font-size:13px;font-weight:400}
+.dA{background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--ink)}
+.dB{background:color-mix(in srgb,var(--b) 22%,transparent);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(16px,3vw,40px)}
+.cols h3{font-family:Unbounded,sans-serif;font-size:18px;font-weight:500;margin:0 0 6px}
+.cols p{margin:0 0 10px}
+#all{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+.row button{min-height:40px;font-size:15px;padding:6px 12px}
+.big{font-family:Unbounded,sans-serif;font-size:clamp(26px,4vw,40px);color:var(--fail);line-height:1}
+footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+code{font-size:14px;overflow-wrap:anywhere}
+a{color:inherit}
+@media(prefers-reduced-motion:no-preference){td{transition:background-color .25s,box-shadow .25s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap lede">
+  <div>
+   <h1>Can a rule survive being proposed?</h1>
+   <p>Robot <b>A</b> holds a good and proposes a standard: a rule for which dialogues count when two claims
+   to the same good conflict. Proposing uses the good. So a standard passes the <b>self-application test</b>
+   only if, on every history, it leaves A the good, and leaves it to A alone, for as long as A's proposal
+   relies on it. Write a history below, and watch each standard keep or lose A's good.</p>
+  </div>
+  <div class="key" aria-label="Colours in the grid">
+   <span><i class="sw cA"></i>A is protected</span>
+   <span><i class="sw cB"></i>B is protected</span>
+   <span><i class="sw cAB"></i>both: a conflict</span>
+   <span><i class="sw c0" style="border-color:#888"></i>no one</span>
+   <span><i class="sw" style="box-shadow:0 0 0 3px #ff5d73"></i>where A loses</span>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band">
+  <div class="wrap">
+   <div class="presets" id="presets" role="group" aria-label="Example histories"></div>
+   <div class="grid"><table id="t" aria-describedby="how"></table></div>
+   <p id="how" style="color:var(--mute);font-size:14px;margin-top:10px">Change any round's event; later rounds
+   adjust to who holds the good. A robot begins a dialogue relying on the good in a round where it holds the
+   good and argues. B always argues while it holds it. Faded cells are past the point the check looks at.</p>
+  </div>
+ </section>
+
+ <section class="band" style="background:var(--panel);border-block:1px solid var(--rule)">
+  <div class="wrap">
+   <h2>Every history, checked</h2>
+   <p>One history can only show a failure. A standard passes only if no history of the model refutes it,
+   so the page tries all of them, up to five rounds, and keeps the shortest counterexample for each row.</p>
+   <div id="all"></div>
+  </div>
+ </section>
+
+ <section class="band">
+  <div class="wrap cols">
+   <div>
+    <h3>Why the rivals fail</h3>
+    <p>Let B take the good. Under answerability A's earlier dialogue still counts, so A may take it back.
+    Under <i>later wins</i> B's counts instead; under <i>both count</i> A no longer has it alone; under
+    <i>neither counts</i> no one has it; and a privileged B wins every conflict. Each of these standards,
+    once proposed, licenses taking from its own proposer.</p>
+   </div>
+   <div>
+    <h3>Why a pause doesn't end the claim</h3>
+    <p>When does a dialogue stop counting? Lapse rules such as <i>only while arguing</i> (Murphy and
+    Callahan) or <i>only while holding</i> (possession as title) pass the test as it stands: they protect A
+    while its dialogue is in force. They fail <b>openness</b>: a claim stays open to criticism until its
+    proposer withdraws it, by letting go of the good. Lean proves that openness and fresh start leave
+    exactly one verdict, the first holder's until it lets go.</p>
+   </div>
+   <div>
+    <h3>What this page leaves out</h3>
+    <p>Bodies, force and drones; three or more robots; standards beyond these rows. The full model, where
+    a standard is any function from a history to the dialogues that count, is proved in Lean for every
+    length (<code>characterise</code>, <code>characteriseS</code>, <code>openness</code>). This page is
+    a small, separate re-implementation for illustration, not part of the evidence.</p>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="wrap">From <a href="https://github.com/e2/asteroid-ethics">Asteroid Ethics</a>, a formal model of
+ argumentation ethics: docs/justification/4-self-application-test.md and docs/premises.md (#32, #33).</div>
+</footer>
+
+<script>
+{
+const N = 5;
+const EV = {
+  A: [["keep","A keeps it"],["pause","A keeps it, stops arguing"],["take","B takes it"],["give","A gives it to B"],["drop","A drops it"]],
+  B: [["bkeep","B keeps it"],["back","A takes it back"],["bdrop","B drops it"]],
+  0: [["idle","Nobody takes it"],["apick","A picks it up"],["bpick","B picks it up"]]
+};
+const NEXT = {keep:"A",pause:"A",take:"B",give:"B",drop:0,bkeep:"B",back:"A",bdrop:0,idle:0,apick:"A",bpick:"B"};
+// rows: standard (who counts in a conflict) and lapse rule (when a dialogue stops counting)
+const ROWS = [
+  {id:"ans", name:"Answerability", note:"the earlier dialogue counts", pick:"early", lapse:"r4"},
+  {id:"later", name:"Later wins", note:"the later dialogue counts", pick:"late", lapse:"r4"},
+  {id:"both", name:"Both count", note:"every dialogue counts", pick:"both", lapse:"r4"},
+  {id:"neither", name:"Neither counts", note:"a conflict cancels both", pick:"none", lapse:"r4"},
+  {id:"priv", name:"B is privileged", note:"B's dialogue wins every conflict", pick:"B", lapse:"r4"},
+  {sep:true},
+  {id:"pause", name:"Only while arguing", note:"answerability, but a dialogue lapses when its robot stops arguing", pick:"early", lapse:"pause"},
+  {id:"title", name:"Only while holding", note:"answerability, but a dialogue lapses when another holds the good", pick:"early", lapse:"hold"}
+];
+const PRESETS = [
+  ["B takes it", ["keep","take","bkeep","back"]],
+  ["A pauses, B takes it", ["pause","take","bkeep","bkeep"]],
+  ["A gives it to B", ["keep","give","bkeep","bkeep"]],
+  ["A keeps it", ["keep","keep","keep","keep"]]
+];
+let ev = PRESETS[0][1].slice();
+
+// fix events so each is valid for who holds the good before it
+function normalise(e){
+  let h = "A"; const out = [];
+  for (let k = 0; k < N-1; k++){
+    const opts = EV[h].map(o=>o[0]);
+    const x = opts.includes(e[k]) ? e[k] : opts[0];
+    out.push(x); h = NEXT[x];
+  }
+  return out;
+}
+
+// rounds: round 0 is A picking the good up and proposing
+function rounds(e){
+  const r = [{holder:"A", argA:true, argB:false, relA:false, relB:false}];
+  let h = "A";
+  for (const x of e){
+    const nh = NEXT[x];
+    r.push({holder:nh, argA:x!=="pause", argB:nh==="B", relA:(x==="give"||x==="drop"), relB:x==="bdrop"});
+    h = nh;
+  }
+  return r;
+}
+
+// dialogues in force per round, under a lapse rule
+function dialogues(r, lapse){
+  const ds = []; const live = {A:null, B:null};
+  r.forEach((x,k)=>{
+    for (const w of ["A","B"]){
+      const d = live[w]; if (!d) continue;
+      const rel = w==="A" ? x.relA : x.relB;
+      const arg = w==="A" ? x.argA : x.argB;
+      const other = x.holder && x.holder!==w;
+      if (rel || (lapse==="pause" && !arg) || (lapse==="hold" && other)){ d.end = k; live[w] = null; }
+    }
+    for (const w of ["A","B"]){
+      const arg = w==="A" ? x.argA : x.argB;
+      if (!live[w] && x.holder===w && arg){ const d = {who:w, start:k, end:N}; ds.push(d); live[w] = d; }
+    }
+  });
+  return ds;
+}
+
+function cover(ds, k, pick){
+  const on = ds.filter(d=>d.start<=k && k<d.end);
+  if (on.length===0) return "0";
+  if (on.length===1) return on[0].who;
+  const [x,y] = on.sort((p,q)=>p.start-q.start);
+  if (pick==="early") return x.start<y.start ? x.who : "AB";
+  if (pick==="late") return y.start>x.start ? y.who : "AB";
+  if (pick==="both") return "AB";
+  if (pick==="none") return "0";
+  return "B";
+}
+
+// (a) the test as it stands: A alone while its proposal's dialogue is in force
+// (b) openness: A alone at every round until A lets go
+function judge(row, e){
+  const r = rounds(e), ds = dialogues(r, row.lapse);
+  const cov = r.map((_,k)=>cover(ds,k,row.pick));
+  const prop = ds.find(d=>d.who==="A" && d.start===0);
+  let rel = r.findIndex(x=>x.relA); if (rel<0) rel = N;
+  let a = -1, b = -1;
+  for (let k = 0; k < prop.end; k++) if (cov[k]!=="A"){ a = k; break; }
+  for (let k = 0; k < rel; k++) if (cov[k]!=="A"){ b = k; break; }
+  return {cov, ds, a, b, aEnd:prop.end, bEnd:rel};
+}
+
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const verdict = (f,lbl) => f<0 ? `<span class="v pass">${lbl} passes</span>` : `<span class="v fail">${lbl} fails, round ${f}</span>`;
+
+function draw(){
+  ev = normalise(ev);
+  const r = rounds(ev);
+  const head = `<tr><th>Round</th>${r.map((_,k)=>`<th class="r">${k}</th>`).join("")}<th>On this history</th></tr>`;
+  let h = "A";
+  const evRow = `<tr><td class="name">What happens<small>round 0: A picks up the good and proposes</small></td>`+
+    r.map((x,k)=>{
+      if (k===0) return `<td class="ev"><span class="fixed">A proposes</span></td>`;
+      const opts = EV[h]; const cur = ev[k-1]; h = NEXT[cur];
+      return `<td class="ev"><label class="sr" for="e${k}" hidden>Round ${k}</label><select id="e${k}" data-k="${k-1}" aria-label="Event in round ${k}">`+
+        opts.map(([v,l])=>`<option value="${v}"${v===cur?" selected":""}>${esc(l)}</option>`).join("")+`</select></td>`;
+    }).join("")+`<td></td></tr>`;
+  const holder = `<tr class="dlg"><td class="name">Holds the good</td>${r.map(x=>`<td class="${x.holder?"d"+x.holder:"c0"}">${x.holder||"nobody"}</td>`).join("")}<td></td></tr>`;
+  const body = ROWS.map(row=>{
+    if (row.sep) return `<tr class="sep"><td colspan="${N+2}"></td></tr>`;
+    const j = judge(row, ev);
+    const lost = row.lapse==="r4" ? j.a : (j.b>=0 ? j.b : j.a);
+    const end = row.lapse==="r4" ? j.aEnd : j.bEnd;
+    return `<tr><td class="name">${esc(row.name)}<small>${esc(row.note)}</small></td>`+
+      j.cov.map((c,k)=>`<td class="c${c}${k===lost?" lost":""}${k>=end?" out":""}">${c==="0"?"–":c==="AB"?"A+B":c}</td>`).join("")+
+      `<td>${row.lapse==="r4" ? verdict(j.a,"test") : verdict(j.a,"test")+"<br>"+verdict(j.b,"openness")}</td></tr>`;
+  }).join("");
+  document.getElementById("t").innerHTML = head+evRow+holder+body;
+  document.querySelectorAll("#presets button").forEach((b,i)=>b.setAttribute("aria-pressed", String(PRESETS[i][1].join()===ev.join())));
+}
+
+// every history of N rounds
+function all(){
+  const hs = [];
+  const go = (h, e) => { if (e.length===N-1){ hs.push(e); return; } for (const [x] of EV[h]) go(NEXT[x], e.concat(x)); };
+  go("A", []);
+  return hs;
+}
+function firstFail(row, hs, key){
+  let best = null;
+  for (const e of hs){ const f = judge(row, e)[key]; if (f>=0 && (!best || f<best.f)) best = {f, e}; }
+  return best;
+}
+function drawAll(){
+  const hs = all();
+  document.getElementById("all").innerHTML = ROWS.filter(r=>!r.sep).map(row=>{
+    const fa = firstFail(row, hs, "a"), fb = row.lapse==="r4" ? null : firstFail(row, hs, "b");
+    const w = fa || fb;
+    const txt = row.lapse==="r4"
+      ? (fa ? `fails the test, earliest in round ${fa.f}` : `passes the test on all ${hs.length} histories`)
+      : `passes the test on all ${hs.length}; ${fb ? `fails openness, earliest in round ${fb.f}` : "passes openness"}`;
+    return `<div class="row"><div><b>${esc(row.name)}</b><br><span style="color:var(--mute)">${esc(txt)}</span></div>`+
+      `<span class="v ${w?"fail":"pass"}">${w?"refuted":"survives"}</span>`+
+      (w ? `<button type="button" data-w="${esc(w.e.join(","))}">Show it</button>` : `<span></span>`)+`</div>`;
+  }).join("");
+}
+
+document.getElementById("presets").innerHTML = PRESETS.map(([n])=>`<button type="button">${esc(n)}</button>`).join("");
+document.getElementById("presets").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b) return;
+  ev = PRESETS[[...b.parentNode.children].indexOf(b)][1].slice(); draw();
+});
+document.getElementById("t").addEventListener("change", e=>{
+  const s = e.target.closest("select"); if (!s) return;
+  ev[+s.dataset.k] = s.value; draw();
+  const n = document.getElementById(s.id); if (n) n.focus();
+});
+document.getElementById("all").addEventListener("click", e=>{
+  const b = e.target.closest("button[data-w]"); if (!b) return;
+  ev = b.dataset.w.split(","); draw();
+  document.getElementById("t").scrollIntoView({behavior:"smooth", block:"center"});
+});
+const hot = window.claude?.hot;
+hot?.snapshot?.(()=>({ev}));
+const start = d => { if (d && Array.isArray(d.ev)) ev = d.ev; draw(); drawAll(); };
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

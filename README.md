@@ -197,6 +197,7 @@ tool is `ae`.
 |---|---|
 | [`docs/paper.md`](docs/paper.md) | the paper draft: start here for the argument |
 | [`docs/paper-short.md`](docs/paper-short.md) | the short version for submission (about 3,000 words): self-ownership, uniqueness among all standards, the normative step, and the exemption's duration |
+| [`docs/explainer/index.html`](docs/explainer/index.html) | an interactive page on the self-application test: write a history of two robots and a good, and see which standards keep the proposer its good; it checks every history up to five rounds. Illustration only, not evidence |
 | [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, the criticisms it answers |
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
