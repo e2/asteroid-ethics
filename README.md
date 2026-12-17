@@ -186,7 +186,7 @@ lean Justify.lean                         # no output means every proof checks (
 
 `./reproduce.sh` does all of this in one run: it checks the proofs and their axioms, runs the tests, and
 writes every report a golden file pins into `out/`, comparing each with its golden file (`--all` adds the
-slow ones: about 15 minutes and 14 GB). Every command is listed in [`rust/README.md`](rust/README.md). *AE* stands for Argumentation Ethics; the
+slow ones: about 30 minutes, 6 GB at most). Every command is listed in [`rust/README.md`](rust/README.md). *AE* stands for Argumentation Ethics; the
 tool is `ae`.
 
 ## Map

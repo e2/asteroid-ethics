@@ -6,7 +6,7 @@
 #   ./reproduce.sh            the quick reports (the golden test's default selection is a subset; this
 #                             regenerates all but the slow ones: engine reports at h=4 and over, and the
 #                             variation studies)
-#   ./reproduce.sh --all      every report, about 15 minutes and up to 14 GB
+#   ./reproduce.sh --all      every report: about 30 minutes, 6 GB at most (27 min, 6.2 GB measured)
 #   ./reproduce.sh --all OUT  write the reports into OUT (default: out/)
 #   AE_MEMORY_KB=14000000 ./reproduce.sh --all   stop rather than swap if a report needs more memory
 #
@@ -68,6 +68,6 @@ for g in tests/golden/*.txt; do
 	elif [ "$(sort "$out/$name.txt")" = "$(sort "$g")" ]; then reordered=$((reordered + 1))
 	else differ=$((differ + 1)); echo "DIFFERS: $name ($cmd)"; fi
 done
-echo "reports: $same identical, $reordered identical up to line order, $differ different, $skipped skipped (run with --all)"
+echo "reports: $same identical, $reordered identical up to line order, $differ different, $skipped skipped$([ $skipped = 0 ] || echo ' (run with --all)')"
 echo "written to $out"
 [ $differ = 0 ]
