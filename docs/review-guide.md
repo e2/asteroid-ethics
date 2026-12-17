@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 4,100 lines, 248 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 4,200 lines, 253 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -52,7 +52,7 @@ prose, the results built on it say something else too:
 **Questions most worth an answer.**
 - Do the theorem statements say what the header comment and justification.md §5 say? A proof can be
   correct and its statement narrower than its prose. The statements to read first are `characterise`,
-  `answerability_unique`, `r4_unique`, `rivals_every_length`, `window` and `windowN`.
+  `answerability_unique`, `characteriseS`, `r4_unique`, `rivals_every_length`, `window` and `windowN`.
 - Are any hypotheses unsatisfiable, or satisfiable only in degenerate cases, so that a theorem holds
   vacuously? The `_needed` and `_axioms` theorems are the project's own checks of this; are there gaps?
 - `AE.Exec` is a transcription of `rust/src/justify.rs`, not a proof about the Rust code. The link is

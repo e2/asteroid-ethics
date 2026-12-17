@@ -1181,7 +1181,13 @@ lapse rule, with `Begins` and `EndsByR5`.
 
 So the claim is conditional, and should be read so. Given exclusive first-holder cover until letting go,
 propagated by fresh start, answerability's verdict is the only one (`characterise`, `answerability_unique`),
-and R4 is the only lapse rule (`openness`, `r4_unique`). Each hypothesis is needed (`fresh_start_needed`,
+and R4 is the only lapse rule (`openness`, `r4_unique`). The same holds for any number of goods, for
+standards that make one good's verdict depend on every good's history ("whoever holds more goods"): a
+standard is then a family, one per good, each reading the joint history, and the test and fresh start are
+stated good by good, a split cutting every good at the same round. These are instances of `Openness` and
+`FreshStartL`, whose round can be the joint holding, so `openness` gives first possession on every good
+(`characteriseS`), and answerability read good by good meets both (`answerabilityS_conditions`,
+`answerabilityS_unique`). Each hypothesis is needed (`fresh_start_needed`,
 `test_needed`, `openness_needed`), and so is the word "alone": weakened to "the first holder is covered",
 the test is met by every dialogue counting, which starts afresh and covers a taker beside the holder
 (`covered_admits_every`). "Alone" is the weakened test plus the
@@ -1233,7 +1239,7 @@ each here (literature ids from literature.md):
 | use of scarce means: standing room, sustenance | F3, reliance | derived for near goods (#3); far goods need R10 or R11 (#4) |
 | arguing is public, between real others (S3) | F2, two robots in symmetric roles | a fact, not argued |
 | universalisability, identical rights (S6, S16) | renaming robots renames the verdict | derived (#23, `impartial`); for potential arguers a discrepancy (S16, #11) |
-| prior and later: the first user's claim (S15) | `r`, who holds without force | derived, unique given the test and fresh start (#32, one good: open question 013) |
+| prior and later: the first user's claim (S15) | `r`, who holds without force | derived, unique given the test and fresh start (#32, any number of goods: `characteriseS`) |
 | a claim stays open to the indefinite community (S5, S7) | R1 counterfactual dialogues; openness (R13) | premised (R1), R4 derived from openness (#33) |
 | agreement not under threat of violence (S4) | duress, R10 | premised, with textual support |
 | truthfulness, competence, dedication (S4) | none: a history records control, not statements | not modelled; deception is C8, a convention |

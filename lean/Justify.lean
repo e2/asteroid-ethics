@@ -29,6 +29,8 @@ Proved here, with no premise beyond these definitions:
   dialogues that count), those that pass the self-application test and start afresh once every counted
   dialogue has lapsed cover each point with `r`'s robot, and answerability is one of them
   (`answerability_axioms`). Neither condition can be dropped (`fresh_start_needed`, `test_needed`).
+* `characteriseS`, `answerabilityS_unique`: the same for any number of goods, for standards under which a
+  good's verdict may depend on every good's history.
 * `openness`, `r4_unique`: R4 derived. Whatever the lapse rule (any predicate, which may depend on pauses or
   anything a round records), if dialogues are in force where they begin and lapse by the time their robot
   lets go (R5), openness (the proposer keeps the good until it lets go) and fresh start give `r`'s verdict:
@@ -1557,6 +1559,87 @@ theorem reset_lapse_fails (sel : List (Holder Bool × Option Bool) → Nat → P
   exact hr 0 (Nat.le_refl _) (by decide) true hh rfl
 
 end Openness
+
+/-! ## Several goods, characterised (open question 013)
+
+`characterise` reads one good's history. A standard for several goods may make one good's verdict depend on
+the others' histories ("whoever holds more goods"). Here a standard is a family `sel k`, one per good, each
+reading the whole joint history `List (K → Holder R)`. The test and fresh start are stated good by good over
+joint histories, so a split cuts every good at the same round. Both are instances of `Openness` and
+`FreshStartL` with a round that is the joint holding and `hold` reading good `k`, and `openness`, proved for
+any round type, gives the characterisation. Answerability, read good by good (`selAS`), meets both
+(`answerabilityS_conditions`), so the conditions aren't vacuous and every standard that meets them agrees
+with it at every point of every good (`answerabilityS_unique`). -/
+
+section CharacteriseS
+
+/-- R4 on good `k`'s track of a joint history: a dialogue begun `n` rounds back is in force `j` rounds back
+until its robot lets the good go. -/
+def inS (k : K) (q : List (K → Holder R)) (n j : Nat) : Prop := inR4 (track k q) n j
+
+theorem coversL_track (k : K) (q : List (K → Holder R)) (C : Nat → Prop) (j : Nat) (y : R) :
+    coversL (fun f : K → Holder R => f k) (inS k) q C j y ↔ coversL id inR4 (track k q) C j y := by
+  simp only [coversL, inS, track, List.map_id, List.length_map]
+
+theorem track_append (k : K) (a e : List (K → Holder R)) (c : K → Holder R) :
+    track k (a ++ c :: e) = track k a ++ c k :: track k e := by
+  simp [track]
+
+/-- **Several goods, characterised.** If each good's standard, reading every good's history, passes the
+self-application test and starts afresh, then the robots it covers at a point are exactly `r`'s for that
+good's track: first possession, good by good, whatever the other goods' histories. -/
+theorem characteriseS (sel : K → List (K → Holder R) → Nat → Prop)
+    (hT : ∀ k, Openness (fun f : K → Holder R => f k) (inS k) (sel k))
+    (hM : ∀ k, FreshStartL (fun f : K → Holder R => f k) (inS k) (sel k))
+    (k : K) (q : List (K → Holder R)) (j : Nat) (hj : j < q.length) (y : R) :
+    coversL (fun f : K → Holder R => f k) (inS k) q (sel k q) j y ↔ r ((track k q).drop j) = some y := by
+  have hB : Begins (fun f : K → Holder R => f k) (inS k) := by
+    intro q n y _ _ y' _; simp [lets]
+  have h5 : EndsByR5 (fun f : K → Holder R => f k) (inS k) := by
+    intro q n j y _ _ hh inf
+    exact inf y hh
+  exact openness _ (inS k) (sel k) hB h5 (hT k) (hM k) q.length q (Nat.le_refl _) j hj y
+
+/-- Answerability for several goods: on each good, the dialogues `counts` counts on its track. -/
+def selAS (k : K) (q : List (K → Holder R)) (n : Nat) : Prop := selA (track k q) n
+
+/-- **Answerability meets both conditions**, good by good. -/
+theorem answerabilityS_conditions (k : K) :
+    Openness (fun f : K → Holder R => f k) (inS k) (selAS (R := R) k) ∧
+      FreshStartL (fun f : K → Holder R => f k) (inS k) (selAS (R := R) k) := by
+  obtain ⟨_, _, hO, hF⟩ := r4_conditions (R := R)
+  constructor
+  · intro q x hx j hj nl y
+    rw [coversL_track]
+    exact hO (track k q) x (by simpa [track] using hx) j (by simpa [track_length] using hj)
+      (by simpa [track] using nl) y
+  · intro a c e hne lapsed j hj y
+    rw [coversL_track, coversL_track]
+    have := hF (track k a) (c k) (track k e) (by simpa [track] using hne) (by
+      intro n hn1 hn2 hs y' hh j' hj'
+      have := lapsed n (by simpa [track_length] using hn1) (by simpa [track_length, track_append] using hn2)
+        (by simpa [selAS, track_append] using hs) y' (by simpa [track, List.map_append] using hh) j'
+        (by simpa [track_length] using hj')
+      simpa [inS, track_append] using this) j (by simpa [track_length] using hj) y
+    have e1 : selAS k (a ++ c :: e) = selA (track k a ++ c k :: track k e) := by
+      funext n; simp only [selAS, track_append]
+    have e2 : selAS k (a ++ [c]) = selA (R := R) (track k a ++ [c k]) := by
+      funext n; simp [selAS, track]
+    rw [e1, e2, track_append, show track k (a ++ [c]) = track k a ++ [c k] by simp [track]]
+    exact this
+
+/-- **Uniqueness for several goods**: every family of standards that passes the test and starts afresh,
+good by good, covers each point of each good with the robots answerability does. -/
+theorem answerabilityS_unique (sel : K → List (K → Holder R) → Nat → Prop)
+    (hT : ∀ k, Openness (fun f : K → Holder R => f k) (inS k) (sel k))
+    (hM : ∀ k, FreshStartL (fun f : K → Holder R => f k) (inS k) (sel k))
+    (k : K) (q : List (K → Holder R)) (j : Nat) (hj : j < q.length) (y : R) :
+    coversL (fun f : K → Holder R => f k) (inS k) q (sel k q) j y ↔
+      coversL (fun f : K → Holder R => f k) (inS k) q (selAS k q) j y := by
+  rw [characteriseS sel hT hM k q j hj y,
+    characteriseS selAS (fun k => (answerabilityS_conditions k).1) (fun k => (answerabilityS_conditions k).2) k q j hj y]
+
+end CharacteriseS
 
 /-! ## Forced sale (`ae justify sale`, result 37)
 
