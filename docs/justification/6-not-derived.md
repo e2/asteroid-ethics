@@ -74,3 +74,22 @@ by a role, institutional duties, joint production, negligent omission, partial a
 claimants at once are not modelled. The model's rules say who may use what, so a duty that isn't a use of
 means can be stated only through its enforcement. Neither verdict depends on outcomes: both follow from the
 test and the readings named.
+
+**Rival acquisition principles.** Possession is fixed by three principles (`title_unique`): nobody is
+entitled before the first round (P0), title to an unclaimed good begins with control (P1, homesteading),
+and title persists until release (P2). Each rival principle of acquisition replaces one of them, and the
+test classifies it:
+
+| Principle | Replaces | Verdict |
+|---|---|---|
+| labour: dropping a good one worked on lets nothing go | P2, for worked goods | **consistent**: it passes the test too, so it is a convention (C7, `ae justify labour`) |
+| declaration or discovery: title by claiming or seeing, without control | P1 | **refuted** given R5 (#8) |
+| need: title to what one lacks | P1 and P2 | **refuted**: need gives no title, and withholding read as prevention fails unless need yields to possession (#26, `never_held`) |
+| common access: anyone may use a rivalrous good | P1 (no title ever, `title_needs_p1`) | **refuted** for rivalrous goods: a standard counting every dialogue leaves the proposer unguaranteed (`all_fails_every`, #2); for copies it is forced (#7) |
+| maintenance: title lapses when the holder stops using or holding | P2 | **refuted under openness**: "only while holding" passes the test as it stands and fails openness (#33, `openness_needed`) |
+| joint appropriation by agreement | P1, for co-owners | **refuted** as title: sharing is delivery (#28); goods taken up together are joint use (#59) |
+| a price or a vote: title by paying or by majority | P2 | **refuted**: a forced sale is a taking (#37, `forced_sale`); a majority's ruling makes no title (#20) |
+
+So among the rivals modelled, only labour's variant is consistent, and it changes P2 for worked goods
+alone. P1, homesteading, is not derived from arguing: what is shown is that each rival to it is refuted,
+under the premises named, or forced only for copies.
