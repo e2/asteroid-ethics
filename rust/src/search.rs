@@ -149,10 +149,12 @@ pub fn reach(ctx: &Ctx, maxd: Option<usize>) -> Reach {
     let mut first: FxHashMap<usize, usize> = FxHashMap::default();
     while !frontier.is_empty() && maxd.is_none_or(|m| depth < m) {
         depth += 1;
-        let (keys, fails) = frontier
+        // new states go straight into sharded sets, so a successor found by many states is stored once
+        const SHARDS: usize = 256;
+        let shards: Vec<std::sync::Mutex<FxHashSet<Key>>> = (0..SHARDS).map(|_| std::sync::Mutex::new(FxHashSet::default())).collect();
+        let fails = frontier
             .par_chunks(64)
             .map(|chunk| {
-                let mut keys: FxHashSet<Key> = FxHashSet::default();
                 let mut fails = 0u16;
                 let mut local = Counts::default();
                 for (st, r) in chunk {
@@ -160,21 +162,28 @@ pub fn reach(ctx: &Ctx, maxd: Option<usize>) -> Reach {
                     step(ctx, st, *r as usize, &mut local);
                     for s2 in local.keys() {
                         fails |= conclusion(ctx, &settle(ctx, s2)).fails;
-                        keys.insert(key_of(s2, (r + 1) % per));
+                        let k = key_of(s2, (r + 1) % per);
+                        if !seen.contains(&k) {
+                            use std::hash::{BuildHasher, Hash, Hasher};
+                            let mut h = rustc_hash::FxBuildHasher.build_hasher();
+                            k.hash(&mut h);
+                            shards[(h.finish() >> 32) as usize % SHARDS].lock().unwrap().insert(k);
+                        }
                     }
                 }
-                (keys, fails)
+                fails
             })
-            .reduce(|| (FxHashSet::default(), 0), |(mut a, fa), (b, fb)| {
-                a.extend(b);
-                (a, fa | fb)
-            });
+            .reduce(|| 0, |a, b| a | b);
+        let keys: Vec<Key> = shards.into_iter().flat_map(|m| m.into_inner().unwrap()).collect();
         for i in 0..FAIL_TEXT.len() {
             if fails & (1 << i) != 0 {
                 first.entry(i).or_insert(depth);
             }
         }
         frontier = keys.into_iter().filter(|k| seen.insert(*k)).collect();
+        if std::env::var_os("AE_PROGRESS").is_some() {
+            eprintln!("round {depth}: {} new, {} states, failures so far {}", frontier.len(), seen.len(), first.len());
+        }
     }
     let mut fails: Vec<(usize, usize)> = first.into_iter().collect();
     fails.sort_by_key(|&(a, d)| (d, a));
