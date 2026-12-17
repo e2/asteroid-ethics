@@ -69,7 +69,9 @@ argument. A critic who denies that justification is argumentative must argue for
 argument is a challenge. Granting this step, the premise holds for every rule anyone challenges, and with
 universality the bridge holds there (AE-M `bridge_on_challenged`). It reaches nothing unchallenged: with
 no challenge, a rule that permits no proposal may be counted justified, and it fails the test (AE-M
-`unchallenged_not_enough`). So the objection is answered for every critic who raises it. It isn't answered
+`unchallenged_not_enough`). The step from asking to accepting is a premise, not a fact (AE-M
+`challenge_premise_needed`). But the sceptic who asks "why argue at all?" challenges every rule, and so
+accepts the whole of the premise it questions (AE-M `global_challenge_iff`). So the objection is answered for every critic who raises it. It isn't answered
 for an agent that never asks, and none is needed: such an agent proposes nothing to be refuted. The answer
 also creates no obligation to argue. Having argued before doesn't oblige anyone to argue again, and the
 model offers no route from that fact to a duty.

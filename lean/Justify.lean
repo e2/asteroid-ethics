@@ -4417,7 +4417,9 @@ some proposal of it, answering the challenge, is permitted. That is argumentativ
 to the rules someone challenges. With universality it gives the bridge there (`bridge_on_challenged`). It
 reaches nothing nobody challenges: with no challenge, a rule that permits no proposal may be counted
 justified and fails the test (`unchallenged_not_enough`). The step from a challenge to that acceptance is
-the premise; the theorem fixes its scope. -/
+the premise; the theorem fixes its scope. The premise is not derived from the facts
+(`challenge_premise_needed`), and the sceptic's global "why argue?", which challenges every rule, accepts
+exactly argumentative justification (`global_challenge_iff`). -/
 
 /-- A challenge accepts argumentative justification for the rule challenged. -/
 def ChallengeAccepts (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop)
@@ -4433,6 +4435,19 @@ theorem bridge_on_challenged (allows : N → U → Prop) (means : P → U → Pr
   intro n c j q
   obtain ⟨p, hp⟩ := acc n c j
   exact closure allows n _ _ (use n q) (uni n j p q hp)
+
+/-- The challenge premise is not derived from the facts: a rule that is challenged, counted justified and
+permits no proposal of itself is consistent with every fact about the test, use and closure. -/
+theorem challenge_premise_needed :
+    ¬ ChallengeAccepts (fun (_ : Unit) (_ : Bool) => False) (fun _ p u => u = p) (fun _ => True)
+      (fun _ => True) :=
+  fun acc => by obtain ⟨p, hp⟩ := acc () trivial trivial; exact hp p rfl
+
+/-- The global sceptic asks "why argue at all?", which challenges every rule. Its challenge then accepts
+exactly argumentative justification, Stayton's P1, for every rule. -/
+theorem global_challenge_iff (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop) :
+    ChallengeAccepts allows proposing Justified (fun _ => True) ↔ Argumentative allows proposing Justified :=
+  ⟨fun acc n j => acc n trivial j, fun arg n _ j => arg n j⟩
 
 end Publicity
 
