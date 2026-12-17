@@ -855,6 +855,24 @@ theorem joint_arguing_rules_out_exclusive {T : Type} (held exclusive : T → Pro
     (shared : ¬ exclusive t) : ¬ Presupposes held exclusive :=
   fun p => shared (p t h)
 
+/-- **The criterion is the same for every body.** Where one holder at a time is a fact (F4), as for a body
+that is one robot's alone, every point where its dialogue is held has the robot as the body's one holder,
+so exclusive control *is* a presupposition under the same criterion. What separates an ordinary body from
+a shared organ is that fact, not the criterion (`joint_arguing_rules_out_exclusive` is the other case). -/
+theorem criterion_exclusive_for_own_body {T : Type} (held : T → Prop) (holderAt : T → Holder R) (v : R)
+    (control : ∀ t, held t → holderAt t = some v) :
+    Presupposes held (fun t => ∀ w, holderAt t = some w → w = v) :=
+  fun t h _ hw => Option.some.inj (hw.symm.trans (control t h))
+
+/-- The two cases together: with the same criterion, a body held by its robot alone at every point of its
+dialogue presupposes exclusive control, and a part another uses at some point of the dialogue does not. -/
+theorem criterion_separates_by_fact {T : Type} (held : T → Prop) (holderAt : T → Holder R) (v : R)
+    (sharedAt : T → Prop) :
+    ((∀ t, held t → holderAt t = some v) → Presupposes held (fun t => ∀ w, holderAt t = some w → w = v)) ∧
+      ((∃ t, held t ∧ sharedAt t) → ¬ Presupposes held (fun t => ¬ sharedAt t)) :=
+  ⟨criterion_exclusive_for_own_body held holderAt v, fun ⟨t, h, sh⟩ =>
+    joint_arguing_rules_out_exclusive held (fun t => ¬ sharedAt t) t h (fun n => n sh)⟩
+
 /-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
 norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
 of `v`'s life contradicts `v`'s counted dialogue there. The proposer's standpoint doesn't enter: `v`'s
