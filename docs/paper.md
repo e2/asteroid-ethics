@@ -397,8 +397,9 @@ test, while proportionate force to recover what was taken is permitted for as lo
 
 Slenzok (2022) reads argumentation ethics as a theory of conflict-freedom, resting on Apel's consensus
 theory of truth. His "indefinite community of arguers" is what the model calls R1: dialogues never held
-count. In the model, R1 is not taken from a theory of truth; it is the verdict of every standard that passes its
-own test and starts afresh. The model also separates two things Slenzok joins. A norm with one decision-maker for everything is
+count. In the model, R1 is not taken from a theory of truth: for a good, it is the verdict of every standard that
+passes its own test and starts afresh; for bodies, that a dialogue prevented by force counts is part of
+the definitions. The model also separates two things Slenzok joins. A norm with one decision-maker for everything is
 conflict-free, and Slenzok concedes it is consistent; the test refutes it all the same ("sovereign",
 ledger #23). AE itself leaves an unheld good to anyone, and a fact, not the norm, settles who takes it first.
 So the test, not conflict-freedom, does the selecting. His ventilator example, a right to care for two

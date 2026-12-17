@@ -34,12 +34,13 @@ a computer to check completely, and asks it every one of those questions.
 The short version: **more than the critics said, less than the fans hoped, and exactly where the line
 runs.**
 
-- **You own your body.** This follows, for any number of robots and any length of history, under the one
-  standard of fair argument that passes its own test and starts afresh once its dialogues have lapsed: any
-  standard that does both gives the same verdict. Each of the rivals tried fails its own test: "the latest
-  argument wins", "only arguments actually held count", "the means are shared" and "a privileged robot's
-  word counts". What the test asks is itself a premise: that arguing leaves the proposer its means alone,
-  and that dialogues never held count too. The model also checks "might makes right" and "the majority decides"
+- **You own your body.** This follows, for any number of robots and any length of history, under
+  answerability, the one standard of fair argument tried that passes its own test. Each rival fails it:
+  "the latest argument wins", "only arguments actually held count", "the means are shared" and "a
+  privileged robot's word counts". For a good the result is stronger: any standard at all that passes the
+  test and starts afresh once its dialogues have lapsed gives answerability's verdict (proved for one
+  good). What the test asks is itself a premise: that arguing leaves the proposer its means alone, and,
+  for bodies, that an argument force prevented still counts. The model also checks "might makes right" and "the majority decides"
   separately and refutes them.
 - **Owning other things needs one more assumption.** Standing room and the fuel you run on come with
   arguing. How a good is taken up and let go is part of the model (D2), not derived; what is derived is
