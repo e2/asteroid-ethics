@@ -38,7 +38,8 @@ that still refutes a surcharge after the act; anyone may stop an aggression, but
 forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
-withholding as prevention fails the test (positive duties to provide are not modelled). Every norm that agrees with the counted dialogues is impartial, since renaming
+withholding as prevention fails the test (a positive duty, as a directed duty unenforced, is refuted only where performing it crowds out the bearer's
+arguing, and is otherwise left open: `crowding_out_refuted`, `compatible_duty_passes`). Every norm that agrees with the counted dialogues is impartial, since renaming
 robots renames the verdict, and a norm that treats robots differently by name disagrees with them somewhere. Every result is a fact about a rule; the one normative premise, that a justified rule
 passes the test, is stated, and its role is proved. Read as a constraint on admissible norms, it plays the part "ought implies can" plays for the
 unless clause of Russell's barrier; Lean checks a two-field analogue of that barrier (facts about rules,

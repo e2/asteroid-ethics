@@ -68,7 +68,7 @@ language can't state it, so the model says nothing of it either way; this is not
 | A duty | Its form in the model | Status | Verdict |
 |---|---|---|---|
 | to give a good to one in need | need as title, or withholding as prevention | refuted | refuted: need gives no title, and withholding read as prevention fails the test unless need yields to possession wherever they meet, whatever settles ties (#26, `never_held`, `omission_dilemma`) |
-| to act with one's body for another | force against one that fails to act | refuted as enforced; not expressible unenforced | refuted as an enforceable duty: an omission uses no one's means, so its degree is 0, and every reading that passes gives no force at degree 0 (#6, `capability_refuted`). A duty never enforced is not a right, and the model, which tests what may be enforced, says nothing of it |
+| to act with one's body for another | force against one that fails to act | refuted as enforced; unenforced, refuted only if it crowds out arguing, else open (`AE.Form`, section Directed) | refuted as an enforceable duty: an omission uses no one's means, so its degree is 0, and every reading that passes gives no force at degree 0 (#6, `capability_refuted`). A duty never enforced is not a right, and the model, which tests what may be enforced, says nothing of it |
 | to keep a promise of aid | a binding promise | refuted | refuted under both readings of a promise; read as letting go when due, it transfers what was promised (#18, C2) |
 | to answer for what one's act causes | an aggression's degree that counts consequences | open | a convention: counting consequences and not counting them both pass, but a need can't count (#38, C11); a burden imposed by an act needs the receiver's consent under R14 (#40); an act done on another's lie is the deceiver's only under authorship (#50, C5) |
 
@@ -126,7 +126,13 @@ restated test settles:
 | a duty to act, a claim | open: expressible here, but invisible to the test (`duties_invisible` is not a refutation) | nothing, as such: outcomes with the same verdicts pass alike | `duties_invisible` |
 | a duty's enforcement on a proposer's means | refuted | refuted, for any rule that never permits two uses excluding each other | `enforcement_fails` |
 | a verdict per resource (the core) | as in the core (#1–#4) | the special case where verdicts don't depend on kind | `passesO_coarse` |
+| a directed duty, unenforced: a bearer owes a claimant an act at a time | refuted if performing it excludes a use arguing makes; else open | an honouring, consistent rule fails exactly then; otherwise the rule permitting both passes | `crowding_out_refuted`, `compatible_duty_passes`, `duty_by_slot` |
+| to whom a duty is owed, and its waiver | open: a convention | honouring reads who owes what when, never to whom; a waiver removes the duty | `claimant_irrelevant`, `claim_correlative`, `waiver_removes` |
 
-So the richer language adds no verdict the core lacks: the test fixes one stick of each bundle, the uses
-arguing makes, and reaches duties and claims only through what enforcing them permits. Which bundles,
-duties and claims are justified beyond that is not the test's question.
+So the richer language adds one verdict the core lacks: a duty, read with deontic logic's "ought implies
+may", reaches the test without enforcement, and is refuted exactly when performing it crowds out a use
+arguing makes (a duty of service at every moment, or one owed when the bearer would argue). Otherwise the
+test fixes one stick of each bundle, the uses arguing makes, and leaves duties and claims open: a positive
+duty compatible with arguing, such as a rescue at a moment the rescuer isn't arguing, is neither refuted nor
+required, and to whom it is owed is a convention. Which bundles, duties and claims are justified beyond
+that is not the test's question.

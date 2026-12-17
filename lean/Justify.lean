@@ -5292,6 +5292,103 @@ theorem split_right :
 
 end Outcomes
 
+/-! ## Directed duties (Hohfeld; review 2026-12-17, item 4)
+
+`Outcome` holds duties as an undirected set, so the test can only reach them through enforcement. Here a
+duty is directed, as Hohfeld's correlatives have it: a bearer owes a claimant an act at a time, and the
+claimant's claim is the same fact seen from the other side (`claim_correlative`). Performing an act uses
+some of the bearer's means (`perf`). A rule *honours* its duties if it permits every use their performance
+makes, which is deontic logic's "ought implies may"; it is *consistent* if it never permits two uses that
+exclude each other. No enforcement enters. Then:
+* **a duty that crowds out arguing is refuted, unenforced**: if performing it excludes a use some
+  proposer's arguing makes, an honouring, consistent rule fails the test (`crowding_out_refuted`). A duty of
+  service at every moment, or one owed exactly when the bearer would argue, is of this kind;
+* **a duty compatible with arguing passes**: where no performance excludes an arguing use, the rule that
+  permits both passes, honours the duty and is consistent (`compatible_duty_passes`); rescue at a moment the
+  rescuer isn't arguing is the example (`duty_by_slot`). So positive duties are not refuted as such: their
+  status is open, as for #6's unenforced duty, and only enforcement on the bearer's means, or performance
+  that crowds out arguing, is refuted;
+* **the claimant doesn't matter to the test**: honouring depends only on who owes what when, never on
+  to whom (`claimant_irrelevant`). Directedness is real content (who may waive, who may sue) that the test
+  leaves to convention;
+* **a claimant's waiver removes the duty** (`waiver_removes`), Hohfeld's power: a refuted duty, once
+  waived, constrains nothing.
+
+This answers the review's question in the model's terms: a positive duty is incompatible with the means
+of arguing exactly when its performance excludes a use arguing makes, and otherwise is neither refuted
+nor required by the test. -/
+
+section Directed
+
+variable {P A T U : Type}
+
+/-- A directed duty: `owes b c a t`, the bearer `b` owes the claimant `c` the act `a` at time `t`. -/
+structure Directed (P A T : Type) where
+  owes : P → P → A → T → Prop
+
+/-- Hohfeld's correlative: the claimant's claim against the bearer. -/
+def ClaimAgainst (d : Directed P A T) (c b : P) (a : A) (t : T) : Prop := d.owes b c a t
+
+theorem claim_correlative (d : Directed P A T) (c b : P) (a : A) (t : T) :
+    ClaimAgainst d c b a t ↔ d.owes b c a t := Iff.rfl
+
+/-- A rule (its permitted uses) honours the duties if it permits every use their performance makes. -/
+def Honours (allows : U → Prop) (perf : P → A → T → U → Prop) (d : Directed P A T) : Prop :=
+  ∀ b c a t, d.owes b c a t → ∀ u, perf b a t u → allows u
+
+def ConsistentU (allows : U → Prop) (excl : U → U → Prop) : Prop :=
+  ∀ u v, allows u → allows v → ¬ excl u v
+
+def PassesU (allows : U → Prop) (means : P → U → Prop) : Prop := ∀ p u, means p u → allows u
+
+theorem crowding_out_refuted (allows : U → Prop) (perf : P → A → T → U → Prop) (d : Directed P A T)
+    (excl : U → U → Prop) (means : P → U → Prop) (hon : Honours allows perf d) (cons : ConsistentU allows excl)
+    (b c : P) (a : A) (t : T) (owed : d.owes b c a t) (e : U) (pe : perf b a t e) (q : P) (u : U)
+    (mu : means q u) (x : excl e u) : ¬ PassesU allows means :=
+  fun h => cons e u (hon b c a t owed e pe) (h q u mu) x
+
+theorem compatible_duty_passes (perf : P → A → T → U → Prop) (d : Directed P A T) (excl : U → U → Prop)
+    (means : P → U → Prop)
+    (compat : ∀ u v,
+      ((∃ p, means p u) ∨ ∃ b c a t, d.owes b c a t ∧ perf b a t u) →
+      ((∃ p, means p v) ∨ ∃ b c a t, d.owes b c a t ∧ perf b a t v) → ¬ excl u v) :
+    let allows : U → Prop := fun u => (∃ p, means p u) ∨ ∃ b c a t, d.owes b c a t ∧ perf b a t u
+    PassesU allows means ∧ Honours allows perf d ∧ ConsistentU allows excl :=
+  ⟨fun p _ m => .inl ⟨p, m⟩, fun b c a t o _ pu => .inr ⟨b, c, a, t, o, pu⟩, compat⟩
+
+/-- Honouring reads only who owes what when, never to whom. -/
+theorem claimant_irrelevant (allows : U → Prop) (perf : P → A → T → U → Prop) (d : Directed P A T) :
+    Honours allows perf d ↔ ∀ b a t, (∃ c, d.owes b c a t) → ∀ u, perf b a t u → allows u :=
+  ⟨fun h b a t ⟨c, o⟩ => h b c a t o, fun h b c a t o => h b a t ⟨c, o⟩⟩
+
+/-- The claimant's waiver of one duty. -/
+def waive (d : Directed P A T) (b0 c0 : P) (a0 : A) (t0 : T) : Directed P A T :=
+  ⟨fun b c a t => d.owes b c a t ∧ ¬ (b = b0 ∧ c = c0 ∧ a = a0 ∧ t = t0)⟩
+
+theorem waiver_removes (d : Directed P A T) (b c : P) (a : A) (t : T) : ¬ (waive d b c a t).owes b c a t :=
+  fun h => h.2 ⟨rfl, rfl, rfl, rfl⟩
+
+/-- An example by time slot: a use is (slot, whether it performs the duty); two uses in one slot with
+different activities exclude each other. The bearer argues in slot `false`. A duty performed in slot `true`
+passes; one performed in slot `false` crowds out arguing and is refuted, with no enforcement. -/
+theorem duty_by_slot :
+    let excl : Bool × Bool → Bool × Bool → Prop := fun u v => u.1 = v.1 ∧ u.2 ≠ v.2
+    let means : Unit → Bool × Bool → Prop := fun _ u => u = (false, false)
+    let d : Directed Unit Unit Unit := ⟨fun _ _ _ _ => True⟩
+    (PassesU (fun u => u = (false, false) ∨ u = (true, true)) means ∧
+      Honours (fun u => u = (false, false) ∨ u = (true, true)) (fun _ _ _ u => u = (true, true)) d ∧
+      ConsistentU (fun u => u = (false, false) ∨ u = (true, true)) excl) ∧
+    (∀ allows : Bool × Bool → Prop, Honours allows (fun _ _ _ u => u = (false, true)) d →
+      ConsistentU allows excl → ¬ PassesU allows means) := by
+  intro excl means d
+  refine ⟨⟨fun _ _ m => .inl m, fun _ _ _ _ _ _ pu => .inr pu, ?_⟩, ?_⟩
+  · rintro u v (rfl | rfl) (rfl | rfl) ⟨h1, h2⟩ <;> simp_all
+  · intro allows hon cons
+    exact crowding_out_refuted allows _ d excl means hon cons () () () () trivial (false, true) rfl ()
+      (false, false) rfl ⟨rfl, by decide⟩
+
+end Directed
+
 /-! ## Russell's barrier, for this model
 
 Russell (2022, Theorem 2, p. 614; the Limited Normative Barrier, p. 626): a sentence is normative if its
