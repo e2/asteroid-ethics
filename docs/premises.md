@@ -193,6 +193,45 @@ uniqueness results keeps "nothing else is justified": the libertarian core then 
 candidate, not as proved right. (Sorted by hand from the result texts; a result's refuted part and its
 permitted part are listed separately.)
 
+### The exemption's duration, result by result
+
+How long an aggressor's exemption lasts is the one place where the test leaves a choice: R7 (while it acts),
+R7″ (liability: also its goods, up to the damage), R7‴ (until settlement: restraint until it settles) and
+R7′ (lasting: force up to its act's degree at any later time) all pass, and the readings nest, R7 within
+R7‴ within R7′ (#52). Every result whose premises name one of them is below, with its verdict under each as
+the result states it; "—" means the result doesn't state it. The test `exemption_table_lists_every_result`
+keeps this table complete. Results that name none of them (self-ownership, possession, the
+characterisation and persistence, #1–#4, #32–#33, among others) don't use the exemption at all.
+
+| # | what turns on the duration | R7 | R7″ | R7‴ | R7′ |
+|---|---|---|---|---|---|
+| #5 | proportionate defence while the act lasts; excess force on a body | defence unique; excess refuted | excess refuted | excess refuted | excess refuted; defence no longer unique (#24) |
+| #17 | a surcharge in goods | refuted | refuted | — | passes |
+| #20 | title by purchase, ruling or vote; who answers for whom | stated under R7 only: its verdicts concern title and authorship, not force after the act | — | — | — |
+| #24 | estoppel: force after the act up to its degree | refuted | refuted | refuted (late force up to a strike's degree, #52) | consistent, not selected |
+| #25 | who answers for a taking under threat | stated under R7 only: its verdicts concern who answers, not force after the act | — | — | — |
+| #35 | compensation for a destroyed good | refuted | passes | — | passes |
+| #36 | who may use force: during the act anyone; after it | during the act anyone, under every duration; after it nothing to use | — | — | after it, a convention (C10) |
+| #38 | grading an act by its consequences | stated under R7 only: both readings pass | — | — | — |
+| #39 | a standing counter-threat after the threat ends | an aggression | — | — | just |
+| #40 | imposed burdens | stated under R7 only: its verdicts concern consent and hazards | — | — | — |
+| #43 | a loss beyond return, to deter | return alone: certainty is the only lever | enforcement costs recoverable if counted as damage | — | a surcharge passes |
+| #44 | outlawry for a killer | refuted | — | — | consistent, not selected |
+| #47 | joint liability | stated under R7 only: its verdicts concern who answers | — | — | — |
+| #48 | compensation for time compelled by a threat | refuted (as #35) | passes | — | passes |
+| #50 | who answers for a deceived taking | stated under R7 only: its verdicts concern who answers | — | — | — |
+| #51 | readings held differently in one society | force on common ground is just under every reading | | | |
+| #52 | restraint until the aggressor settles | refuted | — | passes | passes |
+| #53 | resolving readings held differently (R15, covenants) | R15 takes the wider reading against the aggressor | | | |
+| #54 | an unpaid debt read as a continuing act | with payment final, gives exactly what R7″ requires | (the same verdicts) | | |
+| #55 | holding a D that can't pay | every repeat is lost | — | losses cut to about a third | — |
+| #56 | priority among victims | — | the first victim to take a good binds the other | — | — |
+
+So the headline results don't depend on the duration: self-ownership, possession, the characterisation,
+persistence and the refutation of excess force hold under every reading. What does depend on it is force
+and compensation after the act (#17, #24, #35, #39, #43, #44, #48, #52, #55); the paper names the reading
+wherever it states one of these.
+
 ## 3. What rejecting a premise costs
 
 | Rejected | Lost | Kept |

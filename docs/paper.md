@@ -471,7 +471,10 @@ break its assumption of one holder at a time (F4), which is a limit, not a refut
   against one aggressor (kernel.md §9.6). The evidence model alone reaches three units over four rounds.
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
   up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
-  from the other two; estoppel's standing depends on R7′.
+  from the other two; estoppel's standing depends on R7′. The results that turn on it are force and
+  compensation after the act; self-ownership, possession, the characterisation and the refutation of
+  excess force hold under every reading. premises.md ("The exemption's duration, result by result") lists
+  each result's verdict under each reading, and a test keeps that list complete.
 - **Metaethics.** The model makes no one argue, and derives no "ought" from facts. What it settles is which
   norms can be proposed without contradicting what proposing them presupposes, and every defence of coercion
   is such a proposal, whoever makes it. The silent coercer, who proposes nothing, is not thereby outside the

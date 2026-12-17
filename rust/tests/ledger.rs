@@ -195,3 +195,25 @@ fn rust_and_lean_agree_on_the_test() {
     let rust = ae::justify::exec_table();
     assert_eq!(rust, lean, "ae justify exec-table differs from lean/exec_table.txt");
 }
+
+/// premises.md's table of the exemption's duration lists exactly the results whose premises name R7, R7′,
+/// R7″ or R7‴.
+#[test]
+fn exemption_table_lists_every_result() {
+    let ledger = read("docs/premises.md");
+    let named: BTreeSet<String> = ledger
+        .lines()
+        .filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit()))
+        .filter(|l| l.split(" | ").nth(2).is_some_and(|c| c.contains("R7")))
+        .map(|l| l[2..].split(' ').next().unwrap().to_string())
+        .collect();
+    let start = ledger.find("### The exemption's duration, result by result").expect("the table");
+    let end = start + ledger[start..].find("\n## ").unwrap();
+    let listed: BTreeSet<String> = ledger[start..end]
+        .lines()
+        .filter_map(|l| l.strip_prefix("| #"))
+        .map(|l| l.split(' ').next().unwrap().to_string())
+        .filter(|n| !n.is_empty())
+        .collect();
+    assert_eq!(listed, named, "the duration table and the results naming R7 differ");
+}
