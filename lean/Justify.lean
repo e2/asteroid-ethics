@@ -18,7 +18,9 @@ Proved here, with no premise beyond these definitions:
   standard that passes the test and starts afresh gives the verdict of that rule (`characterise_title`,
   and for several goods `characteriseS_title`);
 * `labelled_agrees`: over labelled events (take-up, release, delivery, seizure), title is `r` of the holder
-  sequence that writes a delivery as a release and a take-up, so the encoding loses nothing;
+  sequence that writes a delivery as a release and a take-up, so the encoding loses nothing; and
+  `characterise_labelled`: at every event point, any standard that passes the test and starts afresh gives
+  labelled title (one good: for several, a delivery's extra round would put the goods' tracks out of step);
 * `title_moves_only_by_release`: whatever others do, title moves only by its holder's release (for
   several goods, `title_moves_only_by_releaseS`);
 * `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
@@ -1845,6 +1847,58 @@ theorem characterise_title (sel : Hist R → Nat → Prop) (hT : SelfApplication
     coversAt q (sel q) k y ↔ f (q.drop k) = some y := by
   rw [title_unique f t]
   exact characterise sel hT hM q.length q (Nat.le_refl _) k hk y
+
+theorem validE_tail : ∀ (e : Ev R) (es : List (Ev R)), ValidE (e :: es) → ValidE es
+  | .keep, _, v => v
+  | .takeUp _, _, v => v.1
+  | .release, _, v => v.1
+  | .deliver _, _, v => v.1
+  | .seize _, _, v => v.1
+
+theorem validE_drop : ∀ (m : Nat) (es : List (Ev R)), ValidE es → ValidE (es.drop m)
+  | 0, _, v => v
+  | _ + 1, [], v => v
+  | m + 1, e :: es, v => validE_drop m es (validE_tail e es v)
+
+/-- Each event point of a labelled history is a point of its encoding: the encoding of what happened up to
+it is a suffix of the whole encoding. -/
+theorem encode_drop : ∀ (es : List (Ev R)) (m : Nat), ∃ k, (encode es).drop k = encode (es.drop m)
+  | _, 0 => ⟨0, rfl⟩
+  | [], _ + 1 => ⟨0, rfl⟩
+  | e :: es, m + 1 => by
+    obtain ⟨k, hk⟩ := encode_drop es m
+    cases e with
+    | keep => exact ⟨k + 1, by simpa [encode] using hk⟩
+    | takeUp _ => exact ⟨k + 1, by simpa [encode] using hk⟩
+    | release => exact ⟨k + 1, by simpa [encode] using hk⟩
+    | deliver _ => exact ⟨k + 2, by simpa [encode] using hk⟩
+    | seize _ => exact ⟨k + 1, by simpa [encode] using hk⟩
+
+theorem encode_ne_nil : ∀ (e : Ev R) (es : List (Ev R)), encode (e :: es) ≠ []
+  | .keep, _ => by simp [encode]
+  | .takeUp _, _ => by simp [encode]
+  | .release, _ => by simp [encode]
+  | .deliver _, _ => by simp [encode]
+  | .seize _, _ => by simp [encode]
+
+/-- **The characterisation over labelled events.** At every event point of a possible labelled history, any
+standard that passes the self-application test and starts afresh covers the point with whoever labelled
+title entitles there: take-up, release, delivery and seizure, with no encoding left to the reader. -/
+theorem characterise_labelled (sel : Hist R → Nat → Prop) (hT : SelfApplication sel) (hM : FreshStart sel)
+    (es : List (Ev R)) (v : ValidE es) (m : Nat) (hm : m < es.length) (y : R) :
+    ∃ k, k < (encode es).length ∧ (coversAt (encode es) (sel (encode es)) k y ↔ rE (es.drop m) = some y) := by
+  obtain ⟨k, hk⟩ := encode_drop es m
+  have hne : encode (es.drop m) ≠ [] := by
+    cases hd : es.drop m with
+    | nil => simp at hd; omega
+    | cons e t => exact encode_ne_nil e t
+  have hkl : k < (encode es).length := by
+    rcases Nat.lt_or_ge k (encode es).length with h | h
+    · exact h
+    · exact (hne (hk.symm.trans (List.drop_eq_nil_of_le h))).elim
+  refine ⟨k, hkl, ?_⟩
+  rw [characterise sel hT hM (encode es).length (encode es) (Nat.le_refl _) k hkl y, hk]
+  rw [(labelled_agrees (es.drop m) (validE_drop m es v)).1]
 
 /-- The same for any number of goods, with a rule meeting the three principles on each good's track. -/
 theorem characteriseS_title (sel : K → List (K → Holder R) → Nat → Prop)
