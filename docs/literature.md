@@ -186,6 +186,23 @@ from Hoppe 2016b ("On the Ethics of Argumentation").
 | S15 | Hoppe moved from labour-mixing (1987) to first possession, meaning exclusive physical control (2016b, 2021) | 41–42 | A | **convention** (#29, C7, `ae justify labour`). Working on a good uses it, so labour presupposes possession and acquires nothing first possession doesn't. The two differ only on abandonment: does dropping a good one worked on let it go? Both readings pass the test, so R5's "dropping lets go" is a choice, not forced |
 | S16 | All potential arguers are subjects of identical rights | 55 | A | **discrepancy**. The model gives a potential arguer (a drone) custody, not self-ownership: restraint is permitted, harm forbidden (#11, R8). Identical rights for potential arguers would forbid restraint, which R9 rules out, since a drone could then never be operated and made autonomous |
 
+## Slenzok (2024)
+
+*Filozofia polityczna Hansa-Hermanna Hoppego. Studium krytyczne* (Zielona Góra: Oficyna Wydawnicza, 2024).
+Read: chapter II ("Ethics", §§2–4) in the AI-assisted English translation by Joseph Britton (hanshoppe.com,
+2025); page numbers are the translation's. Chapter I (epistemology) and the rest of the book weren't
+read. Much of chapter II restates Slenzok (2022) (S5–S9 and S16 reappear at 124–131); the
+rows below are what it adds.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| SB1 | Labour theory presupposes possession (with Epstein): if possession gives title to oneself, it gives title to unowned things; first use belongs inside first possession | 106–107 | A | **answered as a convention** (#29, C7): labour acquires nothing first possession doesn't, and they differ only on abandonment |
+| SB2 | First possession means direct physical control through the body (holding, standing, sitting), so taking a good from its first user violates self-ownership, and no one acquires more than it physically used, with no Lockean proviso | 108 | A | **agrees** with #3 and #32: control is observable and one holder at a time (F4), and a good nobody is entitled to passes to whoever takes it up. |
+| SB3 | Hoppe's punishment, as reported: the aggressor forfeits rights to the extent it violated them; restitution, then punishment in proportion, the death penalty for murder included; the victim may waive or mitigate; the exact measure needs some convention | 109–110, fn. | B | **reading**: restitution is liability (R7″); punishment in proportion after the act is late force, permitted only under the lasting exemption (R7′, #24), refuted under R7 and R7‴ (#52). That the measure needs convention agrees with the model's split of answers into readings |
+| SB4 | Hoppe rejects strict liability (with Reinach): an act and an appropriation have an intentional component, so there is no liability without intent or negligence | 110 | A | **discrepancy, in part**. The models have no belief states: a deceived or mistaken robot answers for its act (#50), and custody of a robot that did nothing is an aggression whatever the custodian believed. Intent changes the answer's size, not whether there is one: an honest mistake is repaid, never surcharged (E5). Negligence is open question 008 |
+| SB5 | AE is for arguers, not humans: infants and people who will never argue aren't covered, and it is unclear how rights extend to them (with Nowakowski) | 125, fn. 175 | D | **conceded**, as for S16: a potential arguer gets custody, not self-ownership (#11, R8), and a never-arguer is unprotected |
+| SB6 | The argument standardised: one should argue; argument is peaceful interaction between autonomous agents; practical argument aims at norms that enable peace; such norms should be followed; libertarian justice is the only set that enables peace under scarcity. A conditional defence: it holds if Hoppe's epistemology and the uniqueness premise (P5) hold | 132–133 | E | **same form**: every result here is a conditional, and the bridge is a premise (premises.md). P5 is the model's uniqueness results (#32, #23) for goods and bodies; Slenzok asks for it to be checked "using the analytical tools of Hohfeldian legal logic", which is what the model's refutations with witnesses do in a small world |
+
 ## "Hoppe's Argument, Checked by Machine" (2026)
 
 *Towards Liberty*, 1 December 2026, no author named
@@ -660,8 +677,9 @@ Next to read and encode:
 - Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
 - Kinsella, "Punishment and Proportionality: the Estoppel Approach" (*Journal of Libertarian Studies* 12(1),
-  1996) in English: read in the Portuguese translation (KE4, KE6–KE8); its host refused the download;
-- Slenzok, *The Political Philosophy of Hans-Hermann Hoppe* (2024).
+  1996) in English: read in the Portuguese translation (KE4, KE6–KE8); its host refused the download
+  again on 2026-12-17 (HTTP 403);
+- Slenzok (2024): only chapter II read, in translation; chapter I (epistemology) still to read;
 - Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): no longer available; Armoutidis (AR1–AR4)
   makes the same argument in print.
 
