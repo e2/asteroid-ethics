@@ -120,6 +120,17 @@ the facts: a rule that is challenged, counted justified and permits no proposal 
 with all of them (`challenge_premise_needed`). The global sceptic's "why argue at all?" challenges every
 rule, and so accepts argumentative justification, all of P1 (`global_challenge_iff`).
 
+**Publicity's variants.** "Publicity" names four different premises, and they are not interchangeable:
+(a) every proposal of a justified rule is permitted (`Publicity`); (b) the same, on the rules someone
+challenges (`bridge_on_challenged`); (c) every proposer's means are permitted (`MeansPublic`); (d) as (a),
+for the proposers in some set, such as the parties a rule affects (`PublicityQ`). Every refutation needs
+only (c), which is the bridge itself (`means_refutes`). (a) gives (c), given use, and (c) doesn't give (a)
+back where proposing uses more than the proposer's means (`means_not_advocacy`). (d) gives the test for that
+set only (`bridge_Q`), so a refutation holds under it when its witness is a proposer in the set. Public
+accessibility, the publicity of discourse ethics and public reason are further readings, and the model
+takes no position on which of them an ethical theory should accept; it shows that its results need the
+weakest, (c).
+
 **Scope: what the verdict binds.** The results reach different things, and each reach has its own ground.
 
 | Over | Reach | Ground |

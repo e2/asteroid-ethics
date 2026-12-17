@@ -4695,6 +4695,43 @@ theorem smaller_passes_more :
       ¬ passesT (fun (_ : Unit) (u : Bool) => u = true) (fun p u => u = p) () :=
   ⟨fun p hp u hu => hu.trans hp, fun h => by simpa using h false false rfl⟩
 
+/-! ### Publicity's variants
+
+Four readings of publicity, each a premise about justified rules:
+(a) every proposal of the rule is permitted (`Publicity`);
+(b) every proposal is permitted on the rules someone challenges (`ChallengeAccepts` with universality);
+(c) the means of every proposer are permitted (`MeansPublic`), which is the bridge itself;
+(d) as (a), for the proposers in a set `Q` only (`PublicityQ`), such as the parties a rule affects.
+Every refutation needs only (c), the weakest: (a) gives it given use (`bridge_of_publicity`), and it doesn't
+give (a) back when proposing uses more than the proposer's means (`means_not_advocacy`). (d) gives the
+test for `Q` only (`bridge_Q`), so the refutations hold for every set `Q` their witnesses fall in. -/
+
+/-- (c): a justified rule permits every proposer's means. -/
+def MeansPublic (allows : N → U → Prop) (means : P → U → Prop) (Justified : N → Prop) : Prop :=
+  ∀ n, Justified n → passesT allows means n
+
+/-- (d): publicity for the proposers in `Q`. -/
+def PublicityQ (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop) (Q : P → Prop) :
+    Prop :=
+  ∀ n, Justified n → ∀ p, Q p → permitsAct allows n (proposing n p)
+
+/-- (c) does not give (a): proposing may use what the rule forbids beyond the proposer's means. -/
+theorem means_not_advocacy :
+    MeansPublic (fun (_ : Unit) (u : Bool) => u = true) (fun (_ : Unit) u => u = true) (fun _ => True) ∧
+      ¬ Publicity (fun (_ : Unit) (u : Bool) => u = true) (fun _ (_ : Unit) _ => True) (fun _ => True) :=
+  ⟨fun _ _ _ _ hu => hu, fun h => by simpa using h () trivial () false trivial⟩
+
+/-- (d) with use gives the test for the proposers in `Q`. -/
+theorem bridge_Q (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop)
+    (use : ∀ n p u, means p u → proposing n p u) (Justified : N → Prop) (Q : P → Prop)
+    (pub : PublicityQ allows proposing Justified Q) : ∀ n, Justified n → passesQ allows means Q n :=
+  fun n j p q => closure allows n _ _ (use n p) (pub n j p q)
+
+/-- (c) is exactly what a refutation needs: under it, a rule that fails the test is unjustified. -/
+theorem means_refutes (allows : N → U → Prop) (means : P → U → Prop) (Justified : N → Prop)
+    (mp : MeansPublic allows means Justified) (n : N) (fails : ¬ passesT allows means n) : ¬ Justified n :=
+  fun j => fails (mp n j)
+
 /-- The challenge premise is not derived from the facts: a rule that is challenged, counted justified and
 permits no proposal of itself is consistent with every fact about the test, use and closure. -/
 theorem challenge_premise_needed :
