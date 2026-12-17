@@ -289,7 +289,7 @@ fn no_claim_rests_on_the_simulator() {
 fn every_reading_has_a_countermodel() {
     let ledger = read("docs/premises.md");
     let start = ledger.find("### Independence: what passes without each premise").expect("the table");
-    let end = start + ledger[start..].find("\n## ").unwrap();
+    let end = start + 1 + ledger[start + 1..].find("\n#").unwrap();
     let rows: Vec<&str> = ledger[start..end].lines().filter(|l| l.starts_with("| ") && !l.starts_with("| Premise") ).collect();
     let mut named = BTreeSet::new();
     for row in &rows {

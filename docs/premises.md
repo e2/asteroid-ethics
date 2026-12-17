@@ -309,6 +309,23 @@ built into one. The ones a reviewer should read as premises:
   read more than holding (intentions, need) are outside the characterisation.
 - `cotenancy` (#59): joint holding as a set of holders per round, with the core's release rule.
 
+### Minimal premise sets for the headline claims
+
+For each headline claim, a set of premises that suffices and in which every member is needed (each has a
+countermodel in the table above), with the other minimal sets the model proves. Minimal here means minimal
+among the premises named in this file, not among every premise a reader might propose; and a claim with
+two minimal sets doesn't rest on either one.
+
+| Claim | A minimal set | Other minimal sets |
+|---|---|---|
+| Answerability is the only standard (#32) | the test, R12 (`characterise`; `test_needed`, `fresh_start_needed`) | none found |
+| Persistence: a dialogue lasts until its robot lets go (#33) | R13, R5, with the test and R12 (`r4_unique`; `openness_needed`, `r5_needed`) | R4 assumed directly, with the test and R12 |
+| The bridge (§9) | publicity (`bridge_of_publicity`; `publicity_needed`) | argumentative justification and universality (`publicity_iff`); on challenged rules only, the challenge premise and universality (`bridge_on_challenged`) |
+| The verdict is possession (D2) | P0, P1, P2 with the test and R12 (`characterise_title`; `title_needs_p0`, `title_needs_p1`, `title_needs_p2`) | none found |
+| Proportionate defence is unique (#5) | R6, R7 (`now_unique`, `window`) | R6, R7′ and proportion read as a bound over time (`sum_unique`, #39) |
+| Possession of far goods (#4) | R11 | R10 (`duress_forces_reliance`), or F8 for fiduciary robots |
+| The aggressor's risk (#53) | R15 | the weaker premise that no robot innocent under every reading bears a wrong, among the three resolutions modelled (`ae variation resolutions`) |
+
 ## 4. What no premise here reaches
 
 - **Is and ought, and why justify at all** (kind E): outside the model.
