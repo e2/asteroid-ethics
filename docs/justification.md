@@ -1479,7 +1479,8 @@ logic.
 AE's critics and defenders mean different things by a performative contradiction, and the model's test is
 one of them made exact. This section states which, and, account by account, whether its holder should
 accept the test and where it parts. Each account is cited through the rows of literature.md, which have the
-pages; Habermas is not yet read (literature.md, "Not yet read") and is left out.
+pages. Habermas is read so far only through the *Stanford Encyclopedia*'s account (HB1–HB5), and his row
+says so.
 
 **The model's account.** A norm is refuted if it forbids what a counted dialogue uses (R3), where every
 dialogue that has begun counts, and every one that force prevented (R1). The self-application test applies
@@ -1498,6 +1499,7 @@ proposer what proposing uses (§4). Three features set it apart:
 | Account | What contradicts what | Would it accept the test? | Where it parts |
 |---|---|---|---|
 | Hoppe, in Apel's transcendental pragmatics (Slenzok 2022, 2024; Theodoro 2026) | The content of a claim and the presuppositions of claiming, which can't be denied without contradiction or proved without circularity | **Yes, as an instance**: R3 is the contradiction between a norm and what claiming presupposes, with the presuppositions listed (R1–R4, F1–F8) instead of discovered | On the ground. Apel and Slenzok ground the test in a theory of truth as consensus and a duty to argue (S1, S5, SB7, SB8); Theodoro in what is shown, not deduced (TH1). The model takes the test as the bridge, a premise, and claims no ultimate justification (SB9). It also parts on what the test protects: conflict-freedom and the test come apart both ways (S10) |
+| Habermas's discourse ethics (via the SEP entry, 2023) | Denying a rule of discourse and the rule one invokes in arguing; the contradiction identifies the rule rather than justifying it (HB1) | **Yes**, and on the same terms: the test identifies, its necessity is weak and rests on empirical facts (HB2), and taking part and freedom from coercion are R1 (HB3) | At (U): validity by consequences all could accept (HB5) is a test of another kind, which the model doesn't run. Its (D), agreement of all affected, has the test's shape with agreement where the model has use (HB4) |
 | Kinsella's estoppel (1992, 1996b, 1997) | A claim and what the arguer necessarily holds, the view its own act manifests included | **Yes in form** (KP3, KE1): a claim inconsistent with what the arguer must hold isn't heard | On what is held. Kinsella counts the view an aggressor's act manifests (KP4, KE2), which binds it later; the model counts only uses. That is the whole difference over force after the act: with acts' views that never lapse, the exemption lasts (R7′) and estoppel follows; with uses, it ends with the act (R7), and the test doesn't choose (#24, `ae justify force`) |
 | Van Dun's dialogue ethics (2009) | A norm and the presumptions of dialogue (rationality, innocence, self-ownership), which hold until rebutted | **Yes**: his elimination of the six alternatives (V2) is the test run on a short list, which the model runs on every norm (D3) | On forfeiture: an outlaw who won't make restitution loses every claim (V3), which fails the test (`forfeiture_fails`) |
 | Eabrasu's reply (2009) | A claim and its conditions, so absent persons are covered (EA5) | **Yes**: this is R3, and his absent persons are R1's counterfactual dialogues | Little: he leaves the counterfactual clause unnamed (EA2), and treats authorship under coercion as necessary, which the model finds is a reading (EA6, #25) |
@@ -1509,7 +1511,7 @@ proposer what proposing uses (§4). Three features set it apart:
 
 **What follows.** Every account above either is the test with a different ground, or accepts it as a valid
 conditional and denies a premise. Each defender's account accepts R3 and parts on what grounds it (Apel,
-Slenzok, Theodoro: kind E) or on what counts as presupposed (Kinsella: acts' views; Van Dun: forfeiture).
+Slenzok, Theodoro: kind E; Habermas grounds it no more than the model does, and parts at (U)) or on what counts as presupposed (Kinsella: acts' views; Van Dun: forfeiture).
 Each critic accepts the inference and denies the bridge (kind E), or R1 (MC2, FR4), or the idea that a
 norm can be a precondition of an act (AV3), which the model grants. No account found denies that the test
 is well defined, or that its verdicts are what the proofs and searches say. The disputes are over the two

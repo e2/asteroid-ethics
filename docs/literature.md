@@ -684,6 +684,26 @@ DF1–DF12.
 | DF11 | Natural property: what its holder controls more cheaply than others (its body, a hidden gun) is the base of bargaining and of efficient rules; self-ownership is "both a moral axiom and a technological fact" | III | A | **separated**: histories record control, norms entitlement (D2), and a body another controls is still its own (#1, MC12). For goods the model follows first possession, not cheaper control |
 | DF12 | Strategy stabilises a tax: "I may (indeed do) believe that the tax collector is morally equivalent to the thief. I accept one and fight the other" | I.B | B | **the gap the test fills**: a strategic argument defends whatever division is focal, and can't say which should be; the levy is refuted (#27). Baginski's paper uses this (§6.2) |
 
+## Habermas, discourse ethics, via the *Stanford Encyclopedia of Philosophy* (2023)
+
+"Jürgen Habermas," *Stanford Encyclopedia of Philosophy* (first published 15 September 2023). Read: §§2.2.1–3.3
+(the reconstruction of communicative presuppositions, and discourse ethics), checked word for word on
+2026-12-17. A secondary source: Habermas's own *Moral Consciousness and Communicative Action* (1990) is still
+to read, and his account of rights in law (the entry's §4) is not used. Rows cite the entry's sections.
+
+| | Claim | § | Kind | Where it stands |
+|---|---|---|---|---|
+| HB1 | Whether denying a rule yields a performative contradiction "does not justify rules of discourse so much as identify them" (against Apel's "ultimate" justification) | 3.2 | E | **agreed**: the model identifies, it doesn't ground. R3 defines refutation, the step to "unjustified" is the bridge, a premise (justification.md §9), and no ultimate justification is claimed (SB9) |
+| HB2 | The transcendental necessity is weak, "since the premises are contingent and empirical", and the reconstruction is "defeasible"; there is "no feasible alternative to speaking" | 2.2.1 | E | **the model's own sense of a priori** (justification.md §1): every result holds in every model of its premises, and the facts F are empirical. The model doesn't claim the readings R are beyond revision: each is named so it can be revised |
+| HB3 | Presuppositions of discourse: sincerity, accountability (justifying on request), anyone competent to speak and act may take part, and no speaker may be prevented "by internal or external coercion" | 3.1 | A | **two of four used**. Taking part and not being prevented are R1 (a dialogue force prevented counts) and impartiality (#23); sincerity and accountability concern what a speaker believes, which the model doesn't use (AV8) |
+| HB4 | (D): only action norms to which all possibly affected persons could agree are valid | 3.3 | A | **the same shape, another test**. Validity here is passing the test against every counted dialogue, actual or prevented (R1): one robot's counted dialogue refutes a norm, as one affected person's refusal defeats it under (D). The model asks what a dialogue uses, not what anyone could agree to |
+| HB5 | (U): a norm is valid if the foreseeable consequences and side effects of its general observance, for each one's interests and value orientations, could be freely accepted jointly by all; presented as an abductive hypothesis | 3.3 | C | **not modelled**: no result rests on consequences or interests (KP2), and the model's norms are entitlements, tested by what they forbid, not by their effects. Whether (U) yields welfare rights is the question for reading the book (#26 refutes a duty to provide by omission) |
+
+What it adds: Habermas's discourse ethics is the one account of performative contradiction that claims less
+than Apel's, and it claims what the model claims. The test identifies rules of discourse; it doesn't justify
+them, and its necessity is weak, resting on empirical premises. The model parts from it at (U): validity by
+acceptable consequences is a test of another kind, which the model doesn't run.
+
 ## Not yet read
 
 Next to read and encode:
@@ -725,8 +745,9 @@ On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three
 *Leviathan* ch. 13–14 (assurance). Technology the witness can rest on: Lamport, Shostak and Pease (1982,
 *ACM TOPLAS* 4(3): 382–401), Castro and Liskov (OSDI 1999), Nakamoto (2008); the first two verified.
 
-From discourse ethics: Habermas and Apel on whether argument yields democracy or welfare rights (#20 and
-#26 bear on both).
+From discourse ethics: Habermas's *Moral Consciousness and Communicative Action* (1990) itself, read so far
+only through the SEP entry (HB1–HB5), and Habermas and Apel on whether argument yields democracy or welfare
+rights (#20 and #26 bear on both).
 
 ## Adding a source
 
