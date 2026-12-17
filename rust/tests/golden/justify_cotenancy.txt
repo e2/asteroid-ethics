@@ -1,0 +1,23 @@
+# justify --rounds 4 cotenancy
+Joint holding: a good two robots hold at once (`AB`: both hold it; `_`: nobody), 1 to 4 rounds
+a dialogue stands on the good wherever its robot holds it; two begun in the same round are settled by a tie rule
+340 histories, 120 with no round where both hold
+
+exclusive: its robot alone may use the good
+  A's counts      every history: fails at [AB] (B proposes in round 1, loses it in round 1)
+                  no joint holding: passes
+  B's counts      every history: fails at [AB] (A proposes in round 1, loses it in round 1)
+                  no joint holding: passes
+  both count      every history: fails at [AB] (A proposes in round 1, loses it in round 1)
+                  no joint holding: passes
+  neither counts  every history: fails at [AB] (A proposes in round 1, loses it in round 1)
+                  no joint holding: passes
+
+use: its robot may use the good
+  A's counts      every history: passes
+  B's counts      every history: passes
+  both count      every history: passes
+  neither counts  every history: passes
+
+So joint holding passes only as joint use: wherever both hold, both may use the good. Exclusive control of
+a jointly held good has no rule that passes; dividing it is a convention.

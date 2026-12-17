@@ -1808,6 +1808,7 @@ pub fn run(args: &[String]) -> String {
         Some("premises") => premises(),
         Some("characterise") => crate::characterise::report(o.rounds),
         Some("openness") => crate::openness::report(o.rounds),
+        Some("cotenancy") => crate::cotenancy::report(o.rounds),
         Some("exec-table") => exec_table(),
         Some("witnesses") => STANDARDS.iter().map(|&s| {
             let o = Opts { standard: s, rounds: 2, ..Opts::default() };
@@ -1819,7 +1820,7 @@ pub fn run(args: &[String]) -> String {
 }
 
 /// Golden files `justify_NAME.txt`: (name, arguments of `ae justify`).
-pub const JOBS: [(&str, &str); 39] = [
+pub const JOBS: [(&str, &str); 40] = [
     ("default", ""),
     ("rounds4", "--rounds 4"),
     ("defence", "--defence"),
@@ -1859,6 +1860,7 @@ pub const JOBS: [(&str, &str); 39] = [
     ("sale", "sale"),
     ("characterise", "--rounds 5 characterise"),
     ("openness", "--rounds 4 openness"),
+    ("cotenancy", "--rounds 4 cotenancy"),
 ];
 
 pub fn golden(args: &str) -> String {
