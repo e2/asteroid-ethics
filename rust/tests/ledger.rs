@@ -281,3 +281,23 @@ fn no_claim_rests_on_the_simulator() {
         assert!(!text.contains("ae sim") && !text.contains("sim.rs"), "{doc} cites the simulator");
     }
 }
+
+/// The independence table of docs/premises.md has a row for every reading R1–R15, and every row names its
+/// evidence (a Lean theorem or an `ae` command in backticks), which `documents_cite_only_what_exists`
+/// checks exists.
+#[test]
+fn every_reading_has_a_countermodel() {
+    let ledger = read("docs/premises.md");
+    let start = ledger.find("### Independence: what passes without each premise").expect("the table");
+    let end = start + ledger[start..].find("\n## ").unwrap();
+    let rows: Vec<&str> = ledger[start..end].lines().filter(|l| l.starts_with("| ") && !l.starts_with("| Premise") ).collect();
+    let mut named = BTreeSet::new();
+    for row in &rows {
+        let cells: Vec<&str> = row.split(" | ").collect();
+        assert!(cells.len() >= 3 && cells[2].contains('`'), "a row names no evidence: {row}");
+        named.insert(cells[0].trim_start_matches("| ").to_string());
+    }
+    for i in 1..=15 {
+        assert!(named.contains(&format!("R{i}")), "R{i} has no row in the independence table");
+    }
+}
