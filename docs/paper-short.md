@@ -8,22 +8,24 @@ rests on. Names in code type are Lean theorems.*
 
 Hoppe's argumentation ethics holds that whoever argues presupposes self-ownership and the property of first
 users, so that a norm denying them is refuted by the act of proposing it. The debate has stalled on what
-such a "performative contradiction" is, which dialogues it binds, and whether it reaches beyond the body.
-We make the claim exact in a model of robots, their bodies and goods over discrete rounds, where a norm says
+such a "performative contradiction" is, which dialogues it binds, and whether it reaches beyond the body. We
+make the claim exact in a model of robots, their bodies and goods over discrete rounds, where a norm says
 after every history who may use each resource, and a norm is refuted if it forbids what a counted dialogue
 uses. A standard for which dialogues count must pass a self-application test: proposed in a dialogue, it
-must leave the proposer what proposing uses. Four results are proved in Lean at every horizon and for any
-number of robots. (1) Under answerability, where an earlier dialogue, actual or prevented by force, binds
-every later one, each body is its robot's and no rival verdict survives; every rival standard fails the
-test. (2) Among all standards, for any number of goods and even where one good's verdict depends on the
-others' histories, those that pass the test and start afresh once their dialogues lapse give first
-possession and nothing else. (3) The one normative premise, that a justified rule passes the test, reduces
-to publicity, that a justified rule permits its own advocacy by everyone it applies to. (4) Proportionate
-defence is the only reading of the aggressor's exemption that is consistent and enforceable while the
-aggressor acts; force on a body beyond the act's degree is refuted however long the exemption lasts; and
-force after the act (Kinsella's estoppel) and compensation for a destroyed good each need a named reading
-of that duration, which the test does not select. The model also confirms, precisely, the objection that
-the argument covers only the goods arguing needs.
+must leave the proposer what proposing uses. Four results follow; each says how far it is proved. (1) Under
+answerability, where an earlier dialogue, actual or prevented by force, binds every later one, each body is
+its robot's and no rival verdict survives, and every rival standard fails the test (Lean, at every horizon
+and for any number of robots). (2) Among all standards, for any number of goods and even where one good's
+verdict depends on the others' histories, those that pass the test and start afresh once their dialogues
+lapse give first possession and nothing else (Lean, at every horizon). (3) The one normative premise, that a
+justified rule passes the test, reduces to publicity, that a justified rule permits its own advocacy by
+everyone it applies to (Lean, for rules of the model's form). (4) Proportionate defence is the only reading
+of the aggressor's exemption that is consistent and enforceable while the aggressor acts; force on a body
+beyond the act's degree is refuted however long the exemption lasts; and force after the act (Kinsella's
+estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
+does not select (Lean for degrees of force at any scale and any number of robots; compensation and the goods
+cases checked exhaustively within stated bounds). The model also confirms, precisely, the objection that the
+argument covers only the goods arguing needs.
 
 ## 1. The problem and the method
 
@@ -66,8 +68,9 @@ after any history, the norms that survive under it leave the proposer its body, 
 from until it lets them go, and leave them to it alone.
 
 **Evidence.** The model is enumerated in Rust and its central results are proved in Lean, using only Lean's
-standard axioms. An executable transcription of the Rust in Lean is proved equal to the closed form at
-every length and for any number of robots, and the two sides' verdicts of the test agree cell by cell, checked by a test.
+standard axioms. An executable transcription of the Rust in Lean is proved equal to the closed form at every
+length and for any number of robots, and the two sides' verdicts of the test agree cell by cell, checked by
+a test.
 
 ## 3. Self-ownership, and why the rivals fail
 

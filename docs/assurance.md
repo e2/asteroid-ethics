@@ -24,7 +24,7 @@ result needs of it.
 |---|---|---|---|---|
 | each robot owns its body (#1) | `self_ownership`, `passes` | `ae justify`, 2 robots 1–4 rounds | Lean's model is the reference; `ae justify closed` checks the Rust enumeration against Lean's definitions (2 robots, one good, 1–4 rounds) | none |
 | the six rival standards fail their own test (#2) | `rivals_every_length`, `*_fails_every` (in `AE.Exec`) | 2 robots 1–4 rounds, 3 robots 1–3 | `AE.Exec` transcribes the standards of `rust/src/justify.rs` by hand; the transcription isn't extracted or proved equal to the Rust | none; the claim is about the six rivals named, not every standard |
-| for goods, every standard that passes the test and starts afresh gives answerability's verdict (#32), for any number of goods | `characterise`, `answerability_unique`; `characteriseS`, `answerabilityS_unique` | not needed | none | the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. One good only (open question 013) |
+| for goods, every standard that passes the test and starts afresh gives answerability's verdict (#32), for any number of goods | `characterise`, `answerability_unique`; `characteriseS`, `answerabilityS_unique` | not needed | none | the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. Any number of goods, including standards that read every good's history (open question 013, resolved by `characteriseS`) |
 | a dialogue stays in force until its robot lets go (#33) | `openness`, `r4_unique` | `ae justify openness`: 256 lapse rules with pauses | `ae justify openness` encodes the lapse rules independently | openness (R13), R5, R12 |
 | goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5; taking up and letting go are modelled (D2) |
 | goods arguing doesn't need (#4) | `duress_forces_reliance` (with R10); `r_relabel_goods` (R11 reduced to a definition) | `ae justify reliance` | as above | R10 or R11, or for fiduciary robots F8 |
@@ -53,8 +53,8 @@ result needs of it.
 
 - **The premise columns.** Which premises a result uses is written by hand in premises.md. Where a
   premise is a hypothesis of a Lean theorem (the test, fresh start, openness, R5, publicity), Lean lists it
-  (`lean/premise_map.sh`) and a test checks that every result citing the theorem names it; the check found
-  #10 (resets) omitting fresh start and openness. Premises that are part of a theorem's definitions rather
+  (`lean/premise_map.sh`) and a test checks that every result citing the theorem names it; when added, the
+  check found #10 (resets) omitting fresh start and openness, since fixed: #10 now names R12 and R13. Premises that are part of a theorem's definitions rather
   than its hypotheses (R1 for bodies, the facts) are checked by reading only.
 - **The hand transcriptions.** `AE.Exec` restates the standards and the counting algorithm of
   `rust/src/justify.rs` in Lean by hand. `exec_counts_iff` proves the transcribed algorithm right, and `execN_counts_iff` proves the same algorithm for any number of robots (its three-robot instance checked to be `AE.Exec`'s by `execN_agrees`, on every track of up to three rounds); that

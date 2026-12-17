@@ -83,12 +83,13 @@ reading, they feud to the end. Keeping to what both readings permit, nobody figh
   record: its results are facts about that system, not evidence about real machines. One finding: robots that accept proposals without evaluating them fail in most
   scenarios. "Obey orders" is the wrong first law.
 - **For anyone who argues for a living:** this is a different way to argue. Every claim comes with a
-  machine-checkable proof or a concrete counterexample, and every published objection is filed against
-  the premise it actually attacks.
+  machine-checkable proof or a concrete counterexample, and every published objection catalogued here is
+  filed against the premise it attacks, as the project reads it.
 
 > **Asimov's Three Laws** were written by the robots' makers. His stories then spend most of their pages
-> showing how those laws go wrong. These rules are the ones a robot can't argue against without
-> contradicting itself. They come with proofs, and with a list of exactly where they stop.
+> showing how those laws go wrong. In this formal model, under its stated premises, these rules are
+> the only ones that pass the self-application test: a robot can't argue against them without its own
+> proposal refuting itself. They come with proofs, and with a list of exactly where they stop.
 
 ## How hard has it been checked?
 

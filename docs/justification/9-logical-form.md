@@ -87,8 +87,9 @@ What changes is what a critic has to deny. Before, it was "a justified rule pass
 as the model's own invention. Now it is "a justified rule may be openly advocated by everyone it applies
 to": to reject it, a critic has to hold that some justified rule forbids its own advocacy, that a rule can
 be right while those it binds may not say so and argue for it. Metaethical critics can still deny it (kind
-E), and the decomposition doesn't make it logic. But it is a premise many ethical theories share, and it
-mentions no body, good or aggression. A comparison with other publicity conditions (Kant's transcendental
+E), and the decomposition doesn't make it logic. It mentions no body, good or aggression. Whether other
+ethical theories share it is not yet shown: publicity conditions differ in what they require (that a rule
+can be known, communicated, advocated or challenged), and some accounts allow justified secrecy. A comparison with other publicity conditions (Kant's transcendental
 formula of public right, Rawls's publicity condition) waits on reading them (literature.md, "Not yet read").
 
 **Publicity, split.** Publicity is itself two readings of "justified", and each is needed
