@@ -341,7 +341,8 @@ fn args_of(p: &Params, h: usize, n: u64, seed: u64) -> String {
 /// One round of the plain world (no cast, no deviation), drawn part by part as the engine enumerates it, with
 /// the round's weight: the product, over the parts, of the number of options and the drawn option's own
 /// multiplicity. The mean of a story's product of weights is the number of scenarios (Knuth's estimator), so
-/// weighted shares estimate the exhaustive search's shares without bias.
+/// the weighted counts are unbiased given uniform draws; a weighted share is their ratio, consistent but
+/// not unbiased.
 fn draw_weighted(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> (State, f64) {
     let mut w = 1.0;
     let pick = |v: &[State], w: &mut f64, rng: &mut Rng| {
@@ -385,9 +386,27 @@ fn draw_weighted(ctx: &Ctx, st: &State, rnd: usize, rng: &mut Rng) -> (State, f6
 /// Estimates over `n` weighted stories of world `p` at horizon `h`: the number of scenarios, and the share that
 /// fails (weighted), with the end states as the exhaustive search counts them, and the stories that failed.
 pub fn estimate(p: Params, h: usize, n: u64, seed: u64) -> (f64, f64, u64) {
+    let e = estimate_with_error(p, h, n, seed);
+    (e.total, e.share, e.failed)
+}
+
+/// An estimate with its Monte Carlo uncertainty: the scenario count and the failing share, each with a
+/// standard error (the count's from the weights' sample variance; the share's, a ratio of two means, by the
+/// delta method), the stories that failed, and the effective sample size (sum w)^2 / sum w^2, which is n
+/// when every weight is equal and falls as a few stories carry most of the weight.
+pub struct Estimate {
+    pub total: f64,
+    pub total_se: f64,
+    pub share: f64,
+    pub share_se: f64,
+    pub failed: u64,
+    pub ess: f64,
+}
+
+pub fn estimate_with_error(p: Params, h: usize, n: u64, seed: u64) -> Estimate {
     let ctx = Ctx::new(p);
     let starts = initial_states(&ctx);
-    let (mut total, mut failed, mut k) = (0.0, 0.0, 0);
+    let mut ws: Vec<(f64, bool)> = Vec::with_capacity(n as usize);
     for i in 0..n {
         let mut rng = Rng::new(seed, i);
         let mut w = starts.len() as f64;
@@ -396,13 +415,25 @@ pub fn estimate(p: Params, h: usize, n: u64, seed: u64) -> (f64, f64, u64) {
             let (s2, wr) = draw_weighted(&ctx, &s, rnd, &mut rng);
             (s, w) = (s2, w * wr);
         }
-        total += w;
-        if !conclusion(&ctx, &settle(&ctx, &s)).is_success() {
-            failed += w;
-            k += 1;
-        }
+        ws.push((w, !conclusion(&ctx, &settle(&ctx, &s)).is_success()));
     }
-    (total / n as f64, if total > 0.0 { failed / total } else { 0.0 }, k)
+    let nf = n as f64;
+    let sum: f64 = ws.iter().map(|&(w, _)| w).sum();
+    let sum2: f64 = ws.iter().map(|&(w, _)| w * w).sum();
+    let fail: f64 = ws.iter().filter(|&&(_, f)| f).map(|&(w, _)| w).sum();
+    let total = sum / nf;
+    let share = if sum > 0.0 { fail / sum } else { 0.0 };
+    let var_w = if n > 1 { ws.iter().map(|&(w, _)| (w - total).powi(2)).sum::<f64>() / (nf - 1.0) } else { 0.0 };
+    // residuals of the ratio: f_i - share * w_i, whose mean is zero
+    let var_r = if n > 1 { ws.iter().map(|&(w, f)| ((if f { w } else { 0.0 }) - share * w).powi(2)).sum::<f64>() / (nf - 1.0) } else { 0.0 };
+    Estimate {
+        total,
+        total_se: (var_w / nf).sqrt(),
+        share,
+        share_se: if total > 0.0 { (var_r / nf).sqrt() / total } else { 0.0 },
+        failed: ws.iter().filter(|&&(_, f)| f).count() as u64,
+        ess: if sum2 > 0.0 { sum * sum / sum2 } else { 0.0 },
+    }
 }
 
 /// `ae variation sampled`
@@ -438,8 +469,11 @@ pub fn cli(p: Params, rest: &[String]) -> String {
     }
     // --estimate: weighted stories of the plain world; --check: against the exhaustive count
     if rest.iter().any(|a| a == "--estimate") {
-        let (total, fail, k) = estimate(p, h, n, seed);
-        let mut out = format!("estimate from {n} weighted stories (seed {seed}, h={h}): {total:.4e} scenarios, {:.3}% fail ({k} stories failed)\n", 100.0 * fail);
+        let e = estimate_with_error(p, h, n, seed);
+        let mut out = format!(
+            "estimate from {n} weighted stories (seed {seed}, h={h}): {:.4e} ± {:.1e} scenarios, {:.3}% ± {:.3} fail ({} stories failed; effective sample size {:.0})\n",
+            e.total, e.total_se, 100.0 * e.share + 0.0, 100.0 * e.share_se, e.failed, e.ess
+        );
         if rest.iter().any(|a| a == "--check") {
             let (counts, _) = crate::search::run(&Ctx::new(p), h);
             let all: u128 = counts.values().sum();
@@ -483,6 +517,10 @@ mod tests {
         let (total, fail, _) = estimate(p, 2, 50_000, 9);
         assert!((total / all as f64 - 1.0).abs() < 0.03, "{total} vs {all}");
         assert!((fail - bad as f64 / all as f64).abs() < 0.02, "{fail} vs {}", bad as f64 / all as f64);
+        // the exact values lie within four standard errors of the estimates
+        let e = estimate_with_error(p, 2, 50_000, 9);
+        assert!((e.total - all as f64).abs() < 4.0 * e.total_se, "{} ± {} vs {all}", e.total, e.total_se);
+        assert!((e.share - bad as f64 / all as f64).abs() < 4.0 * e.share_se, "{} ± {} vs {}", e.share, e.share_se, bad as f64 / all as f64);
     }
 
     /// In a world small enough to search, every sampled end lies among the exhaustive ends: the sampler draws

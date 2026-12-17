@@ -94,7 +94,7 @@ reading, they feud to the end. Keeping to what both readings permit, nobody figh
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
 | **Bookkeeping** | 58 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
 | **The critics** | 257 published claims from about 28 sources (Murphy and Callahan, Kinsella, Long, Friedman and more), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
-| **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate shares without bias, checked against the exhaustive counts. |
+| **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate how many histories fail, with a standard error, and are checked against the exhaustive counts; in the largest worlds they are rough figures. |
 
 A witness looks like this (`ae justify --gifts`):
 

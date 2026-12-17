@@ -927,7 +927,7 @@ the estimate's 58.93%, and for 3F 1D at strength 4, 0%). The share of scenarios 
 | 4F 1D | 3 / 4 | 2–6 | 7 | 70.7% / 83.3% |
 | 3F 2D | 3 / 4 | 2 | 3 | 12.6% / 85.1% |
 
-With one D the cut is where §9.13's model puts it: stopped iff it starts at most two below the Fs' joint
+The percentages are estimates with a standard error of a few points (§9.17); the cut itself is not in doubt, since on one side no story fails and on the other thousands do. With one D the cut is where §9.13's model puts it: stopped iff it starts at most two below the Fs' joint
 strength (2·nf − 2), and strengths come in pairs (3 and 4, 5 and 6 give the same counts), since a taking
 moves the margin by two. With two Ds it falls to 2: two Ds of strength 3 against three Fs fail, as the
 Ds' strengths summed (6) exceed 2·nf − 2 (4), though each alone wouldn't. That fits the Ds' strengths
@@ -1100,10 +1100,18 @@ so stories aren't uniform over scenarios, and these samples estimate no shares.
 Shares are estimated by weighted stories of the plain world (`ae sample --estimate`, no cast): each part's
 draw multiplies the story's weight by the number of options there and the drawn option's own multiplicity
 (an answer's or proposal's weight, a lot order), as the exhaustive search counts them, so the mean weight is
-the number of scenarios and weighted shares are unbiased (Knuth's estimator). With the record private, 2F
-1D h=3 has 1.369·10¹² scenarios, 63.2% failing; three runs of 200,000 stories estimate 1.37–1.39·10¹² and
-61.9–63.4% (`--check` adds the exhaustive count; test `weighted_stories_estimate_the_exhaustive_counts`). In
-worlds too large to search the estimate is the only share there is, with its spread over seeds as its error.
+the number of scenarios (Knuth's estimator). Given uniform draws (`Rng::below` redraws past the largest
+multiple of n, so there is no modulo bias), the count and the failing count are unbiased; the share is their
+ratio, which is consistent but not unbiased, and its bias shows when few stories carry the weight. Each
+estimate is printed with standard errors (the share's by the delta method) and the effective sample size
+(Σw)²/Σw², the number of equally weighted stories it is worth. With the record private, 2F 1D h=3 has
+1.369·10¹² scenarios, 63.2% failing. At h=2 (2.454·10⁸, 64.41%) 50,000 stories give 63.99% ± 0.82, an
+effective sample of 3,418. At h=3 the weights concentrate: 20,000 stories are worth 76–214, each share
+carries about ±3.5 points, and six seeds give 63.2–71.6%, all at or above the exact share (`--check` adds
+the exhaustive count; test `weighted_stories_estimate_the_exhaustive_counts`, which also checks that the
+exact values lie within four standard errors). With weights this heavy-tailed the standard error itself is
+an underestimate, so in worlds too large to search an estimated share is a rough figure, to be read with
+its error and its spread over seeds.
 
 | world (100,000 stories, seeds 1–3) | scenarios | failing | stories that failed |
 |---|---|---|---|
@@ -1114,8 +1122,9 @@ worlds too large to search the estimate is the only share there is, with its spr
 | 5F 2D, one class, h=3, record private | 2.8–3.4·10²⁵ | 100% | all |
 | 6F 2D, one class, h=3 | 1.9–2.3·10²⁷ | 0% | none |
 
-No story of the default worlds fails, so their share is below what 300,000 stories can see, not shown to be
-zero. Without a shared record almost everything fails once there are two Ds; the exhaustive 2F 2D worlds
+Effective samples are small here: 56 of 100,000 stories for 4F 1D h=4, 122 with the record private (90.9%
+± 1.5), 10 for 5F 2D h=3 and 49 with the record private (seed 1). No story of the default worlds fails, so
+their share is below what 300,000 stories can see, not shown to be zero. Without a shared record almost everything fails once there are two Ds; the exhaustive 2F 2D worlds
 agree (96.0% at h=1, 99.5% at h=2, against estimates of 96.1% and 99.2%). The spread of the counts over
 seeds is the estimator's heavy tail; the shares are steadier.
 
