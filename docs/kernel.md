@@ -995,6 +995,11 @@ judged by it, every reading deferring to their choice. Nothing stands for a sign
 on common ground (Lean `risk_run`, `covenant_never_grows`). The kernel keeps to common ground. R15 is a
 premise it could take, and covenant communities (§4) can take more by contract.
 
+A test over resolutions in place of R15 (`ae variation resolutions`, justification.md §4): no robot that
+every reading counts as innocent bears a wrong under any reading. Over the six questions about the rogue
+at h=4, own readings force an innocent in 81.76% of runs, common ground leaves the owed claim standing,
+and R15 passes every question.
+
 ### 9.15 Incapacitation of a D that can't pay (`ae variation custody`)
 
 The kernel treats goods abstractly: a D's debt is always paid, by its pledge or by seizure, so a D that

@@ -9,12 +9,13 @@ use crate::state::{flag, FAct, State};
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 
-pub const NAMES: [&str; 18] = ["ablation", "world", "mistakes", "deviations", "sampled", "coalition", "defence", "evidence", "authority", "coverage", "deterrable", "custody", "revision", "dominance", "conventions", "mixed", "drones", "fleets"];
+pub const NAMES: [&str; 19] = ["ablation", "resolutions", "world", "mistakes", "deviations", "sampled", "coalition", "defence", "evidence", "authority", "coverage", "deterrable", "custody", "revision", "dominance", "conventions", "mixed", "drones", "fleets"];
 
 pub fn by_name(name: &str) -> Option<String> {
     Some(match name {
         "world" => world(),
         "ablation" => ablation(),
+        "resolutions" => crate::mixed::resolutions(4),
         "mistakes" => mistakes(),
         "coalition" => coalition(),
         "defence" => defence(),

@@ -1,0 +1,12 @@
+resolutions tested: no robot that every reading counts as innocent may bear a wrong under any reading
+(2 and 3 functional robots, every mix of readings, h=4): the share of runs in which force the resolution
+permits wrongs a functional robot, and whether a wrong against one stands with every robot acting
+
+  question about the rogue                                       |            own reading |          common ground | aggressor's risk (R15)
+  late force after the act (R7 / R7′)                            |   81.76%        stands |    0.00%             - |    0.00%             -
+  compensation owed to the victim, a claim it holds (R7 / R7″)   |   81.76%        stands |    0.00%        stands |    0.00%             -
+  compensation for a destroyed good (R7 / R7″)                   |   81.76%        stands |    0.00%             - |    0.00%             -
+  seizure from the aggressor's goods (C4)                        |   81.76%        stands |    0.00%             - |    0.00%             -
+  a stranger answers after the act (C10)                         |   81.76%        stands |    0.00%             - |    0.00%             -
+  a silencing taking answered as a strike (C11)                  |   81.76%        stands |    0.00%             - |    0.00%             -
+  passes on every question                                       |                     no |                     no |                    yes

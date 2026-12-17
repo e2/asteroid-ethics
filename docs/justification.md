@@ -728,6 +728,19 @@ strike again. That is a consequence, which the model doesn't treat as a ground (
 strongest for what is owed, making the victim whole. Holding the aggressor meanwhile is a permission, and
 rests on prudence (`ae variation custody`, #55).
 
+**A test over resolutions** (`ae variation resolutions`). Take a weaker standard than R15, one that only
+applies the non-aggression principle across readings: a resolution of a dispute between readings that
+pass the test passes if no robot that every reading counts as innocent bears a wrong under any reading,
+neither by force the resolution permits nor by a wrong it forbids anyone to remedy (a wrong left by robots
+that don't act is inaction, not the resolution's). Over the questions about the rogue, where each
+functional robot is innocent under every reading, it refutes acting on one's own reading (81.76% of runs
+force an innocent, and wrongs stand) and common ground where the wider reading makes the answer owed (the
+victim's claim stands with everyone acting), and passes R15 on every question. So among the three
+resolutions the model has, the standard selects R15. It doesn't select R15 over common ground where the
+wider reading only permits more: both pass, and R15's extra force against the rogue is permitted, not
+required. It doesn't supply the bound, since the mixed model has no degrees, and it is itself a premise.
+It is a weaker one than R15: it says nothing about who bears a dispute, only that the innocent don't.
+
 R15 can be replaced by two readings of what a claim is (#54). If an unpaid claim is its debtor's
 continuing act, R7 itself keeps the exemption while the debt is unpaid. Alone that reading is refuted once
 the victim takes payment: the debtor still argues from the good it held, and taking is not letting go. If

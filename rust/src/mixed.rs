@@ -292,6 +292,58 @@ pub fn settled(q: &Question, s: usize, h: usize) -> (bool, bool, usize, bool, bo
     (feud, late, held, stands, rogue)
 }
 
+/// A resolution's burden on the innocent, over every mixed world: the share of runs (every choice) in which
+/// force it permits is an aggression, under some reading, against a functional robot (each starts innocent
+/// under every reading when the contested target is the rogue), and whether, with every robot acting in
+/// every round, a wrong against an innocent still stands in some world (what the resolution forbids anyone
+/// to remedy; a run where nobody acts leaves wrongs by inaction, not by the resolution).
+pub fn burdens_innocent(q: &Question, policy: Policy, h: usize) -> (f64, bool) {
+    let (mut runs, mut forced, mut stands) = (0u64, 0u64, false);
+    for n in [2usize, 3] {
+        let fs: u8 = (1 << n) - 1;
+        for wide in 1..fs {
+            for choice in 0u32..1 << (n * h) {
+                runs += 1;
+                forced += play(q, n, wide, policy, h, choice).unjust_f as u64;
+            }
+            stands |= play(q, n, wide, policy, h, (1 << (n * h)) - 1).standing;
+        }
+    }
+    (100.0 * forced as f64 / runs as f64, stands)
+}
+
+/// `ae variation resolutions`: a test over resolutions in place of R15. A resolution of a disagreement
+/// between readings that pass the test passes if no robot that every reading counts as innocent bears a
+/// wrong under any reading: neither by force the resolution permits nor by a wrong it forbids anyone to
+/// remedy. Over the questions about the rogue, which of the policies passes it.
+pub fn resolutions(h: usize) -> String {
+    let policies: [(&str, Policy); 3] = [("own reading", Policy::Own), ("common ground", Policy::Common), ("aggressor's risk (R15)", Policy::Risk)];
+    let mut out = String::from("resolutions tested: no robot that every reading counts as innocent may bear a wrong under any reading\n");
+    out += &format!("(2 and 3 functional robots, every mix of readings, h={h}): the share of runs in which force the resolution\n");
+    out += "permits wrongs a functional robot, and whether a wrong against one stands with every robot acting\n\n";
+    out += &format!("  {:<62}", "question about the rogue");
+    for (name, _) in &policies {
+        out += &format!(" | {name:>22}");
+    }
+    out += "\n";
+    let mut passes = [true; 3];
+    for q in QUESTIONS.iter().filter(|q| !q.target_f) {
+        out += &format!("  {:<62}", format!("{} ({})", q.name, q.conv));
+        for (i, (_, p)) in policies.iter().enumerate() {
+            let (forced, stands) = burdens_innocent(q, *p, h);
+            passes[i] &= forced == 0.0 && !stands;
+            out += &format!(" | {:>7.2}% {:>13}", forced, if stands { "stands" } else { "-" });
+        }
+        out += "\n";
+    }
+    out += &format!("  {:<62}", "passes on every question");
+    for ok in passes {
+        out += &format!(" | {:>22}", if ok { "yes" } else { "no" });
+    }
+    out += "\n";
+    out
+}
+
 /// The engine's side of the duration question, for `nf` functional units and one D at horizon `h`: the share
 /// of scenarios in which a victim surcharges under `--surcharge on` (the contested act, taken by a victim reading
 /// R7′), and the share failing in that world and in the world without a surcharge (common ground, since R7
