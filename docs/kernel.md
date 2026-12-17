@@ -386,6 +386,7 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | 2F, one class, every horizon | closed at round 6, 1,024 states | **0** |
 | 3F, h=2 | 2.8·10^9 | **0** |
 | 3F, every state reachable within 5 rounds | 7,218,078 states (`AE_PROGRESS=1 ae reach --nf 3 --maxd 5`, 10 minutes, 0.6 GB per million states) | **0** |
+| 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
 
 What becomes of D (2F, h=3): dismantled for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,

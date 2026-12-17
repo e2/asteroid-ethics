@@ -141,6 +141,13 @@ pub fn key_of(s: &State, r: u8) -> Key {
 
 /// Breadth-first search over states until no new one appears (or maxd rounds).
 pub fn reach(ctx: &Ctx, maxd: Option<usize>) -> Reach {
+    reach_with(ctx, maxd, true)
+}
+
+/// `reach`, with `store_last` false: the states new in round `maxd` are checked for failures but not stored,
+/// so a horizon one round further fits in the memory the round before needed. The state count then stops
+/// at round `maxd - 1`, and the search is never reported closed.
+pub fn reach_with(ctx: &Ctx, maxd: Option<usize>, store_last: bool) -> Reach {
     let per = period(ctx);
     let start: Vec<Key> = initial_states(ctx).into_iter().map(|s| (s, 0)).collect();
     let mut seen: FxHashSet<Key> = start.iter().copied().collect();
@@ -149,6 +156,7 @@ pub fn reach(ctx: &Ctx, maxd: Option<usize>) -> Reach {
     let mut first: FxHashMap<usize, usize> = FxHashMap::default();
     while !frontier.is_empty() && maxd.is_none_or(|m| depth < m) {
         depth += 1;
+        let store = store_last || maxd != Some(depth);
         // new states go straight into sharded sets, so a successor found by many states is stored once
         const SHARDS: usize = 256;
         let shards: Vec<std::sync::Mutex<FxHashSet<Key>>> = (0..SHARDS).map(|_| std::sync::Mutex::new(FxHashSet::default())).collect();
@@ -163,7 +171,7 @@ pub fn reach(ctx: &Ctx, maxd: Option<usize>) -> Reach {
                     for s2 in local.keys() {
                         fails |= conclusion(ctx, &settle(ctx, s2)).fails;
                         let k = key_of(s2, (r + 1) % per);
-                        if !seen.contains(&k) {
+                        if store && !seen.contains(&k) {
                             use std::hash::{BuildHasher, Hash, Hasher};
                             let mut h = rustc_hash::FxBuildHasher.build_hasher();
                             k.hash(&mut h);
@@ -183,6 +191,11 @@ pub fn reach(ctx: &Ctx, maxd: Option<usize>) -> Reach {
         frontier = keys.into_iter().filter(|k| seen.insert(*k)).collect();
         if std::env::var_os("AE_PROGRESS").is_some() {
             eprintln!("round {depth}: {} new, {} states, failures so far {}", frontier.len(), seen.len(), first.len());
+        }
+        if !store {
+            let mut fails: Vec<(usize, usize)> = first.into_iter().collect();
+            fails.sort_by_key(|&(a, d)| (d, a));
+            return Reach { closed: false, depth, seen, fails };
         }
     }
     let mut fails: Vec<(usize, usize)> = first.into_iter().collect();

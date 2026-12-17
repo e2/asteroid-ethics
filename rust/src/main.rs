@@ -20,7 +20,7 @@
 
 use ae::ctx::Ctx;
 use ae::params::Params;
-use ae::search::{reach, show_example, show_reach};
+use ae::search::{reach_with, show_example, show_reach};
 use std::time::Instant;
 
 fn main() {
@@ -37,7 +37,7 @@ fn main() {
     // an option the command doesn't know is an error, not a default: a renamed flag must not pass silently
     let known: &[&str] = match cmd {
         "report" => &["--ablations"],
-        "reach" => &["--maxd"],
+        "reach" => &["--maxd", "--no-store-last"],
         "sample" => &["--h", "--stories", "--seed", "--replay", "--reference-world", "--reference-nd", "--estimate", "--check", "--resample"],
         // `ae sim`'s own options (kept here: sim.rs is open in an editor)
         "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--tries", "--type", "--vs"],
@@ -53,7 +53,8 @@ fn main() {
         "sample" => print!("{}", ae::sample::cli(p, &rest)),
         "reach" => {
             let maxd = rest.iter().position(|a| a == "--maxd").map(|i| rest[i + 1].parse().unwrap());
-            print!("{}", show_reach(&format!("{p:?}"), &reach(&Ctx::new(p), maxd)));
+            let store_last = !rest.iter().any(|a| a == "--no-store-last");
+            print!("{}", show_reach(&format!("{p:?}"), &reach_with(&Ctx::new(p), maxd, store_last)));
         }
         "example" => print!("{}", show_example(&Ctx::new(p), rest[0].parse().unwrap(), &rest[1])),
         "table" => {
