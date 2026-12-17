@@ -35,12 +35,15 @@ The short version: **more than the critics said, less than the fans hoped, and e
 runs.**
 
 - **You own your body.** This follows, for any number of robots and any length of history, under the one
-  standard of fair argument that passes its own test. Every rival standard fails its own test. That covers
-  "the latest argument wins", "only arguments actually held count", "the means are shared" and "a
-  privileged robot's word counts". The model also checks "might makes right" and "the majority decides"
+  standard of fair argument that passes its own test and starts afresh once its dialogues have lapsed: any
+  standard that does both gives the same verdict. Each of the rivals tried fails its own test: "the latest
+  argument wins", "only arguments actually held count", "the means are shared" and "a privileged robot's
+  word counts". What the test asks is itself a premise: that arguing leaves the proposer its means alone,
+  and that dialogues never held count too. The model also checks "might makes right" and "the majority decides"
   separately and refutes them.
 - **Owning other things needs one more assumption.** Standing room and the fuel you run on come with
-  arguing. Everything else needs one extra premise, and the critics were right about that. The model
+  arguing. How a good is taken up and let go is part of the model (D2), not derived; what is derived is
+  that the dialogues that count agree with it. Everything else needs one extra premise, and the critics were right about that. The model
   names it exactly. It also finds where the gap closes: among robots that hold their goods for owners,
   ownership follows from their duty to those owners.
 - **Discrimination fails.** A rule that treats robot A better than robot B in the same situation
@@ -75,7 +78,8 @@ reading, they feud to the end. Keeping to what both readings permit, nobody figh
 - **For robots and AI:** autonomous machines owned by different people will need rules that no single
   owner imposes. The model's engine runs such a community, with broken robots, hostile ones and honest
   mistakes. It checks whether rules every robot can justify keep the peace. In the model they do, within
-  the sizes it can check. One finding: robots that accept proposals without evaluating them fail in most
+  the sizes it can check. The model is a formal toy, with rounds, force that always works and a shared
+  record: its results are facts about that system, not evidence about real machines. One finding: robots that accept proposals without evaluating them fail in most
   scenarios. "Obey orders" is the wrong first law.
 - **For anyone who argues for a living:** this is a different way to argue. Every claim comes with a
   machine-checkable proof or a concrete counterexample, and every published objection is filed against
@@ -90,10 +94,10 @@ reading, they feud to the end. Keeping to what both readings permit, nobody figh
 | | |
 |---|---|
 | **Proofs** | 248 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
-| **Brute force** | Every rule and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
+| **Brute force** | Every rule the model can state (one verdict per resource per history) and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
 | **Bookkeeping** | 58 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
-| **The critics** | 257 published claims from about 28 sources (Murphy and Callahan, Kinsella, Long, Friedman and more), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
+| **The critics** | 275 published claims from 29 sources (Murphy and Callahan, Kinsella, Long, Friedman and more), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
 | **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate how many histories fail, with a standard error, and are checked against the exhaustive counts; in the largest worlds they are rough figures. |
 
 A witness looks like this (`ae justify --gifts`):
@@ -119,6 +123,11 @@ Honesty is the point, so here are the limits:
 - **Several "how long" questions.** For example, how long an aggressor stays answerable. The model maps
   the readings and what each permits; it doesn't pick one.
 - **Large worlds.** These are checked by sampling, which can find problems but can't rule them out.
+- **Rights for those who never argue.** A robot that will argue gets custody; one that never will is
+  unprotected by the argument. That is where the argument stops, not a verdict about them.
+- **Rules beyond its language.** A rule says who may use each resource after each history: one robot,
+  anyone or no one (premises D3). Positive duties to provide, and a right shared by some robots but not
+  all, can't be stated, so "every rule" means every rule of that form.
 
 Open questions are listed in [`docs/open.md`](docs/open.md). Where the model stops, it says so.
 
