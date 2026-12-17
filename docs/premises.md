@@ -278,6 +278,8 @@ evidence.
 | R2 | reading, part of the test's hypothesis | every dialogue may count, and the verdict is not possession | `covered_admits_every` |
 | R3 | definition (refutation) | nothing normative follows: every rule may be counted justified | `bridge_needed` |
 | publicity | normative premise | the same, given every fact about the test, use and closure | `publicity_needed` |
+| use (F1, F3: proposing uses the proposer's means) | fact | a rule permitting every proposal of itself forbids the proposer's means, and fails the test | `use_needed` |
+| closure (permitting an act permits its parts) | logic, of the model's rule form | a rule permitting only whole acts permits each proposal and fails the test | `closure_needed` |
 | argumentative justification | normative premise | a universal rule letting no one argue fails the test | `universal_not_enough` |
 | universality | normative premise | a rule letting only a privileged robot argue fails the test | `argumentative_not_enough` |
 | the challenge premise | normative premise | a challenged rule permitting no proposal may be counted justified | `challenge_premise_needed` |
@@ -322,9 +324,10 @@ two minimal sets doesn't rest on either one.
 
 | Claim | A minimal set | Other minimal sets |
 |---|---|---|
+| Self-ownership (#1) | the test, R1's counterfactual dialogue, F1 (`self_ownership`, `passes`; `test_needed`, `actual_fails_every`); for the verdict to be normative, the bridge's minimal set below. R2 needs no separate place for bodies: its rival `shared` fails the test (`shared_fails_every`) | none found |
 | Answerability is the only standard (#32) | the test, R12 (`characterise`; `test_needed`, `fresh_start_needed`) | none found |
 | Persistence: a dialogue lasts until its robot lets go (#33) | R13, R5, with the test and R12 (`r4_unique`; `openness_needed`, `r5_needed`) | R4 assumed directly, with the test and R12 |
-| The bridge (§9) | publicity (`bridge_of_publicity`; `publicity_needed`) | argumentative justification and universality (`publicity_iff`); on challenged rules only, the challenge premise and universality (`bridge_on_challenged`) |
+| The bridge (§9) | publicity, use, closure (`bridge_of_publicity`; `publicity_needed`, `use_needed`, `closure_needed`) | argumentative justification and universality (`publicity_iff`); on challenged rules only, the challenge premise and universality (`bridge_on_challenged`) |
 | The verdict is possession (D2) | P0, P1, P2 with the test and R12 (`characterise_title`; `title_needs_p0`, `title_needs_p1`, `title_needs_p2`) | none found |
 | Proportionate defence is unique (#5) | R6, R7 (`now_unique`, `window`) | R6, R7′ and proportion read as a bound over time (`sum_unique`, #39) |
 | Possession of far goods (#4) | R11 | R10 (`duress_forces_reliance`), or F8 for fiduciary robots |

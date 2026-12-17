@@ -4744,6 +4744,24 @@ theorem publicity_needed (allows : N → U → Prop) (means : P → U → Prop) 
     ∃ Justified : N → Prop, (∀ n, Justified n) ∧ (∀ n, ¬ passesT allows means n → Justified n) :=
   ⟨fun _ => True, fun _ => trivial, fun _ _ => trivial⟩
 
+/-- Use can't be dropped: if proposing a rule could leave out part of the proposer's means, a rule that
+permits every proposal of itself may still forbid those means. Publicity holds, every rule is counted
+justified, and the one rule fails the test (review 2026-12-17, ablation). -/
+theorem use_needed :
+    Publicity (fun (_ : Unit) (u : Bool) => u = false) (fun _ (_ : Unit) u => u = false) (fun _ => True) ∧
+    ¬ passesT (fun (_ : Unit) (u : Bool) => u = false) (fun (_ : Unit) _ => True) () :=
+  ⟨fun _ _ _ _ h => h, fun t => nomatch (t () true trivial)⟩
+
+/-- Closure can't be dropped: for a rule that permits only whole acts, not their parts (permission not
+closed under necessary means), publicity and use hold and the test still fails. The proposal uses every
+resource and is permitted; the proposer's means alone are not. -/
+theorem closure_needed :
+    let permits : (Bool → Prop) → Prop := fun s => ∀ u, s u
+    (∀ (p : Unit) u, (fun (_ : Unit) (u : Bool) => u = true) p u → (fun (_ : Unit) (_ : Bool) => True) p u) ∧
+    (∀ p : Unit, permits ((fun (_ : Unit) (_ : Bool) => True) p)) ∧
+    ¬ (∀ p : Unit, permits ((fun (_ : Unit) (u : Bool) => u = true) p)) :=
+  ⟨fun _ _ _ => trivial, fun _ _ => trivial, fun h => nomatch (h () false)⟩
+
 /-! ### Publicity, split into two readings
 
 Publicity is the conjunction of two readings of "justified", each common to many ethical theories:
