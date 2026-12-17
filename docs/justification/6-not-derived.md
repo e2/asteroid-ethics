@@ -93,3 +93,23 @@ test classifies it:
 So among the rivals modelled, only labour's variant is consistent, and it changes P2 for worked goods
 alone. P1, homesteading, is not derived from arguing: what is shown is that each rival to it is refuted,
 under the premises named, or forced only for copies.
+
+**What a single verdict can't state.** A norm of the model says who may use each resource after each
+history (D3), and a standard reads only the history of control. So two worlds that differ in nothing a
+history records get the same verdict, whatever else differs between them. That is a definition, not a
+theorem, and it fixes what the justification model can and can't express:
+
+| Normative content | Expressible as a use verdict? | Where the model has it |
+|---|---|---|
+| a right to use, or exclude from, a resource | yes | the core (#1–#4) |
+| a right split by kind of use (to read, not to burn) | no: one verdict per resource and history | not modelled (Ashbach's bundles, AS1) |
+| a duty to act (rescue, care, service) | no: an omission records no use, so a world with the duty and one without share every history | only through its enforcement, which the test refutes (#6, above) |
+| a claim against a person (a debt, a price) | no: a claim is not a use of a resource | the engine's claims, held and owed by units (E3, kernel.md) |
+| a remedy (restitution, compensation) | only as a permission to take back | the engine's restitution (E4) and liability (R7″, #35) |
+| two robots' simultaneous rights over one resource | as joint use, not as two exclusive rights | #59, #60 |
+| an institution's power to change rights (legislation, adjudication) | no: no history records it | refuted where it claims to make title (#20) |
+
+So claims and remedies are a layer the engine has and the justification model doesn't; duties to act and
+split rights have no layer. A richer outcome language (claims, duties, remedies, enforcement as separate
+verdicts) would make the second group statable; the test would then have to be restated over it, which is
+not done.
