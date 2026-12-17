@@ -341,6 +341,14 @@ force for `k` at `q`. -/
 def coversS (z : R) (k : K) (q : List (K → Holder R)) : Prop :=
   ∃ n, n < q.length ∧ ∃ T : K → Prop, T k ∧ countsS z T (q.drop n) ∧ ¬ lets z (track k q) n
 
+/-- **Uniformity across goods.** Relabel the goods by any map `π` (merging or copying them): the good `k` of
+the relabelled history is entitled to whoever `π k` is entitled to in the original. The verdict for a good
+reads only that good's history of control, nothing else about it, so one rule covers every good a dialogue
+may stand on. What R11 adds is only that a dialogue may stand on any good its robot holds. -/
+theorem r_relabel_goods {K' : Type} (π : K' → K) (q : List (K → Holder R)) (k : K') :
+    r (track k (q.map (fun f => f ∘ π))) = r (track (π k) q) := by
+  simp [track, List.map_map, Function.comp_def]
+
 /-- **AE's verdict, and only it, several goods.** Wherever good `k` is held, the one entitled to it
 without force is covered for it by a counted dialogue of its own, and every counted dialogue in force there
 that stands on `k` is one of its. -/
