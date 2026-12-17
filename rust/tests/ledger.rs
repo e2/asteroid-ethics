@@ -294,7 +294,7 @@ fn every_reading_has_a_countermodel() {
     let mut named = BTreeSet::new();
     for row in &rows {
         let cells: Vec<&str> = row.split(" | ").collect();
-        assert!(cells.len() >= 3 && cells[2].contains('`'), "a row names no evidence: {row}");
+        assert!(cells.len() >= 4 && cells[cells.len() - 1].contains('`'), "a row names no evidence: {row}");
         named.insert(cells[0].trim_start_matches("| ").to_string());
     }
     for i in 1..=15 {

@@ -258,40 +258,53 @@ wherever it states one of these.
 | F8 | the duress route to far goods: back to R11 | everything else |
 | D2 | the claim that AE's possession function is the one the counted dialogues track is still proved; a different function of history would have to be proposed and tested | — |
 
-### Independence: what passes without each premise
+### Independence: what passes without each premise (formal, in the stated model)
 
-The table above says what a rejection costs. This one says why no premise is idle: for each, a countermodel
+The table above says what a rejection costs. This one says why no premise is idle in the model: it shows
+formal independence, that dropping the premise admits another outcome in the stated model, not that the
+premise belongs to argumentation ethics or that the rivals shown are all there are. The kind column says
+what each premise is: a normative premise, a reading of a concept, a definition, or derived. for each, a countermodel
 in which it fails and a rival the rest admit, or the result it carries fails. Premises derived from others
 (R1 from the test and R12, R4 from R13 and R5) need none; the readings with rivals (R7′, R7″, R7‴) are
 listed under R7. Conventions (C) are open by definition, and facts (F) are not dropped but disputed, so
 neither is listed. The citation lint checks that every reading R1–R15 has a row and every row names its
 evidence.
 
-| Premise | Without it | Evidence |
-|---|---|---|
-| the test | counting no dialogue starts afresh and gives a holder nothing | `test_needed` |
-| R1 | derived from the test and R12 among all standards | `characterise` |
-| R2 | every dialogue may count, and the verdict is not possession | `covered_admits_every` |
-| R3 | nothing normative follows: every rule may be counted justified | `bridge_needed` |
-| publicity | the same, given every fact about the test, use and closure | `publicity_needed` |
-| argumentative justification | a universal rule letting no one argue fails the test | `universal_not_enough` |
-| universality | a rule letting only a privileged robot argue fails the test | `argumentative_not_enough` |
-| the challenge premise | a challenged rule permitting no proposal may be counted justified | `challenge_premise_needed` |
-| R4 | derived from R13 and R5 | `r4_unique` |
-| R5 | read as losing hold, possession as title meets openness | `r5_needed` |
-| R6 | a standard that forbids defence passes the test | `ae justify reflexive` (#22) |
-| R7 | no exemption: nothing passes; wider ones: defence is not unique, and estoppel or incapacitation pass | `window`, `lasting_not_unique`, `settled_not_unique` |
-| R8 | the reading "begun" passes and permits a strike on a drone | `ae justify drones` |
-| R9 | the reading "future" passes, and no drone can be made autonomous | `ae justify drones` |
-| R10 | with R11 also dropped, a far good needs no reliance: every rule for it passes | `ae justify reliance` ("far good, no reliance") |
-| R11 | the same, with R10 also dropped; either one suffices for far goods (#4) | `ae justify reliance` |
-| R12 | "only the first dialogue counts" passes the test | `fresh_start_needed` |
-| R13 | "in force only where it begins" meets every other condition: possession as title | `openness_needed` |
-| R14 | under contact, a burden's receiver need not consent: consent is a convention | `ae justify burdens` |
-| R15 | where the answer is owed to the victim, every resolution leaves a wrong under some reading | `owed_dilemma` |
-| P0 (nobody entitled before the first round) | title to a good never held | `title_needs_p0` |
-| P1 (title begins with control) | nobody is ever entitled | `title_needs_p1` |
-| P2 (title persists until release) | title as current control | `title_needs_p2` |
+| Premise | Kind | Without it | Evidence |
+|---|---|---|---|
+| the test | normative premise (the method) | counting no dialogue starts afresh and gives a holder nothing | `test_needed` |
+| R1 | derived | derived from the test and R12 among all standards | `characterise` |
+| R2 | reading, part of the test's hypothesis | every dialogue may count, and the verdict is not possession | `covered_admits_every` |
+| R3 | definition (refutation) | nothing normative follows: every rule may be counted justified | `bridge_needed` |
+| publicity | normative premise | the same, given every fact about the test, use and closure | `publicity_needed` |
+| argumentative justification | normative premise | a universal rule letting no one argue fails the test | `universal_not_enough` |
+| universality | normative premise | a rule letting only a privileged robot argue fails the test | `argumentative_not_enough` |
+| the challenge premise | normative premise | a challenged rule permitting no proposal may be counted justified | `challenge_premise_needed` |
+| R4 | derived | derived from R13 and R5 | `r4_unique` |
+| R5 | reading | read as losing hold, possession as title meets openness | `r5_needed` |
+| R6 | reading | a standard that forbids defence passes the test | `ae justify reflexive` (#22) |
+| R7 | reading | no exemption: nothing passes; wider ones: defence is not unique, and estoppel or incapacitation pass | `window`, `lasting_not_unique`, `settled_not_unique` |
+| R8 | reading | the reading "begun" passes and permits a strike on a drone | `ae justify drones` |
+| R9 | reading | the reading "future" passes, and no drone can be made autonomous | `ae justify drones` |
+| R10 | reading | with R11 also dropped, a far good needs no reliance: every rule for it passes | `ae justify reliance` ("far good, no reliance") |
+| R11 | normative premise | the same, with R10 also dropped; either one suffices for far goods (#4) | `ae justify reliance` |
+| R12 | normative premise | "only the first dialogue counts" passes the test | `fresh_start_needed` |
+| R13 | normative premise | "in force only where it begins" meets every other condition: possession as title | `openness_needed` |
+| R14 | reading | under contact, a burden's receiver need not consent: consent is a convention | `ae justify burdens` |
+| R15 | normative premise | where the answer is owed to the victim, every resolution leaves a wrong under some reading | `owed_dilemma` |
+| P0 (nobody entitled before the first round) | definition (design choice, D2) | title to a good never held | `title_needs_p0` |
+| P1 (title begins with control) | normative premise (homesteading) | nobody is ever entitled | `title_needs_p1` |
+| P2 (title persists until release) | normative premise | title as current control | `title_needs_p2` |
+
+Definitions carry content too, and a theorem minimal in its hypotheses can still have its conclusion
+built into one. The ones a reviewer should read as premises:
+- `r` and `lets`: possession, and letting go as "held, then nobody holds" (P0–P2, R5). A change from one
+  holder to another is a taking; a gift is a release then a take-up (`gift`).
+- `counts` and `coversAt`: a dialogue stands on what its robot holds, and is in force until it lets go
+  (R2, R4, F1).
+- the type of standards: any function from a history to the dialogues that count (D3), so standards that
+  read more than holding (intentions, need) are outside the characterisation.
+- `cotenancy` (#59): joint holding as a set of holders per round, with the core's release rule.
 
 ## 4. What no premise here reaches
 
