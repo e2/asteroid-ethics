@@ -15,8 +15,8 @@ From that, a computer-checked model derives, under premises it lists openly:
 - **You own your body.** No one may enslave you, and you can't sell yourself into slavery either.
 - **What you first take up is yours** until you let it go or give it away. (For things beyond what arguing
   itself uses, this needs one more premise, and the model names it.)
-- **No magic titles.** A majority's vote, a forced sale at a "fair" price, or someone else's need doesn't
-  make your property theirs.
+- **No magic titles.** A majority's vote, a tax collector's taking, a forced sale at a "fair" price, or
+  someone else's need doesn't make your property theirs.
 - **Self-defence, yes, but proportionate and while the attack lasts.** No pre-emptive strikes, and on
   every reading but one, no taking back more than was taken.
 - **No intellectual property.** A copy takes nothing from the one who has the original.
@@ -27,7 +27,9 @@ and it says exactly where the argument stops.
 
 **Sent here to settle an argument?** What you can fairly say: *under its stated premises, a
 machine-checked model shows that rules permitting slavery, taking by majority vote or forced sale
-contradict themselves when proposed.* What you can't say: that it proves libertarianism to someone who
+contradict themselves when proposed;* and, in the model's terms, *a tax collected without the holder's
+consent makes no title, whether the collector claims it or a majority votes for it* (`ae justify parties`).
+What you can't say: that it proves libertarianism to someone who
 rejects its one bridging premise (roughly, *a rule that can't be argued for without contradiction isn't
 justified*), or that it settles any particular tax law or policy. The premise is stated, not hidden;
 anyone who rejects it can say which line they reject.

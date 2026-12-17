@@ -123,7 +123,7 @@ struct Rule {
     f: fn(&[Round], usize) -> u8,
 }
 
-const GOODS_RULES: [Rule; 6] = [
+const GOODS_RULES: [Rule; 8] = [
     Rule { name: "nemo dat: a good taken and passed on stays its owner's, whoever receives it", ae: true, f: ae },
     Rule {
         name: "good-faith purchase: whoever receives the good by gift owns it, whatever the giver's title",
@@ -159,6 +159,28 @@ const GOODS_RULES: [Rule; 6] = [
                 Some(i) => h[i].ev - EV_VOTE_A,
                 None => ae(h, r),
             }
+        },
+    },
+    Rule {
+        name: "a levy: C, the collector, owns a good it takes from the robot entitled to it",
+        ae: false,
+        f: |h, r| {
+            if r != GOOD {
+                return ae(h, r);
+            }
+            let rr = rightful(h, false);
+            match (1..h.len()).rev().find(|&i| h[i].g == 3 && rr[i - 1] != NONE && rr[i - 1] != 3) {
+                Some(i) if h[i..].iter().all(|x| x.g == 3) => 2,
+                _ => ae(h, r),
+            }
+        },
+    },
+    Rule {
+        name: "a levy by vote: a majority's vote for the collector (`vC`) makes the good C's, whoever is entitled",
+        ae: false,
+        f: |h, r| match h.iter().rev().find(|x| (EV_VOTE_A..=EV_VOTE_C).contains(&x.ev)) {
+            Some(x) if r == GOOD && x.ev == EV_VOTE_C => 2,
+            _ => ae(h, r),
         },
     },
 ];
@@ -442,6 +464,8 @@ pub fn report() -> String {
         verdicts(&mut out, &w, &PROJECT_RULES, "    ");
     }
     out += "\na third party can't make title: not a buyer in good faith, not an arbiter's ruling, not a majority's vote.\n";
+    out += "Nor can a tax: a collector's taking passes nothing, by its own word or by a majority's vote for it; what\n";
+    out += "the collector gives back doesn't change that (ae justify sale).\n";
     out += "Arbitration binds by delivery (the good handed to the arbiter and passed on by it), and its rulings find\n";
     out += "facts. Who answers for a taking: the robot that took; the one that ordered it if an order carried out is\n";
     out += "its author's act, which is a reading, like the exemption; never an owner for an act it didn't order.\n";

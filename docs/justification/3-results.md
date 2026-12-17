@@ -200,6 +200,8 @@ a gift (`>`), a ruling by C as arbiter (`=A`, `=B`) or a majority's vote (`vA`, 
 | the arbiter's ruling makes title | refuted at `[=BABCA]` |
 | majority makes title | refuted at `[vBABCA]` |
 | majority over the unowned: a vote gives a good no one holds | refuted at `[vAABC_ ABCB]` |
+| a levy: C, the collector, owns a good it takes from the robot entitled to it | refuted at `[ABCA ABCC]` |
+| a levy by vote: a majority's vote for the collector makes the good C's | refuted at `[vCABCA]` |
 
 A buyer in good faith gets nothing from a thief: the owner's dialogue still stands on the good, and the
 thief had nothing to give. An arbiter's ruling and a majority's vote are declarations by third parties,

@@ -13,6 +13,10 @@ goods, 3 rounds (22764 histories): a gift (`>`), C's ruling as arbiter (`=A`, `=
       the good in round 0 after [vBABCA]: it says B; but A argues from round 0 after [vBABCA], which presupposes that no one else may use the good while the dialogue goes on
   - majority over the unowned: a vote on a good no one owns or holds gives it to the robot voted
       the good in round 1 after [vAABC_ ABCB]: it says A; but B argues from round 1 after [vAABC_ ABCB], which presupposes that no one else may use the good while the dialogue goes on
+  - a levy: C, the collector, owns a good it takes from the robot entitled to it
+      the good in round 1 after [ABCA ABCC]: it says C; but A argues from round 0 after [ABCA], which presupposes that no one else may use the good while the dialogue goes on
+  - a levy by vote: a majority's vote for the collector (`vC`) makes the good C's, whoever is entitled
+      the good in round 0 after [vCABCA]: it says C; but A argues from round 0 after [vCABCA], which presupposes that no one else may use the good while the dialogue goes on
 
 orders, 2 rounds, with bodies and defence; a round's changes may be made on a robot's order (`A:`, `B:`, `C:`);
 B is C's robot:
@@ -71,6 +75,8 @@ projects, 2 rounds, with bodies and defence; a round's changes may be made in a 
         C's body in round 1 after [BC+ABCA ABCB]: it says A; but C argues before the first round, which presupposes that no one else may use C's body while the dialogue goes on
 
 a third party can't make title: not a buyer in good faith, not an arbiter's ruling, not a majority's vote.
+Nor can a tax: a collector's taking passes nothing, by its own word or by a majority's vote for it; what
+the collector gives back doesn't change that (ae justify sale).
 Arbitration binds by delivery (the good handed to the arbiter and passed on by it), and its rulings find
 facts. Who answers for a taking: the robot that took; the one that ordered it if an order carried out is
 its author's act, which is a reading, like the exemption; never an owner for an act it didn't order.
