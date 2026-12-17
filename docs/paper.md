@@ -1,7 +1,8 @@
 # Argumentation Ethics, Mechanized: What Follows, From What, and Against Which Objections
 
 *Draft. Every claim is checked by the code and proofs in this repository; section numbers refer to
-justification.md, kernel.md and premises.md. The bibliography's unchecked entries are listed in references.md.*
+justification.md, kernel.md and premises.md. The bibliography's unchecked entries are listed in references.md. A short version for submission is
+paper-short.md.*
 
 ## Abstract
 

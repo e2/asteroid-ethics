@@ -1,0 +1,246 @@
+# Which Rules Survive Their Own Proposal? Argumentation Ethics, Machine-Checked
+
+*Short version, for submission. The full draft is paper.md; every claim here is proved in
+`lean/Justify.lean` or checked by the code in this repository, and premises.md maps each result to what it
+rests on. Names in code type are Lean theorems.*
+
+## Abstract
+
+Hoppe's argumentation ethics holds that whoever argues presupposes self-ownership and the property of first
+users, so that a norm denying them is refuted by the act of proposing it. The debate has stalled on what
+such a "performative contradiction" is, which dialogues it binds, and whether it reaches beyond the body.
+We make the claim exact in a model of robots, their bodies and goods over discrete rounds, where a norm says
+after every history who may use each resource, and a norm is refuted if it forbids what a counted dialogue
+uses. A standard for which dialogues count must pass a self-application test: proposed in a dialogue, it
+must leave the proposer what proposing uses. Four results are proved in Lean at every horizon and for any
+number of robots. (1) Under answerability, where an earlier dialogue, actual or prevented by force, binds
+every later one, each body is its robot's and no rival verdict survives; every rival standard fails the
+test. (2) Among all standards, for any number of goods and even where one good's verdict depends on the
+others' histories, those that pass the test and start afresh once their dialogues lapse give first
+possession and nothing else. (3) The one normative premise, that a justified rule passes the test, reduces
+to publicity, that a justified rule permits its own advocacy by everyone it applies to. (4) Proportionate
+defence is the only reading of the aggressor's exemption that is consistent and enforceable while the
+aggressor acts; force on a body beyond the act's degree is refuted however long the exemption lasts; and
+force after the act (Kinsella's estoppel) and compensation for a destroyed good each need a named reading
+of that duration, which the test does not select. The model also confirms, precisely, the objection that
+the argument covers only the goods arguing needs.
+
+## 1. The problem and the method
+
+Argumentation ethics (Hoppe 1988, 1989) grounds libertarian rights in the presuppositions of argument: a
+norm that contradicts what arguing presupposes can't be consistently proposed. Its critics press four kinds
+of objection. The presupposition is not what Hoppe says (Murphy and Callahan 2006: non-interference is
+presupposed only during the argument). The inference fails (a performative contradiction is not a logical
+one). The norm language leaves out rivals. The argument doesn't reach beyond the body.
+
+Prose hasn't settled these because each side reads the key terms its own way. We fix the terms in a model
+small enough to enumerate and general enough to prove things about, and ask of each objection which kind
+it is: a different reading (then we test the reading), a failed inference (then we exhibit a witness or a
+proof), a missing norm (then we quantify over every norm the model can state), or a different model (then
+we show the result doesn't depend on the detail). The model's agents are robots, which differ from humans
+where objections bite: they can be copied, reset, paused, operated before they are autonomous, and owned
+while acting for others.
+
+"A priori" here means: true in every model of the premises. The premises include empirical facts (a robot
+argues with its own body; one holder of a good at a time), so the results are conditionals, and the
+repository's premise ledger lists, for each result, every premise it uses.
+
+## 2. The model
+
+**World and norms.** Robots with bodies and goods act over rounds. A history records who controls each body
+and holds each good in each round. A norm says, after every history, who may use each resource: one robot,
+anyone, or no one. Every such function is a candidate (at three rounds, 4^5652 of them).
+
+**Dialogues.** A robot argues from some round, using its body and the goods it holds then (`reliance`).
+Proposing presupposes that no one else may use these means while the dialogue goes on, which for a good is
+until the robot lets it go, by dropping or delivering it (R5). A robot whose body another controls can't
+argue, but the dialogue it could have begun counts: another controls a body only by force.
+
+**Standards and refutation.** When two dialogues conflict, a standard says which counts: the earlier
+(answerability), the later, both, neither, the one a privileged robot takes part in, only dialogues
+actually under way, or all with shared means. A norm is refuted if it forbids, at some history, what a
+counted dialogue uses there.
+
+**The test.** A standard is itself proposed in a dialogue. It passes if, whoever proposes it, in any round
+after any history, the norms that survive under it leave the proposer its body, and the goods it argues
+from until it lets them go, and leave them to it alone.
+
+**Evidence.** The model is enumerated in Rust and its central results are proved in Lean, using only Lean's
+standard axioms. An executable transcription of the Rust in Lean is proved equal to the closed form at
+every length for up to three robots, and the two sides' verdicts of the test agree cell by cell, checked by a test.
+
+## 3. Self-ownership, and why the rivals fail
+
+Under answerability, each body is its robot's, and no other verdict survives, at every horizon and for any
+number of robots (`self_ownership`, `passes`). Every rival standard fails the test on a concrete history and
+on an extension of it of every length (`rivals_every_length`). The failure of one rival carries Murphy and
+Callahan's objection. The standard under which only dialogues actually in progress count fails, because its
+proposer is not guaranteed its own body once its dialogue ends (`actual_fails_every`). The standard that
+gives the later dialogue priority fails because a later taker overrides the proposer; the one that lets
+both count leaves no norm standing; the one that privileges a robot fails when another robot proposes it.
+
+Two features of the refutation matter for what follows. First, it is not the proposer's own consistency
+that is at stake. "I may club you", argued, is a consistent act. The norm argued for is refuted by its
+victim's counted dialogue, actual or prevented, so the silent coercer who proposes nothing is refuted the
+same way. Second, every norm that agrees with the counted dialogues is impartial: renaming the robots
+renames the verdict (`impartial`), and a norm that treats robots differently by name disagrees with a
+counted dialogue somewhere (`discrimination_refuted`). Universalisability needs no premise of its own.
+
+## 4. Uniqueness among all standards, and persistence
+
+The seven standards are illustrations. The claim that matters is about every standard. Let a standard be
+any function from a history to the dialogues that count: no order, no pairwise rule, no neutrality between
+robots. Two conditions:
+
+- **the test**, applied to every history: the robot that holds the good in the first round is covered,
+  alone, by the counted dialogues at every later point until it lets go;
+- **fresh start**: once every dialogue counted before some round has lapsed, counting proceeds from that
+  round as if the history began there.
+
+Every standard meeting both covers each point of each history with the robot that would hold the good
+without force, which is first possession; answerability meets both (`characterise`,
+`answerability_unique`). Neither condition can be dropped: without fresh start, "only the first dialogue
+counts" passes the test (`fresh_start_needed`); without the test, "no dialogue counts" starts afresh
+(`test_needed`). The result holds for any number of goods, including standards under which one good's
+verdict depends on every good's history, such as "whoever holds more goods decides" (`characteriseS`,
+`answerabilityS_unique`). For bodies the counterfactual dialogue is part of the definitions, and
+self-ownership follows directly.
+
+The hypothesis is not free: it states, for the first holder, what the proposer's dialogue presupposes. What
+the theorem shows is that nothing further is needed: no ordering of dialogues, no neutrality, no premise
+that earlier dialogues win. That earlier dialogues bind later ones (answerability, R1) is derived.
+
+**Persistence.** That a dialogue stays in force until its robot lets go is not settled by the test as it
+stands: with pauses in the model, all 256 local lapse rules pass it, among them "lapse when the robot stops
+arguing", which is Murphy and Callahan's reading. It follows from openness, that a claim stays open to
+criticism until withdrawn, with letting go as the withdrawal: for any lapse rule in force where it begins
+and lapsed by letting go, openness and fresh start give first possession (`openness`, `r4_unique`).
+Without openness, possession as title meets every other condition (`openness_needed`).
+
+**Far goods.** For goods arguing doesn't need, the test doesn't force `reliance`, and possession follows
+only from a further premise, that one rule covers every good. This confirms, exactly, the objection that
+the argument reaches only the body and the room one stands on. A second route, through duress, applies to
+robots that hold every good for a principal: a threat to any of them decides their answer, and the test
+then forces possession of all of them.
+
+## 5. The normative step
+
+Every result above is a fact about a rule: that it passes or fails the test. None says what is justified.
+The step from "fails the test" to "unjustified" needs one premise, the bridge: a justified rule passes the
+test (`AE.Form.refuted`). It can't be dropped. Whatever the facts about the test, counting every rule
+justified contradicts none of them (`bridge_needed`), a two-field analogue of Russell's (2022) barrier to
+deriving normative from descriptive conclusions. Hume's law is met, not escaped.
+
+The bridge decomposes into three parts, of which only one is normative (`AE.Form`, section Publicity):
+- **publicity**: a justified rule permits its own advocacy; wherever anyone it applies to proposes it, the
+  rule permits that proposal and everything it uses;
+- **use**, a fact: proposing uses at least the proposer's means;
+- **closure**, logic: a rule of the model's form permits an act exactly when it permits every use the act
+  makes, so whatever permits an act permits what it needs (the RM rule of deontic logic).
+
+Publicity with use and closure gives the bridge (`bridge_of_publicity`), and every rule that fails the test
+forbids some proposal of itself (`fails_forbids_advocacy`). A critic of the conclusions must now hold that
+some justified rule forbids its own open advocacy by those it binds. That is still a premise a
+metaethical critic may reject (`publicity_needed`), but it mentions no body, good or aggression, and it is
+not the model's invention.
+
+## 6. Force, and how long an aggressor's exemption lasts
+
+With degrees of force (none, restraint, threat, strike), the presupposition must say what an aggressor
+can object to. Read it as: an aggressor can't object to force up to its own act's degree, while it acts
+(R7). With enforceability (one may resist being silenced), proportionate defence is the unique reading that
+passes the test and is enforceable, at any scale of force and for any number of robots (`window`,
+`windowN`). Forfeiture of all protection fails the test; no force at all is unenforceable.
+
+The exemption's duration is the one place where the test leaves a choice. Four readings pass: R7 (while
+the aggressor acts), R7″ (liability: also the aggressor's goods, up to the damage), R7‴ (until settlement:
+restraint until its victims are made whole or pardon it) and R7′ (lasting: force up to the act's degree at
+any later time). The readings nest, R7 within R7‴ within R7′. The results divide cleanly:
+
+| | R7 | R7″ | R7‴ | R7′ |
+|---|---|---|---|---|
+| force on a body beyond the act's degree | refuted | refuted | refuted | refuted |
+| force after the act, up to its degree (estoppel) | refuted | refuted | refuted | consistent, not selected |
+| a surcharge in goods, beyond the damage | refuted | refuted | — | consistent |
+| compensation for a destroyed good | refuted | consistent | — | consistent |
+| restraint until the aggressor settles | refuted | — | consistent | consistent |
+
+("—": not stated by the results.) So Rothbard's "two teeth for a tooth" is refuted under every reading
+(`excess_fails_lasting`, `excess_fails_settled`). Kinsella's estoppel (1996b, 1997) is consistent only
+under the lasting exemption, and nothing selects that reading (`estoppel_fails_now`, `lasting_not_unique`).
+Kinsella's own arguments for it (a change of mind, the purpose of sanctions, the irrelevance of time) each
+rest on a step the model reads differently; the premise that would select it, that an act states its
+author's view and binds it later, decides nothing alone, since an act's claim that lapses as a dialogue does
+gives exactly R7. Compensation for a destroyed good doesn't need the lasting exemption: liability permits
+it and still refutes a surcharge. And whose force an aggressor can't object to is settled while it acts:
+anyone's, since otherwise an aggression on a robot that can't answer can't be stopped.
+
+The headline results don't depend on the duration: self-ownership, possession, the characterisation and
+the refutation of excess force hold under every reading. The repository lists every result's verdict under
+each reading, and a test keeps that list complete.
+
+## 7. Where the objections land
+
+Because every result names its premises, each published objection lands at a premise or at a step.
+- **Murphy and Callahan (2006)**: "only during the argument" is the standard `actual`, refuted by its own
+  test, and the lapse rule "only while arguing", excluded by openness.
+- **Frederick (2013)**: the conclusion is conditional on someone arguing, and covers participants rather
+  than persons. Both gaps are closed by the counterfactual dialogue, a named premise.
+- **Avalos (2026)**: no norm is a precondition of an act, so no performative contradiction refutes one. The
+  model agrees: what a witness history refutes is a description of a rule, and the step to a norm is the
+  bridge.
+- **Stayton (2025)**: a weak universalisation principle yields too little, a strong one is unsupported. The
+  strong principle is the counterfactual dialogue, which the model derives for goods (section 4); the
+  unsupported premise is the bridge, which it states.
+- **Slenzok (2022)**: argumentation ethics as conflict-freedom. Conflict-freedom and the test come apart:
+  a sovereign who decides everything is conflict-free and refuted by the test.
+- **Kinsella (1996b, 1997)**: estoppel has the test's form, and parts from it on what is presupposed, the
+  view an act manifests rather than the means a dialogue uses. That difference is the whole dispute over
+  force after the act (section 6).
+- **Habermas** (as reconstructed in the *Stanford Encyclopedia*, 2023): performative contradiction
+  identifies rules of discourse rather than justifying them, with a weak necessity resting on empirical
+  premises. The model claims the same, and parts at his principle (U), validity by acceptable consequences,
+  a test of another kind.
+
+## 8. What is not shown
+
+Whether dialogues as modelled are argumentation is a matter of fit, which the model can't prove; it can
+show only that results don't depend on the details a critic targets. The readings it uses (enforceability,
+the exemption, openness, fresh start) are premises, and the model shows what follows from each, not which
+is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
+use can't be stated, and one holder at a time is assumed, so goods two wills use at once are outside.
+Extensions beyond the core (contracts, institutions, three parties) are checked exhaustively within stated
+bounds rather than proved at every length. Why anyone should argue at all is outside the model.
+
+## 9. Conclusion
+
+Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-ownership and first
+possession of what arguing uses follow from the self-application test and fresh start, among all standards
+and for any number of goods. Persistence follows from openness. Possession of the goods arguing doesn't
+need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
+after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
+exemption lasts, and names that reading as the one choice the test leaves. The step from all of this to
+what is justified is one premise, publicity, stated as such.
+
+## References
+
+- Avalos, T. (2026). "Dissecting Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 30(1):
+  152–72.
+- Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
+  *Reason Papers* 35(1): 92–106.
+- Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1): 20–22.
+- Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Boston: Kluwer.
+- Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
+  Studies* 12(1): 51–73.
+- Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
+  30: 607–45.
+- Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of
+  Libertarian Studies* 20(2): 53–64.
+- Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32.
+- Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language, and
+  the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64.
+- Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
+  PhilArchive, STAUAI-2.
+- "Jürgen Habermas." (2023). *Stanford Encyclopedia of Philosophy.*
+
+Details and how each was checked: references.md.
