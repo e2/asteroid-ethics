@@ -227,6 +227,65 @@ pub fn field_profile(r: &Reach) -> String {
     out
 }
 
+/// Whether a summary of the norm set is a bisimulation on the states a search found (`ae reach --summary
+/// NAME`): states with the same summary (and turn) must have the same set of (summary of successor, failures).
+/// `live` keeps the norms between live units, `noclass` erases a norm's class, `bound` its holder. Returns
+/// (states, classes, classes whose states don't all behave alike).
+pub fn summary_check(ctx: &Ctx, r: &Reach, which: &str) -> (usize, usize, usize) {
+    use std::hash::{BuildHasher, Hash, Hasher};
+    let alpha = |s: &State| -> State {
+        let mut t = *s;
+        let live = s.alive & !s.outside;
+        t.norms = ctx.norms(s.norms).filter(|n| which != "live" || (live >> n.holder & 1 == 1 && live >> n.bound & 1 == 1)).fold(0, |m, n| {
+            m | ctx.mask(match which {
+                "noclass" => crate::ctx::Norm { class: 0, ..n },
+                "bound" => crate::ctx::Norm { holder: 0, ..n },
+                "live" => n,
+                _ => panic!("--summary live|noclass|bound"),
+            })
+        });
+        t
+    };
+    let h = |f: &dyn Fn(&mut rustc_hash::FxHasher)| {
+        let mut s = rustc_hash::FxBuildHasher.build_hasher();
+        f(&mut s);
+        s.finish()
+    };
+    let per = period(ctx);
+    let states: Vec<Key> = r.seen.iter().copied().collect();
+    let sig: Vec<(u64, u64)> = states
+        .par_iter()
+        .map(|&(st, rd)| {
+            let mut c = Counts::default();
+            step(ctx, &st, rd as usize, &mut c);
+            let mut v: Vec<u64> = c
+                .keys()
+                .map(|s2| {
+                    let a = alpha(&key_of(s2, (rd + 1) % per).0);
+                    let f = conclusion(ctx, &settle(ctx, s2)).fails;
+                    h(&|hs| {
+                        a.hash(hs);
+                        f.hash(hs);
+                    })
+                })
+                .collect();
+            v.sort_unstable();
+            v.dedup();
+            let k = alpha(&st);
+            (h(&|hs| {
+                k.hash(hs);
+                rd.hash(hs);
+            }), h(&|hs| v.hash(hs)))
+        })
+        .collect();
+    let mut groups: FxHashMap<u64, FxHashSet<u64>> = FxHashMap::default();
+    for (k, v) in sig {
+        groups.entry(k).or_default().insert(v);
+    }
+    let bad = groups.values().filter(|v| v.len() > 1).count();
+    (states.len(), groups.len(), bad)
+}
+
 pub fn show_reach(label: &str, r: &Reach) -> String {
     let how = if r.closed { format!("CLOSED: no new state at round {}", r.depth) } else { format!("stopped at h={}, not closed", r.depth) };
     let f: Vec<String> = r.fails.iter().map(|&(a, d)| format!("{} [h={}]", FAIL_TEXT[a], d)).collect();

@@ -37,7 +37,7 @@ fn main() {
     // an option the command doesn't know is an error, not a default: a renamed flag must not pass silently
     let known: &[&str] = match cmd {
         "report" => &["--ablations"],
-        "reach" => &["--maxd", "--no-store-last", "--fields"],
+        "reach" => &["--maxd", "--no-store-last", "--fields", "--summary"],
         "sample" => &["--h", "--stories", "--seed", "--replay", "--reference-world", "--reference-nd", "--estimate", "--check", "--resample"],
         // `ae sim`'s own options (kept here: sim.rs is open in an editor)
         "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--tries", "--type", "--vs"],
@@ -56,6 +56,10 @@ fn main() {
             let store_last = !rest.iter().any(|a| a == "--no-store-last");
             let r = reach_with(&Ctx::new(p), maxd, store_last);
             print!("{}", show_reach(&format!("{p:?}"), &r));
+            if let Some(i) = rest.iter().position(|a| a == "--summary") {
+                let (n, c, bad) = ae::search::summary_check(&Ctx::new(p), &r, &rest[i + 1]);
+                println!("summary {}: {n} states, {c} classes, {bad} classes whose states don't all behave alike", rest[i + 1]);
+            }
             if rest.iter().any(|a| a == "--fields") {
                 print!("{}", ae::search::field_profile(&r));
             }
