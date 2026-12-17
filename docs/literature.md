@@ -752,6 +752,24 @@ From discourse ethics: Habermas's *Moral Consciousness and Communicative Action*
 only through the SEP entry (HB1–HB5), and Habermas and Apel on whether argument yields democracy or welfare
 rights (#20 and #26 bear on both).
 
+Heath, *Communicative Action and Rational Choice* (MIT Press, 2001), known so far only through Neblo's
+review (*Ethics* 114, October 2003: 176–79) and Abizadeh's abstract of his reply ("In Defence of the
+Universalization Principle in Discourse Ethics", *Philosophical Forum* 36(2), 2005). Neither mentions
+Hoppe. To read:
+- part 1 on game theory, with §4.2: that speech acts are unintelligible from a strictly strategic point of
+  view, argued within Bayesian game theory. This bears most on `papers/strategic-rational-agency.md`, whose
+  focal-point and justify-first steps it supports, or constrains if a strategic agent can't make proposals;
+- pp. 160–168, norm-governed action as its own type (a general priority of following norms is instilled,
+  not particular norms);
+- p. 267, agreement driven by the practical need to coordinate, which replaces (U). It may bear on how
+  conventions the test leaves open are settled (the exemption's duration, C1–C13; open question 009, R15);
+- the closing defence of transcendental arguments: rejecting Habermas's quasi-transcendental argument for
+  relativism commits one to Cartesianism. It may bear on HB1–HB2 and justification §1; check whether it
+  addresses Apel's ultimate justification.
+
+His case against (U), that it grounds validity in interests and seeks to guarantee convergence, agrees
+with HB5's verdict but adds nothing to the model, which runs no consequence test.
+
 ## Adding a source
 
 1. Read the text; quote nothing you haven't read.
