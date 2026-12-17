@@ -201,6 +201,7 @@ tool is `ae`.
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`) |
 | [`docs/kernel.md`](docs/kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
 | [`docs/assurance.md`](docs/assurance.md) | what supports each headline claim: Lean theorems, exhaustive checks and bounds, assumptions, premises |
+| [`docs/review-guide.md`](docs/review-guide.md) | for outside reviewers, Lean and philosophy: where to start, the definitions and premises that carry the weight, the questions most worth an answer |
 | [`docs/strategy.md`](docs/strategy.md) | the method, and where each kind of objection stands |
 | [`lean/Justify.lean`](lean/Justify.lean) | the proofs (Lean 4, no libraries) |
 | [`rust/`](rust/README.md) | the exhaustive checks, the sampler and the engine |
