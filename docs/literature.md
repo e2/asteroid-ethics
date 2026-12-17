@@ -37,7 +37,14 @@ each is logged here with its date:
   (listed in "Not yet read" when cited in print);
 - *versions*: the journal's text and pages where one exists, else the latest preprint, with its identifier.
 
-Search log: no search under this protocol has been run yet.
+Search log:
+- *2026-12-17*, through a general web search engine, not the databases' own search: "argumentation
+  ethics" with Hoppe, 2025–2026; with "self-ownership" and "performative contradiction"; "Argumentationsethik"
+  Hoppe; "ética de la argumentación" Hoppe; "etyka argumentacyjna" Hoppe; "ética argumentativa" Hoppe.
+  Found again: Kalinov, Avalos, Theodoro, Stayton, Slenzok, Ashbach, Dominiak, Young. New: Maciel (2020),
+  Nowakowski (2018, known only through Slenzok), Juruś (2025), Costa (2016), and a Spanish post (Alekandor),
+  queued under "Not yet read". No German-language critique was found. The databases' own search is still
+  to be run.
 
 Where a source speaks of punishment, its claim is restated in the model's terms (glossary.md): **late
 force** (after the act, up to its degree), **excess force** (beyond the degree) or a **surcharge** (more
@@ -734,7 +741,14 @@ Next to read and encode:
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
 - Slenzok (2024): chapter I §§1 and 3 (the a priori of action, Hoppe's apriorism assessed);
 - Curi Dialectics, "Preargumentation Ethics" (Substack, 2023): no longer available; Armoutidis (AR1–AR4)
-  makes the same argument in print.
+  makes the same argument in print;
+- found by the search of 2026-12-17, to be screened against the inclusion criteria: Maciel, "An
+  Interpretative Model of the Evolution of Hoppe's Argumentation Ethics" (*Studia Humana* 9(2), 2020,
+  doi:10.2478/sh-2020-0019), a history of the argument with three commentaries; Nowakowski, *Dyskurs
+  Polityczny* (2018, DP.2018.006), on isegoria and discourse ethics; Juruś, *Politeja* (2025), Hoppe's ethics
+  against Rand's; Costa, *Direitos de Propriedade: uma justificação lógico-argumentativa em Hans-Hermann
+  Hoppe* (undergraduate thesis, Universidade Federal do Ceará, 2016); Alekandor, "Los hoppeanos no saben de
+  lógica" (Substack), on the is–ought gap.
 
 Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32, 2022), read in full: the
 Limited General Barrier (Theorem 2, p. 614); normative as S-shift-breakable (p. 625); the Limited
