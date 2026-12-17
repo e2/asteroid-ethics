@@ -52,6 +52,16 @@ Sources: justification.md (the justification model), kernel.md (the kernel engin
 | C12 | negligence: a hazard its holder didn't contain spreads by its holder's act, or by no one's | `ae justify burdens` |
 | C13 | partnership: a common project's acts are, or aren't, each partner's | `ae justify parties` (projects) |
 
+Five of these are one schema, when a transfer lets go: C1 and C2 say *when* (on delivery or payment; at
+once or when due), C3, C8 and C9 say *whether* (a gift of the means to argue; one obtained by a false
+statement; one its receiver didn't choose), each with delivery as the narrow reading. They don't fold into
+one choice: C3 is about what is given, C8 about the giver's will and C9 about the receiver's, so each
+concerns a different event; each passes either way in its own job (they aren't checked jointly), and
+nothing in the test ties a reading of one to a reading of another. Folding C8 and C9 into "a gift lets go only on a meeting of
+informed wills" would be a modelling choice that forbids combinations no check refutes, not a
+simplification of what it shows. The schema shortens their statement; the count of independent choices
+stays thirteen.
+
 ### Facts
 
 | Id | Fact |
