@@ -465,7 +465,8 @@ break its assumption of one holder at a time (F4), which is a limit, not a refut
   test, is a separate premise: §9 and justification.md §9.) Openness fixes the proposer's horizon at
   "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
   shares with discourse ethics (Apel, Habermas).
-- **Built-in notions.** Possession is a function of history with taking up and letting go built in; the
+- **Built-in notions.** Possession is a function of history with taking up and letting go built in (fixed by
+  three principles of control, each needed: `title_unique`); the
   theorem is that the counted dialogues track it and the rivals track other functions or none. A norm
   gives each resource one verdict per history, so a right split by kind of use can't be stated (Ashbach's
   bundles). One holder at a time is assumed, so an organ two wills use at once (Wollen's twins) is outside.

@@ -12,6 +12,9 @@ go to the earlier dialogue, and the dialogues that could have been begun count, 
 any of the goods it holds. A dialogue counts if no earlier counted dialogue conflicts with it.
 
 Proved here, with no premise beyond these definitions:
+* `title_unique`: `r` is the only ownership rule meeting three principles of control (nobody entitled before
+  the first round; an unclaimed good passes to whoever takes control of it; title persists until release),
+  and each is needed (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`);
 * `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
   for every good it stands on. `r` is who would hold the good without force: a holder keeps a good until
   it releases it, and a good nobody is entitled to passes to whoever takes it up;
@@ -76,6 +79,80 @@ def r : Hist R → Holder R
     else if r h = none then g
     else if holder h = r h ∧ g = none then g
     else r h
+
+/-! ### What `r` is: three principles of control
+
+An ownership rule is any function from a history to who is entitled. `r` is the only one meeting three
+principles (`title_unique`): nobody is entitled before the first round (P0); a good nobody is entitled to
+passes to whoever takes control of it, so title begins with control established by one's own act (P1);
+and title persists until its holder releases it (P2, R5's release). Each principle is needed: without P1
+nobody is ever entitled (`title_needs_p1`); without P2 title follows current control, possession as title
+(`title_needs_p2`); without P0 a robot may be entitled to what it never controlled (`title_needs_p0`). So
+the characterisation theorems, which give `r`'s verdict, give the ownership rule these three principles
+fix, and the rival verdicts are rules that break one of them. -/
+
+/-- The three principles, for an ownership rule `f`. -/
+structure TitleRule (f : Hist R → Holder R) : Prop where
+  p0 : f [] = none
+  p1 : ∀ g h, f h = none → f (g :: h) = g
+  p2 : ∀ g h y, f h = some y → f (g :: h) = if holder h = some y ∧ g = none then none else some y
+
+theorem r_title : TitleRule (R := R) r where
+  p0 := rfl
+  p1 := by
+    intro g h e
+    simp only [r, e]
+    split <;> simp_all
+  p2 := by
+    intro g h y e
+    simp only [r, e]
+    by_cases hg : g = some y
+    · subst hg; simp
+    · by_cases hh : holder h = some y ∧ g = none
+      · obtain ⟨h1, rfl⟩ := hh; simp [h1]
+      · simp only [hg, reduceCtorEq, hh, ↓reduceIte]
+
+/-- **`r` is the only ownership rule meeting P0, P1 and P2.** -/
+theorem title_unique (f : Hist R → Holder R) (t : TitleRule f) : ∀ h, f h = r h := by
+  intro h
+  induction h with
+  | nil => exact t.p0
+  | cons g h ih =>
+    cases e : r h with
+    | none => rw [t.p1 g h (ih.trans e), r_title.p1 g h e]
+    | some y => rw [t.p2 g h y (ih.trans e), r_title.p2 g h y e]
+
+/-- Without P1, the rule under which nobody is ever entitled meets P0 and P2, and differs from `r`. -/
+theorem title_needs_p1 (a : R) :
+    (none : Holder R) = none ∧
+    (∀ (g : Holder R) (h : Hist R) (y : R), (none : Holder R) = some y →
+      (none : Holder R) = if holder h = some y ∧ g = none then none else some y) ∧
+    r [some a] = some a :=
+  ⟨rfl, fun _ _ _ e => (by cases e), (by simp [r])⟩
+
+/-- Without P2, title as current control meets P0 and P1, and differs from `r`: after B takes A's good. -/
+theorem title_needs_p2 (a b : R) (hab : a ≠ b) :
+    holder (R := R) [] = none ∧ (∀ (g : Holder R) h, holder h = none → holder (g :: h) = g) ∧
+    holder [some b, some a] = some b ∧ r [some b, some a] = some a := by
+  refine ⟨rfl, fun _ _ _ => rfl, rfl, ?_⟩
+  have hba : (some b : Holder R) ≠ some a := fun e => hab (Option.some.inj e).symm
+  simp [r, hba]
+
+/-- Without P0, a rule that starts with `a` entitled, and otherwise follows P1 and P2, entitles `a` to a
+good it never held. -/
+def rFrom (a : R) : Hist R → Holder R
+  | [] => some a
+  | g :: h =>
+    if g = rFrom a h then g
+    else if rFrom a h = none then g
+    else if holder h = rFrom a h ∧ g = none then g
+    else rFrom a h
+
+theorem title_needs_p0 (a b : R) (hab : a ≠ b) : rFrom a [some b] = some a ∧ r [some b] = some b := by
+  have hba : (some b : Holder R) ≠ some a := fun e => hab (Option.some.inj e).symm
+  constructor
+  · simp [rFrom, hba, holder]
+  · simp [r]
 
 /-- Robot `x` let go of the good in one of the last `n` rounds of `h`: it held it, then nobody did. -/
 def lets (x : R) : Hist R → Nat → Prop
