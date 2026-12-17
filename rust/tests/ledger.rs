@@ -339,3 +339,32 @@ fn open_questions_are_registered() {
         }
     }
 }
+
+/// The assurance map agrees with the ledger: every Lean theorem a row of docs/assurance.md names is cited by
+/// one of the results (#n) the row covers, in docs/premises.md.
+#[test]
+fn assurance_map_agrees_with_the_ledger() {
+    let ledger = read("docs/premises.md");
+    let row_of = |n: &str| -> String {
+        ledger.lines().find(|l| l.starts_with(&format!("| {n} |"))).unwrap_or_else(|| panic!("result #{n} is not in the ledger")).to_string()
+    };
+    let map = read("docs/assurance.md");
+    let mut bad = Vec::new();
+    for l in map.lines().filter(|l| l.starts_with("| ") && !l.starts_with("| claim")) {
+        let cells: Vec<&str> = l.split(" | ").collect();
+        if cells.len() < 3 {
+            continue;
+        }
+        let results: Vec<String> = cells[0].split('#').skip(1).map(|s| s.chars().take_while(|c| c.is_ascii_digit()).collect::<String>()).filter(|s| !s.is_empty()).collect();
+        if results.is_empty() {
+            continue;
+        }
+        let cited: String = results.iter().map(|n| row_of(n)).collect();
+        for name in cells[1].split('`').skip(1).step_by(2).filter(|n| !n.contains('*') && !n.contains('.') && !n.contains(' ')) {
+            if !cited.contains(&format!("`{name}`")) {
+                bad.push(format!("{name} (row: {})", &cells[0][2..cells[0].len().min(60)]));
+            }
+        }
+    }
+    assert!(bad.is_empty(), "theorems the assurance map names that its results don't cite: {bad:?}");
+}
