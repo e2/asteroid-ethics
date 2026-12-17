@@ -107,3 +107,12 @@ can reject one at a time: denying the first is Stayton's objection (ST7: one can
 denying the second is holding that a rule can be justified while only some of those it binds may say so.
 Neither is derived. The split shows which one a critic denies, and that the test's witnesses against the
 rivals are the cases where one of the two fails.
+
+**The challenger.** The first reading has a dialectical defence. Whoever demands a justification of a rule
+("why argue?", "why this rule?") demands an answer, and so accepts, for the rule it challenges, that a
+justification would be an argument. Granting that step, argumentative justification holds for every rule
+someone challenges, and with universality the bridge holds there (`bridge_on_challenged`). It reaches
+nothing nobody challenges: with no challenge, a rule that permits no proposal may be counted justified and
+fails the test (`unchallenged_not_enough`). So Stayton's objection (ST7) is answered for the critic who
+raises it, since raising it is a challenge, and not for an agent that never asks. The step from a challenge
+to that acceptance is a premise, stated here, and the theorem fixes its scope.

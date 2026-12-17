@@ -4320,7 +4320,40 @@ theorem publicity_iff [Nonempty P] (allows : N → U → Prop) (proposing : N �
     obtain ⟨p, hp⟩ := arg n j
     exact uni n j p q hp
 
+/-! ### The challenger (the "why do you ask?" argument)
+
+Whoever demands a justification of a rule, asking "why argue?" or "why this rule?", demands an answer, and so
+accepts, for the rule it challenges, that a justification would be an argument: if the rule is justified,
+some proposal of it, answering the challenge, is permitted. That is argumentative justification, restricted
+to the rules someone challenges. With universality it gives the bridge there (`bridge_on_challenged`). It
+reaches nothing nobody challenges: with no challenge, a rule that permits no proposal may be counted
+justified and fails the test (`unchallenged_not_enough`). The step from a challenge to that acceptance is
+the premise; the theorem fixes its scope. -/
+
+/-- A challenge accepts argumentative justification for the rule challenged. -/
+def ChallengeAccepts (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop)
+    (challenged : N → Prop) : Prop :=
+  ∀ n, challenged n → Justified n → ∃ p, permitsAct allows n (proposing n p)
+
+/-- **The bridge on challenged rules.** A justified rule someone challenges passes the test, given that the
+challenge accepts argumentative justification, universality, and that proposing uses the proposer's means. -/
+theorem bridge_on_challenged (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop)
+    (use : ∀ n p u, means p u → proposing n p u) (Justified challenged : N → Prop)
+    (acc : ChallengeAccepts allows proposing Justified challenged) (uni : Universal allows proposing Justified) :
+    ∀ n, challenged n → Justified n → passesT allows means n := by
+  intro n c j q
+  obtain ⟨p, hp⟩ := acc n c j
+  exact closure allows n _ _ (use n q) (uni n j p q hp)
+
 end Publicity
+
+/-- Unchallenged, a rule that permits no proposal may be counted justified: universality holds vacuously,
+no challenge is made, and the rule fails the test. -/
+theorem unchallenged_not_enough :
+    ChallengeAccepts (fun (_ : Unit) (_ : Bool) => False) (fun _ p u => u = p) (fun _ => True) (fun _ => False) ∧
+      Universal (fun (_ : Unit) (_ : Bool) => False) (fun _ p u => u = p) (fun _ => True) ∧
+      ¬ passesT (fun (_ : Unit) (_ : Bool) => False) (fun p u => u = p) () :=
+  ⟨fun _ c => c.elim, fun _ _ p _ hp => (hp p rfl).elim, fun h => h true true rfl⟩
 
 /-- A privileged proposer: two proposers (`true`, `false`), each using its own means, and one rule that
 permits only `true`'s. Counting the rule justified meets argumentative justification, and it fails the
