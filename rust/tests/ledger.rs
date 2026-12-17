@@ -112,3 +112,76 @@ fn readme_counts_match_sources() {
     assert_eq!(number_before(&readme, " published claims"), claims, "claims");
     assert_eq!(number_before(&readme, " sources ("), sources, "sources");
 }
+
+/// Names from other people's formalisations, cited as theirs: Fuenmayor and Benzmüller's Isabelle theorems,
+/// and Devrim's Lean theorems (literature.md).
+const EXTERNAL: [&str; 4] = ["PGC_strong", "PGC_weak", "criterion_clash", "time_turnabout"];
+/// Premise ids retired and cited as such ("formerly C14").
+const FORMER: [&str; 1] = ["C14"];
+
+/// Every name the documents cite exists. A name in backticks that looks like an identifier (`counts_iff`,
+/// `AE.Form.refuted`, `estimate_resampled`) occurs in the Lean file, the Rust sources or the scripts; a
+/// literature row (AV12, HB3: two or three capitals and a number) is a row of docs/literature.md; a premise
+/// (R, C, F or D with a number) is defined in docs/premises.md §1; and a result #n is one of its results.
+#[test]
+fn documents_cite_only_what_exists() {
+    let dir = format!("{}/..", env!("CARGO_MANIFEST_DIR"));
+    let mut code = read("lean/Justify.lean") + &read("lean/axioms.sh") + &read("reproduce.sh");
+    for sub in ["rust/src", "rust/tests"] {
+        for e in std::fs::read_dir(format!("{dir}/{sub}")).unwrap() {
+            let p = e.unwrap().path();
+            if p.extension().is_some_and(|x| x == "rs") {
+                code += &std::fs::read_to_string(p).unwrap();
+            }
+        }
+    }
+    let words: BTreeSet<String> = code.split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '\'')).map(str::to_string).collect();
+    let ledger = read("docs/premises.md");
+    let n = ledger.lines().filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit())).count();
+    let s1 = &ledger[..ledger.find("## 2. Results").unwrap()];
+    let premises: BTreeSet<String> = s1.lines().filter_map(|l| l.strip_prefix("| ")).map(|l| l.split(" | ").next().unwrap().to_string()).filter(|t| is_id(t)).collect();
+    let lit = read("docs/literature.md");
+    let rows: BTreeSet<String> = lit.lines().filter_map(|l| l.strip_prefix("| ")).map(|l| l.split(" |").next().unwrap().to_string()).collect();
+    let mut docs: Vec<(String, String)> = vec![("README.md".into(), read("README.md"))];
+    for e in std::fs::read_dir(format!("{dir}/docs")).unwrap() {
+        let p = e.unwrap().path();
+        if p.extension().is_some_and(|x| x == "md") {
+            docs.push((p.file_name().unwrap().to_string_lossy().into(), std::fs::read_to_string(&p).unwrap()));
+        }
+    }
+    let mut bad = BTreeSet::new();
+    for (name, text) in &docs {
+        // names in backticks: one identifier, possibly qualified, with an underscore or a dot (so a plain
+        // word like `later` or a flag like `--h` isn't taken for a name)
+        for (i, part) in text.split('`').enumerate() {
+            if i % 2 == 1 && (part.contains('_') || part.contains('.')) && !part.contains("..") && part.split('.').all(|w| !w.is_empty() && w.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '\'') && w.starts_with(|c: char| c.is_alphabetic() || c == '_')) {
+                let last = part.rsplit('.').next().unwrap();
+                let file_like = part.ends_with(".md") || part.ends_with(".rs") || part.ends_with(".lean") || part.ends_with(".sh") || part.ends_with(".txt") || part.ends_with(".toml");
+                if !file_like && !words.contains(last) && !EXTERNAL.contains(&last) && !part.starts_with('_') {
+                    bad.insert(format!("{name}: `{part}` is in no Lean, Rust or script source"));
+                }
+            }
+        }
+        for (before, t) in tokens(text) {
+            let caps = t.chars().take_while(|c| c.is_ascii_uppercase()).count();
+            let rest = &t[caps..];
+            let numbered = caps > 0 && !rest.is_empty() && rest.trim_end_matches(['′', '″', '‴']).chars().all(|c| c.is_ascii_digit()) && !rest.trim_end_matches(['′', '″', '‴']).is_empty();
+            if !numbered {
+                if before == Some('#') && t.chars().all(|c| c.is_ascii_digit()) {
+                    let k: usize = t.parse().unwrap();
+                    if k == 0 || k > n {
+                        bad.insert(format!("{name}: no result #{t}"));
+                    }
+                }
+                continue;
+            }
+            // a citation key with a year (MC2006) is not a row
+            if (2..=3).contains(&caps) && rest.len() <= 2 && !rows.contains(&t) {
+                bad.insert(format!("{name}: no literature row {t}"));
+            } else if caps == 1 && matches!(t.chars().next(), Some('R' | 'C' | 'F' | 'D')) && !premises.contains(&t) && !FORMER.contains(&t.as_str()) {
+                bad.insert(format!("{name}: no premise {t}"));
+            }
+        }
+    }
+    assert!(bad.is_empty(), "{} unresolved:\n{}", bad.len(), bad.into_iter().collect::<Vec<_>>().join("\n"));
+}
