@@ -1,7 +1,7 @@
 # Argumentation Ethics, Mechanized: What Follows, From What, and Against Which Objections
 
 *Draft. Every claim is checked by the code and proofs in this repository; section numbers refer to
-justification.md, kernel.md and premises.md. The bibliography is to be verified before submission.*
+justification.md, kernel.md and premises.md. The bibliography's unchecked entries are listed in references.md.*
 
 ## Abstract
 
@@ -513,7 +513,10 @@ rustc 1.93.1). The numbers in this draft are those of the commit it is read at; 
 estimates are printed with standard errors and effective sample sizes, and differ by seed; exhaustive
 counts don't.
 
-## References (to verify)
+## References
+
+Each entry's details, how it was read and whether they were checked against a primary source are in
+[references.md](references.md); the entries it marks not checked are to be checked before submission.
 
 - Fuenmayor, D., and Benzmüller, C. (2018). "Formalisation and Evaluation of Alan Gewirth's Proof for the
   Principle of Generic Consistency in Isabelle/HOL." *Archive of Formal Proofs*, `GewirthPGCProof`. (read)
@@ -531,11 +534,11 @@ counts don't.
   Enterprise* 30(3): 79–88; van Dun, F. (2015). "Reply to Andrew Young." Ibid., 89–102.
 - Block, W. (2011). "Rejoinder to Murphy and Callahan on Hoppe's Argumentation Ethics." *Journal of
   Libertarian Studies* 22: 631–39.
-- Wollen, A. (2022). "Libertarianism and Conjoined Twins." *Philosophia* 50: 2183–92.
+- Wollen, A. (2022). "Libertarianism and Conjoined Twins." *Philosophia* 50(4): 2183–92.
 - Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
   PhilArchive, STAUAI-2. (read)
 - Ashbach, J. (2021). "Limited Self-Ownership: The Failure of Argumentation Ethics." *Journal of
-  Libertarian Studies* 25(1): 272–96. (read)
+  Libertarian Studies* 25(1): 272–98. (read)
 - Theodoro, J. M. (2026). "Metaethics: Reconstructing Hoppean Argumentation Ethics." *Journal of
   Libertarian Studies* 30(1): 16–23. (read)
 - Hoppe, H.-H. (2016). "On the Ethics of Argumentation." Lecture, Property and Freedom Society, Bodrum. (read)
@@ -545,7 +548,7 @@ counts don't.
   NIJ 2016)
 - Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32. (read)
 - Avalos, T. (2026). "Dissecting Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 30(1):
-  155–75. doi:10.35297/001c.164811. (read)
+  152–72. doi:10.35297/001c.164811. (read)
 - Baginski, C. (2026). "Strategic Reciprocity and the Transcendental Preservation of Rational Agency:
   Reconstructing Argumentation Ethics Beyond the Is–Ought Divide." Draft, `papers/strategic-rational-agency.md`.
   (read)
@@ -558,9 +561,9 @@ counts don't.
 - Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74.
   (read)
 - Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
-  Studies* 12(1): 51–73. (read in Portuguese translation, *MISES* 4(1): 239–60, 2016)
+  Studies* 12(1): 51–73. (read)
 - Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language,
-  and the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64. (read)
+  and the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64. doi:10.18276/aie.2022.58-03. (read)
 - Terrell, T. D. (2000). "The Origin of Property Rights: A Critique of Rothbard and Hoppe on Natural
   Rights." *Faith and Economics* 36. (via Eabrasu)
 - van Dun, F. (2009). "Argumentation Ethics and the Philosophy of Freedom." *Libertarian Papers* 1, art.
@@ -570,9 +573,9 @@ counts don't.
 - Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
 - Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Kluwer.
 - Kinsella, N. S. (1996a). "New Rationalist Directions in Libertarian Rights Theory." *Journal of
-  Libertarian Studies* 12(2).
+  Libertarian Studies* 12(2): 313–26.
 - Kinsella, N. S. (2003). "A Libertarian Theory of Contract: Title Transfer, Binding Promises, and
-  Inalienability." *Journal of Libertarian Studies* 17(2).
+  Inalienability." *Journal of Libertarian Studies* 17(2): 11–37.
 - Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
   of Libertarian Studies* 20(2): 53–64. (read)
 - Rothbard, M. N. (1982). *The Ethics of Liberty.* Humanities Press.
