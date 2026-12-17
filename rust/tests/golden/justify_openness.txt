@@ -14,6 +14,10 @@ a lapse rule ends a dialogue in the rounds whose situation for its robot it list
                          (b) fails at [Aa B] (proposed in round 1, lost in round 2)
     never                (a) passes
                          (b) passes
+    any change           (a) passes
+                         (b) fails at [Aa A] (proposed in round 1, lost in round 2)
+    change by others     (a) passes
+                         (b) fails at [Aa B] (proposed in round 1, lost in round 2)
   every rule: 22620 tracks; 256 of 256 pass (a), 8 pass (b)
     passes (b): never  (in force past letting go: R5 excludes it)
     passes (b): lets go, arguing  (in force past letting go: R5 excludes it)
@@ -35,6 +39,10 @@ a lapse rule ends a dialogue in the rounds whose situation for its robot it list
                          (b) fails at [Aa B] (proposed in round 1, lost in round 2)
     never                (a) passes
                          (b) passes
+    any change           (a) passes
+                         (b) fails at [Aa A] (proposed in round 1, lost in round 2)
+    change by others     (a) passes
+                         (b) fails at [Aa B] (proposed in round 1, lost in round 2)
   every rule: 33824 tracks; 256 of 256 pass (a), 8 pass (b)
     passes (b): never  (in force past letting go: R5 excludes it)
     passes (b): lets go, arguing  (in force past letting go: R5 excludes it)

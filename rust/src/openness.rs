@@ -158,6 +158,12 @@ const R4: u8 = 0b0000_0011;
 const ON_PAUSE: u8 = 0b1010_1011;
 const WHILE_HOLDS: u8 = 0b0011_0011;
 const NEVER: u8 = 0;
+/// A justification stands until its conditions change (notes on origins): lapse in every situation but
+/// holding the good while arguing.
+const ANY_CHANGE: u8 = 0b1111_1011;
+/// Until a change the robot didn't make: lapse on release, and wherever another holds the good or nobody
+/// does without a release.
+const OTHERS_CHANGE: u8 = 0b1111_0011;
 
 pub fn report(n: usize) -> String {
     let mut out = String::new();
@@ -168,7 +174,7 @@ pub fn report(n: usize) -> String {
     for (k, rounds) in [(2u8, n.min(4)), (3, n.min(3))] {
         writeln!(out, "\n{k} robots, 1 to {rounds} rounds:").unwrap();
         writeln!(out, "  named rules:").unwrap();
-        for (name, rule) in [("R4", R4), ("on pause", ON_PAUSE), ("only while it holds", WHILE_HOLDS), ("never", NEVER)] {
+        for (name, rule) in [("R4", R4), ("on pause", ON_PAUSE), ("only while it holds", WHILE_HOLDS), ("never", NEVER), ("any change", ANY_CHANGE), ("change by others", OTHERS_CHANGE)] {
             let verdict = |open: bool| match witness(k, rounds, rule, open) {
                 None => "passes".to_string(),
                 Some((h, s0, m)) => format!("fails at {} (proposed in round {s0}, lost in round {m})", show(&h)),
@@ -213,5 +219,16 @@ mod tests {
         assert!(witness(2, 3, R4, true).is_none());
         assert!(witness(2, 3, ON_PAUSE, false).is_none());
         assert!(witness(2, 3, ON_PAUSE, true).is_some());
+    }
+
+    /// "A justification stands until its conditions change" passes the test as it stands and fails
+    /// openness, read either as any change or as a change made by others: only the robot's own withdrawal,
+    /// letting go (R4), keeps the proposer the good.
+    #[test]
+    fn until_conditions_change_fails_openness() {
+        for rule in [ANY_CHANGE, OTHERS_CHANGE] {
+            assert!(witness(2, 3, rule, false).is_none());
+            assert!(witness(2, 3, rule, true).is_some());
+        }
     }
 }
