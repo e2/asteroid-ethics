@@ -36,7 +36,7 @@ each here (literature ids from literature.md):
 | presupposition | in the model | status |
 |---|---|---|
 | exclusive control of one's own body (self-ownership) | F1; a counted dialogue's exclusive presuppositions (R2) | derived given R1–R3 (#1, #2) |
-| use of scarce means: standing room, sustenance | F3, reliance | derived for near goods (#3); far goods need R10 or R11 (#4) |
+| use of scarce means: standing room, sustenance | F3, reliance | derived for near goods (#3), and for goods reached by a chain of needs without substitutes (`AE.Reach`); far goods need R10 or R11 (#4) |
 | arguing is public, between real others (S3) | F2, two robots in symmetric roles | a fact, not argued |
 | universalisability, identical rights (S6, S16) | renaming robots renames the verdict | derived (#23, `impartial`); for potential arguers a discrepancy (S16, #11) |
 | prior and later: the first user's claim (S15) | `r`, who holds without force | derived, unique given the test and fresh start (#32, any number of goods: `characteriseS`) |

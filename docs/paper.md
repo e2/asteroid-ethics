@@ -141,7 +141,12 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    one's answer (duress), so a dialogue relies on every such good. For humans this depends on what they
    care about; for a robot that holds every good for a principal it is a duty. Given that premise (F8 with
    R10), possession of far goods follows at every length without uniformity: `duress_forces_reliance`
-   shows the test then forces reliance, and `passes` and `verdict` give possession.
+   shows the test then forces reliance, and `passes` and `verdict` give possession. Where the line runs
+   is itself a theorem: a good linked to a dialogue's means by a chain of needs, each without substitutes,
+   is protected with no further premise (`chain_refutes`); a good no chain reaches leaves the test silent
+   (`unreached_silent`); and a good needed only as one of several substitutes is not protected on its own
+   (`substitute_not_protected`). Most goods have substitutes, so dependence can't reach property in
+   general (`AE.Reach`).
 5. **Impartiality.** Renaming the robots renames the verdict (`r_rename`), so every norm that agrees with
    the counted dialogues treats robots by what they did, never by who they are (`impartial`). The theorem
    covers rules that name a robot too: over a fixed set of robots, a norm that treats some renaming

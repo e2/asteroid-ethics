@@ -988,6 +988,74 @@ theorem could_argue_rules_out_exclusive (couldB sharedAt : Nat → Prop) (always
 
 end AE.SharesTime
 
+/-! ### Four kinds of resource, and how far dependence reaches (review 2026-12-17, item B)
+
+The results distinguish a robot's body, the means of a dialogue under way, goods a dialogue will need, and
+far goods. One relation separates them. A dialogue uses its *direct* means: the body (F1) and what it argues
+from now (F3). A use of `u` *needs* `v` if `u` can't be used without `v` (the fuel cell needs the charger it
+runs from). By closure (`closure`), permitting an act permits what it needs, so a dialogue's presupposed uses
+are its direct means and everything they need, step by step (`Reach`). Then:
+* **body and means under way** are direct, so a rule forbidding them fails (`direct_protected`);
+* **goods a dialogue will need**, linked to its means by a chain of needs, are reached however long the
+  chain (`chain_refutes`): no premise beyond closure and the facts of dependence;
+* **a good no chain reaches** leaves the test silent: forbidding it or permitting it makes no difference to
+  whether a rule passes (`unreached_silent`). This is the far good, and why #4 needs R10 or R11;
+* **substitutes** stop the chain: where a dialogue needs one of several goods, any one, a rule forbidding a
+  particular one passes as long as another is permitted (`substitute_not_protected`), and only forbidding
+  all of them fails (`all_substitutes_refute`).
+
+So a chain of dependence extends the derived protection exactly as far as non-substitutable need goes, and
+no further. Most goods are substitutable (one drill among many, one field among many), so dependence
+can't reach property in general: that boundary is now a theorem, not a gap, and R11 or R10 is what crosses
+it. -/
+
+namespace AE.Reach
+
+variable {U : Type}
+
+/-- What a dialogue presupposes: its direct means, and whatever a presupposed use needs. -/
+inductive Reach (direct : U → Prop) (needs : U → U → Prop) : U → Prop where
+  | base {u : U} : direct u → Reach direct needs u
+  | step {u v : U} : Reach direct needs u → needs u v → Reach direct needs v
+
+/-- A rule passes for a dialogue if it permits every use the dialogue presupposes. -/
+def PassesR (allowed : U → Prop) (direct : U → Prop) (needs : U → U → Prop) : Prop :=
+  ∀ u, Reach direct needs u → allowed u
+
+theorem direct_protected (allowed direct : U → Prop) (needs : U → U → Prop) (u : U) (d : direct u)
+    (forbid : ¬ allowed u) : ¬ PassesR allowed direct needs :=
+  fun p => forbid (p u (.base d))
+
+theorem chain_refutes (allowed direct : U → Prop) (needs : U → U → Prop) (v : U)
+    (r : Reach direct needs v) (forbid : ¬ allowed v) : ¬ PassesR allowed direct needs :=
+  fun p => forbid (p v r)
+
+/-- Changing the verdict on a good no chain reaches changes nothing the test sees. -/
+theorem unreached_silent (allowed direct : U → Prop) (needs : U → U → Prop) (w : U)
+    (far : ¬ Reach direct needs w) (q : Prop) :
+    PassesR allowed direct needs ↔
+      PassesR (fun u => (u = w → q) ∧ (u ≠ w → allowed u)) direct needs := by
+  constructor
+  · intro p u r
+    have ne : u ≠ w := fun e => far (e ▸ r)
+    exact ⟨fun e => absurd e ne, fun _ => p u r⟩
+  · intro p u r
+    have ne : u ≠ w := fun e => far (e ▸ r)
+    exact (p u r).2 ne
+
+/-- A dialogue that needs any one of two substitutes: a rule passes if it permits either. -/
+def PassesAlt (allowed : U → Prop) (x y : U) : Prop := allowed x ∨ allowed y
+
+theorem substitute_not_protected (x y : U) (hxy : x ≠ y) :
+    PassesAlt (fun u => u ≠ x) x y :=
+  Or.inr (fun e => hxy e.symm)
+
+theorem all_substitutes_refute (allowed : U → Prop) (x y : U) (fx : ¬ allowed x) (fy : ¬ allowed y) :
+    ¬ PassesAlt allowed x y :=
+  fun h => h.elim fx fy
+
+end AE.Reach
+
 /-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
 norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
 of `v`'s life contradicts `v`'s counted dialogue there. The proposer's standpoint doesn't enter: `v`'s

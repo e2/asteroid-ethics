@@ -126,7 +126,9 @@ Without openness, possession as title meets every other condition (`openness_nee
 only from a further premise, that one rule covers every good. This confirms, exactly, the objection that
 the argument reaches only the body and the room one stands on. A second route, through duress, applies to
 robots that hold every good for a principal: a threat to any of them decides their answer, and the test
-then forces possession of all of them.
+then forces possession of all of them. Dependence alone reaches exactly as far as need without
+substitutes: a chain of such needs from a dialogue's means is protected, and a good with substitutes, or
+beyond every chain, is not (`AE.Reach`).
 
 ## 5. The normative step
 
