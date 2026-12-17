@@ -252,3 +252,23 @@ fn results_name_the_premises_their_theorems_assume() {
     assert!(cited >= 3, "only {cited} citations found");
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
+
+/// The simulator (`ae sim`) is for showing, not proving: no module but `main` uses it, and the evidence of
+/// docs/premises.md and docs/assurance.md never cites it (rust/README.md, "What carries a claim").
+#[test]
+fn no_claim_rests_on_the_simulator() {
+    let dir = format!("{}/src", env!("CARGO_MANIFEST_DIR"));
+    for e in std::fs::read_dir(&dir).unwrap() {
+        let p = e.unwrap().path();
+        let name = p.file_name().unwrap().to_string_lossy().to_string();
+        if name == "sim.rs" || name == "main.rs" || name == "lib.rs" {
+            continue;
+        }
+        let text = std::fs::read_to_string(&p).unwrap();
+        assert!(!text.contains("sim::"), "{name} uses the simulator");
+    }
+    for doc in ["docs/premises.md", "docs/assurance.md"] {
+        let text = read(doc);
+        assert!(!text.contains("ae sim") && !text.contains("sim.rs"), "{doc} cites the simulator");
+    }
+}

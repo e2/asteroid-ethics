@@ -110,6 +110,23 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `justice` | the justice properties E1–E5 the engine's steps must satisfy (docs/kernel.md §8.1) |
 | `table` | TSV rows: every parameter as a column, every failure atom as a 0/1 column |
 
+### What carries a claim
+
+Every module but one supports a claim of the docs, and a change to it can change a result:
+- **the justification model**: `justify`, `characterise`, `openness`, `force`, `necessity`, `parties`,
+  `restitution`, `priority`, `strangers`, `consequences`, `burdens`. Each backs results of
+  docs/premises.md, its reports are pinned by golden files, and most have Lean counterparts;
+- **the kernel engine and its studies**: `params`, `grammar`, `ctx`, `state`, `engine`, `outcome`,
+  `search`, `justice`, `evidence`, `experiments`, `deviation`, `dominance`, `mixed`, `custody`, `sample`
+  (docs/kernel.md);
+- **plumbing**: `main`, `lib`, `report`, `table`.
+
+`sim` (`ae sim`, the animated run) is for showing, not proving: no result, golden file or estimate depends
+on it, and it may change freely. It draws its runs through the engine's own options, so what it shows is a
+scenario of the engine, but its ore ledger, characters and display are its own. The test
+`no_claim_rests_on_the_simulator` keeps it so: no module but `main` uses it, and neither premises.md nor
+assurance.md cites it.
+
 ## Invariants the code relies on
 
 - Units: F1..Fn are `0..nf`, then the agents: lawful units, then Ds (at most 2 agents); unit sets are
