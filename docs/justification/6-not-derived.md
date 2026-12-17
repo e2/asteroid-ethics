@@ -54,3 +54,17 @@ Two variants of the dialogue itself:
 - *many parties.* The Lean results hold for any number of robots; a dialogue is one robot's, and any
   number of others may criticise it. A dialogue several robots conduct from goods they hold together has no
   counterpart: F4 gives a good one holder at a time, and pooling a good gives no joint title (#28, S14).
+  Held at once, as by twins, a good passes only as joint use (#59).
+
+**Positive duties and causation.** The model's rules say who may use what, so a positive duty enters it in
+one of four forms, and each has a verdict:
+
+| A duty | Its form in the model | Verdict |
+|---|---|---|
+| to give a good to one in need | need as title, or withholding as prevention | refuted: need gives no title, and withholding read as prevention fails the test unless need yields to possession wherever they meet, whatever settles ties (#26, `never_held`, `omission_dilemma`) |
+| to act with one's body for another | force against one that fails to act | refuted as an enforceable duty: an omission uses no one's means, so its degree is 0, and every reading that passes gives no force at degree 0 (#6, `capability_refuted`). A duty never enforced is not a right, and the model, which tests what may be enforced, says nothing of it |
+| to keep a promise of aid | a binding promise | refuted under both readings of a promise; read as letting go when due, it transfers what was promised (#18, C2) |
+| to answer for what one's act causes | an aggression's degree that counts consequences | a convention: counting consequences and not counting them both pass, but a need can't count (#38, C11); a burden imposed by an act needs the receiver's consent under R14 (#40); an act done on another's lie is the deceiver's only under authorship (#50, C5) |
+
+So positive rights to another's goods or acts are refuted, and causation beyond the use of means is a
+convention. Neither verdict depends on outcomes: both follow from the test and the readings named.
