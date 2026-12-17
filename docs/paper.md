@@ -489,7 +489,8 @@ break its assumption of one holder at a time (F4), which is a limit, not a refut
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its core, self-ownership and
 first possession of what arguing uses, follows from one standard of rational criticism, the only one of
-all standards that survives its own test and starts afresh, and the facts of arguing, given that the test
+the seven tried that survives its own test (and, for a good, the verdict of every standard that does and
+starts afresh), and the facts of arguing, given that the test
 leaves the proposer its means alone (R2, §3.6). Its persistence
 over time follows from openness. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
