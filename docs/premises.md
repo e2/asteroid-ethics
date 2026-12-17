@@ -315,6 +315,36 @@ built into one. The ones a reviewer should read as premises:
   read more than holding (intentions, need) are outside the characterisation.
 - `cotenancy` (#59): joint holding as a set of holders per round, with the core's release rule.
 
+### Which readings of refutation each result survives
+
+"Performative contradiction" has five readings (justification.md §9, Lean `AE.Form`, section Refutation):
+*some* (the model's: the rule forbids some proposer's means), *logical* (the same, given that a proposal uses
+exactly its proposer's means: `some_iff_logical`), *advocacy* (weaker, implied by some: `some_gives_advocacy`),
+*self* (only the actual arguer's means count) and *every* (the rule must forbid every proposer's means). Every
+result of section 2 holds under some, logical and advocacy. Under the other two, one fact decides: each
+refutation's witness names the robot whose dialogue the rule contradicts ("but A argues from round 0"). So
+under *self* a refutation holds when that robot is the one arguing; and under *every* it holds only for a rule
+that forbids every proposer's means (`forbid_all_refuted_every_way`), since a rule favouring some robots
+spares their means (`privileged_split`).
+
+| Result | some, logical, advocacy | self (the actual arguer) | every (all proposers at once) |
+|---|---|---|---|
+| Self-ownership (#1), against slavery for some | refuted | when the enslaved robot argues | not refuted: the master's means are spared |
+| Self-ownership (#1), against slavery for all | refuted | refuted, whoever argues | refuted |
+| Rival standards (#2) | refuted | when the witness's robot argues | only where the rival forbids every proposer's means |
+| Voluntary slavery (#8) | refuted | when the giver argues | not refuted |
+| No magic titles: vote, arbiter, levy, forced sale (#20, #37) | refuted | when the dispossessed robot argues | not refuted |
+| Impartiality, privilege (#23) | refuted | when an unprivileged robot argues | not refuted |
+| Proportionate defence: excess force (#5) | refuted | when the aggressor argues | not refuted |
+| No intellectual property (#7) | refuted | when the copier argues | not refuted |
+
+So the project's results rest on refutation read over every possible proposer, one at a time: whoever the
+rule would bind may propose, and one contradicted dialogue is enough. That is publicity's universality
+(`publicity_iff`). A critic who counts only the actual speaker's dialogue keeps every result against the
+speaker's own rule, and so keeps them in debate, where the one wronged can speak; a critic who demands a
+contradiction for all proposers at once keeps only the refutation of universal rules, such as slavery for
+all.
+
 ### Minimal premise sets for the headline claims
 
 For each headline claim, a set of premises that suffices and in which every member is needed (each has a
