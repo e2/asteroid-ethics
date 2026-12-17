@@ -457,7 +457,10 @@ break its assumption that each robot argues with its own body (F1). Relaxed for 
 agrees with Wollen if each twin presupposes exclusive use: no verdict meets both, and a priority is a
 further premise. If each presupposes only use, joint use passes and the twin who would stop the heart is
 refuted, and the criterion that decides copies picks this reading: twins who argue while sharing the heart
-show that exclusive use is no condition of their arguing (ledger #60). A good two robots with separate bodies hold at once gives the same split (#59).
+show that exclusive use is no condition of their arguing (ledger #60). Partial control, read as
+separation logic's fractional shares (using the heart needs a positive share, stopping or altering it the
+whole), gives the same verdicts: neither twin alone may stop it, both together may alter it as a joint act,
+and an ordinary body is the case of the whole share (`AE.Shares`). A good two robots with separate bodies hold at once gives the same split (#59).
 
 ## 9. What is not shown
 
@@ -508,7 +511,9 @@ show that exclusive use is no condition of their arguing (ledger #60). A good tw
   proposer what proposing it uses. Rejecting the rule takes the test as a premise, a step stated and proved in that form (Lean
   `AE.Form.refuted`, `bridge_needed`; justification.md §9). That premise follows from publicity, itself normative, that a
   justified rule permits its own advocacy by everyone it applies to, given that proposing uses the
-  proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`). Publicity in turn is two readings, each needed:
+  proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`).
+  Neither of these two steps is idle: without either, publicity holds and the test still fails
+  (`use_needed`, `closure_needed`). Publicity in turn is two readings, each needed:
   argumentative justification (some proposal of a justified rule is permitted) and universality (it
   permits every proposal if it permits one) (`publicity_iff`). The refutations need less than either: only
   that a justified rule permits each proposer's means (`means_refutes`), which permitting every proposal

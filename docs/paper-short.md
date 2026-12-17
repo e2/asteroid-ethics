@@ -143,7 +143,8 @@ The bridge decomposes into three parts, of which only one is normative (`AE.Form
 - **closure**, logic: a rule of the model's form permits an act exactly when it permits every use the act
   makes, so whatever permits an act permits what it needs (the RM rule of deontic logic).
 
-Publicity with use and closure gives the bridge (`bridge_of_publicity`), and every rule that fails the test
+Publicity with use and closure gives the bridge (`bridge_of_publicity`); without use, or without closure,
+publicity holds and the test fails (`use_needed`, `closure_needed`). Every rule that fails the test
 forbids some proposal of itself (`fails_forbids_advocacy`). A critic of the conclusions must now hold that
 some justified rule forbids its own open advocacy by those it binds. That is still a premise a
 metaethical critic may reject (`publicity_needed`), but it mentions no body, good or aggression. It is the

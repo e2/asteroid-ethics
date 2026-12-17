@@ -4,13 +4,52 @@
 
 **Can you prove, like a theorem, that stealing is wrong? This project tries, and shows its work.**
 
+## The claim in 30 seconds
+
+> **To argue that someone may take your body or your things, you must use your own body and things to
+> argue, and ask to be answered with words rather than force. A rule that denies this contradicts the very
+> act of proposing it.**
+
+From that, a computer-checked model derives, under premises it lists openly:
+
+- **You own your body.** No one may enslave you, and you can't sell yourself into slavery either.
+- **What you first take up is yours** until you let it go or give it away. (For things beyond what arguing
+  itself uses, this needs one more premise, and the model names it.)
+- **No magic titles.** A majority's vote, a forced sale at a "fair" price, or someone else's need doesn't
+  make your property theirs.
+- **Self-defence, yes, but proportionate and while the attack lasts.** No pre-emptive strikes, and on
+  every reading but one, no taking back more than was taken.
+- **No intellectual property.** A copy takes nothing from the one who has the original.
+
+If that sounds like libertarianism, it is: the project formalises Hans-Hermann Hoppe's *argumentation
+ethics*. But it is not a pamphlet. It rules against famous libertarians where the logic goes against them,
+and it says exactly where the argument stops.
+
+**Sent here to settle an argument?** What you can fairly say: *under its stated premises, a
+machine-checked model shows that rules permitting slavery, taking by majority vote or forced sale
+contradict themselves when proposed.* What you can't say: that it proves libertarianism to someone who
+rejects its one bridging premise (roughly, *a rule that can't be argued for without contradiction isn't
+justified*), or that it settles any particular tax law or policy. The premise is stated, not hidden;
+anyone who rejects it can say which line they reject.
+
+## Who this is for
+
+| If you are… | Start with |
+|---|---|
+| deciding whether you agree, in a hurry | the claim above, then [what it found](#what-it-found) |
+| a libertarian wondering whether this is serious | [Is it serious?](#is-it-serious) |
+| a philosopher or ethicist | [For philosophers](#for-philosophers) |
+| a programmer, an AI enthusiast, a simulation builder | [For builders](#for-builders-and-ai-users) |
+| a writer or journalist | [The story](#the-story) |
+| here for the robots | [Watch it run](#watch-it-run) |
+
+## The big idea, in one minute
+
 Picture a mining asteroid run by robots. Some belong to companies, some to people back on Earth, and
 some are broken or hostile. There is no government, no police and no off switch. There are plenty of
 opinions. The robots argue about the ice mine, about who took the fuel cell, and about whether a 2-to-1
 vote can hand the drills to the majority. (It can't. Robots have more hands than people, and it still
 can't.)
-
-## The big idea, in one minute
 
 In 1988 the philosopher Hans-Hermann Hoppe made a bold claim. **Some rules can't be argued against
 without contradicting yourself, because arguing already assumes them.** If you argue that you may take my
@@ -57,41 +96,29 @@ runs.**
 - **You can't sell yourself into slavery.** A robot that argues presupposes its body is its own while
   the argument lasts, so a rule that lets it give the body away for good contradicts its own dialogue.
 
-It also **takes sides against its own team.** Rothbard let criminals be enslaved: refuted. Kinsella's
-"estoppel" (an aggressor can't complain about being hit back later) holds only on a reading nothing
-selects. Taking back more than was taken (a surcharge) is refuted on every reading of how long an aggressor
-stays answerable but one, the one under which it never stops. Limited liability is fine toward creditors, and not toward victims.
+Where this goes against famous libertarians, see [Is it serious?](#is-it-serious).
 
 ![Two miners reading one rule differently: own readings feud, common ground doesn't](docs/img/mixed-conventions.gif)
 
 *Two miners read one rule differently (how long a thief answers for its act). Each acting on its own
 reading, they feud to the end. Keeping to what both readings permit, nobody fights.* (`ae sim --mixed`)
 
-## Why it matters, if it holds up
+## Is it serious?
 
-- **For ethics:** it turns a debate about words into a list of numbered premises, each with a proof or a
-  counterexample. It doesn't escape Hume's law. It states the one premise that bridges "is" to "ought":
-  *a justified rule is one that passes the test*. It proves what that premise does, and leaves it for you
-  to accept or reject openly. Grant it, and some rights behave less like opinions and more like theorems.
-- **For libertarians:** it settles in-house quarrels about force after a crime, restitution, debts,
-  contracts and self-defence with evidence instead of eloquence. Sometimes the evidence goes against the famous
-  names.
-- **For robots and AI:** autonomous machines owned by different people will need rules that no single
-  owner imposes. The model's engine runs such a community, with broken robots, hostile ones and honest
-  mistakes. It checks whether rules every robot can justify keep the peace. In the model they do, within
-  the sizes it can check. The model is a formal toy, with rounds, force that always works and a shared
-  record: its results are facts about that system, not evidence about real machines. One finding: robots that accept proposals without evaluating them fail in most
-  scenarios. "Obey orders" is the wrong first law.
-- **For anyone who argues for a living:** this is a different way to argue. Every claim comes with a
-  machine-checkable proof or a concrete counterexample, and every published objection catalogued here is
-  filed against the premise it attacks, as the project reads it.
+For libertarians who have heard the argumentation-ethics debate go round for 35 years: this is the whole
+debate in one place, put to the test claim by claim. Hoppe, Rothbard, Kinsella and their critics (Murphy
+and Callahan, Long, Friedman, Eabrasu, Slenzok, Wollen and many more) are read with page numbers, and every
+objection is filed against the premise it attacks and answered by a result, a concession or an open
+question ([`docs/literature.md`](docs/literature.md)).
 
-> **Asimov's Three Laws** were written by the robots' makers. His stories then spend most of their pages
-> showing how those laws go wrong. In this formal model, under its stated premises, these rules are
-> the only ones that pass the self-application test: a robot can't argue against them without its own
-> proposal refuting itself. They come with proofs, and with a list of exactly where they stop.
+It also **takes sides against its own team.** Rothbard let criminals be enslaved: refuted. Kinsella's
+"estoppel" (an aggressor can't complain about being hit back later) holds only on a reading nothing
+selects. Taking back more than was taken (a surcharge) is refuted on every reading of how long an aggressor
+stays answerable but one, the one under which it never stops. Limited liability is fine toward creditors, and not toward victims.
+And it concedes what the critics got right: owning things beyond what arguing uses needs one more premise,
+and the model names it.
 
-## How hard has it been checked?
+### How hard has it been checked?
 
 | | |
 |---|---|
@@ -113,6 +140,58 @@ A witness looks like this (`ae justify --gifts`):
 In plain words: B gave its body to A, but B was already arguing, and arguing presupposes that the body
 is B's while the argument goes on. The rule "the gift sticks" contradicts B's own dialogue.
 
+## For philosophers
+
+- **Hume's law is respected, not dodged.** The model's refutations are facts about rules. The step from
+  "fails the test" to "is unjustified" is one premise, *publicity*: a justified rule permits its own
+  advocacy by everyone it binds. With two non-normative steps (proposing uses the proposer's means; a rule
+  permitting an act permits its parts) it gives the bridge, and each of the three is shown to be needed
+  (`bridge_of_publicity`, `publicity_needed`, `use_needed`, `closure_needed`).
+- **Every premise has a price tag.** [`docs/premises.md`](docs/premises.md) lists 60 results, each with
+  the premises it uses; a countermodel for dropping each premise; and minimal premise sets for the headline
+  claims.
+- **Readings, not verdicts by fiat.** Where the argument leaves a question open (how long an aggressor
+  stays answerable, credit terms, labour as title), the model maps the readings that pass and calls the
+  choice a convention.
+- **Hard cases are modelled, not waved away:** children (custody, never ownership), conjoined twins
+  (including partial control as fractional shares), necessity, positive duties, intellectual property.
+- **For reviewers:** [`docs/review-guide.md`](docs/review-guide.md) names the definitions that carry the
+  philosophy and the questions most worth an outside answer.
+
+## For builders and AI users
+
+- **Ethics as a test suite.** A rule is code; a refutation is a failing test with a concrete counterexample
+  (a *witness* history). The Rust checker enumerates every rule and every history in small worlds; Lean
+  proves the general cases.
+- **A society you can run.** The engine simulates a robot community with broken, hostile and mistaken
+  units under the derived rules, and checks that the rules keep the peace. One finding for anyone building
+  agents: robots that accept proposals without evaluating them fail in most scenarios. "Obey orders" is
+  the wrong first law.
+- **Rules for machines no single owner controls.** Autonomous agents owned by different people will need
+  rules none of the owners imposes. This is one candidate, with its proofs and its limits.
+- **Built with AI, checked without trusting it.** Most of the project was written with an AI coding
+  assistant. Nothing rests on the AI being right: every formal result is a Lean proof or an exhaustive check you
+  can rerun ([Run the checks](#run-the-checks)), and you can [explore it with an AI](#explore-it-with-an-ai-no-coding-needed) yourself.
+
+## The story
+
+A 35-year-old quarrel in political philosophy, put on an asteroid, argued out by robots, and settled,
+where it can be settled, by a proof assistant and a brute-force search through trillions of histories,
+written by a developer and an AI. Some of the threads:
+
+- an old, heated debate turned into numbered premises and machine-checked theorems;
+- a result that goes against its own side's most famous names;
+- science fiction as a method: robots make the questions exact (copies, resets, conjoined bodies, drones
+  that will one day argue) in a way human cases can't;
+- a bet that ethics for AI agents may be checked like software rather than decreed.
+
+## Why it matters, if it holds up
+
+> **Asimov's Three Laws** were written by the robots' makers. His stories then spend most of their pages
+> showing how those laws go wrong. In this formal model, under its stated premises, these rules are
+> the only ones that pass the self-application test: a robot can't argue against them without its own
+> proposal refuting itself. They come with proofs, and with a list of exactly where they stop.
+
 ## What it does *not* show
 
 Honesty is the point, so here are the limits:
@@ -121,8 +200,8 @@ Honesty is the point, so here are the limits:
   the details critics usually target.
 - **Why anyone should argue at all.** If you'd rather not, the argument has nothing to say to you. It has
   nothing for you to object with, either.
-- **The bridge from "passes the test" to "is right".** This is a stated premise, not a result. It reduces
-  to publicity, that a justified rule permits its own advocacy by everyone it applies to, but that is a
+- **The bridge from "passes the test" to "is right".** This is a stated premise, not a result. It follows
+  from publicity, that a justified rule permits its own advocacy by everyone it applies to, but that is a
   premise too.
 - **Several "how long" questions.** For example, how long an aggressor stays answerable. The model maps
   the readings and what each permits; it doesn't pick one.
