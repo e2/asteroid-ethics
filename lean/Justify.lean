@@ -4895,6 +4895,80 @@ theorem universal_not_enough :
       ¬ passesT (fun (_ : Unit) (_ : Bool) => False) (fun p u => u = p) () :=
   ⟨fun _ _ p _ hp => (hp p rfl).elim, fun h => h true true rfl⟩
 
+/-! ## Outcomes beyond a single verdict (justification §6)
+
+A norm of the core gives one verdict per resource and history, so a right split by kind of use, a duty to
+act and a claim against a person can't be stated in it. `Outcome` is a richer language: a verdict for each
+use of a resource *by kind* (a use is any `U`, which may pair a resource with a kind of use), a set of
+duties (acts owed) and a set of claims, each a separate part of what a rule says. The test is restated over
+it unchanged: at every proposal, the rule permits the proposer's means (`passesO`).
+
+What the restated test fixes, and what it leaves:
+* it reads only the verdicts on uses arguing makes: two outcomes that agree there pass alike, whatever their
+  other verdicts, duties and claims (`passesO_congr`). So a right split by kind of use passes exactly when
+  it permits each kind arguing makes (Ashbach's bundles: the test fixes one stick of each bundle, not the
+  bundle), and a duty or a claim is invisible to it (`duties_invisible`);
+* a duty reaches the test only through its enforcement, a permission to use the bearer's means. A
+  consistent rule (it never permits two uses that exclude each other) that permits an enforcement excluding
+  a use some proposer's arguing makes fails the test (`enforcement_fails`), which is #6 in this language;
+* the core's form is the special case of verdicts that don't depend on kind (`passesO_coarse`). -/
+
+/-- What a rule says: a verdict for each use (resource and kind), the acts owed, and the claims held. -/
+structure Outcome (N U D C : Type) where
+  allows : N → U → Prop
+  owes : N → D → Prop
+  claims : N → C → Prop
+
+section Outcomes
+
+variable {N P U D C : Type}
+
+/-- The test over outcomes: at every proposal, the rule permits each use the proposer's arguing makes. -/
+def passesO (o : Outcome N U D C) (means : P → U → Prop) (n : N) : Prop := passesT o.allows means n
+
+/-- The test reads only the verdicts on uses arguing makes. -/
+theorem passesO_congr (o o' : Outcome N U D C) (means : P → U → Prop) (n : N)
+    (agree : ∀ p u, means p u → (o.allows n u ↔ o'.allows n u)) : passesO o means n ↔ passesO o' means n :=
+  ⟨fun h p u m => (agree p u m).1 (h p u m), fun h p u m => (agree p u m).2 (h p u m)⟩
+
+/-- Duties and claims, as such, are invisible to the test: two outcomes with the same verdicts pass alike. -/
+theorem duties_invisible (o : Outcome N U D C) (owes : N → D → Prop) (claims : N → C → Prop)
+    (means : P → U → Prop) (n : N) : passesO { o with owes, claims } means n ↔ passesO o means n :=
+  Iff.rfl
+
+/-- A rule is consistent if it never permits two uses that exclude each other. -/
+def Consistent (o : Outcome N U D C) (excl : U → U → Prop) (n : N) : Prop :=
+  ∀ u v, o.allows n u → o.allows n v → ¬ excl u v
+
+/-- **A duty enforced on a proposer's means fails the test**: a consistent rule that permits an enforcement
+`e` excluding a use some proposer's arguing makes doesn't permit that use. -/
+theorem enforcement_fails (o : Outcome N U D C) (excl : U → U → Prop) (means : P → U → Prop) (n : N)
+    (cons : Consistent o excl n) (e : U) (he : o.allows n e) (p : P) (u : U) (hu : means p u)
+    (hx : excl e u) : ¬ passesO o means n :=
+  fun h => cons e u he (h p u hu) hx
+
+/-- The core's form: a verdict per resource, the same for every kind of use. Over such rules, the test over
+kinded uses is the test over resources. -/
+theorem passesO_coarse {R K : Type} [Nonempty K] (o : Outcome N (R × K) D C) (v : N → R → Prop)
+    (coarse : ∀ n r k, o.allows n (r, k) ↔ v n r) (means : P → R → Prop) (n : N) :
+    passesO o (fun p (u : R × K) => means p u.1) n ↔ passesT v means n := by
+  constructor
+  · intro h p r m
+    exact (coarse n r Classical.ofNonempty).1 (h p (r, Classical.ofNonempty) m)
+  · intro h p u m
+    exact (coarse n u.1 u.2).2 (h p u.1 m)
+
+/-- A split right: arguing reads a resource and never burns it. A rule that permits reading and forbids
+burning passes; one that forbids reading fails, whatever it says of burning. -/
+theorem split_right :
+    passesO (⟨fun (_ : Unit) (k : Bool) => k = true, fun _ (_ : Unit) => True, fun _ (_ : Unit) => True⟩ :
+        Outcome Unit Bool Unit Unit) (fun (_ : Unit) k => k = true) () ∧
+      ¬ passesO (⟨fun (_ : Unit) (k : Bool) => k = false, fun _ (_ : Unit) => False, fun _ (_ : Unit) => False⟩ :
+        Outcome Unit Bool Unit Unit) (fun (_ : Unit) k => k = true) () :=
+  ⟨fun _ _ h => h, fun h => by simpa using h () true rfl⟩
+
+end Outcomes
+
 /-! ## Russell's barrier, for this model
 
 Russell (2022, Theorem 2, p. 614; the Limited Normative Barrier, p. 626): a sentence is normative if its

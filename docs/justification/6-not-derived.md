@@ -102,14 +102,26 @@ theorem, and it fixes what the justification model can and can't express:
 | Normative content | Expressible as a use verdict? | Where the model has it |
 |---|---|---|
 | a right to use, or exclude from, a resource | yes | the core (#1–#4) |
-| a right split by kind of use (to read, not to burn) | no: one verdict per resource and history | not modelled (Ashbach's bundles, AS1) |
+| a right split by kind of use (to read, not to burn) | no: one verdict per resource and history | the outcome layer below (Ashbach's bundles, AS1) |
 | a duty to act (rescue, care, service) | no: an omission records no use, so a world with the duty and one without share every history | only through its enforcement, which the test refutes (#6, above) |
 | a claim against a person (a debt, a price) | no: a claim is not a use of a resource | the engine's claims, held and owed by units (E3, kernel.md) |
 | a remedy (restitution, compensation) | only as a permission to take back | the engine's restitution (E4) and liability (R7″, #35) |
 | two robots' simultaneous rights over one resource | as joint use, not as two exclusive rights | #59, #60 |
 | an institution's power to change rights (legislation, adjudication) | no: no history records it | refuted where it claims to make title (#20) |
 
-So claims and remedies are a layer the engine has and the justification model doesn't; duties to act and
-split rights have no layer. A richer outcome language (claims, duties, remedies, enforcement as separate
-verdicts) would make the second group statable; the test would then have to be restated over it, which is
-not done.
+So claims and remedies are a layer the engine has and the core justification model doesn't. A richer
+outcome language makes the rest statable, and the test is restated over it in Lean (`AE.Form`, section
+Outcomes): an `Outcome` gives a verdict per use *and kind of use*, a set of duties and a set of claims,
+and passes if at every proposal it permits each use the proposer's arguing makes (`passesO`). What the
+restated test settles:
+
+| Content | What the test says of it | Theorem |
+|---|---|---|
+| a right split by kind of use | passes exactly when it permits each kind arguing makes; silent on the other kinds | `passesO_congr`, `split_right` |
+| a duty to act, a claim | nothing, as such: outcomes with the same verdicts pass alike | `duties_invisible` |
+| a duty's enforcement on a proposer's means | refuted, for any rule that never permits two uses excluding each other | `enforcement_fails` |
+| a verdict per resource (the core) | the special case where verdicts don't depend on kind | `passesO_coarse` |
+
+So the richer language adds no verdict the core lacks: the test fixes one stick of each bundle, the uses
+arguing makes, and reaches duties and claims only through what enforcing them permits. Which bundles,
+duties and claims are justified beyond that is not the test's question.
