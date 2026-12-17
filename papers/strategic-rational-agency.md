@@ -87,6 +87,27 @@ resource after each history, and a norm is refuted when it forbids what a counte
 central results are proved in Lean for every history length and any number of robots, and the others are
 checked exhaustively within stated bounds.
 
+### 1.1 From body to argument
+
+This subsection is motivation, not proof. It says why the model starts where it does.
+
+A robot is built before it acts. Its body comes first, as means not yet used. Once switched on, it gains
+control of the body by acting and seeing what works: control is attempted action that succeeds. Agency is
+therefore control established by the agent's own acts, and arguing is one use of that control. In the
+model, a robot argues with its own body (AE-M F1). An aggression undoes this order. It takes control of
+what another's acts had established and, at the limit, returns the victim to a body without agency. That is
+why the victim's dialogue counts even when force prevented it (AE-M #2, `actual_fails_every`).
+
+Goods are the same in this respect. Control of an unclaimed good begins with one's own act of taking it
+up, and lasts until one lets it go. The model's possession rule is the only rule that fits these
+principles, and each one is needed (AE-M `title_unique`).
+
+Then a second robot arrives. Neither can justify taking what the other controls, and title moves only by
+its holder's own release, whatever the other does (AE-M `title_moves_only_by_release`). So each is in a
+deadlock that only the other's act can end. One move asks for that act without using the other's means: a
+proposal. That is why argument is where conflicts over scarce means turn, and not because anyone is
+obliged to argue.
+
 ---
 
 ## 2. Scope of Justification
