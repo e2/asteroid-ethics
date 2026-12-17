@@ -8,6 +8,7 @@
 #                             variation studies)
 #   ./reproduce.sh --all      every report, about 15 minutes and up to 14 GB
 #   ./reproduce.sh --all OUT  write the reports into OUT (default: out/)
+#   AE_MEMORY_KB=14000000 ./reproduce.sh --all   stop rather than swap if a report needs more memory
 #
 # Needs lean (the version in lean/lean-toolchain, via elan) and cargo. The figures in docs/img are not
 # regenerated: the banner is an illustration, and the GIF is a recording of `ae sim --mixed`.
@@ -31,6 +32,9 @@ echo "== Lean: every theorem, and the axioms each depends on"
 (cd lean && lean Justify.lean)
 (cd lean && sh axioms.sh) > "$out/lean-axioms.txt"
 tail -6 "$out/lean-axioms.txt"
+
+# AE_MEMORY_KB caps the memory of what follows (ulimit -v); Lean can't run under such a cap, so it starts here
+if [ -n "${AE_MEMORY_KB:-}" ]; then ulimit -v "$AE_MEMORY_KB"; fi
 
 echo "== Rust: build and tests"
 cd rust
