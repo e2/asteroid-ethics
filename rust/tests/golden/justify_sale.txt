@@ -8,6 +8,8 @@ reading: delivery: only the holder's delivery passes title
   + a sale needs delivery: a taking paid for passes nothing, the holder keeps title
   - forced sale: a taking paid for passes title, so a price replaces the holder's veto
       the good in round 1 after [AAA $AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
+  - a levy paid back in services: B, the collector, owns a good it takes from A if it pays for it
+      the good in round 1 after [AAA $AAB]: it says B; but A argues from round 0 after [AAA], which presupposes that no one else may use the good while the dialogue goes on
 
 reading: forced sale, not R5: being paid is letting go
   the good: one verdict everywhere
@@ -15,8 +17,12 @@ reading: forced sale, not R5: being paid is letting go
   - a sale needs delivery: a taking paid for passes nothing, the holder keeps title
       the good in round 1 after [AAA $AAB]: it says A; but B argues from round 1 after [AAA $AAB], which presupposes that no one else may use the good while the dialogue goes on
   + forced sale: a taking paid for passes title, so a price replaces the holder's veto
+  - a levy paid back in services: B, the collector, owns a good it takes from A if it pays for it
+      the good in round 1 after [AAB $AAA]: it says B; but A argues from round 1 after [AAB $AAA], which presupposes that no one else may use the good while the dialogue goes on
 
 under R5 a forced sale is refuted: a holder lets a good go only by dropping or delivering it, and a taking
 is neither, paid for or not. Its reading passes the test only by counting being paid as letting go, which
 gives up R5, as title by declaration does. A price for non-users instead of a veto (equal shares, a rent on
-held land) needs that, whatever the price
+held land) needs that, whatever the price. A levy paid back in services is the same taking by one
+collector: refuted under R5 whatever it gives back, and refuted even under the forced-sale reading, since
+only the collector's paid taking passes title: a privilege, as in ae justify parties

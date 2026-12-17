@@ -28,7 +28,8 @@ and it says exactly where the argument stops.
 **Sent here to settle an argument?** What you can fairly say: *under its stated premises, a
 machine-checked model shows that rules permitting slavery, taking by majority vote or forced sale
 contradict themselves when proposed;* and, in the model's terms, *a tax collected without the holder's
-consent makes no title, whether the collector claims it or a majority votes for it* (`ae justify parties`).
+consent makes no title, whether the collector claims it, a majority votes for it, or it is paid back in
+services* (`ae justify parties`, `ae justify sale`).
 What you can't say: that it proves libertarianism to someone who
 rejects its one bridging premise (roughly, *a rule that can't be argued for without contradiction isn't
 justified*), or that it settles any particular tax law or policy. The premise is stated, not hidden;

@@ -1119,12 +1119,20 @@ pub fn fraud(o: &Opts) -> String {
 }
 
 /// A forced sale: the non-holder takes the good and pays for it in the same round (`$`).
-const SALE_RULES: [Rule; 2] = [
+const SALE_RULES: [Rule; 3] = [
     Rule { name: "a sale needs delivery: a taking paid for passes nothing, the holder keeps title", ae: true, f: ae },
     Rule {
         name: "forced sale: a taking paid for passes title, so a price replaces the holder's veto",
         ae: false,
         f: |h, r| ae_with(h, r, Title { forced: true, ..AE_TITLE }),
+    },
+    Rule {
+        name: "a levy paid back in services: B, the collector, owns a good it takes from A if it pays for it",
+        ae: false,
+        f: |h, r| match ae_with(h, r, Title { forced: true, ..AE_TITLE }) {
+            1 if r == GOOD => 1,
+            _ => ae(h, r),
+        },
     },
 ];
 
@@ -1138,7 +1146,9 @@ pub fn sale(o: &Opts) -> String {
     out += "\nunder R5 a forced sale is refuted: a holder lets a good go only by dropping or delivering it, and a taking\n";
     out += "is neither, paid for or not. Its reading passes the test only by counting being paid as letting go, which\n";
     out += "gives up R5, as title by declaration does. A price for non-users instead of a veto (equal shares, a rent on\n";
-    out += "held land) needs that, whatever the price\n";
+    out += "held land) needs that, whatever the price. A levy paid back in services is the same taking by one\n";
+    out += "collector: refuted under R5 whatever it gives back, and refuted even under the forced-sale reading, since\n";
+    out += "only the collector's paid taking passes title: a privilege, as in ae justify parties\n";
     out
 }
 
