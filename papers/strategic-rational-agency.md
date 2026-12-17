@@ -63,6 +63,17 @@ argument whenever it is in conflict with itself. That is a reason to accept that
 argumentative, not a proof of it: no facts about how justifying works yield the step from "fails" to
 "unjustified" (AE-M `bridge_needed`).
 
+The question "why argue?" has a further answer, which belongs to whoever asks it. To ask it is to demand a
+justification, and so to accept, for what is challenged, that a justification would be an answer, an
+argument. A critic who denies that justification is argumentative must argue for the denial, and that
+argument is a challenge. Granting this step, the premise holds for every rule anyone challenges, and with
+universality the bridge holds there (AE-M `bridge_on_challenged`). It reaches nothing unchallenged: with
+no challenge, a rule that permits no proposal may be counted justified, and it fails the test (AE-M
+`unchallenged_not_enough`). So the objection is answered for every critic who raises it. It isn't answered
+for an agent that never asks, and none is needed: such an agent proposes nothing to be refuted. The answer
+also creates no obligation to argue. Having argued before doesn't oblige anyone to argue again, and the
+model offers no route from that fact to a duty.
+
 Sections 2 and 3 delimit the scope of justification and answer the silent coercer. Sections 4 and 5 state
 the strategy `justify-first → respond`, with its response bounded, and argue that symmetry needs no
 equality of power. Section 6 takes up pre-emption under uncertainty. It replaces three strategic
