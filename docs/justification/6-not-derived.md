@@ -67,5 +67,10 @@ one of four forms, and each has a verdict:
 | to keep a promise of aid | a binding promise | refuted under both readings of a promise; read as letting go when due, it transfers what was promised (#18, C2) |
 | to answer for what one's act causes | an aggression's degree that counts consequences | a convention: counting consequences and not counting them both pass, but a need can't count (#38, C11); a burden imposed by an act needs the receiver's consent under R14 (#40); an act done on another's lie is the deceiver's only under authorship (#50, C5) |
 
-So positive rights to another's goods or acts are refuted, and causation beyond the use of means is a
-convention. Neither verdict depends on outcomes: both follow from the test and the readings named.
+So the four modelled forms get these verdicts: an enforceable right to another's goods or acts is refuted
+in the forms above, and causation beyond the use of means is a convention. That is not every positive
+duty. A duty never enforced is outside the model, which tests what may be enforced; and rescue, care owed
+by a role, institutional duties, joint production, negligent omission, partial ability and several
+claimants at once are not modelled. The model's rules say who may use what, so a duty that isn't a use of
+means can be stated only through its enforcement. Neither verdict depends on outcomes: both follow from the
+test and the readings named.
