@@ -47,7 +47,8 @@ Search log:
   evaluative claim (every premise is an "is", so Hume's problem doesn't arise, p. 117) is Hoppe's own;
   Nowakowski ("Porównanie anarchistycznej etyki argumentacji Hoppego z demokratyczną isegorią grecką",
   *Dialogi Polityczne* 24: 67–74, 2018, doi:10.12775/DP.2018.006), excluded as comparative: it sets AE
-  against Greek isegoria and argues no claim about AE itself; Costa (2016), still to be screened. No
+  against Greek isegoria and argues no claim about AE itself; Costa (2016), located (riufc/25482) but not
+  loaded, still to be screened. No
   German-language critique was found. The databases' own search is still to be run.
 
 Where a source speaks of punishment, its claim is restated in the model's terms (glossary.md): **late
@@ -766,7 +767,9 @@ Next to read and encode:
   dilemma (a lone Crusoe living by plunder), it charges Hoppe's formal proof (*A Theory of Socialism and
   Capitalism*, ch. 7, Theorem 1) with inferring "every proposition" from "there is one", which none of the
   rows above covers. Costa, *Direitos de Propriedade: uma justificação lógico-argumentativa em Hans-Hermann
-  Hoppe* (undergraduate thesis, Universidade Federal do Ceará, 2016), is still to be screened.
+  Hoppe* (undergraduate thesis, Universidade Federal do Ceará, 2016; repositorio.ufc.br, riufc/25482), is
+  still to be screened: the repository's metadata describes a law thesis that weighs Hoppe's justification
+  against positivist and natural-law accounts, and the PDF didn't load on 2026-12-17.
 
 Russell, "How to Prove Hume's Law" (*Journal of Philosophical Logic* 51: 603–32, 2022), read in full: the
 Limited General Barrier (Theorem 2, p. 614); normative as S-shift-breakable (p. 625); the Limited
