@@ -12,7 +12,7 @@ another author's report, named).
 
 | key | reference | read | details |
 |---|---|---|---|
-| Apel1980 | Apel, K.-O. (1980). *Towards a Transformation of Philosophy.* London: Routledge & Kegan Paul. | via Slenzok 2022, 2024 | not checked |
+| Apel1980 | Apel, K.-O. (1980). *Towards a Transformation of Philosophy.* Trans. G. Adey and D. Frisby. London: Routledge & Kegan Paul. | via Slenzok 2022, 2024 | translators checked 2026-12-17 against the publisher's page for the 1998 Marquette reprint, which doesn't give the 1980 publisher; the 1980 edition not checked |
 | Ashbach2021 | Ashbach, J. (2021). "Limited Self-Ownership: The Failure of Argumentation Ethics." *Journal of Libertarian Studies* 25(1): 272–98. | full | checked 2026-12-17 against the published PDF's page headers (272 and 298); the journal's article page gives no pages |
 | Avalos2026 | Avalos, T. (2026). "Dissecting Hoppe's Argumentation Ethics." *Journal of Libertarian Studies* 30(1): 152–72. doi:10.35297/001c.164811. | full | checked 2026-12-17 against the journal's PDF; the pages had been given as 155–75 and the claims' page numbers three too high, now corrected |
 | Baginski2026 | Baginski, C. (2026). "Strategic Reciprocity and the Transcendental Preservation of Rational Agency: Reconstructing Argumentation Ethics Beyond the Is–Ought Divide." Draft, `papers/strategic-rational-agency.md`. | full | the repository's own file |
@@ -23,17 +23,17 @@ another author's report, named).
 | Eabrasu2009 | Eabrasu, M. (2009). "A Reply to the Current Critiques Formulated Against Hoppe's Argumentation Ethics." *Libertarian Papers* 1, art. 20. | full | checked 2026-12-17 against the journal's page |
 | Frederick2013 | Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique." *Reason Papers* 35(1): 92–106. | full | checked 2026-12-17 against the published PDF |
 | FB2018 | Fuenmayor, D., and Benzmüller, C. (2018). "Formalisation and Evaluation of Alan Gewirth's Proof for the Principle of Generic Consistency in Isabelle/HOL." *Archive of Formal Proofs*, entry `GewirthPGCProof`. | full | checked 2026-12-17 against the AFP entry (30 October 2018, later revised) |
-| Godefridi2004 | Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale." *Le Banquet* 21. | via Eabrasu 2009 | not found; details as Eabrasu gives them |
+| Godefridi2004 | Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale." *Le Banquet* 21 (October 2004). | via Eabrasu 2009 | issue and date checked 2026-12-17 against the journal's listing as indexed (the page itself was down); pages not found |
 | Graf2011 | Graf, K. (2011). "Action-Based Jurisprudence: Praxeological Legal Theory in Relation to Economic Theory, Ethics, and Legal Practice." *Libertarian Papers* 3, art. 19. | full | checked against the published PDF |
-| Habermas1990 | Habermas, J. (1990). *Moral Consciousness and Communicative Action.* Cambridge, MA: MIT Press. | via Slenzok 2022 | not checked |
-| Hoppe1988 | Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1) (September). | via its reprint (Hoppe 1993, ch. 10) and secondary reports | September 1988 checked; volume, issue and pages not checked |
-| Hoppe1989 | Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Boston: Kluwer. | part | not checked |
+| Habermas1990 | Habermas, J. (1990). *Moral Consciousness and Communicative Action.* Trans. C. Lenhardt and S. W. Nicholsen. Cambridge, MA: MIT Press. | via Slenzok 2022 | checked 2026-12-17 against scholarly citations, not the book |
+| Hoppe1988 | Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1) (September): 20–22. | via its reprint (Hoppe 1993) and secondary reports | pages checked 2026-12-17 against the scan on the author's site (pages printed 21 and 22); volume and issue from Kinsella's citation |
+| Hoppe1989 | Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Boston: Kluwer Academic Publishers. ISBN 0-89838-279-3. | part | checked 2026-12-17 against a library catalogue and the publisher's reissue page |
 | Hoppe2016 | Hoppe, H.-H. (2016). "On the Ethics of Argumentation." Lecture, Property and Freedom Society, Bodrum. | full | the transcript as cited by Slenzok (2024, n. 141) |
 | Kheir2023 | Kheir, H. (2023). "Bridging the Use-Ownership Gap: A Reformulation of Hoppe's Argumentation Ethics on Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. | full | checked 2026-12-17 against the journal's page and PDF |
 | Kinsella1992 | Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74. | full | checked against the journal's scan, and against Kinsella 1996b, n. 7 |
 | Kinsella1996a | Kinsella, N. S. (1996). "New Rationalist Directions in Libertarian Rights Theory." *Journal of Libertarian Studies* 12(2): 313–26. | not read | pages checked 2026-12-17 against the journal's listing |
 | Kinsella1996b | Kinsella, N. S. (1996). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian Studies* 12(1): 51–73. | full (English, and the Portuguese translation, *MISES* 4(1): 239–60, 2016) | checked against the published PDF |
-| Kinsella1997 | Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review* 30: 607–45; revised as ch. 5 of *Legal Foundations of a Free Society* (2023). | full (the 2023 chapter) | the 1997 details not checked |
+| Kinsella1997 | Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review* 30: 607–45; revised as ch. 5 of *Legal Foundations of a Free Society* (2023). | full (the 2023 chapter) | checked 2026-12-17 against the law review's repository: 30(2), January 1997 |
 | Kinsella2003 | Kinsella, N. S. (2003). "A Libertarian Theory of Contract: Title Transfer, Binding Promises, and Inalienability." *Journal of Libertarian Studies* 17(2): 11–37. | part | pages checked 2026-12-17 against the journal's listing |
 | MC2006 | Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of Libertarian Studies* 20(2): 53–64. | full | checked against Avalos 2026's and Kinsella's bibliographies, not the PDF |
 | Nagin2013 | Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. | via NIJ (2016) | checked 2026-12-17 against a library catalogue; NIJ gives 199–264 |
@@ -42,12 +42,12 @@ another author's report, named).
 | Slenzok2022 | Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language, and the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64. doi:10.18276/aie.2022.58-03. | full | checked 2026-12-17 against the journal's page |
 | Slenzok2024 | Slenzok, N. (2024). *Filozofia polityczna Hansa-Hermanna Hoppego. Studium krytyczne.* Zielona Góra: Oficyna Wydawnicza Uniwersytetu Zielonogórskiego. doi:10.59444/2024MONaSle. | part (ch. I §2, ch. II; English translation by J. Britton, 2025) | checked 2026-12-17 against the Polish PDF's copyright page (ISBN 978-83-7842-542-7) |
 | Stayton2025 | Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind." PhilArchive, STAUAI-2. | full | checked against the PDF |
-| Terrell2000 | Terrell, T. D. (2000). "The Origin of Property Rights: A Critique of Rothbard and Hoppe on Natural Rights." *Faith and Economics* 36. | via Eabrasu 2009 | not found; details as Eabrasu gives them |
+| Terrell2000 | Terrell, T. D. (2000). "The Origin of Property Rights: A Critique of Rothbard and Hoppe on Natural Rights." *Faith & Economics* 36 (Fall 2000). | via Eabrasu 2009 | the issue from secondary citations, one of which gives "no. 3, pp. 1–9" instead; the journal's site refuses automated reads, so not checked |
 | Theodoro2026 | Theodoro, J. M. (2026). "Metaethics: Reconstructing Hoppean Argumentation Ethics." *Journal of Libertarian Studies* 30(1): 16–23. doi:10.35297/001c.158282. | full | checked 2026-12-17 against the journal's page (a search listing gives 17–24; the journal's own citation line gives 16–23) |
 | vanDun2009 | van Dun, F. (2009). "Argumentation Ethics and the Philosophy of Freedom." *Libertarian Papers* 1, art. 19. | part | checked 2026-12-17 against the journal's page |
 | Wollen2022 | Wollen, A. (2022). "Libertarianism and Conjoined Twins." *Philosophia* 50(4): 2183–92. doi:10.1007/s11406-022-00512-0. | full | checked 2026-12-17 against the publisher's listing |
 | Young2015 | Young, A. T. (2015). "Argumentation Ethics and the Question of Self-Ownership." *Journal of Private Enterprise* 30(3): 79–88; van Dun, F. (2015). "Reply to Andrew Young's 'Argumentation Ethics and the Question of Self-Ownership'." Ibid., 89–102. | full | checked 2026-12-17 against RePEc and EconBiz |
 
-**Still to check before submission:** Apel 1980, Habermas 1990 and Hoppe 1989 (editions and publishers);
-Hoppe 1988's volume, issue and pages; Kinsella 1997's pages; Godefridi 2004 and Terrell 2000, which were
-found only through Eabrasu and may need a library.
+**Still to check before submission:** the 1980 edition of Apel (publisher); Hoppe 1988's volume and
+issue against the issue itself; Godefridi's pages; Terrell's issue and pages, which conflict between
+secondary sources and need the journal or a library.

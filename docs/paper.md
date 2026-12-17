@@ -557,7 +557,7 @@ Each entry's details, how it was read and whether they were checked against a pr
 - Eabrasu, M. (2009). "A Reply to the Current Critiques Formulated Against Hoppe's Argumentation Ethics."
   *Libertarian Papers* 1, art. 20. (read)
 - Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale."
-  *Le Banquet* 21. (via Eabrasu)
+  *Le Banquet* 21 (October). (via Eabrasu)
 - Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
   30: 607–45; rev. as ch. 5 of *Legal Foundations of a Free Society* (2023). (read)
 - Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74.
@@ -567,13 +567,15 @@ Each entry's details, how it was read and whether they were checked against a pr
 - Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language,
   and the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64. doi:10.18276/aie.2022.58-03. (read)
 - Terrell, T. D. (2000). "The Origin of Property Rights: A Critique of Rothbard and Hoppe on Natural
-  Rights." *Faith and Economics* 36. (via Eabrasu)
+  Rights." *Faith & Economics* 36 (Fall). (via Eabrasu)
 - van Dun, F. (2009). "Argumentation Ethics and the Philosophy of Freedom." *Libertarian Papers* 1, art.
   19. (read in part)
-- Apel, K.-O. (1980). *Towards a Transformation of Philosophy.* Routledge.
-- Habermas, J. (1990). *Moral Consciousness and Communicative Action.* MIT Press.
-- Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1).
-- Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Kluwer.
+- Apel, K.-O. (1980). *Towards a Transformation of Philosophy.* Trans. G. Adey and D. Frisby. London:
+  Routledge & Kegan Paul.
+- Habermas, J. (1990). *Moral Consciousness and Communicative Action.* Trans. C. Lenhardt and
+  S. W. Nicholsen. Cambridge, MA: MIT Press.
+- Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1): 20–22.
+- Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Boston: Kluwer.
 - Kinsella, N. S. (1996a). "New Rationalist Directions in Libertarian Rights Theory." *Journal of
   Libertarian Studies* 12(2): 313–26.
 - Kinsella, N. S. (2003). "A Libertarian Theory of Contract: Title Transfer, Binding Promises, and
