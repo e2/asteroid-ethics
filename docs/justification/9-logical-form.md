@@ -119,3 +119,19 @@ to that acceptance is a premise, stated here, and the theorem fixes its scope. I
 the facts: a rule that is challenged, counted justified and permits no proposal of itself is consistent
 with all of them (`challenge_premise_needed`). The global sceptic's "why argue at all?" challenges every
 rule, and so accepts argumentative justification, all of P1 (`global_challenge_iff`).
+
+**Scope: what the verdict binds.** The results reach different things, and each reach has its own ground.
+
+| Over | Reach | Ground |
+|---|---|---|
+| robots | every robot that could argue, whether its dialogue was held or prevented by force | `characterise`, `actual_fails_every` (a standard counting only held dialogues fails) |
+| robots that can't argue | drones: custody, given R8 and R9; robots that never argue: unprotected, as before | `commissioning`, `prevention_selects_custody` (#11) |
+| histories | every history, of any length | `characterise`, `openness` |
+| goods | any number, the verdict on one good free to read every good's history | `characteriseS`, `characteriseS_title` |
+| bodies | every body, never let go | `self_ownership` |
+| norms, under the bridge | every rule, given publicity | `bridge_of_publicity` |
+| norms, under the challenge premise | every rule someone challenges; every rule, if challenged by the global "why argue?" | `bridge_on_challenged`, `global_challenge_iff` |
+| norms nobody challenges, without publicity | nothing: such a rule may be counted justified and fail the test | `unchallenged_not_enough` |
+| agents | no agent is obliged to argue; the verdict binds norms, whoever proposes them | `bridge_needed` |
+
+What lies outside every row is stated in premises.md §4.
