@@ -916,18 +916,22 @@ answer. Two things the model justifies are what keep it: anyone may defend (#36)
 time (W3 coverage and speed, #42). A D that starts stronger than everyone together is beyond any rule, as
 §9.5 found for colluding Ds.
 
-The same cut in the full engine (`--strength`), estimated from 20,000 weighted stories a world (`ae sample
---estimate`, §9.17; checked exhaustively at h=3 for 2F 1D, 0% at strength 2 and 62.96% at 3 against
-the estimate's 58.93%, and for 3F 1D at strength 4, 0%). The share of scenarios failing, by each D's starting strength (each F has 2):
+The same cut in the full engine (`--strength`), estimated from resampled stories (`ae sample --estimate
+--resample 50`, 100,000 stories a world, seeds 1–3, §9.17). Checked exhaustively at h=3 for 2F 1D, 0% at
+strength 2 and 62.96% at 3, against estimates of 62.6–63.4%, and for 3F 1D at strength 4, 0%. The share of
+scenarios failing, by each D's starting strength (each F has 2), with the range over the three seeds:
 
-| world | h | stopped (0% failing) | first failing strength | failing there |
-|---|---|---|---|---|
-| 2F 1D | 3 / 4 | 2 | 3 | 58.9% / 72.5% |
-| 3F 1D | 3 / 4 | 2–4 | 5 | 70.5% / 70.5% |
-| 4F 1D | 3 / 4 | 2–6 | 7 | 70.7% / 83.3% |
-| 3F 2D | 3 / 4 | 2 | 3 | 12.6% / 85.1% |
+| world | h | stopped (0% failing) | first failing strength | failing there, h=3 | failing there, h=4 |
+|---|---|---|---|---|---|
+| 2F 1D | 3 / 4 | 2 | 3 | 62.6–63.4% | 63.7–64.8% |
+| 3F 1D | 3 / 4 | 2–4 | 5 | 71.1–71.7% | 72.1–73.3% |
+| 4F 1D | 3 / 4 | 2–6 | 7 | 75.5–76.5% | 76.8–78.1% |
+| 3F 2D | 3 / 4 | 2 | 3 | 11.5–12.6% | 11.6–13.0% |
 
-The percentages are estimates with a standard error of a few points (§9.17); the cut itself is not in doubt, since on one side no story fails and on the other thousands do. With one D the cut is where §9.13's model puts it: stopped iff it starts at most two below the Fs' joint
+Each share's standard error is 0.4–0.7 points (1.2 for 3F 2D). An earlier version of this table used plain
+weighted stories, which put the h=4 shares well above these (72.5%, 83.3% and, for 3F 2D, 85.1%): with
+effective samples of a few hundred their heavy tail inflated them, and resampling removes that (§9.17). The
+cut itself was never in doubt, since on one side no story fails and on the other thousands do. With one D the cut is where §9.13's model puts it: stopped iff it starts at most two below the Fs' joint
 strength (2·nf − 2), and strengths come in pairs (3 and 4, 5 and 6 give the same counts), since a taking
 moves the margin by two. With two Ds it falls to 2: two Ds of strength 3 against three Fs fail, as the
 Ds' strengths summed (6) exceed 2·nf − 2 (4), though each alone wouldn't. That fits the Ds' strengths
