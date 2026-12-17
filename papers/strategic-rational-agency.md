@@ -241,6 +241,16 @@ real weight. With letting go (R5) it yields that dialogues don't lapse, and with
 The invitation reading doesn't derive openness, and the model keeps it a premise; it is the reason offered
 here for accepting it: a proposer that denied it would be inviting an answer while refusing to hear one.
 
+**Justifying is committing.** A second reason comes from what a justification is. A justification that
+licenses an act, and leaves its author free to undo the act's result, is incomplete. It commits its author
+to the state it justified, until the author changes its mind by its own act. It is tempting to say that a
+justification stands until its conditions change. The model shows that this is too broad. If any change
+ends the commitment, a pause in arguing ends it. If a change made by others ends it, another's taking the
+good ends it, and that is possession as title. Both pass the test as it stands, and both fail openness
+(AE-M #33, the lapse rules "any change" and "change by others" in `ae justify openness`). Only one reading
+survives: the commitment stands until its author withdraws, by letting go. So the commitment reason,
+stated exactly, is openness.
+
 ---
 
 ## 6. Pre-emption Under Uncertainty
