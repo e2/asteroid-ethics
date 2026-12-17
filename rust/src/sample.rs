@@ -45,8 +45,18 @@ impl Rng {
         self.0 ^= self.0 >> 27;
         self.0.wrapping_mul(0x2545_F491_4F6C_DD1D)
     }
+    /// Uniform on 0..n given uniform 64-bit draws: a draw at or above the largest multiple of n is drawn
+    /// again (it happens with probability below n / 2^64, so seeded runs are unchanged in practice), which
+    /// removes the modulo bias.
     pub fn below(&mut self, n: usize) -> usize {
-        (self.next() % n as u64) as usize
+        let n = n as u64;
+        let limit = u64::MAX - u64::MAX % n;
+        loop {
+            let x = self.next();
+            if x < limit {
+                return (x % n) as usize;
+            }
+        }
     }
     pub fn pick<T: Copy>(&mut self, v: &[T]) -> T {
         v[self.below(v.len())]

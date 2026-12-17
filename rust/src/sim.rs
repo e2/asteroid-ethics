@@ -73,8 +73,18 @@ impl Rng {
         self.0 ^= self.0 >> 27;
         self.0.wrapping_mul(0x2545F4914F6CDD1D) >> 33
     }
+    /// Uniform on 0..n: `next` gives 31 bits, and a draw at or past the largest multiple of n below 2^31
+    /// is drawn again (probability below n / 2^31), which removes the modulo bias.
     fn below(&mut self, n: usize) -> usize {
-        self.next() as usize % n
+        let n = n as u64;
+        let range = 1u64 << 31;
+        let limit = range - range % n;
+        loop {
+            let x = self.next();
+            if x < limit {
+                return (x % n) as usize;
+            }
+        }
     }
     /// An index drawn with the given weights.
     fn weighted(&mut self, w: &[u64]) -> usize {
