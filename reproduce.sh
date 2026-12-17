@@ -32,6 +32,10 @@ echo "== Lean: every theorem, and the axioms each depends on"
 (cd lean && lean Justify.lean)
 (cd lean && sh axioms.sh) > "$out/lean-axioms.txt"
 tail -6 "$out/lean-axioms.txt"
+# Lean's executable model's verdicts, which the Rust test rust_and_lean_agree_on_the_test compares with Rust's
+(cd lean && sh exec_table.sh) > "$out/lean-exec-table.txt"
+if ! cmp -s "$out/lean-exec-table.txt" lean/exec_table.txt; then echo "lean/exec_table.txt is not Lean's output" >&2; exit 1; fi
+echo "lean/exec_table.txt is Lean's output ($(wc -l < lean/exec_table.txt) cells)"
 
 # AE_MEMORY_KB caps the memory of what follows (ulimit -v); Lean can't run under such a cap, so it starts here
 if [ -n "${AE_MEMORY_KB:-}" ]; then ulimit -v "$AE_MEMORY_KB"; fi

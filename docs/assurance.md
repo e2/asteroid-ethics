@@ -53,8 +53,11 @@ result needs of it.
 
 - **The hand transcriptions.** `AE.Exec` restates the standards and the counting algorithm of
   `rust/src/justify.rs` in Lean by hand. `exec_counts_iff` proves the transcribed algorithm right; that
-  the transcription matches the Rust is checked by `ae justify closed` (two robots, one good, 1–4 rounds),
-  not proved.
+  the transcription matches the Rust is checked, not proved, in two ways: `ae justify closed` compares the
+  Rust enumeration with the closed form (two robots, one good, 1–4 rounds), and the test
+  `rust_and_lean_agree_on_the_test` compares the two sides' verdicts of the self-application test, every
+  standard at 1–4 rounds, Rust's (`ae justify exec-table`) against what Lean evaluates from `AE.Exec`
+  (`lean/exec_table.sh`, whose output `reproduce.sh` regenerates and compares). All 28 cells agree.
 - **The engine's steps.** E1–E3 are proved of an abstract step; the Rust engine's steps are tested to be
   such steps within three rounds, in the listed worlds.
 - **The sampler.** The weighted estimator's count is unbiased given uniform draws (`Rng::below` uses

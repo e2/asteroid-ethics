@@ -15,6 +15,7 @@ cargo build --release
 ./target/release/ae justify --standard later        # a rival standard: later|all|neither|authority|actual|shared
 ./target/release/ae justify --defence              # answerability with defence (one degree of force)
 ./target/release/ae justify reflexive               # every standard put to its own test, defence, and survival as corroboration
+./target/release/ae justify exec-table              # the test's verdict, standard by standard at 1-4 rounds, to compare with Lean's (lean/exec_table.txt)
 ./target/release/ae justify --rounds 4 closed       # the enumeration against the Lean proof's definitions
 ./target/release/ae justify --rounds 4 horizon      # verdicts at horizons 1..4, as a finite-state function
 ./target/release/ae justify --copyable              # a world switch: the good can be copied (IP)

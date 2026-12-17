@@ -185,3 +185,13 @@ fn documents_cite_only_what_exists() {
     }
     assert!(bad.is_empty(), "{} unresolved:\n{}", bad.len(), bad.into_iter().collect::<Vec<_>>().join("\n"));
 }
+
+/// The Rust enumeration and Lean's executable model (`AE.Exec`, a transcription of the Rust) give the same
+/// verdict of the self-application test for every standard at 1 to 4 rounds. `lean/exec_table.txt` is what
+/// `lean/exec_table.sh` prints from `AE.Exec.passesAll`; reproduce.sh checks it is still Lean's output.
+#[test]
+fn rust_and_lean_agree_on_the_test() {
+    let lean = read("lean/exec_table.txt");
+    let rust = ae::justify::exec_table();
+    assert_eq!(rust, lean, "ae justify exec-table differs from lean/exec_table.txt");
+}

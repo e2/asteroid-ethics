@@ -1611,6 +1611,21 @@ pub fn reflexive(o: &Opts) -> String {
     out
 }
 
+/// `ae justify exec-table`: whether each standard passes the self-application test (two robots, reliance,
+/// no defence) at 1 to 4 rounds, in the form `lean/exec_table.sh` prints from Lean's executable model
+/// (`AE.Exec.passesAll`), so that the two can be compared line by line (`lean/exec_table.txt`, test
+/// `rust_and_lean_agree_on_the_test`).
+pub fn exec_table() -> String {
+    let mut out = String::new();
+    for s in STANDARDS {
+        for n in 1..=4 {
+            let p = Opts { standard: s, defence: false, rounds: n, ..Opts::default() };
+            writeln!(out, "{} {n} {}", s.name(), if reflect(&p).is_ok() { "passes" } else { "fails" }).unwrap();
+        }
+    }
+    out
+}
+
 /// `ae justify horizon`: the model for 1..T rounds. AE's verdict depends only on who controls what now and
 /// who would hold the good without force. At every horizon, is the forced verdict wherever a resource is in
 /// use the same function of that state, and do new states stop appearing?
@@ -1749,7 +1764,8 @@ pub fn run(args: &[String]) -> String {
         Some("premises") => premises(),
         Some("characterise") => crate::characterise::report(o.rounds),
         Some("openness") => crate::openness::report(o.rounds),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|premises] [options], not {x}"),
+        Some("exec-table") => exec_table(),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|exec-table|premises] [options], not {x}"),
     }
 }
 

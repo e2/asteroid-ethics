@@ -56,8 +56,10 @@ prose, the results built on it say something else too:
 - Are any hypotheses unsatisfiable, or satisfiable only in degenerate cases, so that a theorem holds
   vacuously? The `_needed` and `_axioms` theorems are the project's own checks of this; are there gaps?
 - `AE.Exec` is a transcription of `rust/src/justify.rs`, not a proof about the Rust code. The link is
-  checked from the Rust side (`ae justify closed` compares the Rust enumeration with the closed form at 1–4
-  rounds). Does the transcription read faithfully against the Rust?
+  checked from both sides: `ae justify closed` compares the Rust enumeration with the closed form at 1–4
+  rounds, and `rust_and_lean_agree_on_the_test` compares Rust's verdict of the test with Lean's evaluation
+  of `AE.Exec.passesAll`, every standard at 1–4 rounds. Does the transcription read faithfully against the
+  Rust where these checks don't reach, such as which dialogues count history by history?
 - `AE.Form` is deliberately shallow (justification.md §9): its use is to make the shape of the normative
   step exact. Does it overclaim its relation to Russell (2022)?
 

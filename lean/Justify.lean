@@ -1854,7 +1854,8 @@ def matchesClosedForm (k n : Nat) : Bool :=
 
 /-! The exhaustive checks, as theorems the kernel verifies (`decide`): two robots at 1–4 rounds, three at
 1–3. They are the bounded link between this executable model, the closed form proved above, and the Rust
-enumeration (`ae justify reflexive` gives the same pass or fail in every cell). -/
+enumeration: `ae justify exec-table` gives the same pass or fail in every cell, which the Rust test
+`rust_and_lean_agree_on_the_test` checks against `exec_table.txt`, this model's own evaluation. -/
 
 /-- The executable answerability counts exactly the dialogues `counts_iff` says. -/
 theorem exec_closed_form :
