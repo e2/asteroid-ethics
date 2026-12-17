@@ -60,14 +60,17 @@ Two variants of the dialogue itself:
   dependence and control apart from use, are still open.
 
 **Positive duties and causation.** The model's rules say who may use what, so a positive duty enters it in
-one of four forms, and each has a verdict:
+one of four forms, and each has a verdict. Each verdict has one of three statuses, kept apart throughout:
+**refuted** (expressible, and no reading of it passes the test), **open** (expressible, and the test lets
+it pass or fail by a reading or convention it doesn't select), and **not expressible** (the outcome
+language can't state it, so the model says nothing of it either way; this is not a refutation).
 
-| A duty | Its form in the model | Verdict |
-|---|---|---|
-| to give a good to one in need | need as title, or withholding as prevention | refuted: need gives no title, and withholding read as prevention fails the test unless need yields to possession wherever they meet, whatever settles ties (#26, `never_held`, `omission_dilemma`) |
-| to act with one's body for another | force against one that fails to act | refuted as an enforceable duty: an omission uses no one's means, so its degree is 0, and every reading that passes gives no force at degree 0 (#6, `capability_refuted`). A duty never enforced is not a right, and the model, which tests what may be enforced, says nothing of it |
-| to keep a promise of aid | a binding promise | refuted under both readings of a promise; read as letting go when due, it transfers what was promised (#18, C2) |
-| to answer for what one's act causes | an aggression's degree that counts consequences | a convention: counting consequences and not counting them both pass, but a need can't count (#38, C11); a burden imposed by an act needs the receiver's consent under R14 (#40); an act done on another's lie is the deceiver's only under authorship (#50, C5) |
+| A duty | Its form in the model | Status | Verdict |
+|---|---|---|---|
+| to give a good to one in need | need as title, or withholding as prevention | refuted | refuted: need gives no title, and withholding read as prevention fails the test unless need yields to possession wherever they meet, whatever settles ties (#26, `never_held`, `omission_dilemma`) |
+| to act with one's body for another | force against one that fails to act | refuted as enforced; not expressible unenforced | refuted as an enforceable duty: an omission uses no one's means, so its degree is 0, and every reading that passes gives no force at degree 0 (#6, `capability_refuted`). A duty never enforced is not a right, and the model, which tests what may be enforced, says nothing of it |
+| to keep a promise of aid | a binding promise | refuted | refuted under both readings of a promise; read as letting go when due, it transfers what was promised (#18, C2) |
+| to answer for what one's act causes | an aggression's degree that counts consequences | open | a convention: counting consequences and not counting them both pass, but a need can't count (#38, C11); a burden imposed by an act needs the receiver's consent under R14 (#40); an act done on another's lie is the deceiver's only under authorship (#50, C5) |
 
 So the four modelled forms get these verdicts: an enforceable right to another's goods or acts is refuted
 in the forms above, and causation beyond the use of means is a convention. That is not every positive
@@ -117,12 +120,12 @@ Outcomes): an `Outcome` gives a verdict per use *and kind of use*, a set of duti
 and passes if at every proposal it permits each use the proposer's arguing makes (`passesO`). What the
 restated test settles:
 
-| Content | What the test says of it | Theorem |
-|---|---|---|
-| a right split by kind of use | passes exactly when it permits each kind arguing makes; silent on the other kinds | `passesO_congr`, `split_right` |
-| a duty to act, a claim | nothing, as such: outcomes with the same verdicts pass alike | `duties_invisible` |
-| a duty's enforcement on a proposer's means | refuted, for any rule that never permits two uses excluding each other | `enforcement_fails` |
-| a verdict per resource (the core) | the special case where verdicts don't depend on kind | `passesO_coarse` |
+| Content | Status | What the test says of it | Theorem |
+|---|---|---|---|
+| a right split by kind of use | refuted if it forbids a kind arguing makes; open on the other kinds | passes exactly when it permits each kind arguing makes; silent on the other kinds | `passesO_congr`, `split_right` |
+| a duty to act, a claim | open: expressible here, but invisible to the test (`duties_invisible` is not a refutation) | nothing, as such: outcomes with the same verdicts pass alike | `duties_invisible` |
+| a duty's enforcement on a proposer's means | refuted | refuted, for any rule that never permits two uses excluding each other | `enforcement_fails` |
+| a verdict per resource (the core) | as in the core (#1–#4) | the special case where verdicts don't depend on kind | `passesO_coarse` |
 
 So the richer language adds no verdict the core lacks: the test fixes one stick of each bundle, the uses
 arguing makes, and reaches duties and claims only through what enforcing them permits. Which bundles,
