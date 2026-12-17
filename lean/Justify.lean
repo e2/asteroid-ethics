@@ -15,8 +15,10 @@ Proved here, with no premise beyond these definitions:
 * `title_unique`: `r` is the only ownership rule meeting three principles of control (nobody entitled before
   the first round; an unclaimed good passes to whoever takes control of it; title persists until release),
   and each is needed (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`). With `characterise`, any
-  standard that passes the test and starts afresh gives the verdict of that rule (`characterise_title`);
-* `title_moves_only_by_release`: whatever others do, title moves only by its holder's release;
+  standard that passes the test and starts afresh gives the verdict of that rule (`characterise_title`,
+  and for several goods `characteriseS_title`);
+* `title_moves_only_by_release`: whatever others do, title moves only by its holder's release (for
+  several goods, `title_moves_only_by_releaseS`);
 * `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
   for every good it stands on. `r` is who would hold the good without force: a holder keeps a good until
   it releases it, and a good nobody is entitled to passes to whoever takes it up;
@@ -1699,6 +1701,22 @@ theorem characterise_title (sel : Hist R → Nat → Prop) (hT : SelfApplication
     coversAt q (sel q) k y ↔ f (q.drop k) = some y := by
   rw [title_unique f t]
   exact characterise sel hT hM q.length q (Nat.le_refl _) k hk y
+
+/-- The same for any number of goods, with a rule meeting the three principles on each good's track. -/
+theorem characteriseS_title (sel : K → List (K → Holder R) → Nat → Prop)
+    (hT : ∀ k, Openness (fun f : K → Holder R => f k) (inS k) (sel k))
+    (hM : ∀ k, FreshStartL (fun f : K → Holder R => f k) (inS k) (sel k))
+    (f : Hist R → Holder R) (t : TitleRule f)
+    (k : K) (q : List (K → Holder R)) (j : Nat) (hj : j < q.length) (y : R) :
+    coversL (fun f : K → Holder R => f k) (inS k) q (sel k q) j y ↔ f ((track k q).drop j) = some y := by
+  rw [title_unique f t]
+  exact characteriseS sel hT hM k q j hj y
+
+/-- Deadlock for several goods: on each good's track, title moves only by its holder's release. -/
+theorem title_moves_only_by_releaseS (a : R) (k : K) (g : K → Holder R) (q : List (K → Holder R))
+    (e : r (track k q) = some a) (moved : r (track k (g :: q)) ≠ some a) :
+    holder (track k q) = some a ∧ g k = none :=
+  title_moves_only_by_release a (g k) (track k q) e moved
 
 /-- Answerability for several goods: on each good, the dialogues `counts` counts on its track. -/
 def selAS (k : K) (q : List (K → Holder R)) (n : Nat) : Prop := selA (track k q) n
