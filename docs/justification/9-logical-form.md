@@ -90,3 +90,19 @@ be right while those it binds may not say so and argue for it. Metaethical criti
 E), and the decomposition doesn't make it logic. But it is a premise many ethical theories share, and it
 mentions no body, good or aggression. A comparison with other publicity conditions (Kant's transcendental
 formula of public right, Rawls's publicity condition) waits on reading them (literature.md, "Not yet read").
+
+**Publicity, split.** Publicity is itself two readings of "justified", and each is needed
+(`publicity_iff`, `argumentative_not_enough`, `universal_not_enough`):
+- **Argumentative justification**: a justified rule can be argued for, so some proposal of it is
+  permitted. This is Stayton's P1 (ST6), "whatever can be justified can be argumentatively justified", and
+  Hoppe's own claim that justification is propositional justification.
+- **Universality**: a justified rule doesn't reserve its advocacy to some of those it binds. If it permits
+  one proposal of itself, it permits every one.
+
+Each reading alone admits a rival standard. A rule that lets only a privileged robot argue for it is
+argumentative and fails the test, the shape of the `authority` standard. A rule that lets no one argue is
+universal, vacuously, and fails the test, the shape of `neither`. So the bridge rests on two premises a critic
+can reject one at a time: denying the first is Stayton's objection (ST7: one can justify privately), and
+denying the second is holding that a rule can be justified while only some of those it binds may say so.
+Neither is derived. The split shows which one a critic denies, and that the test's witnesses against the
+rivals are the cases where one of the two fails.

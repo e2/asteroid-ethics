@@ -262,8 +262,8 @@ wherever it states one of these.
 - **Is and ought, and why justify at all** (kind E): outside the model.
 - **The test, fresh start and openness:** R1 and R4 are derived (#32, #33). What they rest on, the
   self-application test, R12 and R13, isn't. (The bridge, that a justified rule passes the test, is a
-  separate premise, reducible to publicity, that a justified rule permits its own advocacy: justification.md
-  §9.) R13 fixes the proposer's horizon at "until it lets go", so the defence of
+  separate premise, reducible to publicity, that a justified rule permits its own advocacy, which is in
+  turn argumentative justification with universality, each needed: justification.md §9.) R13 fixes the proposer's horizon at "until it lets go", so the defence of
   persistence is a defence of openness.
 - **Splits by kind of use** (D3): a norm gives each resource one verdict per history, so a right split by
   use (one robot may read a book, another may burn it) can't be stated. Splits by time and situation can

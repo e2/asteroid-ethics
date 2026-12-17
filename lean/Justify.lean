@@ -3884,7 +3884,56 @@ theorem publicity_needed (allows : N → U → Prop) (means : P → U → Prop) 
     ∃ Justified : N → Prop, (∀ n, Justified n) ∧ (∀ n, ¬ passesT allows means n → Justified n) :=
   ⟨fun _ => True, fun _ => trivial, fun _ _ => trivial⟩
 
+/-! ### Publicity, split into two readings
+
+Publicity is the conjunction of two readings of "justified", each common to many ethical theories:
+* **argumentative justification**: a justified rule can be argued for, so some proposal of it is
+  permitted (Hoppe: justification is propositional justification; Stayton's "justification is
+  argumentative");
+* **universality**: a justified rule doesn't reserve its advocacy to some of those it binds; if it permits
+  one proposal of itself, it permits every one.
+
+`publicity_iff` proves the split. Neither reading alone gives the bridge, and the two witnesses are rival
+standards: a rule that lets only a privileged robot argue for it is argumentative and fails the test
+(`argumentative_not_enough`), and a rule that lets no one argue is universal, vacuously, and fails it
+(`universal_not_enough`). -/
+
+/-- Argumentative justification: some proposal of a justified rule is permitted. -/
+def Argumentative (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop) : Prop :=
+  ∀ n, Justified n → ∃ p, permitsAct allows n (proposing n p)
+
+/-- Universality: a justified rule that permits one proposal of itself permits every one. -/
+def Universal (allows : N → U → Prop) (proposing : N → P → U → Prop) (Justified : N → Prop) : Prop :=
+  ∀ n, Justified n → ∀ p q, permitsAct allows n (proposing n p) → permitsAct allows n (proposing n q)
+
+/-- Publicity is argumentative justification with universality (given someone to propose). -/
+theorem publicity_iff [Nonempty P] (allows : N → U → Prop) (proposing : N → P → U → Prop)
+    (Justified : N → Prop) :
+    Publicity allows proposing Justified ↔
+      Argumentative allows proposing Justified ∧ Universal allows proposing Justified := by
+  constructor
+  · intro pub
+    exact ⟨fun n j => ⟨Classical.ofNonempty, pub n j _⟩, fun n j _ q _ => pub n j q⟩
+  · rintro ⟨arg, uni⟩ n j q
+    obtain ⟨p, hp⟩ := arg n j
+    exact uni n j p q hp
+
 end Publicity
+
+/-- A privileged proposer: two proposers (`true`, `false`), each using its own means, and one rule that
+permits only `true`'s. Counting the rule justified meets argumentative justification, and it fails the
+test. -/
+theorem argumentative_not_enough :
+    Argumentative (fun (_ : Unit) (u : Bool) => u = true) (fun _ p u => u = p) (fun _ => True) ∧
+      ¬ passesT (fun (_ : Unit) (u : Bool) => u = true) (fun p u => u = p) () :=
+  ⟨fun _ _ => ⟨true, fun _ h => h⟩, fun h => by simpa using h false false rfl⟩
+
+/-- Silence: a rule that permits no proposal at all. Counting it justified meets universality, vacuously,
+and it fails the test. -/
+theorem universal_not_enough :
+    Universal (fun (_ : Unit) (_ : Bool) => False) (fun _ p u => u = p) (fun _ => True) ∧
+      ¬ passesT (fun (_ : Unit) (_ : Bool) => False) (fun p u => u = p) () :=
+  ⟨fun _ _ p _ hp => (hp p rfl).elim, fun h => h true true rfl⟩
 
 /-! ## Russell's barrier, for this model
 

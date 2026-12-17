@@ -487,7 +487,9 @@ break its assumption of one holder at a time (F4), which is a limit, not a refut
   proposer what proposing it uses. Rejecting the rule takes the test as a premise, a step stated and proved in that form (Lean
   `AE.Form.refuted`, `bridge_needed`; justification.md §9). That premise reduces to publicity, that a
   justified rule permits its own advocacy by everyone it applies to, given that proposing uses the
-  proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`). The model claims no
+  proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`). Publicity in turn is two readings, each needed:
+  argumentative justification (some proposal of a justified rule is permitted) and universality (it
+  permits every proposal if it permits one) (`publicity_iff`). The model claims no
   undeniability, so his case from private judgment doesn't reach it, and it uses no purpose of arguing.
   His reductio, that a permission to stop arguing would make nonaggression temporary, is answered by a
   result: protection outlasts the dialogue (§3.6–3.7, ledger #32–33) (literature.md, AV1–AV13).

@@ -144,6 +144,13 @@ some justified rule forbids its own open advocacy by those it binds. That is sti
 metaethical critic may reject (`publicity_needed`), but it mentions no body, good or aggression, and it is
 not the model's invention.
 
+Publicity splits further into two readings of "justified" (`publicity_iff`): **argumentative
+justification**, some proposal of a justified rule is permitted (Stayton's P1, "whatever can be justified
+can be argumentatively justified"), and **universality**, a justified rule that permits one proposal of
+itself permits every one. Neither suffices alone, and the witnesses are two of the rivals: a rule only a
+privileged robot may argue for is argumentative and fails the test (`argumentative_not_enough`), and a rule
+no one may argue for is universal and fails it (`universal_not_enough`).
+
 ## 6. Force, and how long an aggressor's exemption lasts
 
 With degrees of force (none, restraint, threat, strike), the presupposition must say what an aggressor
