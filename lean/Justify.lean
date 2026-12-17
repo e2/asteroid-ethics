@@ -14,7 +14,8 @@ any of the goods it holds. A dialogue counts if no earlier counted dialogue conf
 Proved here, with no premise beyond these definitions:
 * `title_unique`: `r` is the only ownership rule meeting three principles of control (nobody entitled before
   the first round; an unclaimed good passes to whoever takes control of it; title persists until release),
-  and each is needed (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`);
+  and each is needed (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`). With `characterise`, any
+  standard that passes the test and starts afresh gives the verdict of that rule (`characterise_title`);
 * `title_moves_only_by_release`: whatever others do, title moves only by its holder's release;
 * `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
   for every good it stands on. `r` is who would hold the good without force: a holder keeps a good until
@@ -1689,6 +1690,15 @@ theorem characteriseS (sel : K → List (K → Holder R) → Nat → Prop)
     intro q n j y _ _ hh inf
     exact inf y hh
   exact openness _ (inS k) (sel k) hB h5 (hT k) (hM k) q.length q (Nat.le_refl _) j hj y
+
+/-- **From control to the verdict, in one statement.** Any standard that passes the self-application test
+and starts afresh covers each point with whoever the ownership rule fixed by the three principles of
+control (P0, P1, P2) entitles: the chain control, possession, the only passing standard. -/
+theorem characterise_title (sel : Hist R → Nat → Prop) (hT : SelfApplication sel) (hM : FreshStart sel)
+    (f : Hist R → Holder R) (t : TitleRule f) (q : Hist R) (k : Nat) (hk : k < q.length) (y : R) :
+    coversAt q (sel q) k y ↔ f (q.drop k) = some y := by
+  rw [title_unique f t]
+  exact characterise sel hT hM q.length q (Nat.le_refl _) k hk y
 
 /-- Answerability for several goods: on each good, the dialogues `counts` counts on its track. -/
 def selAS (k : K) (q : List (K → Holder R)) (n : Nat) : Prop := selA (track k q) n
