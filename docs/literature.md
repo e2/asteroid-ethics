@@ -19,6 +19,26 @@ is a premise.
 - **open**: not yet modelled;
 - **outside**: kind E.
 
+**How sources are found.** The sources below were gathered without a recorded protocol: from the AE
+debate's citation network (works citing Hoppe 1988 and 1989, and each other), from outside reviews, and
+from the authors' own replies. Every claim this project makes about the literature (justification §10's
+"no account found denies…") is limited to them. From 2026-12-17 new searches follow this protocol, and
+each is logged here with its date:
+- *databases*: PhilPapers and PhilArchive, Google Scholar, and the archives of the *Journal of Libertarian
+  Studies*, *Libertarian Papers*, *Reason Papers* and the *Quarterly Journal of Austrian Economics*;
+- *queries*: "argumentation ethics"; "Hoppe" with "argumentation" or "a priori of argumentation";
+  "performative contradiction" with "self-ownership" or "property"; "estoppel" with "rights" or
+  "punishment"; "discourse ethics" with "property" or "libertarian"; forward citations of Hoppe (1988,
+  1989), Kinsella (1996) and Murphy and Callahan (2006);
+- *languages*: English, Polish, German, Spanish and Portuguese, the languages of the debate's published
+  sources so far;
+- *inclusion*: a text, published or a public preprint, that argues for or against AE's validity, scope or a
+  premise the model names; *exclusion*: restatements without a new argument, and posts no longer available
+  (listed in "Not yet read" when cited in print);
+- *versions*: the journal's text and pages where one exists, else the latest preprint, with its identifier.
+
+Search log: no search under this protocol has been run yet.
+
 Where a source speaks of punishment, its claim is restated in the model's terms (glossary.md): **late
 force** (after the act, up to its degree), **excess force** (beyond the degree) or a **surcharge** (more
 than the damage, in goods). The model needs no other.

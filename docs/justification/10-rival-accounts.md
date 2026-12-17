@@ -47,7 +47,7 @@ account, not the account's own words, and an author may reject it.
 conditional and denies a premise. Each defender's account accepts R3 and parts on what grounds it (Apel,
 Slenzok, Theodoro: kind E; Habermas grounds it no more than the model does, and parts at (U)) or on what counts as presupposed (Kinsella: acts' views; Van Dun: forfeiture).
 Each critic accepts the inference and denies the bridge (kind E), or R1 (MC2, FR4), or the idea that a
-norm can be a precondition of an act (AV3), which the model grants. No account found denies that the test
+norm can be a precondition of an act (AV3), which the model grants. No account found among the sources read (literature.md, "How sources are found") denies that the test
 is well defined, or that its verdicts are what the proofs and searches say. The disputes are over the two
 named premises the test rests on, R1 and the bridge, and over the one reading where the test leaves a
 choice: how long the exemption lasts.
