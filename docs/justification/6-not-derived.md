@@ -55,7 +55,9 @@ Two variants of the dialogue itself:
   number of others may criticise it. A dialogue several robots conduct from goods they hold together has no
   counterpart: F4 gives a good one holder at a time, and pooling a good gives no joint title (#28, S14).
   A good two robots with separate bodies hold at once passes as joint use, and no rule passes for
-  exclusive control of it (#59); a body shared by two arguers is open (015).
+  exclusive control of it (#59); a body shared by two arguers is narrowed, not settled (015, #60): under the criterion that decides copies, twins who
+  argue while the other uses the shared part take the use reading; a twin who doesn't argue meanwhile, and
+  dependence and control apart from use, are still open.
 
 **Positive duties and causation.** The model's rules say who may use what, so a positive duty enters it in
 one of four forms, and each has a verdict:

@@ -506,7 +506,7 @@ show that exclusive use is no condition of their arguing (ledger #60). A good tw
   performative contradiction can refute a norm, because no norm is a precondition of an act. The model
   agrees: what a witness history refutes is a descriptive claim about a rule, that it guarantees its
   proposer what proposing it uses. Rejecting the rule takes the test as a premise, a step stated and proved in that form (Lean
-  `AE.Form.refuted`, `bridge_needed`; justification.md §9). That premise reduces to publicity, that a
+  `AE.Form.refuted`, `bridge_needed`; justification.md §9). That premise follows from publicity, itself normative, that a
   justified rule permits its own advocacy by everyone it applies to, given that proposing uses the
   proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`). Publicity in turn is two readings, each needed:
   argumentative justification (some proposal of a justified rule is permitted) and universality (it

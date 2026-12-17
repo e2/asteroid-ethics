@@ -1,8 +1,9 @@
 # Which Rules Survive Their Own Proposal? Argumentation Ethics, Machine-Checked
 
-*Short version, for submission. The full draft is paper.md; every claim here is proved in
+*Short version, for submission. The full draft is paper.md; every formal result here is proved in
 `lean/Justify.lean` or checked by the code in this repository, and premises.md maps each result to what it
-rests on. Names in code type are Lean theorems.*
+rests on. Readings of the literature, and which premise a published claim targets, are the project's
+editing (literature.md), not checked results. Names in code type are Lean theorems.*
 
 ## Abstract
 
@@ -18,8 +19,9 @@ its robot's and no rival verdict survives, and every rival standard fails the te
 and for any number of robots). (2) Among all standards, for any number of goods and even where one good's
 verdict depends on the others' histories, those that pass the test and start afresh once their dialogues
 lapse give first possession and nothing else (Lean, at every horizon). (3) The one normative premise, that a
-justified rule passes the test, reduces to publicity, that a justified rule permits its own advocacy by
-everyone it applies to (Lean, for rules of the model's form). (4) Proportionate defence is the only reading
+justified rule passes the test, follows from publicity, that a justified rule permits its own advocacy by
+everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form);
+publicity itself stays a normative premise. (4) Proportionate defence is the only reading
 of the aggressor's exemption that is consistent and enforceable while the aggressor acts; force on a body
 beyond the act's degree is refuted however long the exemption lasts; and force after the act (Kinsella's
 estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
@@ -144,8 +146,9 @@ The bridge decomposes into three parts, of which only one is normative (`AE.Form
 Publicity with use and closure gives the bridge (`bridge_of_publicity`), and every rule that fails the test
 forbids some proposal of itself (`fails_forbids_advocacy`). A critic of the conclusions must now hold that
 some justified rule forbids its own open advocacy by those it binds. That is still a premise a
-metaethical critic may reject (`publicity_needed`), but it mentions no body, good or aggression, and it is
-not the model's invention.
+metaethical critic may reject (`publicity_needed`), but it mentions no body, good or aggression. It is the
+project's proposed premise: it is akin to the universalization principle of discourse ethics (literature.md,
+Habermas), but no source cited here is shown to accept it at this exact strength.
 
 Publicity splits further into two readings of "justified" (`publicity_iff`): **argumentative
 justification**, some proposal of a justified rule is permitted (Stayton's P1, "whatever can be justified
