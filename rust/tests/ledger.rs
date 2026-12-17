@@ -301,3 +301,41 @@ fn every_reading_has_a_countermodel() {
         assert!(named.contains(&format!("R{i}")), "R{i} has no row in the independence table");
     }
 }
+
+/// The open questions of docs/open.md are a register: every status is one of the fixed vocabulary, every
+/// "open question NNN" cited in the README, the papers or the docs is a row, and a citation that calls one
+/// resolved agrees with its status.
+#[test]
+fn open_questions_are_registered() {
+    const STATUS: [&str; 4] = ["open", "partly resolved", "resolved in a submodel", "resolved"];
+    let open = read("docs/open.md");
+    let mut status = std::collections::BTreeMap::new();
+    for l in open.lines().filter(|l| l.starts_with("| 0")) {
+        let c: Vec<&str> = l.split(" | ").collect();
+        assert!(STATUS.contains(&c[3]), "open question {} has status {:?}", &c[0][2..], c[3]);
+        status.insert(c[0][2..].to_string(), c[3].to_string());
+    }
+    let mut texts = vec![read("README.md"), read("papers/strategic-rational-agency.md")];
+    for dir in ["docs", "docs/justification"] {
+        for e in std::fs::read_dir(format!("{}/../{dir}", env!("CARGO_MANIFEST_DIR"))).unwrap() {
+            let p = e.unwrap().path();
+            if p.extension().is_some_and(|x| x == "md") {
+                texts.push(std::fs::read_to_string(p).unwrap());
+            }
+        }
+    }
+    for t in &texts {
+        let flat = t.replace('\n', " ");
+        for (i, _) in flat.match_indices("open question ") {
+            let id: String = flat[i + 14..].chars().take(3).collect();
+            if !id.chars().all(|c| c.is_ascii_digit()) {
+                continue;
+            }
+            let s = status.get(&id).unwrap_or_else(|| panic!("open question {id} is cited but not in docs/open.md"));
+            let after: String = flat[i + 17..].chars().take(12).collect();
+            if after.starts_with(", resolved") {
+                assert!(s.starts_with("resolved"), "open question {id} is cited as resolved, but its status is {s}");
+            }
+        }
+    }
+}
