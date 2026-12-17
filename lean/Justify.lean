@@ -4960,6 +4960,110 @@ theorem global_challenge_iff (allows : N → U → Prop) (proposing : N → P �
 
 end Publicity
 
+/-! ## Refutation, a family (review 2026-12-17, item C)
+
+"Performative contradiction" has several readings. Five relations between a rule and the proposals of it:
+* **some** (the model's): the rule forbids some proposer's means (`¬ passesT`);
+* **every**: it forbids some means of every proposer, the weakest;
+* **self**: it forbids the means of one given proposer, the one actually arguing;
+* **advocacy**: it forbids some use some proposal of it makes;
+* **logical**: "the rule is justified" is inconsistent with publicity (a set of sentences with no model).
+
+How they relate (`every_gives_some`, `self_gives_some`, `some_gives_advocacy`, `some_iff_logical`): every
+and self imply some; some implies advocacy given use; and some *is* logical inconsistency, given that a
+proposal uses exactly its proposer's means. So the performative reading and the logical one coincide in the
+model, and the others bracket them.
+
+Which results survive every reading: a rule that forbids every proposer's means (slavery for all, "nobody
+may use anything") is refuted under all five (`forbid_all_refuted_every_way`). A rule that privileges one
+robot is refuted under some, advocacy, logical and the other robot's self, but not under every, nor when
+only the privileged robot argues (`privileged_split`). So results against a privilege (impartiality, #23;
+"a privileged robot's word", #2) rest on reading refutation over *every possible* proposer, as publicity's
+universality reads it (`publicity_iff`), not on the actual arguer alone. -/
+
+section Refutation
+
+variable {N P U : Type}
+
+def RefSome (allows : N → U → Prop) (means : P → U → Prop) (n : N) : Prop := ¬ passesT allows means n
+def RefEvery (allows : N → U → Prop) (means : P → U → Prop) (n : N) : Prop :=
+  ∀ p, ¬ permitsAct allows n (means p)
+def RefSelf (allows : N → U → Prop) (means : P → U → Prop) (q : P) (n : N) : Prop :=
+  ¬ permitsAct allows n (means q)
+def RefAdvocacy (allows : N → U → Prop) (proposing : N → P → U → Prop) (n : N) : Prop :=
+  ∃ p, ¬ permitsAct allows n (proposing n p)
+def RefLogical (allows : N → U → Prop) (proposing : N → P → U → Prop) (n : N) : Prop :=
+  ∀ Justified : N → Prop, Publicity allows proposing Justified → ¬ Justified n
+
+theorem every_gives_some (allows : N → U → Prop) (means : P → U → Prop) (n : N) (q : P)
+    (h : RefEvery allows means n) : RefSome allows means n :=
+  fun t => h q (t q)
+
+theorem self_gives_some (allows : N → U → Prop) (means : P → U → Prop) (q : P) (n : N)
+    (h : RefSelf allows means q n) : RefSome allows means n :=
+  fun t => h (t q)
+
+theorem some_gives_advocacy (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop)
+    (use : ∀ n p u, means p u → proposing n p u) (n : N) (h : RefSome allows means n) :
+    RefAdvocacy allows proposing n :=
+  fails_forbids_advocacy allows means proposing use n h
+
+/-- The performative reading is the logical one: given that a proposal uses exactly its proposer's means,
+a rule fails the test if and only if "it is justified" has no model together with publicity. -/
+theorem some_iff_logical (allows : N → U → Prop) (means : P → U → Prop) (proposing : N → P → U → Prop)
+    (use : ∀ n p u, means p u → proposing n p u) (exact : ∀ n p u, proposing n p u → means p u) (n : N) :
+    RefSome allows means n ↔ RefLogical allows proposing n := by
+  constructor
+  · intro h J pub j
+    exact h (bridge_of_publicity allows means proposing use J pub n j)
+  · intro h t
+    refine h (fun m => m = n) ?_ rfl
+    intro m hm p u hu
+    subst hm
+    exact t p u (exact m p u hu)
+
+/-- Advocacy is strictly broader: a rule that permits every proposer's means but forbids a further use a
+proposal makes (a megaphone) is refuted as advocacy and not as some. -/
+theorem advocacy_broader :
+    RefAdvocacy (fun (_ : Unit) (u : Bool) => u = false) (fun _ (_ : Unit) _ => True) () ∧
+    ¬ RefSome (fun (_ : Unit) (u : Bool) => u = false) (fun (_ : Unit) u => u = false) () :=
+  ⟨⟨(), fun h => nomatch (h true trivial)⟩, fun h => h (fun _ _ hu => hu)⟩
+
+/-- A rule forbidding every use is refuted under all five readings, wherever each proposer has some means
+and the proposal uses them. -/
+theorem forbid_all_refuted_every_way (means : P → U → Prop) (proposing : N → P → U → Prop)
+    (use : ∀ n p u, means p u → proposing n p u) (has : ∀ p, ∃ u, means p u) (q : P) (n : N) :
+    RefSome (fun (_ : N) (_ : U) => False) means n ∧ RefEvery (fun (_ : N) (_ : U) => False) means n ∧
+      RefSelf (fun (_ : N) (_ : U) => False) means q n ∧
+      RefAdvocacy (fun (_ : N) (_ : U) => False) proposing n ∧
+      RefLogical (fun (_ : N) (_ : U) => False) proposing n := by
+  have every : RefEvery (fun (_ : N) (_ : U) => False) means n := fun p t =>
+    let ⟨u, hu⟩ := has p; t u hu
+  have some := every_gives_some _ _ n q every
+  refine ⟨some, every, every q, some_gives_advocacy _ _ _ use n some, ?_⟩
+  intro J pub j
+  exact some (bridge_of_publicity _ means proposing use J pub n j)
+
+/-- A rule privileging robot `true` (only its body may be used), with two robots, each arguing with its own
+body: refuted under some, advocacy and logical, and under self for robot `false`; not under every, and not
+under self when only the privileged robot argues. -/
+theorem privileged_split :
+    let allows : Unit → Bool → Prop := fun _ u => u = true
+    let means : Bool → Bool → Prop := fun p u => u = p
+    let proposing : Unit → Bool → Bool → Prop := fun _ p u => u = p
+    RefSome allows means () ∧ RefAdvocacy allows proposing () ∧ RefLogical allows proposing () ∧
+      RefSelf allows means false () ∧ ¬ RefEvery allows means () ∧ ¬ RefSelf allows means true () := by
+  intro allows means proposing
+  have some : RefSome allows means () := fun t => nomatch (t false false rfl)
+  refine ⟨some, ?_, ?_, ?_, ?_, ?_⟩
+  · exact ⟨false, fun t => nomatch (t false rfl)⟩
+  · exact (some_iff_logical allows means proposing (fun _ _ _ h => h) (fun _ _ _ h => h) ()).1 some
+  · exact fun t => nomatch (t false rfl)
+  · intro h; exact h true (fun u hu => hu)
+  · intro h; exact h (fun u hu => hu)
+
+end Refutation
+
 /-- Unchallenged, a rule that permits no proposal may be counted justified: universality holds vacuously,
 no challenge is made, and the rule fails the test. -/
 theorem unchallenged_not_enough :

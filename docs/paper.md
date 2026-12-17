@@ -513,7 +513,10 @@ and an ordinary body is the case of the whole share (`AE.Shares`). A good two ro
   justified rule permits its own advocacy by everyone it applies to, given that proposing uses the
   proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`).
   Neither of these two steps is idle: without either, publicity holds and the test still fails
-  (`use_needed`, `closure_needed`). Publicity in turn is two readings, each needed:
+  (`use_needed`, `closure_needed`). Read as logical inconsistency, refutation is the same relation, given
+  that a proposal uses exactly its proposer's means (`some_iff_logical`); read as the actual arguer's only,
+  it keeps the refutation of slavery for all and loses the results against privilege (`privileged_split`).
+  Publicity in turn is two readings, each needed:
   argumentative justification (some proposal of a justified rule is permitted) and universality (it
   permits every proposal if it permits one) (`publicity_iff`). The refutations need less than either: only
   that a justified rule permits each proposer's means (`means_refutes`), which permitting every proposal

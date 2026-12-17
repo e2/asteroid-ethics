@@ -131,6 +131,28 @@ accessibility, the publicity of discourse ethics and public reason are further r
 takes no position on which of them an ethical theory should accept; it shows that its results need the
 weakest, (c).
 
+**Refutation, a family** (Lean `AE.Form`, section Refutation). "Performative contradiction" has several
+readings, and the model's is one of five:
+
+| Reading | A rule is refuted if… | Relation to the model's |
+|---|---|---|
+| some (the model's) | it forbids some proposer's means | — |
+| every | it forbids some means of every proposer | stronger: implies some (`every_gives_some`) |
+| self | it forbids the means of the one actually arguing | stronger: implies some (`self_gives_some`) |
+| advocacy | it forbids some use some proposal of it makes | weaker: implied by some, given use (`some_gives_advocacy`), and strictly (`advocacy_broader`) |
+| logical | "it is justified" has no model together with publicity | the same, given that a proposal uses exactly its proposer's means (`some_iff_logical`) |
+
+So the performative contradiction of the model *is* a logical one, an inconsistency between "this rule is
+justified", publicity and the facts of the history, once proposing is read as using the proposer's means
+and nothing else. Which results survive every reading: a rule forbidding every proposer's means (slavery
+for all) is refuted under all five (`forbid_all_refuted_every_way`). A rule privileging one robot is refuted
+under some, advocacy, logical and the other robot's self, but not under every, and not when only the
+privileged robot argues (`privileged_split`). So the results against privilege (#2's "a privileged robot's
+word", impartiality #23) need refutation read over every possible proposer, as publicity's universality
+reads it (`publicity_iff`), not over the actual arguer alone. A critic who reads performative
+contradiction as the actual speaker's only keeps self-ownership against slavery for all, and loses the
+results against privilege.
+
 **Scope: what the verdict binds.** The results reach different things, and each reach has its own ground.
 
 | Over | Reach | Ground |
