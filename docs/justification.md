@@ -15,7 +15,7 @@ a drone (controlling its body) is a restraint; destroying it is a strike. A dron
 part of an agent that never argues. Readings of a drone's protection: *begun*, *future* and *custodial*
 (earlier, for infants: actual, prospective, guardian).
 
-**Contents.** The model is in ten parts, one file each. References elsewhere to "justification.md §N" are
+**Contents.** The model is in eleven parts, one file each. References elsewhere to "justification.md §N" are
 to part N.
 
 | § | Part |
@@ -30,3 +30,4 @@ to part N.
 | §8 | [Gewirth and dialectical necessity](justification/8-gewirth.md) |
 | §9 | [The logical form](justification/9-logical-form.md) |
 | §10 | [Performative contradiction: the test among rival accounts](justification/10-rival-accounts.md) |
+| §11 | [From robots to humans: which results depend on which idealisation](justification/11-transfer.md) |

@@ -473,7 +473,9 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
 ## 9. What is not shown
 
 - **Fit.** Whether dialogues as modelled are argumentation. The model can only show that results don't
-  depend on the details a critic targets.
+  depend on the details a critic targets. Which results depend on which robot-specific idealisation (resets,
+  principals, a shared record, transparent proposals) is listed in justification.md §11; the core cites none
+  of them.
 - **Readings.** Enforceability, the exemption, prevention, duress, the letting-go readings, fresh start and
   openness are readings of the presupposition, stated as premises (premises.md); the model shows what
   follows from each, not which is the concept of arguing.

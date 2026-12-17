@@ -70,7 +70,7 @@ prose, the results built on it say something else too:
 1. [paper.md](paper.md): the argument, its premises and its results, in about 8,000 words.
 2. [premises.md](premises.md): every premise, named. R1–R15 are readings of what arguing presupposes; C1–C13
    conventions; F1–F8 facts; D1–D5 modelling choices. Each result says which it uses.
-3. [justification.md](justification.md), an index of ten parts: §1 (the claim and its form), §4 (the self-application test), §9
+3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
 4. [literature.md](literature.md): 283 claims from 31 sources, each with its page and where the model
@@ -95,7 +95,8 @@ use it are about some other theory:
 3. **The bridge.** A justified rule passes the test. The model states it as a premise (justification.md
    §9), and every metaethical objection lands on it. Is it stated at the right strength?
 4. **The facts F1–F8**, especially F1 (a robot argues with its own body) and F3 (arguing uses the goods it
-   argues from). Do the robots' facts carry over to humans where the paper says they do?
+   argues from). Do the robots' facts carry over to humans where the paper says they do? justification.md
+   §11 lists every idealisation and the results that depend on it.
 5. **D3, the candidate space.** "Every norm" means every norm of the model's form: a verdict per resource
    per history. What can't be said in that form (premises.md D3) is outside every uniqueness claim.
 6. **R7 and its variants**, how long an aggressor's exemption lasts. The test leaves this open between the
