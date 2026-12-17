@@ -54,7 +54,8 @@ Two variants of the dialogue itself:
 - *many parties.* The Lean results hold for any number of robots; a dialogue is one robot's, and any
   number of others may criticise it. A dialogue several robots conduct from goods they hold together has no
   counterpart: F4 gives a good one holder at a time, and pooling a good gives no joint title (#28, S14).
-  Held at once, as by twins, a good passes only as joint use (#59).
+  A good two robots with separate bodies hold at once passes as joint use, and no rule passes for
+  exclusive control of it (#59); a body shared by two arguers is open (015).
 
 **Positive duties and causation.** The model's rules say who may use what, so a positive duty enters it in
 one of four forms, and each has a verdict:

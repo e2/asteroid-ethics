@@ -1,5 +1,6 @@
-//! Joint holding (`ae justify cotenancy`): a good two robots hold at once, as conjoined twins who share one
-//! heart from the same moment (Wollen 2022, literature WO1), or partners who take up a good together.
+//! Joint holding (`ae justify cotenancy`): a good two robots with separate bodies hold at once, such as
+//! partners who take up a good together. A body shared by two arguers (Wollen's twins, literature WO1) is
+//! not this case: it breaks F1 (open question 015).
 //!
 //! Two robots, one good. Each round records who holds it: nobody, A, B, or both. A robot that holds the good
 //! in a round argues from it there, so it begins a dialogue standing on it; the dialogue is in force until
@@ -17,7 +18,10 @@
 //! hold at once, and answerability passes on every history where no two ever do. Under the use reading every
 //! tie rule passes, with the verdict "both may use" wherever both hold. So the model admits joint holding
 //! only as joint use; exclusive control of a jointly held good has no rule that passes, and any division is a
-//! convention (paper §7, "One holder at a time").
+//! convention. The test doesn't choose between the two readings.
+//!
+//! Letting go is the core's: a robot releases when it held and nobody new holds, so a change from one holder
+//! to another is a taking, and a gift is a release then a take-up, as in Lean (`lets`, `gift`).
 
 use std::fmt::Write;
 

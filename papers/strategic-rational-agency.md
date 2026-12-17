@@ -413,9 +413,9 @@ answered. Two
   can take before they answer. No argument secures that margin. It is a fact about a society, not a norm.
 * **One holder at a time.** The model assumes each agent argues with its own body and each resource has
   one holder at a time. Conjoined twins who share one heart from the same moment (Wollen 2022) break both
-  assumptions. The model checks the case: where two hold a means at once, no rule giving either exclusive
-  control passes the test, whatever settles the tie, and joint use passes (AE-M #59). Who decides for the
-  heart is therefore a convention.
+  assumptions. The model checks a nearby case, a good two robots with separate bodies hold at once: no
+  rule giving either exclusive control passes the test, whatever settles the tie, and joint use passes
+  (AE-M #59). A heart that is part of both bodies is not such a good, and no result here covers it.
 * **Fault.** Honest mistakes are repaid and never surcharged. A burden imposed on another must be accepted,
   if an act that leaves another unable to argue uses its body. Whether a holder answers for a hazard it
   didn't contain is a convention (AE-M #40).
