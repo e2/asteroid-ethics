@@ -5172,3 +5172,34 @@ theorem owed_dilemma (us ts : List Nat) (tg : Nat → Nat → Bool) (a : Agg) (s
     simp [step, hw, h]
 
 end AE.Mixed
+
+/-! ## Safety at every horizon from an inductive invariant (open question 014)
+
+The engine is a step relation on a finite state. `safety_every_horizon` is the compositional step: an
+invariant that holds initially, is kept by every step, and excludes failure gives safety at every horizon.
+What open question 014 still needs is the engine's step formalised and an invariant for it; `ae reach
+--fields` shows the norm set is the only part of the state that keeps growing, so the invariant is one
+about norms (kernel.md §9.1). -/
+
+namespace AE.Safety
+
+/-- The states reachable in `n` steps from an initial one. -/
+inductive ReachN {S : Type} (step : S → S → Prop) (init : S → Prop) : Nat → S → Prop
+  | start (s : S) : init s → ReachN step init 0 s
+  | next (n : Nat) (s t : S) : ReachN step init n s → step s t → ReachN step init (n + 1) t
+
+theorem invariant_holds {S : Type} (step : S → S → Prop) (init I : S → Prop) (h0 : ∀ s, init s → I s)
+    (hs : ∀ s t, I s → step s t → I t) : ∀ n s, ReachN step init n s → I s := by
+  intro n s r
+  induction r with
+  | start s hi => exact h0 s hi
+  | next n s t _ st ih => exact hs s t ih st
+
+/-- **Safety at every horizon.** An inductive invariant that excludes failure keeps every reachable state
+safe, at every number of rounds. -/
+theorem safety_every_horizon {S : Type} (step : S → S → Prop) (init safe I : S → Prop)
+    (h0 : ∀ s, init s → I s) (hs : ∀ s t, I s → step s t → I t) (hI : ∀ s, I s → safe s) :
+    ∀ n s, ReachN step init n s → safe s :=
+  fun n s r => hI s (invariant_holds step init I h0 hs n s r)
+
+end AE.Safety

@@ -37,7 +37,7 @@ fn main() {
     // an option the command doesn't know is an error, not a default: a renamed flag must not pass silently
     let known: &[&str] = match cmd {
         "report" => &["--ablations"],
-        "reach" => &["--maxd", "--no-store-last"],
+        "reach" => &["--maxd", "--no-store-last", "--fields"],
         "sample" => &["--h", "--stories", "--seed", "--replay", "--reference-world", "--reference-nd", "--estimate", "--check", "--resample"],
         // `ae sim`'s own options (kept here: sim.rs is open in an editor)
         "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--tries", "--type", "--vs"],
@@ -54,7 +54,11 @@ fn main() {
         "reach" => {
             let maxd = rest.iter().position(|a| a == "--maxd").map(|i| rest[i + 1].parse().unwrap());
             let store_last = !rest.iter().any(|a| a == "--no-store-last");
-            print!("{}", show_reach(&format!("{p:?}"), &reach_with(&Ctx::new(p), maxd, store_last)));
+            let r = reach_with(&Ctx::new(p), maxd, store_last);
+            print!("{}", show_reach(&format!("{p:?}"), &r));
+            if rest.iter().any(|a| a == "--fields") {
+                print!("{}", ae::search::field_profile(&r));
+            }
         }
         "example" => print!("{}", show_example(&Ctx::new(p), rest[0].parse().unwrap(), &rest[1])),
         "table" => {

@@ -203,6 +203,30 @@ pub fn reach_with(ctx: &Ctx, maxd: Option<usize>, store_last: bool) -> Reach {
     Reach { closed: frontier.is_empty(), depth, seen, fails }
 }
 
+/// How many distinct values each field of the state takes over the states a search found (`ae reach --fields`):
+/// the fields with many values are what an invariant for every horizon has to bound (open question 014).
+pub fn field_profile(r: &Reach) -> String {
+    use std::hash::{BuildHasher, Hash, Hasher};
+    fn h<T: Hash>(t: &T) -> u64 {
+        let mut s = rustc_hash::FxBuildHasher.build_hasher();
+        t.hash(&mut s);
+        s.finish()
+    }
+    macro_rules! fields {
+        ($($f:ident),*) => {{
+            let mut v: Vec<(&str, usize)> = vec![$((stringify!($f), r.seen.iter().map(|(s, _)| h(&s.$f)).collect::<FxHashSet<u64>>().len())),*];
+            v.sort_by_key(|&(_, n)| std::cmp::Reverse(n));
+            v
+        }};
+    }
+    let v = fields!(norms, tags, apart, alive, revealed, outside, shunned, bad, wrong, victim, disabled, drone, unbuilt, age, moved, debtor, creditor, known, owed, hacked, pledge, slips, f_owes, armed, absent, burdened, applicants);
+    let mut out = format!("distinct values per field over {} states:\n", commas(r.seen.len() as u128));
+    for (f, n) in v.into_iter().filter(|&(_, n)| n > 1) {
+        out += &format!("  {f:<12} {}\n", commas(n as u128));
+    }
+    out
+}
+
 pub fn show_reach(label: &str, r: &Reach) -> String {
     let how = if r.closed { format!("CLOSED: no new state at round {}", r.depth) } else { format!("stopped at h={}, not closed", r.depth) };
     let f: Vec<String> = r.fails.iter().map(|&(a, d)| format!("{} [h={}]", FAIL_TEXT[a], d)).collect();
