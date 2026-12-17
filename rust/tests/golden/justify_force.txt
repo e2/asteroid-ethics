@@ -126,6 +126,8 @@ settle (~: its victims made whole, or they pardon), which ends its earlier aggre
   select the cap. Proportion over time doesn't either: it bounds the sum of degree-rounds, refuting long
   restraint as well as repeated late force, and permits a single late strike for a strike, which the cap forbids. The cap is the reading's own, argued from what force after the act can do
   (stop the next act; restore nothing), a consequence the model doesn't treat as a ground (open question 012)
+  uncapped until settlement and proportion over time together: proportionate defence meets both; the cap
+  (incapacitation) exceeds proportion over time, so together they select R7's answer, not the cap
   mistaken custody [r- --]: A restrained B, which had done nothing; A is the aggressor (restraint), and B may restrain it
   until it settles (restraint permitted against A after the next round)
   Until settlement, defence and incapacitation both pass and are enforceable, so the reading doesn't select

@@ -491,6 +491,21 @@ pub fn settlement(rounds: usize) -> String {
     out += "  select the cap. Proportion over time doesn't either: it bounds the sum of degree-rounds, refuting long\n";
     out += "  restraint as well as repeated late force, and permits a single late strike for a strike, which the cap forbids. The cap is the reading's own, argued from what force after the act can do\n";
     out += "  (stop the next act; restore nothing), a consequence the model doesn't treat as a ground (open question 012)\n";
+    // both together: the uncapped exemption and proportion over time, the permitted force met summed against
+    // the force used summed. Which answers meet both, and stay enforceable?
+    let within_sum = |g: fn(&Ledger) -> u8| {
+        hs.iter().all(|h| {
+            let t = trace_settled(g, h);
+            (0..2).all(|x| {
+                let used: u32 = t.last().unwrap().0[x].iter().map(|&(k, _)| k as u32).sum();
+                let met: u32 = t[..t.len() - 1].iter().map(|(_, m)| m[x] as u32).sum();
+                met <= used
+            })
+        })
+    };
+    let both: Vec<&str> = ANSWERS.iter().filter(|a| passes_under(a.g, unsettled) && within_sum(a.g)).map(|a| a.name.split(':').next().unwrap()).collect();
+    writeln!(out, "  uncapped until settlement and proportion over time together: {} {} both; the cap", both.join(", "), if both.len() == 1 { "meets" } else { "meet" }).unwrap();
+    writeln!(out, "  (incapacitation) {} proportion over time, so together they select R7's answer, not the cap", if within_sum(until_settled) { "meets" } else { "exceeds" }).unwrap();
     // mistaken custody: restraint of a robot that did nothing is itself an aggression
     let t = trace_settled(incap, &[([1, 0], [false, false]), ([0, 0], [false, false])]);
     writeln!(out, "  mistaken custody [r- --]: A restrained B, which had done nothing; A is the aggressor ({}), and B may restrain it\n  until it settles ({} permitted against A after the next round)", DEGREES[t[0].0[0][0].0 as usize], DEGREES[t[1].1[0] as usize]).unwrap();
