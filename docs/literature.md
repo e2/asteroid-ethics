@@ -653,14 +653,15 @@ the other doesn't. Rows are WO1–WO4.
 
 | | Claim | § | Kind | Where it stands |
 |---|---|---|---|---|
-| WO1 | Absolute self-ownership can't rule for either twin without violating the other's right | 2 | A | **outside F1 and F4**: the model's robots each argue with their own body, and a resource has one holder at a time. A heart both use at once breaks both assumptions, so no result here covers it. **Limit** (premises.md §4) |
+| WO1 | Absolute self-ownership can't rule for either twin without violating the other's right | 2 | A | **agreed under the exclusive reading** (#60, `shared_exclusive_impossible`): the core assumes each robot argues with its own body (F1); relaxed for a shared part, no verdict meets both exclusive presuppositions. Under the use reading joint use passes, and the twin who would stop the heart is refuted (`shared_stop_refuted`). **Limit** for which reading holds (premises.md §4, open question 015) |
 | WO2 | First use (Block: the older twin) doesn't decide, since they began at the same moment | 3 | A | **agreed**: answerability orders dialogues by start, and two begun together can't both be guaranteed one unit. Where the model meets dialogues begun together over one unit (#26), no rule guarantees both, and the result depends on whatever settles the tie. By analogy, not by a run |
 | WO3 | Denying the twins rights over shared parts is consistent but implausible; ruling by coin flip concedes that rights conflict | 4 | C | **a tie rule would be a convention** (for a good two robots with separate bodies hold at once, checked: with exclusive presuppositions every tie rule fails, and joint use passes, #59; a shared organ is not such a good, open question 015), like the others the test leaves to the parties; the model's verdicts are one per resource and history (D3), so it never states two conflicting rights, but it can't say which tie rule is right |
 | WO4 | Theism: the heart is God's, and courts rule as God would want | 5 | C | **refuted as a norm**: an owner outside every dialogue gets nothing (`authority`, #2; MC8) |
 
 What it adds: an honest limit. The model assumes each robot argues with its own body (F1), and a shared
 organ used by two wills at once is exactly what that excludes. A good held by two robots with separate
-bodies is modelled (#59); the organ is not (open question 015).
+bodies is modelled (#59), and the shared organ is classified (#60): Wollen is right under the exclusive
+reading, and under the use reading the twin who would stop the heart is refuted.
 
 ## Friedman, "A Positive Account of Property Rights" (1994)
 

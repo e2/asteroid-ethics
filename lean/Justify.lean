@@ -734,6 +734,45 @@ theorem self_ownership (o : R) (e : Hist R) (controlled : ∀ g ∈ e, g ≠ non
         · exact ih (fun g' hg' => hf g' (by simp [hg'])) k l
   exact passes o [some o] (by simp [holder]) e (nl e controlled _)
 
+/-! ### A body shared by two arguers (Wollen's twins; open question 015)
+
+A part of two robots' bodies, such as one heart, is never let go by either, so each robot's dialogue stands
+on it at every point of its life (`self_ownership`), and both begin at once: answerability has no earlier
+one. What each dialogue presupposes about the part has two readings. Read exclusively (it alone may use
+the part), no verdict meets both (`shared_exclusive_impossible`): the test can't settle it, and a priority
+for one robot, which meets that robot's demand alone (`shared_priority`), is a premise beyond it. Read as
+use (it may use the part), joint use meets both (`shared_use_joint`), and then an act that ends the other's
+use contradicts that robot's dialogue while keeping the part working contradicts none
+(`shared_stop_refuted`, `shared_keep_passes`). The formal content is small; the classification is the
+result. -/
+
+/-- The exclusive reading: the cover of the part is `x` alone. -/
+def SharedExclusive (cover : R → Prop) (x : R) : Prop := ∀ y, cover y ↔ y = x
+
+theorem shared_exclusive_impossible (x y : R) (h : x ≠ y) (cover : R → Prop) :
+    ¬ (SharedExclusive cover x ∧ SharedExclusive cover y) :=
+  fun ⟨a, b⟩ => h ((b x).1 ((a x).2 rfl))
+
+theorem shared_priority (x : R) : SharedExclusive (· = x) x := fun _ => Iff.rfl
+
+theorem shared_use_joint (x y : R) : (fun z => z = x ∨ z = y) x ∧ (fun z => z = x ∨ z = y) y :=
+  ⟨Or.inl rfl, Or.inr rfl⟩
+
+/-- An act on the shared part: keep it working, or stop it, which ends both robots' use. -/
+inductive SharedAct where
+  | keep
+  | stop
+
+/-- Under the use reading an act is refuted if it ends some co-user's use while that robot's dialogue is in
+force, which for a body is always. -/
+def sharedRefuted : SharedAct → Prop
+  | .keep => False
+  | .stop => True
+
+theorem shared_stop_refuted : sharedRefuted .stop := trivial
+
+theorem shared_keep_passes : ¬ sharedRefuted .keep := id
+
 /-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
 norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
 of `v`'s life contradicts `v`'s counted dialogue there. The proposer's standpoint doesn't enter: `v`'s

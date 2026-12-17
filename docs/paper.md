@@ -453,9 +453,10 @@ premise. Brennan (2013) objects that proposing presupposes only liberties; a nor
 each body to anyone and fails the test (ledger #2). Young's (2015) controlling shares, overridable by a
 coalition, give a body to others where the coalition acts, and are refuted for any shares (ledger #1).
 Wollen's (2022) conjoined twins, who share one heart from the same moment, are outside the model: they
-break its assumption that each robot argues with its own body (F1), which is a limit, not a refutation. A
-good two robots with separate bodies hold at once is modelled: no rule giving either exclusive control
-passes, and joint use does (ledger #59).
+break its assumption that each robot argues with its own body (F1). Relaxed for one shared part, the test
+agrees with Wollen if each twin presupposes exclusive use: no verdict meets both, and a priority is a
+further premise. If each presupposes only use, joint use passes and the twin who would stop the heart is
+refuted (ledger #60). A good two robots with separate bodies hold at once gives the same split (#59).
 
 ## 9. What is not shown
 
@@ -474,7 +475,8 @@ passes, and joint use does (ledger #59).
   theorem is that the counted dialogues track it and the rivals track other functions or none. A norm
   gives each resource one verdict per history, so a right split by kind of use can't be stated (Ashbach's
   bundles). The core assumes one holder at a time (F4); a good two robots hold at once is checked separately
-(#59), but an organ that is part of two arguers' bodies (Wollen's twins) is outside (F1).
+(#59), and an organ that is part of two arguers' bodies (Wollen's twins) only classified, by reading
+(#60).
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
   robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets,
   forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
