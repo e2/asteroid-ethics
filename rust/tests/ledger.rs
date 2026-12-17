@@ -82,3 +82,33 @@ fn premise_columns_name_defined_premises() {
     assert!(results.len() >= 58, "{} results", results.len());
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
+
+/// The number after which `phrase` follows in `text`, e.g. 248 in "248 theorems".
+fn number_before(text: &str, phrase: &str) -> usize {
+    let i = text.find(phrase).unwrap_or_else(|| panic!("README lacks {phrase:?}"));
+    let head = text[..i].trim_end();
+    let digits: String = head.chars().rev().take_while(|c| c.is_ascii_digit()).collect::<Vec<_>>().into_iter().rev().collect();
+    digits.parse().unwrap_or_else(|_| panic!("no number before {phrase:?}"))
+}
+
+/// README's counts are the sources' own: theorems in the Lean file, results in the ledger, and claims and
+/// sources in the literature file (up to its list of sources not yet read).
+#[test]
+fn readme_counts_match_sources() {
+    let readme = read("README.md");
+    let lean = read("lean/Justify.lean");
+    let theorems = lean.lines().filter(|l| l.starts_with("theorem ") || l.starts_with("private theorem ")).count();
+    let ledger = read("docs/premises.md");
+    let results = ledger.lines().filter(|l| l.starts_with("| ") && l[2..].starts_with(|c: char| c.is_ascii_digit())).count();
+    let lit = read("docs/literature.md");
+    let read_part = &lit[..lit.find("## Not yet read").unwrap()];
+    let claims = lit
+        .lines()
+        .filter(|l| l.strip_prefix("| ").and_then(|r| r.split(" |").next()).is_some_and(|id| id.len() > 1 && id.starts_with(|c: char| c.is_ascii_uppercase()) && id.chars().skip_while(|c| c.is_ascii_uppercase()).all(|c| c.is_ascii_digit()) && id.chars().any(|c| c.is_ascii_digit())))
+        .count();
+    let sources = read_part.lines().filter(|l| l.starts_with("## ")).count();
+    assert_eq!(number_before(&readme, " theorems in the"), theorems, "theorems");
+    assert_eq!(number_before(&readme, " results, each listing"), results, "results");
+    assert_eq!(number_before(&readme, " published claims"), claims, "claims");
+    assert_eq!(number_before(&readme, " sources ("), sources, "sources");
+}
