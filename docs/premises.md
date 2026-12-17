@@ -303,7 +303,8 @@ built into one. The ones a reviewer should read as premises:
   holder to another is a taking; a gift is a release then a take-up (`gift`). Over labelled events (take-up,
   release, delivery, seizure), title is exactly `r` of that encoding (`labelled_agrees`): a delivery passes
   title only from the entitled holder, and a seizure never does. The characterisation holds over labelled
-  events directly (`characterise_labelled`), for one good.
+  events directly (`characterise_labelled`), and for any number of goods, each round encoded as a release
+  phase and a take-up phase (`characteriseS_labelled`).
 - `counts` and `coversAt`: a dialogue stands on what its robot holds, and is in force until it lets go
   (R2, R4, F1).
 - the type of standards: any function from a history to the dialogues that count (D3), so standards that

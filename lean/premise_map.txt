@@ -3,6 +3,7 @@ answerability_unique R12, the test
 bridge_of_publicity publicity
 characterise R12, the test
 characteriseS R12, the test|R13
+characteriseS_labelled R12, the test|R13
 characteriseS_title R12, the test|R13
 characterise_labelled R12, the test
 characterise_title R12, the test

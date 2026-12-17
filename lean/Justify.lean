@@ -20,7 +20,8 @@ Proved here, with no premise beyond these definitions:
 * `labelled_agrees`: over labelled events (take-up, release, delivery, seizure), title is `r` of the holder
   sequence that writes a delivery as a release and a take-up, so the encoding loses nothing; and
   `characterise_labelled`: at every event point, any standard that passes the test and starts afresh gives
-  labelled title (one good: for several, a delivery's extra round would put the goods' tracks out of step);
+  labelled title; `characteriseS_labelled` the same for any number of goods, each labelled round encoded as
+  a release phase and a take-up phase for every good at once (`encodeS`, `labelled_agrees2`);
 * `title_moves_only_by_release`: whatever others do, title moves only by its holder's release (for
   several goods, `title_moves_only_by_releaseS`);
 * `counts_iff` (one good) and `countsS_iff` (several): a dialogue counts if and only if its robot is `r`
@@ -584,6 +585,72 @@ theorem deliver_passes (y : R) (es : List (Ev R)) :
 
 /-- A seizure never passes title. -/
 theorem seize_passes_nothing (y : R) (es : List (Ev R)) : rE (.seize y :: es) = rE es := rfl
+
+/-! #### Two phases per round, for several goods
+
+`encode` gives a delivery two rounds and every other event one, so the tracks of several goods fall out of
+step. `encode2` gives every event two rounds, a release phase and a take-up phase, so every good's track
+has the same length (`encodeS`); `labelled_agrees2` is `labelled_agrees` for it. -/
+
+/-- The release phase of an event: a release or a delivery leaves the good unheld; otherwise nothing moves. -/
+def fstE : Ev R → Holder R → Holder R
+  | .release, _ => none
+  | .deliver _, _ => none
+  | _, h => h
+
+/-- The take-up phase: the holder after the event. -/
+def sndE : Ev R → Holder R → Holder R
+  | .keep, h => h
+  | .takeUp x, _ => some x
+  | .release, _ => none
+  | .deliver y, _ => some y
+  | .seize y, _ => some y
+
+def encode2 : List (Ev R) → Hist R
+  | [] => []
+  | e :: es => sndE e (holdE es) :: fstE e (holdE es) :: encode2 es
+
+theorem encode2_holder : ∀ es : List (Ev R), holder (encode2 es) = holdE es
+  | [] => rfl
+  | .keep :: _ => rfl
+  | .takeUp _ :: _ => rfl
+  | .release :: _ => rfl
+  | .deliver _ :: _ => rfl
+  | .seize _ :: _ => rfl
+
+theorem labelled_agrees2 : ∀ es : List (Ev R), ValidE es → r (encode2 es) = rE es ∧ (rE es = none → holdE es = none)
+  | [], _ => ⟨rfl, fun _ => rfl⟩
+  | .keep :: es, v => by
+    obtain ⟨ih, inv⟩ := labelled_agrees2 es v
+    have hh := encode2_holder es
+    have hc : ∀ (g : Holder R) (h : Hist R), holder (g :: h) = g := fun _ _ => rfl
+    refine ⟨?_, inv⟩
+    simp only [encode2, fstE, sndE, rE, r, hc, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all <;> split <;> simp_all
+  | .takeUp x :: es, ⟨v, hv⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees2 es v
+    have hh := encode2_holder es
+    have hc : ∀ (g : Holder R) (h : Hist R), holder (g :: h) = g := fun _ _ => rfl
+    simp only [encode2, fstE, sndE, rE, holdE, r, hc, ih, hh]
+    cases ht : rE es <;> simp_all
+  | .release :: es, ⟨v, hv⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees2 es v
+    have hh := encode2_holder es
+    have hc : ∀ (g : Holder R) (h : Hist R), holder (g :: h) = g := fun _ _ => rfl
+    simp only [encode2, fstE, sndE, rE, holdE, r, hc, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all <;> split <;> simp_all
+  | .deliver y :: es, ⟨v, hv, hy⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees2 es v
+    have hh := encode2_holder es
+    have hc : ∀ (g : Holder R) (h : Hist R), holder (g :: h) = g := fun _ _ => rfl
+    simp only [encode2, fstE, sndE, rE, holdE, r, hc, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all <;> split <;> simp_all
+  | .seize y :: es, ⟨v, hv, hy⟩ => by
+    obtain ⟨ih, inv⟩ := labelled_agrees2 es v
+    have hh := encode2_holder es
+    have hc : ∀ (g : Holder R) (h : Hist R), holder (g :: h) = g := fun _ _ => rfl
+    simp only [encode2, fstE, sndE, rE, holdE, r, hc, ih, hh]
+    cases ht : rE es <;> cases hd : holdE es <;> simp_all <;> split <;> simp_all
 
 /-! ## The self-application test
 
@@ -1922,6 +1989,51 @@ theorem characteriseS_title (sel : K → List (K → Holder R) → Nat → Prop)
     coversL (fun f : K → Holder R => f k) (inS k) q (sel k q) j y ↔ f ((track k q).drop j) = some y := by
   rw [title_unique f t]
   exact characteriseS sel hT hM k q j hj y
+
+theorem encode2_drop : ∀ (m : Nat) (es : List (Ev R)), (encode2 es).drop (2 * m) = encode2 (es.drop m)
+  | 0, _ => rfl
+  | _ + 1, [] => by simp [encode2]
+  | m + 1, e :: es => by
+    rw [show 2 * (m + 1) = 2 * m + 2 by omega]
+    simp only [encode2, List.drop_succ_cons, List.drop]
+    exact encode2_drop m es
+
+theorem encode2_length : ∀ es : List (Ev R), (encode2 es).length = 2 * es.length
+  | [] => rfl
+  | _ :: es => by simp [encode2, encode2_length es]; omega
+
+/-- The events of one good, round by round. -/
+def trackE (k : K) (q : List (K → Ev R)) : List (Ev R) := q.map (fun f => f k)
+
+/-- Several goods' labelled rounds, each as a release phase and a take-up phase for every good at once. -/
+def encodeS : List (K → Ev R) → List (K → Holder R)
+  | [] => []
+  | g :: q => (fun k => sndE (g k) (holdE (trackE k q))) :: (fun k => fstE (g k) (holdE (trackE k q))) :: encodeS q
+
+theorem track_encodeS (k : K) : ∀ q : List (K → Ev R), track k (encodeS q) = encode2 (trackE k q)
+  | [] => rfl
+  | g :: q => by
+    simp only [encodeS, encode2, track, trackE, List.map_cons]
+    have := track_encodeS k q
+    simp only [track, trackE] at this
+    rw [this]
+
+/-- **The characterisation over labelled events, for any number of goods.** At every event point, on each
+good whose events are possible, any family of standards that passes the test and starts afresh covers the
+point with whoever labelled title entitles there. -/
+theorem characteriseS_labelled (sel : K → List (K → Holder R) → Nat → Prop)
+    (hT : ∀ k, Openness (fun f : K → Holder R => f k) (inS k) (sel k))
+    (hM : ∀ k, FreshStartL (fun f : K → Holder R => f k) (inS k) (sel k))
+    (k : K) (q : List (K → Ev R)) (v : ValidE (trackE k q)) (m : Nat) (hm : m < q.length) (y : R) :
+    coversL (fun f : K → Holder R => f k) (inS k) (encodeS q) (sel k (encodeS q)) (2 * m) y ↔
+      rE ((trackE k q).drop m) = some y := by
+  have hl : 2 * m < (encodeS q).length := by
+    have := encode2_length (trackE k q)
+    rw [← track_encodeS k q] at this
+    simp only [track, List.length_map, trackE] at this
+    omega
+  rw [characteriseS sel hT hM k (encodeS q) (2 * m) hl y, track_encodeS, encode2_drop,
+    (labelled_agrees2 _ (validE_drop m _ v)).1]
 
 /-- Deadlock for several goods: on each good's track, title moves only by its holder's release. -/
 theorem title_moves_only_by_releaseS (a : R) (k : K) (g : K → Holder R) (q : List (K → Holder R))
