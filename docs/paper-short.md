@@ -154,6 +154,17 @@ itself permits every one. Neither suffices alone, and the witnesses are two of t
 privileged robot may argue for is argumentative and fails the test (`argumentative_not_enough`), and a rule
 no one may argue for is universal and fails it (`universal_not_enough`).
 
+"Publicity" also names weaker premises, and the refutations need only the weakest: that a justified rule
+permits each proposer's means, which is the bridge itself (`means_refutes`). Permitting every proposal gives
+it, given use, and is not given back by it (`means_not_advocacy`). A critic who asks "why argue?" demands a
+justification, and on the premise that a challenge accepts argumentative justification for what it
+challenges, the bridge holds on every challenged rule (`bridge_on_challenged`). The sceptic's "why argue at
+all?" challenges every rule (`global_challenge_iff`). That premise is not derived (`challenge_premise_needed`).
+Rival accounts of a performative contradiction differ in whose means a proposal must leave permitted: the
+speakers arguing, the speaker and its challenger, or everyone who could argue. Refutations under a smaller
+set hold under every larger one, and the model's uniqueness results belong to the largest
+(`refutation_monotone`, `smaller_passes_more`).
+
 ## 6. Force, and how long an aggressor's exemption lasts
 
 With degrees of force (none, restraint, threat, strike), the presupposition must say what an aggressor
@@ -218,8 +229,11 @@ Whether dialogues as modelled are argumentation is a matter of fit, which the mo
 show only that results don't depend on the details a critic targets. The readings it uses (enforceability,
 the exemption, openness, fresh start) are premises, and the model shows what follows from each, not which
 is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
-use can't be stated. The core assumes one holder at a time; a good two robots hold at once is checked
-separately (#59), and a body part two arguers share is only classified by reading (#60).
+use can't be stated, nor can a duty to act except through its enforcement. The core assumes one holder at
+a time; a good two robots hold at once passes only as joint use (#59), and for a body part two arguers
+share the criterion that decides copies picks the use reading, under which stopping it is refuted (#60).
+Possession is fixed by three principles of control (`title_unique`), and the first, that title to an
+unclaimed good begins with control, is homesteading stated as a premise, not derived.
 Extensions beyond the core (contracts, institutions, three parties) are checked exhaustively within stated
 bounds rather than proved at every length. Why anyone should argue at all is outside the model.
 
@@ -231,7 +245,8 @@ and for any number of goods. Persistence follows from openness. Possession of th
 need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
 after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
 exemption lasts, and names that reading as the one choice the test leaves. The step from all of this to
-what is justified is one premise, publicity, stated as such.
+what is justified is one premise, publicity, in its weakest form: a justified rule permits each
+proposer's means.
 
 ## References
 

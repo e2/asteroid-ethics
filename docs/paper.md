@@ -466,18 +466,24 @@ show that exclusive use is no condition of their arguing (ledger #60). A good tw
 - **Readings.** Enforceability, the exemption, prevention, duress, the letting-go readings, fresh start and
   openness are readings of the presupposition, stated as premises (premises.md); the model shows what
   follows from each, not which is the concept of arguing.
-- **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as formalised (§3.6–3.7, ledger #32–33). What they rest on
-  isn't: the self-application test, fresh start and openness. (The bridge, that a justified rule passes the
+- **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as
+  formalised (§3.6–3.7, ledger #32–33). What they rest on isn't: the self-application test, fresh start and
+  openness. The test is one of a family, indexed by whose means a proposal must leave permitted; its
+  refutations hold under every larger set and its uniqueness results belong to the largest
+  (`refutation_monotone`, `smaller_passes_more`). (The bridge, that a justified rule passes the
   test, is a separate premise: §9 and justification.md §9.) Openness fixes the proposer's horizon at
   "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
   shares with discourse ethics (Apel, Habermas).
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in (fixed by
-  three principles of control, each needed: `title_unique`); the
+  three principles of control, each needed: `title_unique`; the first is homesteading, stated as a premise);
+  the characterisation holds over labelled events (keep, take up, release, deliver, seize) for any number of
+  goods (`characteriseS_labelled`), and the engines' own title function agrees with it on every short
+  sequence (`rust_and_lean_agree_on_transfers`). The
   theorem is that the counted dialogues track it and the rivals track other functions or none. A norm
   gives each resource one verdict per history, so a right split by kind of use can't be stated (Ashbach's
-  bundles). The core assumes one holder at a time (F4); a good two robots hold at once is checked separately
-(#59), and an organ that is part of two arguers' bodies (Wollen's twins) only classified, by reading
-(#60).
+  bundles). The core assumes one holder at a time (F4); a good two robots hold at once is checked
+  separately (#59), and for an organ that is part of two arguers' bodies (Wollen's twins) the criterion
+  that decides copies picks the use reading, under which stopping it is refuted (#60).
 - **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
   robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets,
   forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
@@ -504,7 +510,9 @@ show that exclusive use is no condition of their arguing (ledger #60). A good tw
   justified rule permits its own advocacy by everyone it applies to, given that proposing uses the
   proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`). Publicity in turn is two readings, each needed:
   argumentative justification (some proposal of a justified rule is permitted) and universality (it
-  permits every proposal if it permits one) (`publicity_iff`). The model claims no
+  permits every proposal if it permits one) (`publicity_iff`). The refutations need less than either: only
+  that a justified rule permits each proposer's means (`means_refutes`), which permitting every proposal
+  gives but does not follow from (`means_not_advocacy`). The model claims no
   undeniability, so his case from private judgment doesn't reach it, and it uses no purpose of arguing.
   His reductio, that a permission to stop arguing would make nonaggression temporary, is answered by a
   result: protection outlasts the dialogue (§3.6–3.7, ledger #32–33) (literature.md, AV1–AV13).
