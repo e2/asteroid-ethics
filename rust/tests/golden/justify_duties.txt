@@ -1,0 +1,18 @@
+# justify duties
+directed duties: a bearer's body over 4 slots; in each it may argue or perform a duty, not both
+a rule is consistent if it never permits both in one slot, honours a duty if it permits performing it,
+and passes if it permits every slot the bearer argues in
+
+fixed duty (performed in every slot of its set): 225 cases (arguing slots × duty slots), 256 rules each
+  some consistent, honouring rule passes in 50, none in 175
+  "it passes exactly when the duty can be done outside the arguing slots" holds in 225 of 225
+  e.g. passes: arguing in 0, duty in 1; refuted: arguing in 0, duty in 0
+flexible duty (performed in any one slot of its set): 225 cases (arguing slots × duty slots), 256 rules each
+  some consistent, honouring rule passes in 160, none in 65
+  "it passes exactly when the duty can be done outside the arguing slots" holds in 225 of 225
+  e.g. passes: arguing in 0, duty in 1; refuted: arguing in 0, duty in 0
+
+a duty, unenforced, is refuted exactly when performing it crowds out arguing (Lean `crowding_out_refuted`):
+a fixed duty when one of its slots is an arguing slot, a flexible one only when all of them are. Otherwise
+the rule that permits arguing where the bearer argues and the duty elsewhere passes (`compatible_duty_passes`):
+the duty is neither refuted nor required by the test

@@ -126,7 +126,7 @@ restated test settles:
 | a duty to act, a claim | open: expressible here, but invisible to the test (`duties_invisible` is not a refutation) | nothing, as such: outcomes with the same verdicts pass alike | `duties_invisible` |
 | a duty's enforcement on a proposer's means | refuted | refuted, for any rule that never permits two uses excluding each other | `enforcement_fails` |
 | a verdict per resource (the core) | as in the core (#1–#4) | the special case where verdicts don't depend on kind | `passesO_coarse` |
-| a directed duty, unenforced: a bearer owes a claimant an act at a time | refuted if performing it excludes a use arguing makes; else open | an honouring, consistent rule fails exactly then; otherwise the rule permitting both passes | `crowding_out_refuted`, `compatible_duty_passes`, `duty_by_slot` |
+| a directed duty, unenforced: a bearer owes a claimant an act at a time | refuted if performing it excludes a use arguing makes; else open | an honouring, consistent rule fails exactly then; otherwise the rule permitting both passes | `crowding_out_refuted`, `compatible_duty_passes`, `duty_by_slot`; `ae justify duties` (every arguing set, duty and rule over four slots; a flexible duty is refuted only when every slot it could use is an arguing slot) |
 | to whom a duty is owed, and its waiver | open: a convention | honouring reads who owes what when, never to whom; a waiver removes the duty | `claimant_irrelevant`, `claim_correlative`, `waiver_removes` |
 
 So the richer language adds one verdict the core lacks: a duty, read with deontic logic's "ought implies

@@ -1853,6 +1853,7 @@ pub fn run(args: &[String]) -> String {
         Some("openness") => crate::openness::report(o.rounds),
         Some("cotenancy") => crate::cotenancy::report(o.rounds),
         Some("reach") => crate::reach::report(),
+        Some("duties") => crate::duties::report(),
         Some("exec-table") => exec_table(),
         Some("labelled-table") => labelled_table(),
         Some("witnesses") => STANDARDS.iter().map(|&s| {
@@ -1860,12 +1861,12 @@ pub fn run(args: &[String]) -> String {
             let w = |o: &Opts| reflect(o).err().unwrap_or_else(|| "passes".into());
             format!("{}\n  coupled: {}\n  split:   {}\n", s.name(), w(&o), w(&Opts { split: true, ..o }))
         }).collect(),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|reach|exec-table|witnesses|premises] [options], not {x}"),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|parts|characterise|openness|reach|duties|exec-table|witnesses|premises] [options], not {x}"),
     }
 }
 
 /// Golden files `justify_NAME.txt`: (name, arguments of `ae justify`).
-pub const JOBS: [(&str, &str); 41] = [
+pub const JOBS: [(&str, &str); 42] = [
     ("default", ""),
     ("rounds4", "--rounds 4"),
     ("defence", "--defence"),
@@ -1907,6 +1908,7 @@ pub const JOBS: [(&str, &str); 41] = [
     ("openness", "--rounds 4 openness"),
     ("cotenancy", "--rounds 4 cotenancy"),
     ("reach", "reach"),
+    ("duties", "duties"),
 ];
 
 pub fn golden(args: &str) -> String {
