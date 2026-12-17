@@ -2911,6 +2911,73 @@ theorem settled_spares_innocent (l : List (Nat × Bool)) (h : ∀ p ∈ l, p.1 =
     | cons p l => simp [nowS, defence, h p (List.mem_cons_self ..)]
   simp [untilS, hu, hn]
 
+/-! ### The restraint cap is not selected (open question 012)
+
+Uncapped, the exemption until settlement permits the worst unsettled act's degree, not only restraint.
+Each reading, taken as its own answer, passes under itself and is enforceable, and they differ: a strike
+left unsettled may be answered by a strike later under the uncapped reading and only by restraint under the
+capped one. So the test, with enforceability, doesn't decide the cap; it stays part of the reading R7‴. -/
+
+/-- The exemption until settlement, uncapped: the act's degree now, and the worst unsettled degree after. -/
+def untilU : List (Nat × Bool) → Nat := fun l => max (nowS l) (unsettled l)
+
+def PassesSettledU (g : List (Nat × Bool) → Nat) : Prop := ∀ l, g l ≤ untilU l
+
+theorem cap_not_selected :
+    (PassesSettled untilS ∧ EnforcesS untilS) ∧ (PassesSettledU untilU ∧ EnforcesS untilU) ∧ untilS ≠ untilU := by
+  refine ⟨incap_settled, ⟨fun _ => Nat.le_refl _, fun _ => Nat.le_max_left _ _⟩, ?_⟩
+  intro h; have := congrFun h [(0, false), (2, false)]; simp [untilS, untilU, nowS, unsettled, defence] at this
+
+/-- Late force up to the unsettled degree, refuted under the cap (`late_fails_settled`), passes uncapped. -/
+theorem late_passes_uncapped : PassesSettledU unsettled := fun _ => Nat.le_max_right _ _
+
+/-! ### Resolving a disagreement over every resolution (open question 011; premises.md #53)
+
+Two readings that pass the test disagree on the answer to an aggression every reading counts as one (a
+common aggressor): the wider reading (W) permits an answer the stricter (S) counts as an aggression. A
+question either leaves a wrong standing under W when the answer is withheld (the answer is owed to the
+victim: each reading refutes the other's norm) or not (S's norm passes under W too). A common resolution
+decides, question by question, whether the answer is given. The test over resolutions: no robot that every
+reading counts as innocent bears a wrong under any reading. The answer falls on the common aggressor,
+whom no reading counts as innocent; withholding it, on a question where it is owed, leaves a wrong against
+the victim standing under W. -/
+
+namespace Resolve
+
+structure Question where
+  /-- under W, withholding the answer leaves a wrong against the victim standing -/
+  standing : Bool
+
+/-- A common resolution: whether the answer is given, question by question. -/
+abbrev Resolution := Question → Bool
+
+/-- Whether the resolution leaves an innocent (under every reading) wronged under some reading. Giving
+the answer wrongs only the aggressor; withholding it wrongs the victim exactly where it is owed. -/
+def wrongsInnocent (res : Resolution) (q : Question) : Bool := !res q && q.standing
+
+def Passes (res : Resolution) : Prop := ∀ q, wrongsInnocent res q = false
+
+/-- **Over every resolution**: a resolution passes exactly when it gives the answer wherever the answer is
+owed. Elsewhere both choices pass: the test selects R15's verdict where R15 decides anything, and leaves the
+rest, R15's bound included, to the reading. -/
+theorem passes_iff (res : Resolution) : Passes res ↔ ∀ q, q.standing = true → res q = true := by
+  constructor
+  · intro h q hs; have := h q; cases hr : res q <;> simp_all [wrongsInnocent]
+  · intro h q; cases hs : q.standing
+    · simp [wrongsInnocent, hs]
+    · simp [wrongsInnocent, h q hs]
+
+/-- Common ground (withhold wherever the readings disagree) fails; the aggressor's risk (give the answer)
+passes. -/
+theorem common_fails : ¬ Passes (fun _ => false) := fun h => by simpa [wrongsInnocent] using h ⟨true⟩
+
+theorem risk_passes : Passes (fun _ => true) := fun _ => rfl
+
+/-- Where the answer isn't owed, withholding it passes too: R15 is not forced there. -/
+theorem withhold_unowed : Passes (fun q => q.standing) := fun q => by cases h : q.standing <;> simp [wrongsInnocent, h]
+
+end Resolve
+
 /-! ### A failed accusation (premises.md #48; Hoppe 2016, literature HO8)
 
 An accusation is the accuser's act. A bare one is speech, degree 0: it uses none of the accused's means.

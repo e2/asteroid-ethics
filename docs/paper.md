@@ -225,7 +225,8 @@ aggressor's other goods while it withholds what it took is consistent if the exe
 
 Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
 (R7‴), and after the act covers restraint only. That cap is part of the reading, not a result: the test
-doesn't select it, and uncapped, late force up to the unsettled degree passes as well (docs/open.md, 012).
+doesn't select it, and uncapped, late force up to the unsettled degree passes as well (`cap_not_selected`;
+docs/open.md, 012).
 It lies between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until it settles,
 and nothing more: incapacitation passes, a later strike is refuted, and so is late force for good once it
 settles. Defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A
@@ -238,7 +239,9 @@ common ground leaves the claim standing, and every resolution leaves a wrong und
 than restraint until settlement or liability up to the damage. Its grounds are that every reading agrees
 it aggressed and that it alone could have avoided the dispute. They show that the presumption protecting
 the possibly innocent has nothing to protect, not that the aggressor is liable to the disputed answer, so
-R15 stays a premise (premises.md #53; its cost in `ae variation mixed`). Where the act itself is disputed
+R15 stays a premise (premises.md #53; its cost in `ae variation mixed`). A weaker test over resolutions, that
+no robot innocent under every reading bears a wrong under any, forces R15's verdict exactly where an answer is
+owed, over every resolution, and leaves the rest open (`passes_iff`). Where the act itself is disputed
 there is no common aggressor, and contracts settle it for those who sign them (`covenant_never_grows`).
 
 Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
