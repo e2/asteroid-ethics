@@ -289,13 +289,17 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
   the last unit or a surplus. The one reading that would give it one, that withholding the means to argue
   prevents an argument as force does, fails the self-application test: a robot proposing while it holds
-  sustenance can't be guaranteed it against a needy robot's claim begun at the same moment. This holds at
+  sustenance, and standing on all it holds, can't be guaranteed it against a needy robot's claim begun at the
+  same moment. This holds at
   any length, for any number of robots and units, and whatever rule settles which simultaneous dialogues
   count: if the needy robot's claim counts where the proposer holds every unit, the test fails. The only
   escape is a rule under which need yields to possession, and then the reading adds nothing
   (`omission_dilemma`, `guaranteed_excludes`). That a robot which never held a unit is never entitled to it
-  is proved at every length too (`never_held`). Because any unit a robot holds could be the one it needs,
-  every unit is protected, the surplus with the last. Need caused by another robot's lawful act gives no
+  is proved at every length too (`never_held`). The needy robot's claim and the holder's
+  dialogues conflict exactly when the latter stand, together, on every unit (`omission_iff_room`): always for the last unit, and for a surplus
+  if they presuppose the particular units held (R11, R10, or each dialogue the unit it argues from). On
+  Gewirth's side, rights rest on need, and where units are substitutes need asks only for some unit. Read so,
+  a duty to give from a surplus is not refuted at that point. Need caused by another robot's lawful act gives no
   claim: a duty on the robot whose first appropriation left the needy none (the Lockean proviso's case), or
   on the robot that took up what the needy let go, read as prevention, fails the test in the same way.
 - **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership

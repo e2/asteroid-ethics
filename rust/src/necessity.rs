@@ -344,6 +344,8 @@ pub fn report() -> String {
     out += "one unit it needs: any unit it holds could be the one it needs, so each is protected, the surplus too. Need\n";
     out += "gives no title, and a robot that never held a unit has no claim to one. Nor does a robot whose need its own\n";
     out += "release left, once the other took the unit up (own release, refuted at [A _ B] under the readings that pass).\n";
+    out += "Both readings name the units a dialogue stands on. One that presupposes only that some unit stays its robot's\n";
+    out += "isn't tested here; with a surplus it leaves room for the needy robot's claim (Lean omission_iff_room).\n";
     out += "Read as prevention, a duty only on the robot that took up what the needy let go fails the test too, with a\n";
     out += "surplus as well: the taker, proposing on what it took up, is left nothing. The same holds for the proviso's\n";
     out += "case, a duty only on the robot whose first appropriation left the needy none: the appropriator, proposing on\n";

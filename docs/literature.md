@@ -75,7 +75,7 @@ Read in full.
 | MC7 | Universalisability could equally prove equal shares for all (fn. 3) | 59 | C | **answered**: equal-share norms are among the candidates (D3), and `all`, `shared` and "necessity shares" are refuted (#2, #26) |
 | MC8 | A theist may hold that God owns everyone without contradiction | 60–61 | C | **answered**: an owner outside every dialogue gets nothing. `authority` fails its own test (#2), and an owner's command over a robot's body is refuted (#13). Van Dun's reply: one would have to argue with God, not about God |
 | MC9 | Needing standing room doesn't make one its owner; the Georgist; Hoppe commits the same fallacy for the body | 61 | A | **answered**: the asymmetry is letting go. Room held is possessed until let go (#3); room needed but not held gives no title (#26); a body is never let go (R5) |
-| MC10 | Dependence stacks the deck (a worker reliant on his wage) (fn. 8) | 61 | A | **answered**: reading withholding the means to argue as prevention fails the self-application test, for the last unit and for a surplus (#26) |
+| MC10 | Dependence stacks the deck (a worker reliant on his wage) (fn. 8) | 61 | A | **answered**: reading withholding the means to argue as prevention fails the self-application test, for the last unit, and for a surplus where a dialogue presupposes the particular units held (#26) |
 | MC11 | Rothbardians themselves let criminals be enslaved; may a convict appeal? | 62 | B | **conceded** against Rothbard: excess force (beyond the act's degree) is refuted, enslavement included. An aggressor can't object to force up to its act's degree and no more (#5, #24) |
 | MC12 | Slaves argue, so self-ownership isn't a precondition of arguing (after Friedman 1988) | 62–63 | A/D | **answered**: norms are entitlements and histories record control (D2). The dialogue a slave could have begun counts, and its body is its own though another controls it (#1) |
 | MC13 | If the argument doesn't prove criminals own themselves, it proves it for no one | 64 | B | **answered**: aggression is defined in the model, and the exemption (R7) says exactly what an aggressor can't object to (#5) |
@@ -389,8 +389,40 @@ ethical argument made exact, with the premises it needs found by proof and model
 | FB2 | "Ought implies ought-to-can": if I ought to do X, others ought not to prevent it (Gewirth 1978, pp. 91–95, as quoted) | A | **the prevention reading** (R1's counterfactual clause). Postulated there; here a reading inside the one standard the test selects (#2) |
 | FB3 | A claim right is an obligation on everyone not to interfere, addressed to no one in particular | A | **the model's verdict form**: no robot but x may use x's body; and anyone may stop the aggression (#36) |
 | FB4 | The generalisation from "I" to every agent is "purely logical" (∀-introduction over standpoints) | B | **made exact on both sides**: `PGC_weak` gives each agent its right from its own standpoint. `PGC_strong` (added April 2019) gives every agent the right from every standpoint, because the a priori premises are quantified over every individual, not just the speaker. So in both proofs regard for others comes from a universally quantified premise: there the explications, here R1, under which every robot's dialogue counts (Lean `regard_for_others`). Chitty's objection becomes the question whether those premises may be quantified that way. Impartiality is renaming (#23) |
-| FB5 | The argument yields claim rights to freedom and well-being, as non-interference | A | **agrees on the core**; Gewirth's positive duties of assistance go beyond the formalised core, and the model refutes them (§8, `omission_dilemma`) |
+| FB5 | The argument yields claim rights to freedom and well-being, as non-interference | A | **agrees on the core**; Gewirth's positive duties of assistance go beyond the formalised core, and the model refutes them for the last unit, and for a surplus where a dialogue presupposes the particular units held (§8, `omission_dilemma`, `omission_iff_room`) |
 | FB6 | Ought implies can (Kant's law) is a theorem of the deontic logic's semantics | (method) | Supports reading the bridge as part of the logic of justification (§9; Russell §5.5; Lean `unless_met`) |
+
+## Beyleveld, *The Dialectical Necessity of Morality: An Analysis and Defense of Alan Gewirth's Argument to the Principle of Generic Consistency* (1991)
+
+Chicago: University of Chicago Press. Read: the front matter with its list of 66 objections; chs. 1–3 (pp.
+1–61); objections 4, 13, 23 (the general analysis), 30, 34, 39 and 47.4–47.5; ch. 10 (positive rights,
+pp. 333–359); the key issues and conclusion (pp. 388–396). The other objections are not read. It states
+Gewirth's argument step by step and answers its critics; it doesn't discuss argumentation ethics (a search of
+the scanned text finds neither Hoppe nor Apel, and Habermas only in notes). "PPA" is a prospective purposive
+agent, "PGC" the Principle of Generic Consistency. "Obj." numbers are the book's; `#n` is the model's result.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| BE1 | The method shows that an agent contradicts that it is one if it rejects the PGC, not that the PGC is true: the "ought" is derived "dialectically, though not assertorically" (obj. 23) | 15–16, 122–126 | (method) | **the same shape** as R3: a norm is refuted against what its proposer presupposes, not as false or self-contradictory in itself. What may be said outright is the bridge's question (justification.md §9) |
+| BE2 | The argument can be invalid only at one of five inferences: to a self-referring "ought", the sufficiency of agency, the internal use of universalizability, ought implies can, and the correlation of strict "oughts" with claim rights | 60–61 | (method) | **compared** one by one in justification.md §8 |
+| BE3 | Ought implies can: if I ought to do z, then on the same criterion others ought not to prevent me. Against Davies (obj. 34), interference is considered "as a prospect for my agency, not as something I am suffering" | 192–196 | (reply) | **the prevention reading**: R1 counts the dialogue force would prevent. Davies's egoist, who stops thinking it ought once it is prevented, is the standard that counts actual dialogues only, and that fails its own test (`actual_fails_every`) |
+| BE4 | An agent that holds it has no right, is undecided, or doesn't use the concept, may be indifferent to interference; but it must be opposed; so it must claim the right (obj. 13) | 94–101 | B | **reading**: silence counts as permission here. It is the step R2 names, from "not forbidden" to "guaranteed". An agent may hold no view on rights and still be opposed on another ground; Beyleveld answers that such a view then leaves opposition optional. The model takes the stronger demand as part of its test, a premise |
+| BE5 | "Neither permissible nor impermissible" is no way out (Williams, obj. 30): within my own standpoint I ought to secure my freedom, so I can't hold that others do no wrong in interfering | 166–171 | (reply) | **the same verdict**, from the test: a norm that leaves each free to use a body fails a counted dialogue on it. The mere liberty Williams describes is what exclusivity (R2) excludes |
+| BE6 | Sufficiency of agency: if I must claim the right because I am an agent, I must hold that being an agent suffices for it. It can be denied only by denying [(p & q) → r] → [p → (q → r)] | 394–395 | B | **made exact elsewhere**: the schema is valid, and gives the conditional about *me*. That it holds of any agent needs the premises to hold of every individual, which is what separates `PGC_strong` from `PGC_weak` (FB4) |
+| BE7 | Others' rights follow by universalizing *inside* my standpoint ("being a PPA suffices"), not by my noting that each agent claims its own from *its* standpoint; Hare and Harman (obj. 47.4–47.5) attack only the second | 59, 268–276 | (reply) | **parallel**: the model too uses one verdict for all, not one per standpoint. Its regard for others comes from counting every robot's dialogue (`regard_for_others`), not from this inference |
+| BE8 | "Perhaps the single most important issue": whether a criterion validates its prescriptions impersonally, or only for those who accept it | 393–395 | E | **a premise here**: the bridge's publicity, that a justification holds for anyone (justification.md §9). Beyleveld argues for it by a regress (if validity needed acceptance, no criterion could be assessed before it was accepted); the model names it and doesn't derive it |
+| BE9 | The rights are prima facie: both parties to a conflict can't have absolute ones, and conflicts go to what is more needed for agency | 20–21, 54, 340–344 | A | **reading**: the model's verdicts are exclusive, and none is weighed. Its test asks for a guarantee, which a right that yields to greater need is not |
+| BE10 | The right is against interference *against my will*, so it can be waived; an agent who would sell itself into slavery still has to value its freedom, to bring that state about and keep it | 77–78, 200 | A | **agrees in part**: consent at the time permits, in both. The model adds that the body can't be let go, so the sale binds no one (#8) |
+| BE11 | Positive rights are derived beside the negative ones, not from them: from "I ought to *have* my freedom and well-being" follow both that others not interfere and that they help when I can't secure it unaided, at no comparable cost to them. The duty to rescue applies this; it isn't the ground | 333–336, 347–349, 357–359 | A | **reading**, and a correction to this project: #26 was stated against the omission reading, a causal route Gewirth disowns. What the Lean result uses is only that the needy robot's claim counts, so it covers this route too. But it refutes the duty only where the holder's counted dialogues stand, together, on *every* unit (`omission_iff_room`): always for the last unit, and for a surplus if they presuppose each particular unit (R11, R10, or each dialogue its own named unit). If any unit will do, the duty has room |
+| BE12 | A right is grounded in the *need* for freedom and well-being, not in having them; else negative rights would be redundant too (against Pilon, obj. 64) | 341–342 | A | **the difference, exactly**: here a dialogue stands on what its robot holds (F3, and R11 for what it doesn't need). Need alone presupposes *some* unit where units are substitutes (#4), and that leaves a surplus open to the duty (BE11) |
+| BE13 | An omission violates a right only where a correlative duty exists: the victim can't help itself, and the other is able at no comparable cost. So there is no circle in calling it a cause (against Mack, Pilon and Narveson, obj. 66) | 344–358 | (reply) | **agreed on the order**: whether withholding wrongs depends on who is entitled, so the causal question doesn't decide it. The model decides entitlement by the test (BE11) |
+
+What it adds: the text behind §8's step list, which it confirms, and the argument's own account of where it
+could fail. Two of those places are premises here as well: that a justification holds for anyone (BE8), and
+that a claim left unstated is a claim given up (BE4). It also corrects the project's account of positive
+rights. Gewirth's case for them doesn't rest on calling an omission a cause, and the model's case against them
+for a surplus rests on a dialogue presupposing the particular units its robot holds, which a Gewirthian can
+reject (BE11, BE12).
 
 ## Hoppe, "On the Ethics of Argumentation" (2016)
 
@@ -780,11 +812,10 @@ justification.md §9 and Lean `AE.Form`, which checks a two-field analogue (fact
   Frederick (2013, read: FR1–FR6); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
-On dialectical necessity: Gewirth, *Reason and Morality* (1978), the Principle of Generic Consistency;
-Beyleveld, *The Dialectical Necessity of Morality* (1991), its defence against objections; Beyleveld and
-Pattinson on precautionary reasoning about agency. Compared from the standard statement of the argument
-in justification.md §8; Beyleveld's step summary is now checked via Fuenmayor and Benzmüller's
-formalisation (FB1–FB6), but the books are still to be read. The three stages (the agent must accept the
+On dialectical necessity: Gewirth, *Reason and Morality* (1978), known here through Beyleveld (1991, read in
+part: BE1–BE13) and Fuenmayor and Benzmüller (FB1–FB6); the rest of Beyleveld's 66 objections, first 35
+(a prudential "ought" on others), 42–45 (superior agents), 50 (Scheuermann) and 54 (equal powerlessness);
+Beyleveld and Pattinson on precautionary reasoning about agency. The three stages (the agent must accept the
 generic conditions, then claim generic rights, then grant them to all) and Chitty's objection that the
 middle step is only prudential are confirmed from abstracts of Beyleveld (*Human Rights Review*, 2012) and
 Beyleveld and Bos. The texts are open access, but their hosts refused automated download here.

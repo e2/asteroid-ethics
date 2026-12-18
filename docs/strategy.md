@@ -169,10 +169,10 @@ Done:
    and Locke's arguments as rules, and an arbiter in the engine itself.
 7. **Gewirth** (justification.md §8): compared with Fuenmayor and Benzmüller's Isabelle/HOL proof
    (literature FB1–FB6): their added premises are the model's bridge, prevention reading and persistence.
-   Still to do: read Gewirth (1978) and Beyleveld (1991; open-access 2012 paper blocked to automated
-   download), check §8 against them,
+   Beyleveld (1991) is read in part and §8 checked against it (BE1–BE13). Still to do: read Gewirth (1978),
    and encode the PGC's duty of assistance "at no comparable cost" as a rule in `ae justify necessity`
-   (the surplus case predicts it fails), and precaution about agency as a custody graded by probability.
+   (it fails for a surplus where dialogues presuppose the particular units held; where any unit will do,
+   `omission_iff_room` leaves it room), and precaution about agency as a custody graded by probability.
 8. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
    is required under the instrument reading (R14), and negligence is a convention (C12). In the engine with
    imposition and spreading (kernel.md §9.3): nothing fails under either reading, because the kernel counts

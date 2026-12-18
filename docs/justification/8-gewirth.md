@@ -8,9 +8,8 @@ necessary goods. So it must claim rights to them. The sufficient reason for its 
 prospective purposive agent, so it must grant the same rights to every such agent: the Principle of Generic
 Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
 *dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
-assertion about the world. (The steps below follow Beyleveld's summary, ch. 2 of the 1991 book, as
-Fuenmayor and Benzmüller (2018) quote it; Gewirth's and Beyleveld's books themselves are still in the
-reading queue.)
+assertion about the world. (The steps below are checked against Beyleveld's chs. 2 and 3, literature
+BE1–BE13; Gewirth's own book is still in the reading queue.)
 
 **A machine-checked Gewirth.** Fuenmayor and Benzmüller (2018) formalise the argument in Isabelle/HOL. They
 use a dyadic deontic logic (Carmo and Jones), with Kaplan's contexts standing for an agent's standpoint, so
@@ -23,7 +22,22 @@ Beyleveld's steps:
 5. So I have a claim right to them.
 13. So every agent has.
 
-It goes through only with premises they had to add, and each has a counterpart in the model:
+Between 5 and 13 stand two steps the list leaves out: that being an agent *suffices* for my claim, and that
+what suffices for me suffices for anyone, reasoned inside my own standpoint (BE6, BE7). Beyleveld holds that
+the argument can fail only at one of five inferences (1991, pp. 60–61), and each has a place here:
+
+| Beyleveld's inference | In the model |
+|---|---|
+| from the need to an "ought" for myself | the bridge (§9) |
+| being an agent suffices for the claim | every robot that argues has a counted dialogue (R1) |
+| what suffices for me suffices for anyone | renaming (#23), and one verdict for all |
+| ought implies can: others ought not to prevent it | the prevention reading (R1) |
+| a strict "ought" on others is my claim right | the form of the verdict: no robot but x |
+
+What he calls perhaps the most important issue, whether a criterion's prescriptions hold for anyone or only for
+those who accept it (pp. 393–395), is the bridge's publicity. He argues for it; here it is a premise.
+
+The formal proof goes through only with premises they had to add, and each has a counterpart in the model:
 - *Necessary goods ground an instrumental "ought"* (their `explicationGoodness3`, which they call the
   weakest premise they could find). This is the prudential-to-deontic step, so it is the model's bridge
   (§9), and it is where both arguments meet the is–ought objection.
@@ -72,17 +86,30 @@ presupposes. That shared step is where both arguments meet the is–ought object
 rule passes the test (§9 below; paper.md §9), which stays a premise.
 
 **Where they part: positive rights.** The formalised core gives only a negative claim right: others must
-not interfere with one's freedom and well-being. So far the two arguments agree. For Gewirth, well-being includes basic goods, and the PGC requires
-assisting others to them when one can at no comparable cost. In the model that is the omission reading of
-prevention: withholding what another needs to argue prevents its argument. It fails the self-application
-test, whatever settles which simultaneous dialogues count. Where the needy robot's claim counts at a point
-where the proposer holds every unit, the proposer isn't guaranteed what it stands on, for the last unit
-and for a surplus alike. The only escape is a rule under which need yields to possession, and then the duty
-adds nothing (#26, Lean `omission_dilemma`, `guaranteed_excludes`). "At no comparable cost" doesn't help:
-the surplus case is the cost-free case, and it fails too. So the model takes Hoppe's side against Gewirth on
-positive rights, and the reason is exact. Gewirth's test checks a claim against the claimant's own
-standpoint, one agent at a time. The model's test also counts the dialogues of others begun at the same
-moment, and these conflict over the same unit.
+not interfere with one's freedom and well-being. There the two arguments agree. Gewirth and Beyleveld hold
+that the same argument gives positive rights too, beside the negative ones and not derived from them: I ought
+to *have* my freedom and well-being, so others ought to help when I can't secure them unaided and they can help
+at no comparable cost (Beyleveld 1991, pp. 334–336, 348). Calling the omission a cause of harm applies the
+principle; it isn't the ground.
+
+In the model either route comes to the same thing: a needy robot's dialogue counts and presupposes that it
+may use some unit. Whether that can be met depends on what the holder's counted dialogues stand on (#26, Lean
+`omission_iff_room`): the two conflict exactly when the holder's stand, together, on every unit.
+- *The last unit.* They always conflict (`last_unit_no_room`), so the holder isn't guaranteed what it stands
+  on and the test fails, whatever settles which simultaneous dialogues count (`omission_dilemma`). The only
+  escape is a rule under which need yields to possession, and then the duty adds nothing
+  (`guaranteed_excludes`). Here Gewirth needn't disagree: giving up the last unit is a comparable cost.
+- *A surplus.* They conflict only if the holder's dialogues presuppose each particular unit it holds: by
+  uniformity (R11) or duress (R10), or because the holder could argue from any one of them and each such
+  dialogue counts with its own unit named (the reading "what it needs" of `ae justify necessity`). Then "at
+  no comparable cost" doesn't help, and the duty is refuted. But need alone doesn't name a unit where units
+  are substitutes (#4). If a dialogue presupposes only that *some* unit stays its robot's, there is room, and
+  at such a point the two dialogues don't refute the duty.
+
+So the model takes Hoppe's side on positive rights, but for a surplus it does so on a premise a Gewirthian
+can reject. Beyleveld grounds a right in the need for the means of agency, not in having them (pp. 341–342); the
+model protects the units held, needed or not. The other difference is what a right has to be. Gewirth's are prima
+facie, and yield to what is more needed for agency (p. 54); the model's test asks for a guarantee.
 
 **Precaution about agency.** Beyleveld and Pattinson argue that a being that may be an agent should be
 treated with a protection proportional to the chance that it is one. The model's drones are the case: a
@@ -98,4 +125,5 @@ steps:
 - whether the generic features are what every agent must value: here, whether every proposer relies on
   its body and the means it argues from, F1 and F3, facts of the model;
 - whether a conflict of claims can be settled from one agent's standpoint: here the model's answer is that
-  it can't, and why positive duties fail.
+  it can't: the dialogues of others begun at the same moment count as well. Beyleveld's is that such rights
+  are prima facie.

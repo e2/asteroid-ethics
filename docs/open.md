@@ -31,8 +31,12 @@ a document calling a question resolved agrees with it):
 
 Also open, from the strategy (strategy.md):
 - whether proportion over time is forced by anything beyond the test (#39: it isn't by the test);
-- Gewirth (1978) and Beyleveld (1991), to check justification.md §8 against the texts (the step summary is
-  checked via Fuenmayor and Benzmüller 2018, including their 2019 strong variant); Beyleveld (2012) is open
-  access but its host refuses automated download;
+- Gewirth (1978), to check justification.md §8 against his own text (Beyleveld 1991 is read in part,
+  literature BE1–BE13, and the steps are checked against it); Beyleveld (2012) is open access but its host
+  refuses automated download;
+- whether a duty to give from a surplus survives the self-application test over whole histories when a dialogue
+  stands only on *some* unit its robot holds. `omission_iff_room` shows the two dialogues are compatible at one
+  point; `ae justify necessity` names a unit in each dialogue and guarantees the proposer every unit it
+  holds, even under "what it needs", so it doesn't test this reading;
 - the bridge is decided (justification.md §9): it stays a premise, the one place left for a metaethical
   critic; the analogy with ought-implies-can is the case for accepting it, not a reason to call it logic.

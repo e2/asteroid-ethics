@@ -128,6 +128,8 @@ moment. With force only, possession is the only verdict, whether a dialogue stan
 one unit it needs: any unit it holds could be the one it needs, so each is protected, the surplus too. Need
 gives no title, and a robot that never held a unit has no claim to one. Nor does a robot whose need its own
 release left, once the other took the unit up (own release, refuted at [A _ B] under the readings that pass).
+Both readings name the units a dialogue stands on. One that presupposes only that some unit stays its robot's
+isn't tested here; with a surplus it leaves room for the needy robot's claim (Lean omission_iff_room).
 Read as prevention, a duty only on the robot that took up what the needy let go fails the test too, with a
 surplus as well: the taker, proposing on what it took up, is left nothing. The same holds for the proviso's
 case, a duty only on the robot whose first appropriation left the needy none: the appropriator, proposing on

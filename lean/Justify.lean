@@ -1248,6 +1248,37 @@ theorem guaranteed_excludes (x y : R) (hxy : x ≠ y) (C : List (Assignment K R 
   rw [(g k).2 a ha] at e
   exact hxy (Verdict.to.inj e)
 
+/-- **Where the dilemma bites.** A needy robot's claim to some unit and a dialogue of `x` standing on the units
+in `S` conflict exactly when `S` is every unit. Several dialogues of `x` stand on the union of their units, so a
+surplus is safe from the needy only if they presuppose each particular unit (R11, R10, or each dialogue its own
+named unit), not only that some unit stays `x`'s. -/
+theorem omission_iff_room (x y : R) (hxy : x ≠ y) (S : K → Prop) :
+    (∃ a, Survives [holds x S, needs y] a) ↔ ∃ k, ¬ S k := by
+  classical
+  constructor
+  · rintro ⟨a, ha⟩
+    obtain ⟨k, hk⟩ := ha (needs y) (by simp)
+    refine ⟨k, fun hS => ?_⟩
+    have hx := ha (holds x S) (by simp) k hS
+    rcases hk with e | e <;> rw [hx] at e
+    · exact hxy (Verdict.to.inj e)
+    · cases e
+  · rintro ⟨k, hk⟩
+    refine ⟨fun j => if S j then .to x else .to y, fun P hP => ?_⟩
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hP
+    rcases hP with rfl | rfl
+    · intro j hj
+      simp [hj]
+    · exact ⟨k, Or.inl (by simp [hk])⟩
+
+/-- With one unit there is no room: a dialogue standing on it conflicts with the needy robot's claim, with no
+premise about a surplus. -/
+theorem last_unit_no_room (x y : R) (hxy : x ≠ y) (S : K → Prop) (one : ∀ j k : K, j = k) (k : K) (hk : S k) :
+    ¬ ∃ a, Survives [holds x S, needs y] a := by
+  rw [omission_iff_room x y hxy S]
+  rintro ⟨j, hj⟩
+  exact hj (one k j ▸ hk)
+
 end Necessity
 
 /-! ## Copies (F5; `ae justify --copyable`, result 7)
