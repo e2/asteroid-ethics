@@ -69,6 +69,17 @@ justify at all) are outside it.
 presupposes. Every result is a fact of that kind about a rule. That a valid norm is justified is one
 further premise, the bridge (§9).
 
+**Why argument, and not action.** Gewirth argues from action, which no agent can avoid, so he seems to need
+less. He has to show that whoever acts must claim a right, and his critics describe agents that don't: an
+egoist that keeps its principle to itself (Kalin, in Regis 1984, pp. 131–141), and an amoralist that only
+threatens (Nielsen, pp. 68–70). An argument about norms doesn't meet them, because to propose a norm is to
+address it to others, and a proposer has left both positions. Gewirth grants the point about debate himself:
+without the claim that reasons support it, arguing about a right would be only "attempts at propagandistic
+manipulation" (1979, p. 1147). The cost is scope. The test refutes what is proposed, and an agent that proposes
+nothing is judged by the norms that pass, not refuted. Starting from argument also doesn't derive the bridge,
+that a justification holds for anyone (§9). Formally little turns on the choice: a dialogue here is a use of
+means for a purpose, and the results that only count dialogues hold of purposive acts as well (justification.md §8).
+
 **Fresh start.** One condition does structural work and deserves a name early. Once every dialogue counted
 before some round has lapsed, counting starts again from that round as if the history began there: lapsed
 claims leave no trace. It is a time-invariance of when counting begins, and it mentions no robot and no
@@ -590,6 +601,9 @@ Each entry's details, how it was read and whether they were checked against a pr
 
 - Fuenmayor, D., and Benzmüller, C. (2018). "Formalisation and Evaluation of Alan Gewirth's Proof for the
   Principle of Generic Consistency in Isabelle/HOL." *Archive of Formal Proofs*, `GewirthPGCProof`. (read)
+- Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70. (read)
+- Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.*
+  University of Chicago Press. (read)
 - Graf, K. (2011). "Action-Based Jurisprudence: Praxeological Legal Theory in Relation to Economic Theory,
   Ethics, and Legal Practice." *Libertarian Papers* 3, 19. (read)
 - Dominiak, Ł. (2023). "Argumentation Ethics, Self-Ownership, and Hohfeldian Analysis of Rights." *Journal

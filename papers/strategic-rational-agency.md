@@ -189,6 +189,13 @@ arguing is useful (Ashbach 2021). Their arguing commits them to nothing, and not
 What is tested is what they propose. A proposal that some body may be used by another fails whoever makes
 it, believer or not.
 
+This is also why the paper starts from argument and not, as Gewirth (1979) does, from action. Action is harder
+to avoid, but an agent can act and keep its principle to itself, or act on a bare threat and claim nothing. Two
+of Gewirth's critics describe these agents, the private egoist and the amoralist (Kalin and Nielsen, in Regis
+1984), and he has to show that acting already commits them to a claim on others. Nothing of the kind is needed here. To
+propose a norm is to address it to others, so whoever proposes one has left both positions, and whoever proposes
+none is the silent coercer: classified and answerable, not refuted.
+
 Two older objections land on the same point. Frederick (2013) argues that the conclusion holds only if
 someone is arguing, and only for those who take part. Both gaps are closed by counting the victim's
 dialogue whether or not it was ever held: the verdict covers every point of every history, and every robot
@@ -463,6 +470,7 @@ can't carry it. What remains open is stated, along with what it would take to se
 * Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
   *Reason Papers* 35(1): 92–106.
 * Friedman, D. D. (1994). "A Positive Account of Property Rights." *Social Philosophy & Policy* 11(2): 1–16.
+* Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70.
 * Habermas, J. (1983). *Moralbewußtsein und kommunikatives Handeln*. Suhrkamp.
 * Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2 (September 1988).
 * Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism*. Kluwer.
@@ -471,6 +479,8 @@ can't carry it. What remains open is stated, along with what it would take to se
   Libertarian Studies* 12(1): 51–73.
 * Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
   of Libertarian Studies* 20(2): 53–64.
+* Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth*.
+  University of Chicago Press.
 * Rothbard, M. N. (1982). *The Ethics of Liberty*. Humanities Press.
 * Schelling, T. C. (1960). *The Strategy of Conflict*. Harvard University Press.
 * Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."

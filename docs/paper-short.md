@@ -224,6 +224,10 @@ Because every result names its premises, each published objection lands at a pre
 - **Kinsella (1996b, 1997)**: estoppel has the test's form, and parts from it on what is presupposed, the
   view an act manifests rather than the means a dialogue uses. That difference is the whole dispute over
   force after the act (section 6).
+- **Gewirth (1979)** starts from action, which no agent can avoid, and must show that whoever acts claims a
+  right. His critics describe an egoist that keeps its principle to itself and an amoralist that only threatens
+  (Kalin and Nielsen, in Regis 1984). Whoever proposes a norm addresses it to others, and has left both positions.
+  The cost is scope: one that proposes nothing is judged by the norms that pass, not refuted.
 - **Habermas** (as reconstructed in the *Stanford Encyclopedia*, 2023): performative contradiction
   identifies rules of discourse rather than justifying them, with a weak necessity resting on empirical
   premises. The model claims the same, and parts at his principle (U), validity by acceptable consequences,
@@ -264,6 +268,7 @@ proposer's means.
   152–72.
 - Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
   *Reason Papers* 35(1): 92–106.
+- Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70.
 - Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1): 20–22.
 - Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Boston: Kluwer.
 - Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
@@ -272,6 +277,8 @@ proposer's means.
   30: 607–45.
 - Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of
   Libertarian Studies* 20(2): 53–64.
+- Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.*
+  University of Chicago Press.
 - Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32.
 - Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language, and
   the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64.
