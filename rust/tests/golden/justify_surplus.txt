@@ -1,0 +1,88 @@
+# justify surplus
+surplus: units of sustenance are substitutes, so a dialogue begun while its robot holds some units presupposes that
+some one of them stays its own. It ends when all of them are let go, or when one is (two readings). A history records
+who holds each unit each round, e.g. [AA AB] (A holds both units, then one each); verdicts are written the same way,
+with * for anyone and - for no one.
+
+self-application test: does a proposer keep some unit it stands on, whatever follows? (the same under both readings of
+when a dialogue ends; the witnesses are from the first)
+  2 robots, 1 unit, 4 rounds
+    prevention by force only, all begun at once count: passes
+    prevention by force only, no clash counts: passes
+    prevention by omission too, all begun at once count: FAILS
+      A proposes in round 0 after [A]; at [A] the surviving norms leave *
+    prevention by omission too, no clash counts: FAILS
+      A proposes in round 0 after [A]; at [A] the surviving norms leave *
+  2 robots, 2 units, 4 rounds
+    prevention by force only, all begun at once count: passes
+    prevention by force only, no clash counts: passes
+    prevention by omission too, all begun at once count: passes
+    prevention by omission too, no clash counts: passes
+  2 robots, 3 units, 3 rounds
+    prevention by force only, all begun at once count: passes
+    prevention by force only, no clash counts: passes
+    prevention by omission too, all begun at once count: passes
+    prevention by omission too, no clash counts: passes
+  3 robots, 2 units, 3 rounds
+    prevention by force only, all begun at once count: FAILS
+      A proposes in round 0 after [AA]; at [AA BC] the surviving norms leave nothing: no norm survives there
+    prevention by force only, no clash counts: passes
+    prevention by omission too, all begun at once count: FAILS
+      A proposes in round 0 after [BA]; at [BA] the surviving norms leave nothing: no norm survives there
+    prevention by omission too, no clash counts: FAILS
+      A proposes in round 0 after [BA]; at [BA] the surviving norms leave *A, *B, *C, A*, B*, C*, **, -*, *-
+  3 robots, 3 units, 2 rounds
+    prevention by force only, all begun at once count: FAILS
+      A proposes in round 0 after [AA_]; at [AA_ BCA] the surviving norms leave nothing: no norm survives there
+    prevention by force only, no clash counts: passes
+    prevention by omission too, all begun at once count: FAILS
+      A proposes in round 0 after [A__]; at [A__ CAC] the surviving norms leave nothing: no norm survives there
+    prevention by omission too, no clash counts: passes
+
+two robots, two units, 4 rounds; a dialogue ends when all let go (the tie rules agree)
+  some norm survives after every history; what is left after some of them:
+    [AA]: force only: AA, BA, *A, -A, AB, A*, A-; omission too: BA, *A, AB, A*
+    [AA AB]: force only: AA, AB, A*, A-; omission too: AB, A*
+    [AA BA]: force only: AA, BA, *A, -A; omission too: BA, *A
+    [AA BB]: force only: BA, AB; omission too: BA, AB
+    [AA AB _B]: force only: AA, BA, *A, -A; omission too: BA, *A
+  possession, unit by unit
+    - force only: at [AA BB] it gives AA; the counted dialogues leave BA, AB
+    - omission too: at [AA] it gives AA; the counted dialogues leave BA, *A, AB, A*
+  lent: while a robot has none and no unit is free, it may use the unit the largest holder took up last; title stays
+    - force only: at [AA BB] it gives AA; the counted dialogues leave BA, AB
+    - omission too: at [AA BA] it gives AB; the counted dialogues leave BA, *A
+  given: the same, and it owns that unit once it takes it up
+    - force only: at [AA _B] it gives *B; the counted dialogues leave AA, BA, *A, -A
+    - omission too: at [AA BA] it gives AB; the counted dialogues leave BA, *A
+  taken in need: a robot with none owns any unit it takes up from a robot that had another
+    - force only: at [AA B_] it gives B*; the counted dialogues leave AA, AB, A*, A-
+    - omission too: at [AA B_] it gives B*; the counted dialogues leave AB, A*
+
+two robots, two units, 4 rounds; a dialogue ends when one let go (the tie rules agree)
+  some norm survives after every history; what is left after some of them:
+    [AA]: force only: AA, BA, *A, -A, AB, A*, A-; omission too: BA, *A, AB, A*
+    [AA AB]: force only: AB; omission too: AB
+    [AA BA]: force only: BA; omission too: BA
+    [AA BB]: force only: BA, AB; omission too: BA, AB
+    [AA AB _B]: force only: AB, BB, *B, -B; omission too: AB, *B
+  possession, unit by unit
+    - force only: at [AA B_] it gives A*; the counted dialogues leave BA, BB, B*, B-
+    - omission too: at [AA] it gives AA; the counted dialogues leave BA, *A, AB, A*
+  lent: while a robot has none and no unit is free, it may use the unit the largest holder took up last; title stays
+    - force only: at [AA B_] it gives A*; the counted dialogues leave BA, BB, B*, B-
+    - omission too: at [AA B_] it gives A*; the counted dialogues leave BA, B*
+  given: the same, and it owns that unit once it takes it up
+    - force only: at [AA B_] it gives A*; the counted dialogues leave BA, BB, B*, B-
+    - omission too: at [AA B_] it gives A*; the counted dialogues leave BA, B*
+  taken in need: a robot with none owns any unit it takes up from a robot that had another
+    - force only: at [A_ AA B_] it gives B*; the counted dialogues leave AA, AB, A*, A-
+    - omission too: at [A_ AA B_] it gives B*; the counted dialogues leave AB, A*
+
+with at least as many units as robots the omission reading passes, and after [AA] every surviving norm gives the robot
+in need the use of a unit: read so, a duty to give from a surplus stands (Lean some_unit_iff). It fails with fewer units,
+and with three robots even force alone fails if all dialogues begun at once count (Lean two_takers). No rule here that
+fixes the unit survives: the robot in need may take the other one. Nor does possession, even with force only: once B
+has taken both of A's units, one of them is B's (after [AA BB]; Lean taker_has_surplus). Whether a robot that took one
+unit out of need owns it or has it on loan depends on when the giver's dialogue ends: after [AA AB _B], unit 2 is
+back to A under the first reading, and still B's under the second.

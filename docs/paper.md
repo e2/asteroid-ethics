@@ -299,7 +299,11 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   dialogues conflict exactly when the latter stand, together, on every unit (`omission_iff_room`): always for the last unit, and for a surplus
   if they presuppose the particular units held (R11, R10, or each dialogue the unit it argues from). On
   Gewirth's side, rights rest on need, and where units are substitutes need asks only for some unit. Read so,
-  a duty to give from a surplus is not refuted at that point. Need caused by another robot's lawful act gives no
+  a duty to give from a surplus can be met after every history exactly when there are at least as many units as
+  robots (`some_unit_iff`). The price is property in the surplus itself: with force only, the holder is no longer
+  guaranteed its second unit, and where a taker's dialogue standing on that unit alone counts, the unit is the
+  taker's (`taker_has_surplus`). So what protects a surplus from need is what protects it from theft: the premise
+  that a dialogue may stand on each thing its robot holds. Need caused by another robot's lawful act gives no
   claim: a duty on the robot whose first appropriation left the needy none (the Lockean proviso's case), or
   on the robot that took up what the needy let go, read as prevention, fails the test in the same way.
 - **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership

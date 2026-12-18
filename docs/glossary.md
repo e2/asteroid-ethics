@@ -103,7 +103,8 @@ In `ae justify compensation` a good may also be destroyed: `x`, e.g. `[AB_x]`. `
 restraint, `S` strike), target; `-` is a round with no force. E.g. `[- BrC]`: nothing, then B restrains C.
 
 **`ae justify necessity`** (units of sustenance). A round lists who holds each unit, e.g. `[A_ AB]`: unit 1
-A's and unit 2 nobody's, then A and B hold one each.
+A's and unit 2 nobody's, then A and B hold one each. `ae justify surplus` writes verdicts the same way, with `*`
+for anyone and `-` for no one: `A*` gives unit 1 to A and leaves unit 2 to anyone.
 
 **`ae justify force`**. A round is two acts, A's on B and B's on A: `-` nothing, `r` restraint, `t` a
 threat (with four degrees), `S` a strike. `[-r --]`: B restrained A, then nothing.

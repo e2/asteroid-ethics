@@ -1279,6 +1279,212 @@ theorem last_unit_no_room (x y : R) (hxy : x ≠ y) (S : K → Prop) (one : ∀ 
   rintro ⟨j, hj⟩
   exact hj (one k j ▸ hk)
 
+/-! ### A dialogue that stands on some unit (`ae justify surplus`)
+
+Where units are substitutes, a holder's dialogue may presuppose only that *some* unit it stands on stays its
+own (`keepsSome`), not each one. That is the reading under which need leaves a surplus open
+(`omission_iff_room`). Here it is followed over whole histories. With the omission reading, the dialogues
+begun in one round can all be met at every later point, whatever happens, exactly when there are at least as
+many units as robots (`some_unit_iff`), and dialogues begun later and counted only if they agree with the
+earlier ones leave it so (`grow_survives`). The price: a holder's second unit isn't protected from a robot
+that takes it and stands on it alone (`taker_has_surplus`), even with force only, and two robots that take both of
+a holder's units at once can't both count beside it (`two_takers`). -/
+
+/-- A dialogue of `x` standing on the units in `S`, as substitutes: some one of them is `x`'s. -/
+def keepsSome (x : R) (S : K → Prop) (a : Assignment K R) : Prop := ∃ k, S k ∧ a k = .to x
+
+/-- `x` let go of `k` somewhere in the rounds `l`, oldest first: it held it, and then nobody did. -/
+def LetsGo (x : R) (k : K) (l : List (K → Option R)) : Prop :=
+  ∃ i g g', l[i]? = some g ∧ l[i + 1]? = some g' ∧ g k = some x ∧ g' k = none
+
+/-- The units a dialogue of `x` begun in round `g` still stands on after the rounds `t`: those `x` held in
+`g` and hasn't let go of since. A taking by another doesn't remove one. -/
+def Stood (x : R) (g : K → Option R) (t : List (K → Option R)) (k : K) : Prop :=
+  g k = some x ∧ ¬ LetsGo x k (g :: t)
+
+/-- Every dialogue begun in round `g` can be met after `t`: each robot that still stands on units keeps some
+one of them, and every robot may use some unit. -/
+def AllMet (g : K → Option R) (t : List (K → Option R)) (a : Assignment K R) : Prop :=
+  (∀ x, (∃ k, Stood x g t k) → keepsSome x (Stood x g t) a) ∧ ∀ y, needs y a
+
+/-- An injection from `n` things into `m` needs `n ≤ m` (the pigeonhole principle). -/
+theorem inj_le : ∀ (n m : Nat) (f : Fin n → Fin m), Function.Injective f → n ≤ m := by
+  intro n
+  induction n with
+  | zero => intro m _ _; exact Nat.zero_le m
+  | succ n ih =>
+    intro m f hf
+    cases m with
+    | zero => exact (f 0).elim0
+    | succ m =>
+      have ne : ∀ i : Fin n, (f i.castSucc).val ≠ (f (Fin.last n)).val := by
+        intro i e
+        have := congrArg Fin.val (hf (Fin.ext e))
+        simp at this
+        omega
+      refine Nat.succ_le_succ (ih m (fun i =>
+        if h : (f i.castSucc).val < (f (Fin.last n)).val then ⟨(f i.castSucc).val, by omega⟩
+        else ⟨(f i.castSucc).val - 1, by have := ne i; omega⟩) ?_)
+      intro i j e
+      have hi := ne i
+      have hj := ne j
+      have key : (f i.castSucc).val = (f j.castSucc).val := by
+        have e' := congrArg Fin.val e
+        dsimp only at e'
+        split at e' <;> split at e' <;> simp only at e' <;> omega
+      have := congrArg Fin.val (hf (Fin.ext key))
+      exact Fin.ext (by simpa using this)
+
+/-- An injection that misses a value leaves room for one more. -/
+theorem inj_lt {n m : Nat} (f : Fin n → Fin m) (hf : Function.Injective f) (y : Fin m)
+    (miss : ∀ i, f i ≠ y) : n < m := by
+  refine inj_le (n + 1) m (fun i => if h : i.val < n then f ⟨i.val, h⟩ else y) ?_
+  intro i j e
+  dsimp only at e
+  split at e <;> split at e
+  · have := congrArg Fin.val (hf e)
+    exact Fin.ext this
+  · exact absurd e (miss _)
+  · exact absurd e.symm (miss _)
+  · exact Fin.ext (by omega)
+
+/-- **A unit to spare.** With at least as many units as robots, and one robot standing on none, some unit is
+nobody's only one. -/
+theorem spare {m n : Nat} (le : m ≤ n) (S : Fin m → Fin n → Prop)
+    (y : Fin m) (hy : ∀ k, ¬ S y k) : ∃ k, ∀ x, S x k → ∃ j, j ≠ k ∧ S x j := by
+  classical
+  apply Classical.byContradiction
+  intro no
+  have sole : ∀ k, ∃ x, S x k ∧ ∀ j, S x j → j = k := by
+    intro k
+    apply Classical.byContradiction
+    intro h
+    refine no ⟨k, fun x hx => ?_⟩
+    apply Classical.byContradiction
+    intro h'
+    exact h ⟨x, hx, fun j hj => Classical.byContradiction fun ne => h' ⟨j, ne, hj⟩⟩
+  have hf := fun k => Classical.choose_spec (sole k)
+  have : n < m := inj_lt (fun k => Classical.choose (sole k))
+    (fun i j e => by
+      have e' : Classical.choose (sole i) = Classical.choose (sole j) := e
+      have h1 := (hf j).1
+      rw [← e'] at h1
+      exact ((hf i).2 j h1).symm)
+    y (fun k e => hy k (by have := (hf k).1; have e' : Classical.choose (sole k) = y := e; rwa [e'] at this))
+  omega
+
+/-- **The duty to give from a surplus, over whole histories.** Read with the omission premise, and with a
+dialogue standing on some unit rather than on each, every dialogue begun in a round can be met after whatever
+follows, for every round and every continuation, exactly when there are at least as many units as robots. -/
+theorem some_unit_iff (m n : Nat) :
+    (∀ (g : Fin n → Option (Fin m)) (t : List (Fin n → Option (Fin m))), ∃ a, AllMet g t a) ↔ m ≤ n := by
+  classical
+  constructor
+  · intro h
+    apply Classical.byContradiction
+    intro lt
+    have lt : n < m := by omega
+    obtain ⟨a, keep, need⟩ := h (fun k => some ⟨k.val, by omega⟩) []
+    obtain ⟨k, hk⟩ := need ⟨n, lt⟩
+    have st : Stood (⟨k.val, by omega⟩ : Fin m) (fun k : Fin n => some ⟨k.val, by omega⟩) [] k := by
+      refine ⟨rfl, ?_⟩
+      rintro ⟨i, g, g', h1, h2, _⟩
+      simp at h2
+    obtain ⟨j, hj, e⟩ := keep _ ⟨k, st⟩
+    have jk : j = k := by
+      have := hj.1
+      simp at this
+      exact Fin.ext this
+    rw [jk] at e
+    rcases hk with e' | e' <;> rw [e] at e'
+    · have := congrArg Fin.val (Verdict.to.inj e')
+      simp at this
+      omega
+    · cases e'
+  · intro le g t
+    -- a unit set aside for the robots standing on none, if there are any
+    have aside : ∃ P : Fin n → Prop, (∀ x, (∃ k, Stood x g t k) → ∃ k, Stood x g t k ∧ ¬ P k) ∧
+        ∀ y, (∃ k, Stood y g t k) ∨ ∃ k, P k := by
+      by_cases all : ∀ y, ∃ k, Stood y g t k
+      · exact ⟨fun _ => False, fun x ⟨k, hk⟩ => ⟨k, hk, id⟩, fun y => Or.inl (all y)⟩
+      · have : ∃ y, ¬ ∃ k, Stood y g t k := Classical.byContradiction fun h =>
+          all fun y => Classical.byContradiction fun h' => h ⟨y, h'⟩
+        obtain ⟨y, hy⟩ := this
+        obtain ⟨k0, hk0⟩ := spare le (fun x k => Stood x g t k) y (fun k hk => hy ⟨k, hk⟩)
+        refine ⟨fun k => k = k0, fun x ⟨k, hk⟩ => ?_, fun _ => Or.inr ⟨k0, rfl⟩⟩
+        by_cases e : k = k0
+        · obtain ⟨j, ne, hj⟩ := hk0 x (e ▸ hk)
+          exact ⟨j, hj, ne⟩
+        · exact ⟨k, hk, e⟩
+    obtain ⟨P, keepP, needP⟩ := aside
+    -- what isn't set aside stays with the robot that held it
+    let a : Assignment (Fin n) (Fin m) := fun k =>
+      if P k then .anyone else match g k with | some x => .to x | none => .anyone
+    have own : ∀ x k, Stood x g t k → ¬ P k → a k = .to x := by
+      intro x k hk hP
+      simp [a, hP, hk.1]
+    refine ⟨a, fun x hx => ?_, fun y => ?_⟩
+    · obtain ⟨k, hk, hP⟩ := keepP x hx
+      exact ⟨k, hk, own x k hk hP⟩
+    · rcases needP y with hy | ⟨k, hP⟩
+      · obtain ⟨k, hk, hP⟩ := keepP y hy
+        exact ⟨k, Or.inl (own y k hk hP)⟩
+      · exact ⟨k, Or.inr (by simp [a, hP])⟩
+
+/-- Dialogues taken in order, each counted only if it can be met beside those counted before it. -/
+noncomputable def grow (C : List (Assignment K R → Prop)) : List (Assignment K R → Prop) → List (Assignment K R → Prop)
+  | [] => C
+  | P :: Ps => by
+    classical
+    exact if ∃ a, Survives (P :: C) a then grow (P :: C) Ps else grow C Ps
+
+/-- Later dialogues never undo what the earlier ones are guaranteed: if the first can all be met, then after
+any further dialogues some norm survives, and it meets the first. So with `some_unit_iff` the proposer keeps
+some unit it stands on at every later point. -/
+theorem grow_survives (Ps : List (Assignment K R → Prop)) : ∀ C : List (Assignment K R → Prop),
+    (∃ a, Survives C a) → (∃ a, Survives (grow C Ps) a) ∧ ∀ a, Survives (grow C Ps) a → Survives C a := by
+  induction Ps with
+  | nil => exact fun C h => ⟨h, fun _ ha => ha⟩
+  | cons P Ps ih =>
+    intro C h
+    unfold grow
+    split
+    · rename_i hP
+      refine ⟨(ih _ hP).1, fun a ha Q hQ => (ih _ hP).2 a ha Q (List.mem_cons_of_mem _ hQ)⟩
+    · exact ih C h
+
+/-- **What the reading gives up.** Let `x` stand on units of which some one must stay its own, with a unit `j`
+among them and another beside it. A robot `y` that takes `j` and stands on it alone can be met too, and then every norm
+that meets both gives `j` to `y`. Need isn't mentioned, nor is withholding: with force only, a holder's second
+unit is `y`'s wherever both dialogues count. -/
+theorem taker_has_surplus (x y : R) (hxy : x ≠ y) (S : K → Prop) (j k : K) (hk : S k) (hjk : k ≠ j) :
+    (∃ a, Survives [keepsSome x S, keepsSome y (· = j)] a) ∧
+    ∀ a, Survives [keepsSome x S, keepsSome y (· = j)] a → a j = .to y ∧ a j ≠ .to x := by
+  classical
+  refine ⟨⟨fun i => if i = j then .to y else .to x, fun P hP => ?_⟩, fun a ha => ?_⟩
+  · simp only [List.mem_cons, List.not_mem_nil, or_false] at hP
+    rcases hP with rfl | rfl
+    · exact ⟨k, hk, by simp [hjk]⟩
+    · exact ⟨j, rfl, by simp⟩
+  · obtain ⟨i, rfl, e⟩ := ha (keepsSome y (· = j)) (by simp)
+    exact ⟨e, by rw [e]; exact fun h => hxy (Verdict.to.inj h).symm⟩
+
+/-- **Two takers at once.** `x` stands on two units; `y` takes one and `z` the other in the same round, each
+standing on what it took. Either can be met beside `x`, but not both. -/
+theorem two_takers (x y z : R) (hxy : x ≠ y) (hxz : x ≠ z) (j k : K) (hjk : j ≠ k) :
+    (∃ a, Survives [keepsSome x (fun i => i = j ∨ i = k), keepsSome y (· = j)] a) ∧
+    (∃ a, Survives [keepsSome x (fun i => i = j ∨ i = k), keepsSome z (· = k)] a) ∧
+    ¬ ∃ a, Survives [keepsSome x (fun i => i = j ∨ i = k), keepsSome y (· = j), keepsSome z (· = k)] a := by
+  refine ⟨(taker_has_surplus x y hxy _ j k (Or.inr rfl) (Ne.symm hjk)).1,
+    (taker_has_surplus x z hxz _ k j (Or.inl rfl) hjk).1, ?_⟩
+  rintro ⟨a, ha⟩
+  obtain ⟨i, hi, e⟩ := ha (keepsSome x (fun i => i = j ∨ i = k)) (by simp)
+  obtain ⟨_, rfl, ey⟩ := ha (keepsSome y (· = j)) (by simp)
+  obtain ⟨_, rfl, ez⟩ := ha (keepsSome z (· = k)) (by simp)
+  rcases hi with rfl | rfl
+  · rw [ey] at e; exact hxy (Verdict.to.inj e).symm
+  · rw [ez] at e; exact hxz (Verdict.to.inj e).symm
+
 end Necessity
 
 /-! ## Copies (F5; `ae justify --copyable`, result 7)

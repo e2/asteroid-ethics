@@ -170,10 +170,12 @@ Done:
 7. **Gewirth** (justification.md §8): compared with Fuenmayor and Benzmüller's Isabelle/HOL proof
    (literature FB1–FB6): their added premises are the model's bridge, prevention reading and persistence.
    Beyleveld (1991) is read in part and §8 checked against it (BE1–BE13); Gewirth's replies to
-   critics (1984) are read in full (RG1–RG15). Still to do: read Gewirth (1978),
-   and encode the PGC's duty of assistance "at no comparable cost" as a rule in `ae justify necessity`
-   (it fails for a surplus where dialogues presuppose the particular units held; where any unit will do,
-   `omission_iff_room` leaves it room), and precaution about agency as a custody graded by probability.
+   critics (1984) are read in full (RG1–RG15). His article of 1979 and Pilon's dissertation
+   are covered too (GE1–GE8, PI1–PI16). The PGC's duty of assistance "at no comparable cost" is encoded and
+   tested over whole histories (`ae justify necessity`, `ae justify surplus`): it fails for a surplus where
+   dialogues presuppose the particular units held; where some unit will do it stands if units are no fewer than
+   robots, and property in a surplus goes with it (`some_unit_iff`, `taker_has_surplus`). Still to do: read
+   Gewirth (1978), and precaution about agency as a custody graded by probability.
 8. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
    is required under the instrument reading (R14), and negligence is a convention (C12). In the engine with
    imposition and spreading (kernel.md §9.3): nothing fails under either reading, because the kernel counts

@@ -120,20 +120,43 @@ may use some unit. Whether that can be met depends on what the holder's counted 
   at such a point the two dialogues don't refute the duty. This is the case Gewirth has in mind: others can
   provide "out of their surplus while still preserving the bulk of their property" (1984, p. 242).
 
-What the second case still lacks is a rule. A verdict of the model says who may use which unit, and a claim to
-some unit from some holder names neither. Singer puts the question to Gewirth: with several able to rescue,
-who has the duty (1984, p. 36)? A duty that can be enforced has to choose the holder and the unit, and whether any such
-rule passes the test over whole histories is open (open.md).
+**A surplus over whole histories.** Take the second case on Gewirth's terms: a dialogue presupposes that *some* unit
+its robot stands on stays its own, and a robot in need has a claim to some unit. Four things follow (Lean, any
+length; `ae justify surplus`, two and three robots):
+- *The duty stands, if there is enough.* The claims of all robots can be met after every history exactly when there
+  are at least as many units as robots (`some_unit_iff`), given the rule for simultaneous dialogues below. Where they can, every surviving norm gives a robot in need
+  the use of a unit when another holds them all. With fewer units the duty fails as it does for the last unit.
+- *The robot in need picks the unit.* Singer asks Gewirth who has the duty when several could rescue (1984, p. 36).
+  The test doesn't answer by choosing a holder and a unit. The rules tried that fix the unit, such as the largest holder
+  giving the one it took up last, are refuted: the robot in need takes the other, its dialogue or the holder's new one
+  stands on what each then has, and the rule contradicts it. So institutions, which Gewirth expects to run the
+  duty (1979, p. 1155), can't settle it by naming the unit in advance.
+- *The surplus stops being property.* With no claim from need at all, and prevention read as by force only, the holder is
+  no longer guaranteed its second unit. Where a taker's dialogue standing on that unit alone counts, the unit is the
+  taker's (`taker_has_surplus`), and possession contradicts the counted dialogues: if B takes both of A's units,
+  one of them is B's. The reading that makes room for the duty makes room for the theft.
+- *Three robots strain the reading.* Two robots can each take one of a holder's two units in the same round. Each can be met
+  beside the holder, both can't (`two_takers`). If every dialogue begun at once counts, no norm survives, even with force
+  only; the reading needs a further rule, that dialogues which can't all be met don't count.
+
+Whether the robot in need owns what it took or has it on loan depends on when the giver's dialogue ends, if the
+giver then lets its other unit go: both readings pass.
+
+So the question between Gewirth and the model is one premise, and it isn't about need. It is whether a dialogue may
+stand on each thing its robot holds (R11; for duress, R10), or only on some of what would do as well. With the first,
+a surplus is safe from need and from theft alike. With the second it is guaranteed against neither. Gewirth wants to
+keep "the bulk of their property" for the givers, and the second reading alone doesn't give him that: he needs a
+ground for property besides need, and then has to say why that ground yields to need.
 
 Pilon (1979) builds libertarian rights on Gewirth's own argument, and is the nearest neighbour to the model
 among Gewirth's readers. He rejects welfare rights as inconsistent with the right to be left alone (pp. 147–148). For
 a duty to act with one's body the model agrees. For a duty to give a good, his argument takes the
 holding as already wholly the holder's, and he assumes first possession rather than deriving it (pp. 162–163);
-the model derives it (#2, #32), and finds that a surplus needs the further premise above (literature
+the model derives it (#2, #32), and finds that for a surplus this rests on R11 or R10 (literature
 PI1–PI16).
 
 So the model takes Hoppe's side on positive rights, but for a surplus it does so on a premise a Gewirthian
-can reject. Beyleveld grounds a right in the need for the means of agency, not in having them (pp. 341–342); the
+can reject, at the price just given. Beyleveld grounds a right in the need for the means of agency, not in having them (pp. 341–342); the
 model protects the units held, needed or not. The other difference is what a right has to be. Gewirth's are prima
 facie, and yield to what is more needed for agency (p. 54); the model's test asks for a guarantee.
 
