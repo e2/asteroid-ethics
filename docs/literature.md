@@ -456,6 +456,64 @@ An agent may keep its principle to itself (RG6) or make no claim at all (RG7); o
 done neither. The two objections that remain, what my need has to do with your reasons (RG8) and where the
 first value comes from (RG9), fall on the bridge, as before.
 
+## Gewirth, "The Basis and Content of Human Rights" (1979)
+
+*Georgia Law Review* 13: 1143–70, reprinted there from *Human Rights: Nomos XXIII*. Read: full. A short
+statement, by Gewirth himself, of the argument of *Reason and Morality* (1978), applied to human rights.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| GE1 | Whoever claims a right implies that "the claims have sound reasons in their support"; else debate about rights would be only "vocal ejaculations or attempts at propagandistic manipulation" | 1147 | A | **the arguer's presupposition, in Gewirth's words**: to debate a right is to offer reasons for it. He uses it to say what a right-claim means, and argues from action, not from it. It is where the model starts (justification.md §8, what arguing adds) |
+| GE2 | What the method establishes is not that persons have rights "tout court", but that all agents logically must claim or at least accept that they have them | 1148–1149, 1156 | (method) | **confirms BE1** in his own words: a claim from the agent's standpoint. The same shape as the self-application test (R3) |
+| GE3 | "X is a necessary good for A" doesn't entail "A has a right to X": it leaves out the others' duties, A's entitlement, and that A advocates it. The gap closes only from A's own standpoint | 1150–1152 | E | **the bridge, located by its user**: the step from need to right isn't logic about goods. Here it is the test as a premise (justification.md §9) |
+| GE4 | An agent ought to help others have freedom and well-being "when they cannot have these by their own efforts and he can give them such assistance without comparable cost to himself, although more usually such assistance must operate through appropriate institutions" | 1155 | A | **reading**, as RG2; and a partial answer to RG3: an institution chooses who gives what. That puts the choice in a rule, and the rule is what the test is put to (#26) |
+| GE5 | A right that is justifiably overridden is itself removed, not only its exercise; so human rights are prima facie | 1160 | A | **the difference from a guarantee** (BE9): the test asks that a proposer keep what it stands on until it lets go, and a right that yields to greater need isn't that |
+| GE6 | Conflicts of rights are settled by three criteria: preventing inconsistency between agents (so force may resist force), degrees of necessity for action, and rules of institutions that are themselves justified | 1161–1163 | A | **the first agrees** with defence (#5). The second is the weighing the model has no place for (#26, #38: need gives no title). The third is a convention in the model, binding on its parties (C1–C13) |
+| GE7 | Positive rights pass the test of universality (Cranston's): everyone has the right to be helped when in need, and the duty to help when able | 1167–1169 | (reply) | **granted**: nothing in #26 turns on the claim not being universal. It fails, where it does, because the claim and the holder's dialogues can't both be met at one point |
+| GE8 | Children's and impaired persons' rights are proportional to the degree to which they have the abilities of agency | 1157–1158 | A | **as RG11**: no degrees here. A robot that will argue is protected by the dialogue it will have (R8) |
+
+What it adds: Gewirth's own words for three things encoded above through others: the method (GE2), the gap
+between a need and a right (GE3), and prima facie rights (GE5). Two points are new. Debate about rights
+already presupposes that reasons can be given (GE1), which is the arguer's presupposition this project starts
+from, seen from the side of action. And the duty to help is for the most part to be run by institutions (GE4): so
+the question RG3 raises, which holder and which unit, is left to a rule, and the rule has to be tested.
+
+## Pilon, *A Theory of Rights: Toward Limited Government* (1979)
+
+PhD dissertation, University of Chicago, Department of Philosophy, August 1979. Read, from a scan: the
+introduction's outline and limits (pp. 11–16), ch. II §§7–9 (the object of a right, justification,
+consistency), ch. III and ch. IV in full (pp. 94–189; p. 121 is missing from the scan). Not read: ch. I (freedom) and the rest of ch.
+II. It builds a libertarian theory of rights on Gewirth's argument, from his papers before *Reason and
+Morality*. The article Beyleveld answers (obj. 64–66), "Ordering Rights Consistently" (*Georgia Law
+Review* 13, 1979), is a later text and not read; BE12 and BE13 report it through Beyleveld.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| PI1 | Rights are consistent when everyone can at all times enjoy whichever of their rights they choose, "subject only to" restrictions that follow from their own actions | 12, 90–92 | A | **the test's demand, from the side of rights**: a proposer keeps what it stands on until *it* lets go. Pilon asks it of a theory of rights; the model asks it of a standard for which dialogues count (R3, R5) |
+| PI2 | Welfare rights are inconsistent with the right to noninterference: if A has a right to B's help, B at that time has and doesn't have the right to be left alone | 147–148 | B | **agreed for bodies, narrower for goods**. A duty to act uses the body it commands, which no norm that passes allows (#1, #6). A duty to give a good collides with the holder's claim only where that claim stands on the unit given: always for the last unit, not always for a surplus (#26, `omission_iff_room`). Pilon's argument covers a surplus because it takes the holding as already wholly the holder's |
+| PI3 | Not doing is no change, so it causes nothing: take the bystander away and the harm happens all the same | 142–144 | A | **agreed on force**: an omission uses no one's means, so its degree is 0 (#6). It doesn't settle entitlement: positive rights have a route that doesn't pass through cause (BE11), and that route is the one #26 tests |
+| PI4 | Gewirth's condition "at relatively little cost" lets costs into an argument about rights: how much help, at what cost, under which circumstances? | 139, 151 | B | **sharpened by the model**: a rule that enforces the duty has to say which holder and which unit (RG3). Put so, the line is drawn by a rule and can be tested |
+| PI5 | Gewirth slides from duties to one's *recipients* to duties to "other persons"; an agent that does nothing has no recipient | 137–138 | B | **outside the test's terms**: a verdict here binds every robot about each resource, with no recipient singled out. What limits it is that only use of another's means breaks it |
+| PI6 | The PGC is at bottom a principle of noninterference; the rule against harm is redundant once consent is required | 130–135 | A | **agrees with the form of the verdict**: no robot but x may use what is x's. Consent at the time permits (#8, BE10) |
+| PI7 | What counts as interference is settled by property: to harm is to take what another owns. Blocking a view or undercutting a price takes nothing | 155–158 | A | **the model's definition of aggression**, use of what is another's, with consequences left out (KP2, RG13). Nuisance and risk, which Pilon leaves to a public line, are R14's burdens here (#40) |
+| PI8 | Owning oneself follows from acting: to act voluntarily is to act as the author, and so the owner, of one's actions and of the person that performs them | 159–160 | A | **the same conclusion** (#1) by another route. From "author of" to "owner of" is a step the model doesn't use: it counts the dialogue that force would prevent |
+| PI9 | First possession: "I want to proceed, then, by simply assuming" that getting there first gives a right. Locke's mixing of labour leaves "embarrassing questions", and no one else has a better claim | 161–163 | A | **derived here**, where Pilon assumes: latecomer rules fail the test and first possession is what is left (#2, #32), for goods arguing needs without a further premise (#3), for others given R10 or R11 (#4) |
+| PI10 | Why not leave everything common: whoever moves could be stopped by anyone's counterclaim, so all would act "only at the pleasure of others" | 162 | A | **the shared standard's failure** (`shared_fails_every`, R2): a proposer whose means are everyone's isn't guaranteed them |
+| PI11 | No Lockean proviso: a first taker takes nothing from those who come late, since the chance to acquire was never theirs. Here "the theory of rights must bite the bullet" | 164–166 | A | **agreed, with a witness**: a duty on the first appropriator, read as prevention, fails the test (`ae justify necessity`, the proviso). The bullet includes standing room where a late robot has none (#26) |
+| PI12 | One ought to help, though one isn't obliged to: obligations may be enforced, this "ought" may not | 152–154 | (reply) | **the model's distinction**: a duty to act is refuted as enforced; left unenforced the test says nothing against it unless it crowds out arguing (justification.md §6, `AE.Form`) |
+| PI13 | A wrongdoer, criminal or careless, owes the victim what was taken: the duty follows from the duty not to take. Negligence is irrelevant to it | 170–173 | A | **agreed on restitution** (#17; E5 repays an honest mistake). Answering for a hazard one didn't contain is a convention here (C12), not strict liability |
+| PI14 | A contract transfers title to a thing or a future act; fraud is the withholding of the object whose title was given | 174–178 | A | **conventions**: which signs pass title, and whether fraud does (C8; #50). Title to a future act is a binding promise, refuted (#18) |
+| PI15 | The state is a forced association: Nozick can't stop an independent whose procedure is reliable and fair. Only unanimous consent would remove the "air of illegitimacy" | 182–189 | A | **agreed**: anyone may enforce what is justified (#36), and no norm that passes gives one robot a monopoly on it. Pilon's reason for a state, that values must settle what rights leave open, is where the model puts conventions chosen beforehand (#51) |
+| PI16 | An agent's claims run through time: the sleeper still claims, and an owner claims what nobody has noticed is gone | 113 | A | **R4, derived** (#33): a standard that counts only the dialogue in progress fails its own test (`actual_fails_every`) |
+
+What it adds: the nearest neighbour to this project among Gewirth's readers, since it gets libertarian rights
+from a dialectically necessary argument. It agrees with the model's verdicts almost throughout. The
+differences are in what is proved. Pilon assumes first possession (PI9) and then uses it against welfare
+rights (PI2), so that argument can't reach a reader who doubts that the surplus is wholly the holder's. The
+model derives first possession, and finds that the case against a duty to give from a surplus needs one
+premise more: that the holder's dialogues presuppose each unit it holds. Pilon's question of where the line
+falls (PI4) is Singer's (RG3) asked from the other side.
+
 ## Hoppe, "On the Ethics of Argumentation" (2016)
 
 Lecture at the Property and Freedom Society, 2016, as posted by the Libertarian Alliance (9 October 2016),
@@ -845,9 +903,11 @@ justification.md §9 and Lean `AE.Form`, which checks a two-field analogue (fact
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
 On dialectical necessity: Gewirth, *Reason and Morality* (1978), known here through Beyleveld (1991, read in
-part: BE1–BE13), his replies to critics (1984: RG1–RG15) and Fuenmayor and Benzmüller (FB1–FB6); the rest of Beyleveld's 66 objections, first 35
+part: BE1–BE13), his article of 1979 (GE1–GE8), his replies to critics (1984: RG1–RG15) and Fuenmayor and Benzmüller (FB1–FB6); the rest of Beyleveld's 66 objections, first 35
 (a prudential "ought" on others), 42–45 (superior agents), 50 (Scheuermann) and 54 (equal powerlessness);
-Beyleveld and Pattinson on precautionary reasoning about agency. The three stages (the agent must accept the
+Beyleveld and Pattinson on precautionary reasoning about agency. Pilon, "Ordering Rights
+Consistently: Or What We Do and Do Not Have Rights To" (*Georgia Law Review* 13, September 1979), on *Reason
+and Morality* itself; only the dissertation behind it is read (PI1–PI16). The three stages (the agent must accept the
 generic conditions, then claim generic rights, then grant them to all) and Chitty's objection that the
 middle step is only prudential are confirmed from abstracts of Beyleveld (*Human Rights Review*, 2012) and
 Beyleveld and Bos. The texts are open access, but their hosts refused automated download here.

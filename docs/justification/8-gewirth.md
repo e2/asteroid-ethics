@@ -9,7 +9,7 @@ prospective purposive agent, so it must grant the same rights to every such agen
 Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
 *dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
 assertion about the world. (The steps below are checked against Beyleveld's chs. 2 and 3, literature
-BE1–BE13, and against Gewirth's replies to critics of 1984, RG1–RG15; *Reason and Morality* itself is still
+BE1–BE13, and against Gewirth's article of 1979, GE1–GE8, and his replies to critics of 1984, RG1–RG15; *Reason and Morality* itself is still
 in the reading queue.)
 
 **A machine-checked Gewirth.** Fuenmayor and Benzmüller (2018) formalise the argument in Isabelle/HOL. They
@@ -89,7 +89,9 @@ rule passes the test (§9 below; paper.md §9), which stays a premise.
 **What arguing adds.** Two of Gewirth's critics describe agents his argument has trouble reaching. Kalin's
 egoist keeps its principle to itself: believing it advocates nothing to anyone (1984, pp. 131–141). Nielsen's
 amoralist makes no claim at all, only a threat (pp. 68–70). Gewirth has to show that acting already commits
-them to an "ought" addressed to others. An argument about norms needn't show that of its parties: to propose a
+them to an "ought" addressed to others. Gewirth himself says that a debate about rights would
+be only "attempts at propagandistic manipulation" unless claims of right implied that reasons support them (1979,
+p. 1147). An argument about norms needn't show that of its parties: to propose a
 norm is to address it to others, so a proposer has left both positions. The cost is scope. The test refutes
 what is proposed and says nothing to one that proposes nothing, though the norms that pass still judge what it
 does. So starting from argument gives publicity of *address* for free. It doesn't give the bridge's publicity,
@@ -122,6 +124,13 @@ What the second case still lacks is a rule. A verdict of the model says who may 
 some unit from some holder names neither. Singer puts the question to Gewirth: with several able to rescue,
 who has the duty (1984, p. 36)? A duty that can be enforced has to choose the holder and the unit, and whether any such
 rule passes the test over whole histories is open (open.md).
+
+Pilon (1979) builds libertarian rights on Gewirth's own argument, and is the nearest neighbour to the model
+among Gewirth's readers. He rejects welfare rights as inconsistent with the right to be left alone (pp. 147–148). For
+a duty to act with one's body the model agrees. For a duty to give a good, his argument takes the
+holding as already wholly the holder's, and he assumes first possession rather than deriving it (pp. 162–163);
+the model derives it (#2, #32), and finds that a surplus needs the further premise above (literature
+PI1–PI16).
 
 So the model takes Hoppe's side on positive rights, but for a surplus it does so on a premise a Gewirthian
 can reject. Beyleveld grounds a right in the need for the means of agency, not in having them (pp. 341–342); the
