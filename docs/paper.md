@@ -498,7 +498,7 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
   shares with discourse ethics (Apel, Habermas).
 - **Built-in notions.** Possession is a function of history with taking up and letting go built in (fixed by
-  three principles of control, each needed: `title_unique`; the first is homesteading, stated as a premise);
+  three principles of control, each needed: `title_unique`; the first, homesteading, is what the test demands of a holder's dialogue, given that a dialogue stands on what its robot holds, F3 for goods arguing needs and R11 or R10 for the rest);
   the characterisation holds over labelled events (keep, take up, release, deliver, seize) for any number of
   goods (`characteriseS_labelled`), and the engines' own title function agrees with it on every short
   sequence (`rust_and_lean_agree_on_transfers`). The

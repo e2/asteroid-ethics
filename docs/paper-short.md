@@ -241,8 +241,9 @@ performing them crowds out arguing. The model's refutation is a logical inconsis
 results against privilege when only the privileged speak (`privileged_split`). The core assumes one holder at
 a time; a good two robots hold at once passes only as joint use (#59), and for a body part two arguers
 share the criterion that decides copies picks the use reading, under which stopping it is refuted (#60).
-Possession is fixed by three principles of control (`title_unique`), and the first, that title to an
-unclaimed good begins with control, is homesteading stated as a premise, not derived.
+Possession is fixed by three principles of control (`title_unique`). The first, that title to an
+unclaimed good begins with control (homesteading), is no premise beside the test, but it rests on one for
+goods arguing doesn't need: that a dialogue stands on any good its robot holds (R11, or R10's duress).
 Extensions beyond the core (contracts, institutions, three parties) are checked exhaustively within stated
 bounds rather than proved at every length. Why anyone should argue at all is outside the model.
 

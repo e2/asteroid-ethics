@@ -96,8 +96,10 @@ test classifies it:
 | a price or a vote: title by paying or by majority | P2 | **refuted**: a forced sale is a taking (#37, `forced_sale`); a majority's ruling makes no title (#20) |
 
 So among the rivals modelled, only labour's variant is consistent, and it changes P2 for worked goods
-alone. P1, homesteading, is not derived from arguing: what is shown is that each rival to it is refuted,
-under the premises named, or forced only for copies.
+alone. P1, homesteading, is not a premise beside the test: it is what the test demands of the holder's
+dialogue, which stands on what its robot holds from the take-up on. Its premise is that a dialogue stands
+on what its robot holds, which is a fact (F3) for the goods arguing needs and a premise (R11, or R10's
+duress) for far goods; under that premise each rival is refuted, or forced only for copies.
 
 **What a single verdict can't state.** A norm of the model says who may use each resource after each
 history (D3), and a standard reads only the history of control. So two worlds that differ in nothing a

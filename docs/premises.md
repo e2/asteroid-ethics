@@ -85,7 +85,7 @@ stays thirteen.
 | Id | Choice | What is general anyway |
 |---|---|---|
 | D1 | Small worlds: two robots (three in `parties`), one good (two in `restitution`), 2–4 rounds | the core is proved for every horizon, any number of robots and of goods |
-| D2 | Possession as a function of history: taking up and letting go are built in | the counted dialogues are proved to track it, and the rivals other functions. The function is pinned by three principles of control: nobody entitled before the first round, title to an unclaimed good begins with control, title persists until release (`title_unique`); without each, another rule meets the rest (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`: title from nowhere, no title ever, title as current control). In one statement: any standard passing the test and starting afresh gives the verdict of the rule these principles fix (`characterise_title`; for several goods, `characteriseS_title`). Whatever others do, title moves only by its holder's release (`title_moves_only_by_release`, for several goods `title_moves_only_by_releaseS`): no one changes another's entitlement without force except by bringing that holder to act, the deadlock a proposal answers |
+| D2 | Possession as a function of history: taking up and letting go are built in | the counted dialogues are proved to track it, and the rivals other functions. The function is pinned by three principles of control: nobody entitled before the first round, title to an unclaimed good begins with control, title persists until release (`title_unique`); without each, another rule meets the rest (`title_needs_p0`, `title_needs_p1`, `title_needs_p2`: title from nowhere, no title ever, title as current control). The principles are not premises beside the test: P0 is a definition, P1 is what the test demands of the holder's dialogue (it stands on what its robot holds back to its take-up: F3, or R11 or R10 for a far good), and P2 is R4. In one statement: any standard passing the test and starting afresh gives the verdict of the rule these principles fix (`characterise_title`; for several goods, `characteriseS_title`). Whatever others do, title moves only by its holder's release (`title_moves_only_by_release`, for several goods `title_moves_only_by_releaseS`): no one changes another's entitlement without force except by bringing that holder to act, the deadlock a proposal answers |
 | D3 | Norms say who may use each resource after each history: a robot, anyone, no one | every such norm is a candidate (4^5652 at 3 rounds) |
 | D4 | Degrees of force as a scale (nothing, restraint, threat, strike) | the window is proved at any scale |
 | D5 | The engine: units, classes, a grammar of proposals | E1–E3 proved for an abstract step; the engine checked to take such steps, and to satisfy E4 and E5 |
@@ -296,8 +296,8 @@ evidence.
 | R14 | reading | under contact, a burden's receiver need not consent: consent is a convention | `ae justify burdens` |
 | R15 | normative premise | where the answer is owed to the victim, every resolution leaves a wrong under some reading | `owed_dilemma` |
 | P0 (nobody entitled before the first round) | definition (design choice, D2) | title to a good never held | `title_needs_p0` |
-| P1 (title begins with control) | normative premise (homesteading) | nobody is ever entitled | `title_needs_p1` |
-| P2 (title persists until release) | normative premise | title as current control | `title_needs_p2` |
+| P1 (title begins with control) | carried by the test: the holder's dialogue stands on what it holds back to its take-up (`SelfApplication`), which for a good arguing needs is F3 and for a far good R11 or R10; not a premise beside them | nobody is ever entitled | `title_needs_p1` |
+| P2 (title persists until release) | derived: it is R4, from R13 and R5 | title as current control | `title_needs_p2` |
 
 Definitions carry content too, and a theorem minimal in its hypotheses can still have its conclusion
 built into one. The ones a reviewer should read as premises:
@@ -358,7 +358,7 @@ two minimal sets doesn't rest on either one.
 | Answerability is the only standard (#32) | the test, R12 (`characterise`; `test_needed`, `fresh_start_needed`) | none found |
 | Persistence: a dialogue lasts until its robot lets go (#33) | R13, R5, with the test and R12 (`r4_unique`; `openness_needed`, `r5_needed`) | R4 assumed directly, with the test and R12 |
 | The bridge (§9) | publicity, use, closure (`bridge_of_publicity`; `publicity_needed`, `use_needed`, `closure_needed`) | argumentative justification and universality (`publicity_iff`); on challenged rules only, the challenge premise and universality (`bridge_on_challenged`) |
-| The verdict is possession (D2) | P0, P1, P2 with the test and R12 (`characterise_title`; `title_needs_p0`, `title_needs_p1`, `title_needs_p2`) | none found |
+| The verdict is possession (D2) | the test and R12 (`characterise`); P0–P2 describe the verdict they give, and each is needed for the description to pin it (`characterise_title`; `title_needs_p0`, `title_needs_p1`, `title_needs_p2`) | none found |
 | Proportionate defence is unique (#5) | R6, R7 (`now_unique`, `window`) | R6, R7′ and proportion read as a bound over time (`sum_unique`, #39) |
 | Possession of far goods (#4) | R11 | R10 (`duress_forces_reliance`), or F8 for fiduciary robots |
 | The aggressor's risk (#53) | R15 | the weaker premise that no robot innocent under every reading bears a wrong, among the three resolutions modelled (`ae variation resolutions`) |

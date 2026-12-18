@@ -111,10 +111,11 @@ an outside view:
 2. **Publicity's variants** (justification.md §9). Publicity, the challenge premise (`bridge_on_challenged`),
    the bridge itself and a protected set's version (`bridge_Q`) are different premises. Which does the
    literature use, and does the paper ever cite a stronger one than its results need?
-3. **Acquisition** (premises.md D2, P1). Title to an unclaimed good begins with control: the first of the
-   three principles that fix possession (`title_unique`), each needed. Is homesteading stated at the strength
-   Hoppe needs, and is it fair that the model takes it as a premise and derives only first possession of
-   what arguing uses?
+3. **Acquisition** (premises.md D2, P1, R10, R11). Title to an unclaimed good begins with control: the
+   first of the three principles that fix possession (`title_unique`). It isn't a premise beside the test;
+   the test demands it of a holder's dialogue, given that a dialogue stands on what its robot holds. That is
+   a fact for what arguing needs (F3) and a premise for far goods (R11, or R10's duress). Is R10 or R11
+   argumentation ethics' own, or is the reach to far goods where homesteading's justification gives out?
 4. **Shared bodies** (#60, open question 015). For an organ part of two arguers' bodies, the exclusive
    reading lets no rule pass and the use reading refutes the twin who would stop it; the model picks the
    use reading by the criterion that decides copies (`joint_arguing_rules_out_exclusive`). Is that
