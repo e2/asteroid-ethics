@@ -60,7 +60,8 @@ fi
 grep -E "test result" "$out/tests-full.txt" | tee "$out/tests.txt"
 
 echo "== Reports, against their golden files"
-ae=./target/release/ae
+# the binary just built, wherever cargo was told to put it: a stale one in target/ would be checked instead
+ae=${CARGO_TARGET_DIR:-./target}/release/ae
 same=0; reordered=0; differ=0; skipped=0
 for g in tests/golden/*.txt; do
 	name=$(basename "$g" .txt)

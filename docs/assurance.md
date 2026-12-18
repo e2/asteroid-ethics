@@ -6,13 +6,12 @@ Result numbers (#n) and premise ids are those of premises.md, which has the full
 map for reviewers. The citation lint checks that every Lean theorem a row names is cited by the result the
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
-**Last full reproduction:** `./reproduce.sh --all` at commit 04e2105 (2026-12-18, Lean 4.36.0, rustc
-1.93.1): all 377 Lean theorems checked with standard axioms only, every test that isn't marked ignored passed
-(one is), and all 93 reports identical to their golden files. It covers the directed duties and the surplus
-(`ae justify surplus`), which came after the previous full run. Since then `ae justify surplus` was rebuilt without a
-horizon (its earlier version took points near the last round at face value, and said a taker gets a surplus under both
-readings of when a dialogue ends), and the route to far goods by use (R16, F9) and the route by conflict-freedom (#61) were added: 420 theorems. These
-pass the Lean check and the default tests; rerun the script to cover them.
+**Last full reproduction:** `./reproduce.sh --all` at commit 8cddb8c (2026-12-19, Lean 4.36.0, rustc
+1.93.1): all 420 Lean theorems checked with standard axioms only, every test that isn't marked ignored passed
+(one is), and all 93 reports identical to their golden files. The report step was run twice. The script used
+`rust/target/release/ae` even where `CARGO_TARGET_DIR` sent the build elsewhere, so its first pass checked an older
+binary, and two reports differed. With the script fixed to use the binary it builds, that step alone was
+repeated on the same build, its reports split in two lanes, and all 93 matched.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
