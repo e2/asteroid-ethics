@@ -174,8 +174,8 @@ Done:
    are covered too (GE1–GE8, PI1–PI16). The PGC's duty of assistance "at no comparable cost" is encoded and
    tested over whole histories (`ae justify necessity`, `ae justify surplus`): it fails for a surplus where
    dialogues presuppose the particular units held; where some unit will do it stands if units are no fewer than
-   robots, and then no title to the units lasts until release (`some_unit_iff`, `no_lasting_title`). Still to do: read
-   Gewirth (1978), and precaution about agency as a custody graded by probability.
+   robots, and then no title to the units lasts until release (`some_unit_iff`, `no_lasting_title`). *Reason and Morality* (1978) is read
+   in part (RM1–RM16). Still to do: its full derivation (chapters 2 and 3), and precaution about agency as a custody graded by probability.
 8. **Burdens: goods that cost their holder.** Done for two robots (#40, `ae justify burdens`): consent
    is required under the instrument reading (R14), and negligence is a convention (C12). In the engine with
    imposition and spreading (kernel.md §9.3): nothing fails under either reading, because the kernel counts

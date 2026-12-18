@@ -31,9 +31,8 @@ a document calling a question resolved agrees with it):
 
 Also open, from the strategy (strategy.md):
 - whether proportion over time is forced by anything beyond the test (#39: it isn't by the test);
-- Gewirth (1978), to check justification.md §8 against his own text (Beyleveld 1991 is read in part,
-  literature BE1–BE13, and Gewirth's article of 1979 and replies of 1984 in full, GE1–GE8 and RG1–RG15; the steps are checked
-  against both); Beyleveld (2012) is open access but its host refuses automated download;
+- the derivation in Gewirth (1978), chapters 2 and 3, to check justification.md §8 step by step against his own text (the
+  book is read in part, RM1–RM16; Beyleveld 1991 in part, BE1–BE13; the article of 1979 and the replies of 1984 in full, GE1–GE8 and RG1–RG15); Beyleveld (2012) is open access but its host refuses automated download;
 - the surplus, when any unit will do (#26, `ae justify surplus`), is settled. The duty to give can be met over
   whole histories exactly when units are no fewer than robots (`some_unit_iff`). A short rule states what
   counts, the rule of claims, but it names no unit, and no rule with lasting title does better

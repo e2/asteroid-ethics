@@ -456,6 +456,39 @@ An agent may keep its principle to itself (RG6) or make no claim at all (RG7); o
 done neither. The two objections that remain, what my need has to do with your reasons (RG8) and where the
 first value comes from (RG9), fall on the bridge, as before.
 
+## Gewirth, *Reason and Morality* (1978)
+
+Chicago: University of Chicago Press. Read: part, from a scan (the preface; pp. 41–47, the method; 88–101, the
+amoralist and the concept of a right; 126–127; 131–132; 135–136; 152–159, whether the principle can be asserted outright; 215; 217–219
+and 226–230, the duty to rescue; 239–241, property; 248; 299–308, the minimal state and consent; 312–317, the supportive state; 334–335;
+341–342). Not read: the rest of chapters 1–3, where the derivation is given in full, and most of chapters 4 and 5.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| RM1 | Action contains judgments that "can be expressed in words": the agent "says in his heart" that it acts for its purpose. A dialectical method starts from what an interlocutor says and asks what that implies | 42–43 | (method) | **nearer than it looks**: to use his method on action, Gewirth first turns the act into a saying. Here the saying is given, since a norm is proposed (justification.md §8, what arguing adds) |
+| RM2 | The amoralist, if rational and wanting its own basic good, accepts "I ought to do X"; that entails "I ought to be free to do X", and so that others ought not to interfere, on the same criterion | 89–95 | A | **the prevention step** (FB2), in his own text. It is argued there, with "ought" kept prudential. The model doesn't use it: what others may not do is read off a proposer's presupposition, not off its purposes |
+| RM3 | The claim covers only the necessary goods of agency. An agent "would not contradict himself if he were to deny that he has rights to other goods", such as Cadillacs or paintings | 88 | A | **the reading by need, stated**: the far-goods boundary (#4, R16), drawn by Gewirth himself. By need nothing with a substitute is protected (`need_protects_iff`), so his argument gives no direct right to any particular thing |
+| RM4 | The agent claims help only where its own efforts fail, or it would be "burdened with an unfulfillable profusion of claims to assistance" | 88 | A | **agrees in kind**: claims to help must be ones that can all be met. The model says when they can: units no fewer than robots (`some_unit_iff`) |
+| RM5 | Rights to the conditions of action can't first be earned, since earning them takes action, and "presupposes the very rights it purports to justify" | 127 | A | **agrees**: the body before goods (#1 before #3). Here too acquiring rests on control of one's own body, which no one acquires |
+| RM6 | Acting on one's own right means maintaining the conditions of one's agency against others' attempts on them; where they succeed, "he is no longer an agent" in that situation | 136 | B | **differs**: in the model a robot whose body is seized goes on being the proposer whose dialogue counts (R1). Read by actual control only, the standard fails its own test (`actual_fails_every`) |
+| RM7 | Is "what logically must be accepted by every agent is right" a premise? If so the argument rests on a normative premise, and an advertiser who must call its products good would prove them good. His answer: "right" here is only rational correctness, "the premise assumed by all uses of reasoning" | 154–156 | E | **the bridge, seen and answered**: he holds the step to be no moral premise. The model holds it to be one (`bridge_needed`, `publicity_needed`). His own advertiser shows why: that everyone in a role must accept p doesn't make p so |
+| RM8 | The principle's truth "cannot be completely separated from what agents must accept", and this is no real limitation, since action is the whole context of morality | 158 | (method) | **agrees** with how the results here are stated: facts about what can be proposed (GE2, BE1) |
+| RM9 | Carr, on the beach, lets Davis drown: the duty to rescue, at no comparable cost, owed to Davis | 217–219 | A | **RG3's case**. With one rescuer and no good asked for it is a duty to act, which the model refutes only where performing it crowds out arguing (`crowding_out_refuted`, `compatible_duty_passes`) |
+| RM10 | Against Nozick's objection, that a right to life isn't a right to means "when other persons already have rights over these": the agent must "adjust his own rights" to others', and what is needed more for agency comes first. Nor does Carr lose freedom, since as rational he consents | 227–228 | A | **the dispute over #26, in his words**: he doesn't deny the holding, he weighs it. The test has no weighing. And consent in the model is an act of letting go (R5), never one inferred from what a robot ought to accept |
+| RM11 | Property rights are justified mainly because they result from productive work and make more of it possible; they are limited by others' well-being. One may steal to keep oneself or one's family from starving | 240–241 | A | **the ground for property besides need** that justification.md §8 asks for: work, and what it allows. It is instrumental, so it yields to need at once. Here need gives no title (#26), and work adds nothing to first possession except on abandonment (#29, C7) |
+| RM12 | Distribution: against keeping holdings that came from just acquisition and exchange (Nozick), and against equalising (Rawls). Basic goods go to those who can't get them, by taxes on all who can pay, "in proportion to their ability" | 312–316 | A | **refuted as a taking** (the levy, #20, #37). It answers RG3 without naming a unit: the duty falls on everyone by a share. But whoever pays loses some particular good without letting it go, which is what a rule under need can't avoid (`no_lasting_title`, proved for two units and two robots) |
+| RM13 | Why not leave it to individuals? The need recurs and touches many; aid must be assured, impartial, and shared fairly | 315 | B | a reason of fact for an institution. It bears on who runs a duty, not on whether there is one |
+| RM14 | Is large-scale help owed by anyone in particular? Some say by no one, so it is beyond duty; he says by the most fortunate, who can give at no comparable cost | 334–335 | A | **his answer to Singer** (RG3), given before the question was put: the largest holder. As a rule that fixes the unit it is refuted ("given", `ae justify surplus`) |
+| RM15 | Everyone has the duty to prevent basic harm, but enforcement needs public rules and officials, since random individuals would give neither stability nor uniform sanctions. Consent to the criminal law is "rational and necessary", not optional | 299–303 | A | **half agrees**: anyone may stop an aggression, up to its degree, while it lasts (#5, #36). That officials alone may do it is a privilege, refuted unless the rest agree by acts (#23, kernel.md §11) |
+| RM16 | Violence is at most a last resort, "signalizing the breakdown of rational communication and argument and hence of the PGC in its primary application" | 215 | B | **agrees**, from his side: argument is where his principle first applies |
+
+What it adds: the two accounts differ at a place Gewirth names. He claims rights only to what agency needs (RM3),
+which is the reading by need; the model protects what a proposal uses (R16). From his reading property needs a ground of its
+own, and he gives one, productive work (RM11). It serves agency, so it gives way to need by design, and
+taxation for the poor is then no puzzle for him (RM12). So his theory is consistent where justification.md §8 looked for a tension: he
+wants no title that lasts against need. What he gives up is what the model calls possession. And he states the bridge as an objection to
+himself, and answers that it is only reason (RM7). Whether it is, is the one question left between a Gewirthian and the model's claim that it is a premise.
+
 ## Gewirth, "The Basis and Content of Human Rights" (1979)
 
 *Georgia Law Review* 13: 1143–70, reprinted there from *Human Rights: Nomos XXIII*. Read: full. A short
@@ -902,8 +935,8 @@ justification.md §9 and Lean `AE.Form`, which checks a two-field analogue (fact
   Frederick (2013, read: FR1–FR6); Dominiak (2017, 2019) on compossibility and easements by necessity;
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
-On dialectical necessity: Gewirth, *Reason and Morality* (1978), known here through Beyleveld (1991, read in
-part: BE1–BE13), his article of 1979 (GE1–GE8), his replies to critics (1984: RG1–RG15) and Fuenmayor and Benzmüller (FB1–FB6); the rest of Beyleveld's 66 objections, first 35
+On dialectical necessity: the rest of Gewirth, *Reason and Morality* (1978, read in part: RM1–RM16), above all the full derivation
+(chapters 2 and 3); the rest of Beyleveld's 66 objections, first 35
 (a prudential "ought" on others), 42–45 (superior agents), 50 (Scheuermann) and 54 (equal powerlessness);
 Beyleveld and Pattinson on precautionary reasoning about agency. Pilon, "Ordering Rights
 Consistently: Or What We Do and Do Not Have Rights To" (*Georgia Law Review* 13, September 1979), on *Reason

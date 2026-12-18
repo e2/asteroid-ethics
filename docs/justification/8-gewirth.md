@@ -9,8 +9,7 @@ prospective purposive agent, so it must grant the same rights to every such agen
 Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
 *dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
 assertion about the world. (The steps below are checked against Beyleveld's chs. 2 and 3, literature
-BE1–BE13, and against Gewirth's article of 1979, GE1–GE8, and his replies to critics of 1984, RG1–RG15; *Reason and Morality* itself is still
-in the reading queue.)
+BE1–BE13, and against Gewirth's article of 1979, GE1–GE8, and his replies to critics of 1984, RG1–RG15; *Reason and Morality* itself is read in part, RM1–RM16, not yet the full derivation.)
 
 **A machine-checked Gewirth.** Fuenmayor and Benzmüller (2018) formalise the argument in Isabelle/HOL. They
 use a dyadic deontic logic (Carmo and Jones), with Kaplan's contexts standing for an agent's standpoint, so
@@ -156,7 +155,15 @@ So the question between Gewirth and the model is whether a dialogue presupposes 
 use, R16; or R11; or R10 for duress), or only some of what would serve. The second makes room for the duty.
 Its price isn't the surplus: it is lasting title to units that are substitutes, and standing room where other
 room is free (`need_protects_iff`). Gewirth wants to keep "the bulk of their property" for the givers.
-He needs a ground for property besides need for that, and then has to say why that ground yields to need.
+He needs a ground for property besides need for that. *Reason and Morality* gives one: property results from productive work
+and makes more of it possible, and it is limited by others' well-being (1978, p. 241). That ground serves agency, so it yields to need by
+design, down to stealing to keep from starving (p. 240). His position is therefore consistent, and the price is one he would
+pay: no title that lasts against need. He reads by need from the start, since an agent that denied having rights to
+other than the necessary goods would not contradict itself (p. 88).
+
+He also sees the bridge. If the argument needs "what logically must be accepted by every agent is right", it rests
+on a normative premise, as an advertiser's having to call its products good doesn't make them good (pp. 154–155). He answers that
+"right" here means only what reasoning itself requires (p. 156). The model counts the step as a premise (§9).
 
 Pilon (1979) builds libertarian rights on Gewirth's own argument, and is the nearest neighbour to the model
 among Gewirth's readers. He rejects welfare rights as inconsistent with the right to be left alone (pp. 147–148). For
