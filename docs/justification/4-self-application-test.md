@@ -62,6 +62,20 @@ no premise of uniformity (`argued_from`; `ae justify reliance`, "far, argued fro
 serve, no dialogue says anything (`not_argued_from`). So R11 follows from R16 and F9 for the goods F9 covers,
 and is a premise of its own only for the rest.
 
+**Why use and not need.** Because of "every". Publicity, the bridge's one normative premise (§9), says that a
+justified rule permits every proposal of it. A proposal made from one room uses that room, one made from another
+uses the other, and both are proposals. So publicity asks that each held means a robot could argue from be left to
+it, which is the reading by use and nothing more (Lean `publicity_by_use`). The reading by need weakens "every" to
+"some": each robot must be permitted some proposal, from somewhere (`some_proposal_by_need`). Then the rule chooses
+where each may argue. A rule that takes everything from everyone and leaves each a cell to argue in passes
+(`cell_passes_by_need`). So does one that moves each robot on every round, so that it always has somewhere to
+argue and never finishes an argument longer than a round (`moved_on`). Those aren't rules that permit their own
+criticism; they permit it where it does no harm to them. So R16 is no further premise for whoever grants the bridge by way of publicity.
+
+What is left to a critic is how to count proposals. If a proposal is told apart by its content alone, then "every proposal"
+is met when each content can be put from somewhere, and need returns, cell included. The model's rules give verdicts on uses
+after histories, and an act is the uses it makes, so it counts proposals by what they use.
+
 A critic can reject R16, at that price, or say that a robot rarely argues from its far goods. The second
 doesn't help: the counted dialogues are those it could begin, for goods as for bodies. A critic can also say
 that R16 should ask what arguing as such requires, not what one dialogue uses. That is the reading by need,

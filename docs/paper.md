@@ -157,7 +157,10 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    A dialogue may presuppose the means it *uses*, or only that something that would serve is left (R16). By the second
    reading a robot may be evicted from the room it argues in wherever another is free (`need_protects_iff`), so
    a critic who grants standing room reads by use. But by use every held good that can serve in arguing is protected,
-   needed or not, at every length (`use_protects_iff`, `argued_from`). Which goods can serve is a question of fact (F9). Where the line by need runs
+   needed or not, at every length (`use_protects_iff`, `argued_from`). Nor is use a further premise: the bridge's publicity
+   (§9) says that a justified rule permits *every* proposal of it, from whatever its proposer could argue from
+   (`publicity_by_use`). Asking only for *some* proposal lets a rule take everything and leave each robot a cell to
+   argue in (`cell_passes_by_need`). Which goods can serve is a question of fact (F9). Where the line by need runs
    is itself a theorem: a good linked to a dialogue's means by a chain of needs, each without substitutes,
    is protected with no further premise (`chain_refutes`); a good no chain reaches leaves the test silent
    (`unreached_silent`); and a good needed only as one of several substitutes is not protected on its own

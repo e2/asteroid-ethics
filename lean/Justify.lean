@@ -1640,6 +1640,173 @@ theorem no_lasting_title (x y : R) (hxy : x ≠ y) (N : List (Bool → Option R)
       split at hn <;> cases hn
     | i + 1, _, h2 => simp at h2
 
+/-! **The rule of claims is the counted dialogues, at every length.** Whether a dialogue counts asks about every later
+point: can it be met beside the earlier ones, whatever follows (`Later`)? The rule of claims asks only about the present:
+can the claims be met, whichever units their robots let go of (`Now`)? The two agree (`later_iff_now`), because
+any pattern of letting go can be brought about by some continuation (`all_patterns`): each robot in turn takes every
+unit, which lets nothing go, and drops those it is to let go. So the dialogues counted round by round are the same,
+for any number of robots and units, both readings of when a dialogue ends (`one`), any constraint on norms besides
+(`start`, such as every robot's claim to the use of some unit) and any rule for dialogues begun at once (`tie`)
+(`claims_count`). -/
+
+/-- What is left of a claim to some unit of `S` once the units in `D` are let go. If one release ends it (`one`),
+all or nothing; otherwise the units not let go. -/
+def lapse (one : Bool) (S D : K → Prop) : K → Prop :=
+  fun k => S k ∧ (one = true → ∀ j, S j → ¬ D j) ∧ ¬ D k
+
+theorem lapse_lapse (one : Bool) (S D E : K → Prop) :
+    lapse one (lapse one S D) E = lapse one S (fun k => D k ∨ E k) := by
+  funext k
+  apply propext
+  cases one
+  · simp only [lapse, Bool.false_eq_true, false_implies, true_and, not_or, and_assoc]
+  · simp only [lapse, true_implies, not_or]
+    constructor
+    · rintro ⟨⟨hS, hD, hk⟩, hE, hEk⟩
+      exact ⟨hS, fun j hj => ⟨hD j hj, hE j ⟨hj, hD, hD j hj⟩⟩, hk, hEk⟩
+    · rintro ⟨hS, h, hk, hEk⟩
+      exact ⟨⟨hS, fun j hj => (h j hj).1, hk⟩, fun j hj => (h j hj.1).2, hEk⟩
+
+theorem letsGo_one (x : R) (k : K) (a : K → Option R) : ¬ LetsGo x k [a] := by
+  rintro ⟨i, g, g', _, h2, _⟩
+  simp at h2
+
+theorem letsGo_cons (x : R) (k : K) (a b : K → Option R) (l : List (K → Option R)) :
+    LetsGo x k (a :: b :: l) ↔ (a k = some x ∧ b k = none) ∨ LetsGo x k (b :: l) := by
+  constructor
+  · rintro ⟨i, g, g', h1, h2, h3, h4⟩
+    cases i with
+    | zero =>
+      simp at h1 h2
+      subst h1; subst h2
+      exact Or.inl ⟨h3, h4⟩
+    | succ i => exact Or.inr ⟨i, g, g', by simpa using h1, by simpa using h2, h3, h4⟩
+  · rintro (⟨h1, h2⟩ | ⟨i, g, g', h1, h2, h3, h4⟩)
+    · exact ⟨0, a, b, by simp, by simp, h1, h2⟩
+    · exact ⟨i + 1, g, g', by simpa using h1, by simpa using h2, h3, h4⟩
+
+/-- The last round of `a :: l`. -/
+def lastOf (a : K → Option R) : List (K → Option R) → (K → Option R)
+  | [] => a
+  | b :: l => lastOf b l
+
+theorem letsGo_append (x : R) (k : K) (u : List (K → Option R)) : ∀ (l : List (K → Option R)) (a : K → Option R),
+    LetsGo x k (a :: (l ++ u)) ↔ LetsGo x k (a :: l) ∨ LetsGo x k (lastOf a l :: u) := by
+  intro l
+  induction l with
+  | nil => intro a; simp [lastOf, letsGo_one]
+  | cons b l ih => intro a; simp only [List.cons_append, letsGo_cons, ih b, lastOf, or_assoc]
+
+theorem lastOf_append (g : K → Option R) : ∀ (l : List (K → Option R)) (a : K → Option R),
+    lastOf a (l ++ [g]) = g := by
+  intro l
+  induction l with
+  | nil => intro a; rfl
+  | cons b l ih => intro a; exact ih b
+
+/-- Any pattern of letting go, by any finite list of robots, comes about in some continuation. -/
+theorem all_patterns (D : R → K → Prop) : ∀ (l : List R) (g : K → Option R),
+    ∃ u, ∀ x k, LetsGo x k (g :: u) ↔ x ∈ l ∧ D x k := by
+  classical
+  intro l
+  induction l with
+  | nil => intro g; exact ⟨[], fun x k => by simp [letsGo_one]⟩
+  | cons y l ih =>
+    intro g
+    obtain ⟨u, hu⟩ := ih (fun k => if D y k then none else some y)
+    refine ⟨(fun _ => some y) :: (fun k => if D y k then none else some y) :: u, fun x k => ?_⟩
+    rw [letsGo_cons, letsGo_cons, hu]
+    simp only [reduceCtorEq, and_false, false_or, List.mem_cons, Option.some.injEq]
+    constructor
+    · rintro (⟨rfl, h⟩ | ⟨h, hd⟩)
+      · refine ⟨Or.inl rfl, ?_⟩
+        by_cases d : D y k
+        · exact d
+        · simp [d] at h
+      · exact ⟨Or.inr h, hd⟩
+    · rintro ⟨rfl | h, hd⟩
+      · exact Or.inl ⟨rfl, by simp [hd]⟩
+      · exact Or.inr ⟨h, hd⟩
+
+/-- A dialogue on some unit: its robot, the round it began in, and the rounds since. -/
+structure Dlg (K R : Type) where
+  who : R
+  start : K → Option R
+  since : List (K → Option R)
+
+/-- The units a dialogue still stands on after the further rounds `u`. -/
+def Dlg.left (one : Bool) (d : Dlg K R) (u : List (K → Option R)) : K → Prop :=
+  lapse one (fun k => d.start k = some d.who) (fun k => LetsGo d.who k (d.start :: (d.since ++ u)))
+
+/-- If any unit is left to stand on, some one of them is its robot's. -/
+def metBy (x : R) (S : K → Prop) (a : Assignment K R) : Prop := (∃ k, S k) → keepsSome x S a
+
+/-- The dialogues can be met together at every later point, whatever follows. -/
+def Later (one : Bool) (start : Assignment K R → Prop) (C : List (Dlg K R)) : Prop :=
+  ∀ u, ∃ a, start a ∧ ∀ d ∈ C, metBy d.who (d.left one u) a
+
+/-- The claims as they stand can be met together, whichever units each robot lets go of. -/
+def Now (one : Bool) (start : Assignment K R → Prop) (C : List (Dlg K R)) : Prop :=
+  ∀ D : R → K → Prop, ∃ a, start a ∧ ∀ d ∈ C, metBy d.who (lapse one (d.left one []) (D d.who)) a
+
+theorem left_append (one : Bool) (d : Dlg K R) (u : List (K → Option R)) :
+    d.left one u = lapse one (d.left one []) (fun k => LetsGo d.who k (lastOf d.start d.since :: u)) := by
+  unfold Dlg.left
+  rw [lapse_lapse]
+  congr 1
+  funext k
+  rw [letsGo_append, List.append_nil]
+
+theorem later_iff_now (one : Bool) (start : Assignment K R → Prop) (C : List (Dlg K R)) (g : K → Option R)
+    (now : ∀ d ∈ C, lastOf d.start d.since = g) : Later one start C ↔ Now one start C := by
+  constructor
+  · intro h D
+    obtain ⟨u, hu⟩ := all_patterns D (C.map (·.who)) g
+    obtain ⟨a, ha, met⟩ := h u
+    refine ⟨a, ha, fun d hd => ?_⟩
+    have := met d hd
+    rw [left_append, now d hd] at this
+    have e : (fun k => LetsGo d.who k (g :: u)) = D d.who := by
+      funext k
+      exact propext ((hu d.who k).trans ⟨fun c => c.2, fun c => ⟨List.mem_map_of_mem hd, c⟩⟩)
+    rwa [e] at this
+  · intro h u
+    obtain ⟨a, ha, met⟩ := h (fun x k => LetsGo x k (g :: u))
+    refine ⟨a, ha, fun d hd => ?_⟩
+    rw [left_append, now d hd]
+    exact met d hd
+
+/-- The dialogues counted after a history (newest round first), under a criterion for whether dialogues can stand
+together: those counted before go on, and of those each robot begins in the new round, `tie` picks which count, by
+asking the criterion which groups of them can stand beside the earlier ones. (A robot that holds nothing begins
+a dialogue that stands on nothing and asks nothing.) -/
+def counted (crit : List (Dlg K R) → Prop) (tie : (List (Dlg K R) → Prop) → List (Dlg K R) → List (Dlg K R))
+    (robots : List R) : List (K → Option R) → List (Dlg K R)
+  | [] => []
+  | g :: h =>
+    let C := (counted crit tie robots h).map (fun d => ⟨d.who, d.start, d.since ++ [g]⟩)
+    let new := robots.map (fun x => ⟨x, g, []⟩)
+    tie (fun G => (∀ d ∈ G, d ∈ new) ∧ crit (C ++ G)) new ++ C
+
+/-- **The rule of claims, at every length.** -/
+theorem claims_count (one : Bool) (start : Assignment K R → Prop)
+    (tie : (List (Dlg K R) → Prop) → List (Dlg K R) → List (Dlg K R)) (robots : List R)
+    (h : List (K → Option R)) :
+    counted (Later one start) tie robots h = counted (Now one start) tie robots h := by
+  induction h with
+  | nil => rfl
+  | cons g h ih =>
+    simp only [counted, ih]
+    congr 2
+    funext G
+    apply propext
+    refine and_congr_right fun hG => later_iff_now one start _ g fun d hd => ?_
+    rcases List.mem_append.1 hd with hd | hd
+    · obtain ⟨e, _, rfl⟩ := List.mem_map.1 hd
+      exact lastOf_append g e.since e.start
+    · obtain ⟨x, _, rfl⟩ := List.mem_map.1 (hG d hd)
+      rfl
+
 end Necessity
 
 /-! ## Copies (F5; `ae justify --copyable`, result 7)
@@ -5402,6 +5569,52 @@ theorem publicity_iff [Nonempty P] (allows : N → U → Prop) (proposing : N �
   · rintro ⟨arg, uni⟩ n j q
     obtain ⟨p, hp⟩ := arg n j
     exact uni n j p q hp
+
+/-! ### Use or need, decided by publicity (R16)
+
+A robot can argue from any of the means it holds that serve (`AE.Reach`). Publicity says that a justified rule permits *every*
+proposal of it, and a proposal made from one room is a different act, with different uses, from a proposal made from another.
+So publicity asks for exactly the reading by use (`publicity_by_use`). The reading by need is what is left if each robot
+need only be permitted *some* proposal (`some_proposal_by_need`): then the rule may choose where each argues from. A rule
+that leaves each robot one cell to argue in, and takes everything else, passes (`cell_passes_by_need`), and
+so does a rule that moves each robot on every round, so that no argument longer than a round is ever finished
+(`moved_on`). -/
+
+theorem publicity_by_use {R M : Type} (allows : N → R × M → Prop) (held : R → M → Prop) (serves : M → Prop)
+    (Justified : N → Prop) :
+    Publicity allows (fun _ (p : {p : R × M // held p.1 p.2 ∧ serves p.2}) u => u = p.1) Justified ↔
+      ∀ n, Justified n → ∀ x, AE.Reach.ByUse (held x) serves (fun m => allows n (x, m)) :=
+  ⟨fun pub n j x m h s => pub n j ⟨(x, m), h, s⟩ (x, m) rfl,
+    fun use n j p u e => by rw [e]; exact use n j p.1.1 p.1.2 p.2.1 p.2.2⟩
+
+theorem some_proposal_by_need {R M : Type} (allows : N → R × M → Prop) (serves : M → Prop) (n : N) :
+    (∀ x, ∃ m, serves m ∧ permitsAct allows n (fun u => u = (x, m))) ↔
+      ∀ x, AE.Reach.ByNeed serves (fun m => allows n (x, m)) :=
+  ⟨fun h x => let ⟨m, s, a⟩ := h x; ⟨m, s, a (x, m) rfl⟩,
+    fun h x => let ⟨m, s, a⟩ := h x; ⟨m, s, fun u e => by rw [e]; exact a⟩⟩
+
+/-- A rule that permits each robot one cell, and nothing else, passes by need; by use it fails for any robot that holds
+anything else it could argue from. -/
+theorem cell_passes_by_need {R M : Type} (held : R → M → Prop) (serves : M → Prop) (cell : R → M)
+    (ok : ∀ x, serves (cell x)) :
+    (∀ x, AE.Reach.ByNeed serves (fun m => m = cell x)) ∧
+      ∀ x m, held x m → serves m → m ≠ cell x → ¬ AE.Reach.ByUse (held x) serves (fun m => m = cell x) :=
+  ⟨fun x => ⟨cell x, ok x, rfl⟩, fun _ m h s ne use => ne (use m h s)⟩
+
+/-- With two means that serve, a rule can leave a robot one at every round and never the same one twice running. -/
+theorem moved_on {M : Type} (serves : M → Prop) (u v : M) (ne : u ≠ v) (hu : serves u) (hv : serves v) :
+    ∃ allowed : Nat → M → Prop, (∀ t, AE.Reach.ByNeed serves (allowed t)) ∧
+      ∀ t m, ¬ (allowed t m ∧ allowed (t + 1) m) := by
+  refine ⟨fun t m => m = if t % 2 = 0 then u else v, fun t => ⟨_, ?_, rfl⟩, ?_⟩
+  · split <;> assumption
+  · rintro t m ⟨h1, h2⟩
+    rcases Nat.mod_two_eq_zero_or_one t with e | e
+    · have e' : (t + 1) % 2 = 1 := by omega
+      simp [e] at h1; simp [e'] at h2
+      exact ne (h1.symm.trans h2)
+    · have e' : (t + 1) % 2 = 0 := by omega
+      simp [e] at h1; simp [e'] at h2
+      exact ne (h2.symm.trans h1)
 
 /-! ### The challenger (the "why do you ask?" argument)
 

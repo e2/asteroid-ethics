@@ -126,6 +126,11 @@ the facts: a rule that is challenged, counted justified and permits no proposal 
 with all of them (`challenge_premise_needed`). The global sceptic's "why argue at all?" challenges every
 rule, and so accepts argumentative justification, all of P1 (`global_challenge_iff`).
 
+**"Every proposal" decides use against need.** A robot can argue from any of several things it holds, and each gives a
+different proposal, with different uses. Publicity covers them all, and so protects every held means a robot could argue from
+(`publicity_by_use`). Weakened to some proposal for each robot, it protects none in particular, and a rule that leaves each a
+cell to argue in passes (`some_proposal_by_need`, `cell_passes_by_need`). That derives R16 from publicity (§4).
+
 **Publicity's variants.** "Publicity" names four different premises, and they are not interchangeable:
 (a) every proposal of a justified rule is permitted (`Publicity`); (b) the same, on the rules someone
 challenges (`bridge_on_challenged`); (c) every proposer's means are permitted (`MeansPublic`); (d) as (a),

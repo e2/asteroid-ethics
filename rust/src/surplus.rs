@@ -17,7 +17,7 @@
 //! makes **the rule of claims** (`World::claims`): holding units gives a robot a claim to some one of them, if every
 //! claim can still be met beside it, now and after any releases. It looks at no future round, so it has no horizon.
 //! `World::enumerate` follows every dialogue through every later point instead, up to a last round, and the two are
-//! compared: a dialogue begun within three rounds of the last one can count there only because the conflict it leads
+//! compared (Lean `claims_count`: they agree at every length): a dialogue begun within three rounds of the last one can count there only because the conflict it leads
 //! to is cut off. (An earlier version of this report took such points at face value.)
 //!
 //! Dialogues begun in the same round can each agree with the earlier ones and still not all be met together. Two

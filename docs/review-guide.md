@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 6,300 lines, 385 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 6,500 lines, 398 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -116,7 +116,7 @@ an outside view:
    the test demands it of a holder's dialogue, given that a dialogue stands on what its robot holds. That is
    a fact for what arguing needs (F3) and a premise for far goods (R11, or R10's duress). R11 follows from
    two smaller steps: a dialogue presupposes the means it uses, not only that something would serve (R16), and
-   any good a robot holds can serve in arguing (F9) (`argued_from`). Is R16 argumentation ethics' own? Rejecting it also gives
+   any good a robot holds can serve in arguing (F9) (`argued_from`). R16 follows from publicity if proposals are told apart by what they use (`publicity_by_use`): are they? Rejecting it also gives
    up the room a robot argues in wherever another is free (`need_protects_iff`). And is F9 true of enough goods?
 4. **Shared bodies** (#60, open question 015). For an organ part of two arguers' bodies, the exclusive
    reading lets no rule pass and the use reading refutes the twin who would stop it; the model picks the

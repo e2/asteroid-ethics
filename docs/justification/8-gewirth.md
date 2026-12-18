@@ -124,8 +124,8 @@ may use some unit. Whether that can be met depends on what the holder's counted 
 *some* unit its robot stands on stays its own, and a robot in need has a claim to some unit (Lean at any
 length; `ae justify surplus`, two and three robots). What counts then has a short statement, the *rule of
 claims*: holding units gives a robot a claim to some one of them, if every claim can still be met beside it,
-now and whatever is let go later; a claim ends as its robot lets go. It agrees with the counted dialogues on
-every history checked. Three things follow:
+now and whatever is let go later; a claim ends as its robot lets go. It picks
+the same dialogues as asking of every later point whether they can be met (`claims_count`). Three things follow:
 - *The duty stands, if there is enough.* The claims of all robots can be met after every history exactly when
   there are at least as many units as robots (`some_unit_iff`), if dialogues begun at once that can't all be
   met don't count. Every surviving norm then gives a robot in need the use of a unit when another holds them
