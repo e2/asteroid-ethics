@@ -9,7 +9,8 @@ prospective purposive agent, so it must grant the same rights to every such agen
 Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
 *dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
 assertion about the world. (The steps below are checked against Beyleveld's chs. 2 and 3, literature
-BE1–BE13; Gewirth's own book is still in the reading queue.)
+BE1–BE13, and against Gewirth's replies to critics of 1984, RG1–RG15; *Reason and Morality* itself is still
+in the reading queue.)
 
 **A machine-checked Gewirth.** Fuenmayor and Benzmüller (2018) formalise the argument in Isabelle/HOL. They
 use a dyadic deontic logic (Carmo and Jones), with Kaplan's contexts standing for an agent's standpoint, so
@@ -85,11 +86,21 @@ and the model has the same step in the test itself: a proposer must be guarantee
 presupposes. That shared step is where both arguments meet the is–ought objection: it is the bridge, that a justified
 rule passes the test (§9 below; paper.md §9), which stays a premise.
 
+**What arguing adds.** Two of Gewirth's critics describe agents his argument has trouble reaching. Kalin's
+egoist keeps its principle to itself: believing it advocates nothing to anyone (1984, pp. 131–141). Nielsen's
+amoralist makes no claim at all, only a threat (pp. 68–70). Gewirth has to show that acting already commits
+them to an "ought" addressed to others. An argument about norms needn't show that of its parties: to propose a
+norm is to address it to others, so a proposer has left both positions. The cost is scope. The test refutes
+what is proposed and says nothing to one that proposes nothing, though the norms that pass still judge what it
+does. So starting from argument gives publicity of *address* for free. It doesn't give the bridge's publicity,
+that a justification holds for anyone, which stays a premise (literature RG6–RG8).
+
 **Where they part: positive rights.** The formalised core gives only a negative claim right: others must
 not interfere with one's freedom and well-being. There the two arguments agree. Gewirth and Beyleveld hold
 that the same argument gives positive rights too, beside the negative ones and not derived from them: I ought
 to *have* my freedom and well-being, so others ought to help when I can't secure them unaided and they can help
-at no comparable cost (Beyleveld 1991, pp. 334–336, 348). Calling the omission a cause of harm applies the
+at no comparable cost (Beyleveld 1991, pp. 334–336, 348). In Gewirth's words the argument is "parallel to, and
+not derived from" the one for negative rights (1984, p. 229). Calling the omission a cause of harm applies the
 principle; it isn't the ground.
 
 In the model either route comes to the same thing: a needy robot's dialogue counts and presupposes that it
@@ -104,7 +115,13 @@ may use some unit. Whether that can be met depends on what the holder's counted 
   dialogue counts with its own unit named (the reading "what it needs" of `ae justify necessity`). Then "at
   no comparable cost" doesn't help, and the duty is refuted. But need alone doesn't name a unit where units
   are substitutes (#4). If a dialogue presupposes only that *some* unit stays its robot's, there is room, and
-  at such a point the two dialogues don't refute the duty.
+  at such a point the two dialogues don't refute the duty. This is the case Gewirth has in mind: others can
+  provide "out of their surplus while still preserving the bulk of their property" (1984, p. 242).
+
+What the second case still lacks is a rule. A verdict of the model says who may use which unit, and a claim to
+some unit from some holder names neither. Singer puts the question to Gewirth: with several able to rescue,
+who has the duty (1984, p. 36)? A duty that can be enforced has to choose the holder and the unit, and whether any such
+rule passes the test over whole histories is open (open.md).
 
 So the model takes Hoppe's side on positive rights, but for a surplus it does so on a premise a Gewirthian
 can reject. Beyleveld grounds a right in the need for the means of agency, not in having them (pp. 341–342); the
@@ -115,7 +132,10 @@ facie, and yield to what is more needed for agency (p. 54); the model's test ask
 treated with a protection proportional to the chance that it is one. The model's drones are the case: a
 robot that isn't yet autonomous is protected by custody (F7, R8). Under risk, custody permits exactly the
 risk operation needs (`risk_necessary`). Both are precautionary in structure, though the model grounds them
-in possibility and prevention, not probability of agency. Grading protection by the probability that a
+in possibility and prevention, not probability of agency. Gewirth himself grades the rights of beings that only
+approach agency by how far they have its abilities; Hill objects that being an agent has no degrees, or the
+abler would have more rights (1984, pp. 181–191, 225–227). The model is on Hill's side here: a dialogue counts or it
+doesn't. Grading protection by the probability that a
 being is a robot that argues is not modelled.
 
 **Scrutiny that carries over.** The standard objections to Gewirth bear on the model where it shares his

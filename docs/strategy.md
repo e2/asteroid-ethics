@@ -169,7 +169,8 @@ Done:
    and Locke's arguments as rules, and an arbiter in the engine itself.
 7. **Gewirth** (justification.md §8): compared with Fuenmayor and Benzmüller's Isabelle/HOL proof
    (literature FB1–FB6): their added premises are the model's bridge, prevention reading and persistence.
-   Beyleveld (1991) is read in part and §8 checked against it (BE1–BE13). Still to do: read Gewirth (1978),
+   Beyleveld (1991) is read in part and §8 checked against it (BE1–BE13); Gewirth's replies to
+   critics (1984) are read in full (RG1–RG15). Still to do: read Gewirth (1978),
    and encode the PGC's duty of assistance "at no comparable cost" as a rule in `ae justify necessity`
    (it fails for a surplus where dialogues presuppose the particular units held; where any unit will do,
    `omission_iff_room` leaves it room), and precaution about agency as a custody graded by probability.

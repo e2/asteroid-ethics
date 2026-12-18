@@ -424,6 +424,38 @@ rights. Gewirth's case for them doesn't rest on calling an omission a cause, and
 for a surplus rests on a dialogue presupposing the particular units its robot holds, which a Gewirthian can
 reject (BE11, BE12).
 
+## Regis (ed.), *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth* (1984)
+
+Chicago: University of Chicago Press. Read: full (the introduction, the twelve essays and Gewirth's replies,
+pp. 1–255; not the bibliography), from a scan. The essays are on *Reason and Morality* (1978). Hoppe,
+Habermas and Apel don't occur in the scanned text. Rows name the author of each claim; where Gewirth answers it, the row gives the page.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| RG1 | Gewirth: the case for positive rights is "parallel to, and not derived from" the one for negative rights. If others may leave me unhelped when I can't help myself, then I may lack well-being, which I can't accept | 228–229 | A | **confirms BE11** in his own words (he adds that he hasn't always made it clear). The step is the negative argument's, from "not forbidden" to "not guaranteed" (R2, BE4). Where the need and the holder's dialogues conflict is #26, `omission_iff_room` |
+| RG2 | Gewirth: those in need can be provided for by others "out of their surplus while still preserving the bulk of their property"; property rights come from productive work and can be overridden | 242–244 | A | **reading**, and the case #26 leaves open: refuted if the holder's dialogues presuppose the particular units held, with room if any unit will do (`omission_iff_room`). Work adds nothing to first possession here except on abandonment (#29, C7) |
+| RG3 | Singer: with four able people on the beach, who has the duty to rescue? The PGC can't say; nor whom to save when only one of two can be | 36–37 | A | **sharpens RG2**: the model's verdict says who may use *which* unit. A claim to some unit from some holder names neither, so a rule that enforces it must choose both, and that rule is what has to be tested (open.md) |
+| RG4 | Narveson: full negative rights leave positive ones no room, and positive ones conflict with each other; negative duties can all be met at once, by doing nothing | 97–98 | B | **agreed for the model's norms**: one verdict for all, with no conflict between its claims. Positive claims conflict at the last unit (`last_unit_no_room`), not always at a surplus |
+| RG5 | Narveson and Mack: calling an omission a cause of harm presupposes the duty it is meant to prove. The signalman causes the wreck because pulling the switch was already his job | 99–100, 164–165 | B | **agreed on the order**, as in BE13: entitlement first. Gewirth denies the circle: the harm caused is what makes the omission wrong, and its wrongness under the PGC is only the clue by which we pick it out as the cause (233–241) |
+| RG6 | Kalin: an egoist may hold its principle privately. Believing it advocates nothing and permits nothing; only a principle offered for groups to follow has to be one that others could endorse | 131–141 | C | **granted, and it marks what arguing adds** (justification.md §8): a norm in the model is *proposed*, so it is public by its form. A robot that keeps its principle to itself isn't refuted, only judged by the norms that pass. Gewirth answers that guiding action is already advocating (216) |
+| RG7 | Nielsen and Hare: an amoralist can defend its freedom with no claim of right: "Leave off me or else". Refusing to permit a thing isn't holding it impermissible | 56–58, 68–70, 78–81 | C | **granted for one that proposes nothing**: the test refutes standards, not conduct. One that offers a threat as its justification proposes "might makes right", refuted (#1, #2). Gewirth answers that a normal agent must use a prudential "ought" (212–214) |
+| RG8 | Hare and Raphael: the "ought" I address to others on my own prudential grounds gives *them* no reason, and owing needs a relation between two parties | 54–56, 87–88 | E | **the bridge's publicity again** (BE8). Gewirth grants the first point: slaves' "You ought to free us" states the slaves' reasons, not the masters' (218–219). So the force on others comes only with universalizing; here it is the premise that a justification holds for anyone |
+| RG9 | Hudson: the first step may be loaded, since "I do X for purpose E" already values E. And that I insist on a thing gives me no right to it | 119–122, 125–127 | E | **the is–ought objection**, met here by naming the bridge as a premise (justification.md §9). Gewirth allows that the first step may contain a value: what matters is that it is necessary (222–224) |
+| RG10 | Hudson: why claim a right to what I must already have in order to claim it? Gewirth: the right is for *future* agency | 126, 224 | (reply) | **agreed**: the standard that counts only the dialogue in progress fails its own test (`actual_fails_every`), and openness carries the claim forward (R4, #33) |
+| RG11 | Hill: being an agent has no degrees, so beings that only approach agency have no generic rights. If degrees of ability gave degrees of right, the abler would have more | 181–191 | B | **agreed in structure**: a robot's dialogue counts or it doesn't, and never-arguers are unprotected (#11). What protects a drone is the dialogue it will have (R8), not a share of a right. Gewirth keeps degrees for the marginal only, since *having* purposes has none (225–227) |
+| RG12 | Den Uyl and Machan: a criminal's treatment is called for "by the logic of his choice". Gewirth: that consent is rational, not given, and the same logic would cover welfare duties | 176, 245 | A | **a convention here**: estoppel's lasting exemption passes and isn't selected (#24). The reply doesn't carry over: the exemption rests on an act of aggression, and withholding uses no one's means (#6, #26) |
+| RG13 | Den Uyl and Machan: be free to use your resources so long as you don't forcibly stop others doing likewise. Gewirth: that permits dumping and pollution | 245–246 | A | **the model's rule is narrower**: it forbids using what is another's, not only stopping its use. A burden put on another needs its consent under the instrument reading (R14, #40) |
+| RG14 | Adams: the ground of the claim is that an agent sees itself as one whose life must "stand justified under rational criticism", not that it has wants | 21 | A | **a step toward argumentation ethics**: it moves the ground from acting to justifying, which is where the model starts. It is offered as a fact about agents, so it adds a premise; it doesn't derive the bridge |
+| RG15 | Bambrough: no supreme principle is needed. Criticism appeals "against his practice to the practice which is also his practice" | 39–51 | (method) | **compatible**: that is the form of the self-application test, a proposer's norm against what its proposing relies on. The model claims no supreme principle of morality, only which norms of use pass |
+
+What it adds: Gewirth's own statement of two points known here only through Beyleveld or not at all. The
+argument for positive rights stands beside the negative one (RG1), and it is meant to draw on a surplus
+(RG2), which is the case #26 leaves open. Singer's question (RG3) shows what a test of that case needs: a
+rule that says which holder gives which unit. The critics also locate what argument has that action lacks.
+An agent may keep its principle to itself (RG6) or make no claim at all (RG7); one that proposes a norm has
+done neither. The two objections that remain, what my need has to do with your reasons (RG8) and where the
+first value comes from (RG9), fall on the bridge, as before.
+
 ## Hoppe, "On the Ethics of Argumentation" (2016)
 
 Lecture at the Property and Freedom Society, 2016, as posted by the Libertarian Alliance (9 October 2016),
@@ -813,7 +845,7 @@ justification.md §9 and Lean `AE.Form`, which checks a two-field analogue (fact
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
 On dialectical necessity: Gewirth, *Reason and Morality* (1978), known here through Beyleveld (1991, read in
-part: BE1–BE13) and Fuenmayor and Benzmüller (FB1–FB6); the rest of Beyleveld's 66 objections, first 35
+part: BE1–BE13), his replies to critics (1984: RG1–RG15) and Fuenmayor and Benzmüller (FB1–FB6); the rest of Beyleveld's 66 objections, first 35
 (a prudential "ought" on others), 42–45 (superior agents), 50 (Scheuermann) and 54 (equal powerlessness);
 Beyleveld and Pattinson on precautionary reasoning about agency. The three stages (the agent must accept the
 generic conditions, then claim generic rights, then grant them to all) and Chitty's objection that the
