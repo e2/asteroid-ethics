@@ -454,8 +454,12 @@ defend those rights by freedom and non-aggression. He defines both without sayin
 libertarian ones qualify. The model has the same order: its test mentions no property and no aggression, and
 selects among rules that include their rivals. He marks one step as needing more work, that libertarian rules are the only
 ones free of conflict. The model proves uniqueness from a different premise, what arguing uses, and not from
-conflict-freedom, which it has no need to assume. So it supports his conclusion by another route; whether his own route also yields
-uniqueness is open.
+conflict-freedom, which it has no need to assume. His own route can be tested as well (ledger #61). For bodies it succeeds: with three
+robots or more, any universal rule that gives each body one decider, whatever the history, is self-ownership. For goods, freedom from
+conflict isn't enough, since a law that forbids every use is universal and conflict-free. Nor does it say what follows a theft, since
+it speaks of what happens when all obey. Three conditions complete it: a free good may be taken up, a holder may go on holding,
+and no claim ends by another's act. They belong to freedom, which he puts beside peace among the norms of argument; the third is close to
+the Kantian independence he adopts. With them, the libertarian law is the only one, after every history.
 
 Kheir (2023) states the use–ownership gap most sharply. A right to use that lapses when possession does
 (Bob moves into Alice's house while she travels) meets every condition Hoppe and Kinsella name. In the model

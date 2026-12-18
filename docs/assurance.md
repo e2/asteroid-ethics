@@ -11,7 +11,7 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 (one is), and all 93 reports identical to their golden files. It covers the directed duties and the surplus
 (`ae justify surplus`), which came after the previous full run. Since then `ae justify surplus` was rebuilt without a
 horizon (its earlier version took points near the last round at face value, and said a taker gets a surplus under both
-readings of when a dialogue ends), and the route to far goods by use (R16, F9) was added: 398 theorems. These
+readings of when a dialogue ends), and the route to far goods by use (R16, F9) and the route by conflict-freedom (#61) were added: 420 theorems. These
 pass the Lean check and the default tests; rerun the script to cover them.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
@@ -38,6 +38,7 @@ result needs of it.
 | goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5; taking up and letting go are modelled (D2) |
 | goods arguing doesn't need (#4) | `duress_forces_reliance` (with R10); `r_relabel_goods` (R11 reduced to a definition); `argued_from`, `not_argued_from`, `use_protects_iff`, `need_protects_iff`, `publicity_by_use` (with R16, F9) | `ae justify reliance` | as above | R16 with F9, R10 or R11, or for fiduciary robots F8 |
 | discrimination, sovereign and caste rules fail (#23) | `r_rename`, `impartial`, `discrimination_refuted`, `sovereign_refuted` | caste and privilege witnesses in `ae justify` | none | none |
+| conflict-freedom and universality give self-ownership with three robots or more; for goods they need freedom to take up, to go on holding, and independence of others' acts (#61) | `body_unique`, `lawful_unique`, `law_unique`, `thiefKeeps_passes` | none | none | none of R1–R4: the conditions are in the statements |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

@@ -6504,3 +6504,334 @@ theorem safety_every_horizon {S : Type} (step : S → S → Prop) (init safe I :
   fun n s r => hI s (invariant_holds step init I h0 hs n s r)
 
 end AE.Safety
+
+/-! ## Conflict-freedom and universality (Slenzok 2022, 2026; literature.md SL8)
+
+Slenzok grounds property in two things arguing presupposes: norms that exclude conflict if everyone follows
+them, and a community in which every arguer has the same rights. He leaves open whether only the libertarian
+rules qualify. Here a law says, after any history of a good, who may hold it next. It isn't assumed to
+name one robot, so that shared, forbidden and open goods are laws too.
+
+* **Bodies.** With three robots or more, a universal rule that gives each body one decider, whatever the
+  history, is self-ownership (`body_unique`). With two, "each decides for the other" is universal as well
+  (`crossed_universal`).
+* **Goods.** Not unique: `nobody` (no one may ever hold it) and `oneRound` (whoever holds it must leave it
+  after a round) are universal and conflict-free. What singles out first possession, as long as everyone
+  follows the law, is that a good lying free may be taken up (`Open`) and that its holder may go on holding it (`Keep`):
+  `lawful_unique`, and each condition is needed.
+* **After a wrong** the conditions say nothing, since they speak of what happens if all follow the law:
+  `thiefKeeps` meets every one of them. One more condition, that a claim doesn't end by another's act,
+  gives the libertarian law after every history (`law_unique`). -/
+
+namespace AE.Peace
+
+set_option linter.unusedSectionVars false
+
+variable {R : Type} [DecidableEq R]
+
+/-- A law for one good: after history `h`, may robot `y` hold it in the next round? -/
+abbrev Law (R : Type) := Hist R → R → Prop
+
+/-- The history is one in which every robot followed the law: whoever held the good was allowed to. -/
+def Lawful (L : Law R) : Hist R → Prop
+  | [] => True
+  | g :: h => Lawful L h ∧ ∀ y, g = some y → L h y
+
+/-- Every robot has the same rights: renaming the robots renames the permissions. -/
+def Universal (L : Law R) : Prop :=
+  ∀ σ : R → R, Function.Injective σ → ∀ h y, L (rename σ h) (σ y) ↔ L h y
+
+/-- If everyone follows the law, no two robots may hold a held good next. -/
+def ConflictFree (L : Law R) : Prop :=
+  ∀ h, Lawful L h → holder h ≠ none → ∀ y z, L h y → L h z → y = z
+
+/-- The same for a good nobody holds too: no race for it either. -/
+def RaceFree (L : Law R) : Prop := ∀ h, Lawful L h → ∀ y z, L h y → L h z → y = z
+
+/-- If everyone follows the law, a good nobody holds may be taken up by anyone. -/
+def Open (L : Law R) : Prop := ∀ h, Lawful L h → holder h = none → ∀ y, L h y
+
+/-- If everyone follows the law, whoever holds the good may go on holding it. -/
+def Keep (L : Law R) : Prop := ∀ h, Lawful L h → ∀ x, holder h = some x → L h x
+
+/-- The libertarian law: a good with no rightful holder is open to all, any other is its rightful holder's. -/
+def lib : Law R := fun h y => r h = none ∨ r h = some y
+
+/-! ### Bodies -/
+
+def swap (a b x : R) : R := if x = a then b else if x = b then a else x
+
+theorem swap_injective (a b : R) : Function.Injective (swap a b) := by
+  intro x y h
+  unfold swap at h
+  repeat' split at h
+  all_goals simp_all
+
+/-- **Self-ownership from universality.** With a third robot for any two, a universal rule that names a
+decider for a body names the body's own robot. -/
+theorem body_unique (three : ∀ x y : R, ∃ z, z ≠ x ∧ z ≠ y) (f : R → Holder R)
+    (universal : ∀ σ : R → R, Function.Injective σ → ∀ x, f (σ x) = (f x).map σ)
+    (x y : R) (h : f x = some y) : y = x := by
+  apply Classical.byContradiction
+  intro ne
+  obtain ⟨z, zx, zy⟩ := three x y
+  have u := universal (swap y z) (swap_injective y z) x
+  have hx : swap y z x = x := by simp [swap, Ne.symm ne, Ne.symm zx]
+  have hy : swap y z y = z := by simp [swap]
+  rw [hx, h, Option.map_some, hy] at u
+  exact zy (Option.some.inj u).symm
+
+/-- If it names a decider for one body, it does for every body. -/
+theorem body_every (three : ∀ x y : R, ∃ z, z ≠ x ∧ z ≠ y) (f : R → Holder R)
+    (universal : ∀ σ : R → R, Function.Injective σ → ∀ x, f (σ x) = (f x).map σ)
+    (x : R) (h : f x ≠ none) (y : R) : f y = some y := by
+  obtain ⟨w, hw⟩ := Option.ne_none_iff_exists'.mp h
+  have e := body_unique three f universal x w hw
+  subst e
+  have u := universal (swap w y) (swap_injective w y) w
+  have hs : swap w y w = y := by simp [swap]
+  rw [hs, hw, Option.map_some, hs] at u
+  exact u
+
+/-- With two robots, each deciding for the other is universal too. -/
+theorem crossed_universal (σ : Bool → Bool) (hσ : Function.Injective σ) (x : Bool) :
+    (some (!(σ x)) : Holder Bool) = (some (!x)).map σ := by
+  have h : σ true ≠ σ false := fun e => by cases hσ e
+  cases x <;> cases ht : σ true <;> cases hf : σ false <;> simp_all
+
+/-! ### Goods, while everyone follows the law -/
+
+/-- While everyone follows the libertarian law, the rightful holder is the holder. -/
+theorem lib_holder : ∀ h : Hist R, Lawful lib h → r h = holder h
+  | [], _ => rfl
+  | g :: h, l => by
+    have ih := lib_holder h l.1
+    cases e : r h with
+    | none => rw [r_title.p1 g h e]; rfl
+    | some x =>
+      rw [r_title.p2 g h x e]
+      cases g with
+      | none =>
+        have hh : holder h = some x := ih.symm.trans e
+        rw [ite_eq_left ⟨hh, rfl⟩]; rfl
+      | some y =>
+        have := l.2 y rfl
+        simp only [lib, e, reduceCtorEq, false_or, Option.some.injEq] at this
+        simp [holder, this]
+
+theorem lib_universal : Universal (lib (R := R)) := by
+  intro σ hσ h y
+  have inj : ∀ a b, σ a = σ b ↔ a = b := fun a b => ⟨fun e => hσ e, fun e => by rw [e]⟩
+  simp only [lib, r_rename σ hσ]
+  cases r h <;> simp [inj]
+
+theorem lib_conflictFree : ConflictFree (lib (R := R)) := by
+  intro h l held y z hy hz
+  rw [← lib_holder h l] at held
+  simp only [lib, held, false_or] at hy hz
+  exact Option.some.inj (hy.symm.trans hz)
+
+theorem lib_open : Open (lib (R := R)) := fun h l e _ => Or.inl ((lib_holder h l).trans e)
+
+theorem lib_keep : Keep (lib (R := R)) := fun h l _ e => Or.inr ((lib_holder h l).trans e)
+
+/-- **No universal law excludes every race.** With two robots, a universal law under which no two may reach for
+a good nobody has held lets no one take it up. So conflict-freedom has to leave the first taking out. -/
+theorem no_race_no_use (L : Law R) (u : Universal L) (f : RaceFree L) (a b : R) (hab : a ≠ b) (y : R) :
+    ¬ L [] y := by
+  intro hy
+  have all : ∀ z, L [] z := by
+    intro z
+    have := (u (swap y z) (swap_injective y z) [] y).mpr hy
+    simpa [swap, rename] using this
+  exact hab (f [] trivial a b (all a) (all b))
+
+/-- By universality, a good nobody has held is open to all as soon as it is open to one. -/
+theorem open_to_one (L : Law R) (u : Universal L) (y : R) (hy : L [] y) (z : R) : L [] z := by
+  have := (u (swap y z) (swap_injective y z) [] y).mpr hy
+  simpa [swap, rename] using this
+
+/-- **First possession, while everyone follows the law.** A conflict-free law under which a free good may be
+taken up and a holder may go on permits exactly what the libertarian law does, after every history in which
+it was followed. -/
+theorem lawful_unique (L : Law R) (cf : ConflictFree L) (op : Open L) (kp : Keep L) :
+    ∀ h, Lawful L h → Lawful lib h ∧ ∀ y, L h y ↔ lib h y := by
+  have same : ∀ h, Lawful L h → Lawful lib h → ∀ y, L h y ↔ lib h y := by
+    intro h l l' y
+    have e := lib_holder h l'
+    cases hh : holder h with
+    | none => exact ⟨fun _ => lib_open h l' hh y, fun _ => op h l hh y⟩
+    | some x =>
+      have held : holder h ≠ none := by simp [hh]
+      constructor
+      · intro hy; rw [cf h l held y x hy (kp h l x hh)]; exact lib_keep h l' x hh
+      · intro hy; rw [lib_conflictFree h l' held y x hy (lib_keep h l' x hh)]; exact kp h l x hh
+  intro h
+  induction h with
+  | nil => exact fun l => ⟨trivial, same [] l trivial⟩
+  | cons g h ih =>
+    intro l
+    obtain ⟨l', e⟩ := ih l.1
+    have l'' : Lawful lib (g :: h) := ⟨l', fun y hy => (e y).mp (l.2 y hy)⟩
+    exact ⟨l'', same _ l l''⟩
+
+/-- No one may ever hold the good. -/
+def nobody : Law R := fun _ _ => False
+
+/-- Whoever holds the good leaves it after a round, and then anyone may take it up. -/
+def oneRound : Law R := fun h _ => holder h = none
+
+/-- Anyone may hold the good at any time. -/
+def anyone : Law R := fun _ _ => True
+
+/-- Whoever holds the good, however it got it, may keep it. -/
+def thiefKeeps : Law R := fun h y => holder h = none ∨ holder h = some y
+
+/-- Without `Open`: the law that forbids every use is universal, conflict-free (with no race either), and lets
+every holder go on, since it never has one. It differs from the libertarian law at once. -/
+theorem nobody_passes (a : R) : Universal (nobody (R := R)) ∧ RaceFree (nobody (R := R)) ∧
+    ConflictFree (nobody (R := R)) ∧ Keep (nobody (R := R)) ∧ ¬ nobody [] a ∧ lib [] a := by
+  refine ⟨fun _ _ _ _ => Iff.rfl, fun _ _ _ _ h => h.elim, fun _ _ _ _ _ h => h.elim, ?_, id, Or.inl rfl⟩
+  intro h l x e
+  cases h with
+  | nil => cases e
+  | cons g h => exact l.2 x e
+
+/-- Without `Keep`: use by single rounds is universal, conflict-free and open, and takes the good from its
+holder after one round, with no force by anyone. -/
+theorem oneRound_passes (a : R) : Universal (oneRound (R := R)) ∧ ConflictFree (oneRound (R := R)) ∧
+    Open (oneRound (R := R)) ∧ Lawful oneRound [some a] ∧ ¬ oneRound [some a] a ∧ lib [some a] a := by
+  refine ⟨?_, fun _ _ held _ _ h => absurd h held, fun _ _ e _ => e, ⟨trivial, fun _ _ => rfl⟩, ?_, ?_⟩
+  · intro σ _ h y; simp [oneRound, holder_rename]
+  · simp [oneRound, holder]
+  · simp [lib, r]
+
+/-- Without `ConflictFree`: the commons meets the rest. -/
+theorem anyone_passes (a b : R) (hab : a ≠ b) : Universal (anyone (R := R)) ∧ Open (anyone (R := R)) ∧
+    Keep (anyone (R := R)) ∧ ¬ ConflictFree (anyone (R := R)) := by
+  refine ⟨fun _ _ _ _ => Iff.rfl, fun _ _ _ _ => trivial, fun _ _ _ _ => trivial, ?_⟩
+  intro cf
+  exact hab (cf [some a] ⟨trivial, fun _ _ => trivial⟩ (by simp [holder]) a b trivial trivial)
+
+/-! ### Goods, after a wrong -/
+
+/-- **The conditions are silent about wrongs.** A law under which a taker keeps what it took is universal,
+conflict-free, open and lets holders go on, so it agrees with the libertarian law as long as both are followed. They part
+once `b` has taken the good from `a`. -/
+theorem thiefKeeps_passes (a b : R) (hab : a ≠ b) : Universal (thiefKeeps (R := R)) ∧
+    ConflictFree (thiefKeeps (R := R)) ∧ Open (thiefKeeps (R := R)) ∧ Keep (thiefKeeps (R := R)) ∧
+    thiefKeeps [some b, some a] b ∧ ¬ lib [some b, some a] b := by
+  refine ⟨?_, ?_, fun _ _ e _ => Or.inl e, fun _ _ _ e => Or.inr e, Or.inr rfl, ?_⟩
+  · intro σ hσ h y
+    have inj : ∀ a b, σ a = σ b ↔ a = b := fun a b => ⟨fun e => hσ e, fun e => by rw [e]⟩
+    simp only [thiefKeeps, holder_rename]
+    cases holder h <;> simp [inj]
+  · intro h _ held y z hy hz
+    simp only [thiefKeeps, held, false_or] at hy hz
+    exact Option.some.inj (hy.symm.trans hz)
+  · simp [lib, (title_needs_p2 a b hab).2.2.2, hab]
+
+/-- Only `x` may hold the good next. -/
+def Only (L : Law R) (h : Hist R) (x : R) : Prop := ∀ y, L h y ↔ y = x
+
+/-- The good is open to all. -/
+def Free (L : Law R) (h : Hist R) : Prop := ∀ y, L h y
+
+/-- The conditions with wrongs included. A good starts open. One taken or kept by permission is its
+holder's alone (`ConflictFree` and `Keep`, whatever wrongs came before). An open good left lying stays open, and one its
+only claimant held and let go is open again (`Open`). And *independence*: a robot's sole claim doesn't end by
+anything but its own letting go. -/
+structure Settled (L : Law R) : Prop where
+  start : Free L []
+  idle : ∀ h, Free L h → Free L (none :: h)
+  release : ∀ h x, Only L h x → holder h = some x → Free L (none :: h)
+  permitted : ∀ h x, L h x → Only L (some x :: h) x
+  independent : ∀ h x g, Only L h x → ¬ (holder h = some x ∧ g = none) → Only L (g :: h) x
+
+theorem lib_free (h : Hist R) (e : r h = none) : Free lib h := fun _ => Or.inl e
+
+theorem lib_only (h : Hist R) (x : R) (e : r h = some x) : Only lib h x := by
+  intro y; simp only [lib, e, reduceCtorEq, false_or, Option.some.injEq]; exact eq_comm
+
+/-- **The libertarian law is the only one that meets them**, after every history, wrongs included. -/
+theorem law_unique (L : Law R) (s : Settled L) (h : Hist R) (y : R) : L h y ↔ lib h y := by
+  have key : ∀ h : Hist R, (r h = none → Free L h) ∧ ∀ x, r h = some x → Only L h x := by
+    intro h
+    induction h with
+    | nil => exact ⟨fun _ => s.start, fun x e => by cases e⟩
+    | cons g h ih =>
+      cases e : r h with
+      | none =>
+        rw [r_title.p1 g h e]
+        exact ⟨fun hg => hg ▸ s.idle h (ih.1 e), fun x hg => hg ▸ s.permitted h x (ih.1 e x)⟩
+      | some z =>
+        rw [r_title.p2 g h z e]
+        by_cases c : holder h = some z ∧ g = none
+        · rw [ite_eq_left c]
+          exact ⟨fun _ => c.2 ▸ s.release h z (ih.2 z e) c.1, fun x hx => by cases hx⟩
+        · rw [ite_eq_right c]
+          exact ⟨fun hx => (by cases hx), fun x hx => Option.some.inj hx ▸ s.independent h z g (ih.2 z e) c⟩
+  cases e : r h with
+  | none => exact ⟨fun _ => lib_free h e y, fun _ => (key h).1 e y⟩
+  | some x => rw [(key h).2 x e y, lib_only h x e y]
+
+/-- The libertarian law meets them, with two robots or more. -/
+theorem lib_settled (a b : R) (hab : a ≠ b) : Settled (lib (R := R)) := by
+  have only : ∀ (h : Hist R) (x : R), Only lib h x → r h = some x := by
+    intro h x o
+    cases e : r h with
+    | none => exact absurd (((o a).mp (Or.inl e)).trans ((o b).mp (Or.inl e)).symm) hab
+    | some z => rw [(o z).mp (Or.inr e)]
+  have free : ∀ h, Free (lib (R := R)) h → r h = none := by
+    intro h f
+    cases e : r h with
+    | none => rfl
+    | some z =>
+      have ha := (lib_only h z e a).mp (f a)
+      have hb := (lib_only h z e b).mp (f b)
+      exact absurd (ha.trans hb.symm) hab
+  refine ⟨lib_free [] rfl, ?_, ?_, ?_, ?_⟩
+  · intro h f; exact lib_free _ (r_title.p1 none h (free h f))
+  · intro h x o hh
+    apply lib_free
+    rw [r_title.p2 none h x (only h x o)]; simp [hh]
+  · intro h x hx
+    apply lib_only
+    cases hx with
+    | inl e => exact r_title.p1 _ h e
+    | inr e => rw [r_title.p2 _ h x e]; simp
+  · intro h x g o c
+    apply lib_only
+    rw [r_title.p2 g h x (only h x o), ite_eq_right c]
+
+/-- Independence is what `thiefKeeps` lacks: it meets the other four, for two robots or more. -/
+theorem independence_needed (a b : R) (hab : a ≠ b) :
+    Free (thiefKeeps (R := R)) [] ∧ (∀ h, Free (thiefKeeps (R := R)) h → Free thiefKeeps (none :: h)) ∧
+    (∀ h x, Only (thiefKeeps (R := R)) h x → holder h = some x → Free thiefKeeps (none :: h)) ∧
+    (∀ h x, thiefKeeps (R := R) h x → Only thiefKeeps (some x :: h) x) ∧
+    Only thiefKeeps [some a] a ∧ ¬ Only thiefKeeps [some b, some a] a := by
+  have one : ∀ (h : Hist R) x, Only thiefKeeps (some x :: h) x := by
+    intro h x y; simp only [thiefKeeps, holder, reduceCtorEq, false_or, Option.some.injEq]; exact eq_comm
+  refine ⟨fun _ => Or.inl rfl, fun _ _ _ => Or.inl rfl, fun _ _ _ _ _ => Or.inl rfl, fun h x _ => one h x,
+    one [] a, ?_⟩
+  intro o
+  exact hab ((o b).mp (Or.inr rfl)).symm
+
+/-! ### The rivals fail the self-application test -/
+
+/-- Each rival denies the good to a robot whose counted dialogue stands on it. -/
+theorem rivals_refuted (a b : R) (hab : a ≠ b) :
+    (∃ (q : Hist R) (z : R), covers z q ∧ ¬ nobody q z) ∧
+    (∃ (q : Hist R) (z : R), covers z q ∧ ¬ oneRound q z) ∧
+    ∃ (q : Hist R) (z : R), covers z q ∧ ¬ thiefKeeps q z := by
+  have hr : r ([some a] : Hist R) = some a := by simp [r]
+  have ca : covers a ([some a] : Hist R) := by
+    obtain ⟨z, hz, cz, _⟩ := verdict [some a] (by simp [holder])
+    rw [hr] at hz; cases hz; exact cz
+  have cb : covers a ([some b, some a] : Hist R) := by
+    obtain ⟨z, hz, cz, _⟩ := verdict [some b, some a] (by simp [holder])
+    rw [(title_needs_p2 a b hab).2.2.2] at hz; cases hz; exact cz
+  refine ⟨⟨_, a, ca, id⟩, ⟨_, a, ca, by simp [oneRound, holder]⟩, ⟨_, a, cb, ?_⟩⟩
+  simp [thiefKeeps, holder, Ne.symm hab]
+
+end AE.Peace

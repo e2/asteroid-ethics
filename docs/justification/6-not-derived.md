@@ -43,7 +43,7 @@ each here (literature ids from literature.md):
 | a claim stays open to the indefinite community (S5, S7) | R1 counterfactual dialogues; openness (R13) | premised (R1), R4 derived from openness (#33) |
 | agreement not under threat of violence (S4) | duress, R10 | premised, with textual support |
 | truthfulness, competence, dedication (S4) | none: a history records control, not statements | not modelled; deception is C8, a convention |
-| conflict-freedom (S10, S11) | the test, and one holder at a time (F4) | built in by F4, not used as a goal; that it needs a universal community beside it is Slenzok's point, and proved (S10, #23) |
+| conflict-freedom (S10, S11) | the test, and one holder at a time (F4) | built in by F4, not used as a goal; that it needs a universal community beside it is Slenzok's point, and proved (S10, #23); what it gives without the test is #61 |
 | that one ought to settle disputes by argument | the bridge | a premise (§9, premises.md) |
 
 Two variants of the dialogue itself:
