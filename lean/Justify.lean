@@ -1606,6 +1606,38 @@ theorem fresh_start_needed : SelfApplication (R := Bool) selFirst ∧
   subst hn
   simp [holder] at hh
 
+/-! ### Fresh start can't be read off holdings alone
+
+Could fresh start be replaced by the test applied to every holder whose good was free when it took it up,
+"free" meaning that every earlier holder had let it go? No: a robot that seized the good and lost it to the
+owner never let go, yet once the owner drops the good a later taker is entitled. In the history below (oldest
+first: `true` takes up, `false` seizes, `true` takes back, drops, takes up again) `r` names `true`, but no
+point is one where `true` holds a good every earlier holder let go of. Which earlier dialogues are lapsed
+depends on which were counted, the recursion fresh start states, so the scope of the test can't be fixed by
+holdings alone. -/
+
+/-- Every earlier holder had let the good go by round `m` (`m` rounds back). -/
+def freeAt (h : Hist R) (m : Nat) : Prop :=
+  ∀ j, j < h.length → m < j → ∀ z, holder (h.drop j) = some z → lets z (h.drop m) (j - m)
+
+theorem lets_take_back : ¬ lets false [some true, none, some true, some false, some true] 3 := by
+  simp [lets, holder]
+
+theorem free_scope_too_weak :
+    r [some true, none, some true, some false, some true] = some true ∧
+      ∀ m, m < 5 → holder ([some true, none, some true, some false, some true].drop m) = some true →
+        ¬ lets true [some true, none, some true, some false, some true] m →
+        ¬ freeAt [some true, none, some true, some false, some true] m := by
+  refine ⟨by decide, ?_⟩
+  intro m hm hh nl free
+  have hf : holder ([some true, none, some true, some false, some true].drop 3) = some false := rfl
+  match m, hm with
+  | 0, _ => exact lets_take_back (by simpa using free 3 (by decide) (by decide) false hf)
+  | 1, _ => simp [holder] at hh
+  | 2, _ => exact nl (by simp [lets, holder])
+  | 3, _ => simp [holder] at hh
+  | 4, _ => exact nl (by simp [lets, holder])
+
 /-- Without the self-application test, fresh start leaves other verdicts. -/
 theorem test_needed : FreshStart (R := Bool) selNone ∧
     ¬ coversAt [some true] (selNone [some true]) 0 true ∧ r [some true] = some true := by
@@ -5217,6 +5249,64 @@ theorem universal_not_enough :
     Universal (fun (_ : Unit) (_ : Bool) => False) (fun _ p u => u = p) (fun _ => True) ∧
       ¬ passesT (fun (_ : Unit) (_ : Bool) => False) (fun p u => u = p) () :=
   ⟨fun _ _ p _ hp => (hp p rfl).elim, fun h => h true true rfl⟩
+
+/-! ## The self-application test is the bridge's test
+
+The bridge is stated over abstract rules, proposals and uses (`passesT`); the results use the concrete test
+over histories (`AE.SelfApplication`). They are one test. Take the rules to be standards, a proposal to be
+a history, a point of it and the robot that first held the good, at a point it hasn't let go, and its means
+there the use of the good at that point. Read "a standard permits a robot's use at a point" as "guarantees"
+it: the robot's dialogue is in force there and no other robot's is. Then a standard passes the bridge's test
+exactly when it passes the self-application test (`selfApplication_iff_passesT`), and publicity, with use
+and closure, gives the self-application test of every justified standard (`selfApplication_of_publicity`).
+
+What this makes explicit is where two premises sit: exclusivity (R2) is the reading of "permits" as
+"guarantees", and the test's scope, the first holder of each history, is the set of proposals; fresh start
+carries it to later holders (`free_scope_too_weak` shows why the scope can't be read off holdings). -/
+
+section ConcreteTest
+
+variable {R : Type}
+
+/-- A proposal: a history, a point of it, and the robot that first held the good, which hasn't let go by
+the point. -/
+structure Proposal (R : Type) where
+  q : AE.Hist R
+  k : Nat
+  x : R
+  first : AE.holder (q.drop (q.length - 1)) = some x
+  inside : k < q.length
+  inForce : ¬ AE.lets x (q.drop k) (q.length - 1 - k)
+
+/-- A use: a robot's use of the good at a point of a history. -/
+abbrev Use (R : Type) := AE.Hist R × Nat × R
+
+/-- A standard guarantees a use if the robot's counted dialogue is in force there and no other robot's is. -/
+def guarantees (sel : AE.Hist R → Nat → Prop) (u : Use R) : Prop :=
+  ∀ y, AE.coversAt u.1 (sel u.1) u.2.1 y ↔ y = u.2.2
+
+/-- A proposal uses its robot's good at its point. -/
+def proposalMeans (p : Proposal R) (u : Use R) : Prop := u = (p.q, p.k, p.x)
+
+theorem selfApplication_iff_passesT (sel : AE.Hist R → Nat → Prop) :
+    AE.SelfApplication sel ↔ passesT guarantees (proposalMeans (R := R)) sel := by
+  constructor
+  · intro h p u hu
+    subst hu
+    exact h p.q p.x p.first p.k p.inside p.inForce
+  · intro h q x hx k hk nl
+    exact h ⟨q, k, x, hx, hk, nl⟩ (q, k, x) rfl
+
+/-- **The test from publicity.** If a justified standard permits (guarantees) every proposal of it, with all
+that proposing uses, and proposing uses the proposer's good at its point, every justified standard passes
+the self-application test. -/
+theorem selfApplication_of_publicity (proposing : (AE.Hist R → Nat → Prop) → Proposal R → Use R → Prop)
+    (use : ∀ sel p u, proposalMeans p u → proposing sel p u) (Justified : (AE.Hist R → Nat → Prop) → Prop)
+    (pub : Publicity guarantees proposing Justified) (sel : AE.Hist R → Nat → Prop) (j : Justified sel) :
+    AE.SelfApplication sel :=
+  (selfApplication_iff_passesT sel).2 (bridge_of_publicity guarantees proposalMeans proposing use Justified pub sel j)
+
+end ConcreteTest
 
 /-! ## Outcomes beyond a single verdict (justification §6)
 

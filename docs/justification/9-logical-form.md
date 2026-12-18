@@ -79,7 +79,13 @@ only one of them is normative:
 
 The test asks whether a rule permits, at every proposal, the proposer's means. With use and closure,
 publicity gives the bridge (`bridge_of_publicity`), and every rule that fails the test is one that forbids
-some proposal of itself, by someone it applies to (`fails_forbids_advocacy`). Publicity can't be dropped
+some proposal of itself, by someone it applies to (`fails_forbids_advocacy`). The concrete test is this one:
+with standards for rules, a proposal for a history, a point and the robot that first held the good, and
+"permits a use" read as "guarantees it" (that robot's dialogue in force there, no other's), a standard passes
+the bridge's test exactly when it passes the self-application test (`selfApplication_iff_passesT`), so
+publicity gives the self-application test of every justified standard (`selfApplication_of_publicity`).
+The reading of "permits" as "guarantees" is R2; the proposals' scope, the first holder, is carried to later
+holders by fresh start (R12). Publicity can't be dropped
 (`publicity_needed`): the barrier applies to it as it did to the bridge, so it is still the one normative
 step, and it is still a premise.
 
