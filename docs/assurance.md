@@ -6,11 +6,10 @@ Result numbers (#n) and premise ids are those of premises.md, which has the full
 map for reviewers. The citation lint checks that every Lean theorem a row names is cited by the result the
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
-**Last full reproduction:** `./reproduce.sh --all` at commit 50f665b (2026-12-17, Lean 4.36.0, rustc
-1.93.1): all 358 Lean theorems checked with standard axioms only, every test passed, and all 91 reports
-identical to their golden files. It covers the ablation theorems, `AE.Shares`, `AE.SharesTime`, the
-refutation family, `AE.Reach`, the levy (`ae justify parties`) and `ae justify reach`. Later commits
-(the directed duties, c4f297b) pass the Lean check and the citation lint; rerun the script to cover them.
+**Last full reproduction:** `./reproduce.sh --all` at commit 04e2105 (2026-12-18, Lean 4.36.0, rustc
+1.93.1): all 377 Lean theorems checked with standard axioms only, every test that isn't marked ignored passed
+(one is), and all 93 reports identical to their golden files. It covers the directed duties and the surplus
+(`ae justify surplus`), which came after the previous full run.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
