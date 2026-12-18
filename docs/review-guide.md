@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 6,100 lines, 377 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 6,300 lines, 385 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -68,8 +68,8 @@ prose, the results built on it say something else too:
 
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 8,000 words.
-2. [premises.md](premises.md): every premise, named. R1–R15 are readings of what arguing presupposes; C1–C13
-   conventions; F1–F8 facts; D1–D5 modelling choices. Each result says which it uses.
+2. [premises.md](premises.md): every premise, named. R1–R16 are readings of what arguing presupposes; C1–C13
+   conventions; F1–F9 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
@@ -94,7 +94,7 @@ use it are about some other theory:
    possible proposer (`privileged_split`).
 3. **The bridge.** A justified rule passes the test. The model states it as a premise (justification.md
    §9), and every metaethical objection lands on it. Is it stated at the right strength?
-4. **The facts F1–F8**, especially F1 (a robot argues with its own body) and F3 (arguing uses the goods it
+4. **The facts F1–F9**, especially F1 (a robot argues with its own body) and F3 (arguing uses the goods it
    argues from). Do the robots' facts carry over to humans where the paper says they do? justification.md
    §11 lists every idealisation and the results that depend on it.
 5. **D3, the candidate space.** "Every norm" means every norm of the model's form: a verdict per resource
@@ -111,11 +111,13 @@ an outside view:
 2. **Publicity's variants** (justification.md §9). Publicity, the challenge premise (`bridge_on_challenged`),
    the bridge itself and a protected set's version (`bridge_Q`) are different premises. Which does the
    literature use, and does the paper ever cite a stronger one than its results need?
-3. **Acquisition** (premises.md D2, P1, R10, R11). Title to an unclaimed good begins with control: the
+3. **Acquisition** (premises.md D2, P1, R10, R11, R16). Title to an unclaimed good begins with control: the
    first of the three principles that fix possession (`title_unique`). It isn't a premise beside the test;
    the test demands it of a holder's dialogue, given that a dialogue stands on what its robot holds. That is
-   a fact for what arguing needs (F3) and a premise for far goods (R11, or R10's duress). Is R10 or R11
-   argumentation ethics' own, or is the reach to far goods where homesteading's justification gives out?
+   a fact for what arguing needs (F3) and a premise for far goods (R11, or R10's duress). R11 follows from
+   two smaller steps: a dialogue presupposes the means it uses, not only that something would serve (R16), and
+   any good a robot holds can serve in arguing (F9) (`argued_from`). Is R16 argumentation ethics' own? Rejecting it also gives
+   up the room a robot argues in wherever another is free (`need_protects_iff`). And is F9 true of enough goods?
 4. **Shared bodies** (#60, open question 015). For an organ part of two arguers' bodies, the exclusive
    reading lets no rule pass and the use reading refutes the twin who would stop it; the model picks the
    use reading by the criterion that decides copies (`joint_arguing_rules_out_exclusive`). Is that

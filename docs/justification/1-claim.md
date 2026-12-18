@@ -30,7 +30,8 @@ model (§7).
    follows. `reliance` is itself forced for the goods arguing needs, now (room) or to go on arguing
    (sustenance): a critic who rejects it can be deprived of them mid-argument, so its standard fails the
    self-application test (§4). For goods arguing doesn't need, it follows if one rule must cover every good
-   (uniformity), itself a premise.
+   (uniformity), itself a premise, or if a dialogue presupposes the means it uses rather than something that
+   would serve (R16) and any good can serve in arguing (F9).
 
 In both parts the result is AE's rule, and only it, wherever a resource is in use. Every rival standard
 and every named rival rule is refuted by a concrete history.
@@ -59,6 +60,7 @@ and every named rival rule is refuted by a concrete history.
   operation (no robot could be made autonomous under it); custody over no protection follows if counterfactual
   dialogues are read as prevention, given that a strike prevents a drone's future dialogue and operation
   doesn't (§4). Agents that never argue stay unprotected;
-- property in far goods: it follows from uniformity, one rule for every good, which is a premise (§4).
+- property in far goods: it follows from uniformity, one rule for every good, or from use rather than need (R16)
+  with the fact that any good can serve in arguing (F9). Each is a premise (§4).
 
 They are consistent with the claim (§6), and kernel.md treats them as conventions.

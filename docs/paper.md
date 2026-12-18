@@ -27,8 +27,8 @@ model equals the closed form is proved for any number of robots; the extensions 
 within stated bounds, mostly two or three robots over a few rounds. Every result is conditional on named
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
 and the principles of control that define possession. The model confirms one classic objection precisely: possession
-of goods that arguing doesn't need rests on a premise (uniformity), unless every good is held for a
-principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
+of goods that arguing doesn't need rests on a premise (uniformity, or that a dialogue
+presupposes the means it uses rather than something that would serve), unless every good is held for a principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
 consistent and enforceable while the aggressor acts; force on a body beyond the act's degree is refuted
 however long the exemption lasts, while a surcharge in goods is refuted under R7 and R7″ and passes under
@@ -153,7 +153,11 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    one's answer (duress), so a dialogue relies on every such good. For humans this depends on what they
    care about; for a robot that holds every good for a principal it is a duty. Given that premise (F8 with
    R10), possession of far goods follows at every length without uniformity: `duress_forces_reliance`
-   shows the test then forces reliance, and `passes` and `verdict` give possession. Where the line runs
+   shows the test then forces reliance, and `passes` and `verdict` give possession. A third route is the smallest.
+   A dialogue may presuppose the means it *uses*, or only that something that would serve is left (R16). By the second
+   reading a robot may be evicted from the room it argues in wherever another is free (`need_protects_iff`), so
+   a critic who grants standing room reads by use. But by use every held good that can serve in arguing is protected,
+   needed or not, at every length (`use_protects_iff`, `argued_from`). Which goods can serve is a question of fact (F9). Where the line by need runs
    is itself a theorem: a good linked to a dialogue's means by a chain of needs, each without substitutes,
    is protected with no further premise (`chain_refutes`); a good no chain reaches leaves the test silent
    (`unreached_silent`); and a good needed only as one of several substitutes is not protected on its own
@@ -308,13 +312,12 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   (`omission_dilemma`, `guaranteed_excludes`). That a robot which never held a unit is never entitled to it
   is proved at every length too (`never_held`). The needy robot's claim and the holder's
   dialogues conflict exactly when the latter stand, together, on every unit (`omission_iff_room`): always for the last unit, and for a surplus
-  if they presuppose the particular units held (R11, R10, or each dialogue the unit it argues from). On
+  if they presuppose the particular units held (R11, R10, or R16: each dialogue the unit it argues from). On
   Gewirth's side, rights rest on need, and where units are substitutes need asks only for some unit. Read so,
   a duty to give from a surplus can be met after every history exactly when there are at least as many units as
-  robots (`some_unit_iff`). The price is property in the surplus itself: with force only, the holder is no longer
-  guaranteed its second unit, and where a taker's dialogue standing on that unit alone counts, the unit is the
-  taker's (`taker_has_surplus`). So what protects a surplus from need is what protects it from theft: the premise
-  that a dialogue may stand on each thing its robot holds. Need caused by another robot's lawful act gives no
+  robots (`some_unit_iff`). The price is lasting title, to any of the units: whichever one a rule calls the holder's,
+  the needy robot may take that one, and the rule must then move it, though its owner let nothing go
+  (`no_lasting_title`). So Gewirth's surplus and the bulk of the holder's property can't be told apart in advance. Need caused by another robot's lawful act gives no
   claim: a duty on the robot whose first appropriation left the needy none (the Lockean proviso's case), or
   on the robot that took up what the needy let go, read as prevention, fails the test in the same way.
 - **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership
@@ -458,7 +461,7 @@ puts the contradiction in Hohfeld's terms: the act of arguing presupposes the pr
 interfere, the denial's content its liberty to interfere. The duty follows only if the "ought" is moral,
 which he takes from its grounds: that is the model's bridge (§9); and his step from the proponent's duty to every duty-bearer is R1's
 counterfactual clause. Theodoro (2026) rests on a duty to argue given the end of justifying, and his step
-from the body to external goods is uniformity (ledger #4), a premise the model names separately. Kinsella's own defence of estoppel against the
+from the body to external goods is uniformity (ledger #4), a premise the model names separately and traces to use (R16). Kinsella's own defence of estoppel against the
 time objection (1997), that responsibility for an act stays imputed, is the lasting exemption argued for;
 imputing an act and exempting its author are different things.
 

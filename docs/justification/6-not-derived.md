@@ -36,7 +36,7 @@ each here (literature ids from literature.md):
 | presupposition | in the model | status |
 |---|---|---|
 | exclusive control of one's own body (self-ownership) | F1; a counted dialogue's exclusive presuppositions (R2) | derived given R1–R3 (#1, #2) |
-| use of scarce means: standing room, sustenance | F3, reliance | derived for near goods (#3), and for goods reached by a chain of needs without substitutes (`AE.Reach`); far goods need R10 or R11 (#4) |
+| use of scarce means: standing room, sustenance | F3, reliance | derived for near goods (#3), and for goods reached by a chain of needs without substitutes (`AE.Reach`); far goods need R16 with F9, R10 or R11 (#4) |
 | arguing is public, between real others (S3) | F2, two robots in symmetric roles | a fact, not argued |
 | universalisability, identical rights (S6, S16) | renaming robots renames the verdict | derived (#23, `impartial`); for potential arguers a discrepancy (S16, #11) |
 | prior and later: the first user's claim (S15) | `r`, who holds without force | derived, unique given the test and fresh start (#32, any number of goods: `characteriseS`) |
@@ -67,7 +67,7 @@ language can't state it, so the model says nothing of it either way; this is not
 
 | A duty | Its form in the model | Status | Verdict |
 |---|---|---|---|
-| to give a good to one in need | need as title, or withholding as prevention | refuted | refuted: need gives no title, and withholding read as prevention fails the test unless need yields to possession wherever they meet, whatever settles ties (#26, `never_held`, `omission_dilemma`). For a surplus this takes the premise that a dialogue stands on each unit held (R11, R10); without it the duty can stand, and property in the surplus doesn't (§8, `some_unit_iff`, `taker_has_surplus`) |
+| to give a good to one in need | need as title, or withholding as prevention | refuted | refuted: need gives no title, and withholding read as prevention fails the test unless need yields to possession wherever they meet, whatever settles ties (#26, `never_held`, `omission_dilemma`). For a surplus this takes the premise that a dialogue stands on each unit held (R16 with F9, R11, R10); without it the duty can stand, and then no title to the units lasts until release (§8, `some_unit_iff`, `no_lasting_title`) |
 | to act with one's body for another | force against one that fails to act | refuted as enforced; unenforced, refuted only if it crowds out arguing, else open (`AE.Form`, section Directed) | refuted as an enforceable duty: an omission uses no one's means, so its degree is 0, and every reading that passes gives no force at degree 0 (#6, `capability_refuted`). A duty never enforced is not a right, and the model, which tests what may be enforced, says nothing of it |
 | to keep a promise of aid | a binding promise | refuted | refuted under both readings of a promise; read as letting go when due, it transfers what was promised (#18, C2) |
 | to answer for what one's act causes | an aggression's degree that counts consequences | open | a convention: counting consequences and not counting them both pass, but a need can't count (#38, C11); a burden imposed by an act needs the receiver's consent under R14 (#40); an act done on another's lie is the deceiver's only under authorship (#50, C5) |
@@ -98,7 +98,7 @@ test classifies it:
 So among the rivals modelled, only labour's variant is consistent, and it changes P2 for worked goods
 alone. P1, homesteading, is not a premise beside the test: it is what the test demands of the holder's
 dialogue, which stands on what its robot holds from the take-up on. Its premise is that a dialogue stands
-on what its robot holds, which is a fact (F3) for the goods arguing needs and a premise (R11, or R10's
+on what its robot holds, which is a fact (F3) for the goods arguing needs and a premise (R16 with F9, R11, or R10's
 duress) for far goods; under that premise each rival is refuted, or forced only for copies.
 
 **What a single verdict can't state.** A norm of the model says who may use each resource after each

@@ -105,7 +105,7 @@ up, and lasts until one lets it go. The model's possession rule is the only rule
 principles, and each one is needed (AE-M `title_unique`). They are not premises beside the test: that
 title begins with control, homesteading, is what the test demands of a holder's dialogue, given that a
 dialogue stands on what its robot holds; for goods arguing doesn't need, that is a premise of its own
-(AE-M R10 or R11). What is proved is that the test's verdict is the rule they fix. Any standard that passes the test and starts
+(AE-M R10, R11, or R16 with F9). What is proved is that the test's verdict is the rule they fix. Any standard that passes the test and starts
 afresh gives that rule's verdict (AE-M `characterise_title`).
 
 Then a second robot arrives. Neither can justify taking what the other controls, and title moves only by

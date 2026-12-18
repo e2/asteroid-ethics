@@ -114,45 +114,55 @@ may use some unit. Whether that can be met depends on what the holder's counted 
   (`guaranteed_excludes`). Here Gewirth needn't disagree: giving up the last unit is a comparable cost.
 - *A surplus.* They conflict only if the holder's dialogues presuppose each particular unit it holds: by
   uniformity (R11) or duress (R10), or because the holder could argue from any one of them and each such
-  dialogue counts with its own unit named (the reading "what it needs" of `ae justify necessity`). Then "at
+  dialogue counts with its own unit named, the one it uses (R16) (the reading "what it needs" of `ae justify necessity`). Then "at
   no comparable cost" doesn't help, and the duty is refuted. But need alone doesn't name a unit where units
   are substitutes (#4). If a dialogue presupposes only that *some* unit stays its robot's, there is room, and
   at such a point the two dialogues don't refute the duty. This is the case Gewirth has in mind: others can
   provide "out of their surplus while still preserving the bulk of their property" (1984, p. 242).
 
-**A surplus over whole histories.** Take the second case on Gewirth's terms: a dialogue presupposes that *some* unit
-its robot stands on stays its own, and a robot in need has a claim to some unit. Four things follow (Lean, any
-length; `ae justify surplus`, two and three robots):
-- *The duty stands, if there is enough.* The claims of all robots can be met after every history exactly when there
-  are at least as many units as robots (`some_unit_iff`), given the rule for simultaneous dialogues below. Where they can, every surviving norm gives a robot in need
-  the use of a unit when another holds them all. With fewer units the duty fails as it does for the last unit.
-- *The robot in need picks the unit.* Singer asks Gewirth who has the duty when several could rescue (1984, p. 36).
-  The test doesn't answer by choosing a holder and a unit. The rules tried that fix the unit, such as the largest holder
-  giving the one it took up last, are refuted: the robot in need takes the other, its dialogue or the holder's new one
-  stands on what each then has, and the rule contradicts it. So institutions, which Gewirth expects to run the
-  duty (1979, p. 1155), can't settle it by naming the unit in advance.
-- *The surplus stops being property.* With no claim from need at all, and prevention read as by force only, the holder is
-  no longer guaranteed its second unit. Where a taker's dialogue standing on that unit alone counts, the unit is the
-  taker's (`taker_has_surplus`), and possession contradicts the counted dialogues: if B takes both of A's units,
-  one of them is B's. The reading that makes room for the duty makes room for the theft.
-- *Three robots strain the reading.* Two robots can each take one of a holder's two units in the same round. Each can be met
-  beside the holder, both can't (`two_takers`). If every dialogue begun at once counts, no norm survives, even with force
-  only; the reading needs a further rule, that dialogues which can't all be met don't count.
+**A surplus over whole histories.** Take the second case on Gewirth's terms: a dialogue presupposes that
+*some* unit its robot stands on stays its own, and a robot in need has a claim to some unit (Lean at any
+length; `ae justify surplus`, two and three robots). What counts then has a short statement, the *rule of
+claims*: holding units gives a robot a claim to some one of them, if every claim can still be met beside it,
+now and whatever is let go later; a claim ends as its robot lets go. It agrees with the counted dialogues on
+every history checked. Three things follow:
+- *The duty stands, if there is enough.* The claims of all robots can be met after every history exactly when
+  there are at least as many units as robots (`some_unit_iff`), if dialogues begun at once that can't all be
+  met don't count. Every surviving norm then gives a robot in need the use of a unit when another holds them
+  all. With fewer units the duty fails as it does for the last unit.
+- *The robot in need picks the unit.* Singer asks Gewirth who has the duty when several could rescue (1984, p.
+  36). The test doesn't answer by choosing a holder and a unit: the claims say that there must be a way to
+  meet them all, not which. Institutions, which Gewirth expects to run the duty (1979, p. 1155), can't settle
+  it for good by naming the unit in advance.
+- *No title lasts.* That is why every rule that fixes the unit fails. A rule must call some unit the holder's.
+  The robot in need may take that very one. The holder's dialogue then stands on the other, the robot in need
+  must have the use of something, and so the rule has to move the first unit, though its owner let nothing go
+  (`no_lasting_title`). No function from histories to verdicts avoids this (Lean for two units; checked for
+  two robots with two and three). Persistence until release, which openness gives (#33), is lost for
+  whichever unit the rule names, so the loss isn't confined to a surplus.
 
-Whether the robot in need owns what it took or has it on loan depends on when the giver's dialogue ends, if the
-giver then lets its other unit go: both readings pass.
+Without the claim from need, with prevention read as by force only, the result depends on when a dialogue that
+stands on several units ends:
+- *When one of them is let go*, a robot that takes the holder's second unit and stands on it alone gets it
+  (`taker_has_surplus`), no title lasts, and two takers at once can't both count beside the holder
+  (`two_takers`).
+- *When all of them are let go*, a claim may shrink to any one of its units, so two robots' claims can both
+  count only if they share no unit (`release_proof_iff`). Then no taker gets title, and title can last
+  (`clean_title`). The rule that passes is nearly possession: a robot that holds another's unit gets no title
+  to the others it holds with it. The holder isn't guaranteed its second unit, since a norm that lets others
+  use it survives too, but nobody else can come to own it.
 
-So the question between Gewirth and the model is one premise, and it isn't about need. It is whether a dialogue may
-stand on each thing its robot holds (R11; for duress, R10), or only on some of what would do as well. With the first,
-a surplus is safe from need and from theft alike. With the second it is guaranteed against neither. Gewirth wants to
-keep "the bulk of their property" for the givers, and the second reading alone doesn't give him that: he needs a
-ground for property besides need, and then has to say why that ground yields to need.
+So the question between Gewirth and the model is whether a dialogue presupposes each thing it stands on (by
+use, R16; or R11; or R10 for duress), or only some of what would serve. The second makes room for the duty.
+Its price isn't the surplus: it is lasting title to units that are substitutes, and standing room where other
+room is free (`need_protects_iff`). Gewirth wants to keep "the bulk of their property" for the givers.
+He needs a ground for property besides need for that, and then has to say why that ground yields to need.
 
 Pilon (1979) builds libertarian rights on Gewirth's own argument, and is the nearest neighbour to the model
 among Gewirth's readers. He rejects welfare rights as inconsistent with the right to be left alone (pp. 147–148). For
 a duty to act with one's body the model agrees. For a duty to give a good, his argument takes the
 holding as already wholly the holder's, and he assumes first possession rather than deriving it (pp. 162–163);
-the model derives it (#2, #32), and finds that for a surplus this rests on R11 or R10 (literature
+the model derives it (#2, #32), and finds that for a surplus this rests on R16, R11 or R10 (literature
 PI1–PI16).
 
 So the model takes Hoppe's side on positive rights, but for a surplus it does so on a premise a Gewirthian

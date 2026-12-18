@@ -34,10 +34,14 @@ Also open, from the strategy (strategy.md):
 - Gewirth (1978), to check justification.md §8 against his own text (Beyleveld 1991 is read in part,
   literature BE1–BE13, and Gewirth's article of 1979 and replies of 1984 in full, GE1–GE8 and RG1–RG15; the steps are checked
   against both); Beyleveld (2012) is open access but its host refuses automated download;
-- the surplus, when any unit will do (#26, `ae justify surplus`), is settled in part: the duty to give can be met over
-  whole histories exactly when units are no fewer than robots (`some_unit_iff`), and possession of a surplus
-  fails with it (`taker_has_surplus`). Left open: whether a rule short enough to state survives (some norm does after every
-  history checked, but the four rules tried don't, and the survivors follow which units each holder has stood on
-  alone); and whether anything but R11 or R10 makes a dialogue stand on each unit;
+- the surplus, when any unit will do (#26, `ae justify surplus`), is settled. The duty to give can be met over
+  whole histories exactly when units are no fewer than robots (`some_unit_iff`). A short rule states what
+  counts, the rule of claims, but it names no unit, and no rule with lasting title does better
+  (`no_lasting_title`). With force only, title can last if a dialogue ends once all its units are let go, and
+  can't if it ends with the first (`clean_title`, `taker_has_surplus`). Left open: that the rule of claims
+  equals the counted dialogues is checked within bounds, not proved at every length;
+- what makes a dialogue stand on each good (R11) is traced to two smaller steps (#4, `argued_from`): that it
+  presupposes the means it uses (R16), and that any good can serve in arguing (F9). Left open: a case for R16
+  beyond its price, which is standing room where other room is free, and how far F9 is true;
 - the bridge is decided (justification.md §9): it stays a premise, the one place left for a metaethical
   critic; the analogy with ought-implies-can is the case for accepting it, not a reason to call it logic.

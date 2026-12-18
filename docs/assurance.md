@@ -9,7 +9,10 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 **Last full reproduction:** `./reproduce.sh --all` at commit 04e2105 (2026-12-18, Lean 4.36.0, rustc
 1.93.1): all 377 Lean theorems checked with standard axioms only, every test that isn't marked ignored passed
 (one is), and all 93 reports identical to their golden files. It covers the directed duties and the surplus
-(`ae justify surplus`), which came after the previous full run.
+(`ae justify surplus`), which came after the previous full run. Since then `ae justify surplus` was rebuilt without a
+horizon (its earlier version took points near the last round at face value, and said a taker gets a surplus under both
+readings of when a dialogue ends), and the route to far goods by use (R16, F9) was added: 385 theorems. These
+pass the Lean check and the default tests; rerun the script to cover them.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
@@ -33,7 +36,7 @@ result needs of it.
 | for goods, every standard that passes the test and starts afresh gives answerability's verdict (#32), for any number of goods | `characterise`, `answerability_unique`; `characteriseS`, `answerabilityS_unique` | not needed | none | the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. Any number of goods, including standards that read every good's history (open question 013, resolved by `characteriseS`) |
 | a dialogue stays in force until its robot lets go (#33) | `openness`, `r4_unique` | `ae justify openness`: 256 lapse rules with pauses | `ae justify openness` encodes the lapse rules independently | openness (R13), R5, R12 |
 | goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5; taking up and letting go are modelled (D2) |
-| goods arguing doesn't need (#4) | `duress_forces_reliance` (with R10); `r_relabel_goods` (R11 reduced to a definition) | `ae justify reliance` | as above | R10 or R11, or for fiduciary robots F8 |
+| goods arguing doesn't need (#4) | `duress_forces_reliance` (with R10); `r_relabel_goods` (R11 reduced to a definition); `argued_from`, `not_argued_from`, `use_protects_iff`, `need_protects_iff` (with R16, F9) | `ae justify reliance` | as above | R16 with F9, R10 or R11, or for fiduciary robots F8 |
 | discrimination, sovereign and caste rules fail (#23) | `r_rename`, `impartial`, `discrimination_refuted`, `sovereign_refuted` | caste and privilege witnesses in `ae justify` | none | none |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |

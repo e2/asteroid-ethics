@@ -128,7 +128,10 @@ the argument reaches only the body and the room one stands on. A second route, t
 robots that hold every good for a principal: a threat to any of them decides their answer, and the test
 then forces possession of all of them. Dependence alone reaches exactly as far as need without
 substitutes: a chain of such needs from a dialogue's means is protected, and a good with substitutes, or
-beyond every chain, is not (`AE.Reach`).
+beyond every chain, is not (`AE.Reach`). But need is a costly reading for the critic. If a dialogue presupposes
+only that something that would serve is left, a robot may be evicted from the room it argues in wherever another is
+free (`need_protects_iff`). If it presupposes the means it uses, every held good that can serve in arguing is
+protected, needed or not (`argued_from`).
 
 ## 5. The normative step
 
@@ -247,7 +250,8 @@ a time; a good two robots hold at once passes only as joint use (#59), and for a
 share the criterion that decides copies picks the use reading, under which stopping it is refuted (#60).
 Possession is fixed by three principles of control (`title_unique`). The first, that title to an
 unclaimed good begins with control (homesteading), is no premise beside the test, but it rests on one for
-goods arguing doesn't need: that a dialogue stands on any good its robot holds (R11, or R10's duress).
+goods arguing doesn't need: that a dialogue stands on any good its robot holds (R11, or R10's duress, or R16: that it
+presupposes the means it uses, with the fact that any good can serve in arguing).
 Extensions beyond the core (contracts, institutions, three parties) are checked exhaustively within stated
 bounds rather than proved at every length. Why anyone should argue at all is outside the model.
 

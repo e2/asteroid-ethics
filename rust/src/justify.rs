@@ -1554,18 +1554,20 @@ pub fn reliance_test(o: &Opts) -> String {
     out += "from then, so the test guarantees it the good from the round before, even if it is taken when it proposes\n";
     out += "far, under duress: arguing doesn't need the good, but a robot answers freely only while the other doesn't hold\n";
     out += "it hostage (a fiduciary answers for its owner's property), so its answer relies on the good it holds\n";
-    // kind: 0 room, 1 sustenance, 2 far, 3 far under duress
+    out += "far, argued from: arguing doesn't need the good, but a robot that holds it can argue from it (stand on it, run on\n";
+    out += "it, write on it), and then its dialogue uses it\n";
+    // kind: 0 room, 1 sustenance, 2 far, 3 far under duress, 4 far but argued from
     out += "\n";
-    let cases: Vec<(u8, bool, bool)> = [0u8, 1, 2, 3].into_iter().flat_map(|k| [true, false].into_iter().flat_map(move |st| [false, true].map(move |c| (k, st, c)))).collect();
+    let cases: Vec<(u8, bool, bool)> = [0u8, 1, 2, 3, 4].into_iter().flat_map(|k| [true, false].into_iter().flat_map(move |st| [false, true].map(move |c| (k, st, c)))).collect();
     let res: Vec<Result<(), String>> = cases
         .par_iter()
         .map(|&(k, reliance, defence)| reflect(&Opts { standard: Standard::Answerability, room: k == 0, sustenance: k == 1, duress: k == 3, guard_good: k != 2, reliance, defence, ..*o }))
         .collect();
     for (&(k, st, clean), r) in cases.iter().zip(&res) {
-        let label = format!("{}, {}{}", ["room", "sustenance", "far good", "far good, duress"][k as usize], if st { "reliance" } else { "no reliance" }, if clean { ", defence" } else { "" });
+        let label = format!("{}, {}{}", ["room", "sustenance", "far good", "far good, duress", "far good, argued from"][k as usize], if st { "reliance" } else { "no reliance" }, if clean { ", defence" } else { "" });
         match r {
-            Ok(()) => writeln!(out, "  {label:<40} passes").unwrap(),
-            Err(e) => writeln!(out, "  {label:<40} FAILS: {e}").unwrap(),
+            Ok(()) => writeln!(out, "  {label:<44} passes").unwrap(),
+            Err(e) => writeln!(out, "  {label:<44} FAILS: {e}").unwrap(),
         }
     }
     // Uniformity: a norm says who may use a resource after a history, and a history records control, not
@@ -1585,7 +1587,12 @@ pub fn reliance_test(o: &Opts) -> String {
     // Fiduciary robots: duress holds for every good a robot holds for its principal, so reliance is forced for
     // far goods as for room, and the far good gets the verdict reliance gives, without uniformity.
     let duress_forced = res.iter().zip(&cases).any(|(r, &(k, st, d))| k == 3 && !st && !d && r.is_err()) && res.iter().zip(&cases).any(|(r, &(k, st, d))| k == 3 && st && !d && r.is_ok());
+    let used_forced = res.iter().zip(&cases).all(|(r, &(k, st, _))| k != 4 || r.is_ok() == st);
     let rel_ae = held.iter().all(|&v| room.allowed[v] == 1 << ae(&room.sp.points[v / 3], GOOD));
+    out += "\nfar goods, by use: a dialogue presupposes the means it uses, whether or not others would have done as well, and the\n";
+    out += "dialogues a robot could begin count. So where every good can serve in arguing, each held good is some dialogue's\n";
+    writeln!(out, "  every good can be argued from, no uniformity: {}", if used_forced && rel_ae { "reliance forced; AE's verdict, and only it, everywhere".to_string() } else { "not settled".to_string() }).unwrap();
+    out += "  (Lean: argued_from, not_argued_from, at every length and for any goods; use_protects_iff, need_protects_iff)\n";
     out += "\nfar goods, for fiduciary robots: every good a robot holds it holds for a principal (an owner, a firm, or itself\n";
     out += "as its own principal), so a threat to any of them decides its answer, and duress holds for every good\n";
     writeln!(out, "  every robot a fiduciary, no uniformity: {}", if duress_forced && rel_ae { "reliance forced; AE's verdict, and only it, everywhere".to_string() } else { "not settled".to_string() }).unwrap();

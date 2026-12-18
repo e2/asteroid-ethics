@@ -29,6 +29,7 @@ from the room it holds. If the good is *far*, arguing doesn't need it.
 | sustenance (needed in the round before arguing; relied on from then) | passes | fails: A, sustained by it, proposes; it goes to B or anyone |
 | far | passes | passes |
 | far, under duress | passes | fails: A holds the good, B doesn't, A answers; it goes to B or anyone |
+| far, argued from | passes | fails: A holds the good and argues from it; it goes to B or anyone |
 
 The same holds with defence. So `reliance` is forced for every good arguing needs, now or to go on: a standard that
 leaves the room unprotected lets its own proposer be evicted mid-argument. For far goods both pass, and
@@ -45,7 +46,28 @@ dialogue needs. Then the rule must survive where `reliance` is forced, so it is 
 | a rule of their own | undecided at every use (1,256 of 1,256) |
 | one rule for every good (uniformity) | AE's verdict, and only it, everywhere (also with gifts) |
 
-**Far goods and duress.** A second route to far goods needs no uniformity. A threat to a good can decide
+**Far goods by use.** Uniformity can be had from something smaller. Ask what a dialogue presupposes: the means
+it uses, or only that something that would serve is left (R16)? The two agree where arguing needs the very
+thing, such as one's body. They part over room. A robot argues from the room it holds, but another room would
+usually do as well. By need, a rule that evicts it passes wherever another room is free: a means is protected
+exactly when nothing else would serve (Lean `need_protects_iff`). By use the room is protected, and so is
+every other held means a dialogue could be held from, needed or not (`use_protects_iff`). So whoever grants a
+robot the room it argues in, with other rooms free, already reads by use, and "arguing doesn't need it" is no
+longer a reason to leave a good out.
+
+What remains is a fact: which goods can serve in arguing (F9). A robot can stand on a field, run on a fuel
+cell, write on a hull plate, show a drill or speak through a relay. For each good that can serve, the
+dialogues its holder could begin from it count (R1), and the verdict is possession, at every length and with
+no premise of uniformity (`argued_from`; `ae justify reliance`, "far, argued from"). About a good that can't
+serve, no dialogue says anything (`not_argued_from`). So R11 follows from R16 and F9 for the goods F9 covers,
+and is a premise of its own only for the rest.
+
+A critic can reject R16, at that price, or say that a robot rarely argues from its far goods. The second
+doesn't help: the counted dialogues are those it could begin, for goods as for bodies. A critic can also say
+that R16 should ask what arguing as such requires, not what one dialogue uses. That is the reading by need,
+and it gives up standing room too.
+
+**Far goods and duress.** Another route to far goods needs no uniformity. A threat to a good can decide
 an argument: someone told their house will burn unless they agree doesn't argue freely, though arguing
 doesn't need the house. So a dialogue presupposes not only the goods it argues from but every good whose
 threat would decide its answer: a robot answers freely only while no one holds its good hostage. Under
@@ -55,7 +77,7 @@ cares about. For a fiduciary robot it isn't: it answers to its owner for every g
 owner, so a threat to any of them reaches its answer, and it may not accept the proposals of a robot that
 holds one of them hostage. Fiduciary duty turns duress from a psychological fact into an institutional
 one, and with it `reliance` covers every good a fiduciary holds. Where nothing is held for anyone, far
-goods still rest on uniformity.
+goods rest on R16 with F9, or on uniformity.
 
 In Lean, given that premise (F8 with R10: the test demands every good a fiduciary holds), this holds at
 every length: `duress_forces_reliance` proves that where the test demands the held good, the standard
@@ -68,8 +90,8 @@ for someone. A robot that is its own principal fits it only if answering to itse
 as a duty, which is where the human case was.
 
 No test refutes a rule that names goods by their role in arguing, so uniformity is a premise: Hoppe's
-universalisability, applied to goods. It is the price of possession in far goods; without it they are a
-convention. With copyable goods, uniformity gives the copyable verdict (open between the holder and
+universalisability, applied to goods. Possession in far goods has a price: uniformity, duress, or use (R16) with F9.
+Without any of them it is a convention. With copyable goods, uniformity gives the copyable verdict (open between the holder and
 "anyone", §3).
 
 **Degrees of force** (`ae justify force`, `rust/src/force.rs`). Each round each robot does nothing to the

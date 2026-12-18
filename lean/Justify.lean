@@ -1006,7 +1006,7 @@ are its direct means and everything they need, step by step (`Reach`). Then:
 
 So a chain of dependence extends the derived protection exactly as far as non-substitutable need goes, and
 no further. Most goods are substitutable (one drill among many, one field among many), so dependence
-can't reach property in general: that boundary is now a theorem, not a gap, and R11 or R10 is what crosses
+can't reach property in general: that boundary is now a theorem, not a gap, and R16 with F9, R11 or R10 is what crosses
 it. -/
 
 namespace AE.Reach
@@ -1054,7 +1054,79 @@ theorem all_substitutes_refute (allowed : U → Prop) (x y : U) (fx : ¬ allowed
     ¬ PassesAlt allowed x y :=
   fun h => h.elim fx fy
 
+/-! **Use or need** (#4; R16). `serves u`: a robot can argue from `u`. Two readings of what its dialogues
+presuppose. By *use*, each dialogue presupposes the means it uses, so a rule must permit every held means that
+serves. By *need*, only that something that serves is left. By need a means is protected exactly when nothing else
+would serve (`need_protects_iff`), so a robot may be put out of the room it argues in wherever another room would
+do; by use every held means that serves is protected, near or far (`use_protects_iff`). So a critic who protects the room a robot argues
+in, where others are free, already reads by use, and then the good's being needed plays no part. -/
+
+/-- By use: every held means that serves stays permitted. -/
+def ByUse (held serves allowed : U → Prop) : Prop := ∀ u, held u → serves u → allowed u
+
+/-- By need: something that serves stays permitted. -/
+def ByNeed (serves allowed : U → Prop) : Prop := ∃ u, serves u ∧ allowed u
+
+theorem need_protects_iff (serves : U → Prop) (u : U) :
+    (∀ allowed, ByNeed serves allowed → allowed u) ↔ ∀ v, serves v → v = u := by
+  constructor
+  · intro h v hv
+    exact Classical.byContradiction fun ne => h (· ≠ u) ⟨v, hv, ne⟩ rfl
+  · rintro h allowed ⟨v, hv, ha⟩
+    exact h v hv ▸ ha
+
+theorem use_protects_iff (held serves : U → Prop) (u : U) :
+    (∀ allowed, ByUse held serves allowed → allowed u) ↔ held u ∧ serves u :=
+  ⟨fun h => h (fun v => held v ∧ serves v) (fun _ h1 h2 => ⟨h1, h2⟩), fun ⟨h1, h2⟩ _ p => p u h1 h2⟩
+
 end AE.Reach
+
+/-! ### Goods a dialogue can be held from (F9, R16)
+
+R11 says a dialogue may stand on any good its robot holds. Suppose only that it may stand on the goods that can serve
+in arguing (`U`): to stand on, run on, write on, speak through. A history then bears on dialogues only through those
+goods (`servingOnly`). For each of them the verdict is possession, with no premise about need or uniformity
+(`argued_from`), and about the rest no dialogue says anything (`not_argued_from`). So with F9, that every good a
+robot can hold can serve in arguing, R11 follows. -/
+
+section Serving
+
+variable {K : Type}
+
+/-- The history as dialogues can use it: goods that can't serve in arguing are held by nobody. -/
+def servingOnly (U : K → Prop) [DecidablePred U] (q : List (K → Holder R)) : List (K → Holder R) :=
+  q.map fun f k => if U k then f k else none
+
+theorem track_serving (U : K → Prop) [DecidablePred U] (q : List (K → Holder R)) (k : K) (hk : U k) :
+    track k (servingOnly U q) = track k q := by
+  simp [track, servingOnly, Function.comp_def, hk]
+
+theorem argued_from (U : K → Prop) [DecidablePred U] (q : List (K → Holder R)) (k : K) (hk : U k)
+    (held : holder (track k q) ≠ none) :
+    ∃ z, r (track k q) = some z ∧ coversS z k (servingOnly U q) ∧
+      ∀ w, coversS w k (servingOnly U q) → w = z := by
+  rw [← track_serving U q k hk] at held ⊢
+  exact verdictS (servingOnly U q) k held
+
+theorem not_argued_from (U : K → Prop) [DecidablePred U] (q : List (K → Holder R)) (k : K) (hk : ¬ U k) :
+    ∀ w, ¬ coversS w k (servingOnly U q) := by
+  rintro w ⟨n, _, T, hT, c, _⟩
+  have s := countsS_stands c k hT
+  have empty : ∀ g ∈ track k (servingOnly U q), g = none := by
+    intro g hg
+    simp only [track, servingOnly, List.map_map, List.mem_map, Function.comp_apply, hk, ↓reduceIte] at hg
+    obtain ⟨_, _, rfl⟩ := hg
+    rfl
+  unfold stands at s
+  cases e : (track k (servingOnly U q)).drop n with
+  | nil => rw [track_drop, e] at s; simp [holder] at s
+  | cons g l =>
+    have : g ∈ track k (servingOnly U q) := List.mem_of_mem_drop (by rw [e]; exact List.mem_cons_self)
+    rw [track_drop, e] at s
+    simp only [holder, empty g this] at s
+    cases s
+
+end Serving
 
 /-- **Regard for others** (justification.md §8; against Chitty's objection to Gewirth). Whoever proposes a
 norm, and whatever the proposer would gain, a norm that gives robot `v`'s body to anyone else at any point
@@ -1288,7 +1360,9 @@ begun in one round can all be met at every later point, whatever happens, exactl
 many units as robots (`some_unit_iff`), and dialogues begun later and counted only if they agree with the
 earlier ones leave it so (`grow_survives`). The price: a holder's second unit isn't protected from a robot
 that takes it and stands on it alone (`taker_has_surplus`), even with force only, and two robots that take both of
-a holder's units at once can't both count beside it (`two_takers`). -/
+a holder's units at once can't both count beside it (`two_takers`). Both suppose that the taker's dialogue counts. It
+does where letting go of one unit ends a dialogue that stood on several, and not where only letting go of all does
+(`release_proof_iff`). -/
 
 /-- A dialogue of `x` standing on the units in `S`, as substitutes: some one of them is `x`'s. -/
 def keepsSome (x : R) (S : K → Prop) (a : Assignment K R) : Prop := ∃ k, S k ∧ a k = .to x
@@ -1484,6 +1558,87 @@ theorem two_takers (x y z : R) (hxy : x ≠ y) (hxz : x ≠ z) (j k : K) (hjk : 
   rcases hi with rfl | rfl
   · rw [ey] at e; exact hxy (Verdict.to.inj e).symm
   · rw [ez] at e; exact hxz (Verdict.to.inj e).symm
+
+/-! Which claims last, and which rule keeps them. If a dialogue stands on the units not yet let go until none is
+left, a claim may shrink to any one of its units, so two robots' claims can be met whatever is let go exactly when
+they share no unit (`release_proof_iff`). Claims that share none can all be met unit by unit (`clean_title`): each
+robot then owns every unit it has a claim on, and no unit moves but by a release. If instead a claim by need counts
+beside the holder's, or a taker's dialogue does, title can't last: whichever unit a rule gives the holder of two, the other
+robot may take that one, and the rule must move it, though its owner let nothing go (`no_lasting_title`). -/
+
+theorem release_proof_iff (x y : R) (hxy : x ≠ y) (S T : K → Prop) :
+    (∀ S' T' : K → Prop, (∀ k, S' k → S k) → (∀ k, T' k → T k) → (∃ k, S' k) → (∃ k, T' k) →
+      ∃ a, Survives [keepsSome x S', keepsSome y T'] a) ↔ ∀ k, ¬ (S k ∧ T k) := by
+  classical
+  constructor
+  · rintro h k ⟨hs, ht⟩
+    obtain ⟨a, ha⟩ := h (· = k) (· = k) (fun _ e => e ▸ hs) (fun _ e => e ▸ ht) ⟨k, rfl⟩ ⟨k, rfl⟩
+    obtain ⟨i, hi, ex⟩ := ha (keepsSome x (· = k)) (by simp)
+    obtain ⟨j, hj, ey⟩ := ha (keepsSome y (· = k)) (by simp)
+    rw [hi] at ex
+    rw [hj, ex] at ey
+    exact hxy (Verdict.to.inj ey)
+  · rintro h S' T' hS hT ⟨i, hi⟩ ⟨j, hj⟩
+    refine ⟨fun k => if S' k then .to x else .to y, fun P hP => ?_⟩
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hP
+    rcases hP with rfl | rfl
+    · exact ⟨i, hi, by simp [hi]⟩
+    · have no : ¬ S' j := fun c => h j ⟨hS j c, hT j hj⟩
+      exact ⟨j, hj, by simp [no]⟩
+
+/-- Claims of any number of robots, no two sharing a unit, are met by giving each robot every unit it claims. -/
+theorem clean_title (C : R → K → Prop) (apart : ∀ x y k, C x k → C y k → x = y) :
+    ∃ a : Assignment K R, ∀ x k, C x k → a k = .to x := by
+  classical
+  refine ⟨fun k => if h : ∃ x, C x k then .to (Classical.choose h) else .anyone, fun x k hx => ?_⟩
+  have h : ∃ x, C x k := ⟨x, hx⟩
+  simp only [h, ↓reduceDIte]
+  rw [apart _ x k (Classical.choose_spec h) hx]
+
+/-- The round after `y` took unit `u` from `x`, which held both. -/
+def took (x y : R) (u : Bool) : Bool → Option R := fun k => if k = u then some y else some x
+
+/-- **No lasting title.** Two units, both held by `x`; a rule `N` gives `x` some one of them, as `x`'s dialogue
+asks. After `y` takes a unit, let `N` meet `x`'s dialogue standing on the other, and either the claim of `y` by need
+to the use of some unit, or `y`'s dialogue standing on what it took. Then some unit that `N` gave `x` is no longer
+its own, though `x` let nothing go. -/
+theorem no_lasting_title (x y : R) (hxy : x ≠ y) (N : List (Bool → Option R) → Assignment Bool R)
+    (first : keepsSome x (Stood x (fun _ => some x) []) (N [fun _ => some x]))
+    (after : ∀ u, keepsSome x (Stood x (took x y u) []) (N [fun _ => some x, took x y u]) ∧
+      (needs y (N [fun _ => some x, took x y u]) ∨
+        keepsSome y (Stood y (took x y u) []) (N [fun _ => some x, took x y u]))) :
+    ∃ u, N [fun _ => some x] u = .to x ∧ N [fun _ => some x, took x y u] u ≠ .to x ∧
+      ¬ LetsGo x u [fun _ => some x, took x y u] := by
+  obtain ⟨u, _, hu⟩ := first
+  refine ⟨u, hu, ?_, ?_⟩
+  · intro kept
+    obtain ⟨⟨v, hv, ev⟩, other⟩ := after u
+    have hvu : v ≠ u := by
+      rintro rfl
+      have := hv.1
+      simp [took] at this
+      exact hxy this.symm
+    have all : ∀ k, N [fun _ => some x, took x y u] k = .to x := by
+      intro k
+      by_cases e : k = u
+      · rw [e]; exact kept
+      · have : k = v := by cases k <;> cases u <;> cases v <;> simp_all
+        rw [this]; exact ev
+    rcases other with ⟨k, hk⟩ | ⟨k, _, hk⟩
+    · rw [all k] at hk
+      rcases hk with e | e
+      · exact hxy (Verdict.to.inj e)
+      · cases e
+    · rw [all k] at hk
+      exact hxy (Verdict.to.inj hk)
+  · rintro ⟨i, g, g', h1, h2, _, hn⟩
+    match i, h1, h2 with
+    | 0, _, h2 =>
+      simp at h2
+      rw [← h2] at hn
+      simp only [took] at hn
+      split at hn <;> cases hn
+    | i + 1, _, h2 => simp at h2
 
 end Necessity
 

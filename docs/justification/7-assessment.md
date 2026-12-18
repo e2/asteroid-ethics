@@ -11,7 +11,7 @@
   enforceable exactly within the window, and proportionate defence is the only one with the exemption
   up to the aggression's degree (`windowN`, `proportionate_onlyN`).
 - `reliance` is forced for the goods arguing needs; far goods follow given uniformity, one rule for
-  every good, which is a premise.
+  every good, or given that a dialogue presupposes what it uses (R16) and that any good can serve in arguing (F9).
 - With degrees of force, proportionate defence is the only reading that passes the test and is enforceable:
   defence up to the aggression's degree while it acts, no force beyond that degree, from the test and the
   reading of enforceability, proven in Lean for every history. It is also the one that survives. Force
@@ -24,7 +24,7 @@
   drones follows from the prevention reading (survival selects it too), and agents that never argue
   get no protection.
 - The executable model is proved equal to the closed form at every length.
-- Contracts beyond delivery aren't derived, nor property in goods not argued from without uniformity, and the model names
+- Contracts beyond delivery aren't derived, nor property in goods that can't be argued from without uniformity or duress, and the model names
   what each would need.
 
 **What a critic can still press:**
