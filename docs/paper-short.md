@@ -210,7 +210,7 @@ The headline results don't depend on the duration: self-ownership, possession, t
 the refutation of excess force hold under every reading. The repository lists every result's verdict under
 each reading, and a test keeps that list complete.
 
-## 7. Where the objections land
+## 7. Where objections land, and what defenders add
 
 Because every result names its premises, each published objection lands at a premise or at a step.
 - **Murphy and Callahan (2006)**: "only during the argument" is the standard `actual`, refuted by its own
@@ -223,8 +223,13 @@ Because every result names its premises, each published objection lands at a pre
 - **Stayton (2025)**: a weak universalisation principle yields too little, a strong one is unsupported. The
   strong principle is the counterfactual dialogue, which the model derives for goods (section 4); the
   unsupported premise is the bridge, which it states.
-- **Slenzok (2022)**: argumentation ethics as conflict-freedom. Conflict-freedom and the test come apart:
-  a sovereign who decides everything is conflict-free and refuted by the test.
+
+Defenders' accounts, and neighbouring theories, fit the same map.
+- **Slenzok (2022, 2026)**, in a full recent defence, reads argumentation ethics as conflict-freedom within a universal community of
+  arguers. Consistency alone, he notes, would let one person own all mankind; the community forbids it. The model
+  proves that (a sovereign's rule is refuted for any number of robots). He also frees the argument
+  from a circle, defining aggression and freedom without presupposing libertarian property, and the test has that form: it
+  mentions neither. The uniqueness he asks for is proved here from what arguing uses, not from conflict-freedom.
 - **Kinsella (1996b, 1997)**: estoppel has the test's form, and parts from it on what is presupposed, the
   view an act manifests rather than the means a dialogue uses. That difference is the whole dispute over
   force after the act (section 6).
@@ -287,6 +292,8 @@ proposer's means.
 - Russell, G. (2022). "How to Prove Hume's Law." *Journal of Philosophical Logic* 51: 603–32.
 - Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language, and
   the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64.
+- Slenzok, N. (2026). "Non-Aggression, Freedom, and Argumentation Ethics: Avoiding Circularity." In Ł. Dominiak et al. (eds.),
+  *Reinterpreting Libertarianism*, 134–56. Routledge.
 - Stayton, L. (2025). "Universalizability and Inescapability: Argumentation Ethic's Fatal Double Bind."
   PhilArchive, STAUAI-2.
 - "Jürgen Habermas." (2023). *Stanford Encyclopedia of Philosophy.*

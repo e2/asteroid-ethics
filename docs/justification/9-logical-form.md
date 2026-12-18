@@ -47,7 +47,7 @@ what can be justified, and the step to what is justified needs something further
 and possession among rivals stated in the same terms (#1–2). So every metaethical objection has one place to
 land, kind E:
 - the is–ought objection (Avalos AV1, AV9);
-- the duty to argue (Slenzok S1);
+- whether there is a duty to argue, which Slenzok affirms as the ground of AE (S1, SL3);
 - Gewirth's step from what one needs to what one may claim (§8).
 
 An objection anywhere else has to name a premise of premises.md or a step of a proof.
@@ -60,9 +60,9 @@ premise, for three reasons:
   a constraint of the semantics is easy to forget and hard to point at.
 - **Nothing is gained.** Ought-implies-can is accepted as logic because almost everyone accepts it; the
   bridge has no such standing yet, and claiming it would invite the charge of begging the question.
-- **It is where the critics stand.** Dominiak's moral ought (DO5), Stayton's P1 (ST1–ST9) and Ashbach's
-  moral-person patch (AS1–AS12) all aim at this step. As a premise it gives them one target, which they can
-  deny without disputing any result.
+- **It is where the debate stands.** Defenders supply this step: Dominiak with a moral ought (DO5), Slenzok with a duty to argue
+  (S1, SL3). Critics contest it: Stayton's P1 (ST1–ST9), Ashbach's moral-person patch (AS1–AS12). As a premise it gives
+  both one place to argue about, and critics can deny it without disputing any result.
 
 The analogy with ought-implies-can stays as the case for accepting the premise, not as a reason to call it
 logic.

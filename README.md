@@ -109,8 +109,9 @@ reading, they feud to the end. Keeping to what both readings permit, nobody figh
 ## Is it serious?
 
 For libertarians who have heard the argumentation-ethics debate go round for 35 years: this is the whole
-debate in one place, put to the test claim by claim. Hoppe, Rothbard, Kinsella and their critics (Murphy
-and Callahan, Long, Friedman, Eabrasu, Slenzok, Wollen and many more) are read with page numbers, and every
+debate in one place, put to the test claim by claim. Those who built and defended the argument (Hoppe, Kinsella, Van Dun,
+Eabrasu, Slenzok, Dominiak and more) and those who object to it (Murphy and Callahan, Long, Frederick, Avalos and
+more) are read with page numbers. Every defence is matched with the result that bears it out or the premise it needs, and every
 objection is filed against the premise it attacks and answered by a result, a concession or an open
 question ([`docs/literature.md`](docs/literature.md)).
 
@@ -129,7 +130,7 @@ and the model names it.
 | **Brute force** | Every rule the model can state (one verdict per resource per history) and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
 | **Bookkeeping** | 60 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
-| **The critics** | 351 published claims from 36 sources (Murphy and Callahan, Kinsella, Long, Friedman and more), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
+| **The literature** | 363 published claims from 37 sources (defenders such as Kinsella, Van Dun and Slenzok; critics such as Murphy and Callahan, Long and Frederick; neighbours such as Gewirth and Habermas), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
 | **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate how many histories fail, with a standard error, and are checked against the exhaustive counts; resampling the stories each round keeps the estimates steady at long horizons. |
 
 A witness looks like this (`ae justify --gifts`):

@@ -415,8 +415,8 @@ Two more concern the limits of defence (kernel.md §9.6, §9.13):
 
 ## 8. Earlier replies, made exact
 
-The model doesn't only answer critics; it also shows what earlier defences of argumentation ethics
-assumed without saying so. Eabrasu (2009) replies to the critiques of Terrell (2000), Godefridi (2004) and
+The model doesn't only answer critics. It also builds on those who defended argumentation ethics before it, confirming
+what they argued and naming the premises their arguments rest on. Eabrasu (2009) replies to the critiques of Terrell (2000), Godefridi (2004) and
 Murphy and Callahan (2006). Each of his replies holds in the model, but each rests on a premise it doesn't
 name (literature.md):
 - against conscription, that the contradiction concerns the conditions of a claim, so absent persons are
@@ -436,21 +436,26 @@ self-ownership "argumentatively robust"; the model makes his list exhaustive, ev
 each history: one robot, anyone or no one) over every history, and the conclusion a theorem. It parts with him on outlaws: forfeiting all protection fails the
 test, while proportionate force to recover what was taken is permitted for as long as it is withheld.
 
-Slenzok (2022) reads argumentation ethics as a theory of conflict-freedom, resting on Apel's consensus
-theory of truth. His "indefinite community of arguers" is what the model calls R1: dialogues never held
-count. In the model, R1 is not taken from a theory of truth: for a good, it is the verdict of every standard that
-passes its own test and starts afresh; for bodies, that a dialogue prevented by force counts is part of
-the definitions. The model also separates two things Slenzok joins. A norm with one decision-maker for everything is
-conflict-free, and Slenzok concedes it is consistent; the test refutes it all the same ("sovereign",
-ledger #23). AE itself leaves an unheld good to anyone, and a fact, not the norm, settles who takes it first.
-So the test, not conflict-freedom, does the selecting. His ventilator example, a right to care for two
-patients with one ventilator, is incompossible, and the model can't state it: a norm gives each resource
-one verdict (D3). The test finds the same failure from the reading behind such rights: when withholding
-counts as prevention, no norm survives (ledger #26). His reply to the slave who argues, by way of Hohfeld's
-correlates, leaves two cases open: a right that is no one's, and one that is everyone's. The model makes
-that step exhaustive. Freeing the slave after the debate also needs R1 and R4. His two further questions
-are encoded: joint ownership by agreement gives no title (ledger #28), and labour differs from first
-possession only as a convention about abandonment (ledger #29).
+Slenzok (2022, 2026) gives a full recent defence, and this model owes several of its questions to it. He reads argumentation
+ethics as a theory of conflict-freedom, grounded in Apel's indefinite community of arguers. That community is what the
+model calls R1: dialogues never held count. Here R1 isn't taken from a theory of truth: for a good, it is the verdict of every
+standard that passes its own test and starts afresh; for bodies, that a dialogue prevented by force counts is part of
+the definitions. Slenzok points out that consistency alone would allow one person to own all mankind, and that
+the universal community is what forbids it (2022, p. 59). The model bears this out: one decision-maker for
+everything is refuted, for any number of robots ("sovereign", ledger #23). His ventilator example, a right to care for
+two patients with one ventilator, comes back as a result: when withholding counts as prevention, no norm survives
+(ledger #26). His reply to the slave who argues, by way of Hohfeld's correlates, holds once two further cases are
+excluded, a right that is no one's and one that is everyone's, which the model does; freeing the slave after the debate
+needs R1 and R4. Two questions he raises have answers here: joint ownership by agreement gives no title
+(ledger #28), and labour differs from first possession only as a convention about abandonment (ledger #29).
+
+His 2026 chapter removes a circle. Libertarians often define freedom and aggression by property rights and then
+defend those rights by freedom and non-aggression. He defines both without saying which rights they involve, and shows separately that the
+libertarian ones qualify. The model has the same order: its test mentions no property and no aggression, and
+selects among rules that include their rivals. He marks one step as needing more work, that libertarian rules are the only
+ones free of conflict. The model proves uniqueness from a different premise, what arguing uses, and not from
+conflict-freedom, which it has no need to assume. So it supports his conclusion by another route; whether his own route also yields
+uniqueness is open.
 
 Kheir (2023) states the use–ownership gap most sharply. A right to use that lapses when possession does
 (Bob moves into Alice's house while she travels) meets every condition Hoppe and Kinsella name. In the model
@@ -654,6 +659,8 @@ Each entry's details, how it was read and whether they were checked against a pr
   Studies* 12(1): 51–73. (read)
 - Slenzok, N. (2022). "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language,
   and the Conflict-Freedom Principle." *Analiza i Egzystencja* 58: 35–64. doi:10.18276/aie.2022.58-03. (read)
+- Slenzok, N. (2026). "Non-Aggression, Freedom, and Argumentation Ethics: Avoiding Circularity." In Ł. Dominiak, I. Wysocki,
+  S. Wójtowicz and D. Megger (eds.), *Reinterpreting Libertarianism*, 134–56. Routledge. doi:10.4324/9781003585428-9. (read)
 - Terrell, T. D. (2000). "The Origin of Property Rights: A Critique of Rothbard and Hoppe on Natural
   Rights." *Faith & Economics* 36 (Fall). (via Eabrasu)
 - van Dun, F. (2009). "Argumentation Ethics and the Philosophy of Freedom." *Libertarian Papers* 1, art.
