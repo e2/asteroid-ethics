@@ -6,13 +6,9 @@ Result numbers (#n) and premise ids are those of premises.md, which has the full
 map for reviewers. The citation lint checks that every Lean theorem a row names is cited by the result the
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
-**Last full reproduction:** `./reproduce.sh --all` at commit 8cddb8c (2026-12-19, Lean 4.36.0, rustc
-1.93.1): all 420 Lean theorems checked with standard axioms only, every test that isn't marked ignored passed
-(one is), and all 93 reports identical to their golden files. The report step was run twice. The script used
-`rust/target/release/ae` even where `CARGO_TARGET_DIR` sent the build elsewhere, so its first pass checked an older
-binary, and two reports differed. With the script fixed to use the binary it builds, that step alone was
-repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 480 in all (how
-proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing, permission, claim and title, scarcity, settlement, the silent holder); they pass the Lean check, and no Rust code changed.
+**Last full reproduction:** `./reproduce.sh --all` at commit 590ba1c (2026-12-19, Lean 4.36.0, rustc
+1.93.1), in one uninterrupted run of 30 minutes (6.4 GB at most): the Lean theorems, 480 in all, checked with standard axioms only, every
+test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
