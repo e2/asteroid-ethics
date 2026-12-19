@@ -133,7 +133,7 @@ only that something that would serve is left, a robot may be evicted from the ro
 free (`need_protects_iff`). If it presupposes the means it uses, every held good that can serve in arguing is
 protected, needed or not (`argued_from`). Publicity (section 5) asks for the second: it permits every proposal of a
 justified rule, not some (`publicity_by_use`). That counts proposals as acts, not by what they say, which is a premise (R17). Its
-case is that a performative contradiction is with the act: under any coarser count some rule passes that an act of proposing it
+case is that a performative contradiction is with the act: where each act uses something of its own, under any coarser count some rule passes that an act of proposing it
 breaks (`coarse_self_violation`). Bodies don't depend on it (`common_protected`).
 
 ## 5. The normative step

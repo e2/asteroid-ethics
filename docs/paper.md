@@ -160,7 +160,7 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    needed or not, at every length (`use_protects_iff`, `argued_from`). Use follows from the bridge's publicity
    (§9), that a justified rule permits *every* proposal of it, if proposals are counted as acts, so that arguing from two
    rooms is two proposals (R17; `publicity_by_use`). Counted by what they say, "every" is met by one permitted place, and need
-   returns. The case for acts is that a performative contradiction is with the act of proposing: under any coarser count some rule
+   returns. The case for acts is that a performative contradiction is with the act of proposing: where each act uses something of its own, under any coarser count some rule
    passes that an act of proposing it breaks (`coarse_self_violation`). The cost is that a rule which only limits when or where
    a holder may argue is refuted too (`quiet_hours`). Bodies don't turn on this, since every act uses one (`common_protected`). Asking only for *some* proposal lets a rule take everything and leave each robot a cell to
    argue in (`cell_passes_by_need`). Which goods can serve is a question of fact (F9). Where the line by need runs

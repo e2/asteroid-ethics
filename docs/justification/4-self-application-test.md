@@ -74,9 +74,9 @@ criticism; they permit it where it does no harm to them. So R16 follows from pub
 
 **Why acts and not contents (R17).** Told apart by content alone, "every proposal" is met when each content can be put
 from somewhere, and need returns, cell included. The two counts agree for every rule exactly when no two acts count as
-one proposal (Lean `count_agree_iff`), so this is a choice, and publicity doesn't make it. Three things speak for acts:
+one proposal (Lean `count_agree_iff`, for acts that each use something of their own), so this is a choice, and publicity doesn't make it. Three things speak for acts:
 - *The contradiction is with the act.* A performative contradiction is "between the propositional content of a claim and the very
-  act of raising it" (Slenzok 2026, p. 143, after Apel; so too Dominiak, DO3). Count any more coarsely, and some rule passes that
+  act of raising it" (Slenzok 2026, p. 143, after Apel; so too Dominiak, DO3). Where each act uses something of its own, count any more coarsely and some rule passes that
   an act of proposing it breaks (`coarse_self_violation`). That rule and that act are the case the test was made to catch.
 - *The model's premises already count so.* R1 counts the dialogues a robot could begin, and R3 refutes a norm that forbids what *a*
   counted dialogue presupposes. To count by content is to rewrite R3 as "what every way of holding the dialogue presupposes".
