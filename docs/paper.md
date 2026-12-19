@@ -151,7 +151,10 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    fails the test (`no_reliance_fails`). For room there is one exception. If title lasts in every room, a robot that comes when all are
    taken may argue in none (`tenure_bars`). A justified rule leaves everyone it binds a secure chance to propose it (R18), so one room
    stays open to all, by turns or shared. One is enough, and first possession holds in the others (`forum_secure`,
-   `forum_elsewhere`; ledger #62). The test itself doesn't bind in that room.
+   `forum_elsewhere`; ledger #62). The test itself doesn't bind in that room. Who goes first must come
+   from outside, by lottery or arrival: a rule that treats robots alike can't choose (`impartial_bars`). What arguing uses up can't be
+   shared by turns. There a reserve kept back from title serves everyone, if it is at most one unit short of the number of robots
+   (`reserve_iff`, #65), and with too little for all no rule can be faulted for leaving someone out (R20, #64).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides

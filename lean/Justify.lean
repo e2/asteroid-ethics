@@ -7030,9 +7030,15 @@ turns by the clock are rules of the model's form (D3).
 
 The two conflict, and the price is exactly one room. No rule gives tenure in every room and is secure
 (`tenure_bars`); for any room, some rule is secure and keeps first possession in all the others (`forum_secure`,
-`forum_elsewhere`), for any number of robots, later arrivals included. Waiting is the cost: with turns, no bound on it
+`forum_elsewhere`), for any finite or countable population, later arrivals included. Waiting is the cost: with turns, no bound on it
 serves dialogues of every length (`no_bounded_wait`); if their length is bounded, so is the wait (`bounded_wait`).
-If arguing in a room leaves place for others to argue there, no one need wait (`shared_secure`). -/
+If arguing in a room leaves place for others to argue there, no one need wait (`shared_secure`).
+
+Who goes first has to come from outside the rule. Where nothing yet tells the robots apart, a rule that treats them alike and
+admits one at a time admits no one, so it isn't secure (`impartial_bars`). The forum therefore takes an order of the robots
+as given. Every order serves everyone, and the rule treats robots alike once the order is drawn (`forum_impartial`). Nor can every
+act of arguing be permitted where one at a time may use the only room (`not_every_act`): the forum gives a chance to each, not leave
+to each act. -/
 
 namespace AE.Room
 
@@ -7112,13 +7118,16 @@ theorem log2_block (b i : Nat) (h : i < 2 ^ b) : (2 ^ b + i).log2 = b := by
   refine (Nat.log2_eq_iff (by omega)).2 ⟨by omega, ?_⟩
   rw [Nat.pow_succ]; omega
 
-/-- One room (`k0`) is a forum, used by turns; the others are held by first possession. -/
-def forum [DecidableEq K] (k0 : K) : Rule K Nat := fun h k y =>
-  if k = k0 then y = turn h.length else possession h k y
+variable [DecidableEq R]
 
-/-- **One forum serves everyone**, any number of robots and later arrivals included, whatever anyone does. -/
-theorem forum_secure [DecidableEq K] (k0 : K) : Secure (forum k0) := by
-  intro ω x t len
+/-- One room (`k0`) is a forum, used by turns in the order `π`; the others are held by first possession. -/
+def forum [DecidableEq K] (π : R → Nat) (k0 : K) : Rule K R := fun h k y =>
+  if k = k0 then π y = turn h.length else possession h k y
+
+/-- **One forum serves everyone**, whatever the order, whoever comes later, and whatever anyone does. -/
+theorem forum_secure [DecidableEq K] (π : R → Nat) (k0 : K) : Secure (forum π k0) := by
+  intro ω y t len
+  let x := π y
   let m := x + t + len
   have hm : m < 2 ^ m := Nat.lt_two_pow_self
   let b := 2 ^ m + x
@@ -7131,16 +7140,72 @@ theorem forum_secure [DecidableEq K] (k0 : K) : Secure (forum k0) := by
   omega
 
 /-- Outside the forum nothing changes, so title lasts there as in the core. -/
-theorem forum_elsewhere [DecidableEq K] (k0 k : K) (ne : k ≠ k0) :
-    (∀ h y, forum k0 h k y ↔ possession h k y) ∧ TenureAt (forum k0) k := by
-  have e : ∀ h y, forum k0 h k y ↔ possession h k y := by intro h y; simp [forum, ne]
+theorem forum_elsewhere [DecidableEq K] (π : R → Nat) (k0 k : K) (ne : k ≠ k0) :
+    (∀ h y, forum π k0 h k y ↔ possession h k y) ∧ TenureAt (forum π k0) k := by
+  have e : ∀ h y, forum π k0 h k y ↔ possession h k y := by intro h y; simp [forum, ne]
   exact ⟨e, fun h a hn all y => (e h y).trans (possession_tenure k h a hn all y)⟩
 
-/-- The forum is used by one robot at a time. -/
-theorem forum_exclusive [DecidableEq K] (k0 : K) (h : List (K → Option Nat)) (y z : Nat)
-    (hy : forum k0 h k0 y) (hz : forum k0 h k0 z) : y = z := by
+/-- If the order gives each robot its own place, the forum is used by one at a time. -/
+theorem forum_exclusive [DecidableEq K] (π : R → Nat) (inj : Function.Injective π) (k0 : K) (h : List (K → Option R))
+    (y z : R) (hy : forum π k0 h k0 y) (hz : forum π k0 h k0 z) : y = z := by
   simp only [forum, ite_true] at hy hz
-  omega
+  exact inj (hy.trans hz.symm)
+
+/-- Rename the robots in every round. -/
+def renameAll (σ : R → R) (h : List (K → Option R)) : List (K → Option R) := h.map (fun g k => (g k).map σ)
+
+/-- The rule treats robots alike: renaming them in the history renames who may use what. -/
+def Impartial (L : Rule K R) : Prop :=
+  ∀ σ : R → R, Function.Injective σ → ∀ h k y, L (renameAll σ h) k (σ y) ↔ L h k y
+
+omit [DecidableEq R] in
+theorem renameAll_empty (σ : R → R) : ∀ n, renameAll σ (upto (fun _ (_ : K) => (none : Option R)) n) =
+    upto (fun _ _ => none) n := by
+  intro n
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [renameAll, upto, List.map_cons, Option.map_none] at ih ⊢; rw [ih]
+
+/-- **An impartial rule can't choose who goes first.** Where no one has held anything, it admits all or none, so one that admits
+one at a time admits no one, for as long as nothing happens; it isn't secure. -/
+theorem impartial_bars (L : Rule K R) (imp : Impartial L) (one : ∀ h k y z, L h k y → L h k z → y = z)
+    (a b : R) (ne : a ≠ b) :
+    (∀ n k x, ¬ L (upto (fun _ _ => none) n) k x) ∧ ¬ Secure L := by
+  have key : ∀ n k x, ¬ L (upto (fun _ _ => none) n) k x := by
+    intro n k x p
+    obtain ⟨z, hz⟩ : ∃ z, z ≠ x := by
+      by_cases e : a = x
+      · exact ⟨b, fun h => ne (e.trans h.symm)⟩
+      · exact ⟨a, e⟩
+    have q := (imp (AE.Peace.swap x z) (AE.Peace.swap_injective x z) _ k x).2 p
+    rw [renameAll_empty] at q
+    have e := one _ _ _ _ q p
+    simp [AE.Peace.swap] at e
+    exact hz e
+  refine ⟨key, fun s => ?_⟩
+  obtain ⟨s, k, _, p⟩ := s (fun _ _ => none) a 0 1
+  exact key (s + 0) k a (p 0 (by omega))
+
+/-- Given the order, the forum treats robots alike: rename them in the history and in the order, and the turns are renamed. -/
+theorem forum_impartial [DecidableEq K] (π : R → Nat) (k0 : K) (σ τ : R → R) (hσ : Function.Injective σ)
+    (inv : ∀ y, τ (σ y) = y) (h : List (K → Option R)) (k : K) (y : R) :
+    forum (fun z => π (τ z)) k0 (renameAll σ h) k (σ y) ↔ forum π k0 h k y := by
+  by_cases e : k = k0
+  · simp [forum, e, inv, renameAll]
+  · have m : (renameAll σ h).map (· k) = AE.rename σ (h.map (· k)) := by
+      simp [renameAll, AE.rename, List.map_map, Function.comp_def]
+    simp only [forum, e, ite_false, possession, m, AE.r_rename σ hσ]
+    cases AE.r (h.map (· k)) with
+    | none => simp
+    | some z => simp; exact ⟨fun q => hσ q, fun q => by rw [q]⟩
+
+omit [DecidableEq R] in
+/-- Where one at a time may use a room, two robots' acts of arguing there can't both be permitted at once. -/
+theorem not_every_act (L : Rule K R) (h : List (K → Option R)) (k : K) (one : ∀ y z, L h k y → L h k z → y = z)
+    (a b : R) (ne : a ≠ b) : ¬ ∀ x, L h k x :=
+  fun all => ne (one a b (all a) (all b))
+
+omit [DecidableEq R]
 
 /-- **No bound on waiting.** In one room used by one robot at a time, no bound `w` on the wait serves two robots for
 dialogues of every length. With `w = 0`: they can't both start at once. -/
@@ -7288,3 +7353,150 @@ theorem security_not_title (a b : R) (ne : a ≠ b) (L : AE.Hist R → R → Pro
   fun t => (taker_secure L s a b ne).2.1 (t _ a (taker_secure L s a b ne).2.2)
 
 end AE.Claim
+
+/-! ## Scarcity: what can be met, and what a failure shows (R20, #64, #65)
+
+A demand that no rule could meet counts against no rule (R20, ought implies can). So a rule is at fault for leaving someone out
+only if another would leave out no one it serves and serve someone more (`Faulted`). Where some rule serves everyone, that is the plain demand
+to serve everyone (`full_when_possible`).
+* Things used up, or needed all at once: everyone can be served exactly when there are as many units as robots (`all_at_once_iff`).
+  With fewer, any way of giving every unit to someone different is beyond reproach (`scarce_unfaulted`), so the demand doesn't choose.
+* Nor can an impartial rule: where nothing tells the robots apart it gives no one anything (`impartial_serves_none`), and is
+  at fault for that. Choosing needs an order from outside, such as a lottery or who came first.
+* A reserve: with `s` units kept back from title, everyone can be served whatever others have title to, exactly when there are at most
+  `s + 1` robots (`reserve_iff`). So the price for `n` robots is `n - 1` units, fixed in advance, and one arrival
+  can make a reserve too small (`reserve_arrival`). A room needs no such reserve, since it is there again after use. -/
+
+namespace AE.Scarce
+
+/-- Some other rule serves everyone this one serves, and someone more. -/
+def Faulted {L R : Type} (serves : L → R → Prop) (l : L) : Prop :=
+  ∃ l', (∀ x, serves l x → serves l' x) ∧ ∃ x, serves l' x ∧ ¬ serves l x
+
+theorem full_when_possible {L R : Type} (serves : L → R → Prop) (able : ∃ l, ∀ x, serves l x) (l : L) :
+    ¬ Faulted serves l ↔ ∀ x, serves l x := by
+  obtain ⟨l', h'⟩ := able
+  constructor
+  · intro nf x
+    exact Classical.byContradiction fun nx => nf ⟨l', fun y _ => h' y, x, h' x, nx⟩
+  · rintro all ⟨_, _, x, _, nx⟩
+    exact nx (all x)
+
+/-- Units given out at once: `a` gives unit `k` to robot `a k`. -/
+def gets {K R : Type} (a : K → Option R) (x : R) : Prop := ∃ k, a k = some x
+
+theorem all_at_once_iff (n m : Nat) : (∃ a : Fin m → Option (Fin n), ∀ x, gets a x) ↔ n ≤ m := by
+  constructor
+  · rintro ⟨a, h⟩
+    refine AE.inj_le n m (fun x => (h x).choose) (fun x y e => ?_)
+    have hx := (h x).choose_spec
+    have hy := (h y).choose_spec
+    have e' : (h x).choose = (h y).choose := e
+    rw [e'] at hx
+    exact Option.some.inj (hx.symm.trans hy)
+  · intro le
+    refine ⟨fun k => if h : k.val < n then some ⟨k.val, h⟩ else none, fun x => ⟨⟨x.val, by omega⟩, ?_⟩⟩
+    simp
+
+/-- **Under scarcity the demand doesn't choose.** If every unit goes to someone, each to someone different, no other way of giving them
+out serves those and one more. -/
+theorem scarce_unfaulted {R : Type} (m : Nat) (f : Fin m → R) (inj : Function.Injective f) :
+    ¬ Faulted (gets (K := Fin m) (R := R)) (fun k => some (f k)) := by
+  rintro ⟨a, sup, y, ⟨ky, hy⟩, ny⟩
+  have h : ∀ k, ∃ j, a j = some (f k) := fun k => sup (f k) ⟨k, rfl⟩
+  have lt := AE.inj_lt (fun k => (h k).choose) (fun i j e => by
+    have hi := (h i).choose_spec
+    have hj := (h j).choose_spec
+    have e' : (h i).choose = (h j).choose := e
+    rw [e'] at hi
+    exact inj (Option.some.inj (hi.symm.trans hj))) ky (fun k e => by
+      have hk := (h k).choose_spec
+      have e' : (h k).choose = ky := e
+      rw [e', hy] at hk
+      exact ny ⟨k, hk.symm⟩)
+  omega
+
+/-- **An impartial rule can't choose among equals.** In a state that no exchange of robots changes, it gives no unit to anyone. -/
+theorem impartial_serves_none {T K R : Type} [DecidableEq R] (act : (R → R) → T → T) (give : T → K → Option R)
+    (imp : ∀ σ : R → R, Function.Injective σ → ∀ s k, give (act σ s) k = (give s k).map σ)
+    (s : T) (alike : ∀ σ : R → R, Function.Injective σ → act σ s = s) (a b : R) (ne : a ≠ b) (k : K) :
+    give s k = none := by
+  cases e : give s k with
+  | none => rfl
+  | some x =>
+    exfalso
+    obtain ⟨z, hz⟩ : ∃ z, z ≠ x := by
+      by_cases h : a = x
+      · exact ⟨b, fun h' => ne (h.trans h'.symm)⟩
+      · exact ⟨a, h⟩
+    have q := imp (AE.Peace.swap x z) (AE.Peace.swap_injective x z) s k
+    rw [alike _ (AE.Peace.swap_injective x z), e] at q
+    simp [AE.Peace.swap] at q
+    exact hz q.symm
+
+/-- Title to the `m` units open to it is respected, and everyone gets a unit: one of those, or one of the `s` kept back. -/
+def Meets {n m s : Nat} (title a : Fin m → Option (Fin n)) (b : Fin s → Option (Fin n)) : Prop :=
+  (∀ k x, title k = some x → a k = some x) ∧ ∀ x, gets a x ∨ gets b x
+
+/-- **The price of a reserve.** Whatever robots have title to, everyone can be given a unit, exactly when the units kept back are at
+least one fewer than the robots. -/
+theorem reserve_iff (n m s : Nat) (hm : 0 < m) :
+    (∀ title : Fin m → Option (Fin n), ∃ (a : Fin m → Option (Fin n)) (b : Fin s → Option (Fin n)), Meets title a b) ↔
+      n ≤ s + 1 := by
+  constructor
+  · intro h
+    cases n with
+    | zero => omega
+    | succ n =>
+      obtain ⟨a, b, ha, hb⟩ := h (fun _ => some 0)
+      have hj : ∀ x : Fin (n + 1), x ≠ 0 → gets b x := by
+        intro x nx
+        rcases hb x with ⟨k, hk⟩ | g
+        · rw [ha k 0 rfl] at hk
+          exact absurd (Option.some.inj hk).symm nx
+        · exact g
+      have hs : ∀ i : Fin n, gets b i.succ := fun i => hj _ (Fin.succ_ne_zero i)
+      have := AE.inj_le n s (fun i => (hs i).choose) (fun i j e => by
+        have hi := (hs i).choose_spec
+        have hj := (hs j).choose_spec
+        have e' : (hs i).choose = (hs j).choose := e
+        rw [e'] at hi
+        exact Fin.succ_inj.1 (Option.some.inj (hi.symm.trans hj)))
+      omega
+  · intro le title
+    cases n with
+    | zero => exact ⟨title, fun _ => none, fun _ _ h => h, fun x => x.elim0⟩
+    | succ n =>
+      let x0 : Fin (n + 1) := (title ⟨0, hm⟩).getD 0
+      refine ⟨fun k => some ((title k).getD x0),
+        fun j => if h : (if j.val < x0.val then j.val else j.val + 1) < n + 1 then some ⟨_, h⟩ else none, ?_, ?_⟩
+      · intro k x h; simp [h]
+      · intro x
+        by_cases e : x = x0
+        · left
+          refine ⟨⟨0, hm⟩, ?_⟩
+          show some ((title ⟨0, hm⟩).getD x0) = some x
+          rw [e]
+          show some ((title ⟨0, hm⟩).getD ((title ⟨0, hm⟩).getD 0)) = some ((title ⟨0, hm⟩).getD 0)
+          cases title ⟨0, hm⟩ <;> rfl
+        · right
+          have ne : x.val ≠ x0.val := fun h => e (Fin.ext h)
+          have hx := x.isLt
+          by_cases lt : x.val < x0.val
+          · have h0 := x0.isLt
+            refine ⟨⟨x.val, by omega⟩, ?_⟩
+            simp [lt, hx]
+          · refine ⟨⟨x.val - 1, by omega⟩, ?_⟩
+            have h1 : ¬ x.val - 1 < x0.val := by omega
+            have h2 : x.val - 1 + 1 = x.val := by omega
+            simp [h1, h2, hx]
+
+/-- A reserve just large enough is too small after one arrival. -/
+theorem reserve_arrival (m s : Nat) (hm : 0 < m) :
+    (∀ title : Fin m → Option (Fin (s + 1)), ∃ (a : Fin m → Option (Fin (s + 1))) (b : Fin s → Option (Fin (s + 1))),
+      Meets title a b) ∧
+    ¬ ∀ title : Fin m → Option (Fin (s + 2)), ∃ (a : Fin m → Option (Fin (s + 2))) (b : Fin s → Option (Fin (s + 2))),
+      Meets title a b :=
+  ⟨(reserve_iff _ m s hm).2 (by omega), fun h => by have := (reserve_iff _ m s hm).1 h; omega⟩
+
+end AE.Scarce

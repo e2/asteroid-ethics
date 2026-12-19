@@ -174,7 +174,9 @@ no one may argue for is universal and fails it (`universal_not_enough`).
 Formally, universality covers the proposals that robots can make from what they hold. A robot that comes when every room is taken
 makes none, and lasting title in every room then bars it from arguing anywhere (`tenure_bars`). So we read universality as covering everyone
 bound (R18), and some room must stay open to all, outside the test. One is enough: used by turns, it gives every robot, later arrivals included, a secure chance
-to argue, and first possession holds in all the others (`forum_secure`, `forum_elsewhere`).
+to argue, and first possession holds in all the others (`forum_secure`, `forum_elsewhere`). The order of turns comes from outside, by lottery
+or arrival, since a rule that treats robots alike can't choose (`impartial_bars`). With too little for all, as with fuel, no rule can be
+faulted for leaving someone out (`scarce_unfaulted`).
 
 "Publicity" also names weaker premises, and the refutations need only the weakest: that a justified rule
 permits each proposer's means, which is the bridge itself (`means_refutes`). Permitting every proposal gives

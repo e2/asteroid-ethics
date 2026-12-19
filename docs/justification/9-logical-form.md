@@ -137,7 +137,8 @@ as acts and not by what they say: R17, a premise of its own, argued for in §4.
 room makes none, so read that way universality says nothing for it. R18 adds what the premise says in words: everyone bound by a justified rule has a
 secure chance to propose it. No rule gives that and lasting title in every room as well (`tenure_bars`), and one room open to all by turns is
 enough, with first possession in the others (`forum_secure`, `forum_elsewhere`; #62). In that room the self-application test doesn't
-bind, since it would give the first holder lasting title ([criticisms.md](../criticisms.md), 2).
+bind, since it would give the first holder lasting title ([criticisms.md](../criticisms.md), 2). The order of turns is given from outside, since no impartial
+rule can supply it (`impartial_bars`), and R18 binds only as far as it can be met (R20, #64).
 
 **Publicity's variants.** "Publicity" names four different premises, and they are not interchangeable:
 (a) every proposal of a justified rule is permitted (`Publicity`); (b) the same, on the rules someone

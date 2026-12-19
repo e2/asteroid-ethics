@@ -53,6 +53,8 @@ on its own line.
 | Risk on the aggressor (#53) | argumentative justification, universality, closure, use, R3, R7‴, R15, R19, the parties' choice, F4 |
 | One room open to all (#62) | R18, F3 |
 | Permission, claim and title (#63) | *core*,  |
+| Scarcity: what can be met (#64) | R18, R20, F3 |
+| A reserve of what is used up (#65) | R18, R20, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -92,6 +94,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R17 | normative | Proposals are acts, not contents |
 | R18 | normative | A secure chance to argue for everyone |
 | R19 | normative | Security: no one may stop a permitted proposal |
+| R20 | normative | Feasibility: no blame where no rule succeeds |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -120,6 +123,8 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #53 | result | Risk on the aggressor |
 | #62 | result | One room open to all |
 | #63 | result | Permission, claim and title |
+| #64 | result | Scarcity: what can be met |
+| #65 | result | A reserve of what is used up |
 
 ## The dependencies
 
@@ -155,6 +160,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #53 | used by | the test + R15 + R7‴ + the parties' choice | `owed_dilemma`, `risk_run`; R15 chooses among readings that pass the test; the parties' choice is premised (#51) |
 | #62 | used by | R18 + F3 | `tenure_bars`, `forum_secure` |
 | #63 | used by | R2 + R1 + R4 | `liberty_without_claim`, `peaceful_title`, `security_not_title` |
+| #64 | used by | R18 + R20 + F3 | `all_at_once_iff`, `scarce_unfaulted` |
+| #65 | used by | R18 + R20 + F3 | `reserve_iff` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
@@ -169,7 +176,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R19.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R20.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

@@ -10,7 +10,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds; checked in Lean |
-| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) |
+| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65) |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | holds: a definition for bodies |
@@ -18,6 +18,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | holds; partly accepted |
+| 12 | Rights that shift with numbers | stability of title, and any duty to provide | holds for what is used up (#64, #65) |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
 
@@ -61,8 +62,8 @@ notice, because a *proposal* was defined as something a holder makes. A robot th
 been replaced by R18: everyone bound by a justified rule must have a secure chance to propose it, at no one's leave. That is what the premise
 says in words ("by everyone it applies to"), and a universality that covers owners alone is close to the privilege it was meant to exclude.
 
-The price is exact (#62). Lasting title gives way in one room, and one is enough: a single room open to everyone by turns serves any number of
-robots, later arrivals included, and first possession stays as it was in all the others (`forum_secure`, `forum_elsewhere`).
+The price is exact (#62). Lasting title gives way in one room, and one is enough: a single room open to everyone by turns serves any finite or
+countable population, later arrivals included, and first possession stays as it was in all the others (`forum_secure`, `forum_elsewhere`).
 
 | Rule | Title lasts in every room | Everyone has a secure chance to argue | One at a time |
 |---|---|---|---|
@@ -81,9 +82,14 @@ holder lasting title. That is an exception made by a premise, not something the 
   cap on length, the delay is bounded (`bounded_wait`). An urgent objection may still come too late.
 - *Which room.* If a room is set aside before anyone takes it, nobody loses one. In a world already fully owned someone must give one up, and
   nothing here says who, or whether they are owed compensation.
-- *Fuel.* Turns work because a room is there again afterwards. What arguing uses up can't be shared that way. But a rule that forbids a robot
-  all the fuel there is also bars it from arguing, so whoever accepts R18 for room has to say why it stops there. For the last unit the answer is
-  that two can't both be guaranteed it (`last_unit_no_room`). For a surplus that answer fails, and a duty to give may follow (#26).
+- *Who goes first.* An impartial rule can't say. Where nothing tells the robots apart, a rule that treats them alike and admits one at a time admits no
+  one (`impartial_bars`). The order has to come from outside, by lottery or by arrival. Any order serves everyone, and the rule is impartial once it is
+  given (`forum_impartial`), but nothing here justifies one order over another.
+- *Not every act.* The forum forbids arguing there out of turn. So it gives each robot a chance, not leave for each act, and it is outside R17's count
+  of acts as well as the test. The three demands, every act, one at a time, and everyone, can't all be met in one room (`not_every_act`).
+- *Fuel.* Turns work because a room is there again afterwards. What arguing uses up needs a reserve: one unit fewer than there are robots, kept back
+  from title, serves everyone and lets title last on the rest (`reserve_iff`, #65). Where no reserve was set aside and others own a surplus, R18 asks
+  for some of it. With too little for all, no rule can be blamed (R20, #64).
 - *Getting there.* A forum helps only those who can reach it, so a right of way may be needed as well. The model has no distances.
 
 ### 3. From using to having a right
@@ -216,6 +222,23 @@ victim in 5, so it can't dismiss them here.
 
 **What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides.
 
+### 12. Rights that shift with numbers
+
+**The criticism.** If what others owe me depends on how many of us there are and how much there is, my rights change when someone arrives, or when
+something is destroyed, though neither I nor my neighbour did anything.
+
+**Why it is valid.** A reserve just large enough is too small after one arrival (`reserve_arrival`), so title that was safe yesterday may have to give way
+today. Someone could bring this about on purpose, by building more robots or by using things up, without aggressing against anyone. And someone has to decide
+who is counted. Where there is too little for all, the theory falls silent just where a rule is needed most: it can't choose, and no impartial rule can
+(`impartial_serves_none`).
+
+**The best reply.** The instability is confined to claims to be provided with something. Self-ownership and claims against interference
+can be met by everyone at any level of supply, and one open room serves however many come. Conditional rights are also familiar: the theorem
+is fixed, and only the facts change.
+
+**What would settle it.** A rule for setting the reserve in advance that says who bears the cost of new arrivals (those who made them, perhaps), and a ground for
+the order used when there is too little.
+
 ## The method
 
 ### 10. The proofs verify the easy part
@@ -261,6 +284,6 @@ If all of this is granted, what remains is still worth having, but it is narrowe
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
-**Where to start.** Criticism 2 has been accepted for room, and presses next on fuel. Criticism 3 has been split: what is
+**Where to start.** Criticism 2 has been accepted, and leads to 12. Criticism 3 has been split: what is
 left of it is whether to accept security, and how title outlasts a taking. That makes 1 and 5 the deepest now, and 4 mostly calls for more careful
 claims.
