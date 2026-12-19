@@ -75,6 +75,7 @@ digraph premises {
   "#69" [fillcolor="#dddddd", color="#555555", label=<<b>#69</b><br/>The duty to object>];
   "#70" [fillcolor="#dddddd", color="#555555", label=<<b>#70</b><br/>Why a use is secure<br/>when no one argues>];
   "#71" [fillcolor="#dddddd", color="#555555", label=<<b>#71</b><br/>One model<br/>for the parts>];
+  "#72" [fillcolor="#dddddd", color="#555555", label=<<b>#72</b><br/>Which case first>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -230,6 +231,7 @@ digraph premises {
   "R23" -> j35 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F1" -> j35 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F9" -> j35 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18" -> j35 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j35 -> "#70" [color="#2b62b5", penwidth=1.3];
   j36 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "publicity" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -238,10 +240,17 @@ digraph premises {
   "R21" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R23" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R5" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R6" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R7" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "open start" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F1" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F4" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j36 -> "#71" [color="#2b62b5", penwidth=1.3];
+  j37 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R18" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F3" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j37 -> "#72" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

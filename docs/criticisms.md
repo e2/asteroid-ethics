@@ -13,7 +13,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65) |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
-| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | narrowed to one premise, that arguing doesn't change what is permitted (R23, #70) |
+| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
@@ -97,7 +97,10 @@ holder lasting title. That is an exception made by a premise, not something the 
   nothing here says who, or whether they are owed compensation.
 - *Who goes first.* An impartial rule can't say. Where nothing tells the robots apart, a rule that treats them alike and admits one at a time admits no
   one (`impartial_bars`). The order has to come from outside, by lottery or by arrival. Any order serves everyone, and the rule is impartial once it is
-  given (`forum_impartial`), but nothing here justifies one order over another.
+  given (`forum_impartial`). One thing does rank orders (#72). If hearing a case would free a room, then with time for two cases or more every order that hears
+  it later is at fault, since hearing it first serves everyone the other order serves and more (`freeing_first`). Only the case next in line may wait
+  longer (`one_waits`). This can't be an absolute priority, or others might never be heard (`absolute_bars`), and it needs someone to tell beforehand which cases
+  free rooms, which every robot will claim of its own. Otherwise nothing here justifies one order over another.
 - *Not every act.* The forum forbids arguing there out of turn. So it gives each robot a chance, not leave for each act, and it is outside R17's count
   of acts as well as the test. The three demands, every act, one at a time, and everyone, can't all be met in one room (`not_every_act`).
 - *Fuel.* Turns work because a room is there again afterwards. What arguing uses up needs a reserve: one unit fewer than there are robots, kept back
@@ -191,9 +194,18 @@ fail. A rule that protects only what a robot is arguing from treats everyone ali
 what arguing is: **it finds out what the rule permits and doesn't change it** (R23). Then whatever is yours while you argue is yours while you are silent or
 asleep (`blind_secures`, `sleeper_body`, #70), for bodies and goods alike. No dialogue that might have been held has to count: the verdict is the same, that is all.
 
-**What remains.** R23 is a premise, and denying it is consistent. Someone who says that arguing is an activity, protected like a court's session while it lasts and no
-longer, gives up nothing about proposals. Murphy and Callahan's objection can be read that way (the reading is ours), and then the dispute is now over one sentence and not over what
-might have been said. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost anything held could be argued from.
+**Against its best rival.** Someone may say that arguing is an activity, protected like a court's session while it lasts and no longer. Murphy and Callahan's
+objection can be read that way (the reading is ours). The rival is consistent, but it pays twice:
+- *Its permissions don't hold up.* Any leave it gives to take a silent robot's thing is gone once that robot contests it (`contested_lapses`). So such a leave
+  can never be justified to the one it bears on while it is in force. This also shows how little R23 has to say: it is enough that a permission holds
+  when contested (`withstands_secures`).
+- *For bodies it fails R18.* A robot that isn't arguing may be taken hold of, and one that is held never starts (`never_starts`). Each step is permitted, and the robot
+  never argues.
+
+**What remains.** For goods the rival stands: a robot whose goods are taken while it is silent can still argue, in the open room. Its defender has to accept permissions
+that vanish when questioned, and may say that this is no fault, since the facts have changed: the robot is now arguing. So for bodies the criticism is met as far as
+R18 is accepted, and for goods the dispute is over one sentence. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost
+anything held could be argued from.
 
 ## The theory's reach
 
@@ -319,5 +331,5 @@ If all of this is granted, what remains is still worth having, but it is narrowe
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
-**Where to start.** The most pressing points are now the premises the answers have added: whether arguing only finds what is permitted or also makes it so (R23; 3 and 5), and
+**Where to start.** The most pressing points are now the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5), and
 whether a forbidden act can ever settle a matter (1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.

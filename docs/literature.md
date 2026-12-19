@@ -994,6 +994,18 @@ On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three
 *Leviathan* ch. 13–14 (assurance). Technology the witness can rest on: Lamport, Shostak and Pease (1982,
 *ACM TOPLAS* 4(3): 382–401), Castro and Liskov (OSDI 1999), Nakamoto (2008); the first two verified.
 
+On the strongest criticisms left (criticisms.md), found by search on 2026-12-20 and known only from abstracts and search summaries:
+- *Does a permission have to hold up when contested (R23; criticisms 3, 5)?* Forst, *The Right to Justification* (Columbia University Press, 2012): reciprocity and
+  generality give those affected a qualified veto, which is close to R23's weaker form; Besch's criticism of Forst on the reasonable. Against: Wellmer,
+  *Ethik und Dialog* (1986), and Hapla on Alexy, that treating others as partners in discourse doesn't yet show how to treat them elsewhere.
+- *Can a wrong settle a matter in time (R21; criticism 1)?* Waldron, "Superseding Historic Injustice" (*Ethics* 103, 1992); Simmons, "Historical Rights and Fair
+  Shares" (*Law and Philosophy*, 1995); Meyer and Waligore (eds.), *Superseding Historical Injustice* (Routledge).
+- *May one robot's act bind all the others (open start; criticism 3)?* Van der Vossen, "Imposing Duties and Original Appropriation" (*Journal of Political Philosophy*
+  23(1), 2015: 64–85); Spafford, "Does Initial Appropriation Create New Obligations?" (*Journal of Ethics and Social Philosophy* 17(2), 2020), against it.
+- *The open room (R18; criticism 2).* Dominiak, "Must Right-Libertarians Embrace Easements by Necessity?" (*Diametros*, 2019) and "Libertarian Easements Revisited" (2021):
+  a limit on title from inside libertarianism, for landlocked owners, so close to the open room and to *getting there*; Gamrot, "The Labor Theory of Property Does Not
+  Mandate Easements" (2025), against it.
+
 Publicity conditions, to compare with the bridge's publicity premise (justification.md §9): Kant's
 transcendental formula of public right (*Perpetual Peace*, appendix II) and Rawls's publicity condition.
 

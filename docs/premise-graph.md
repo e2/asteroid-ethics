@@ -62,8 +62,9 @@ on its own line.
 | Objecting, and being heard again (#67) | R5, R21 |
 | The silent holder (#68) | R18, R19, F1 |
 | The duty to object (#69) | R5, R13, R21 |
-| Why a use is secure when no one argues (#70) | R19, R23, F1, F9 |
-| One model for the parts (#71) | argumentative justification, universality, R5, R18, R19, R21, open start, R23, F1, F4 |
+| Why a use is secure when no one argues (#70) | R18, R19, R23, F1, F9 |
+| One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R18, R19, R21, open start, R23, F1, F4 |
+| Which case first (#72) | R18, R20, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -144,6 +145,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #69 | result | The duty to object |
 | #70 | result | Why a use is secure when no one argues |
 | #71 | result | One model for the parts |
+| #72 | result | Which case first |
 
 ## The dependencies
 
@@ -186,8 +188,9 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #68 | used by | R19 + F1 + R18 | `objection_protects_iff`, `forum_frees` |
 | #69 | used by | R21 + R5 + R13 | `clean_iff` |
 | R22 | gives | R19 + R23 + F9 | `blind_secures` (#70) |
-| #70 | used by | R19 + R23 + F1 + F9 | `blind_secures`, `sleeper_body`, `arguing_only_passes` |
-| #71 | used by | publicity + R18 + R19 + R21 + R23 + R5 + open start + F1 + F4 | `together`, `fixed`, `independent` |
+| #70 | used by | R19 + R23 + F1 + F9 + R18 | `blind_secures`, `withstands_secures`, `never_starts` |
+| #71 | used by | publicity + R18 + R19 + R21 + R23 + R5 + R6 + R7 + open start + F1 + F4 | `together`, `fixed`, `independent` |
+| #72 | used by | R18 + R20 + F3 | `freeing_first` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

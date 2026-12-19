@@ -161,9 +161,12 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    follows from the need to object to what is done to one (`silent_body_protected`). For goods it doesn't: once a room is open to all, no one
    needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need.
    What extends security to them is that arguing finds out what a rule permits and doesn't change it (R23): whatever is secure while its user argues is
-   secure while the user is silent or asleep (`blind_secures`, #70). Denying R23 is consistent (`arguing_only_passes`), and is one way to make
-   Murphy and Callahan's objection precise. In one model with bodies, rooms, arguing and the open room, nine such conditions are consistent, fix self-ownership and
-   first possession outside the open room, and none follows from the others (`fixed`, `independent`, #71).
+   secure while the user is silent or asleep (`blind_secures`, #70). It is enough that a permission to take what
+   someone uses still holds when that robot contests it (`withstands_secures`). The rival, that arguing is an activity protected only while it lasts, is one way to make
+   Murphy and Callahan's objection precise. For goods it is consistent (`arguing_only_passes`); for bodies it lets a robot be kept from ever arguing (`never_starts`), against R18.
+   In one model with bodies, rooms, arguing, gifts, recovery, force against a wrong and the open room, eleven such conditions are consistent, fix who may use each body
+   and each room outside the open one, and none follows from the others (`fixed`, `independent`, #71). Where rooms are short, a case whose hearing would free one
+   goes first, by R18 and R20 (`freeing_first`, #72).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides

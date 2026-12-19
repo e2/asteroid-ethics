@@ -7824,7 +7824,12 @@ Security (R19) speaks of proposals; the route to title needs it for every permit
 * *No conflict* gives it, and is the same condition over again (`use_iff_peace`).
 * *Blindness* (R23) gives it: arguing about what a rule permits finds that out and doesn't alter it, so the rule permits the same whoever
   is arguing. Then what is secure while its user argues is secure while the user is silent (`blind_secures`, `blind_iff`), a sleeper's body
-  included (`sleeper_body`). -/
+  included (`sleeper_body`). Less is enough: that a permission to take someone's thing still holds when that robot contests it
+  (`withstands_secures`, `withstands_weaker`).
+
+The rival, that arguing is an activity protected only while it lasts, is consistent. What it costs: every permission it gives against a silent user is
+gone as soon as the user contests it (`contested_lapses`). And for bodies it fails R18: a silent robot may be held, and held, it never starts
+(`never_starts`). -/
 
 namespace AE.Blind
 
@@ -7892,6 +7897,44 @@ theorem all_argue (s : J → Option R) (arg : R → Prop) (all : ∀ x, arg x) (
   | none => simp [arguingOnly, e]
   | some z => simp [arguingOnly, e, all]
 
+/-- A permission holds up: what may be done to a thing in use may still be done once its user contests it. Half of `Blind`. -/
+def Withstands (L : Law R J) : Prop :=
+  ∀ s arg x j y, s j = some x → L s arg j y → L s (fun z => arg z ∨ z = x) j y
+
+theorem blind_withstands (L : Law R J) (b : Blind L) : Withstands L := fun s _ _ j y _ p => (b s _ _ j y).1 p
+
+/-- **The weaker premise is enough** for security of every use. -/
+theorem withstands_secures (L : Law R J) (w : Withstands L) (p : ProposalsSecure L) : EverySecure L :=
+  fun s arg x j u m y hy => p s _ x j u (Or.inr rfl) (w s arg x j x u m) y (w s arg x j y u hy)
+
+/-- It is weaker: a rule that lets only those who argue go on with a use meets it and isn't blind. -/
+theorem withstands_weaker (a : R) (j : J) :
+    let L : Law R J := fun s arg j y => s j = some y ∧ arg y
+    Withstands L ∧ ProposalsSecure L ∧ ¬ Blind L :=
+  ⟨fun _ _ _ _ _ _ p => ⟨p.1, Or.inl p.2⟩,
+   fun _ _ _ _ u _ _ _ p => (Option.some.inj (u.symm.trans p.1)).symm,
+   fun b => ((b (fun _ => some a) (fun _ => True) (fun _ => False) j a).1 ⟨rfl, trivial⟩).2⟩
+
+/-- **What every rival has to say.** If a rule secures proposals and lets a user go on when it argues, then any leave it gives others to take
+the thing while the user is silent is gone as soon as the user contests it. -/
+theorem contested_lapses (L : Law R J) (p : ProposalsSecure L) (s : J → Option R) (arg : R → Prop) (x y : R) (j : J)
+    (u : s j = some x) (ne : y ≠ x) (mine : L s (fun z => arg z ∨ z = x) j x) : ¬ L s (fun z => arg z ∨ z = x) j y :=
+  fun h => ne (p s _ x j u (Or.inr rfl) mine y h)
+
+/-- **Under the rival a robot may be kept from ever arguing, by steps each permitted.** A robot argues only when it has its body. One that
+isn't arguing may be taken hold of; held, it never starts. So for bodies a secure chance (R18) already excludes the rival. -/
+theorem never_starts (body : R → J) (x y : R) (ne : y ≠ x) :
+    ∃ (ω : Nat → J → Option R) (arg : Nat → R → Prop), (ω 0 (body x) = some x) ∧
+      (∀ t, arg t x → ω t (body x) = some x ∧ 0 < t) ∧
+      (∀ t, arguingOnly (ω t) (arg t) (body x) y) ∧ (∀ t, ω (t + 1) (body x) = some y) ∧
+      ∀ arg' : Nat → R → Prop, (∀ t, arg' t x → ω t (body x) = some x ∧ 0 < t) → ∀ t, ¬ arg' t x := by
+  refine ⟨fun t _ => if t = 0 then some x else some y, fun _ _ => False, rfl, fun _ h => h.elim, fun t => Or.inr fun _ _ h => h,
+    fun t => by simp, fun arg' h t ht => ?_⟩
+  obtain ⟨h1, h2⟩ := h t ht
+  have : ¬ t = 0 := by omega
+  simp [this] at h1
+  exact ne h1
+
 /-- The condition `use` of #66 is that a permitted holder may go on and that no two robots may use what it holds: no conflict (#61). -/
 theorem use_iff_peace (L : AE.Settled.Law R) :
     (∀ h x, L h x → ∀ y, L (some x :: h) y ↔ y = x) ↔
@@ -7903,11 +7946,13 @@ end AE.Blind
 
 /-! ## One model for the parts (#71)
 
-Bodies, rooms, who is arguing, permission, security, title and the open room in one law, on one history. Nine conditions (`Cond`), each
-citing its premise. Together they are consistent (`together`). They fix self-ownership and, in every room but the open one, first possession
-(`fixed`); the order of turns they leave open (`order_open`). None follows from the other eight (`independent`). And everyone,
-whatever others do, gets to argue undisturbed for as long as it likes (`everyone_argues`). Not in it: gifts, force and redress, what arguing
-uses up, notice. -/
+Bodies, rooms, who is arguing, permission, security, title, gifts, recovery, force against a wrong, and the open room: one law, on one history.
+Eleven conditions (`Cond`), each citing its premise. They are consistent (`together`). They fix who may use each body, and first possession with
+gifts in every room but the open one (`fixed`); the order of turns they leave open (`order_open`). None follows from the other ten
+(`independent`). Whatever others do, everyone gets to argue undisturbed for as long as it likes, unless it is holding what isn't its
+(`everyone_argues`). A taking is undone by taking back (`taking_undone`), a taker can't pass title on (`taker_gives_nothing`), and force against a robot ends
+when its wrong does (`harmless_safe`). Not in it: payment for what a taking used up (#35), degrees of force (#5), wrongs to bodies, beliefs,
+notice, and what arguing uses up (#65). -/
 
 namespace AE.Whole
 
@@ -7915,82 +7960,175 @@ variable {R K : Type}
 
 abbrev Res := AE.Silent.Res
 
-/-- A round: who controls each body and room. -/
-abbrev Round (R K : Type) := Res R K → Option R
+/-- What happens to one thing in one round: someone uses it, its controller lets it go, or hands it to another who takes it. -/
+inductive Step (R : Type) where
+  | use (x : R)
+  | leave
+  | give (y : R)
+
+/-- Who controls it after these steps, newest first. -/
+def ctrl : List (Step R) → Option R
+  | [] => none
+  | .use x :: _ => some x
+  | .leave :: _ => none
+  | .give y :: h => match ctrl h with
+    | none => none
+    | some _ => some y
+
+abbrev Round (R K : Type) := Res R K → Step R
 
 /-- Who is arguing now, then the rounds so far, newest first: may this robot use this thing next? -/
 abbrev Law (R K : Type) := (R → Bool) → List (Round R K) → Res R K → R → Prop
 
-/-- The rounds of one thing. -/
-def track (h : List (Round R K)) (j : Res R K) : AE.Hist R := h.map (· j)
+/-- The steps of one thing. -/
+def track (h : List (Round R K)) (j : Res R K) : List (Step R) := h.map (· j)
 
 theorem track_cons (g : Round R K) (h : List (Round R K)) (j : Res R K) : track (g :: h) j = g j :: track h j := rfl
 
+/-- The first `n` rounds of a course of events, newest first. -/
+def upto (ω : Nat → Round R K) : Nat → List (Round R K)
+  | 0 => []
+  | n + 1 => ω n :: upto ω n
+
+theorem upto_length (ω : Nat → Round R K) : ∀ n, (upto ω n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg (· + 1) (upto_length ω n)
+
+/-- `x` controls a room it may not use: it is holding what isn't its. -/
+def Wrong (k0 : K) (L : Law R K) (a : R → Bool) (h : List (Round R K)) (x : R) : Prop :=
+  ∃ k, k ≠ k0 ∧ ctrl (track h (.good k)) = some x ∧ ¬ L a h (.good k) x
+
 inductive Cond where
-  | body | bodySecure | blind | start | secure | settled | release | idle | chance
+  | body | bodySecure | enforce | blind | start | secure | settled | release | gift | idle | chance
 
 /-- The conditions. The rooms meant are those other than the open one, `k0`. -/
 def holds (k0 : K) (L : Law R K) : Cond → Prop
   /- publicity, F1: every robot may use its body -/
   | .body => ∀ a h x, L a h (.body x) x
-  /- R19, F1: while it argues, no one else may -/
-  | .bodySecure => ∀ a h x y, a x = true → L a h (.body x) y → y = x
+  /- R19, F1: while it argues, and holds nothing of another's, no one else may -/
+  | .bodySecure => ∀ a h x y, a x = true → ¬ Wrong k0 L a h x → L a h (.body x) y → y = x
+  /- R6, R7: one that holds what isn't its may be stopped, by anyone, while it does -/
+  | .enforce => ∀ a h x, Wrong k0 L a h x → ∀ y, L a h (.body x) y
   /- R23: who is arguing makes no difference to what is permitted -/
   | .blind => ∀ a a' h j y, L a h j y → L a' h j y
   /- a room nobody has used is open -/
   | .start => ∀ k, k ≠ k0 → ∀ a y, L a [] (.good k) y
   /- R19, F4: a room taken by permission is its user's alone while the user argues -/
-  | .secure => ∀ k, k ≠ k0 → ∀ a h g x, a x = true → g (.good k) = some x → L a h (.good k) x →
+  | .secure => ∀ k, k ≠ k0 → ∀ a h g x, a x = true → g (.good k) = .use x → L a h (.good k) x →
       ∀ y, L a (g :: h) (.good k) y ↔ y = x
   /- R21: a forbidden use changes nothing -/
-  | .settled => ∀ k, k ≠ k0 → ∀ a h g x, g (.good k) = some x → ¬ L a h (.good k) x →
+  | .settled => ∀ k, k ≠ k0 → ∀ a h g x, g (.good k) = .use x → ¬ L a h (.good k) x →
       ∀ y, L a (g :: h) (.good k) y ↔ L a h (.good k) y
-  /- R5: a permitted user that lets go leaves it open -/
-  | .release => ∀ k, k ≠ k0 → ∀ a h g x, g (.good k) = none → AE.holder (track h (.good k)) = some x →
+  /- R5: a permitted controller that lets go leaves it open -/
+  | .release => ∀ k, k ≠ k0 → ∀ a h g x, g (.good k) = .leave → ctrl (track h (.good k)) = some x →
       L a h (.good k) x → ∀ y, L a (g :: h) (.good k) y
-  /- R21: nor does a round in which no one permitted lets go -/
-  | .idle => ∀ k, k ≠ k0 → ∀ a h g, g (.good k) = none →
-      (∀ x, AE.holder (track h (.good k)) = some x → ¬ L a h (.good k) x) →
+  /- R5: one that hands it over leaves it to the receiver alone -/
+  | .gift => ∀ k, k ≠ k0 → ∀ a h g x z, g (.good k) = .give z → ctrl (track h (.good k)) = some x →
+      L a h (.good k) x → ∀ y, L a (g :: h) (.good k) y ↔ y = z
+  /- R21: letting go or handing over by anyone else changes nothing -/
+  | .idle => ∀ k, k ≠ k0 → ∀ a h g, (∀ x, g (.good k) ≠ .use x) →
+      (∀ x, ctrl (track h (.good k)) = some x → ¬ L a h (.good k) x) →
       ∀ y, L a (g :: h) (.good k) y ↔ L a h (.good k) y
   /- R18: whatever happens, every robot has some room to itself, later and for as long as it needs -/
   | .chance => ∀ a (ω : Nat → Round R K) x t len, ∃ s k, t ≤ s ∧ ∀ i, i < len →
-      ∀ y, L a (AE.Room.upto ω (s + i)) (.good k) y ↔ y = x
+      ∀ y, L a (upto ω (s + i)) (.good k) y ↔ y = x
 
-variable [DecidableEq R] [DecidableEq K]
+variable [DecidableEq R]
 
-/-- A law put together from a rule for bodies, one for the open room and one for the other rooms. -/
-def build (k0 : K) (B : R → R → Prop) (F : List (Round R K) → R → Prop) (T : (R → Bool) → AE.Hist R → R → Prop) : Law R K
-  | _, _, .body x, y => B x y
+/-- Whose it is: the first user's, until it lets go or hands it over while in control. -/
+def title : List (Step R) → Option R
+  | [] => none
+  | .use x :: h => if title h = none then some x else title h
+  | .leave :: h => if ctrl h = title h then none else title h
+  | .give z :: h => match ctrl h with
+    | none => title h
+    | some x => if title h = none ∨ title h = some x then some z else title h
+
+/-- Open, or this robot's. -/
+def opens (t : List (Step R) → Option R) : List (Step R) → R → Prop := fun h y => t h = some y ∨ t h = none
+
+abbrev Goods (R : Type) := (R → Bool) → List (Step R) → R → Prop
+
+/-- What is asked of the rule for the other rooms. -/
+def onGoods (T : Goods R) : Cond → Prop
+  | .blind => ∀ a a' h y, T a h y → T a' h y
+  | .start => ∀ a y, T a [] y
+  | .secure => ∀ a h x, a x = true → T a h x → ∀ y, T a (.use x :: h) y ↔ y = x
+  | .settled => ∀ a h x, ¬ T a h x → ∀ y, T a (.use x :: h) y ↔ T a h y
+  | .release => ∀ a h x, ctrl h = some x → T a h x → ∀ y, T a (.leave :: h) y
+  | .gift => ∀ a h x z, ctrl h = some x → T a h x → ∀ y, T a (.give z :: h) y ↔ y = z
+  | .idle => ∀ a h g, (∀ x, g ≠ .use x) → (∀ x, ctrl h = some x → ¬ T a h x) → ∀ y, T a (g :: h) y ↔ T a h y
+  | _ => True
+
+theorem title_goods (c : Cond) : onGoods (fun _ => opens (title (R := R))) c := by
+  cases c with
+  | blind => exact fun _ _ _ _ h => h
+  | start => exact fun _ _ => Or.inr rfl
+  | secure => intro a h x _ p y; rcases p with p | p <;> simp [opens, title, p, eq_comm]
+  | settled =>
+    intro a h x p y
+    have n : ¬ title h = none := fun e => p (Or.inr e)
+    simp [opens, title, n]
+  | release => intro a h x hh p y; right; rcases p with p | p <;> simp [title, hh, p]
+  | gift => intro a h x z hh p y; rcases p with p | p <;> simp [opens, title, hh, p, eq_comm]
+  | idle =>
+    intro a h g ng n y
+    cases g with
+    | use x => exact absurd rfl (ng x)
+    | leave =>
+      cases e : ctrl h with
+      | none => cases w : title h <;> simp [opens, title, e, w]
+      | some x =>
+        have q : ¬ some x = title h := fun q => n x e (Or.inl q.symm)
+        simp [opens, title, e, q]
+    | give z =>
+      cases e : ctrl h with
+      | none => simp [opens, title, e]
+      | some x =>
+        have q := n x e
+        simp only [opens, not_or] at q
+        simp [opens, title, e, q.1, q.2]
+  | _ => trivial
+
+variable [DecidableEq K]
+
+/-- Holding what isn't one's, read off the rooms alone. -/
+def wrongs (k0 : K) (T : Goods R) (a : R → Bool) (h : List (Round R K)) (x : R) : Prop :=
+  ∃ k, k ≠ k0 ∧ ctrl (track h (.good k)) = some x ∧ ¬ T a (track h (.good k)) x
+
+/-- A law put together from a rule for bodies (given whether their robot is in the wrong), one for the open room and one for the others. -/
+def build (k0 : K) (B : Prop → R → R → Prop) (F : List (Round R K) → R → Prop) (T : Goods R) : Law R K
+  | a, h, .body x, y => B (wrongs k0 T a h x) x y
   | a, h, .good k, y => if k = k0 then F h y else T a (track h (.good k)) y
 
 def turns (π : R → Nat) : List (Round R K) → R → Prop := fun h y => π y = AE.Room.turn h.length
 
-/-- Everyone its body, one room by turns, the others by first possession. -/
-def whole (π : R → Nat) (k0 : K) : Law R K :=
-  build k0 (fun x y => y = x) (turns π) (fun _ => AE.Settled.possession)
+/-- Its robot's, or anyone's while its robot holds what isn't its. -/
+def ownBody (w : Prop) (x y : R) : Prop := y = x ∨ w
 
-/-- What is asked of the rule for the other rooms. -/
-def onGoods (T : (R → Bool) → AE.Hist R → R → Prop) : Cond → Prop
-  | .blind => ∀ a a' h y, T a h y → T a' h y
-  | .start => ∀ a y, T a [] y
-  | .secure => ∀ a h x, a x = true → T a h x → ∀ y, T a (some x :: h) y ↔ y = x
-  | .settled => ∀ a h x, ¬ T a h x → ∀ y, T a (some x :: h) y ↔ T a h y
-  | .release => ∀ a h x, AE.holder h = some x → T a h x → ∀ y, T a (none :: h) y
-  | .idle => ∀ a h, (∀ x, AE.holder h = some x → ¬ T a h x) → ∀ y, T a (none :: h) y ↔ T a h y
-  | _ => True
+/-- Everyone its body, one room by turns, the others by first possession and gift. -/
+def whole (π : R → Nat) (k0 : K) : Law R K := build k0 ownBody (turns π) (fun _ => opens title)
 
 omit [DecidableEq R] in
-theorem build_goods (k0 : K) (B : R → R → Prop) (F : List (Round R K) → R → Prop)
-    (T : (R → Bool) → AE.Hist R → R → Prop) (c : Cond) (ht : onGoods T c)
-    (hc : c ≠ .body ∧ c ≠ .bodySecure ∧ c ≠ .chance) : holds k0 (build k0 B F T) c := by
+theorem build_wrong (k0 : K) (B : Prop → R → R → Prop) (F : List (Round R K) → R → Prop) (T : Goods R) (a : R → Bool)
+    (h : List (Round R K)) (x : R) : Wrong k0 (build k0 B F T) a h x ↔ wrongs k0 T a h x := by
+  constructor <;> rintro ⟨k, ne, c, n⟩ <;> refine ⟨k, ne, c, ?_⟩ <;> simpa [build, ne] using n
+
+omit [DecidableEq R] in
+theorem build_goods (k0 : K) (B : Prop → R → R → Prop) (F : List (Round R K) → R → Prop) (T : Goods R) (c : Cond)
+    (ht : onGoods T c) (hc : c ≠ .body ∧ c ≠ .bodySecure ∧ c ≠ .enforce ∧ c ≠ .chance) : holds k0 (build k0 B F T) c := by
   cases c with
   | body => exact absurd rfl hc.1
   | bodySecure => exact absurd rfl hc.2.1
-  | chance => exact absurd rfl hc.2.2
+  | enforce => exact absurd rfl hc.2.2.1
+  | chance => exact absurd rfl hc.2.2.2
   | blind =>
     intro a a' h j y p
     cases j with
-    | body x => exact p
+    | body x =>
+      have e : wrongs k0 T a h x = wrongs k0 T a' h x := propext
+        ⟨fun ⟨k, ne, c, n⟩ => ⟨k, ne, c, fun q => n (ht _ _ _ _ q)⟩, fun ⟨k, ne, c, n⟩ => ⟨k, ne, c, fun q => n (ht _ _ _ _ q)⟩⟩
+      simp only [build] at p ⊢; rw [← e]; exact p
     | good k =>
       by_cases e : k = k0
       · simpa only [build, e, ite_true] using p
@@ -7998,36 +8136,26 @@ theorem build_goods (k0 : K) (B : R → R → Prop) (F : List (Round R K) → R 
   | start => intro k ne a y; simp only [build, ne, ite_false]; exact ht a y
   | secure =>
     intro k ne a h g x ax hg p y
-    simp only [build, ne, ite_false, track, List.map_cons, hg] at p ⊢
-    exact ht a _ x ax p y
+    simp only [build, ne, ite_false, track_cons, hg] at p ⊢; exact ht a _ x ax p y
   | settled =>
     intro k ne a h g x hg p y
-    simp only [build, ne, ite_false, track, List.map_cons, hg] at p ⊢
-    exact ht a _ x p y
+    simp only [build, ne, ite_false, track_cons, hg] at p ⊢; exact ht a _ x p y
   | release =>
     intro k ne a h g x hg hh p y
-    simp only [build, ne, ite_false, track, List.map_cons, hg] at p hh ⊢
-    exact ht a _ x hh p y
+    simp only [build, ne, ite_false, track_cons, hg] at p ⊢; exact ht a _ x hh p y
+  | gift =>
+    intro k ne a h g x z hg hh p y
+    simp only [build, ne, ite_false, track_cons, hg] at p ⊢; exact ht a _ x z hh p y
   | idle =>
     intro k ne a h g hg n y
-    simp only [build, ne, ite_false, track, List.map_cons, hg] at n ⊢
-    exact ht a _ n y
-
-theorem possession_goods (c : Cond) : onGoods (fun _ => AE.Settled.possession (R := R)) c := by
-  have p := AE.Settled.possession_settled (R := R)
-  cases c with
-  | blind => exact fun _ _ _ _ h => h
-  | start => exact fun _ => p.start
-  | secure => exact fun _ h x _ => p.use h x
-  | settled => exact fun _ => p.settled
-  | release => exact fun _ => p.release
-  | idle => exact fun _ => p.idle
-  | _ => trivial
+    simp only [build, ne, ite_false, track_cons] at n ⊢; exact ht a _ _ hg n y
 
 omit [DecidableEq R] in
-/-- Turns give everyone a chance, whatever the rest of the law. -/
-theorem turns_chance (π : R → Nat) (inj : Function.Injective π) (k0 : K) (B : R → R → Prop)
-    (T : (R → Bool) → AE.Hist R → R → Prop) : holds k0 (build k0 B (turns π) T) .chance := by
+/-- Turns give everyone a chance, whatever the rest of the law, and whatever is done in the turns that belong to no one. -/
+theorem slots_chance (π : R → Nat) (inj : Function.Injective π) (k0 : K) (B : Prop → R → R → Prop)
+    (F : List (Round R K) → R → Prop) (T : Goods R)
+    (slot : ∀ h x, AE.Room.turn h.length = π x → ∀ y, F h y ↔ π y = AE.Room.turn h.length) :
+    holds k0 (build k0 B F T) .chance := by
   intro a ω x t len
   let m := π x + t + len
   have hm : m < 2 ^ m := Nat.lt_two_pow_self
@@ -8037,56 +8165,114 @@ theorem turns_chance (π : R → Nat) (inj : Function.Injective π) (k0 : K) (B 
   have e1 : (2 ^ b + i).log2 = b := AE.Room.log2_block b i (by omega)
   have e2 : b.log2 = m := AE.Room.log2_block m (π x) (by omega)
   have e : AE.Room.turn (2 ^ b + i) = π x := by simp only [AE.Room.turn, e1, e2]; omega
-  simp only [build, ite_true, turns, AE.Room.upto_length, e]
+  have l : AE.Room.turn (upto ω (2 ^ b + i)).length = π x := by rw [upto_length, e]
+  simp only [build, ite_true]
+  rw [slot _ x l y, l]
   exact ⟨fun h => inj h, fun h => h ▸ rfl⟩
+
+omit [DecidableEq R] in
+theorem own_conds (k0 : K) (F : List (Round R K) → R → Prop) (T : Goods R) (c : Cond)
+    (hc : c = .body ∨ c = .bodySecure ∨ c = .enforce) : holds k0 (build k0 ownBody F T) c := by
+  rcases hc with e | e | e <;> subst e
+  · exact fun _ _ _ => Or.inl rfl
+  · intro a h x y _ n p
+    exact p.resolve_right fun w => n ((build_wrong ..).2 w)
+  · exact fun a h x w y => Or.inr ((build_wrong ..).1 w)
+
+/-- **Slots for cases that come first.** Keep every robot's own turns, and the turns that belong to no one may go to any case at all, such as one
+whose hearing would free a room: every condition still holds. -/
+theorem priority_keeps (π : R → Nat) (inj : Function.Injective π) (k0 : K) (P : List (Round R K) → R → Prop) (c : Cond) :
+    holds k0 (build k0 ownBody (fun h y => if AE.Room.turn h.length = 0 then P h y else π y + 1 = AE.Room.turn h.length)
+      (fun _ => opens title)) c := by
+  cases c with
+  | body => exact own_conds _ _ _ _ (by simp)
+  | bodySecure => exact own_conds _ _ _ _ (by simp)
+  | enforce => exact own_conds _ _ _ _ (by simp)
+  | chance =>
+    refine slots_chance (fun y => π y + 1) (fun x y h => inj (Nat.succ.inj h)) k0 _ _ _ (fun h x e y => ?_)
+    have : ¬ AE.Room.turn h.length = 0 := by omega
+    simp [this]
+  | _ => exact build_goods k0 _ _ _ _ (title_goods _) (by simp)
 
 /-- **The premises are consistent together.** -/
 theorem together (π : R → Nat) (inj : Function.Injective π) (k0 : K) (c : Cond) : holds k0 (whole π k0) c := by
   cases c with
-  | body => exact fun _ _ _ => rfl
-  | bodySecure => exact fun _ _ _ _ _ h => h
-  | chance => exact turns_chance π inj k0 _ _
-  | _ => exact build_goods k0 _ _ _ _ (possession_goods _) (by simp)
+  | body => exact own_conds _ _ _ _ (by simp)
+  | bodySecure => exact own_conds _ _ _ _ (by simp)
+  | enforce => exact own_conds _ _ _ _ (by simp)
+  | chance => exact slots_chance π inj k0 _ _ _ (fun _ _ _ _ => Iff.rfl)
+  | _ => exact build_goods k0 _ _ _ _ (title_goods _) (by simp)
 
 omit [DecidableEq K] in
-/-- **What they fix.** Every law that meets them gives each robot its body, arguing or not, and every room but the open one to its
-first possessor until it lets go. -/
-theorem fixed (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) :
-    (∀ h x y, L a h (.body x) y ↔ y = x) ∧
-      ∀ k, k ≠ k0 → ∀ h y, L a h (.good k) y ↔ AE.Settled.possession (track h (.good k)) y := by
-  refine ⟨fun h x y => ⟨fun p => c .bodySecure (fun _ => true) h x y rfl (c .blind _ _ _ _ _ p), fun e => e ▸ c .body a h y⟩, ?_⟩
-  intro k ne h
-  have P := AE.Settled.possession_settled (R := R)
-  induction h with
-  | nil => intro y; exact ⟨fun _ => P.start y, fun _ => c .start k ne a y⟩
-  | cons g h ih =>
-    intro y
-    cases e : g (.good k) with
-    | some x =>
-      rw [track_cons, e]
-      by_cases p : L a h (.good k) x
-      · have q := c .secure k ne (fun _ => true) h g x rfl e (c .blind _ _ _ _ _ p) y
-        rw [P.use _ x ((ih x).1 p) y, ← q]
-        exact ⟨c .blind _ _ _ _ _, c .blind _ _ _ _ _⟩
-      · rw [c .settled k ne a h g x e p y, P.settled _ x (fun q => p ((ih x).2 q)) y]
-        exact ih y
-    | none =>
-      rw [track_cons, e]
-      by_cases n : ∃ x, AE.holder (track h (.good k)) = some x ∧ L a h (.good k) x
-      · obtain ⟨x, hh, p⟩ := n
-        exact ⟨fun _ => P.release _ x hh ((ih x).1 p) y, fun _ => c .release k ne a h g x e hh p y⟩
-      · rw [c .idle k ne a h g e (fun x hh p => n ⟨x, hh, p⟩) y,
-          P.idle _ (fun x hh p => n ⟨x, hh, (ih x).2 p⟩) y]
-        exact ih y
+/-- **What they fix.** Every law that meets them gives every room but the open one to its first user until that robot lets go or hands it over, and
+each body to its robot, arguing or not, except that a robot holding what isn't its may be stopped. -/
+theorem fixed (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (h : List (Round R K)) :
+    (∀ k, k ≠ k0 → ∀ y, L a h (.good k) y ↔ opens title (track h (.good k)) y) ∧
+      ∀ x y, L a h (.body x) y ↔ y = x ∨ wrongs k0 (fun _ => opens title) a h x := by
+  have P1 : ∀ h x, opens (title (R := R)) h x → ∀ y, opens title (.use x :: h) y ↔ y = x :=
+    fun h x => title_goods .secure (fun _ => true) h x rfl
+  have P2 : ∀ h x, ¬ opens (title (R := R)) h x → ∀ y, opens title (.use x :: h) y ↔ opens title h y :=
+    title_goods .settled a
+  have P3 : ∀ h x, ctrl h = some x → opens (title (R := R)) h x → ∀ y, opens title (.leave :: h) y :=
+    title_goods .release a
+  have P4 : ∀ h x z, ctrl h = some x → opens (title (R := R)) h x → ∀ y, opens title (.give z :: h) y ↔ y = z :=
+    title_goods .gift a
+  have P5 : ∀ h g, (∀ x, g ≠ .use x) → (∀ x, ctrl h = some x → ¬ opens (title (R := R)) h x) →
+      ∀ y, opens title (g :: h) y ↔ opens title h y := title_goods .idle a
+  have rooms : ∀ k, k ≠ k0 → ∀ y, L a h (.good k) y ↔ opens title (track h (.good k)) y := by
+    intro k ne
+    induction h with
+    | nil => intro y; exact ⟨fun _ => Or.inr rfl, fun _ => c .start k ne a y⟩
+    | cons g h ih =>
+      intro y
+      rw [track_cons]
+      cases e : g (.good k) with
+      | use x =>
+        by_cases p : L a h (.good k) x
+        · have q := c .secure k ne (fun _ => true) h g x rfl e (c .blind _ _ _ _ _ p) y
+          rw [P1 _ x ((ih x).1 p) y, ← q]
+          exact ⟨c .blind _ _ _ _ _, c .blind _ _ _ _ _⟩
+        · rw [c .settled k ne a h g x e p y, P2 _ x (fun q => p ((ih x).2 q)) y]
+          exact ih y
+      | leave =>
+        by_cases n : ∃ x, ctrl (track h (.good k)) = some x ∧ L a h (.good k) x
+        · obtain ⟨x, hh, p⟩ := n
+          exact ⟨fun _ => P3 _ x hh ((ih x).1 p) y, fun _ => c .release k ne a h g x e hh p y⟩
+        · rw [c .idle k ne a h g (by simp [e]) (fun x hh p => n ⟨x, hh, p⟩) y,
+            P5 _ .leave (by simp) (fun x hh p => n ⟨x, hh, (ih x).2 p⟩) y]
+          exact ih y
+      | give z =>
+        by_cases n : ∃ x, ctrl (track h (.good k)) = some x ∧ L a h (.good k) x
+        · obtain ⟨x, hh, p⟩ := n
+          rw [c .gift k ne a h g x z e hh p y, P4 _ x z hh ((ih x).1 p) y]
+        · rw [c .idle k ne a h g (by simp [e]) (fun x hh p => n ⟨x, hh, p⟩) y,
+            P5 _ (.give z) (by simp) (fun x hh p => n ⟨x, hh, (ih x).2 p⟩) y]
+          exact ih y
+  refine ⟨rooms, fun x y => ?_⟩
+  have w : ∀ b, Wrong k0 L b h x ↔ wrongs k0 (fun _ => opens title) a h x := by
+    intro b
+    have r : ∀ k, k ≠ k0 → (L b h (.good k) x ↔ opens title (track h (.good k)) x) := fun k ne =>
+      ⟨fun p => (rooms k ne x).1 (c .blind _ _ _ _ _ p), fun p => c .blind _ _ _ _ _ ((rooms k ne x).2 p)⟩
+    exact ⟨fun ⟨k, ne, hc, n⟩ => ⟨k, ne, hc, fun q => n ((r k ne).2 q)⟩, fun ⟨k, ne, hc, n⟩ => ⟨k, ne, hc, fun q => n ((r k ne).1 q)⟩⟩
+  constructor
+  · intro p
+    by_cases q : wrongs k0 (fun _ => opens title) a h x
+    · exact Or.inr q
+    · exact Or.inl (c .bodySecure (fun _ => true) h x y rfl (fun q' => q ((w _).1 q')) (c .blind _ _ _ _ _ p))
+  · rintro (e | q)
+    · exact e ▸ c .body a h y
+    · exact c .enforce a h x ((w a).2 q) y
 
 omit [DecidableEq K] in
-/-- **Everyone gets to argue**: whatever others do, there is a later time from which, for as long as it likes, its body and some room
-are its own to use and no one else's, whether or not it holds anything. -/
+/-- **Everyone gets to argue**: whatever others do, there is a later time from which, for as long as it likes, some room is its own to use and no
+one else's, and so is its body while it holds nothing that isn't its. -/
 theorem everyone_argues (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (ω : Nat → Round R K) (x : R) (t len : Nat) :
-    ∃ s k, t ≤ s ∧ ∀ i, i < len → ∀ y, (L a (AE.Room.upto ω (s + i)) (.body x) y ↔ y = x) ∧
-      (L a (AE.Room.upto ω (s + i)) (.good k) y ↔ y = x) := by
+    ∃ s k, t ≤ s ∧ ∀ i, i < len → ∀ y, (L a (upto ω (s + i)) (.good k) y ↔ y = x) ∧
+      (¬ wrongs k0 (fun _ => opens title) a (upto ω (s + i)) x → (L a (upto ω (s + i)) (.body x) y ↔ y = x)) := by
   obtain ⟨s, k, ht, p⟩ := c .chance a ω x t len
-  exact ⟨s, k, ht, fun i hi y => ⟨(fixed k0 L c a).1 _ x y, p i hi y⟩⟩
+  refine ⟨s, k, ht, fun i hi y => ⟨p i hi y, fun n => ?_⟩⟩
+  rw [(fixed k0 L c a _).2 x y]
+  exact ⟨fun h => h.resolve_right n, Or.inl⟩
 
 /-- The order of turns isn't fixed: two orders that start differently both meet every condition. -/
 theorem order_open (π ρ : R → Nat) (hπ : Function.Injective π) (hρ : Function.Injective ρ) (k0 : K) (x : R)
@@ -8098,87 +8284,172 @@ theorem order_open (π ρ : R → Nat) (hπ : Function.Injective π) (hρ : Func
   · simp [whole, build, turns, first, z]
   · simp [whole, build, turns, later, z]
 
+/-! ### Takings, gifts and force -/
+
+omit [DecidableEq K]
+
+/-- However often others use it, a thing its owner never let go or gave stays the owner's, and the owner may take it back. -/
+theorem title_kept (o : R) (h : List (Step R)) (e : title h = some o) :
+    ∀ l : List (Step R), (∀ g ∈ l, ∃ x, g = .use x) → title (l ++ h) = some o ∧ opens title (l ++ h) o := by
+  intro l
+  induction l with
+  | nil => intro _; exact ⟨e, Or.inl e⟩
+  | cons g l ih =>
+    intro n
+    obtain ⟨x, hx⟩ := n g (List.mem_cons_self ..)
+    have q := (ih (fun u hu => n u (List.mem_cons_of_mem _ hu))).1
+    have : title (g :: l ++ h) = some o := by subst hx; simp [title, q]
+    exact ⟨this, Or.inl this⟩
+
+/-- **A taking is undone by taking back**: control and title are as if it hadn't happened. -/
+theorem taking_undone (o b : R) (h : List (Step R)) (e : title h = some o) :
+    title (.use o :: .use b :: h) = some o ∧ ctrl (.use o :: .use b :: h) = some o := by
+  simp [title, e, ctrl]
+
+/-- **A taker can't pass title on.** Whoever receives from it receives what isn't its to keep. -/
+theorem taker_gives_nothing (o b z : R) (ne : b ≠ o) (h : List (Step R)) (e : title h = some o) (hc : ctrl h = some b) :
+    title (.give z :: h) = some o ∧ (z ≠ o → ¬ opens title (.give z :: h) z) := by
+  have q : title (.give z :: h) = some o := by simp [title, hc, e, ne.symm]
+  exact ⟨q, fun nz p => by rcases p with p | p <;> simp [q] at p; exact nz p.symm⟩
+
+/-- **Force ends with the wrong.** A robot that controls only what is open or its own is no one else's to touch. -/
+theorem harmless_safe (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (h : List (Round R K)) (x : R)
+    (clean : ∀ k, k ≠ k0 → ctrl (track h (.good k)) = some x → opens title (track h (.good k)) x) (y : R) :
+    L a h (.body x) y ↔ y = x := by
+  rw [(fixed k0 L c a h).2 x y]
+  exact ⟨fun p => p.resolve_right fun ⟨k, ne, hc, n⟩ => n (clean k ne hc), Or.inl⟩
+
 /-! ### Each condition is needed -/
 
-/-- Whose the good is, or anyone's. -/
-def opens (t : AE.Hist R → AE.Holder R) : AE.Hist R → R → Prop := fun h y => t h = some y ∨ t h = none
+variable [DecidableEq K]
 
-/-- Only what a robot argues from becomes its own. -/
-def argued (a : R → Bool) : AE.Hist R → AE.Holder R
-  | [] => none
-  | some x :: h => if argued a h = none ∧ a x = true then some x else argued a h
-  | none :: h => if AE.holder h = argued a h then none else argued a h
+/-- Handing over, for a controller that may: what `title` says, whatever `t`. -/
+def hand (t : Option R) (c : Option R) (z : Option R) : Option R :=
+  match c with
+  | none => t
+  | some x => if t = none ∨ t = some x then z else t
 
-/-- The first holder has it for good. -/
-def forever : AE.Hist R → AE.Holder R
+/-- Only what a robot argues from, or is given, becomes its own. -/
+def argued (a : R → Bool) : List (Step R) → Option R
   | [] => none
-  | some x :: h => if forever h = none then some x else forever h
-  | none :: h => forever h
+  | .use x :: h => if argued a h = none ∧ a x = true then some x else argued a h
+  | .leave :: h => hand (argued a h) (ctrl h) none
+  | .give z :: h => hand (argued a h) (ctrl h) (some z)
+
+/-- The first user has it until it gives it away; leaving it ends nothing. -/
+def forever : List (Step R) → Option R
+  | [] => none
+  | .use x :: h => if forever h = none then some x else forever h
+  | .leave :: h => forever h
+  | .give z :: h => hand (forever h) (ctrl h) (some z)
 
 /-- Whatever is let go is open, by whomever. -/
-def dropped : AE.Hist R → AE.Holder R
+def dropped : List (Step R) → Option R
   | [] => none
-  | some x :: h => if dropped h = none then some x else dropped h
-  | none :: _ => none
+  | .use x :: h => if dropped h = none then some x else dropped h
+  | .leave :: _ => none
+  | .give z :: h => hand (dropped h) (ctrl h) (some z)
 
-/-- **None of the nine follows from the others.** -/
+/-- Use founds nothing; only a gift does. -/
+def given : List (Step R) → Option R
+  | [] => none
+  | .use _ :: h => given h
+  | .leave :: h => hand (given h) (ctrl h) none
+  | .give z :: h => hand (given h) (ctrl h) (some z)
+
+/-- Handing over is only letting go. -/
+def freed : List (Step R) → Option R
+  | [] => none
+  | .use x :: h => if freed h = none then some x else freed h
+  | .leave :: h => hand (freed h) (ctrl h) none
+  | .give _ :: h => hand (freed h) (ctrl h) none
+
+omit [DecidableEq K] in
+theorem hand_idle (t : List (Step R) → Option R) (h : List (Step R)) (z : Option R)
+    (n : ∀ x, ctrl h = some x → ¬ opens t h x) : hand (t h) (ctrl h) z = t h := by
+  cases e : ctrl h with
+  | none => rfl
+  | some x =>
+    have q := n x e
+    simp only [opens, not_or] at q
+    simp [hand, q.1, q.2]
+
+omit [DecidableEq K] in
+theorem hand_may (t : List (Step R) → Option R) (h : List (Step R)) (z : Option R) (x : R) (e : ctrl h = some x)
+    (p : opens t h x) : hand (t h) (ctrl h) z = z := by
+  rcases p with p | p <;> simp [hand, e, p]
+
+/-- **None of the eleven follows from the others.** -/
 theorem independent (π : R → Nat) (inj : Function.Injective π) (k0 k : K) (ne : k ≠ k0) (u v : R) (uv : u ≠ v) (c : Cond) :
     ∃ L : Law R K, ¬ holds k0 L c ∧ ∀ d, d ≠ c → holds k0 L d := by
   -- laws that differ from `whole` in the rule for rooms only
-  have rooms : ∀ T : (R → Bool) → AE.Hist R → R → Prop, (∀ d, d ≠ c → onGoods T d) →
-      ¬ holds k0 (build k0 (fun x y => y = x) (turns π) T) c →
+  have rooms : ∀ T : Goods R, (∀ d, d ≠ c → onGoods T d) → ¬ holds k0 (build k0 ownBody (turns π) T) c →
       ∃ L : Law R K, ¬ holds k0 L c ∧ ∀ d, d ≠ c → holds k0 L d := by
     intro T ht no
     refine ⟨_, no, fun d hd => ?_⟩
     cases d with
-    | body => exact fun _ _ _ => rfl
-    | bodySecure => exact fun _ _ _ _ _ h => h
-    | chance => exact turns_chance π inj k0 _ _
+    | body => exact own_conds _ _ _ _ (by simp)
+    | bodySecure => exact own_conds _ _ _ _ (by simp)
+    | enforce => exact own_conds _ _ _ _ (by simp)
+    | chance => exact slots_chance π inj k0 _ _ _ (fun _ _ _ _ => Iff.rfl)
     | _ => exact build_goods k0 _ _ _ _ (ht _ hd) (by simp)
-  have bodies : ∀ B : R → R → Prop, (c = .body ∨ c = .bodySecure) →
-      (.body ≠ c → ∀ x, B x x) → (.bodySecure ≠ c → ∀ x y, B x y → y = x) →
-      ¬ holds k0 (build k0 B (turns π) (fun _ => AE.Settled.possession)) c →
+  have bodies : ∀ B : Prop → R → R → Prop, (c = .body ∨ c = .bodySecure ∨ c = .enforce) →
+      (.body ≠ c → ∀ w x, B w x x) → (.bodySecure ≠ c → ∀ w x y, ¬ w → B w x y → y = x) →
+      (.enforce ≠ c → ∀ w x y, w → B w x y) →
+      ¬ holds k0 (build k0 B (turns π) (fun _ => opens title)) c →
       ∃ L : Law R K, ¬ holds k0 L c ∧ ∀ d, d ≠ c → holds k0 L d := by
-    intro B _ h1 h2 no
+    intro B _ h1 h2 h3 no
     refine ⟨_, no, fun d hd => ?_⟩
     cases d with
-    | body => exact fun _ _ x => h1 hd x
-    | bodySecure => exact fun _ _ x y _ h => h2 hd x y h
-    | chance => exact turns_chance π inj k0 _ _
-    | _ => exact build_goods k0 _ _ _ _ (possession_goods _) (by simp)
-  let g (o : Option R) : Round R K := fun _ => o
+    | body => exact fun _ _ x => h1 hd _ x
+    | bodySecure => exact fun _ _ x y _ n h => h2 hd _ x y (fun w => n ((build_wrong ..).2 w)) h
+    | enforce => exact fun _ _ x w y => h3 hd _ x y ((build_wrong ..).1 w)
+    | chance => exact slots_chance π inj k0 _ _ _ (fun _ _ _ _ => Iff.rfl)
+    | _ => exact build_goods k0 _ _ _ _ (title_goods _) (by simp)
+  let g (s : Step R) : Round R K := fun _ => s
+  have bl : ∀ t : List (Step R) → Option R, onGoods (fun _ => opens t) .blind := fun _ _ _ _ _ h => h
+  have idl : ∀ t : (R → Bool) → List (Step R) → Option R,
+      (∀ a h, t a (.leave :: h) = hand (t a h) (ctrl h) none) → (∀ a h z, ∃ w, t a (.give z :: h) = hand (t a h) (ctrl h) w) →
+      onGoods (fun a => opens (t a)) .idle := by
+    intro t e1 e2 a h s ns n y
+    cases s with
+    | use x => exact absurd rfl (ns x)
+    | leave => simp only [opens, e1, hand_idle (t a) h none n]
+    | give z => obtain ⟨w, e⟩ := e2 a h z; simp only [opens, e, hand_idle (t a) h w n]
+  have rel : ∀ t : (R → Bool) → List (Step R) → Option R,
+      (∀ a h, t a (.leave :: h) = hand (t a h) (ctrl h) none) → onGoods (fun a => opens (t a)) .release := by
+    intro t e1 a h x hh p y
+    right; rw [e1, hand_may (t a) h none x hh p]
+  have gif : ∀ t : (R → Bool) → List (Step R) → Option R,
+      (∀ a h z, t a (.give z :: h) = hand (t a h) (ctrl h) (some z)) → onGoods (fun a => opens (t a)) .gift := by
+    intro t e1 a h x z hh p y
+    simp only [opens, e1, hand_may (t a) h (some z) x hh p]; simp [eq_comm]
   cases c with
   | body =>
-    exact bodies (fun _ _ => False) (Or.inl rfl) (fun h => absurd rfl h) (fun _ _ _ h => h.elim)
-      (fun h => h (fun _ => true) [] u)
+    exact bodies (fun w _ _ => w) (by simp) (fun h => absurd rfl h) (fun _ _ _ _ n h => absurd h n) (fun _ _ _ _ w => w)
+      (fun h => by obtain ⟨k', _, hc, _⟩ := h (fun _ => true) [] u; simp [track, ctrl] at hc)
   | bodySecure =>
-    exact bodies (fun _ _ => True) (Or.inr rfl) (fun _ _ => trivial) (fun h => absurd rfl h)
-      (fun h => uv (h (fun _ => true) [] v u rfl trivial))
+    exact bodies (fun _ _ _ => True) (by simp) (fun _ _ _ => trivial) (fun h => absurd rfl h) (fun _ _ _ _ _ => trivial)
+      (fun h => uv (h (fun _ => true) [] v u rfl (fun ⟨_, _, hc, _⟩ => by simp [track, ctrl] at hc) trivial))
+  | enforce =>
+    refine bodies (fun _ x y => y = x) (by simp) (fun _ _ _ => rfl) (fun _ _ _ _ _ h => h) (fun h => absurd rfl h) (fun h => ?_)
+    have q := h (fun _ => true) [g (.use v), g (.use u)] v ⟨k, ne, rfl, by simp [build, ne, track, opens, title, g, uv]⟩ u
+    exact uv q
   | blind =>
     refine rooms (fun a => opens (argued a)) (fun d hd => ?_) (fun h => ?_)
     · cases d with
       | blind => exact absurd rfl hd
       | start => exact fun _ _ => Or.inr rfl
-      | secure =>
-        intro a h x ax p y
-        rcases p with p | p <;> simp [opens, argued, p, ax, eq_comm]
+      | secure => intro a h x ax p y; rcases p with p | p <;> simp [opens, argued, p, ax, eq_comm]
       | settled =>
         intro a h x p y
         have n : ¬ argued a h = none := fun e => p (Or.inr e)
         simp [opens, argued, n]
-      | release =>
-        intro a h x hh p y
-        right
-        rcases p with p | p <;> simp [argued, hh, p]
-      | idle =>
-        intro a h n y
-        by_cases e : AE.holder h = argued a h
-        · cases w : argued a h with
-          | none => simp [opens, argued, w]
-          | some x => exact absurd (Or.inl w) (n x (e.trans w))
-        · simp [opens, argued, e]
+      | release => exact rel argued (fun _ _ => rfl)
+      | gift => exact gif argued (fun _ _ _ => rfl)
+      | idle => exact idl argued (fun _ _ => rfl) (fun _ _ z => ⟨some z, rfl⟩)
       | _ => trivial
-    · have q := h (fun _ => false) (fun _ => true) [g (some u)] (.good k) v (by
+    · have q := h (fun _ => false) (fun _ => true) [g (.use u)] (.good k) v (by
         simp [build, ne, track, opens, argued, g])
       simp [build, ne, track, opens, argued, g, uv] at q
   | start =>
@@ -8189,57 +8460,88 @@ theorem independent (π : R → Nat) (inj : Function.Injective π) (k0 k : K) (n
       | secure => exact fun _ _ _ _ h => h.elim
       | settled => exact fun _ _ _ _ _ => Iff.rfl
       | release => exact fun _ _ _ _ h => h.elim
-      | idle => exact fun _ _ _ _ => Iff.rfl
+      | gift => exact fun _ _ _ _ _ h => h.elim
+      | idle => exact fun _ _ _ _ _ _ => Iff.rfl
       | _ => trivial
     · simpa [build, ne] using h k ne (fun _ => true) u
   | secure =>
-    refine rooms (fun _ _ _ => True) (fun d hd => ?_) (fun h => ?_)
+    refine rooms (fun _ => opens given) (fun d hd => ?_) (fun h => ?_)
     · cases d with
       | secure => exact absurd rfl hd
-      | blind => exact fun _ _ _ _ h => h
-      | start => exact fun _ _ => trivial
+      | blind => exact bl given
+      | start => exact fun _ _ => Or.inr rfl
       | settled => exact fun _ _ _ _ _ => Iff.rfl
-      | release => exact fun _ _ _ _ _ _ => trivial
-      | idle => exact fun _ _ _ _ => Iff.rfl
+      | release => exact rel (fun _ => given) (fun _ _ => rfl)
+      | gift => exact gif (fun _ => given) (fun _ _ _ => rfl)
+      | idle => exact idl (fun _ => given) (fun _ _ => rfl) (fun _ _ z => ⟨some z, rfl⟩)
       | _ => trivial
-    · have q := (h k ne (fun _ => true) [] (g (some u)) u rfl rfl (by simp [build, ne]) v).1 (by simp [build, ne])
+    · have q := (h k ne (fun _ => true) [] (g (.use u)) u rfl rfl (by simp [build, ne, track, opens, given]) v).1
+        (by simp [build, ne, track, opens, given, g])
       exact uv q.symm
   | settled =>
-    refine rooms (fun _ => AE.Claim.present) (fun d hd => ?_) (fun h => ?_)
-    · obtain ⟨p1, p2, p3, p4, _⟩ := AE.Settled.settled_needed u v uv
-      cases d with
+    refine rooms (fun _ => opens ctrl) (fun d hd => ?_) (fun h => ?_)
+    · cases d with
       | settled => exact absurd rfl hd
-      | blind => exact fun _ _ _ _ h => h
-      | start => exact fun _ => p1
-      | secure => exact fun _ h x _ => p2 h x
-      | release => exact fun _ => p3
-      | idle => exact fun _ => p4
+      | blind => exact bl ctrl
+      | start => exact fun _ _ => Or.inr rfl
+      | secure => intro a h x _ _ y; simp [opens, ctrl, eq_comm]
+      | release => exact fun _ _ _ _ _ _ => Or.inr rfl
+      | gift => intro a h x z hh _ y; simp [opens, ctrl, hh, eq_comm]
+      | idle =>
+        intro a h s ns n y
+        cases e : ctrl h with
+        | some x => exact absurd (Or.inl e) (n x e)
+        | none => cases s with
+          | use x => exact absurd rfl (ns x)
+          | leave => simp [opens, ctrl, e]
+          | give z => simp [opens, ctrl, e]
       | _ => trivial
-    · have q := (h k ne (fun _ => true) [g (some u)] (g (some v)) v rfl
-        (by simp [build, ne, track, AE.Claim.present, AE.holder, g, uv]) v).1
-        (by simp [build, ne, track, AE.Claim.present, AE.holder, g])
-      simp [build, ne, track, AE.Claim.present, AE.holder, g, uv] at q
+    · have q := (h k ne (fun _ => true) [g (.use u)] (g (.use v)) v rfl (by simp [build, ne, track, opens, ctrl, g, uv]) v).1
+        (by simp [build, ne, track, opens, ctrl, g])
+      simp [build, ne, track, opens, ctrl, g, uv] at q
   | release =>
     refine rooms (fun _ => opens forever) (fun d hd => ?_) (fun h => ?_)
     · cases d with
       | release => exact absurd rfl hd
-      | blind => exact fun _ _ _ _ h => h
+      | blind => exact bl forever
       | start => exact fun _ _ => Or.inr rfl
       | secure => intro a h x _ p y; rcases p with p | p <;> simp [opens, forever, p, eq_comm]
       | settled =>
         intro a h x p y
         have n : ¬ forever h = none := fun e => p (Or.inr e)
         simp [opens, forever, n]
-      | idle => exact fun _ _ _ _ => Iff.rfl
+      | gift => exact gif (fun _ => forever) (fun _ _ _ => rfl)
+      | idle =>
+        intro a h s ns n y
+        cases s with
+        | use x => exact absurd rfl (ns x)
+        | leave => exact Iff.rfl
+        | give z => simp only [opens, forever, hand_idle forever h (some z) n]
       | _ => trivial
-    · have q := h k ne (fun _ => true) [g (some u)] (g none) u rfl rfl
-        (by simp [build, ne, track, opens, forever, g]) v
+    · have q := h k ne (fun _ => true) [g (.use u)] (g .leave) u rfl rfl (by simp [build, ne, track, opens, forever, g]) v
       simp [build, ne, track, opens, forever, g, uv] at q
+  | gift =>
+    refine rooms (fun _ => opens freed) (fun d hd => ?_) (fun h => ?_)
+    · cases d with
+      | gift => exact absurd rfl hd
+      | blind => exact bl freed
+      | start => exact fun _ _ => Or.inr rfl
+      | secure => intro a h x _ p y; rcases p with p | p <;> simp [opens, freed, p, eq_comm]
+      | settled =>
+        intro a h x p y
+        have n : ¬ freed h = none := fun e => p (Or.inr e)
+        simp [opens, freed, n]
+      | release => exact rel (fun _ => freed) (fun _ _ => rfl)
+      | idle => exact idl (fun _ => freed) (fun _ _ => rfl) (fun _ _ _ => ⟨none, rfl⟩)
+      | _ => trivial
+    · have q := (h k ne (fun _ => true) [g (.use u)] (g (.give v)) u v rfl rfl (by simp [build, ne, track, opens, freed, g]) u).1
+        (by simp [build, ne, track, opens, freed, g, hand, ctrl])
+      exact uv q
   | idle =>
     refine rooms (fun _ => opens dropped) (fun d hd => ?_) (fun h => ?_)
     · cases d with
       | idle => exact absurd rfl hd
-      | blind => exact fun _ _ _ _ h => h
+      | blind => exact bl dropped
       | start => exact fun _ _ => Or.inr rfl
       | secure => intro a h x _ p y; rcases p with p | p <;> simp [opens, dropped, p, eq_comm]
       | settled =>
@@ -8247,26 +8549,153 @@ theorem independent (π : R → Nat) (inj : Function.Injective π) (k0 k : K) (n
         have n : ¬ dropped h = none := fun e => p (Or.inr e)
         simp [opens, dropped, n]
       | release => exact fun _ _ _ _ _ _ => Or.inr rfl
+      | gift => exact gif (fun _ => dropped) (fun _ _ _ => rfl)
       | _ => trivial
-    · have q := (h k ne (fun _ => true) [g (some v), g (some u)] (g none) rfl
-        (by intro x hx; simp [track, AE.holder, g] at hx; subst hx
+    · have q := (h k ne (fun _ => true) [g (.use v), g (.use u)] (g .leave) (by simp [g])
+        (by intro x hx; simp [track, ctrl, g] at hx; subst hx
             simp [build, ne, track, opens, dropped, g, uv]) v).1
         (by simp [build, ne, track, opens, dropped, g])
       simp [build, ne, track, opens, dropped, g, uv] at q
   | chance =>
-    refine ⟨build k0 (fun x y => y = x) (fun h => AE.Settled.possession (track h (.good k0))) (fun _ => AE.Settled.possession),
-      fun h => ?_, fun d hd => ?_⟩
-    · obtain ⟨s, k', hs, p⟩ := h (fun _ => true) (fun _ _ => some u) v 1 1
+    refine ⟨build k0 ownBody (fun h => opens title (track h (.good k0))) (fun _ => opens title), fun h => ?_, fun d hd => ?_⟩
+    · obtain ⟨s, k', hs, p⟩ := h (fun _ => true) (fun _ _ => .use u) v 1 1
       have q := (p 0 (by omega) v).2 rfl
-      have q' : AE.Room.possession (R := R) (AE.Room.upto (fun _ (_ : Res R K) => some u) (s + 0)) (.good k') v := by
+      have all : ∀ n, title (track (upto (fun _ (_ : Res R K) => .use u) (n + 1)) (.good k')) = some u := by
+        intro n
+        induction n with
+        | zero => rfl
+        | succ n ih => rw [upto, track_cons, title, ih]; simp
+      have q' : opens title (track (upto (fun _ (_ : Res R K) => .use u) (s + 0)) (.good k')) v := by
         by_cases e : k' = k0
         · simp only [build, e, ite_true] at q ⊢; exact q
         · simp only [build, e, ite_false] at q; exact q
-      exact (AE.Room.tenure_bars _ u v uv.symm AE.Room.possession_tenure).1 (s + 0) (by omega) (AE.Silent.Res.good k') q'
+      have e := all (s - 1)
+      rw [show s - 1 + 1 = s + 0 by omega] at e
+      simp only [opens, e] at q'
+      rcases q' with h | h
+      · exact uv (Option.some.inj h)
+      · cases h
     · cases d with
-      | body => exact fun _ _ _ => rfl
-      | bodySecure => exact fun _ _ _ _ _ h => h
+      | body => exact own_conds _ _ _ _ (by simp)
+      | bodySecure => exact own_conds _ _ _ _ (by simp)
+      | enforce => exact own_conds _ _ _ _ (by simp)
       | chance => exact absurd rfl hd
-      | _ => exact build_goods k0 _ _ _ _ (possession_goods _) (by simp)
+      | _ => exact build_goods k0 _ _ _ _ (title_goods _) (by simp)
+
+/-- **Priority can't be absolute.** If cases that come first never run out, so that the open room is always `u`'s, and `u` holds the other rooms, no
+one else ever gets a room. -/
+theorem absolute_bars (k0 : K) (u v : R) (uv : u ≠ v) :
+    ¬ holds k0 (build (K := K) k0 ownBody (fun _ y => y = u) (fun _ => opens title)) .chance := by
+  intro h
+  obtain ⟨s, k', hs, p⟩ := h (fun _ => true) (fun _ _ => .use u) v 1 1
+  have q := (p 0 (by omega) v).2 rfl
+  by_cases e : k' = k0
+  · simp only [build, e, ite_true] at q; exact uv q.symm
+  · simp only [build, e, ite_false] at q
+    have all : ∀ n, title (track (upto (fun _ (_ : Res R K) => .use u) (n + 1)) (.good k')) = some u := by
+      intro n
+      induction n with
+      | zero => rfl
+      | succ n ih => rw [upto, track_cons, title, ih]; simp
+    have w := all (s - 1)
+    rw [show s - 1 + 1 = s + 0 by omega] at w
+    simp only [opens, w] at q
+    rcases q with h | h
+    · exact uv (Option.some.inj h)
+    · cases h
 
 end AE.Whole
+
+/-! ## Which case first (#72; open questions 016, 018)
+
+One room, one case a round. One case, if heard, frees `g` more rooms for good (it returns a room to all, say). Where should it go in the line?
+Judge orders by whom they serve by a deadline, as in #64: an order is at fault if another serves everyone it serves and someone more. From two
+rounds on, the only order without fault puts the freeing case first (`freeing_first`), and no case but the one next in line waits any longer for
+it (`one_waits`). If there is time for one case only, no order is at fault (`urgent`). So the priority follows from R18 and R20 and needs no premise
+of its own. It must not be absolute: where such cases never run out, the rest are never heard (`AE.Whole.absolute_bars`). Slots of their own keep
+everyone's chance (`AE.Whole.priority_keeps`). -/
+
+namespace AE.Order
+
+/-- How many of the other cases are heard in `t` rounds if the freeing case comes after `p` of them. -/
+def heard (g p t : Nat) : Nat := if t ≤ p then t else p + (t - p - 1) * (1 + g)
+
+/-- By the deadline `T`: is the freeing case (`none`), or the other case `i`, heard? -/
+def serves (g T p : Nat) : Option Nat → Prop
+  | none => p < T
+  | some i => i < heard g p T
+
+theorem first_most (g p T : Nat) (hg : 1 ≤ g) (hT : 2 ≤ T) : heard g p T ≤ heard g 0 T := by
+  have e0 : heard g 0 T = (T - 1) * (1 + g) := by
+    have : ¬ T ≤ 0 := by omega
+    simp [heard, this]
+  rw [e0]
+  by_cases h : T ≤ p
+  · have : (T - 1) * 2 ≤ (T - 1) * (1 + g) := Nat.mul_le_mul_left _ (by omega)
+    simp only [heard, h, ite_true]; omega
+  · have e : T - 1 = p + (T - p - 1) := by omega
+    have : p * 1 ≤ p * (1 + g) := Nat.mul_le_mul_left _ (by omega)
+    simp only [heard, h, ite_false]
+    rw [e, Nat.add_mul]
+    have : p + (T - p - 1) - p = T - p - 1 := by omega
+    omega
+
+theorem first_more (g p T : Nat) (hg : 1 ≤ g) (hp : 0 < p) (h : p < T) : heard g p T < heard g 0 T := by
+  have h0 : ¬ T ≤ 0 := by omega
+  have h1 : ¬ T ≤ p := by omega
+  have e : T - 0 - 1 = p + (T - p - 1) := by omega
+  have q : p * 2 ≤ p * (1 + g) := Nat.mul_le_mul_left _ (by omega)
+  simp only [heard, h0, h1, ite_false]
+  rw [e, Nat.add_mul]
+  omega
+
+/-- **The case that frees rooms goes first.** With two rounds or more, that order is the only one not at fault. -/
+theorem freeing_first (g T p : Nat) (hg : 1 ≤ g) (hT : 2 ≤ T) : ¬ AE.Scarce.Faulted (serves g T) p ↔ p = 0 := by
+  constructor
+  · intro nf
+    apply Classical.byContradiction
+    intro hp
+    refine nf ⟨0, ?_, ?_⟩
+    · intro c h
+      cases c with
+      | none => show 0 < T; omega
+      | some i => exact Nat.lt_of_lt_of_le h (first_most g p T hg hT)
+    · by_cases h : p < T
+      · exact ⟨some (heard g p T), first_more g p T hg (by omega) h, Nat.lt_irrefl _⟩
+      · exact ⟨none, (by show 0 < T; omega), h⟩
+  · rintro rfl ⟨q, _, c, h, n⟩
+    cases c with
+    | none => exact n (show 0 < T by omega)
+    | some i => exact n (Nat.lt_of_lt_of_le h (first_most g q T hg hT))
+
+/-- With time for one case only, no order is at fault: each serves someone the other leaves out. -/
+theorem urgent (g p : Nat) : ¬ AE.Scarce.Faulted (serves g 1) p := by
+  rintro ⟨q, all, c, h, n⟩
+  by_cases hp : p = 0
+  · subst hp
+    have hq : q < 1 := all none (show 0 < 1 by omega)
+    have : q = 0 := by omega
+    subst this; exact n h
+  · have h1 : 1 ≤ p := by omega
+    have hq : 0 < heard g q 1 := all (some 0) (by simp [serves, heard, h1])
+    have q1 : 1 ≤ q := by
+      apply Classical.byContradiction; intro hn
+      have : q = 0 := by omega
+      subst this; simp [heard] at hq
+    cases c with
+    | none => have : q < 1 := h; omega
+    | some i => simp only [serves, heard, h1, q1, ite_true] at h n; exact n h
+
+/-- **Only the case next in line waits longer**: with the freeing case first, any case after it, heard by round `t` in another order, is heard by then too. -/
+theorem one_waits (g p t i : Nat) (hg : 1 ≤ g) (hi : 1 ≤ i) (h : i < heard g p t) : i < heard g 0 t := by
+  have le : 2 ≤ t := by
+    apply Classical.byContradiction; intro hn
+    have : heard g p t ≤ 1 := by
+      unfold heard; split
+      · omega
+      · have : t - p - 1 = 0 := by omega
+        rw [this]; omega
+    omega
+  exact Nat.lt_of_lt_of_le h (first_most g p t hg le)
+
+end AE.Order

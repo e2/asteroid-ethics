@@ -284,7 +284,7 @@ possession of what arguing uses follow from the self-application test and fresh 
 and for any number of goods, except for one room and a reserve of what arguing uses up, so that everyone, holder or not, has the means to argue. The test's wording gives the first holder tenure. A second
 route doesn't: open access to what nobody has used, security of permitted use, and the rule that a forbidden act changes nothing (R21) give
 first possession too (`settled_unique`). A silent robot's body is secure because seizing it stops its objection (`silent_body_protected`); for its goods, and for a
-sleeper, the premise needed is that arguing finds out what is permitted and doesn't change it (R23, `blind_secures`). The conditions of this route are consistent in one model,
+sleeper, the premise needed is that arguing finds out what is permitted and doesn't change it, or only that a permission to take a thing holds up when its user contests it (R23, `blind_secures`, `withstands_secures`). The conditions of this route are consistent in one model,
 where none follows from the others (`independent`). Persistence follows from openness. Possession of the goods arguing doesn't
 need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
 after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
