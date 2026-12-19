@@ -129,7 +129,8 @@ rule, and so accepts argumentative justification, all of P1 (`global_challenge_i
 **"Every proposal" decides use against need.** A robot can argue from any of several things it holds, and each gives a
 different proposal, with different uses. Publicity covers them all, and so protects every held means a robot could argue from
 (`publicity_by_use`). Weakened to some proposal for each robot, it protects none in particular, and a rule that leaves each a
-cell to argue in passes (`some_proposal_by_need`, `cell_passes_by_need`). That derives R16 from publicity (§4).
+cell to argue in passes (`some_proposal_by_need`, `cell_passes_by_need`). That derives R16 from publicity, if proposals are counted
+as acts and not by what they say: R17, a premise of its own, argued for in §4.
 
 **Publicity's variants.** "Publicity" names four different premises, and they are not interchangeable:
 (a) every proposal of a justified rule is permitted (`Publicity`); (b) the same, on the rules someone

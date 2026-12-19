@@ -68,7 +68,7 @@ prose, the results built on it say something else too:
 
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 8,000 words.
-2. [premises.md](premises.md): every premise, named. R1–R16 are readings of what arguing presupposes; C1–C13
+2. [premises.md](premises.md): every premise, named. R1–R17 are readings of what arguing presupposes; C1–C13
    conventions; F1–F9 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
@@ -111,12 +111,12 @@ an outside view:
 2. **Publicity's variants** (justification.md §9). Publicity, the challenge premise (`bridge_on_challenged`),
    the bridge itself and a protected set's version (`bridge_Q`) are different premises. Which does the
    literature use, and does the paper ever cite a stronger one than its results need?
-3. **Acquisition** (premises.md D2, P1, R10, R11, R16). Title to an unclaimed good begins with control: the
+3. **Acquisition** (premises.md D2, P1, R10, R11, R16, R17). Title to an unclaimed good begins with control: the
    first of the three principles that fix possession (`title_unique`). It isn't a premise beside the test;
    the test demands it of a holder's dialogue, given that a dialogue stands on what its robot holds. That is
    a fact for what arguing needs (F3) and a premise for far goods (R11, or R10's duress). R11 follows from
    two smaller steps: a dialogue presupposes the means it uses, not only that something would serve (R16), and
-   any good a robot holds can serve in arguing (F9) (`argued_from`). R16 follows from publicity if proposals are told apart by what they use (`publicity_by_use`): are they? Rejecting it also gives
+   any good a robot holds can serve in arguing (F9) (`argued_from`). R16 follows from publicity if proposals are counted as acts, not by content (R17, `publicity_by_use`). The case for that is that a performative contradiction is with the act (§4); is it good, and is its cost, refuting free-standing limits on when and where to argue, acceptable? Rejecting it also gives
    up the room a robot argues in wherever another is free (`need_protects_iff`). And is F9 true of enough goods?
 4. **Shared bodies** (#60, open question 015). For an organ part of two arguers' bodies, the exclusive
    reading lets no rule pass and the use reading refutes the twin who would stop it; the model picks the

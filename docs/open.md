@@ -40,8 +40,9 @@ Also open, from the strategy (strategy.md):
   can't if it ends with the first (`clean_title`, `taker_has_surplus`). The rule of claims picks the
   dialogues that can be met at every later point, at every length (`claims_count`);
 - what makes a dialogue stand on each good (R11) is traced to two smaller steps (#4, `argued_from`): that it
-  presupposes the means it uses (R16), which follows from publicity (`publicity_by_use`), and that any good can serve in
-  arguing (F9). Left open: whether proposals are to be told apart by what they use, as the model does, or by content only, and
+  presupposes the means it uses (R16), which follows from publicity if proposals are counted as acts (R17; `publicity_by_use`), and that any good can serve in
+  arguing (F9). Counting as acts is argued for from performative contradiction, at the cost of refuting free-standing limits on when
+  and where to argue (justification.md §4). Left open: whether R17 has a ground for those who take publicity from elsewhere, and
   how far F9 is true;
 - the bridge is decided (justification.md §9): it stays a premise, the one place left for a metaethical
   critic; the analogy with ought-implies-can is the case for accepting it, not a reason to call it logic.

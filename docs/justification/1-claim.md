@@ -60,7 +60,7 @@ and every named rival rule is refuted by a concrete history.
   operation (no robot could be made autonomous under it); custody over no protection follows if counterfactual
   dialogues are read as prevention, given that a strike prevents a drone's future dialogue and operation
   doesn't (§4). Agents that never argue stay unprotected;
-- property in far goods: it follows from uniformity, one rule for every good, or from use rather than need (R16)
-  with the fact that any good can serve in arguing (F9). Each is a premise (§4).
+- property in far goods: it follows from uniformity, one rule for every good, or from use rather than need (R16,
+  which follows from publicity if proposals are counted as acts, R17) with the fact that any good can serve in arguing (F9). Each is a premise (§4).
 
 They are consistent with the claim (§6), and kernel.md treats them as conventions.

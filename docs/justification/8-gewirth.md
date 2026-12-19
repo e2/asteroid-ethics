@@ -127,7 +127,8 @@ now and whatever is let go later; a claim ends as its robot lets go. It picks
 the same dialogues as asking of every later point whether they can be met (`claims_count`). Three things follow:
 - *The duty stands, if there is enough.* The claims of all robots can be met after every history exactly when
   there are at least as many units as robots (`some_unit_iff`), if dialogues begun at once that can't all be
-  met don't count. Every surviving norm then gives a robot in need the use of a unit when another holds them
+  met don't count. "Met" is access: a robot in need may use some unit, and one unit open to anyone can serve several;
+  it doesn't say that each has a unit to consume. The verdict is chosen after each history, so it needs no knowledge of what follows. Every surviving norm then gives a robot in need the use of a unit when another holds them
   all. With fewer units the duty fails as it does for the last unit.
 - *The robot in need picks the unit.* Singer asks Gewirth who has the duty when several could rescue (1984, p.
   36). The test doesn't answer by choosing a holder and a unit: the claims say that there must be a way to
@@ -157,8 +158,8 @@ Its price isn't the surplus: it is lasting title to units that are substitutes, 
 room is free (`need_protects_iff`). Gewirth wants to keep "the bulk of their property" for the givers.
 He needs a ground for property besides need for that. *Reason and Morality* gives one: property results from productive work
 and makes more of it possible, and it is limited by others' well-being (1978, p. 241). That ground serves agency, so it yields to need by
-design, down to stealing to keep from starving (p. 240). His position is therefore consistent, and the price is one he would
-pay: no title that lasts against need. He reads by need from the start, since an agent that denied having rights to
+design, down to stealing to keep from starving (p. 240). His position is therefore consistent. In the model's terms what it gives up
+is title that lasts against need, and what he says of property suggests he would accept that; he doesn't discuss it in these terms. He reads by need from the start, since an agent that denied having rights to
 other than the necessary goods would not contradict itself (p. 88).
 
 He also sees the bridge. If the argument needs "what logically must be accepted by every agent is right", it rests

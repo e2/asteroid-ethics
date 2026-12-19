@@ -62,7 +62,7 @@ no premise of uniformity (`argued_from`; `ae justify reliance`, "far, argued fro
 serve, no dialogue says anything (`not_argued_from`). So R11 follows from R16 and F9 for the goods F9 covers,
 and is a premise of its own only for the rest.
 
-**Why use and not need.** Because of "every". Publicity, the bridge's one normative premise (§9), says that a
+**Why use and not need.** Because of "every", if proposals are counted as acts (R17, below). Publicity, the bridge's one normative premise (§9), says that a
 justified rule permits every proposal of it. A proposal made from one room uses that room, one made from another
 uses the other, and both are proposals. So publicity asks that each held means a robot could argue from be left to
 it, which is the reading by use and nothing more (Lean `publicity_by_use`). The reading by need weakens "every" to
@@ -70,13 +70,33 @@ it, which is the reading by use and nothing more (Lean `publicity_by_use`). The 
 where each may argue. A rule that takes everything from everyone and leaves each a cell to argue in passes
 (`cell_passes_by_need`). So does one that moves each robot on every round, so that it always has somewhere to
 argue and never finishes an argument longer than a round (`moved_on`). Those aren't rules that permit their own
-criticism; they permit it where it does no harm to them. So R16 is no further premise for whoever grants the bridge by way of publicity.
+criticism; they permit it where it does no harm to them. So R16 follows from publicity, given how proposals are counted.
 
-What is left to a critic is how to count proposals. If a proposal is told apart by its content alone, then "every proposal"
-is met when each content can be put from somewhere, and need returns, cell included. The model's rules give verdicts on uses
-after histories, and an act is the uses it makes, so it counts proposals by what they use.
+**Why acts and not contents (R17).** Told apart by content alone, "every proposal" is met when each content can be put
+from somewhere, and need returns, cell included. The two counts agree for every rule exactly when no two acts count as
+one proposal (Lean `count_agree_iff`), so this is a choice, and publicity doesn't make it. Three things speak for acts:
+- *The contradiction is with the act.* A performative contradiction is "between the propositional content of a claim and the very
+  act of raising it" (Slenzok 2026, p. 143, after Apel; so too Dominiak, DO3). Count any more coarsely, and some rule passes that
+  an act of proposing it breaks (`coarse_self_violation`). That rule and that act are the case the test was made to catch.
+- *The model's premises already count so.* R1 counts the dialogues a robot could begin, and R3 refutes a norm that forbids what *a*
+  counted dialogue presupposes. To count by content is to rewrite R3 as "what every way of holding the dialogue presupposes".
+- *Rules judge acts.* A rule here says who may use what after a history. A content uses nothing until someone puts it,
+  somewhere; so what a rule permits or forbids is always an act.
 
-A critic can reject R16, at that price, or say that a robot rarely argues from its far goods. The second
+The first is an argument for whoever grounds the test in performative contradiction, as Hoppe, Apel and Slenzok do. Someone who takes
+publicity from elsewhere, as a demand that a rule can be known and discussed, isn't bound by it.
+
+*The cost.* Counted by acts, a rule that only limits when or where a holder may argue from what it holds is refuted: an hour of
+silence for all, though everything can be said in the next (`quiet_hours`). Many such limits rest on someone's title: the
+library's owner may ask for silence in it, and noise may be a burden on the neighbours (#40). One that rests on nobody's
+title is refuted, and a critic who finds it plainly justified has a reason to reject R17.
+
+*What doesn't turn on it.* Every act of arguing uses its robot's body, and what every act uses is protected under either count
+(`common_protected`). So self-ownership stands without R17. Room does too where there is no other; far goods, and
+room where other room is free, don't. Nor does R17 say which acts count. Arguing from a thing one has seized is an act
+as well, and the rules that pass forbid it; it doesn't count because an earlier dialogue binds it (R1, R2).
+
+A critic can reject R16, or R17 under it, at that price, or say that a robot rarely argues from its far goods. The second
 doesn't help: the counted dialogues are those it could begin, for goods as for bodies. A critic can also say
 that R16 should ask what arguing as such requires, not what one dialogue uses. That is the reading by need,
 and it gives up standing room too.
@@ -91,7 +111,7 @@ cares about. For a fiduciary robot it isn't: it answers to its owner for every g
 owner, so a threat to any of them reaches its answer, and it may not accept the proposals of a robot that
 holds one of them hostage. Fiduciary duty turns duress from a psychological fact into an institutional
 one, and with it `reliance` covers every good a fiduciary holds. Where nothing is held for anyone, far
-goods rest on R16 with F9, or on uniformity.
+goods rest on R16 (publicity with R17) and F9, or on uniformity.
 
 In Lean, given that premise (F8 with R10: the test demands every good a fiduciary holds), this holds at
 every length: `duress_forces_reliance` proves that where the test demands the held good, the standard
@@ -104,7 +124,7 @@ for someone. A robot that is its own principal fits it only if answering to itse
 as a duty, which is where the human case was.
 
 No test refutes a rule that names goods by their role in arguing, so uniformity is a premise: Hoppe's
-universalisability, applied to goods. Possession in far goods has a price: uniformity, duress, or use (R16) with F9.
+universalisability, applied to goods. Possession in far goods has a price: uniformity, duress, or use (R16, which rests on R17) with F9.
 Without any of them it is a convention. With copyable goods, uniformity gives the copyable verdict (open between the holder and
 "anyone", §3).
 

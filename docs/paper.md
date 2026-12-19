@@ -157,9 +157,12 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    A dialogue may presuppose the means it *uses*, or only that something that would serve is left (R16). By the second
    reading a robot may be evicted from the room it argues in wherever another is free (`need_protects_iff`), so
    a critic who grants standing room reads by use. But by use every held good that can serve in arguing is protected,
-   needed or not, at every length (`use_protects_iff`, `argued_from`). Nor is use a further premise: the bridge's publicity
-   (§9) says that a justified rule permits *every* proposal of it, from whatever its proposer could argue from
-   (`publicity_by_use`). Asking only for *some* proposal lets a rule take everything and leave each robot a cell to
+   needed or not, at every length (`use_protects_iff`, `argued_from`). Use follows from the bridge's publicity
+   (§9), that a justified rule permits *every* proposal of it, if proposals are counted as acts, so that arguing from two
+   rooms is two proposals (R17; `publicity_by_use`). Counted by what they say, "every" is met by one permitted place, and need
+   returns. The case for acts is that a performative contradiction is with the act of proposing: under any coarser count some rule
+   passes that an act of proposing it breaks (`coarse_self_violation`). The cost is that a rule which only limits when or where
+   a holder may argue is refuted too (`quiet_hours`). Bodies don't turn on this, since every act uses one (`common_protected`). Asking only for *some* proposal lets a rule take everything and leave each robot a cell to
    argue in (`cell_passes_by_need`). Which goods can serve is a question of fact (F9). Where the line by need runs
    is itself a theorem: a good linked to a dialogue's means by a chain of needs, each without substitutes,
    is protected with no further premise (`chain_refutes`); a good no chain reaches leaves the test silent
@@ -319,9 +322,12 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   if they presuppose the particular units held (R11, R10, or R16: each dialogue the unit it argues from). On
   Gewirth's side, rights rest on need, and where units are substitutes need asks only for some unit. Read so,
   a duty to give from a surplus can be met after every history exactly when there are at least as many units as
-  robots (`some_unit_iff`). The price is lasting title, to any of the units: whichever one a rule calls the holder's,
+  robots (`some_unit_iff`). "Met" means access: each robot in need may use some unit, and one unit open to anyone can serve several. The theorem
+  doesn't give each a unit to consume. The price is lasting title, to any of the units: whichever one a rule calls the holder's,
   the needy robot may take that one, and the rule must then move it, though its owner let nothing go
-  (`no_lasting_title`). So Gewirth's surplus and the bulk of the holder's property can't be told apart in advance. Need caused by another robot's lawful act gives no
+  (`no_lasting_title`). So, in the model, Gewirth's surplus and the bulk of the holder's property can't be told apart in advance. That is proved for two units, and it
+  speaks of rules that meet the claim by a unit already held; a social minimum provided otherwise (from what no one
+  holds, or by limits the holder agreed to) isn't covered. Need caused by another robot's lawful act gives no
   claim: a duty on the robot whose first appropriation left the needy none (the Lockean proviso's case), or
   on the robot that took up what the needy let go, read as prevention, fails the test in the same way.
 - **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership

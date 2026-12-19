@@ -11,7 +11,7 @@
   enforceable exactly within the window, and proportionate defence is the only one with the exemption
   up to the aggression's degree (`windowN`, `proportionate_onlyN`).
 - `reliance` is forced for the goods arguing needs; far goods follow given uniformity, one rule for
-  every good, or given that a dialogue presupposes what it uses (R16) and that any good can serve in arguing (F9).
+  every good, or given that a dialogue presupposes what it uses (R16, from publicity with proposals counted as acts, R17) and that any good can serve in arguing (F9).
 - With degrees of force, proportionate defence is the only reading that passes the test and is enforceable:
   defence up to the aggression's degree while it acts, no force beyond that degree, from the test and the
   reading of enforceability, proven in Lean for every history. It is also the one that survives. Force
