@@ -13,7 +13,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65) |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
-| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | narrowed: from any possible dialogue to the objection to a change (#66) |
+| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | mostly met for bodies; stands for goods, which need R22 (#68) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
@@ -103,6 +103,8 @@ holder lasting title. That is an exception made by a premise, not something the 
 - *Fuel.* Turns work because a room is there again afterwards. What arguing uses up needs a reserve: one unit fewer than there are robots, kept back
   from title, serves everyone and lets title last on the rest (`reserve_iff`, #65). Where no reserve was set aside and others own a surplus, R18 asks
   for some of it. With too little for all, no rule can be blamed (R20, #64).
+- *What it does to the rest.* With one room open to all, a holder no longer needs its own in order to argue. Title to the others can't be defended by need
+  any more, only by use (R16) or by securing every use (R22, #68).
 - *Getting there.* A forum helps only those who can reach it, so a right of way may be needed as well. The model has no distances.
 
 ### 3. From using to having a right
@@ -177,11 +179,17 @@ anyone's control, because the control is forbidden and so changes nothing (`body
 That suggests the limit the criticism asks for: **the dialogue that counts is the objection to a change**, made, or prevented from being made. It is tied to an
 actual event, and it is judged by what was settled before the event. A merely possible argument from any object whatever no longer has to count.
 
-**What remains.** Security was argued for proposals, and the second route applies it to every permitted use, argued from or not. So a robot that holds
-something in silence is protected only if use as such is secured, or if the objection it could make when disturbed is enough. The first says less about
-argument. The second still counts an objection before it is made. Far goods need R17 with F9 as before. And must the objection be made
-promptly? If silence counts as letting go, only the entitled robot's silence moves title (`only_entitled_accepts`, #67), but whether it counts is open
-(open question 017).
+**The silent holder.** Is being able to object enough to protect a robot that isn't arguing? The answer is exact (#68): it is, against just those acts that
+would stop the objection to them (`objection_protects_iff`).
+- *Its body is protected*, since every way of objecting uses it (`silent_body_protected`). This needs no imagined dialogue: the only
+  one that counts is the objection that the act itself prevents.
+- *Its goods aren't*, unless someone can't object without them. With a room open to all, nobody needs another (`forum_frees`).
+
+**What remains.** For goods, security has to cover every permitted use, argued from or not. That is now a premise (R22). Its best support is
+that otherwise everyone would have to argue without end to keep anything, which is a reason about living with a rule and not about arguing. The other
+support is the old one, that every dialogue a holder could begin counts (R16 with F9), and this criticism applies to it in full. So the criticism is mostly met
+for bodies and stands for goods. Even for bodies there is a gap: an act that is over before its victim could object, such as the use of a sleeping robot's
+body, stops no objection.
 
 ## The theory's reach
 
@@ -307,5 +315,5 @@ If all of this is granted, what remains is still worth having, but it is narrowe
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
-**Where to start.** The most pressing points are now the premises the answers have added: whether a permitted use is secured when no one is arguing (3 and 5), and
+**Where to start.** The most pressing points are now the premises the answers have added: whether a permitted use of goods is secured when no one is arguing (R22; 3 and 5), and
 whether a forbidden act can ever settle a matter (1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.

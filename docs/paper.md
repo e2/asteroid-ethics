@@ -157,7 +157,9 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    (`reserve_iff`, #65), and with too little for all no rule can be faulted for leaving someone out (R20, #64).
    There is also a route to title that doesn't start from the test, whose wording already gives the first holder tenure. If what nobody
    has used is open, a permitted use is its user's alone (R19), a forbidden act changes nothing (R21), and letting go frees the good (R5), then
-   first possession is the only rule (`settled_unique`, #66).
+   first possession is the only rule (`settled_unique`, #66). Here security covers every permitted use, argued from or not (R22). For bodies that much
+   follows from the need to object to what is done to one (`silent_body_protected`). For goods it doesn't: once a room is open to all, no one
+   needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need.
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides

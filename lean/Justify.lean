@@ -7679,3 +7679,131 @@ theorem hearings_bounded (g n : Nat) (heard : Fin n → Fin g) (once : Function.
   AE.inj_le n g heard once
 
 end AE.Settled
+
+/-! ## The silent holder, and the duty to object (R22, #68, #69; docs/criticisms.md 3 and 5, open question 017)
+
+Security (R19) protects proposals. Does it protect a robot that isn't arguing? It does against any act that would stop it from
+objecting to that very act, and against no other (`objection_protects_iff`). Everyone objects with its own body (F1), so a
+silent robot's body is protected (`silent_body_protected`). A good isn't, unless every way of objecting uses it
+(`silent_good_protected_iff`), and once a room is open to all no other room is (`forum_frees`). So for the goods of a silent holder security has to cover
+uses as such (R22). -/
+
+namespace AE.Silent
+
+/-- The rule permits no act that would stop someone from objecting to it. -/
+def ObjectionSecure {A R : Type} (stops : A → R → Prop) (may : A → Prop) : Prop :=
+  ∀ a x, stops a x → ¬ may a
+
+/-- **What objections protect.** An act is forbidden by every such rule exactly when it stops someone's objection to it. -/
+theorem objection_protects_iff {A R : Type} (stops : A → R → Prop) (a : A) :
+    (∀ may, ObjectionSecure stops may → ¬ may a) ↔ ∃ x, stops a x := by
+  constructor
+  · intro h
+    exact Classical.byContradiction fun n =>
+      h (fun b => ¬ ∃ x, stops b x) (fun b x s p => p ⟨x, s⟩) n
+  · rintro ⟨x, s⟩ may sec
+    exact sec a x s
+
+/-- A robot's body, or a good. -/
+inductive Res (R K : Type) where
+  | body (x : R)
+  | good (k : K)
+
+variable {R K : Type}
+
+/-- `ways x w`: robot `x` can object using exactly the things in `w`. Another's taking of `j` stops `x` if every way uses `j`. -/
+def takes (ways : R → (Res R K → Prop) → Prop) (a : R × Res R K) (x : R) : Prop :=
+  a.1 ≠ x ∧ ∀ w, ways x w → w a.2
+
+/-- **A silent robot's body is protected**, since every way of objecting uses it (F1). -/
+theorem silent_body_protected (ways : R → (Res R K → Prop) → Prop) (own : ∀ x w, ways x w → w (.body x))
+    (may : R × Res R K → Prop) (sec : ObjectionSecure (takes ways) may) (x y : R) (ne : y ≠ x) : ¬ may (y, .body x) :=
+  sec _ x ⟨ne, own x⟩
+
+/-- A good is protected from `y` exactly when some other robot can't object without it. -/
+theorem silent_good_protected_iff (ways : R → (Res R K → Prop) → Prop) (y : R) (k : K) :
+    (∀ may, ObjectionSecure (takes ways) may → ¬ may (y, .good k)) ↔ ∃ x, y ≠ x ∧ ∀ w, ways x w → w (.good k) :=
+  objection_protects_iff (takes ways) (y, .good k)
+
+/-- **An open room frees the rest.** If everyone can object with its body and one room open to all, no other good is protected
+by the need to object. -/
+theorem forum_frees (ways : R → (Res R K → Prop) → Prop) (k0 k : K) (ne : k ≠ k0)
+    (open0 : ∀ x, ways x (fun j => j = .body x ∨ j = .good k0)) (y : R) :
+    ∃ may, ObjectionSecure (takes ways) may ∧ may (y, .good k) := by
+  apply Classical.byContradiction
+  intro n
+  obtain ⟨x, _, h⟩ := (silent_good_protected_iff ways y k).1 (fun may sec p => n ⟨may, sec, p⟩)
+  rcases h _ (open0 x) with e | e
+  · cases e
+  · exact ne (Res.good.inj e)
+
+/-! ### The duty to object
+
+Each round records who holds the good and, of the robot entitled to it, whether it knows that, is free to object, and has an objection
+standing. A reading `acc` says when this counts as letting the good pass. Title never moves by force alone exactly when only a
+knowing, free and silent holder is read as letting go (`clean_iff`). Then such silence settles the matter (`silence_settles`), whenever it comes, and
+hiding or threatening gains nothing. -/
+
+structure Round (R : Type) where
+  g : AE.Holder R
+  knew : Bool
+  free : Bool
+  objected : Bool
+
+variable [DecidableEq R]
+
+/-- Title, with another's holding accepted where `acc` says so. -/
+def title (acc : Bool → Bool → Bool → Bool) : List (Round R) → AE.Holder R
+  | [] => none
+  | u :: l =>
+    if acc u.knew u.free u.objected = true ∧ title acc l ≠ none ∧ u.g ≠ none then u.g
+    else if u.g = title acc l then u.g
+    else if title acc l = none then u.g
+    else if AE.holder (l.map (·.g)) = title acc l ∧ u.g = none then u.g
+    else title acc l
+
+/-- The entitled robot knows, is free to object, and doesn't. -/
+def Accepts (u : Round R) : Prop := u.knew = true ∧ u.free = true ∧ u.objected = false
+
+theorem title_possession (acc : Bool → Bool → Bool → Bool) :
+    ∀ l : List (Round R), (∀ u ∈ l, acc u.knew u.free u.objected = false) → title acc l = AE.r (l.map (·.g)) := by
+  intro l
+  induction l with
+  | nil => intro _; rfl
+  | cons u l ih =>
+    intro h
+    have e := ih (fun v hv => h v (List.mem_cons_of_mem _ hv))
+    have hu := h u (List.mem_cons_self ..)
+    rw [title, e, List.map_cons, AE.r, hu]
+    simp
+
+/-- **Only knowing, free silence may count.** -/
+theorem clean_iff (acc : Bool → Bool → Bool → Bool) (a b : R) (ne : a ≠ b) :
+    (∀ l : List (Round R), (∀ u ∈ l, ¬ Accepts u) → title acc l = AE.r (l.map (·.g))) ↔
+      ∀ k f o, acc k f o = true → k = true ∧ f = true ∧ o = false := by
+  constructor
+  · intro h k f o ha
+    apply Classical.byContradiction
+    intro n
+    have q := h [⟨some b, k, f, o⟩, ⟨some a, false, false, false⟩] (by
+      intro u hu
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hu
+      rcases hu with e | e <;> subst e
+      · exact n
+      · simp [Accepts])
+    simp [title, AE.r, ha, AE.holder, ne.symm] at q
+  · intro h l n
+    refine title_possession acc l (fun u hu => ?_)
+    cases e : acc u.knew u.free u.objected with
+    | false => rfl
+    | true => exact absurd (h _ _ _ e) (n u hu)
+
+/-- Read so, silence settles the matter for whoever holds the good. -/
+theorem silence_settles (u : Round R) (b : R) (hb : u.g = some b) (s : Accepts u) (l : List (Round R)) :
+    title (fun k f o => k && f && !o) (u :: l) = some b := by
+  obtain ⟨h1, h2, h3⟩ := s
+  by_cases e : title (fun k f o => k && f && !o) l = none
+  · rw [title, e, hb]; simp
+  · rw [title]; simp [h1, h2, h3, e, hb]
+
+end AE.Silent

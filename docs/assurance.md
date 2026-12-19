@@ -11,8 +11,8 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 (one is), and all 93 reports identical to their golden files. The report step was run twice. The script used
 `rust/target/release/ae` even where `CARGO_TARGET_DIR` sent the build elsewhere, so its first pass checked an older
 binary, and two reports differed. With the script fixed to use the binary it builds, that step alone was
-repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 473 in all (how
-proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing, permission, claim and title, scarcity, settlement); they pass the Lean check, and no Rust code changed.
+repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 480 in all (how
+proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing, permission, claim and title, scarcity, settlement, the silent holder); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
@@ -35,7 +35,7 @@ result needs of it.
 | the six rival standards fail their own test (#2) | `rivals_every_length`, `*_fails_every` (in `AE.Exec`) | 2 robots 1–4 rounds, 3 robots 1–3 | `AE.Exec` transcribes the standards of `rust/src/justify.rs` by hand; the transcription isn't extracted or proved equal to the Rust | none; the claim is about the six rivals named, not every standard |
 | for goods, every standard that passes the test and starts afresh gives answerability's verdict (#32), for any number of goods | `characterise`, `answerability_unique`; `characteriseS`, `answerabilityS_unique` | not needed | none | the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. Any number of goods, including standards that read every good's history (open question 013, resolved by `characteriseS`) |
 | a dialogue stays in force until its robot lets go (#33) | `openness`, `r4_unique` | `ae justify openness`: 256 lapse rules with pauses | `ae justify openness` encodes the lapse rules independently | openness (R13), R5, R12 |
-| goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5; R18 excepts one room (#62); taking up and letting go are modelled (D2) |
+| goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5; R18 excepts one room (#62), and then R16 (#68); taking up and letting go are modelled (D2) |
 | goods arguing doesn't need (#4) | `duress_forces_reliance` (with R10); `r_relabel_goods` (R11 reduced to a definition); `argued_from`, `not_argued_from`, `use_protects_iff`, `need_protects_iff`, `publicity_by_use`, `count_agree_iff`, `coarse_self_violation`, `common_protected` (with R16, R17, F9) | `ae justify reliance` | as above | R16 with F9, R10 or R11, or for fiduciary robots F8 |
 | discrimination, sovereign and caste rules fail (#23) | `r_rename`, `impartial`, `discrimination_refuted`, `sovereign_refuted` | caste and privilege witnesses in `ae justify` | none | none |
 | conflict-freedom and universality give self-ownership with three robots or more; for goods they need freedom to take up, to go on holding, and independence of others' acts, after wrongs too (#61) | `body_unique`, `lawful_unique`, `law_unique`, `thiefKeeps_passes` | none | none | none of R1–R4: the conditions are in the statements |
@@ -45,6 +45,8 @@ result needs of it.
 | a reserve of one unit fewer than the robots lets title last on everything else (#65) | `reserve_iff`, `reserve_arrival` | none | none | R18, R20 |
 | title follows from conditions on single rounds that name no first holder and no duration; force moves nothing, however long it lasts (#66) | `settled_unique`, `settled_needed`, `force_moves_nothing`, `body_settled` | none | none | R19, F4, R21, R5; an unused good is open to all |
 | read as letting go, only the entitled robot's silence passes title; each ground heard once bounds the hearings (#67) | `accepted_moves`, `only_entitled_accepts`, `hearings_bounded` | none | none | the readings named |
+| a silent robot's body is protected by the need to object, and its goods aren't once a room is open to all (#68) | `objection_protects_iff`, `silent_body_protected`, `forum_frees` | none | none | R19, F1, R18 |
+| silence can pass title without force gaining only where the holder knows and is free (#69) | `clean_iff`, `silence_settles` | none | none | R21, R5 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |
