@@ -7017,3 +7017,162 @@ theorem own_room_needs_enough (title : K → Option R) (each : ∀ x, ∃ k, tit
   exact Option.some.inj (hx.symm.trans hy)
 
 end AE.Critic
+
+/-! ## Room for those who hold nothing (R18, #62; docs/criticisms.md 2)
+
+A rule says, after each history of the rooms, who may use each room next. It may read the history's length, so
+turns by the clock are rules of the model's form (D3).
+* `TenureAt`: a robot that has held the room in every round so far may use it next, and no one else may. It is
+  the least that the self-application test and first possession give a holder.
+* `Secure`: whatever happens, every robot will have, from any time on, a stretch of any finite length in which the rule
+  lets it use some room. No one's leave is needed, since the rule gives it whatever the others do. This is universality read over robots, not over
+  the proposals that holders can make.
+
+The two conflict, and the price is exactly one room. No rule gives tenure in every room and is secure
+(`tenure_bars`); for any room, some rule is secure and keeps first possession in all the others (`forum_secure`,
+`forum_elsewhere`), for any number of robots, later arrivals included. Waiting is the cost: with turns, no bound on it
+serves dialogues of every length (`no_bounded_wait`); if their length is bounded, so is the wait (`bounded_wait`).
+If arguing in a room leaves place for others to argue there, no one need wait (`shared_secure`). -/
+
+namespace AE.Room
+
+variable {R K : Type}
+
+/-- After the rounds so far, newest first: who may use each room next. -/
+abbrev Rule (K R : Type) := List (K → Option R) → K → R → Prop
+
+def TenureAt (L : Rule K R) (k : K) : Prop :=
+  ∀ h a, h ≠ [] → (∀ g ∈ h, g k = some a) → ∀ y, L h k y ↔ y = a
+
+/-- The first `n` rounds of a course of events, newest first. -/
+def upto (ω : Nat → K → Option R) : Nat → List (K → Option R)
+  | 0 => []
+  | n + 1 => ω n :: upto ω n
+
+theorem upto_length (ω : Nat → K → Option R) : ∀ n, (upto ω n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg (· + 1) (upto_length ω n)
+
+def Secure (L : Rule K R) : Prop :=
+  ∀ (ω : Nat → K → Option R) (x : R) (t len : Nat), ∃ s k, t ≤ s ∧ ∀ i, i < len → L (upto ω (s + i)) k x
+
+/-- **Tenure in every room bars someone for good.** If one robot takes every room and lets none go, another may never
+use any. -/
+theorem tenure_bars (L : Rule K R) (a x : R) (ne : x ≠ a) (ten : ∀ k, TenureAt L k) :
+    (∀ n, 0 < n → ∀ k, ¬ L (upto (fun _ _ => some a) n) k x) ∧ ¬ Secure L := by
+  have all : ∀ n, ∀ g ∈ upto (fun (_ : Nat) (_ : K) => some a) n, ∀ k, g k = some a := by
+    intro n
+    induction n with
+    | zero => intro g hg; cases hg
+    | succ n ih =>
+      intro g hg k
+      rcases List.mem_cons.1 hg with e | e
+      · rw [e]
+      · exact ih g e k
+  have bar : ∀ n, 0 < n → ∀ k, ¬ L (upto (fun _ _ => some a) n) k x := by
+    intro n hn k p
+    refine ne ((ten k _ a ?_ (fun g hg => all n g hg k) x).1 p)
+    intro e
+    have := upto_length (fun (_ : Nat) (_ : K) => some a) n
+    rw [e] at this
+    simp at this
+    omega
+  refine ⟨bar, fun sec => ?_⟩
+  obtain ⟨s, k, hs, p⟩ := sec (fun _ _ => some a) x 1 1
+  exact bar (s + 0) (by omega) k (p 0 (by omega))
+
+/-- First possession, room by room: the entitled robot, or anyone if there is none. -/
+def possession [DecidableEq R] : Rule K R := fun h k y =>
+  AE.r (h.map (· k)) = some y ∨ AE.r (h.map (· k)) = none
+
+theorem possession_tenure [DecidableEq R] (k : K) : TenureAt (possession (R := R)) k := by
+  intro h a ne all y
+  have e : ∀ h : List (K → Option R), h ≠ [] → (∀ g ∈ h, g k = some a) → AE.r (h.map (· k)) = some a := by
+    intro h
+    induction h with
+    | nil => intro ne _; exact absurd rfl ne
+    | cons g h ih =>
+      intro _ all
+      have hg := all g (List.mem_cons_self ..)
+      cases h with
+      | nil => simp [AE.r, hg]
+      | cons g' h' =>
+        have := ih (by simp) (fun u hu => all u (List.mem_cons_of_mem _ hu))
+        rw [List.map_cons, AE.r, this, hg]
+        simp
+  rw [possession, e h ne all]
+  simp [eq_comm]
+
+/-- Whose turn it is at time `t`, robots numbered. Block `b` is the times from `2^b` to `2^(b+1)`; block `2^m + x`, with
+`x < 2^m`, is robot `x`'s. Every robot has infinitely many blocks, and they grow without bound. -/
+def turn (t : Nat) : Nat := t.log2 - 2 ^ t.log2.log2
+
+theorem log2_block (b i : Nat) (h : i < 2 ^ b) : (2 ^ b + i).log2 = b := by
+  have p : 0 < 2 ^ b := Nat.two_pow_pos b
+  refine (Nat.log2_eq_iff (by omega)).2 ⟨by omega, ?_⟩
+  rw [Nat.pow_succ]; omega
+
+/-- One room (`k0`) is a forum, used by turns; the others are held by first possession. -/
+def forum [DecidableEq K] (k0 : K) : Rule K Nat := fun h k y =>
+  if k = k0 then y = turn h.length else possession h k y
+
+/-- **One forum serves everyone**, any number of robots and later arrivals included, whatever anyone does. -/
+theorem forum_secure [DecidableEq K] (k0 : K) : Secure (forum k0) := by
+  intro ω x t len
+  let m := x + t + len
+  have hm : m < 2 ^ m := Nat.lt_two_pow_self
+  let b := 2 ^ m + x
+  have hb : b < 2 ^ b := Nat.lt_two_pow_self
+  have hxm : x ≤ m := by omega
+  refine ⟨2 ^ b, k0, by omega, fun i hi => ?_⟩
+  have e1 : (2 ^ b + i).log2 = b := log2_block b i (by omega)
+  have e2 : b.log2 = m := log2_block m x (by omega)
+  simp only [forum, ite_true, upto_length, turn, e1, e2]
+  omega
+
+/-- Outside the forum nothing changes, so title lasts there as in the core. -/
+theorem forum_elsewhere [DecidableEq K] (k0 k : K) (ne : k ≠ k0) :
+    (∀ h y, forum k0 h k y ↔ possession h k y) ∧ TenureAt (forum k0) k := by
+  have e : ∀ h y, forum k0 h k y ↔ possession h k y := by intro h y; simp [forum, ne]
+  exact ⟨e, fun h a hn all y => (e h y).trans (possession_tenure k h a hn all y)⟩
+
+/-- The forum is used by one robot at a time. -/
+theorem forum_exclusive [DecidableEq K] (k0 : K) (h : List (K → Option Nat)) (y z : Nat)
+    (hy : forum k0 h k0 y) (hz : forum k0 h k0 z) : y = z := by
+  simp only [forum, ite_true] at hy hz
+  omega
+
+/-- **No bound on waiting.** In one room used by one robot at a time, no bound `w` on the wait serves two robots for
+dialogues of every length. With `w = 0`: they can't both start at once. -/
+theorem no_bounded_wait (may : Nat → R → Prop) (one : ∀ t x y, may t x → may t y → x = y) (a b : R) (ne : a ≠ b)
+    (w : Nat) : ¬ ∀ x t len, ∃ s, t ≤ s ∧ s ≤ t + w ∧ ∀ i, i < len → may (s + i) x := by
+  intro h
+  obtain ⟨s, _, _, hb⟩ := h b 0 (w + 1)
+  obtain ⟨u, h1, h2, ha⟩ := h a s 1
+  have q := hb (u - s) (by omega)
+  rw [show s + (u - s) = u by omega] at q
+  exact ne (one u a b (ha 0 (by omega)) q)
+
+/-- With dialogues of at most `len` rounds and `n` robots, equal turns of `len` rounds leave no one waiting more than
+two cycles. -/
+theorem bounded_wait (n len x t : Nat) (hx : x < n) (hl : 0 < len) :
+    ∃ s, t ≤ s ∧ s ≤ t + 2 * (len * n) ∧ ∀ i, i < len → (s + i) / len % n = x := by
+  have hc : 0 < len * n := Nat.mul_pos hl (by omega)
+  refine ⟨len * (n * (t / (len * n) + 1) + x), ?_, ?_, ?_⟩
+  · have h1 := Nat.div_add_mod t (len * n)
+    have h2 := Nat.mod_lt t hc
+    rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_add (len * n)]
+    omega
+  · have h1 := Nat.div_add_mod t (len * n)
+    have h3 : len * x ≤ len * n := Nat.mul_le_mul_left _ (by omega)
+    rw [Nat.mul_add, ← Nat.mul_assoc, Nat.mul_add (len * n)]
+    omega
+  · intro i hi
+    rw [Nat.mul_add_div hl, Nat.div_eq_of_lt hi, Nat.add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hx]
+
+/-- If arguing in a room leaves place for others, a room open to all serves everyone at once. -/
+theorem shared_secure (k0 : K) (L : Rule K R) (shared : ∀ h y, L h k0 y) :
+    ∀ ω x t len, ∀ i, i < len → L (upto ω (t + i)) k0 x :=
+  fun _ _ _ _ _ _ => shared _ _
+
+end AE.Room

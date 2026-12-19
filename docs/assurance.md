@@ -11,8 +11,8 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 (one is), and all 93 reports identical to their golden files. The report step was run twice. The script used
 `rust/target/release/ae` even where `CARGO_TARGET_DIR` sent the build elsewhere, so its first pass checked an older
 binary, and two reports differed. With the script fixed to use the binary it builds, that step alone was
-repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 436 in all (how
-proposals are counted, whole acts, the law `closed`, two criticisms); they pass the Lean check, and no Rust code changed.
+repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 446 in all (how
+proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
@@ -35,10 +35,11 @@ result needs of it.
 | the six rival standards fail their own test (#2) | `rivals_every_length`, `*_fails_every` (in `AE.Exec`) | 2 robots 1–4 rounds, 3 robots 1–3 | `AE.Exec` transcribes the standards of `rust/src/justify.rs` by hand; the transcription isn't extracted or proved equal to the Rust | none; the claim is about the six rivals named, not every standard |
 | for goods, every standard that passes the test and starts afresh gives answerability's verdict (#32), for any number of goods | `characterise`, `answerability_unique`; `characteriseS`, `answerabilityS_unique` | not needed | none | the test as formalised (`SelfApplication`, with R2), fresh start (R12), F4. Any number of goods, including standards that read every good's history (open question 013, resolved by `characteriseS`) |
 | a dialogue stays in force until its robot lets go (#33) | `openness`, `r4_unique` | `ae justify openness`: 256 lapse rules with pauses | `ae justify openness` encodes the lapse rules independently | openness (R13), R5, R12 |
-| goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5; taking up and letting go are modelled (D2) |
+| goods arguing needs belong to whoever holds them (#3) | `no_reliance_fails`, `counts_iff`, `verdict`, `countsS_iff` (any number of goods) | `ae justify reliance` | `exec_counts_iff`: the Rust counting algorithm, transcribed, equals the closed form at every length | F3, R4, R5, R18 (for title in every room); taking up and letting go are modelled (D2) |
 | goods arguing doesn't need (#4) | `duress_forces_reliance` (with R10); `r_relabel_goods` (R11 reduced to a definition); `argued_from`, `not_argued_from`, `use_protects_iff`, `need_protects_iff`, `publicity_by_use`, `count_agree_iff`, `coarse_self_violation`, `common_protected` (with R16, R17, F9) | `ae justify reliance` | as above | R16 with F9, R10 or R11, or for fiduciary robots F8 |
 | discrimination, sovereign and caste rules fail (#23) | `r_rename`, `impartial`, `discrimination_refuted`, `sovereign_refuted` | caste and privilege witnesses in `ae justify` | none | none |
 | conflict-freedom and universality give self-ownership with three robots or more; for goods they need freedom to take up, to go on holding, and independence of others' acts, after wrongs too (#61) | `body_unique`, `lawful_unique`, `law_unique`, `thiefKeeps_passes` | none | none | none of R1–R4: the conditions are in the statements |
+| title in every room can leave a robot nowhere to argue; one room open to all, by turns, serves everyone and leaves first possession in the rest (#62) | `tenure_bars`, `forum_secure`, `forum_elsewhere`, `no_bounded_wait`, `bounded_wait` | none | none | that everyone must have the chance is the rival of R18 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

@@ -146,7 +146,10 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
 3. **Possession.** Given `reliance`, the good is its first peaceful holder's until it lets it go, and only
    that verdict survives (`counts_iff`, `verdict`). `reliance` is forced for the goods arguing needs: a
    critic who rejects it for room or sustenance can be deprived of them mid-argument, and its standard
-   fails the test (`no_reliance_fails`).
+   fails the test (`no_reliance_fails`). For room this has a limit. If title lasts in every room, a robot that comes when all are
+   taken may argue in none (`tenure_bars`). The result stands in every room only if universality covers just the proposals robots can
+   make from what they hold (R18). If everyone bound must have a secure chance to argue, one room has to stay open to all, by
+   turns or shared, and first possession holds in the others (`forum_secure`, `forum_elsewhere`; ledger #62).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides
@@ -597,7 +600,8 @@ first possession of what arguing uses, follows from one standard of rational cri
 the seven tried that survives its own test (and, for a good, the verdict of every standard that does and
 starts afresh), and the facts of arguing, given that the test
 leaves the proposer its means alone (R2, §3.6). Its persistence
-over time follows from openness. Its extension to all goods rests on a premise
+over time follows from openness. If a justified rule must leave everyone somewhere to argue for it, holders or not, title stops short of
+one room, which stays open to all. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
 theorists disagree among themselves, on force after the act, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take

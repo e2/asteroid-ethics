@@ -166,6 +166,11 @@ itself permits every one. Neither suffices alone, and the witnesses are two of t
 privileged robot may argue for is argumentative and fails the test (`argumentative_not_enough`), and a rule
 no one may argue for is universal and fails it (`universal_not_enough`).
 
+Universality here covers the proposals that robots can make from what they hold (R18). A robot that comes when every room is taken
+makes none, and lasting title in every room then bars it from arguing anywhere (`tenure_bars`). If universality covers everyone bound,
+some room must stay open to all. One is enough: used by turns, it gives every robot, later arrivals included, a secure chance
+to argue, and first possession holds in all the others (`forum_secure`, `forum_elsewhere`).
+
 "Publicity" also names weaker premises, and the refutations need only the weakest: that a justified rule
 permits each proposer's means, which is the bridge itself (`means_refutes`). Permitting every proposal gives
 it, given use, and is not given back by it (`means_not_advocacy`). A critic who asks "why argue?" demands a
@@ -269,7 +274,7 @@ bounds rather than proved at every length. Why anyone should argue at all is out
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-ownership and first
 possession of what arguing uses follow from the self-application test and fresh start, among all standards
-and for any number of goods. Persistence follows from openness. Possession of the goods arguing doesn't
+and for any number of goods, short of one room if everyone, holder or not, must have somewhere to argue. Persistence follows from openness. Possession of the goods arguing doesn't
 need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
 after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
 exemption lasts, and names that reading as the one choice the test leaves. The step from all of this to

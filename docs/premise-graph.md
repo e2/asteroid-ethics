@@ -15,7 +15,7 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
 | blue | `used by` | the result's derivation uses these |
 | orange, dashed | `gives in part` | proves the target only for the cases the note states; elsewhere the target stays a root |
 | green, dashed | `supports` | an argument for the target, not a proof |
-| red, dotted | `rival` | another reading of the same thing, which passes the test as well |
+| red, dotted | `rival` | another reading of the same thing, which the test doesn't rule out |
 | grey, dotted | `leaves open` | a choice the source doesn't settle |
 
 ## What it shows
@@ -42,8 +42,8 @@ on its own line.
 | Result | Roots |
 |---|---|
 | Self-ownership (#1) | argumentative justification, universality, closure, use, R1 for bodies, R2, R3, F1, F2 |
-| Goods arguing needs (#3) | *core*, F3 |
-| Far goods (#4) | *core*, R17, F3, F9; **or** *core*, R11, F3; **or** *core*, R10, F3 |
+| Goods arguing needs (#3) | *core*, R18, F3 |
+| Far goods (#4) | *core*, R17, R18, F3, F9; **or** *core*, R11, R18, F3; **or** *core*, R10, R18, F3 |
 | Proportionate defence (#5) | *core*, R6, R7 |
 | No intellectual property (#7) | *core*, F5 |
 | Transfer by delivery (#8) | *core*, F2 |
@@ -51,6 +51,7 @@ on its own line.
 | Custody of drones (#11) | argumentative justification, universality, closure, use, R2, R3, R8, R9, R12, F7 |
 | Burdens (#40) | *core*, R7, R14 |
 | Risk on the aggressor (#53) | argumentative justification, universality, closure, use, R2, R3, R7‴, R15, the parties' choice |
+| One room open to all (#62) | a chance for everyone, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -88,7 +89,9 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R15 | normative | The aggressor's risk |
 | R16 | reading | Use, not need |
 | R17 | normative | Proposals are acts, not contents |
+| R18 | normative | Proposals come from what one holds |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
+| a chance for everyone | normative | Every robot must have a secure chance to argue |
 | F1 | fact | One argues with one's own body |
 | F2 | fact | Role symmetry |
 | F3 | fact | Arguing needs some goods |
@@ -113,6 +116,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #11 | result | Custody of drones |
 | #40 | result | Burdens |
 | #53 | result | Risk on the aggressor |
+| #62 | result | One room open to all |
 
 ## The dependencies
 
@@ -135,7 +139,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | R11 | gives in part | R16 + F9 | for goods that can serve in arguing: `argued_from`, `not_argued_from` |
 | R10 | gives in part | F8 | for a robot that holds its goods for a principal |
 | #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
-| #3 | used by | title + F3 | `counts_iff`, `verdict` |
+| #3 | used by | title + F3 + R18 | `counts_iff`, `verdict`; R18 only for title in *every* room (`tenure_bars`) |
 | #4 | used by | #3 + R16 + F9 | `argued_from` |
 | #4 | used by | #3 + R11 | `r_relabel_goods` |
 | #4 | used by | #3 + R10 | `duress_forces_reliance` |
@@ -146,6 +150,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #11 | used by | R1 + R8 + R9 + F7 | `commissioning`, `prevention_selects_custody` |
 | #40 | used by | title + R7 + R14 | `consent_test`; under contact instead of R14, consent is a convention |
 | #53 | used by | the test + R15 + R7‴ + the parties' choice | `owed_dilemma`, `risk_run`; R15 chooses among readings that pass the test; the parties' choice is premised (#51) |
+| #62 | used by | a chance for everyone + F3 | `tenure_bars`, `forum_secure` |
+| R18 | rival | a chance for everyone | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
 | R7 | rival | R7‴ | `settled_not_unique` |
@@ -159,7 +165,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows only the extra support it lends R2. Conflict-freedom (#61) is a separate route that uses none of R1–R17.
+holder at a time; its arrow shows only the extra support it lends R2. Conflict-freedom (#61) is a separate route that uses none of R1–R18.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

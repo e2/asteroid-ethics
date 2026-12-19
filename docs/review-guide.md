@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 7,000 lines, 436 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 7,000 lines, 446 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -68,7 +68,7 @@ prose, the results built on it say something else too:
 
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 8,000 words.
-2. [premises.md](premises.md): every premise, named. R1–R17 are readings of what arguing presupposes; C1–C13
+2. [premises.md](premises.md): every premise, named. R1–R18 are readings of what arguing presupposes; C1–C13
    conventions; F1–F9 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
@@ -109,7 +109,8 @@ an outside view:
 1. **The bridge** (justification.md §9). The refutations need only that a justified rule permits each
    proposer's means (`means_refutes`). Is that premise argumentation ethics' own, or is the step to it from
    "a justified rule permits its own advocacy" (`bridge_of_publicity`) one Hoppe doesn't take?
-2. **Publicity's variants** (justification.md §9). Publicity, the challenge premise (`bridge_on_challenged`),
+2. **Publicity's variants** (justification.md §9). Does universality cover every robot, or only proposals made from what one holds (R18)?
+   Read over robots it costs lasting title in one room (#62). Publicity, the challenge premise (`bridge_on_challenged`),
    the bridge itself and a protected set's version (`bridge_Q`) are different premises. Which does the
    literature use, and does the paper ever cite a stronger one than its results need?
 3. **Acquisition** (premises.md D2, P1, R10, R11, R16, R17). Title to an unclaimed good begins with control: the
