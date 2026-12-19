@@ -160,6 +160,10 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    first possession is the only rule (`settled_unique`, #66). Here security covers every permitted use, argued from or not (R22). For bodies that much
    follows from the need to object to what is done to one (`silent_body_protected`). For goods it doesn't: once a room is open to all, no one
    needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need.
+   What extends security to them is that arguing finds out what a rule permits and doesn't change it (R23): whatever is secure while its user argues is
+   secure while the user is silent or asleep (`blind_secures`, #70). Denying R23 is consistent (`arguing_only_passes`), and is one way to make
+   Murphy and Callahan's objection precise. In one model with bodies, rooms, arguing and the open room, nine such conditions are consistent, fix self-ownership and
+   first possession outside the open room, and none follows from the others (`fixed`, `independent`, #71).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides

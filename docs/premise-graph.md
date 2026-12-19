@@ -27,7 +27,8 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
 - **Self-ownership needs three normative premises**, the two halves of publicity and security (R19), and neither fresh start, openness nor
   R17. The rest of what it rests on is facts, definitions and logic.
 - **Far goods have three alternative supports:** R17 with F9, R11, or R10. No one of them is indispensable.
-- **Title has a second route** (#66), which takes neither the test nor openness: security, for every permitted use (R22), R21 (settled until changed), letting go, and that an unused good
+- **Title has a second route** (#66), which takes neither the test nor openness: security, extended from proposals to every permitted use by R23
+  (arguing finds, it doesn't make), R21 (settled until changed), letting go, and that an unused good
   is open to all.
 - **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
   lasts, among which the test doesn't choose.
@@ -57,10 +58,12 @@ on its own line.
 | Permission, claim and title (#63) | *core*,  |
 | Scarcity: what can be met (#64) | R18, R20, F3 |
 | A reserve of what is used up (#65) | R18, R20, F3 |
-| Title without tenure in the premises (#66) | R5, R19, R21, open start, R22, F4 |
+| Title without tenure in the premises (#66) | R5, R19, R21, open start, R23, F4, F9 |
 | Objecting, and being heard again (#67) | R5, R21 |
 | The silent holder (#68) | R18, R19, F1 |
 | The duty to object (#69) | R5, R13, R21 |
+| Why a use is secure when no one argues (#70) | R19, R23, F1, F9 |
+| One model for the parts (#71) | argumentative justification, universality, R5, R18, R19, R21, open start, R23, F1, F4 |
 <!-- roots:end -->
 
 ## The premises
@@ -103,7 +106,8 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R20 | normative | Feasibility: no blame where no rule succeeds |
 | R21 | normative | Settled until changed: a forbidden act settles nothing |
 | open start | normative | What nobody has used is open to all |
-| R22 | normative | Every permitted use is secure, argued from or not |
+| R22 | reading | Every permitted use is secure, argued from or not |
+| R23 | normative | Arguing finds what is permitted, it doesn't make it |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -138,6 +142,8 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #67 | result | Objecting, and being heard again |
 | #68 | result | The silent holder |
 | #69 | result | The duty to object |
+| #70 | result | Why a use is secure when no one argues |
+| #71 | result | One model for the parts |
 
 ## The dependencies
 
@@ -179,8 +185,9 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #67 | used by | R5 + R21 | `accepted_moves`, `hearings_bounded` |
 | #68 | used by | R19 + F1 + R18 | `objection_protects_iff`, `forum_frees` |
 | #69 | used by | R21 + R5 + R13 | `clean_iff` |
-| R22 | gives in part | R19 + F1 | for bodies: `silent_body_protected` |
-| R22 | gives in part | R16 + F9 | for goods one could argue from |
+| R22 | gives | R19 + R23 + F9 | `blind_secures` (#70) |
+| #70 | used by | R19 + R23 + F1 + F9 | `blind_secures`, `sleeper_body`, `arguing_only_passes` |
+| #71 | used by | publicity + R18 + R19 + R21 + R23 + R5 + open start + F1 + F4 | `together`, `fixed`, `independent` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
@@ -195,7 +202,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R22.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R23.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

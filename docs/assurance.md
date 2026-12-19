@@ -7,8 +7,9 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 590ba1c (2026-12-19, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes (6.4 GB at most): the Lean theorems, 480 in all, checked with standard axioms only, every
-test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files.
+1.93.1), in one uninterrupted run of 30 minutes (6.4 GB at most): all 480 Lean theorems of that commit checked with standard axioms only, every
+test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. Since then more have been added, 496 in all
+(uses outside argument, one model for the parts), and one definition corrected (#68); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
@@ -43,6 +44,8 @@ result needs of it.
 | read as letting go, only the entitled robot's silence passes title; each ground heard once bounds the hearings (#67) | `accepted_moves`, `only_entitled_accepts`, `hearings_bounded` | none | none | the readings named |
 | a silent robot's body is protected by the need to object, and its goods aren't once a room is open to all (#68) | `objection_protects_iff`, `silent_body_protected`, `forum_frees` | none | none | R19, F1, R18 |
 | silence can pass title without force gaining only where the holder knows and is free (#69) | `clean_iff`, `silence_settles` | none | none | R21, R5 |
+| if what is permitted doesn't depend on who is arguing, security of proposals covers every use, a sleeper's body included; without that it doesn't, and universality doesn't help (#70) | `blind_secures`, `sleeper_body`, `arguing_only_passes` | none | none | R19, R23, F1, F9 |
+| the parts in one model: consistent, they fix self-ownership and first possession outside the open room, none of the nine conditions follows from the rest, and everyone gets to argue (#71) | `together`, `fixed`, `independent`, `everyone_argues` | none | none | publicity, R18, R19, R21, R23, R5; gifts, force, notice and reserves left out |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

@@ -13,7 +13,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65) |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
-| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | mostly met for bodies; stands for goods, which need R22 (#68) |
+| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | narrowed to one premise, that arguing doesn't change what is permitted (R23, #70) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
@@ -104,7 +104,7 @@ holder lasting title. That is an exception made by a premise, not something the 
   from title, serves everyone and lets title last on the rest (`reserve_iff`, #65). Where no reserve was set aside and others own a surplus, R18 asks
   for some of it. With too little for all, no rule can be blamed (R20, #64).
 - *What it does to the rest.* With one room open to all, a holder no longer needs its own in order to argue. Title to the others can't be defended by need
-  any more, only by use (R16) or by securing every use (R22, #68).
+  any more, only by use (R16) or by securing every use (R22, which rests on R23; #70).
 - *Getting there.* A forum helps only those who can reach it, so a right of way may be needed as well. The model has no distances.
 
 ### 3. From using to having a right
@@ -181,15 +181,19 @@ actual event, and it is judged by what was settled before the event. A merely po
 
 **The silent holder.** Is being able to object enough to protect a robot that isn't arguing? The answer is exact (#68): it is, against just those acts that
 would stop the objection to them (`objection_protects_iff`).
-- *Its body is protected*, since every way of objecting uses it (`silent_body_protected`). This needs no imagined dialogue: the only
-  one that counts is the objection that the act itself prevents.
-- *Its goods aren't*, unless someone can't object without them. With a room open to all, nobody needs another (`forum_frees`).
+- *Its body is protected* while it could object, since every way of objecting uses it (`silent_body_protected`). A robot that couldn't object anyway, asleep or
+  already silenced, gets nothing from this (`mute_unprotected`).
+- *Its goods aren't*, unless someone can object only with them. With a room open to all, nobody needs another (`forum_frees`).
 
-**What remains.** For goods, security has to cover every permitted use, argued from or not. That is now a premise (R22). Its best support is
-that otherwise everyone would have to argue without end to keep anything, which is a reason about living with a rule and not about arguing. The other
-support is the old one, that every dialogue a holder could begin counts (R16 with F9), and this criticism applies to it in full. So the criticism is mostly met
-for bodies and stands for goods. Even for bodies there is a gap: an act that is over before its victim could object, such as the use of a sleeping robot's
-body, stops no objection.
+**A better ground.** What is needed is that security, which speaks of proposals, also covers uses nobody is arguing from. Two grounds that look promising
+fail. A rule that protects only what a robot is arguing from treats everyone alike and secures every proposal, so universality doesn't exclude it
+(`arguing_only_passes`). And it doesn't defeat itself: if everyone argues, everyone keeps what it uses (`all_argue`). What works is a premise about
+what arguing is: **it finds out what the rule permits and doesn't change it** (R23). Then whatever is yours while you argue is yours while you are silent or
+asleep (`blind_secures`, `sleeper_body`, #70), for bodies and goods alike. No dialogue that might have been held has to count: the verdict is the same, that is all.
+
+**What remains.** R23 is a premise, and denying it is consistent. Someone who says that arguing is an activity, protected like a court's session while it lasts and no
+longer, gives up nothing about proposals. Murphy and Callahan's objection can be read that way (the reading is ours), and then the dispute is now over one sentence and not over what
+might have been said. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost anything held could be argued from.
 
 ## The theory's reach
 
@@ -315,5 +319,5 @@ If all of this is granted, what remains is still worth having, but it is narrowe
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
-**Where to start.** The most pressing points are now the premises the answers have added: whether a permitted use of goods is secured when no one is arguing (R22; 3 and 5), and
+**Where to start.** The most pressing points are now the premises the answers have added: whether arguing only finds what is permitted or also makes it so (R23; 3 and 5), and
 whether a forbidden act can ever settle a matter (1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.
