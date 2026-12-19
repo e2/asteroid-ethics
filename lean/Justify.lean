@@ -6971,3 +6971,49 @@ theorem quiet_hours (t : Nat) : ByContent (fun _ => ()) (fun x u => u = x) (· �
   ⟨fun _ => ⟨t + 1, rfl, fun u hu => by omega⟩, fun h => h t t rfl rfl⟩
 
 end AE.Count
+
+/-! ## Two criticisms, checked (docs/criticisms.md)
+
+* `test_is_tenure`: the self-application test on standards says the same as the characterisation's conclusion,
+  that the one covered is `r`'s robot, restricted to the first holder's tenure. So `characterise` extends that
+  verdict from first holders to later ones, by fresh start; it doesn't find it in something weaker.
+* `barred_when_all_owned`, `own_room_needs_enough`: under exclusive titles, a robot with title to no room may
+  argue nowhere except by a holder's leave, and each robot has a room of its own only if there are as many
+  rooms as robots. So if universality speaks of robots, not only of robots that hold something, exclusive title
+  to all the room fails it. -/
+
+namespace AE.Critic
+
+variable {R K : Type}
+
+theorem test_is_tenure [DecidableEq R] (sel : AE.Hist R → Nat → Prop) :
+    AE.SelfApplication sel ↔
+      ∀ (q : AE.Hist R) (x : R), AE.holder (q.drop (q.length - 1)) = some x → ∀ k, k < q.length →
+        ¬ AE.lets x (q.drop k) (q.length - 1 - k) →
+        ∀ y, (AE.coversAt q (sel q) k y ↔ AE.r (q.drop k) = some y) := by
+  constructor
+  · intro h q x hx k hk nl y
+    rw [h q x hx k hk nl y, AE.r_first q x hx k hk nl]
+    exact ⟨fun e => by rw [e], fun e => (Option.some.inj e).symm⟩
+  · intro h q x hx k hk nl y
+    rw [h q x hx k hk nl y, AE.r_first q x hx k hk nl]
+    exact ⟨fun e => (Option.some.inj e).symm, fun e => by rw [e]⟩
+
+/-- One robot has title to every room: no other may argue in any. -/
+theorem barred_when_all_owned [DecidableEq R] (hist : K → AE.Hist R) (a x : R) (ne : x ≠ a)
+    (all : ∀ k, AE.r (hist k) = some a) : ¬ ∃ k, AE.r (hist k) = some x ∨ AE.r (hist k) = none := by
+  rintro ⟨k, h | h⟩ <;> rw [all k] at h
+  · exact ne (Option.some.inj h).symm
+  · cases h
+
+/-- If every robot has a room that is its own, the rooms are at least as many as the robots. -/
+theorem own_room_needs_enough (title : K → Option R) (each : ∀ x, ∃ k, title k = some x) :
+    ∃ f : R → K, Function.Injective f := by
+  refine ⟨fun x => (each x).choose, fun x y e => ?_⟩
+  have hx := (each x).choose_spec
+  have hy := (each y).choose_spec
+  have e' : (each x).choose = (each y).choose := e
+  rw [e'] at hx
+  exact Option.some.inj (hx.symm.trans hy)
+
+end AE.Critic

@@ -1,0 +1,228 @@
+# The strongest criticisms of the model
+
+This page makes the case against the project, as strongly as its author and tools can. It lists only criticisms that hold up
+against the definitions as they stand, ranked by how much would fall with them. Objections the model answers are in
+[literature.md](literature.md), and unfinished work is in [open.md](open.md).
+
+Each entry gives the criticism, why it is valid, the best reply, and what would settle it. "Valid" means that the point is
+correct and unanswered. It doesn't mean that argumentation ethics is false.
+
+| # | Criticism | What it threatens | Standing |
+|---|---|---|---|
+| 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds; checked in Lean |
+| 2 | Whoever holds nothing has nowhere to argue | universality, or exclusive title to all the room | holds; checked in Lean |
+| 3 | From using to having a right | everything, self-ownership included | holds: R2 is a premise |
+| 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
+| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | holds: a definition for bodies |
+| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
+| 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
+| 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
+| 9 | Who is left out | moral adequacy | holds; partly accepted |
+| 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
+| 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
+
+## The foundations
+
+### 1. The test already contains first possession
+
+**The criticism.** The headline result for goods says that first possession is the only verdict to pass the self-application test and
+start afresh (#32). But the test, as formalised, reads: *whoever held the good in the first round has it, alone, at every later point
+until it lets go.* That is first possession, for first holders. Fresh start then repeats it for later ones.
+
+**Why it is valid.** It is provable. `SelfApplication` is equivalent to the theorem's own conclusion restricted to the first
+holder's tenure (`test_is_tenure`). Three contested ideas are inside the definition: priority (the proposer is the *first* holder),
+exclusivity ("alone") and persistence ("until it lets go").
+
+The derivation from publicity doesn't remove this. `selfApplication_of_publicity` needs a premise that proposing uses the proposer's good
+*at every later point until release*. As a fact about arguing that is false: an argument uses a good while it lasts. Persistence enters
+here under the name of use, and what does the work is openness (R13) and the reading of letting go (R5). Drop it, and "whoever holds
+it now has it" meets the other conditions (`openness_needed`).
+
+**The best reply.** Every valid proof has its conclusion in its premises. The theorem still shows that nothing weaker is being
+hidden, that the rule extends in only one way to later holders, and which premises a critic must reject. That is an *analysis*
+of first possession, not a derivation from something more neutral.
+
+**What would settle it.** A test that mentions only present use, with priority and persistence proved from premises that don't name them.
+Until then, say "characterised by", not "derived from", and treat the standards form of the use premise as normative, not as a fact.
+
+### 2. Whoever holds nothing has nowhere to argue
+
+**The criticism.** Universality says that a justified rule bars no one it binds from arguing for it. Arguing needs room (F3).
+Suppose others have title to all the room. Then a latecomer may argue nowhere, except by an owner's leave. So first possession itself
+seems to fail universality.
+
+**Why it is valid.** With every room owned by one robot, no other has a room it may argue in (`barred_when_all_owned`). More
+generally, each robot can have a room of its own only if there are as many rooms as robots (`own_room_needs_enough`). The model
+doesn't notice, because a *proposal* is defined as something a first holder makes. A robot that holds nothing makes none, so
+universality never speaks for it.
+
+"The owner may let it in" is a weak answer here. A slave may also argue by its master's leave, and the model counts that as a refutation of slavery.
+
+**The best reply.** A robot has title to its body wherever it is, and a latecomer's claim to room would take the room that another is
+arguing from; the two can't both be guaranteed (#26). But this shows only that no *exclusive* rule serves everyone in a full world. It
+doesn't show that the holder should win. Rules of shared use, or of access without title, remain, and where use isn't exclusive,
+joint use passes (#59).
+
+**What would settle it.** Either state universality as covering only those who hold something, and defend that restriction, or accept a
+proviso for room. This is the criticism most likely to change a result.
+
+### 3. From using to having a right
+
+**The criticism.** That someone uses a thing to argue shows at most that a justified rule *permits* the use. It doesn't show that everyone
+else has a *duty* to keep off. In Hohfeld's terms, a liberty has been turned into a claim-right.
+
+**Why it is valid.** Publicity says "permits". The step to the concrete test reads "permits" as "guarantees, and to no one else". That
+reading is R2, and it is a premise. Without it, a standard on which every dialogue counts passes (`covered_admits_every`). The support
+offered for it, that only one robot holds a thing at a time (F4), shows that no one else *does* hold it, not that no one else *may*.
+
+**The best reply.** A permission that anyone may defeat at will guarantees no argument, and a rule meant to settle conflicts has to say who
+yields. That is a good reason to want exclusivity. It comes from what rules are for, though, and not from what arguing presupposes.
+
+**What would settle it.** An argument for R2 that uses neither F4 alone nor the purpose of avoiding conflict. If it needs that purpose, the
+argument is nearer to the route through conflict-freedom (#61), and should say so.
+
+### 4. It isn't the speaker's contradiction
+
+**The criticism.** Argumentation ethics gets its force from the charge that *you* contradict *yourself* in denying its norms. In the model,
+someone who argues for slavery contradicts nothing. The rule is refuted because it fails its victim.
+
+**Why it is valid.** The project says it outright: the contradiction is "between a norm and someone's counted dialogue, not between a
+speaker's words and its act" ([§10](justification/10-rival-accounts.md)). If only the actual speaker counts, the results against privilege
+are lost when the privileged speak (`privileged_split`).
+
+It also exposes a tension. The case for counting proposals as acts (R17) appeals to the contradiction between a claim and the act of making
+it. An account that has given up the speaker's contradiction can't freely borrow its authority.
+
+**The best reply.** The rule's victim could propose it too, and that proposal would break it, so *some* act of proposing contradicts its
+content. But then what condemns the rule is the demand that everyone be able to propose it. That is universality, a moral premise of
+equal standing, and not the inescapability of argument.
+
+**What would settle it.** Present the theory as what follows from equal standing in argument, and drop any suggestion that its
+opponents refute themselves.
+
+### 5. "Could have argued" carries the weight
+
+**The criticism.** What someone needs while arguing protects them only while they argue. The model reaches further by counting
+dialogues that never took place.
+
+**Why it is valid.** For bodies, the counterfactual dialogue is part of the definitions (R1 for bodies). The rival it answers, on which
+only actual dialogues count, is refuted by a test that already guarantees the proposer beyond the debate, so a critic such as Murphy or
+Callahan is refuted only after granting the point.
+
+For far goods the modality is doubled: a thing is protected because its holder *could* begin a dialogue in which it *could* serve (R17
+with F9). Almost anything could serve in some possible argument, so the premise excludes very little and explains little.
+
+**The best reply.** Without the counterfactual, gagging someone would remove their rights, which is absurd. True, but that supports counting
+dialogues that *force prevented*. It doesn't support counting every dialogue that anyone might have begun from any object.
+
+**What would settle it.** A principled limit on which possible dialogues count, tested for what it still protects.
+
+## The theory's reach
+
+### 6. The test forbids defence until it is amended
+
+**The criticism.** Taken alone, the test protects the aggressor's body as well, so even defence is refuted. Defence returns through two
+further readings, enforceability (R6) and the exemption (R7).
+
+**Why it is valid.** The docs state it: without an exemption, the test and enforceability can't both hold. And the exemption is worded "up to the
+act's degree, while it acts", so proportion is in the premise before it is in the result (#5). Four readings of its duration survive, and
+they disagree on compensation, punishment and restraint.
+
+**The best reply.** Given R6, some exemption is forced, and only one up to the act's degree makes the answer unique (`window`). But
+uniqueness is what one hopes for, not evidence that the reading is true.
+
+**What would settle it.** An independent ground for the exemption. Until then, the non-aggression principle *with* a right of defence
+isn't a result of the test alone.
+
+### 7. "The only standard" means the only one of this form
+
+**The criticism.** Uniqueness is proved among functions from a *history of holding* to the dialogues that count. Need, consent, intention,
+desert, labour, harm and agreement aren't rejected. They can't be stated.
+
+**Why it is valid.** It follows from the types (D2, D3). Egalitarian, sufficientarian and contractualist theories mostly speak about what
+the history leaves out, so the theorem has no bearing on them. The richer outcome language helps little: the test is silent on most of
+what it adds (`duties_invisible`).
+
+**The best reply.** The limit is stated, and some rivals (need as title, forced sale, levies) are encoded one by one. That is a list of
+refuted rules, though, not a uniqueness theorem over the theories people hold.
+
+**What would settle it.** Repeat the characterisation with histories that also record need and consent. The result may well no longer be unique.
+
+### 8. The law runs out where disputes begin
+
+**The criticism.** Real conflicts turn on credit, promises, fraud, negligence, abandonment, punishment and compensation. On these the model
+reports conventions (C1–C13) or rival readings (R7 and its variants).
+
+**Why it is valid.** Each convention passes "in its own job", and their combinations aren't checked jointly. Force on common ground is a sound
+fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:
+- *What was taken up?* Holding is primitive, so nothing says how much land, air or spectrum one act of use acquires.
+- *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
+  rule may condemn most existing titles without saying whose they are.
+
+**The best reply.** A minimal law that leaves the rest to agreement may be a virtue, and it is an honest report. But then the model
+supports a *framework*, and doesn't show that the detailed libertarian code is justified.
+
+**What would settle it.** A joint check of the conventions, and an account of boundaries and of titles whose history is lost.
+
+### 9. Who is left out
+
+**The criticism.** Agents that never argue get no protection at all (#11), and one in need has no claim, not even to the last unit that
+would keep it alive to argue (#26). Many will take such verdicts as evidence against the premises.
+
+**Why it is valid.** Standing depends on a capacity to argue, so animals and people with profound and lasting cognitive disabilities have none.
+Infants are covered only by way of two extra readings (R8, R9), and get custody, not rights of their own. The quiet-hours case is a
+milder instance: a rule that only limits when one may argue is refuted unless it rests on someone's title (`quiet_hours`).
+
+**The best reply.** The test is silent about those who never argue; it doesn't license harming them, and other grounds may protect
+them. A repugnant result also isn't a contradiction. But the project uses intuitions when they help, as with the gagged
+victim in 5, so it can't dismiss them here.
+
+**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides.
+
+## The method
+
+### 10. The proofs verify the easy part
+
+**The criticism.** Lean guarantees that the conclusions follow. Hardly anyone disputes that. They dispute the premises and whether the
+definitions mean what the prose says, and Lean is silent on both.
+
+**Why it is valid.** The normative step is short: the bridge from publicity is a few lines of logic about an undefined predicate,
+`Justified`. A count of theorems says nothing about its truth, and may lend it credit it hasn't earned. Independence results have the same limit:
+a countermodel shows that a premise isn't idle, not that it is right. Criticism 1 is easy to miss for the same
+reason: the theorem is correct.
+
+Nor do the engine's results bear on justification. They show what follows if most agents obey, force works and records are shared. The
+move from robots to people is an inventory of differences, not a proof ([§11](justification/11-transfer.md)).
+
+**The best reply.** Formalising forces every premise into the open, and it has exposed errors, this page's among them. That is a real
+gain in clarity, not in support.
+
+**What would settle it.** Lead with the handful of premises, and mention the number of theorems last.
+
+### 11. One author chose the premises, the rivals and the labels
+
+**The criticism.** The same project picked the readings, invented the rivals they beat, and decided whether each choice is a fact, a
+reading or a convention. The results it wanted were known in advance.
+
+**Why it is valid.** Labels matter: a "fact" looks safe, a "convention" looks harmless. Criticism 1 shows one label that is wrong, the use premise
+in its standards form. R16 was described as needing no further premise until R17 was named. The repository records no review by an outside
+specialist, and the drafting and much of the internal criticism, this page included, were done with AI models, which can share blind
+spots and can be too agreeable.
+
+**The best reply.** Everything is public and rerunnable, rivals are searched exhaustively within bounds, and corrections are recorded. That
+makes the work checkable. It doesn't make it checked.
+
+**What would settle it.** Reviews by a Lean expert on the definitions and by a philosopher unsympathetic to argumentation ethics, with the
+objections published alongside.
+
+## What survives
+
+If all of this is granted, what remains is still worth having, but it is narrower than "libertarian law derived from argument":
+- a precise *conditional*: given equal standing to argue, exclusivity, openness and fresh start, first possession is the only
+  verdict on a history of holding;
+- a map of which premise each libertarian claim costs, including claims libertarians take as obvious;
+- refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
+  (`forbid_all_refuted_every_way`).
+
+**Where to start.** Criticism 2 first, since it may change a result. Then 1 and 4, which mostly call for more careful claims. Criticism 3 is
+the deepest, and may have no answer within this approach.

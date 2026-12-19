@@ -126,7 +126,7 @@ and the model names it.
 
 | | |
 |---|---|
-| **Proofs** | 433 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
+| **Proofs** | 436 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
 | **Brute force** | Every rule the model can state (one verdict per resource per history) and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
 | **Bookkeeping** | 61 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
@@ -286,6 +286,7 @@ tool is `ae`.
 | [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, the criticisms it answers |
 | [`docs/premise-graph.md`](docs/premise-graph.md) | the premises as a graph: which are roots, and what rests on what |
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
+| [`docs/criticisms.md`](docs/criticisms.md) | the strongest criticisms that still stand, against the model and the approach |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |

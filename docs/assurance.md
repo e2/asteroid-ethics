@@ -11,8 +11,8 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 (one is), and all 93 reports identical to their golden files. The report step was run twice. The script used
 `rust/target/release/ae` even where `CARGO_TARGET_DIR` sent the build elsewhere, so its first pass checked an older
 binary, and two reports differed. With the script fixed to use the binary it builds, that step alone was
-repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 433 in all (how
-proposals are counted, whole acts, the law `closed`); they pass the Lean check, and no Rust code changed.
+repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 436 in all (how
+proposals are counted, whole acts, the law `closed`, two criticisms); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the

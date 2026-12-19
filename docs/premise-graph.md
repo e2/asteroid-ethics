@@ -155,6 +155,9 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | C11 | gives in part | R14 | for a taking that silences its victim |
 | C5, C6, C12, C13 | leaves open | the test | both options pass |
 
+**A caution about `use`.** It is a fact for an abstract proposal. In the test on standards it says more, that proposing uses the good at every
+later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
+
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
 holder at a time; its arrow shows only the extra support it lends R2. Conflict-freedom (#61) is a separate route that uses none of R1–R17.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
