@@ -1,0 +1,165 @@
+# The premises as a graph
+
+What rests on what, and where the argument bottoms out. [premises.md](premises.md) defines each premise; this page shows
+only how they hang together.
+
+![The premises and what depends on what](img/premise-graph.svg)
+
+**How to read it.** A filled box with a thick border is a **root**: nothing in the model gives it in full. A white box is
+derived. A grey box is a result, and a rounded dashed one a group of conventions, open choices that the test leaves to the parties.
+A dot joins premises that are needed *together*; two dots into one box are *alternatives*, either of which is enough.
+
+| Arrow | Type | Meaning |
+|---|---|---|
+| black | `gives` | together these prove the target, by the theorem named |
+| blue | `used by` | the result's derivation uses these |
+| orange, dashed | `gives in part` | proves the target only for the cases the note states; elsewhere the target stays a root |
+| green, dashed | `supports` | an argument for the target, not a proof |
+| red, dotted | `rival` | another reading of the same thing, which passes the test as well |
+| grey, dotted | `leaves open` | a choice the source doesn't settle |
+
+## What it shows
+
+- **Publicity isn't a root.** It is argumentative justification and universality together, so a critic has to say which of the two to
+  reject.
+- **Two of the named readings are derived outright**, R4 and R16. R1 is derived for goods; for bodies its counterfactual part, that a
+  dialogue counts though force prevented it, is a definition, and so a root of self-ownership.
+- **Self-ownership needs only two normative premises**, the two halves of publicity, and neither fresh start, openness nor R17. The rest of
+  what it rests on is facts, definitions, logic and one reading (R2).
+- **Far goods have three alternative supports:** R17 with F9, R11, or R10. No one of them is indispensable.
+- **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
+  lasts, among which the test doesn't choose.
+
+## The roots of each result
+
+Computed from the table of dependencies below, by following `gives` and `used by` back to the roots. Each set is sufficient, given
+the model's frame (D1–D5); it isn't claimed to be minimal (for that, see premises.md, "Minimal premise sets"). *Core* is the set
+on its own line.
+
+<!-- roots:begin (generated) -->
+*Core*, the roots of title to goods: argumentative justification, universality, closure, use, R2, R3, R5, R12, R13.
+
+| Result | Roots |
+|---|---|
+| Self-ownership (#1) | argumentative justification, universality, closure, use, R1 for bodies, R2, R3, F1, F2 |
+| Goods arguing needs (#3) | *core*, F3 |
+| Far goods (#4) | *core*, R17, F3, F9; **or** *core*, R11, F3; **or** *core*, R10, F3 |
+| Proportionate defence (#5) | *core*, R6, R7 |
+| No intellectual property (#7) | *core*, F5 |
+| Transfer by delivery (#8) | *core*, F2 |
+| Property through resets (#10) | *core*, F6 |
+| Custody of drones (#11) | argumentative justification, universality, closure, use, R2, R3, R8, R9, R12, F7 |
+| Burdens (#40) | *core*, R7, R14 |
+| Risk on the aggressor (#53) | argumentative justification, universality, closure, use, R2, R3, R7‴, R15, the parties' choice |
+<!-- roots:end -->
+
+## The premises
+
+Kinds are those of premises.md's independence table. Whether a premise is a root isn't stated here: it is computed.
+
+| Premise | Kind | In short |
+|---|---|---|
+| argumentative justification | normative | What is justified can be argued for |
+| universality | normative | No one bound is barred from arguing for it |
+| the challenge premise | normative | Demanding a justification accepts argument |
+| closure | logic | Permitting an act permits its parts |
+| use | fact | Proposing uses the proposer's means |
+| publicity | normative | A justified rule permits every proposal of it |
+| the bridge | normative | A justified rule passes the test |
+| the test | normative | A standard must guarantee its own proposal |
+| R1 | reading | Answerability (goods) |
+| R1 for bodies | definition | A dialogue counts though force prevented it |
+| R2 | reading | Exclusivity |
+| R3 | definition | Refutation is performative contradiction |
+| R4 | reading | Dialogues don't lapse |
+| R5 | reading | Letting go |
+| R6 | reading | Enforceability |
+| R7 | reading | Exemption: while the aggressor acts |
+| R7′ | reading | Exemption: lasting |
+| R7″ | reading | Exemption: liability |
+| R7‴ | reading | Exemption: until settlement |
+| R8 | reading | Prevention |
+| R9 | reading | Possibility |
+| R10 | reading | Duress |
+| R11 | normative | Uniformity: one rule for every good |
+| R12 | normative | Fresh start |
+| R13 | normative | Openness to criticism |
+| R14 | reading | Instrument |
+| R15 | normative | The aggressor's risk |
+| R16 | reading | Use, not need |
+| R17 | normative | Proposals are acts, not contents |
+| the parties' choice | normative | Every reading leaves prior agreement to the parties |
+| F1 | fact | One argues with one's own body |
+| F2 | fact | Role symmetry |
+| F3 | fact | Arguing needs some goods |
+| F4 | fact | One holder at a time |
+| F5 | fact | Copying takes nothing |
+| F6 | fact | A robot is its body |
+| F7 | fact | A strike prevents future dialogue |
+| F8 | fact | Goods held for a principal |
+| F9 | fact | Any good can serve in arguing |
+| title | verdict | First possession until release (D2, #32, #33) |
+| C1, C2, C3, C7, C8, C9 | convention | When, and whether, a transfer lets go |
+| C4, C10 | convention | What the exemption reaches, and for whom |
+| C11 | convention | An aggression's degree: act or consequences |
+| C5, C6, C12, C13 | convention | Whose act it is, and for whom one holds |
+| #1 | result | Self-ownership |
+| #3 | result | Goods arguing needs |
+| #4 | result | Far goods |
+| #5 | result | Proportionate defence |
+| #7 | result | No intellectual property |
+| #8 | result | Transfer by delivery |
+| #10 | result | Property through resets |
+| #11 | result | Custody of drones |
+| #40 | result | Burdens |
+| #53 | result | Risk on the aggressor |
+
+## The dependencies
+
+Premises joined by `+` are needed together. Two rows of type `gives` or `used by` with the same target are alternatives.
+
+| Target | Type | From | Evidence or note |
+|---|---|---|---|
+| publicity | gives | argumentative justification + universality | `publicity_iff`: equivalent, so each is needed |
+| argumentative justification | gives in part | the challenge premise | for rules someone challenges: `bridge_on_challenged`, `global_challenge_iff` |
+| use | gives in part | F1 | for the body |
+| use | gives in part | F3 | for the goods arguing needs |
+| the bridge | gives | publicity + use + closure | `bridge_of_publicity` |
+| the test | gives | the bridge + R2 + R3 | `selfApplication_of_publicity`; R2 reads "permits" as "guarantees" (`selfApplication_iff_passesT`), and R3 says what failing is |
+| R2 | supports | F4 | by the criterion of presupposition: `criterion_exclusive_for_own_body` |
+| R1 | gives | the test + R12 | `characterise` (#32) |
+| R4 | gives | the test + R12 + R13 + R5 | `r4_unique` (#33) |
+| title | gives | R1 + R4 | `characterise_title` |
+| R16 | gives | publicity + R17 | `publicity_by_use`, `count_agree_iff` |
+| R17 | supports | R3 | the contradiction is with the act of proposing: `coarse_self_violation` |
+| R11 | gives in part | R16 + F9 | for goods that can serve in arguing: `argued_from`, `not_argued_from` |
+| R10 | gives in part | F8 | for a robot that holds its goods for a principal |
+| #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
+| #3 | used by | title + F3 | `counts_iff`, `verdict` |
+| #4 | used by | #3 + R16 + F9 | `argued_from` |
+| #4 | used by | #3 + R11 | `r_relabel_goods` |
+| #4 | used by | #3 + R10 | `duress_forces_reliance` |
+| #5 | used by | R1 + R4 + R6 + R7 | `window`, `now_unique` |
+| #7 | used by | title + F5 | `ip_refuted`, `copies_force_anyone` |
+| #8 | used by | title + F2 | `gift` |
+| #10 | used by | title + F6 | `resets_change_nothing` |
+| #11 | used by | R1 + R8 + R9 + F7 | `commissioning`, `prevention_selects_custody` |
+| #40 | used by | title + R7 + R14 | `consent_test`; under contact instead of R14, consent is a convention |
+| #53 | used by | the test + R15 + R7‴ + the parties' choice | `owed_dilemma`, `risk_run`; R15 chooses among readings that pass the test; the parties' choice is premised (#51) |
+| R7 | rival | R7′ | `lasting_not_unique` |
+| R7 | rival | R7″ | `ae justify compensation` (#35) |
+| R7 | rival | R7‴ | `settled_not_unique` |
+| C1, C2, C3, C7, C8, C9 | leaves open | R5 | both options pass, each in its own check |
+| C4, C10 | leaves open | R7 | both options pass |
+| C11 | leaves open | R7 | open only under contact |
+| C11 | gives in part | R14 | for a taking that silences its victim |
+| C5, C6, C12, C13 | leaves open | the test | both options pass |
+
+**What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
+holder at a time; its arrow shows only the extra support it lends R2. Conflict-freedom (#61) is a separate route that uses none of R1–R17.
+The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
+
+**Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of
+premises.md is here, that each result's premises in the ledger are among what its box rests on, that nothing rests on itself,
+and that the picture and the roots table match. After an edit, run `UPDATE_GRAPH=1 cargo test --release --test premise_graph` in `rust/`
+(it needs Graphviz's `dot`).

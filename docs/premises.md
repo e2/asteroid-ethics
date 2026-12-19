@@ -4,7 +4,7 @@ Every result of the project is a conditional: given these readings of what argui
 and these modelling choices, the norms that survive are these. This ledger names each premise once, and
 for every result lists the premises it uses, the evidence (a Lean theorem at every length, or an exhaustive
 check within stated bounds) and the criticisms it answers. A critic can reject a premise; the ledger says
-what goes with it.
+what goes with it. How the premises depend on each other, and which are roots, is drawn in [premise-graph.md](premise-graph.md).
 
 Sources: justification.md (the justification model), kernel.md (the kernel engine), `lean/Justify.lean`,
 `ae justify …` and `ae variation …` (`rust/`). The criticisms, source by source, with page numbers: literature.md.
