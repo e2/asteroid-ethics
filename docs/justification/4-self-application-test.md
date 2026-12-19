@@ -62,7 +62,7 @@ no premise of uniformity (`argued_from`; `ae justify reliance`, "far, argued fro
 serve, no dialogue says anything (`not_argued_from`). So R11 follows from R16 and F9 for the goods F9 covers,
 and is a premise of its own only for the rest.
 
-**Why use and not need.** Because of "every", if proposals are counted as acts (R17, below). Publicity, the bridge's one normative premise (§9), says that a
+**Why use and not need.** Because of "every", if proposals are counted as acts (R17, below). Publicity, a normative premise of the bridge (§9), says that a
 justified rule permits every proposal of it. A proposal made from one room uses that room, one made from another
 uses the other, and both are proposals. So publicity asks that each held means a robot could argue from be left to
 it, which is the reading by use and nothing more (Lean `publicity_by_use`). The reading by need weakens "every" to

@@ -11,8 +11,8 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 (one is), and all 93 reports identical to their golden files. The report step was run twice. The script used
 `rust/target/release/ae` even where `CARGO_TARGET_DIR` sent the build elsewhere, so its first pass checked an older
 binary, and two reports differed. With the script fixed to use the binary it builds, that step alone was
-repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 446 in all (how
-proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing); they pass the Lean check, and no Rust code changed.
+repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 454 in all (how
+proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing, permission, claim and title); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
@@ -24,7 +24,7 @@ from weighted stories, with standard errors (kernel.md §9.17); they can find a 
 performative contradiction), F1 (a robot argues with its own body) and F2 (role symmetry). R1's
 counterfactual dialogue (one prevented by force counts) is part of the definitions for bodies. Each row
 names only what it adds. Every justification result also assumes the bridge (a justified rule is one that
-passes the test), which premises.md states as the one normative premise and divides into what each
+passes the test), which premises.md states as a normative premise and divides into what each
 result needs of it.
 
 ## The justification model
@@ -40,6 +40,7 @@ result needs of it.
 | discrimination, sovereign and caste rules fail (#23) | `r_rename`, `impartial`, `discrimination_refuted`, `sovereign_refuted` | caste and privilege witnesses in `ae justify` | none | none |
 | conflict-freedom and universality give self-ownership with three robots or more; for goods they need freedom to take up, to go on holding, and independence of others' acts, after wrongs too (#61) | `body_unique`, `lawful_unique`, `law_unique`, `thiefKeeps_passes` | none | none | none of R1–R4: the conditions are in the statements |
 | title in every room can leave a robot nowhere to argue; one room open to all, by turns, serves everyone and leaves first possession in the rest (#62) | `tenure_bars`, `forum_secure`, `forum_elsewhere`, `no_bounded_wait`, `bounded_wait` | none | none | R18 |
+| permission isn't a claim, and a claim during use isn't title: each step has its own premise (#63) | `liberty_without_claim`, `secure_iff_exclusive`, `peaceful_title`, `security_not_title` | none | none | R19, F4; R1 and R4 for title |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

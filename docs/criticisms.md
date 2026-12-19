@@ -11,7 +11,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds; checked in Lean |
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) |
-| 3 | From using to having a right | everything, self-ownership included | holds: R2 is a premise |
+| 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | holds: a definition for bodies |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
@@ -91,15 +91,32 @@ holder lasting title. That is an exception made by a premise, not something the 
 **The criticism.** That someone uses a thing to argue shows at most that a justified rule *permits* the use. It doesn't show that everyone
 else has a *duty* to keep off. In Hohfeld's terms, a liberty has been turned into a claim-right.
 
-**Why it is valid.** Publicity says "permits". The step to the concrete test reads "permits" as "guarantees, and to no one else". That
-reading is R2, and it is a premise. Without it, a standard on which every dialogue counts passes (`covered_admits_every`). The support
-offered for it, that only one robot holds a thing at a time (F4), shows that no one else *does* hold it, not that no one else *may*.
+**Why it is valid.** Publicity says "permits", and permissions forbid nothing. A rule that permits everything to everyone permits every
+proposal, and lets anyone stop it (`liberty_without_claim`). The step to the concrete test read "permits" as "guarantees, and to no one else".
+That was R2. The support offered for it, that only one robot holds a thing at a time (F4), shows that no one else *does* hold it, not that no
+one else *may*.
 
-**The best reply.** A permission that anyone may defeat at will guarantees no argument, and a rule meant to settle conflicts has to say who
-yields. That is a good reason to want exclusivity. It comes from what rules are for, though, and not from what arguing presupposes.
+**What has been done.** Three things were run together, and each now has its own premise (#63):
 
-**What would settle it.** An argument for R2 that uses neither F4 alone nor the purpose of avoiding conflict. If it needs that purpose, the
-argument is nearer to the route through conflict-freedom (#61), and should say so.
+| Step | What it says | What it rests on |
+|---|---|---|
+| permission | the rule lets you argue from this | publicity |
+| claim, while you use it | no one else may stop you | security (R19), with F4 |
+| title, after it is taken from you | it is still yours | an earlier dialogue binds later ones (R1), until let go (R4) |
+
+- *R2 is no longer a premise.* Security says that what a justified rule permits a proposal to use, it permits no one to stop. Where one use
+  stops another, that is exactly exclusive permission (`secure_iff_exclusive`). Where it doesn't, as with copies or a shared room,
+  it isn't (`secure_shared`), which is why ideas can't be owned (#7).
+- *A claim isn't title.* Protecting every present use gives first possession as long as no one takes from a holder (`peaceful_title`).
+  After a taking it protects the *taker* (`taker_secure`), so it contradicts title there (`security_not_title`).
+
+**The case for security.** A justification that anyone may lawfully cut short can be begun but not given, and a justified rule is one that can be
+argued for. This doesn't appeal to avoiding conflict: it speaks of proposals only.
+
+**What remains.** Security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
+refutation of rules that forbid their own proposal, and loses every claim against others, self-ownership included. And the step to title
+isn't helped at all. It rests on R1 and R4, so the rest of this criticism moves to 1 (persistence is in the test) and 5 (prevented
+dialogues).
 
 ### 4. It isn't the speaker's contradiction
 
@@ -238,11 +255,12 @@ objections published alongside.
 ## What survives
 
 If all of this is granted, what remains is still worth having, but it is narrower than "libertarian law derived from argument":
-- a precise *conditional*: given equal standing to argue, exclusivity, openness and fresh start, first possession is the only
+- a precise *conditional*: given equal standing to argue, security, openness and fresh start, first possession is the only
   verdict on a history of holding, except for one room that stays open to all;
 - a map of which premise each libertarian claim costs, including claims libertarians take as obvious;
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
-**Where to start.** Criticism 2 has been accepted for room, and presses next on fuel. Then come 1 and 4, which mostly call for more careful claims. Criticism 3 is
-the deepest, and may have no answer within this approach.
+**Where to start.** Criticism 2 has been accepted for room, and presses next on fuel. Criticism 3 has been split: what is
+left of it is whether to accept security, and how title outlasts a taking. That makes 1 and 5 the deepest now, and 4 mostly calls for more careful
+claims.

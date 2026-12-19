@@ -7176,3 +7176,115 @@ theorem shared_secure (k0 : K) (L : Rule K R) (shared : ∀ h y, L h k0 y) :
   fun _ _ _ _ _ _ => shared _ _
 
 end AE.Room
+
+/-! ## From permission to a claim, and from a claim to title (R19, #63; docs/criticisms.md 3)
+
+Three things are easily run together (Hohfeld): a *liberty* to use a thing (the rule permits it), a *claim* that others
+not use it (the rule forbids them), and *title*, a claim that outlasts a taking. Each needs its own premise.
+* Publicity gives liberties only. The rule that permits everything to everyone permits every proposal, and lets
+  anyone stop it (`liberty_without_claim`).
+* `SecureUse` (R19): a use is permitted, and nothing that would stop it is. Where one's use stops another's (F4), that is
+  exactly exclusive permission, R2 (`secure_iff_exclusive`). Where it doesn't, as with copies or a shared room, everyone is
+  secure at once and no one has an exclusive claim (`secure_shared`).
+* Security of each use while it lasts fixes the rule wherever a good is held (`act_secure_fixes`), and while no one takes
+  from a holder it is first possession (`peaceful_title`). After a taking it protects the taker (`taker_secure`), so it
+  contradicts title there (`security_not_title`). What sides with the first holder is which dialogue counts: R1 and R4. -/
+
+namespace AE.Claim
+
+variable {R K : Type}
+
+/-- `may y j`: the rule permits `y` to use `j`. `stops y j x k`: `y`'s using `j` would stop `x`'s using `k`. -/
+def SecureUse (may : R → K → Prop) (stops : R → K → R → K → Prop) (x : R) (k : K) : Prop :=
+  may x k ∧ ∀ y j, stops y j x k → ¬ may y j
+
+/-- One's use of a thing stops another's use of the same thing, and nothing else does (F4). -/
+def rival (y : R) (j : K) (x : R) (k : K) : Prop := j = k ∧ y ≠ x
+
+/-- **Permission isn't a claim.** A rule that permits everything permits every proposal, and no use is secure. -/
+theorem liberty_without_claim (a b : R) (ne : a ≠ b) :
+    (∀ (x : R) (k : K), (fun _ _ => True : R → K → Prop) x k) ∧
+      ∀ (x : R) (k : K), ¬ SecureUse (fun _ _ => True) rival x k := by
+  refine ⟨fun _ _ => trivial, fun x k s => ?_⟩
+  by_cases e : a = x
+  · exact s.2 b k ⟨rfl, fun h => ne (e.trans h.symm)⟩ trivial
+  · exact s.2 a k ⟨rfl, e⟩ trivial
+
+/-- **R2 from security and rivalry.** Where use is rival, a use is secure exactly when the rule permits it to its user
+and to no one else. -/
+theorem secure_iff_exclusive (may : R → K → Prop) (x : R) (k : K) :
+    SecureUse may rival x k ↔ ∀ y, may y k ↔ y = x := by
+  constructor
+  · intro s y
+    constructor
+    · intro h
+      exact Classical.byContradiction fun ne => s.2 y k ⟨rfl, ne⟩ h
+    · intro e; rw [e]; exact s.1
+  · intro h
+    refine ⟨(h x).2 rfl, fun y j st p => ?_⟩
+    obtain ⟨e, ne⟩ := st
+    subst e
+    exact ne ((h y).1 p)
+
+/-- Where no use stops another, a rule open to all makes everyone secure at once. -/
+theorem secure_shared (x : R) (k : K) : SecureUse (fun _ _ => True) (fun _ _ _ _ => False) x k :=
+  ⟨trivial, fun _ _ s => s.elim⟩
+
+variable [DecidableEq R]
+
+/-- Every present use is secure: whoever holds the good may go on, and no one else may use it. -/
+def ActSecure (L : AE.Hist R → R → Prop) : Prop :=
+  ∀ h x, AE.holder h = some x → ∀ y, L h y ↔ y = x
+
+/-- Present possession: the one who holds it, or anyone if no one does. -/
+def present (h : AE.Hist R) (y : R) : Prop := AE.holder h = some y ∨ AE.holder h = none
+
+omit [DecidableEq R] in
+theorem present_secure : ActSecure (present (R := R)) := by
+  intro h x e y
+  simp [present, e, eq_comm]
+
+omit [DecidableEq R] in
+/-- It is the only rule, wherever the good is held. -/
+theorem act_secure_fixes (L : AE.Hist R → R → Prop) (s : ActSecure L) (h : AE.Hist R) (held : AE.holder h ≠ none)
+    (y : R) : L h y ↔ present h y := by
+  cases e : AE.holder h with
+  | none => exact absurd e held
+  | some x => rw [s h x e y, present_secure h x e y]
+
+/-- No one took the good from its holder: it changed hands only by being let go and taken up. -/
+def Peaceful : AE.Hist R → Prop
+  | [] => True
+  | g :: h => (AE.holder h = none ∨ g = AE.holder h ∨ g = none) ∧ Peaceful h
+
+/-- **While no one takes from a holder, present possession is first possession.** -/
+theorem peaceful_title : ∀ h : AE.Hist R, Peaceful h → AE.r h = AE.holder h := by
+  intro h
+  induction h with
+  | nil => intro _; rfl
+  | cons g h ih =>
+    intro p
+    have e := ih p.2
+    rcases p.1 with q | q | q
+    · have e' := e.trans q
+      show AE.r (g :: h) = g
+      simp [AE.r, e']
+    · have e' : g = AE.r h := q.trans e.symm
+      show AE.r (g :: h) = g
+      simp [AE.r, ← e']
+    · show AE.r (g :: h) = g
+      simp [AE.r, e, q]
+
+/-- After a taking, a rule that secures every present use protects the taker. -/
+theorem taker_secure (L : AE.Hist R → R → Prop) (s : ActSecure L) (a b : R) (ne : a ≠ b) :
+    L [some b, some a] b ∧ ¬ L [some b, some a] a ∧ AE.r [some b, some a] = some a := by
+  refine ⟨(s _ b rfl b).2 rfl, fun h => ne ((s _ b rfl a).1 h), ?_⟩
+  simp [AE.r, AE.holder, ne.symm]
+
+/-- **So security doesn't give title.** No rule secures every present use and also keeps the good for the one entitled
+to it after a taking. -/
+theorem security_not_title (a b : R) (ne : a ≠ b) (L : AE.Hist R → R → Prop) (s : ActSecure L) :
+    ¬ ∀ h x, AE.r h = some x → L h x :=
+  fun t => (taker_secure L s a b ne).2.1 (t _ a (taker_secure L s a b ne).2.2)
+
+end AE.Claim

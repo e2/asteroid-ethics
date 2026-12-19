@@ -22,10 +22,10 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
 
 - **Publicity isn't a root.** It is argumentative justification and universality together, so a critic has to say which of the two to
   reject.
-- **Two of the named readings are derived outright**, R4 and R16. R1 is derived for goods; for bodies its counterfactual part, that a
+- **Three of the named readings are derived outright**, R2, R4 and R16. R1 is derived for goods; for bodies its counterfactual part, that a
   dialogue counts though force prevented it, is a definition, and so a root of self-ownership.
-- **Self-ownership needs only two normative premises**, the two halves of publicity, and neither fresh start, openness nor R17. The rest of
-  what it rests on is facts, definitions, logic and one reading (R2).
+- **Self-ownership needs three normative premises**, the two halves of publicity and security (R19), and neither fresh start, openness nor
+  R17. The rest of what it rests on is facts, definitions and logic.
 - **Far goods have three alternative supports:** R17 with F9, R11, or R10. No one of them is indispensable.
 - **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
   lasts, among which the test doesn't choose.
@@ -37,21 +37,22 @@ the model's frame (D1–D5); it isn't claimed to be minimal (for that, see premi
 on its own line.
 
 <!-- roots:begin (generated) -->
-*Core*, the roots of title to goods: argumentative justification, universality, closure, use, R2, R3, R5, R12, R13.
+*Core*, the roots of title to goods: argumentative justification, universality, closure, use, R3, R5, R12, R13, R19, F4.
 
 | Result | Roots |
 |---|---|
-| Self-ownership (#1) | argumentative justification, universality, closure, use, R1 for bodies, R2, R3, F1, F2 |
+| Self-ownership (#1) | argumentative justification, universality, closure, use, R1 for bodies, R3, R19, F1, F2, F4 |
 | Goods arguing needs (#3) | *core*, R18, F3 |
 | Far goods (#4) | *core*, R17, R18, F3, F9; **or** *core*, R11, R18, F3; **or** *core*, R10, R18, F3 |
 | Proportionate defence (#5) | *core*, R6, R7 |
 | No intellectual property (#7) | *core*, F5 |
 | Transfer by delivery (#8) | *core*, F2 |
 | Property through resets (#10) | *core*, F6 |
-| Custody of drones (#11) | argumentative justification, universality, closure, use, R2, R3, R8, R9, R12, F7 |
+| Custody of drones (#11) | argumentative justification, universality, closure, use, R3, R8, R9, R12, R19, F4, F7 |
 | Burdens (#40) | *core*, R7, R14 |
-| Risk on the aggressor (#53) | argumentative justification, universality, closure, use, R2, R3, R7‴, R15, the parties' choice |
+| Risk on the aggressor (#53) | argumentative justification, universality, closure, use, R3, R7‴, R15, R19, the parties' choice, F4 |
 | One room open to all (#62) | R18, F3 |
+| Permission, claim and title (#63) | *core*,  |
 <!-- roots:end -->
 
 ## The premises
@@ -90,6 +91,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R16 | reading | Use, not need |
 | R17 | normative | Proposals are acts, not contents |
 | R18 | normative | A secure chance to argue for everyone |
+| R19 | normative | Security: no one may stop a permitted proposal |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -117,6 +119,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #40 | result | Burdens |
 | #53 | result | Risk on the aggressor |
 | #62 | result | One room open to all |
+| #63 | result | Permission, claim and title |
 
 ## The dependencies
 
@@ -130,7 +133,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | use | gives in part | F3 | for the goods arguing needs |
 | the bridge | gives | publicity + use + closure | `bridge_of_publicity` |
 | the test | gives | the bridge + R2 + R3 | `selfApplication_of_publicity`; R2 reads "permits" as "guarantees" (`selfApplication_iff_passesT`), and R3 says what failing is |
-| R2 | supports | F4 | by the criterion of presupposition: `criterion_exclusive_for_own_body` |
+| R2 | gives | R19 + F4 | `secure_iff_exclusive` (#63) |
 | R1 | gives | the test + R12 | `characterise` (#32) |
 | R4 | gives | the test + R12 + R13 + R5 | `r4_unique` (#33) |
 | title | gives | R1 + R4 | `characterise_title` |
@@ -151,6 +154,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #40 | used by | title + R7 + R14 | `consent_test`; under contact instead of R14, consent is a convention |
 | #53 | used by | the test + R15 + R7‴ + the parties' choice | `owed_dilemma`, `risk_run`; R15 chooses among readings that pass the test; the parties' choice is premised (#51) |
 | #62 | used by | R18 + F3 | `tenure_bars`, `forum_secure` |
+| #63 | used by | R2 + R1 + R4 | `liberty_without_claim`, `peaceful_title`, `security_not_title` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
@@ -165,7 +169,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows only the extra support it lends R2. Conflict-freedom (#61) is a separate route that uses none of R1–R18.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R19.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

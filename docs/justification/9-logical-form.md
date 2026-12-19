@@ -84,9 +84,10 @@ with standards for rules, a proposal for a history, a point and the robot that f
 "permits a use" read as "guarantees it" (that robot's dialogue in force there, no other's), a standard passes
 the bridge's test exactly when it passes the self-application test (`selfApplication_iff_passesT`), so
 publicity gives the self-application test of every justified standard (`selfApplication_of_publicity`).
-The reading of "permits" as "guarantees" is R2; the proposals' scope, the first holder, is carried to later
+The reading of "permits" as "guarantees" is R2. It is a second normative step: it follows from security, that no one may stop a proposal the
+rule permits (R19), where one use stops another (F4; `secure_iff_exclusive`, #63). The proposals' scope, the first holder, is carried to later
 holders by fresh start (R12). Publicity can't be dropped
-(`publicity_needed`): the barrier applies to it as it did to the bridge, so it is still the one normative
+(`publicity_needed`): the barrier applies to it as it did to the bridge, so it is still a normative
 step, and it is still a premise.
 
 What changes is what a critic has to deny. Before, it was "a justified rule passes this test", which reads

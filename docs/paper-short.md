@@ -18,10 +18,10 @@ answerability, where an earlier dialogue, actual or prevented by force, binds ev
 its robot's and no rival verdict survives, and every rival standard fails the test (Lean, at every horizon
 and for any number of robots). (2) Among all standards, for any number of goods and even where one good's
 verdict depends on the others' histories, those that pass the test and start afresh once their dialogues
-lapse give first possession and nothing else (Lean, at every horizon); one room is excepted, so that everyone has somewhere to argue. (3) The one normative premise, that a
+lapse give first possession and nothing else (Lean, at every horizon); one room is excepted, so that everyone has somewhere to argue. (3) The main normative premise, that a
 justified rule passes the test, follows from publicity, that a justified rule permits its own advocacy by
-everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form);
-publicity itself stays a normative premise. (4) Proportionate defence is the only reading
+everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form), and, for exclusive claims, from security, that no one may stop such a proposal;
+both stay normative premises. (4) Proportionate defence is the only reading
 of the aggressor's exemption that is consistent and enforceable while the aggressor acts; force on a body
 beyond the act's degree is refuted however long the exemption lasts; and force after the act (Kinsella's
 estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
@@ -159,6 +159,11 @@ metaethical critic may reject (`publicity_needed`), but it mentions no body, goo
 project's proposed premise: it is akin to the universalization principle of discourse ethics (literature.md,
 Habermas), but no source cited here is shown to accept it at this exact strength.
 
+Publicity gives permissions, and a permission forbids no one anything (`liberty_without_claim`). That the proposer has its means *alone* needs
+a second normative premise, security: what a justified rule permits a proposal to use, it permits no one to stop (R19). Where one use stops
+another, that is exactly exclusive permission (`secure_iff_exclusive`). It protects a use while it lasts. Title after a taking rests on
+answerability instead (`security_not_title`).
+
 Publicity splits further into two readings of "justified" (`publicity_iff`): **argumentative
 justification**, some proposal of a justified rule is permitted (Stayton's P1, "whatever can be justified
 can be argumentatively justified"), and **universality**, a justified rule that permits one proposal of
@@ -279,7 +284,7 @@ need rests on a further premise, as critics said. Where libertarians disagree am
 after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
 exemption lasts, and names that reading as the one choice the test leaves. The step from all of this to
 what is justified is one premise, publicity, in its weakest form: a justified rule permits each
-proposer's means.
+proposer's means. Exclusive claims need a second, security: no one may stop a proposal the rule permits.
 
 ## References
 

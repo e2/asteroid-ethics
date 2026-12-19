@@ -41,8 +41,8 @@ the good rather than passing it; limited liability is a credit term toward credi
 victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
 withholding as prevention fails the test (a positive duty, as a directed duty unenforced, is refuted only where performing it crowds out the bearer's
 arguing, and is otherwise left open: `crowding_out_refuted`, `compatible_duty_passes`). Every norm that agrees with the counted dialogues is impartial, since renaming
-robots renames the verdict, and a norm that treats robots differently by name disagrees with them somewhere. Every result is a fact about a rule; the one normative premise, that a justified rule
-passes the test, is stated, and its role is proved. Read as a constraint on admissible norms, it plays the part "ought implies can" plays for the
+robots renames the verdict, and a norm that treats robots differently by name disagrees with them somewhere. Every result is a fact about a rule; the normative premises, above all that a justified rule
+passes the test, are stated, and their role is proved. Read as a constraint on admissible norms, it plays the part "ought implies can" plays for the
 unless clause of Russell's barrier; Lean checks a two-field analogue of that barrier (facts about rules,
 and an assignment of which are justified), not her theorem. So Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
 mapping published objections and replies, with page numbers, to the results.
@@ -86,7 +86,8 @@ before some round has lapsed, counting starts again from that round as if the hi
 claims leave no trace. It is a time-invariance of when counting begins, and it mentions no robot and no
 good. Without it, standards that freeze the first dialogue forever pass the test (§3.6). The test itself
 asks that the proposer be left what it argues from, alone: covered by the counted dialogues, and no other
-robot covered there (exclusivity, R2). "Alone" is part of the hypothesis, not a consequence of one robot
+robot covered there (exclusivity, R2). "Alone" goes beyond permission: it follows from security, that no one may stop a proposal the rule
+permits (R19), where one use stops another (`secure_iff_exclusive`). It is part of the hypothesis, not a consequence of one robot
 holding a resource at a time (F4). F4 says who holds a good; two counted dialogues can still cover one
 holding, and that conflict is what the rival standards decide. With "alone" dropped, the standard that
 counts every dialogue passes and starts afresh, and after a taking it covers taker and holder both
@@ -600,7 +601,7 @@ Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its c
 first possession of what arguing uses, follows from one standard of rational criticism, the only one of
 the seven tried that survives its own test (and, for a good, the verdict of every standard that does and
 starts afresh), and the facts of arguing, given that the test
-leaves the proposer its means alone (R2, §3.6). Its persistence
+leaves the proposer its means alone (R2, §3.6, which rests on security, R19). Its persistence
 over time follows from openness. Since a justified rule must leave everyone somewhere to argue for it, holders or not, title stops short of
 one room, which stays open to all. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
