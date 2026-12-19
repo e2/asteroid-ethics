@@ -1079,6 +1079,31 @@ theorem use_protects_iff (held serves : U → Prop) (u : U) :
     (∀ allowed, ByUse held serves allowed → allowed u) ↔ held u ∧ serves u :=
   ⟨fun h => h (fun v => held v ∧ serves v) (fun _ h1 h2 => ⟨h1, h2⟩), fun ⟨h1, h2⟩ _ p => p u h1 h2⟩
 
+/-! **A complete act** (#4). `ByNeed` asks only that something that serves is permitted. That alternative may itself need
+something forbidden, and then no whole act is permitted (`need_without_act`). Need is met only if some alternative is permitted
+with everything it needs in turn (`ByWholeNeed`). So read, need protects exactly what every alternative comes to need
+(`whole_need_protects_iff`): one of several rooms isn't protected, but the only power line to all of them is. -/
+
+/-- By need, with whole acts: something that serves is permitted together with whatever it needs in turn. -/
+def ByWholeNeed (serves allowed : U → Prop) (needs : U → U → Prop) : Prop :=
+  ∃ u, serves u ∧ PassesR allowed (· = u) needs
+
+theorem whole_need_by_need (serves allowed : U → Prop) (needs : U → U → Prop)
+    (h : ByWholeNeed serves allowed needs) : ByNeed serves allowed :=
+  let ⟨u, s, p⟩ := h; ⟨u, s, p u (.base rfl)⟩
+
+/-- The converse fails: the permitted alternative can need something forbidden. -/
+theorem need_without_act : ∃ (serves allowed : Bool → Prop) (needs : Bool → Bool → Prop),
+    ByNeed serves allowed ∧ ¬ ByWholeNeed serves allowed needs := by
+  refine ⟨(· = true), (· = true), fun u v => u = true ∧ v = false, ⟨true, rfl, rfl⟩, ?_⟩
+  rintro ⟨u, s, p⟩
+  have := p false (.step (.base rfl) ⟨s, rfl⟩)
+  cases this
+
+theorem whole_need_protects_iff (serves : U → Prop) (needs : U → U → Prop) (w : U) :
+    (∀ allowed, ByWholeNeed serves allowed needs → allowed w) ↔ ∀ u, serves u → Reach (· = u) needs w :=
+  ⟨fun h u s => h (Reach (· = u) needs) ⟨u, s, fun _ r => r⟩, fun h _ ⟨u, s, p⟩ => p w (h u s)⟩
+
 end AE.Reach
 
 /-! ### Goods a dialogue can be held from (F9, R16)
@@ -6512,7 +6537,7 @@ them, and a community in which every arguer has the same rights. He leaves open 
 rules qualify. Here a law says, after any history of a good, who may hold it next. It isn't assumed to
 name one robot, so that shared, forbidden and open goods are laws too.
 
-* **Bodies.** With three robots or more, a universal rule that gives each body one decider, whatever the
+* **Bodies.** With three robots or more, a universal rule that gives each body one decider, the same after every
   history, is self-ownership (`body_unique`). With two, "each decides for the other" is universal as well
   (`crossed_universal`).
 * **Goods.** Not unique: `nobody` (no one may ever hold it) and `oneRound` (whoever holds it must leave it
@@ -6521,7 +6546,7 @@ name one robot, so that shared, forbidden and open goods are laws too.
   `lawful_unique`, and each condition is needed.
 * **After a wrong** the conditions say nothing, since they speak of what happens if all follow the law:
   `thiefKeeps` meets every one of them. One more condition, that a claim doesn't end by another's act,
-  gives the libertarian law after every history (`law_unique`). -/
+  gives the libertarian law after every history, if the others hold after wrongs too (`law_unique`, `closed_differs`). -/
 
 namespace AE.Peace
 
@@ -6817,6 +6842,49 @@ theorem independence_needed (a b : R) (hab : a ≠ b) :
   intro o
   exact hab ((o b).mp (Or.inr rfl)).symm
 
+/-! **The conditions have to hold after wrongs too.** `ConflictFree`, `Open` and `Keep` speak of histories in which
+everyone followed the law. With independence added for every history, they still don't give the libertarian law:
+`closed` keeps every good its rightful holder's, but once any wrong has been done, a good set free is closed to all.
+`Settled` excludes it by asking that a good let go is open again, whatever came before. -/
+
+/-- The rightful holder's good is its own; a free good is open to all only if no wrong has been done. -/
+def closed : Law R := fun h y => r h = some y ∨ (r h = none ∧ Lawful lib h)
+
+theorem closed_lib (h : Hist R) (y : R) (c : closed h y) : lib h y := c.elim Or.inr (fun e => Or.inl e.1)
+
+theorem closed_lawful (h : Hist R) : Lawful closed h → Lawful lib h := by
+  induction h with
+  | nil => exact id
+  | cons g h ih => exact fun l => ⟨ih l.1, fun y e => closed_lib h y (l.2 y e)⟩
+
+theorem closed_passes : ConflictFree (closed (R := R)) ∧ Open (closed (R := R)) ∧ Keep (closed (R := R)) :=
+  ⟨fun h l n y z a b => lib_conflictFree h (closed_lawful h l) n y z (closed_lib h y a) (closed_lib h z b),
+   fun h l e _ => Or.inr ⟨(lib_holder h (closed_lawful h l)).trans e, closed_lawful h l⟩,
+   fun h l _ e => Or.inl ((lib_holder h (closed_lawful h l)).trans e)⟩
+/-- It is independent after every history: a sole claim ends only by its holder's letting go. -/
+theorem closed_independent (a b : R) (hab : a ≠ b) (h : Hist R) (x : R) (g : Holder R)
+    (o : Only closed h x) (c : ¬ (holder h = some x ∧ g = none)) : Only closed (g :: h) x := by
+  have e : r h = some x := by
+    cases e : r h with
+    | none =>
+      have hx : closed h x := (o x).mpr rfl
+      rcases hx with hx | hx
+      · rw [e] at hx; cases hx
+      · exact absurd (((o a).mp (Or.inr hx)).trans ((o b).mp (Or.inr hx)).symm) hab
+    | some z => rw [(o z).mp (Or.inl e)]
+  have e' : r (g :: h) = some x := by rw [r_title.p2 g h x e, ite_eq_right c]
+  intro y
+  simp only [closed, e', Option.some.injEq, reduceCtorEq, false_and, or_false]; exact eq_comm
+/-- `a` takes the good up, `b` seizes it, `a` recovers it and lets it go: open to `b` under the libertarian law, closed here. -/
+theorem closed_differs (a b : R) (hab : a ≠ b) :
+    lib [none, some a, some b, some a] b ∧ ¬ closed [none, some a, some b, some a] b := by
+  have hr : r ([none, some a, some b, some a] : Hist R) = none := by simp [r, holder, Ne.symm hab]
+  refine ⟨Or.inl hr, ?_⟩
+  rintro (h | ⟨_, l⟩)
+  · rw [hr] at h; cases h
+  · have := l.1.1.2 b rfl
+    simp [lib, r, hab] at this
+
 /-! ### The rivals fail the self-application test -/
 
 /-- Each rival denies the good to a robot whose counted dialogue stands on it. -/
@@ -6835,3 +6903,71 @@ theorem rivals_refuted (a b : R) (hab : a ≠ b) :
   simp [thiefKeeps, holder, Ne.symm hab]
 
 end AE.Peace
+
+/-! ## How proposals are counted (R17)
+
+Publicity says that a justified rule permits every proposal of it. `publicity_by_use` counts proposals by who makes them
+and from what. A critic may count them by what they say, so that "every proposal" is met when each content can be put
+from somewhere. Here acts of proposing are told apart by any function `says`, coarse or fine.
+
+* Counting by content still protects whatever every act uses, the proposer's body above all (`common_protected`), so
+  the results about bodies don't depend on the choice.
+* The two ways agree for every rule exactly when no two acts count as one (`count_agree_iff`). Any coarser way
+  passes a rule that forbids some act of proposing that very rule (`coarse_self_violation`). Only counting by acts excludes
+  a rule at odds with its own advocacy, which is what a performative contradiction is: one between what is said and the
+  act of saying it.
+* The cost: a rule that only limits when or where a holder may argue from what it holds is refuted too
+  (`quiet_hours`). -/
+
+namespace AE.Count
+
+variable {A C U : Type}
+
+/-- An act is permitted if every use it makes is. -/
+def Permitted (uses : A → U → Prop) (allowed : U → Prop) (a : A) : Prop := ∀ u, uses a u → allowed u
+
+/-- Every act of proposing the rule is permitted. -/
+def ByActs (uses : A → U → Prop) (allowed : U → Prop) : Prop := ∀ a, Permitted uses allowed a
+
+/-- Whatever an act says can be said by some permitted act. -/
+def ByContent (says : A → C) (uses : A → U → Prop) (allowed : U → Prop) : Prop :=
+  ∀ a, ∃ b, says b = says a ∧ Permitted uses allowed b
+
+theorem acts_content (says : A → C) (uses : A → U → Prop) (allowed : U → Prop) (h : ByActs uses allowed) :
+    ByContent says uses allowed := fun a => ⟨a, rfl, h a⟩
+
+/-- What every act uses is protected, however proposals are counted. -/
+theorem common_protected (says : A → C) (uses : A → U → Prop) (allowed : U → Prop) (u : U) (a : A)
+    (common : ∀ b, uses b u) (h : ByContent says uses allowed) : allowed u :=
+  let ⟨b, _, p⟩ := h a; p u (common b)
+
+/-- If two acts count as one proposal, some rule passes that forbids one of them: an act of proposing it breaks it. -/
+theorem coarse_self_violation (says : A → C) (a b : A) (ne : a ≠ b) (same : says a = says b) :
+    ∃ allowed : A → Prop, ByContent says (fun x u => u = x) allowed ∧
+      ¬ Permitted (fun x u => u = x) allowed a := by
+  refine ⟨(· ≠ a), fun x => ?_, fun p => p a rfl rfl⟩
+  by_cases e : x = a
+  · exact ⟨b, by rw [e, same], fun u hu => hu ▸ Ne.symm ne⟩
+  · exact ⟨x, rfl, fun u hu => hu ▸ e⟩
+
+/-- **Counting by content agrees with counting by acts, for every rule, exactly when it tells all acts apart.** -/
+theorem count_agree_iff (says : A → C) :
+    (∀ allowed : A → Prop, ByContent says (fun x u => u = x) allowed → ByActs (fun x u => u = x) allowed) ↔
+      Function.Injective says := by
+  constructor
+  · intro h a b same
+    apply Classical.byContradiction
+    intro ne
+    obtain ⟨allowed, p, n⟩ := coarse_self_violation says a b ne same
+    exact n (h allowed p a)
+  · intro inj allowed h a
+    obtain ⟨b, e, p⟩ := h a
+    exact inj e ▸ p
+
+/-- Silence in one round: the same content can be put in the next, so counting by content passes it, and counting by
+acts refutes it. -/
+theorem quiet_hours (t : Nat) : ByContent (fun _ => ()) (fun x u => u = x) (· ≠ t) ∧
+    ¬ ByActs (fun x u => u = x) (· ≠ t) :=
+  ⟨fun _ => ⟨t + 1, rfl, fun u hu => by omega⟩, fun h => h t t rfl rfl⟩
+
+end AE.Count

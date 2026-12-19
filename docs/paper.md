@@ -164,7 +164,8 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    is itself a theorem: a good linked to a dialogue's means by a chain of needs, each without substitutes,
    is protected with no further premise (`chain_refutes`); a good no chain reaches leaves the test silent
    (`unreached_silent`); and a good needed only as one of several substitutes is not protected on its own
-   (`substitute_not_protected`). Most goods have substitutes, so dependence can't reach property in
+   (`substitute_not_protected`), unless every substitute in turn needs it, as every room may need one power line
+   (`whole_need_protects_iff`). Most goods have substitutes, so dependence can't reach property in
    general (`AE.Reach`).
 5. **Impartiality.** Renaming the robots renames the verdict (`r_rename`), so every norm that agrees with
    the counted dialogues treats robots by what they did, never by who they are (`impartial`). The theorem
@@ -455,11 +456,15 @@ libertarian ones qualify. The model has the same order: its test mentions no pro
 selects among rules that include their rivals. He marks one step as needing more work, that libertarian rules are the only
 ones free of conflict. The model proves uniqueness from a different premise, what arguing uses, and not from
 conflict-freedom, which it has no need to assume. His own route can be tested as well (ledger #61). For bodies it succeeds: with three
-robots or more, any universal rule that gives each body one decider, whatever the history, is self-ownership. For goods, freedom from
+robots or more, any universal rule that gives each body one decider, the same after every history, is self-ownership. For goods, freedom from
 conflict isn't enough, since a law that forbids every use is universal and conflict-free. Nor does it say what follows a theft, since
 it speaks of what happens when all obey. Three conditions complete it: a free good may be taken up, a holder may go on holding,
-and no claim ends by another's act. They belong to freedom, which he puts beside peace among the norms of argument; the third is close to
-the Kantian independence he adopts. With them, the libertarian law is the only one, after every history.
+and no claim ends by another's act. They have to hold after wrongs too, not only while all obey: otherwise a law may close a freed
+good to everyone once any wrong has been done (`closed_differs`). Universality does no work for goods beyond opening an unclaimed good to
+all if to one. The conditions belong to freedom, which he puts beside peace among the norms of argument; the third is close to
+the Kantian independence he adopts. With them, the model's law of
+first possession, for one good, is the only one after every history (`law_unique`). The formal notion of conflict, two robots both permitted to hold
+a held good next, is the model's, and he may mean another.
 
 Kheir (2023) states the use–ownership gap most sharply. A right to use that lapses when possession does
 (Bob moves into Alice's house while she travels) meets every condition Hoppe and Kinsella name. In the model

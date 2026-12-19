@@ -231,7 +231,7 @@ Defenders' accounts, and neighbouring theories, fit the same map.
   from a circle, defining aggression and freedom without presupposing libertarian property, and the test has that form: it
   mentions neither. The uniqueness he asks for is proved here from what arguing uses, and also along his own
   route: for bodies from universality, for goods from conflict-freedom once freedom is added (a free good may be taken up, a holder may go
-  on, no claim ends by another's act). Peace alone leaves rivals, such as a ban on every use (`AE.Peace`).
+  on, no claim ends by another's act, all of them after wrongs too). The definition of conflict is the model's, not his. Peace alone leaves rivals, such as a ban on every use (`AE.Peace`).
 - **Kinsella (1996b, 1997)**: estoppel has the test's form, and parts from it on what is presupposed, the
   view an act manifests rather than the means a dialogue uses. That difference is the whole dispute over
   force after the act (section 6).
