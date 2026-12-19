@@ -15,8 +15,8 @@ assignments of who may use each resource after each history, and refutation as a
 counted dialogue presupposes. Seven standards for which dialogues count are put to a self-application
 test: proposed in a dialogue, a standard must guarantee the proposer what proposing presupposes. Only
 answerability, under which an earlier dialogue, actual or prevented by force, binds every later one,
-passes, and under it self-ownership and first possession are the only surviving norms, except that one room stays open to all, so that
-everyone has somewhere to argue. The seven are
+passes, and under it self-ownership and first possession are the only surviving norms, except that one room stays open to all
+and a reserve of what arguing uses up is kept back from title, so that everyone has the means to argue. The seven are
 illustrations, not the space: among all standards, any function from a history to the dialogues that
 count, those that pass the test and start afresh once their counted dialogues have lapsed have
 answerability's verdict. That a dialogue stays in force until its robot lets go, which the test as it
@@ -155,6 +155,9 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    from outside, by lottery or arrival: a rule that treats robots alike can't choose (`impartial_bars`). What arguing uses up can't be
    shared by turns. There a reserve kept back from title serves everyone, if it is at most one unit short of the number of robots
    (`reserve_iff`, #65), and with too little for all no rule can be faulted for leaving someone out (R20, #64).
+   There is also a route to title that doesn't start from the test, whose wording already gives the first holder tenure. If what nobody
+   has used is open, a permitted use is its user's alone (R19), a forbidden act changes nothing (R21), and letting go frees the good (R5), then
+   first possession is the only rule (`settled_unique`, #66).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides
@@ -606,7 +609,7 @@ the seven tried that survives its own test (and, for a good, the verdict of ever
 starts afresh), and the facts of arguing, given that the test
 leaves the proposer its means alone (R2, §3.6, which rests on security, R19). Its persistence
 over time follows from openness. Since a justified rule must leave everyone somewhere to argue for it, holders or not, title stops short of
-one room, which stays open to all. Its extension to all goods rests on a premise
+one room, which stays open to all, and of a reserve of what arguing uses up. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
 theorists disagree among themselves, on force after the act, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take

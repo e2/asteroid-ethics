@@ -11,8 +11,8 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 (one is), and all 93 reports identical to their golden files. The report step was run twice. The script used
 `rust/target/release/ae` even where `CARGO_TARGET_DIR` sent the build elsewhere, so its first pass checked an older
 binary, and two reports differed. With the script fixed to use the binary it builds, that step alone was
-repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 464 in all (how
-proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing, permission, claim and title, scarcity); they pass the Lean check, and no Rust code changed.
+repeated on the same build, its reports split in two lanes, and all 93 matched. Since then more have been added, 473 in all (how
+proposals are counted, whole acts, the law `closed`, two criticisms, room for those who hold nothing, permission, claim and title, scarcity, settlement); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
@@ -43,6 +43,8 @@ result needs of it.
 | permission isn't a claim, and a claim during use isn't title: each step has its own premise (#63) | `liberty_without_claim`, `secure_iff_exclusive`, `peaceful_title`, `security_not_title` | none | none | R19, F4; R1 and R4 for title |
 | with fewer units than robots no rule serves everyone, and an impartial rule can't choose (#64) | `all_at_once_iff`, `scarce_unfaulted`, `impartial_serves_none` | none | none | R18, R20 |
 | a reserve of one unit fewer than the robots lets title last on everything else (#65) | `reserve_iff`, `reserve_arrival` | none | none | R18, R20 |
+| title follows from conditions on single rounds that name no first holder and no duration; force moves nothing, however long it lasts (#66) | `settled_unique`, `settled_needed`, `force_moves_nothing`, `body_settled` | none | none | R19, F4, R21, R5; an unused good is open to all |
+| read as letting go, only the entitled robot's silence passes title; each ground heard once bounds the hearings (#67) | `accepted_moves`, `only_entitled_accepts`, `hearings_bounded` | none | none | the readings named |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

@@ -9,11 +9,11 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
-| 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds; checked in Lean |
+| 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R21 (#66) |
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65) |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
-| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | holds: a definition for bodies |
+| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | narrowed: from any possible dialogue to the objection to a change (#66) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
@@ -43,8 +43,19 @@ it now has it" meets the other conditions (`openness_needed`).
 hidden, that the rule extends in only one way to later holders, and which premises a critic must reject. That is an *analysis*
 of first possession, not a derivation from something more neutral.
 
-**What would settle it.** A test that mentions only present use, with priority and persistence proved from premises that don't name them.
-Until then, say "characterised by", not "derived from", and treat the standards form of the use premise as normative, not as a fact.
+**What has been done.** There is now a second route that the criticism doesn't touch (#66). Its conditions speak of single rounds. None says who
+was first or how long a claim lasts, and together they fix first possession (`settled_unique`):
+- what nobody has used is open to all;
+- a permitted use is its user's alone while it lasts (security, R19);
+- a forbidden act changes nothing the rule permits (R21, *settled until changed*);
+- a permitted user that lets go leaves the good open (R5).
+
+Priority comes from the first two. Persistence comes from the third: what outlasts a taking isn't a special power of the first holder, but the general point
+that breaking a rule doesn't alter what it permits. Without it, present possession meets the rest (`settled_needed`).
+
+**What remains.** R21 is a premise, and it does the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
+ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
+reject R21. The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
 
 ### 2. Whoever holds nothing has nowhere to argue
 
@@ -78,6 +89,8 @@ holder lasting title. That is an exception made by a premise, not something the 
 
 **What remains open.**
 - *Why the demand binds.* That everyone needs a secure chance is a premise. It isn't proved here, only priced.
+- *Repeated demands.* Turns stop anyone from occupying the room, but a hearing also costs whoever has to answer. If each ground is heard once until
+  conditions change, hearings are bounded (`hearings_bounded`, #67). Robots that can copy themselves could still multiply turns.
 - *Waiting.* Turns delay, and no bound on the delay serves dialogues of every length (`no_bounded_wait`). With a fixed number of robots and a
   cap on length, the delay is bounded (`bounded_wait`). An urgent objection may still come too late.
 - *Which room.* If a room is set aside before anyone takes it, nobody loses one. In a world already fully owned someone must give one up, and
@@ -158,7 +171,17 @@ with F9). Almost anything could serve in some possible argument, so the premise 
 **The best reply.** Without the counterfactual, gagging someone would remove their rights, which is absurd. True, but that supports counting
 dialogues that *force prevented*. It doesn't support counting every dialogue that anyone might have begun from any object.
 
-**What would settle it.** A principled limit on which possible dialogues count, tested for what it still protects.
+**What has been done.** The second route to title (#66) needs no dialogue that might have been held. A body its robot used first stays its own under
+anyone's control, because the control is forbidden and so changes nothing (`body_settled`). Force doesn't gain by lasting (`force_moves_nothing`).
+
+That suggests the limit the criticism asks for: **the dialogue that counts is the objection to a change**, made, or prevented from being made. It is tied to an
+actual event, and it is judged by what was settled before the event. A merely possible argument from any object whatever no longer has to count.
+
+**What remains.** Security was argued for proposals, and the second route applies it to every permitted use, argued from or not. So a robot that holds
+something in silence is protected only if use as such is secured, or if the objection it could make when disturbed is enough. The first says less about
+argument. The second still counts an objection before it is made. Far goods need R17 with F9 as before. And must the objection be made
+promptly? If silence counts as letting go, only the entitled robot's silence moves title (`only_entitled_accepts`, #67), but whether it counts is open
+(open question 017).
 
 ## The theory's reach
 
@@ -284,6 +307,5 @@ If all of this is granted, what remains is still worth having, but it is narrowe
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
-**Where to start.** Criticism 2 has been accepted, and leads to 12. Criticism 3 has been split: what is
-left of it is whether to accept security, and how title outlasts a taking. That makes 1 and 5 the deepest now, and 4 mostly calls for more careful
-claims.
+**Where to start.** The most pressing points are now the premises the answers have added: whether a permitted use is secured when no one is arguing (3 and 5), and
+whether a forbidden act can ever settle a matter (1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.

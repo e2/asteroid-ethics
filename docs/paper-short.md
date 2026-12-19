@@ -18,7 +18,7 @@ answerability, where an earlier dialogue, actual or prevented by force, binds ev
 its robot's and no rival verdict survives, and every rival standard fails the test (Lean, at every horizon
 and for any number of robots). (2) Among all standards, for any number of goods and even where one good's
 verdict depends on the others' histories, those that pass the test and start afresh once their dialogues
-lapse give first possession and nothing else (Lean, at every horizon); one room is excepted, so that everyone has somewhere to argue. (3) The main normative premise, that a
+lapse give first possession and nothing else (Lean, at every horizon); one room, and a reserve of what arguing uses up, are excepted, so that everyone has the means to argue. (3) The main normative premise, that a
 justified rule passes the test, follows from publicity, that a justified rule permits its own advocacy by
 everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form), and, for exclusive claims, from security, that no one may stop such a proposal;
 both stay normative premises. (4) Proportionate defence is the only reading
@@ -281,7 +281,9 @@ bounds rather than proved at every length. Why anyone should argue at all is out
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-ownership and first
 possession of what arguing uses follow from the self-application test and fresh start, among all standards
-and for any number of goods, except for one room, which stays open so that everyone, holder or not, has somewhere to argue. Persistence follows from openness. Possession of the goods arguing doesn't
+and for any number of goods, except for one room and a reserve of what arguing uses up, so that everyone, holder or not, has the means to argue. The test's wording gives the first holder tenure. A second
+route doesn't: open access to what nobody has used, security of permitted use, and the rule that a forbidden act changes nothing (R21) give
+first possession too (`settled_unique`). Persistence follows from openness. Possession of the goods arguing doesn't
 need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
 after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
 exemption lasts, and names that reading as the one choice the test leaves. The step from all of this to

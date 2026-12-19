@@ -7500,3 +7500,182 @@ theorem reserve_arrival (m s : Nat) (hm : 0 < m) :
   ⟨(reserve_iff _ m s hm).2 (by omega), fun h => by have := (reserve_iff _ m s hm).1 h; omega⟩
 
 end AE.Scarce
+
+/-! ## Settled until changed (R21, #66, #67; docs/criticisms.md 1 and 5)
+
+The self-application test on standards gives the first holder tenure by its wording (`AE.Critic.test_is_tenure`). Here title is reached
+from conditions on single rounds, none of which says who was first or how long a claim lasts. A rule says, after each history,
+who may use the good next.
+* `start`: what nobody has used is open to all.
+* `use` (security, R19, with F4): a use the rule permits is its user's alone.
+* `settled` (R21): a use the rule forbids changes nothing it permits. `idle`: nor does a round in which no one permitted lets go.
+* `release` (R5): a permitted user that lets go leaves it open.
+
+`settled_unique`: first possession is the only rule that meets them, and it does (`possession_settled`). Without `settled`,
+present possession meets the rest (`settled_needed`).
+
+So force, however long it lasts, moves nothing (`force_moves_nothing`): a taker gains no title by delay, and a body stays its robot's
+under any control by others (`body_settled`), with no appeal to dialogues that might have been held. What does move title is the holder's
+own act. Whether silence is such an act is a further reading: if a holder free to object who doesn't is taken to let go, title passes
+(`accepted_moves`), but only the entitled can accept (`only_entitled_accepts`), and where every taking is objected to or
+objection was prevented nothing differs (`objected_same`).
+
+A hearing for each ground once, until conditions change, bounds the hearings (`hearings_bounded`). -/
+
+namespace AE.Settled
+
+variable {R : Type}
+
+/-- After the rounds so far, newest first: who may use the good next. -/
+abbrev Law (R : Type) := AE.Hist R → R → Prop
+
+structure Conditions (L : Law R) : Prop where
+  start : ∀ y, L [] y
+  use : ∀ h x, L h x → ∀ y, L (some x :: h) y ↔ y = x
+  settled : ∀ h x, ¬ L h x → ∀ y, L (some x :: h) y ↔ L h y
+  release : ∀ h x, AE.holder h = some x → L h x → ∀ y, L (none :: h) y
+  idle : ∀ h, (∀ x, AE.holder h = some x → ¬ L h x) → ∀ y, L (none :: h) y ↔ L h y
+
+variable [DecidableEq R]
+
+def possession : Law R := fun h y => AE.r h = some y ∨ AE.r h = none
+
+/-- **Title without tenure in the premises.** -/
+theorem settled_unique (L : Law R) (c : Conditions L) : ∀ h y, L h y ↔ possession h y := by
+  intro h
+  induction h with
+  | nil => intro y; simp [possession, AE.r, c.start y]
+  | cons g h ih =>
+    intro y
+    cases g with
+    | some x =>
+      by_cases p : L h x
+      · rw [c.use h x p y]
+        have e : AE.r (some x :: h) = some x := by
+          rcases (ih x).1 p with q | q <;> simp [AE.r, q]
+        simp [possession, e, eq_comm]
+      · rw [c.settled h x p y, ih y]
+        have q : ¬ (AE.r h = some x ∨ AE.r h = none) := fun q => p ((ih x).2 q)
+        have e : AE.r (some x :: h) = AE.r h := by
+          have q1 : ¬ some x = AE.r h := fun e => q (Or.inl e.symm)
+          have q2 : ¬ AE.r h = none := fun e => q (Or.inr e)
+          simp [AE.r, q1, q2]
+        simp [possession, e]
+    | none =>
+      cases e : AE.holder h with
+      | none =>
+        rw [c.idle h (by intro x hx; rw [e] at hx; cases hx) y, ih y]
+        have q : AE.r (none :: h) = AE.r h := by
+          by_cases z : AE.r h = none
+          · simp [AE.r, z]
+          · have z1 : ¬ none = AE.r h := fun q => z q.symm
+            simp [AE.r, z, z1, e]
+        simp [possession, q]
+      | some x =>
+        by_cases p : L h x
+        · have q : AE.r (none :: h) = none := by
+            rcases (ih x).1 p with q | q <;> simp [AE.r, q, e]
+          simp [possession, q, c.release h x e p y]
+        · rw [c.idle h (by intro z hz; rw [e] at hz; cases hz; exact p) y, ih y]
+          have q1 : ¬ AE.r h = none := fun q => p ((ih x).2 (Or.inr q))
+          have q2 : ¬ some x = AE.r h := fun q => p ((ih x).2 (Or.inl q.symm))
+          have q3 : ¬ none = AE.r h := fun q => q1 q.symm
+          have q : AE.r (none :: h) = AE.r h := by simp [AE.r, e, q1, q2, q3]
+          simp [possession, q]
+
+/-- First possession meets every condition. -/
+theorem possession_settled : Conditions (possession (R := R)) where
+  start y := Or.inr rfl
+  use h x p y := by
+    have e : AE.r (some x :: h) = some x := by rcases p with q | q <;> simp [AE.r, q]
+    simp [possession, e, eq_comm]
+  settled h x p y := by
+    have q1 : ¬ some x = AE.r h := fun e => p (Or.inl e.symm)
+    have q2 : ¬ AE.r h = none := fun e => p (Or.inr e)
+    have e : AE.r (some x :: h) = AE.r h := by simp [AE.r, q1, q2]
+    simp [possession, e]
+  release h x e p y := by
+    right
+    rcases p with q | q <;> simp [AE.r, q, e]
+  idle h n y := by
+    have e : AE.r (none :: h) = AE.r h := by
+      by_cases z : AE.r h = none
+      · simp [AE.r, z]
+      · have z1 : ¬ none = AE.r h := fun q => z q.symm
+        have z2 : ¬ AE.holder h = AE.r h := by
+          intro q
+          cases w : AE.holder h with
+          | none => exact z (q.symm.trans w)
+          | some x => exact n x w (Or.inl (q.symm.trans w))
+        simp [AE.r, z, z1, z2]
+    simp [possession, e]
+
+/-- Without `settled`, present possession meets the rest, and after a taking it sides with the taker. -/
+theorem settled_needed (a b : R) (ne : a ≠ b) :
+    (∀ y : R, AE.Claim.present [] y) ∧
+    (∀ h x, AE.Claim.present h x → ∀ y : R, AE.Claim.present (some x :: h) y ↔ y = x) ∧
+    (∀ h x, AE.holder h = some x → AE.Claim.present h x → ∀ y : R, AE.Claim.present (none :: h) y) ∧
+    (∀ h, (∀ x, AE.holder h = some x → ¬ AE.Claim.present h x) → ∀ y : R, AE.Claim.present (none :: h) y ↔ AE.Claim.present h y) ∧
+    AE.Claim.present [some b, some a] b ∧ ¬ possession [some b, some a] b := by
+  refine ⟨fun y => Or.inr rfl, fun h x _ y => ?_, fun h x _ _ y => Or.inr rfl, fun h n y => ?_, Or.inl rfl, ?_⟩
+  · simp [AE.Claim.present, AE.holder, eq_comm]
+  · cases e : AE.holder h with
+    | none => exact ⟨fun _ => Or.inr e, fun _ => Or.inr rfl⟩
+    | some x => exact absurd (Or.inl e) (n x e)
+  · simp [possession, AE.r, AE.holder, ne.symm, ne]
+
+/-- **Force moves nothing.** However long others hold the good, if it was never let go it stays the entitled robot's. -/
+theorem force_moves_nothing (a : R) (h : AE.Hist R) (e : AE.r h = some a) :
+    ∀ l : AE.Hist R, (∀ g ∈ l, g ≠ none) → AE.r (l ++ h) = some a := by
+  intro l
+  induction l with
+  | nil => intro _; exact e
+  | cons g l ih =>
+    intro n
+    have q := ih (fun u hu => n u (List.mem_cons_of_mem _ hu))
+    have ng := n g (List.mem_cons_self ..)
+    rw [List.cons_append, AE.r, q]
+    by_cases w : g = some a <;> simp [w, ng]
+
+/-- A body used first by its own robot, and never let go, stays its robot's whoever controls it since. -/
+theorem body_settled (L : Law R) (c : Conditions L) (o : R) (l : AE.Hist R) (n : ∀ g ∈ l, g ≠ none) (y : R) :
+    L (l ++ [some o]) y ↔ y = o := by
+  rw [settled_unique L c, possession, force_moves_nothing o [some o] (by simp [AE.r]) l n]
+  simp [eq_comm]
+
+/-- Rounds marked `true` are takings that a holder free to object let pass; read as letting go, each is a release first. -/
+def accepted : List (AE.Holder R × Bool) → AE.Hist R
+  | [] => []
+  | (g, true) :: t => g :: none :: accepted t
+  | (g, false) :: t => g :: accepted t
+
+omit [DecidableEq R] in
+theorem objected_same : ∀ t : List (AE.Holder R × Bool), (∀ u ∈ t, u.2 = false) → accepted t = t.map (·.1) := by
+  intro t
+  induction t with
+  | nil => intro _; rfl
+  | cons u t ih =>
+    intro n
+    obtain ⟨g, b⟩ := u
+    have hb : b = false := n (g, b) (List.mem_cons_self ..)
+    subst hb
+    simp [accepted, ih (fun u hu => n u (List.mem_cons_of_mem _ hu))]
+
+theorem accepted_moves (a b : R) (t : List (AE.Holder R × Bool)) (held : AE.holder (accepted t) = some a)
+    (own : AE.r (accepted t) = some a) : AE.r (accepted ((some b, true) :: t)) = some b := by
+  have e : AE.r (none :: accepted t) = none := by simp [AE.r, own, held]
+  rw [accepted, AE.r, e]
+  simp
+
+theorem only_entitled_accepts (a b c : R) (hb : b ≠ a) (hc : c ≠ a) (t : List (AE.Holder R × Bool))
+    (held : AE.holder (accepted t) = some c) (own : AE.r (accepted t) = some a) :
+    AE.r (accepted ((some b, true) :: t)) = some a := by
+  have e : AE.r (none :: accepted t) = some a := by simp [AE.r, own, held, hc]
+  rw [accepted, AE.r, e]
+  simp [hb]
+
+/-- While conditions stay the same, each of `g` grounds is heard at most once: at most `g` hearings. -/
+theorem hearings_bounded (g n : Nat) (heard : Fin n → Fin g) (once : Function.Injective heard) : n ≤ g :=
+  AE.inj_le n g heard once
+
+end AE.Settled
