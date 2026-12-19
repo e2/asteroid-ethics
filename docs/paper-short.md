@@ -18,7 +18,7 @@ answerability, where an earlier dialogue, actual or prevented by force, binds ev
 its robot's and no rival verdict survives, and every rival standard fails the test (Lean, at every horizon
 and for any number of robots). (2) Among all standards, for any number of goods and even where one good's
 verdict depends on the others' histories, those that pass the test and start afresh once their dialogues
-lapse give first possession and nothing else (Lean, at every horizon). (3) The one normative premise, that a
+lapse give first possession and nothing else (Lean, at every horizon); one room is excepted, so that everyone has somewhere to argue. (3) The one normative premise, that a
 justified rule passes the test, follows from publicity, that a justified rule permits its own advocacy by
 everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form);
 publicity itself stays a normative premise. (4) Proportionate defence is the only reading
@@ -166,9 +166,9 @@ itself permits every one. Neither suffices alone, and the witnesses are two of t
 privileged robot may argue for is argumentative and fails the test (`argumentative_not_enough`), and a rule
 no one may argue for is universal and fails it (`universal_not_enough`).
 
-Universality here covers the proposals that robots can make from what they hold (R18). A robot that comes when every room is taken
-makes none, and lasting title in every room then bars it from arguing anywhere (`tenure_bars`). If universality covers everyone bound,
-some room must stay open to all. One is enough: used by turns, it gives every robot, later arrivals included, a secure chance
+Formally, universality covers the proposals that robots can make from what they hold. A robot that comes when every room is taken
+makes none, and lasting title in every room then bars it from arguing anywhere (`tenure_bars`). So we read universality as covering everyone
+bound (R18), and some room must stay open to all, outside the test. One is enough: used by turns, it gives every robot, later arrivals included, a secure chance
 to argue, and first possession holds in all the others (`forum_secure`, `forum_elsewhere`).
 
 "Publicity" also names weaker premises, and the refutations need only the weakest: that a justified rule
@@ -274,7 +274,7 @@ bounds rather than proved at every length. Why anyone should argue at all is out
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-ownership and first
 possession of what arguing uses follow from the self-application test and fresh start, among all standards
-and for any number of goods, short of one room if everyone, holder or not, must have somewhere to argue. Persistence follows from openness. Possession of the goods arguing doesn't
+and for any number of goods, except for one room, which stays open so that everyone, holder or not, has somewhere to argue. Persistence follows from openness. Possession of the goods arguing doesn't
 need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
 after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
 exemption lasts, and names that reading as the one choice the test leaves. The step from all of this to

@@ -109,8 +109,8 @@ an outside view:
 1. **The bridge** (justification.md §9). The refutations need only that a justified rule permits each
    proposer's means (`means_refutes`). Is that premise argumentation ethics' own, or is the step to it from
    "a justified rule permits its own advocacy" (`bridge_of_publicity`) one Hoppe doesn't take?
-2. **Publicity's variants** (justification.md §9). Does universality cover every robot, or only proposals made from what one holds (R18)?
-   Read over robots it costs lasting title in one room (#62). Publicity, the challenge premise (`bridge_on_challenged`),
+2. **Publicity's variants** (justification.md §9). Universality is read as covering every robot, not only those that
+   hold somewhere to argue (R18), which costs lasting title in one room (#62). Is that the right reading, and why should it stop at room? Publicity, the challenge premise (`bridge_on_challenged`),
    the bridge itself and a protected set's version (`bridge_Q`) are different premises. Which does the
    literature use, and does the paper ever cite a stronger one than its results need?
 3. **Acquisition** (premises.md D2, P1, R10, R11, R16, R17). Title to an unclaimed good begins with control: the

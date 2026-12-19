@@ -10,7 +10,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds; checked in Lean |
-| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | narrowed: the assumption is named (R18), and its price is one open room (#62) |
+| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) |
 | 3 | From using to having a right | everything, self-ownership included | holds: R2 is a premise |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | holds: a definition for bodies |
@@ -57,12 +57,12 @@ notice, because a *proposal* was defined as something a holder makes. A robot th
 
 "The owner may let it in" is a weak answer. A slave may also argue by its master's leave, and the model counts that as a refutation of slavery.
 
-**What has been done.** The silent assumption now has a name, R18: universality covers the proposals robots can make *from what they
-hold*. Its rival covers robots: everyone bound by a rule must have a secure chance to propose it, at no one's leave. The choice has an
-exact price (#62):
-- *With R18*, first possession stands in every room, and a justified rule may silence those who come late.
-- *With the rival*, lasting title must give way in some room, and one is enough. A single room open to everyone by turns serves any number
-  of robots, later arrivals included, while first possession stays as it was in all the others (`forum_secure`, `forum_elsewhere`).
+**What has been done.** The silent assumption was that universality covers only the proposals robots can make *from what they hold*. It has
+been replaced by R18: everyone bound by a justified rule must have a secure chance to propose it, at no one's leave. That is what the premise
+says in words ("by everyone it applies to"), and a universality that covers owners alone is close to the privilege it was meant to exclude.
+
+The price is exact (#62). Lasting title gives way in one room, and one is enough: a single room open to everyone by turns serves any number of
+robots, later arrivals included, and first possession stays as it was in all the others (`forum_secure`, `forum_elsewhere`).
 
 | Rule | Title lasts in every room | Everyone has a secure chance to argue | One at a time |
 |---|---|---|---|
@@ -70,10 +70,10 @@ exact price (#62):
 | one forum by turns, the rest owned | all but one | yes, after a wait | yes |
 | one room shared, the rest owned | all but one | yes, at once | no |
 
-**Which to choose.** The rival is the better reading. It is what the premise says in words ("by everyone it applies to"), and a universality that
-covers owners alone is close to the privilege it was meant to exclude. R18 can be defended by saying that a rule owes people permission and
-not opportunity, but here permission is the very thing that is missing. The headline results haven't been changed: they are stated with R18, and the
-amendment for the rival is one open room.
+So the result is now *first possession, except for one room open to all*. The self-application test can't bind in that room, since it would give its first
+holder lasting title. That is an exception made by a premise, not something the test finds.
+
+**The best reply to the change.** A rule owes people permission and not opportunity. But here permission is the very thing that is missing.
 
 **What remains open.**
 - *Why the demand binds.* That everyone needs a secure chance is a premise. It isn't proved here, only priced.
@@ -81,8 +81,9 @@ amendment for the rival is one open room.
   cap on length, the delay is bounded (`bounded_wait`). An urgent objection may still come too late.
 - *Which room.* If a room is set aside before anyone takes it, nobody loses one. In a world already fully owned someone must give one up, and
   nothing here says who, or whether they are owed compensation.
-- *Fuel.* Turns work because a room is there again afterwards. What arguing uses up can't be shared that way, so one who lacks
-  sustenance is still left with #26.
+- *Fuel.* Turns work because a room is there again afterwards. What arguing uses up can't be shared that way. But a rule that forbids a robot
+  all the fuel there is also bars it from arguing, so whoever accepts R18 for room has to say why it stops there. For the last unit the answer is
+  that two can't both be guaranteed it (`last_unit_no_room`). For a surplus that answer fails, and a duty to give may follow (#26).
 - *Getting there.* A forum helps only those who can reach it, so a right of way may be needed as well. The model has no distances.
 
 ### 3. From using to having a right
@@ -238,10 +239,10 @@ objections published alongside.
 
 If all of this is granted, what remains is still worth having, but it is narrower than "libertarian law derived from argument":
 - a precise *conditional*: given equal standing to argue, exclusivity, openness and fresh start, first possession is the only
-  verdict on a history of holding, except that one room may have to stay open to all;
+  verdict on a history of holding, except for one room that stays open to all;
 - a map of which premise each libertarian claim costs, including claims libertarians take as obvious;
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
-**Where to start.** Criticism 2 has been narrowed to a choice between two premises. Next come 1 and 4, which mostly call for more careful claims. Criticism 3 is
+**Where to start.** Criticism 2 has been accepted for room, and presses next on fuel. Then come 1 and 4, which mostly call for more careful claims. Criticism 3 is
 the deepest, and may have no answer within this approach.

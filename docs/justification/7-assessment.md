@@ -4,7 +4,8 @@
 
 **What is shown.**
 - Self-ownership follows from two parts of answerability, the standard the self-application test singles
-  out, plus the facts of arguing. Possession of scarce goods follows if `reliance` holds.
+  out, plus the facts of arguing. Possession of scarce goods follows if `reliance` holds, except
+  for one room that stays open to all (R18, #62).
 - In Lean, for every horizon and any number of robots and goods: possession, self-ownership, and that
   answerability passes the self-application test. Every rival fails it at every length from two rounds.
 - With degrees of force, for any number of robots and any scale of force: a reading passes the test and is

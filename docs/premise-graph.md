@@ -51,7 +51,7 @@ on its own line.
 | Custody of drones (#11) | argumentative justification, universality, closure, use, R2, R3, R8, R9, R12, F7 |
 | Burdens (#40) | *core*, R7, R14 |
 | Risk on the aggressor (#53) | argumentative justification, universality, closure, use, R2, R3, R7‴, R15, the parties' choice |
-| One room open to all (#62) | a chance for everyone, F3 |
+| One room open to all (#62) | R18, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -89,9 +89,9 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R15 | normative | The aggressor's risk |
 | R16 | reading | Use, not need |
 | R17 | normative | Proposals are acts, not contents |
-| R18 | normative | Proposals come from what one holds |
+| R18 | normative | A secure chance to argue for everyone |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
-| a chance for everyone | normative | Every robot must have a secure chance to argue |
+| holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
 | F2 | fact | Role symmetry |
 | F3 | fact | Arguing needs some goods |
@@ -139,7 +139,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | R11 | gives in part | R16 + F9 | for goods that can serve in arguing: `argued_from`, `not_argued_from` |
 | R10 | gives in part | F8 | for a robot that holds its goods for a principal |
 | #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
-| #3 | used by | title + F3 + R18 | `counts_iff`, `verdict`; R18 only for title in *every* room (`tenure_bars`) |
+| #3 | used by | title + F3 + R18 | `counts_iff`, `verdict`; R18 excepts one room (`forum_elsewhere`) |
 | #4 | used by | #3 + R16 + F9 | `argued_from` |
 | #4 | used by | #3 + R11 | `r_relabel_goods` |
 | #4 | used by | #3 + R10 | `duress_forces_reliance` |
@@ -150,8 +150,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #11 | used by | R1 + R8 + R9 + F7 | `commissioning`, `prevention_selects_custody` |
 | #40 | used by | title + R7 + R14 | `consent_test`; under contact instead of R14, consent is a convention |
 | #53 | used by | the test + R15 + R7‴ + the parties' choice | `owed_dilemma`, `risk_run`; R15 chooses among readings that pass the test; the parties' choice is premised (#51) |
-| #62 | used by | a chance for everyone + F3 | `tenure_bars`, `forum_secure` |
-| R18 | rival | a chance for everyone | two readings of whom universality covers |
+| #62 | used by | R18 + F3 | `tenure_bars`, `forum_secure` |
+| R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
 | R7 | rival | R7‴ | `settled_not_unique` |

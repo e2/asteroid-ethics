@@ -7025,8 +7025,8 @@ turns by the clock are rules of the model's form (D3).
 * `TenureAt`: a robot that has held the room in every round so far may use it next, and no one else may. It is
   the least that the self-application test and first possession give a holder.
 * `Secure`: whatever happens, every robot will have, from any time on, a stretch of any finite length in which the rule
-  lets it use some room. No one's leave is needed, since the rule gives it whatever the others do. This is universality read over robots, not over
-  the proposals that holders can make.
+  lets it use some room. No one's leave is needed, since the rule gives it whatever the others do. This is R18, universality read over robots, not
+  over the proposals that holders can make.
 
 The two conflict, and the price is exactly one room. No rule gives tenure in every room and is secure
 (`tenure_bars`); for any room, some rule is secure and keeps first possession in all the others (`forum_secure`,
