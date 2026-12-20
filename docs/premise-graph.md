@@ -69,6 +69,7 @@ on its own line.
 | The innocent holder (#74) | R6, R7, R21 |
 | When the way is closed (#75) | argumentative justification, universality, R5, R6, R7, R18, R19, R21, open start, R23, F1, F4 |
 | How one comes to be shut in (#76) | R5, R19, R21, open start, F4 |
+| Moving is scarce too (#77) | R5, R19, R20, R21, open start, F4 |
 <!-- roots:end -->
 
 ## The premises
@@ -154,6 +155,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #74 | result | The innocent holder |
 | #75 | result | When the way is closed |
 | #76 | result | How one comes to be shut in |
+| #77 | result | Moving is scarce too |
 
 ## The dependencies
 
@@ -203,6 +205,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #74 | used by | R6 + R7 + R21 | `notice_keeps`, `private_excuse` |
 | #75 | used by | publicity + R18 + R19 + R21 + R23 + R5 + R6 + R7 + open start + F1 + F4 | `step_refuted_body`, `step_refuted_room`, `arrival_counts` |
 | #76 | used by | R5 + R19 + R21 + open start + F4 | `shut_in`, `passage_takes` |
+| #77 | used by | R5 + R19 + R20 + R21 + open start + F4 | `at_will_collides`, `full_stuck`, `trail_takes` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

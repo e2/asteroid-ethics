@@ -115,8 +115,10 @@ holder lasting title. That is an exception made by a premise, not something the 
   is therefore one room and the way to it. Dominiak, a defender of first possession, goes further: title gives way wherever it closes the only way to a place someone may
   use. That needs a further premise, that a permission covers what using it needs. As a general principle it conflicts with the model, since it would open bodies
   as well as land (`step_refuted_body`, #75). Nor is one shut in without a part in it: whoever came by a way and can't leave
-  crossed what was another's already, or has let part of the way go since (`shut_in`, #76). What remains is a robot that began inside, and a traveller ringed while
-  crossing open land, if moving on lets the path go. They have the way to the open room and nothing more (open question 019).
+  crossed what was another's already, or has let part of the way go since (`shut_in`, #76). A right to pass short of title wouldn't help: two such rights
+  collide even where no one owns the land, and one can be shut in by others merely standing there (`at_will_collides`, `ringed`, #77). What remains is a price, and the
+  model accepts it: a robot that began inside, or was ringed while crossing open land, has the way to the open room and nothing more, and an owner may refuse to
+  sell it passage (open question 019). Whoever finds that unacceptable needs a duty toward those in need, which the model doesn't have (criticism 9).
 
 ### 3. From using to having a right
 

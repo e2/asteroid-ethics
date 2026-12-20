@@ -9023,3 +9023,75 @@ theorem shut_in (h : List (Round R K)) (x : R) (w : K → Prop)
   · exact absurd ⟨j, l, r, hj, e, q⟩ n
 
 end AE.Whole
+
+/-! ## Moving is scarce too (#77; open question 019)
+
+A right to pass, held beside another's title, would have to be a third thing between title and a bare permission. It isn't one.
+* Two robots can't both have a secure right to the same place at the same time, whether either of them owns it or not (`at_will_collides`). Shared by turns
+  it is consistent (`turns_share`), but that divides the use of the place in time, and nothing here says whose turn is when: that is for agreement.
+* One can be shut in where no one owns anything: by others standing still (`ringed`), and where every place is taken no one can move at all, whatever the
+  rule (`full_stuck`). A move here needs a place that was empty before; robots that change places all at once are left out.
+* Letting a traveller keep the path behind it doesn't protect it: then whoever walks round it once owns the ring (`trail_takes`). -/
+
+namespace AE.Move
+
+variable {R K : Type}
+
+/-- **Rights to pass collide.** If what a robot may use no one else may use at that time (R19, F4), two robots can't both have the right to pass. -/
+theorem at_will_collides (may : R → K → Prop) (secure : ∀ j x, may x j → ∀ y, may y j → y = x) (x y : R) (ne : x ≠ y) (j : K) :
+    ¬ (may x j ∧ may y j) := fun h => ne (secure j y h.2 x h.1)
+
+/-- By turns two robots can share a place: at each time it is one's alone, and each one's turn always comes again. -/
+theorem turns_share (x b : R) : ∃ may : Nat → R → Prop, (∀ t y z, may t y → may t z → y = z) ∧
+    (∀ t, ∃ s, t ≤ s ∧ may s x) ∧ ∀ t, ∃ s, t ≤ s ∧ may s b := by
+  refine ⟨fun t y => y = if t % 2 = 0 then x else b, fun t y z hy hz => hy.trans hz.symm, fun t => ⟨2 * t, by omega, ?_⟩,
+    fun t => ⟨2 * t + 1, by omega, ?_⟩⟩
+  · simp
+  · simp
+
+/-- From where they stand, each robot stays or goes to a place next to it that was empty. -/
+def Moves (next : K → K → Prop) (now later : R → K) : Prop :=
+  ∀ x, later x = now x ∨ (next (now x) (later x) ∧ ∀ y, now y ≠ later x)
+
+/-- **Shut in with no one owning anything.** As long as others stand on every place next to it, a robot stays where it is. -/
+theorem ringed (next : K → K → Prop) (pos : Nat → R → K) (go : ∀ t, Moves next (pos t) (pos (t + 1))) (x : R)
+    (ring : ∀ t k, next (pos 0 x) k → ∃ y, pos t y = k) : ∀ t, pos t x = pos 0 x := by
+  intro t
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rcases go t x with h | ⟨h, e⟩
+    · exact h.trans ih
+    · rw [ih] at h
+      obtain ⟨y, hy⟩ := ring t _ h
+      exact absurd hy (e y)
+
+/-- **Where every place is taken, no one can move**, whatever the rule permits. -/
+theorem full_stuck (next : K → K → Prop) (pos : Nat → R → K) (go : ∀ t, Moves next (pos t) (pos (t + 1)))
+    (full : ∀ k, ∃ y, pos 0 y = k) : ∀ t, pos t = pos 0 := by
+  intro t
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    funext x
+    rcases go t x with h | ⟨_, e⟩
+    · rw [h, ih]
+    · obtain ⟨y, hy⟩ := full (pos (t + 1) x)
+      exact absurd (by rw [ih]; exact hy) (e y)
+
+end AE.Move
+
+namespace AE.Whole
+
+variable {R K : Type} [DecidableEq R]
+
+/-- **If walking over open land kept it, one walk round would own the ring**: no one else may then enter any place on it, in or out. -/
+theorem trail_takes (h : List (Round R K)) (b : R) (ring : K → Prop)
+    (walked : ∀ j, ring j → ∃ l r, track h (.good j) = l ++ .use b :: r ∧ opens title r b ∧ ¬ LetGo b l (.use b :: r)) (j : K) (hj : ring j) (y : R) :
+    opens title (track h (.good j)) y ↔ y = b := by
+  obtain ⟨l, r, e, o, n⟩ := walked j hj
+  have t : title (.use b :: r) = some b := by rcases o with o | o <;> simp [title, o]
+  have q := (kept_or_let_go b _ t l).resolve_right n
+  simp [opens, e, q, eq_comm]
+
+end AE.Whole

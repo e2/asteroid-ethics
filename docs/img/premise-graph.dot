@@ -80,6 +80,7 @@ digraph premises {
   "#74" [fillcolor="#dddddd", color="#555555", label=<<b>#74</b><br/>The innocent holder>];
   "#75" [fillcolor="#dddddd", color="#555555", label=<<b>#75</b><br/>When the way is closed>];
   "#76" [fillcolor="#dddddd", color="#555555", label=<<b>#76</b><br/>How one comes<br/>to be shut in>];
+  "#77" [fillcolor="#dddddd", color="#555555", label=<<b>#77</b><br/>Moving is scarce too>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -284,6 +285,14 @@ digraph premises {
   "open start" -> j41 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F4" -> j41 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j41 -> "#76" [color="#2b62b5", penwidth=1.3];
+  j42 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j42 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j42 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j42 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j42 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "open start" -> j42 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F4" -> j42 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j42 -> "#77" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

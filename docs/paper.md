@@ -167,6 +167,7 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    In one model with bodies, rooms, arguing, gifts, recovery, force against a wrong and the open room, eleven such conditions are consistent, fix who may use each body
    and each room outside the open one, and none follows from the others (`fixed`, `independent`, #71). Where rooms are short, a case whose hearing would free one
    goes first, by R18 and R20 (`freeing_first`, #72). The exception takes in the way to the open room as well (`way_secure`, #73).
+   No wider right to pass follows: two such rights collide even on unowned land (`at_will_collides`, #77).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides
