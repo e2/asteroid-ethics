@@ -74,6 +74,7 @@ on its own line.
 | Why a permitted use may go on (#79) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F9 |
 | Title to a use (#80) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F4, F9 |
 | When someone has let go (#81) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F9 |
+| A use by another's leave (#82) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F1, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -165,6 +166,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #79 | result | Why a permitted use may go on |
 | #80 | result | Title to a use |
 | #81 | result | When someone has let go |
+| #82 | result | A use by another's leave |
 
 ## The dependencies
 
@@ -220,6 +222,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #79 | used by | publicity + R17 + R19 + R21 + R23 + F9 + R5 + open start | `acts_iff`, `acts_unique`, `term_cuts` |
 | #80 | used by | R5 + R19 + R21 + R24 + open start + F4 | `scope_unique`, `never_closed`, `keep_subject` |
 | #81 | used by | R5 + R17 + R21 + R24 + open start + F9 | `lapse_unique`, `finish_iff`, `neglect_moves` |
+| #82 | used by | R5 + R19 + R21 + R24 + open start + F1 | `loan_unique`, `consent_needs_leave`, `loan_costs_lender_only` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

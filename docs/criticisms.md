@@ -266,7 +266,8 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
 - *What was taken up?* Holding is primitive, so nothing says how much land, air or spectrum one act of use acquires.
 - *Abandonment.* What counts as letting go is only bounded: a taker's use can't count as the owner's neglect, and a set time out of use cuts off any act
   that pauses longer (#81). Between those bounds it is a convention, and if only an express act counts, what its owner never gives up stays closed for good
-  (`dead_hand`). Nor is it settled that a lender may have its thing back (open question 020).
+  (`dead_hand`). That a lender may have its thing back
+  rests on reading R24 of uses in one's own right (#82), which consent to touch requires for bodies and nothing forces for goods (open question 020).
 - *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
   rule may condemn most existing titles without saying whose they are.
 

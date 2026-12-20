@@ -9704,3 +9704,281 @@ theorem let_in (L : Law R) (use : ∀ h x, L h x → ∀ y, L (.use x :: h) y �
   fun p => ne ((use h y leave x).1 p)
 
 end AE.Lapse
+
+/-! ## A use by another's leave (#82; open question 020)
+
+R24 says that a permitted use may go on until its user lets go. Read of every permission it leaves no room for leave: nobody could ever be let near another's body, even with its
+consent (`consent_needs_leave`), and whoever is lent a thing has it for good (`let_in`, #81). So two things are told apart: `own`, who decides about a thing, and `may`, who may use it
+now. A use in one's own right goes on until one lets go. A use by leave goes on until its user lets go or the one who gave leave ends it.
+
+With that, the conditions fix one rule for lending (`loan_unique`, `loan_meets`). Title never moves by a loan (`own_stays`). Only the two of them can end one (`guest_goes_on`). And
+leaving every loan out of a history takes a permission from nobody but the lender, who can have it back at will (`loan_costs_lender_only`): so whoever is sent away is where it would
+have been without the loan. That isn't so of a time limit set by the rule (#78), which ends what its user had without anyone's leave. -/
+
+namespace AE.Loan
+
+variable {R : Type}
+
+/-- **Without leave, no consent.** If a robot may always use its own body, and whoever is permitted a use has it alone until it lets go, then no one else is ever permitted to use that
+body, whatever its robot has agreed to. -/
+theorem consent_needs_leave {E : Type} (use : R → E) (L : List E → R → Prop) (x : R) (body : ∀ h, L h x) (goOn : ∀ h y, L h y → ∀ z, L (use y :: h) z ↔ z = y) (h : List E) (y : R)
+    (ne : y ≠ x) : ¬ L h y :=
+  fun p => ne ((goOn h y p x).1 (body _)).symm
+
+inductive Ev (R : Type) where
+  | use (x : R)
+  | quit (x : R)
+  | lend (x y : R)
+  | fetch (x : R)
+
+/-- Its owner, if it has one, and whom the owner has let in. -/
+abbrev State (R : Type) := Option (R × Option R)
+
+variable [DecidableEq R]
+
+def step : Ev R → State R → State R
+  | .use z, none => some (z, none)
+  | .use _, some s => some s
+  | .quit _, none => none
+  | .quit z, some (o, g) => if z = o then none else if g = some z then some (o, none) else some (o, g)
+  | .lend _ _, none => none
+  | .lend x y, some (o, g) => if x = o ∧ y ≠ o then some (o, some y) else some (o, g)
+  | .fetch _, none => none
+  | .fetch x, some (o, g) => if x = o then some (o, none) else some (o, g)
+
+def st : List (Ev R) → State R
+  | [] => none
+  | e :: h => step e (st h)
+
+def ownS : State R → R → Prop
+  | none, _ => True
+  | some (o, _), y => y = o
+
+def mayS : State R → R → Prop
+  | none, _ => True
+  | some (o, none), y => y = o
+  | some (_, some g), y => y = g
+
+/-- Who decides about the thing: its owner, or anyone while it is open. -/
+def own (h : List (Ev R)) (y : R) : Prop := ownS (st h) y
+/-- Who may use it now. -/
+def may (h : List (Ev R)) (y : R) : Prop := mayS (st h) y
+
+/-- `O h y`: the thing is `y`'s to decide about. `U h y`: `y` may use it. -/
+structure Conditions (O U : List (Ev R) → R → Prop) : Prop where
+  start : ∀ y, O [] y ∧ U [] y
+  /- R19, R24: a use in one's own right is one's alone, and may go on -/
+  use : ∀ h x, O h x → U h x → ∀ y, (O (.use x :: h) y ↔ y = x) ∧ (U (.use x :: h) y ↔ y = x)
+  /- a use by leave settles nothing, and neither does a forbidden one (R21) -/
+  other : ∀ h x, ¬ (O h x ∧ U h x) → ∀ y, (O (.use x :: h) y ↔ O h y) ∧ (U (.use x :: h) y ↔ U h y)
+  /- an owner may let another in -/
+  lend : ∀ h x y, (∀ z, O h z ↔ z = x) → y ≠ x → ∀ z, (O (.lend x y :: h) z ↔ z = x) ∧ (U (.lend x y :: h) z ↔ z = y)
+  /- and end it -/
+  fetch : ∀ h x, (∀ z, O h z ↔ z = x) → ∀ z, (O (.fetch x :: h) z ↔ z = x) ∧ (U (.fetch x :: h) z ↔ z = x)
+  noLend : ∀ h x y, ¬ ((∀ z, O h z ↔ z = x) ∧ y ≠ x) → ∀ z, (O (.lend x y :: h) z ↔ O h z) ∧ (U (.lend x y :: h) z ↔ U h z)
+  noFetch : ∀ h x, ¬ (∀ z, O h z ↔ z = x) → ∀ z, (O (.fetch x :: h) z ↔ O h z) ∧ (U (.fetch x :: h) z ↔ U h z)
+  /- R5: an owner that lets go leaves the thing open; a guest that does leaves it to the owner -/
+  quit : ∀ h x, O h x → ∀ z, O (.quit x :: h) z ∧ U (.quit x :: h) z
+  back : ∀ h x, ¬ O h x → U h x → ∀ z, (O (.quit x :: h) z ↔ O h z) ∧ (U (.quit x :: h) z ↔ O h z)
+  noQuit : ∀ h x, ¬ O h x → ¬ U h x → ∀ z, (O (.quit x :: h) z ↔ O h z) ∧ (U (.quit x :: h) z ↔ U h z)
+
+/-- **One rule for lending.** -/
+theorem loan_unique (O U O' U' : List (Ev R) → R → Prop) (c : Conditions O U) (d : Conditions O' U') : ∀ h y, (O h y ↔ O' h y) ∧ (U h y ↔ U' h y) := by
+  intro h
+  induction h with
+  | nil => intro y; exact ⟨⟨fun _ => (d.start y).1, fun _ => (c.start y).1⟩, ⟨fun _ => (d.start y).2, fun _ => (c.start y).2⟩⟩
+  | cons e h ih =>
+    intro y
+    have eO : O h = O' h := funext fun z => propext (ih z).1
+    have eU : U h = U' h := funext fun z => propext (ih z).2
+    have join : ∀ {a b p q s t : Prop}, (a ↔ p) ∧ (b ↔ q) → (s ↔ p) ∧ (t ↔ q) → (a ↔ s) ∧ (b ↔ t) :=
+      fun u v => ⟨u.1.trans v.1.symm, u.2.trans v.2.symm⟩
+    cases e with
+    | use x =>
+      by_cases p : O h x ∧ U h x
+      · exact join (c.use h x p.1 p.2 y) (d.use h x (eO ▸ p.1) (eU ▸ p.2) y)
+      · exact join (c.other h x p y) (by rw [eO, eU]; exact d.other h x (by rw [← eO, ← eU]; exact p) y)
+    | lend x w =>
+      by_cases p : (∀ z, O h z ↔ z = x) ∧ w ≠ x
+      · exact join (c.lend h x w p.1 p.2 y) (d.lend h x w (by rw [← eO]; exact p.1) p.2 y)
+      · exact join (c.noLend h x w p y) (by rw [eO, eU]; exact d.noLend h x w (by rw [← eO]; exact p) y)
+    | fetch x =>
+      by_cases p : ∀ z, O h z ↔ z = x
+      · exact join (c.fetch h x p y) (d.fetch h x (by rw [← eO]; exact p) y)
+      · exact join (c.noFetch h x p y) (by rw [eO, eU]; exact d.noFetch h x (by rw [← eO]; exact p) y)
+    | quit x =>
+      by_cases p : O h x
+      · have a := c.quit h x p y
+        have b := d.quit h x (eO ▸ p) y
+        exact ⟨⟨fun _ => b.1, fun _ => a.1⟩, ⟨fun _ => b.2, fun _ => a.2⟩⟩
+      · by_cases q : U h x
+        · exact join (c.back h x p q y) (by rw [eO]; exact d.back h x (by rw [← eO]; exact p) (eU ▸ q) y)
+        · exact join (c.noQuit h x p q y) (by rw [eO, eU]; exact d.noQuit h x (by rw [← eO]; exact p) (by rw [← eU]; exact q) y)
+
+omit [DecidableEq R] in
+theorem sole (two : ∀ x : R, ∃ y, y ≠ x) (s : State R) (x : R) : (∀ z, ownS s z ↔ z = x) ↔ ∃ g, s = some (x, g) := by
+  constructor
+  · intro p
+    match s with
+    | none => obtain ⟨w, ne⟩ := two x; exact absurd ((p w).1 trivial) ne
+    | some (o, g) => have e := (p o).1 rfl; subst e; exact ⟨g, rfl⟩
+  · rintro ⟨g, rfl⟩ z; exact Iff.rfl
+
+theorem loan_meets (two : ∀ x : R, ∃ y, y ≠ x) : Conditions (own (R := R)) may where
+  start _ := ⟨trivial, trivial⟩
+  use h x p q y := by
+    simp only [own, may, st] at *
+    match e : st h with
+    | none => simp [step, ownS, mayS]
+    | some (o, none) => simp_all [step, ownS, mayS]
+    | some (o, some g) => simp_all [step, ownS, mayS]
+  other h x p y := by
+    simp only [own, may, st] at *
+    match e : st h with
+    | none => simp_all [ownS, mayS]
+    | some s => simp [step]
+  lend h x y p ne z := by
+    simp only [own, may, st] at *
+    obtain ⟨g, e⟩ := (sole two _ x).1 p
+    simp [e, step, ne, ownS, mayS]
+  fetch h x p z := by
+    simp only [own, may, st] at *
+    obtain ⟨g, e⟩ := (sole two _ x).1 p
+    simp [e, step, ownS, mayS]
+  noLend h x y p z := by
+    simp only [own, may, st] at *
+    rw [sole two] at p
+    match e : st h with
+    | none => simp [step]
+    | some (o, g) =>
+      have n : ¬ (x = o ∧ y ≠ o) := fun ⟨a, b⟩ => p ⟨⟨g, by rw [e, a]⟩, a ▸ b⟩
+      simp only [step, ite_eq_right n, iff_self, and_self]
+  noFetch h x p z := by
+    simp only [own, may, st] at *
+    rw [sole two] at p
+    match e : st h with
+    | none => simp [step]
+    | some (o, g) =>
+      have n : ¬ x = o := fun a => p ⟨g, by rw [e, a]⟩
+      simp only [step, ite_eq_right n, iff_self, and_self]
+  quit h x p z := by
+    simp only [own, may, st] at *
+    match e : st h with
+    | none => simp [step, ownS, mayS]
+    | some (o, g) => rw [e] at p; simp only [ownS] at p; simp [step, p, ownS, mayS]
+  back h x p q z := by
+    simp only [own, may, st] at *
+    match e : st h with
+    | none => rw [e] at p; exact absurd trivial p
+    | some (o, none) => rw [e] at p q; exact absurd q p
+    | some (o, some g) =>
+      rw [e] at p q; simp only [ownS, mayS] at p q; subst q
+      simp [step, p, ownS, mayS]
+  noQuit h x p q z := by
+    simp only [own, may, st] at *
+    match e : st h with
+    | none => simp [step]
+    | some (o, none) => rw [e] at p; simp only [ownS] at p; simp [step, p]
+    | some (o, some g) =>
+      rw [e] at p q; simp only [ownS, mayS] at p q
+      have n : ¬ g = x := fun a => q a.symm
+      simp [step, p, n]
+
+/-- **A loan never moves title**: whatever is lent, used and called back, the owner stays the owner until it lets go. -/
+theorem own_stays (o : R) (h : List (Ev R)) (p : ∃ g, st h = some (o, g)) : ∀ l : List (Ev R), Ev.quit o ∉ l → ∃ g, st (l ++ h) = some (o, g) := by
+  intro l
+  induction l with
+  | nil => intro _; exact p
+  | cons e l ih =>
+    intro n
+    obtain ⟨g, i⟩ := ih fun m => n (List.mem_cons_of_mem _ m)
+    simp only [List.cons_append, st, i]
+    cases e with
+    | use z => exact ⟨g, rfl⟩
+    | quit z =>
+      have ne : z ≠ o := fun a => n (a ▸ List.mem_cons_self ..)
+      by_cases q : g = some z
+      · exact ⟨none, by simp [step, ne, q]⟩
+      · exact ⟨g, by simp [step, ne, q]⟩
+    | lend x y =>
+      by_cases q : x = o ∧ y ≠ o
+      · exact ⟨some y, by simp only [step, ite_eq_left q]⟩
+      · exact ⟨g, by simp only [step, ite_eq_right q]⟩
+    | fetch x =>
+      by_cases q : x = o
+      · exact ⟨none, by simp only [step, ite_eq_left q]⟩
+      · exact ⟨g, by simp only [step, ite_eq_right q]⟩
+
+/-- **Only the two of them can end a loan**: until the guest lets go, or the owner lets go, calls it back or lends it to another, the thing is the guest's to use, against everyone. -/
+theorem guest_goes_on (o g : R) (h : List (Ev R)) (p : st h = some (o, some g)) : ∀ l : List (Ev R), Ev.quit g ∉ l → Ev.quit o ∉ l → Ev.fetch o ∉ l → (∀ y, Ev.lend o y ∉ l) →
+    ∀ y, may (l ++ h) y ↔ y = g := by
+  intro l a b c d
+  have k : st (l ++ h) = some (o, some g) := by
+    induction l with
+    | nil => exact p
+    | cons e l ih =>
+      have i := ih (fun m => a (List.mem_cons_of_mem _ m)) (fun m => b (List.mem_cons_of_mem _ m)) (fun m => c (List.mem_cons_of_mem _ m))
+        fun y m => d y (List.mem_cons_of_mem _ m)
+      simp only [List.cons_append, st, i]
+      cases e with
+      | use z => rfl
+      | quit z =>
+        have n1 : z ≠ o := fun q => b (q ▸ List.mem_cons_self ..)
+        have n2 : ¬ g = z := fun q => a (q ▸ List.mem_cons_self ..)
+        simp [step, n1, n2]
+      | lend x y =>
+        have n : ¬ (x = o ∧ y ≠ o) := fun q => d y (q.1 ▸ List.mem_cons_self ..)
+        simp only [step, ite_eq_right n]
+      | fetch x =>
+        have n : ¬ x = o := fun q => c (q ▸ List.mem_cons_self ..)
+        simp only [step, ite_eq_right n]
+  intro y
+  simp only [may, k, mayS]
+
+/-- The same history with every loan left out. -/
+def strip : List (Ev R) → List (Ev R)
+  | [] => []
+  | .lend _ _ :: h => strip h
+  | .fetch _ :: h => strip h
+  | .use x :: h => .use x :: strip h
+  | .quit x :: h => .quit x :: strip h
+
+/-- Without loans no one but the owner may use a thing that has one. -/
+theorem strip_st : ∀ h : List (Ev R), st (strip h) = (st h).map fun s => (s.1, none) := by
+  intro h
+  induction h with
+  | nil => rfl
+  | cons e h ih =>
+    cases e with
+    | use x => simp only [strip, st, ih]; match st h with
+      | none => rfl
+      | some s => rfl
+    | quit x => simp only [strip, st, ih]; match st h with
+      | none => rfl
+      | some (o, g) =>
+        by_cases a : x = o
+        · simp [step, a]
+        · by_cases b : g = some x <;> simp [step, a, b]
+    | lend x y => simp only [strip, st, ih]; match st h with
+      | none => rfl
+      | some (o, g) => simp only [step, Option.map_some]; split <;> rfl
+    | fetch x => simp only [strip, st, ih]; match st h with
+      | none => rfl
+      | some (o, g) => simp only [step, Option.map_some]; split <;> rfl
+
+/-- **A loan costs no one but the lender.** Leave every loan out of the history: the owner is the same, and whoever could use the thing then can use it with the loans too, the owner
+excepted, which can call the thing back. -/
+theorem loan_costs_lender_only (h : List (Ev R)) (y : R) : (own (strip h) y ↔ own h y) ∧
+    (may (strip h) y → may h y ∨ ∃ g, st h = some (y, some g) ∧ may (.fetch y :: h) y) := by
+  simp only [own, may, strip_st, st]
+  match e : st h with
+  | none => exact ⟨Iff.rfl, fun _ => Or.inl trivial⟩
+  | some (o, none) => exact ⟨Iff.rfl, fun p => Or.inl p⟩
+  | some (o, some g) =>
+    refine ⟨Iff.rfl, fun p => Or.inr ⟨g, ?_, ?_⟩⟩
+    · have q : y = o := p
+      rw [q]
+    · have q : y = o := p
+      simp [step, q, mayS]
+
+end AE.Loan
