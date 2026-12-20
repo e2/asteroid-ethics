@@ -9095,3 +9095,89 @@ theorem trail_takes (h : List (Round R K)) (b : R) (ring : K → Prop)
   simp [opens, e, q, eq_comm]
 
 end AE.Whole
+
+/-! ## A use with an end set by the rule (#78)
+
+"Whoever finds the microphone has it for ten minutes; then it is the next one's." The rule gives priority and exclusivity, and sets them an end. It meets every
+condition of #66 but one (`term_start`, `term_settled`, `term_release`, `term_idle`): that a permitted use is its user's alone in the next round too. At the end
+of the time anyone may take the thing while the finder still uses it (`term_ends`). So during peaceful use persistence comes from that condition, read as
+"a permitted use may go on" (R24), and only after a taking from R21. The count here runs only while the one entitled uses the thing. -/
+
+namespace AE.Settled
+
+variable {R : Type} [DecidableEq R]
+
+/-- Who has the good, and for how many more rounds of its own use. A finder gets `n` more; the count stops while others hold it. -/
+def left (n : Nat) : AE.Hist R → Option (R × Nat)
+  | [] => none
+  | some x :: h => match left n h with
+    | none => if n = 0 then none else some (x, n)
+    | some (o, k) => if x = o then (if k ≤ 1 then none else some (o, k - 1)) else some (o, k)
+  | none :: h => match left n h with
+    | none => none
+    | some (o, k) => if AE.holder h = some o then none else some (o, k)
+
+/-- The microphone rule: the finder's alone for its time, then open to the next. -/
+def term (n : Nat) : Law R := fun h y => ∀ o k, left n h = some (o, k) → y = o
+
+theorem term_start (n : Nat) (y : R) : term n [] y := by intro o k e; cases e
+
+theorem term_settled (n : Nat) (h : AE.Hist R) (x : R) (p : ¬ term n h x) (y : R) : term n (some x :: h) y ↔ term n h y := by
+  cases e : left n h with
+  | none => exact absurd (by intro o k q; rw [e] at q; cases q) p
+  | some s =>
+    obtain ⟨o, k⟩ := s
+    have ne : x ≠ o := fun q => p (by intro o' k' q'; rw [e] at q'; cases q'; exact q)
+    simp [term, left, e, ne]
+
+theorem term_release (n : Nat) (h : AE.Hist R) (x : R) (hh : AE.holder h = some x) (p : term n h x) (y : R) : term n (none :: h) y := by
+  cases e : left n h with
+  | none => simp [term, left, e]
+  | some s =>
+    obtain ⟨o, k⟩ := s
+    have q : x = o := p o k e
+    subst q
+    simp [term, left, e, hh]
+
+theorem term_idle (n : Nat) (h : AE.Hist R) (c : ∀ x, AE.holder h = some x → ¬ term n h x) (y : R) : term n (none :: h) y ↔ term n h y := by
+  cases e : left n h with
+  | none => simp [term, left, e]
+  | some s =>
+    obtain ⟨o, k⟩ := s
+    have q : ¬ AE.holder h = some o := fun q => c o q (by intro o' k' q'; rw [e] at q'; cases q'; rfl)
+    simp [term, left, e, q]
+
+/-- While its time runs it is the finder's alone. -/
+theorem term_alone (n : Nat) (h : AE.Hist R) (o : R) (k : Nat) (e : left n h = some (o, k)) (y : R) : term n h y ↔ y = o :=
+  ⟨fun p => p o k e, fun q o' k' e' => by rw [e] at e'; cases e'; exact q⟩
+
+theorem left_run (n : Nat) (x : R) : ∀ i, i < n → left n (List.replicate (i + 1) (some x)) = some (x, n - i) := by
+  intro i
+  induction i with
+  | zero => intro h; simp [left, show n ≠ 0 by omega]
+  | succ i ih =>
+    intro h
+    have q := ih (by omega)
+    rw [List.replicate_succ, left, q]
+    simp only [ite_true]
+    rw [ite_eq_right (by omega)]
+    congr 2
+
+/-- When its time is up, anyone may take it, though the finder is still using it: the one condition of #66 that fails. -/
+theorem term_ends (n : Nat) (x y : R) (ne : y ≠ x) :
+    term n (List.replicate n (some x)) x ∧ term n (List.replicate (n + 1) (some x)) y ∧
+      ¬ ∀ h x, term n h x → ∀ y : R, term n (some x :: h) y ↔ y = x := by
+  have a : term n (List.replicate n (some x)) x := by
+    cases n with
+    | zero => exact term_start 0 x
+    | succ m => intro o k e; rw [left_run (m + 1) x m (by omega)] at e; cases e; rfl
+  have b : term n (List.replicate (n + 1) (some x)) y := by
+    intro o k e
+    cases n with
+    | zero => simp [left] at e
+    | succ m =>
+      rw [List.replicate_succ, left, left_run (m + 1) x m (by omega)] at e
+      simp at e
+  exact ⟨a, b, fun c => ne ((c _ x a y).1 b)⟩
+
+end AE.Settled

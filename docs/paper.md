@@ -156,8 +156,8 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    shared by turns. There a reserve kept back from title serves everyone, if it is at most one unit short of the number of robots
    (`reserve_iff`, #65), and with too little for all no rule can be faulted for leaving someone out (R20, #64).
    There is also a route to title that doesn't start from the test, whose wording already gives the first holder tenure. If what nobody
-   has used is open, a permitted use is its user's alone (R19), a forbidden act changes nothing (R21), and letting go frees the good (R5), then
-   first possession is the only rule (`settled_unique`, #66). Here security covers every permitted use, argued from or not (R22). For bodies that much
+   has used is open, a permitted use is its user's alone (R19) and may go on (R24), a forbidden act changes nothing (R21), and letting go frees the good (R5), then
+   first possession is the only rule (`settled_unique`, #66). Without R24 a rule that gives a thing to its finder for a set time passes as well (`term_ends`, #78). Here security covers every permitted use, argued from or not (R22). For bodies that much
    follows from the need to object to what is done to one (`silent_body_protected`). For goods it doesn't: once a room is open to all, no one
    needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need.
    What extends security to them is that arguing finds out what a rule permits and doesn't change it (R23): whatever is secure while its user argues is

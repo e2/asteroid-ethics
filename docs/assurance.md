@@ -8,7 +8,7 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 590ba1c (2026-12-19, Lean 4.36.0, rustc
 1.93.1), in one uninterrupted run of 30 minutes (6.4 GB at most): all 480 Lean theorems of that commit checked with standard axioms only, every
-test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. Since then more have been added, 544 in all
+test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. Since then more have been added, 551 in all
 (uses outside argument, one model for the parts, which case comes first, ways, the innocent holder), and one definition corrected (#68); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
@@ -52,6 +52,7 @@ result needs of it.
 | that a permission covers what using it needs is refuted given the one model, for bodies and rooms alike; who gets to an unowned place may stay (#75) | `step_refuted_body`, `step_refuted_room`, `closed_ring`, `arrival_counts` | none | none | the conditions of #71; the ways are an input |
 | whoever came by a way and is shut in crossed what was already another's, or let part of the way go since; a secure passage displaces the owner (#76) | `kept_or_let_go`, `shut_in`, `passage_takes` | none | none | R5, R19, R21; what counts as letting go is an input; robots that began inside left out |
 | two robots can't both have a secure right to pass at one time; one can be shut in though no one owns anything; keeping one's trail would let a walk round another own the ring (#77) | `at_will_collides`, `turns_share`, `ringed`, `full_stuck`, `trail_takes` | none | none | R19, R20, R21, R5; a move needs a place that was empty before |
+| a rule that gives a thing to its finder for a set time meets every condition of the second route but that a permitted use may go on (#78) | `term_start`, `term_settled`, `term_release`, `term_idle`, `term_ends` | none | none | R5, R21; one good |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |
