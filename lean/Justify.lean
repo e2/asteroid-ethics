@@ -9482,3 +9482,225 @@ theorem walk_takes_nothing (h : List (Ev R Path)) (only : ∀ z w, S blocks h z 
   Or.inr fun z w s b => by rw [only z w s] at b; exact b.elim
 
 end AE.Scope
+
+/-! ## When has someone let go? (#81; C7)
+
+So far a round in which nobody uses a thing was the holder letting it go. Here not using it and giving it up are two events: `idle` and `quit x`. A *criterion* `C` says after which
+histories one more idle round ends a title. Carson's occupancy rule is `unused n` (so many idle rounds), and "only an express act" is the criterion that never holds.
+
+For every criterion exactly one rule meets the other conditions (`lapse_unique`, `lapse_meets`), so those conditions don't choose between them. Two things limit the choice:
+* a wrongful taker's use can't count as the owner's neglect, or force moves title (`neglect_moves`, R21);
+* an act of arguing has pauses. Every act can be finished, pauses included, exactly when no title ends by idling (`finish_iff`). A fixed time lets those finish whose pauses fit
+  (`short_pause`) and cuts off others, whatever the time (`unused_cuts`). So if no pause is the longest, only an express act ends a title (`express_only`).
+
+The price is `dead_hand`: what nobody gives up stays closed, though its owner never comes back. And letting others in for the meantime is no way out: under R24 whoever is let in shuts the
+owner out (`let_in`). That holds for a borrower and a tenant as well, so R24 needs to say whose permission it speaks of. -/
+
+namespace AE.Lapse
+
+variable {R : Type}
+
+inductive Ev (R : Type) where
+  | use (x : R)
+  | idle
+  | quit (x : R)
+
+/-- After the events so far, newest first: who may use the thing next. -/
+abbrev Law (R : Type) := List (Ev R) → R → Prop
+
+structure Conditions (C : List (Ev R) → Prop) (L : Law R) : Prop where
+  start : ∀ y, L [] y
+  use : ∀ h x, L h x → ∀ y, L (.use x :: h) y ↔ y = x
+  settled : ∀ h x, ¬ L h x → ∀ y, L (.use x :: h) y ↔ L h y
+  quit : ∀ h x, L h x → ∀ y, L (.quit x :: h) y
+  noQuit : ∀ h x, ¬ L h x → ∀ y, L (.quit x :: h) y ↔ L h y
+  lapse : ∀ h, C h → ∀ y, L (.idle :: h) y
+  pause : ∀ h, ¬ C h → ∀ y, L (.idle :: h) y ↔ L h y
+
+/-- The rule a criterion gives. -/
+def law (C : List (Ev R) → Prop) : Law R
+  | [], _ => True
+  | .use x :: h, y => (law C h x ∧ y = x) ∨ (¬ law C h x ∧ law C h y)
+  | .quit x :: h, y => law C h x ∨ law C h y
+  | .idle :: h, y => C h ∨ law C h y
+
+theorem lapse_meets (C : List (Ev R) → Prop) : Conditions C (law C) where
+  start _ := trivial
+  use h x p y := by simp [law, p]
+  settled h x p y := by simp [law, p]
+  quit h x p y := Or.inl p
+  noQuit h x p y := by simp [law, p]
+  lapse h c y := Or.inl c
+  pause h c y := by simp [law, c]
+
+/-- **One rule for each criterion**, whatever the criterion. -/
+theorem lapse_unique (C : List (Ev R) → Prop) (L : Law R) (c : Conditions C L) : ∀ h y, L h y ↔ law C h y := by
+  intro h
+  induction h with
+  | nil => intro y; exact ⟨fun _ => trivial, fun _ => c.start y⟩
+  | cons e h ih =>
+    intro y
+    cases e with
+    | use x =>
+      by_cases p : L h x
+      · rw [c.use h x p y, (lapse_meets C).use h x ((ih x).1 p) y]
+      · rw [c.settled h x p y, (lapse_meets C).settled h x (fun q => p ((ih x).2 q)) y]; exact ih y
+    | quit x =>
+      by_cases p : L h x
+      · exact ⟨fun _ => Or.inl ((ih x).1 p), fun _ => c.quit h x p y⟩
+      · rw [c.noQuit h x p y, (lapse_meets C).noQuit h x (fun q => p ((ih x).2 q)) y]; exact ih y
+    | idle =>
+      by_cases p : C h
+      · exact ⟨fun _ => Or.inl p, fun _ => c.lapse h p y⟩
+      · rw [c.pause h p y, (lapse_meets C).pause h p y]; exact ih y
+
+/-- Whoever may take the thing up has it alone until it gives it up itself, however long it pauses and whatever others do. -/
+def Finish (L : Law R) : Prop := ∀ h x, L h x → ∀ l, Ev.quit x ∉ l → ∀ y, L (l ++ .use x :: h) y ↔ y = x
+
+/-- No title ends by idling. -/
+def NeverIdle (L : Law R) : Prop := ∀ h x, (∀ y, L h y ↔ y = x) → ∀ y, L (.idle :: h) y ↔ y = x
+
+/-- The thing is open, or it is one robot's alone. -/
+theorem open_or_one (C : List (Ev R) → Prop) : ∀ h, (∀ y, law C h y) ∨ ∃ x, ∀ y, law C h y ↔ y = x := by
+  intro h
+  induction h with
+  | nil => exact Or.inl fun _ => trivial
+  | cons e h ih =>
+    cases e with
+    | use x =>
+      by_cases p : law C h x
+      · exact Or.inr ⟨x, (lapse_meets C).use h x p⟩
+      · have s := (lapse_meets C).settled h x p
+        exact ih.elim (fun o => absurd (o x) p) fun ⟨z, o⟩ => Or.inr ⟨z, fun y => (s y).trans (o y)⟩
+    | quit x =>
+      by_cases p : law C h x
+      · exact Or.inl fun _ => Or.inl p
+      · have s := (lapse_meets C).noQuit h x p
+        exact ih.elim (fun o => absurd (o x) p) fun ⟨z, o⟩ => Or.inr ⟨z, fun y => (s y).trans (o y)⟩
+    | idle =>
+      by_cases p : C h
+      · exact Or.inl fun _ => Or.inl p
+      · have s := (lapse_meets C).pause h p
+        exact ih.elim (fun o => Or.inl fun y => (s y).2 (o y)) fun ⟨z, o⟩ => Or.inr ⟨z, fun y => (s y).trans (o y)⟩
+
+/-- Every title began with a permitted use, and its holder hasn't given it up since. -/
+theorem title_from (C : List (Ev R) → Prop) (two : ∀ x : R, ∃ y, y ≠ x) (x : R) : ∀ h, (∀ y, law C h y ↔ y = x) →
+    ∃ l h', h = l ++ .use x :: h' ∧ law C h' x ∧ Ev.quit x ∉ l := by
+  obtain ⟨w, ne⟩ := two x
+  intro h
+  induction h with
+  | nil => intro o; exact absurd ((o w).1 trivial) ne
+  | cons e h ih =>
+    intro o
+    cases e with
+    | use z =>
+      by_cases p : law C h z
+      · have e := (o z).1 (((lapse_meets C).use h z p z).2 rfl)
+        subst e
+        exact ⟨[], h, rfl, p, by simp⟩
+      · obtain ⟨l, h', rfl, q, n⟩ := ih fun y => ((lapse_meets C).settled h z p y).symm.trans (o y)
+        exact ⟨.use z :: l, h', rfl, q, by simp [n]⟩
+    | quit z =>
+      by_cases p : law C h z
+      · exact absurd ((o w).1 (Or.inl p)) ne
+      · have k : ∀ y, law C h y ↔ y = x := fun y => ((lapse_meets C).noQuit h z p y).symm.trans (o y)
+        obtain ⟨l, h', rfl, q, n⟩ := ih k
+        refine ⟨.quit z :: l, h', rfl, q, fun m => ?_⟩
+        rcases List.mem_cons.1 m with m | m
+        · cases m; exact p ((k x).2 rfl)
+        · exact n m
+    | idle =>
+      by_cases c : C h
+      · exact absurd ((o w).1 (Or.inl c)) ne
+      · obtain ⟨l, h', rfl, q, n⟩ := ih fun y => ((lapse_meets C).pause h c y).symm.trans (o y)
+        exact ⟨.idle :: l, h', rfl, q, by simp [n]⟩
+
+/-- If no title ends by idling, only its holder's giving it up ends one. -/
+theorem stays (C : List (Ev R) → Prop) (n : NeverIdle (law C)) (x : R) (h : List (Ev R)) (o : ∀ y, law C h y ↔ y = x) :
+    ∀ l : List (Ev R), Ev.quit x ∉ l → ∀ y, law C (l ++ h) y ↔ y = x := by
+  intro l
+  induction l with
+  | nil => intro _; exact o
+  | cons e l ih =>
+    intro m y
+    have i := ih fun k => m (List.mem_cons_of_mem _ k)
+    cases e with
+    | idle => exact n _ x i y
+    | use z =>
+      by_cases p : law C (l ++ h) z
+      · have e := (i z).1 p; subst e; exact (lapse_meets C).use _ z p y
+      · exact ((lapse_meets C).settled _ z p y).trans (i y)
+    | quit z =>
+      have q : ¬ law C (l ++ h) z := fun p => m (by rw [(i z).1 p]; exact List.mem_cons_self ..)
+      exact ((lapse_meets C).noQuit _ z q y).trans (i y)
+
+/-- **Every act may be finished, pauses included, exactly when no title ends by idling.** -/
+theorem finish_iff (C : List (Ev R) → Prop) (two : ∀ x : R, ∃ y, y ≠ x) : Finish (law C) ↔ NeverIdle (law C) := by
+  constructor
+  · intro f h x o y
+    obtain ⟨l, h', rfl, p, n⟩ := title_from C two x h o
+    exact f h' x p (.idle :: l) (by simp [n]) y
+  · intro n h x p l m
+    exact stays C n x _ ((lapse_meets C).use h x p) l m
+
+/-- **Only an express act**: if no title ends by idling, the rule is the one whose criterion never holds. -/
+theorem express_only (C : List (Ev R) → Prop) (n : NeverIdle (law C)) : ∀ h y, law C h y ↔ law (fun _ => False) h y := by
+  refine lapse_unique _ _ ⟨fun _ => trivial, (lapse_meets C).use, (lapse_meets C).settled, (lapse_meets C).quit, (lapse_meets C).noQuit, fun _ f => f.elim, fun h _ y => ?_⟩
+  rcases open_or_one C h with o | ⟨x, o⟩
+  · exact ⟨fun _ => o y, fun p => Or.inr p⟩
+  · exact (n h x o y).trans (o y).symm
+
+/-- Idle rounds just past. -/
+def idles : List (Ev R) → Nat
+  | .idle :: h => idles h + 1
+  | _ => 0
+
+/-- Occupancy and use: after `n` idle rounds one more opens the thing. -/
+def unused (n : Nat) : List (Ev R) → Prop := fun h => n ≤ idles h
+
+theorem idles_run (x : R) (h : List (Ev R)) : ∀ k, idles (List.replicate k .idle ++ .use x :: h) = k := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih => rw [List.replicate_succ, List.cons_append, idles, ih]
+
+/-- A pause that fits keeps the thing its user's. -/
+theorem short_pause (n : Nat) (h : List (Ev R)) (x : R) (p : law (unused n) h x) : ∀ k, k ≤ n → ∀ y, law (unused n) (List.replicate k .idle ++ .use x :: h) y ↔ y = x := by
+  intro k
+  induction k with
+  | zero => intro _ y; exact (lapse_meets _).use h x p y
+  | succ k ih =>
+    intro le y
+    rw [List.replicate_succ, List.cons_append, (lapse_meets _).pause _ (by unfold unused; rw [idles_run]; omega) y]
+    exact ih (by omega) y
+
+/-- **And a longer one loses it, whatever the time.** -/
+theorem unused_cuts (n : Nat) (x y : R) (ne : y ≠ x) : law (unused n) (List.replicate (n + 1) .idle ++ [.use x]) y ∧ ¬ Finish (law (R := R) (unused n)) := by
+  have a : law (unused n) (List.replicate (n + 1) .idle ++ [.use x]) y := by
+    rw [List.replicate_succ, List.cons_append]
+    exact Or.inl (by unfold unused; rw [idles_run]; exact Nat.le_refl n)
+  exact ⟨a, fun f => ne ((f [] x trivial _ (by simp) y).1 a)⟩
+
+/-- **Counting a wrongful taker's use as the owner's neglect lets force move title.** Suppose that `n` rounds of another's use open the thing. Then a forbidden use changed what is
+permitted, so the rule isn't settled. -/
+theorem neglect_moves (L : Law R) (x y : R) (ne : y ≠ x) (h : List (Ev R)) (o : ∀ z, L h z ↔ z = x) (n : Nat) (gone : L (List.replicate n (.use y) ++ h) y) :
+    ¬ ∀ h x, ¬ L h x → ∀ y, L (.use x :: h) y ↔ L h y := by
+  intro s
+  induction n with
+  | zero => exact ne ((o y).1 gone)
+  | succ n ih =>
+    rw [List.replicate_succ, List.cons_append] at gone
+    by_cases p : L (List.replicate n (.use y) ++ h) y
+    · exact ih p
+    · exact p ((s _ y p y).1 gone)
+
+/-- **What nobody gives up stays closed.** Where only an express act ends a title, an owner that never acts again bars everyone else for good. -/
+theorem dead_hand (x : R) (h : List (Ev R)) (o : ∀ y, law (fun _ => False) h y ↔ y = x) (l : List (Ev R)) (n : Ev.quit x ∉ l) (y : R) :
+    law (fun _ => False) (l ++ h) y ↔ y = x :=
+  stays _ (fun h _ o y => ((lapse_meets _).pause h id y).trans (o y)) x h o l n y
+
+/-- **Whoever is let in shuts the owner out**: for a use in the meantime, a loan or a lease, if R24 covers a use permitted by another's leave. -/
+theorem let_in (L : Law R) (use : ∀ h x, L h x → ∀ y, L (.use x :: h) y ↔ y = x) (h : List (Ev R)) (x y : R) (ne : x ≠ y) (leave : L h y) : ¬ L (.use y :: h) x :=
+  fun p => ne ((use h y leave x).1 p)
+
+end AE.Lapse

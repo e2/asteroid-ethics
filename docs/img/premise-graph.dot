@@ -85,6 +85,7 @@ digraph premises {
   "#78" [fillcolor="#dddddd", color="#555555", label=<<b>#78</b><br/>A use with an end<br/>set by the rule>];
   "#79" [fillcolor="#dddddd", color="#555555", label=<<b>#79</b><br/>Why a permitted<br/>use may go on>];
   "#80" [fillcolor="#dddddd", color="#555555", label=<<b>#80</b><br/>Title to a use>];
+  "#81" [fillcolor="#dddddd", color="#555555", label=<<b>#81</b><br/>When someone<br/>has let go>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -333,6 +334,14 @@ digraph premises {
   "open start" -> j46 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F4" -> j46 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j46 -> "#80" [color="#2b62b5", penwidth=1.3];
+  j47 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j47 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R17" -> j47 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j47 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R24" -> j47 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "open start" -> j47 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F9" -> j47 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j47 -> "#81" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
