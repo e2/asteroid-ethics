@@ -9982,3 +9982,168 @@ theorem loan_costs_lender_only (h : List (Ev R)) (y : R) : (own (strip h) y ↔ 
       simp [step, q, mayS]
 
 end AE.Loan
+
+/-! ## Acts with an end of their own (#83; R17, R24)
+
+The derivation of R24 (#79) reads a run of one robot's use as one act. Here each round of use says whether it finishes the act it belongs to (`use x true`), which is something other than
+letting the thing go (`quit x`). That splits what the derivation asks for into parts.
+
+* A timer fails even for short acts: one of two rounds, begun as the time runs out, is cut off (`late_start`).
+* Turns that come round finish everyone's acts if an act may be broken off and resumed (`resumed`). If it may not, turns of `n` rounds finish exactly the acts that fit (`turn_fits`).
+* Let every act, once permitted, be finished unbroken. That still doesn't give title: a thing that is its user's until the act is over and then open to all (`law false`) does as well as
+  title (`law true`), for acts of every length (`base_both`, `finish`), and they part at the first act that ends (`part_ways`).
+* What parts them is whether the end of an act changes what is permitted. If it doesn't, title is the only rule (`blind_title`); if it opens the thing, use by the act is
+  (`per_act_unique`). R23 says that it doesn't. Where no act is over until its user lets go, the two are the same (`agree_undone`).
+So R17 excludes timers, and it is R23 that excludes tenure by the act. -/
+
+namespace AE.Endpoint
+
+variable {R : Type}
+
+/-- After `n` rounds of its own use the finder is still permitted to begin; after one round more anyone may take the thing. -/
+theorem late_start [DecidableEq R] (n : Nat) (x y : R) (ne : y ≠ x) :
+    AE.Settled.term n (List.replicate n (some x)) x ∧ AE.Settled.term n (some x :: List.replicate n (some x)) y := by
+  have t := AE.Settled.term_ends n x y ne
+  exact ⟨t.1, t.2.1⟩
+
+/-- Of the `k` rounds from `t`, how many are `x`'s. -/
+def rounds [DecidableEq R] (σ : Nat → R) (x : R) (t : Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => rounds σ x t k + if σ (t + k) = x then 1 else 0
+
+theorem rounds_mono [DecidableEq R] (σ : Nat → R) (x : R) (t a : Nat) : ∀ b, rounds σ x t a ≤ rounds σ x t (a + b) := by
+  intro b
+  induction b with
+  | zero => exact Nat.le_refl _
+  | succ b ih => exact Nat.le_trans ih (Nat.le_add_right _ _)
+
+/-- **If an act may be resumed, any turns that keep coming round finish it**, whoever's it is and however long. -/
+theorem resumed [DecidableEq R] (σ : Nat → R) (x : R) (again : ∀ t, ∃ s, t ≤ s ∧ σ s = x) (t : Nat) : ∀ len, ∃ k, len ≤ rounds σ x t k := by
+  intro len
+  induction len with
+  | zero => exact ⟨0, Nat.zero_le _⟩
+  | succ len ih =>
+    obtain ⟨k, p⟩ := ih
+    obtain ⟨s, le, e⟩ := again (t + k)
+    obtain ⟨b, rfl⟩ : ∃ b, s = t + (k + b) := ⟨s - (t + k), by omega⟩
+    refine ⟨k + b + 1, ?_⟩
+    have m := rounds_mono σ x t k b
+    simp only [rounds, e, ite_true]
+    omega
+
+/-- Turns of `n` rounds among `N` robots. -/
+def turn (n N t : Nat) : Nat := t / n % N
+
+/-- **Unbroken, turns finish exactly the acts that fit in one.** -/
+theorem turn_fits (n N x len t : Nat) (hn : 0 < n) (hN : 2 ≤ N) (hx : x < N) : (∃ s, t ≤ s ∧ ∀ i, i < len → turn n N (s + i) = x) ↔ len ≤ n := by
+  constructor
+  · rintro ⟨s, _, a⟩
+    refine Nat.le_of_not_lt fun lt => ?_
+    have p := a 0 (by omega)
+    have q := a n lt
+    simp only [turn, Nat.add_zero, Nat.add_div_right s hn] at p q
+    rw [Nat.add_mod, p, Nat.mod_eq_of_lt (show 1 < N by omega)] at q
+    by_cases c : x + 1 < N
+    · rw [Nat.mod_eq_of_lt c] at q; omega
+    · have e : x + 1 = N := by omega
+      rw [e, Nat.mod_self] at q; omega
+  · intro le
+    refine ⟨n * (N * t + x), ?_, fun i lt => ?_⟩
+    · have a : t ≤ N * t := Nat.le_mul_of_pos_left t (by omega)
+      have b : N * t + x ≤ n * (N * t + x) := Nat.le_mul_of_pos_left _ hn
+      omega
+    · rw [turn, Nat.mul_add_div hn, Nat.div_eq_of_lt (Nat.lt_of_lt_of_le lt le), Nat.add_zero, Nat.mul_add_mod, Nat.mod_eq_of_lt hx]
+
+/-- `use x true` is a round of use that finishes the act it belongs to. -/
+inductive Ev (R : Type) where
+  | use (x : R) (last : Bool)
+  | quit (x : R)
+
+abbrev Law (R : Type) := List (Ev R) → R → Prop
+
+/-- What is asked whatever the end of an act does. -/
+structure Base (L : Law R) : Prop where
+  start : ∀ y, L [] y
+  /- R17, R19: an act begun by permission may go on, alone, while it isn't finished -/
+  unfinished : ∀ h x, L h x → ∀ y, L (.use x false :: h) y ↔ y = x
+  /- R21 -/
+  settled : ∀ h x b, ¬ L h x → ∀ y, L (.use x b :: h) y ↔ L h y
+  /- R5 -/
+  quit : ∀ h x, L h x → ∀ y, L (.quit x :: h) y
+  noQuit : ∀ h x, ¬ L h x → ∀ y, L (.quit x :: h) y ↔ L h y
+
+/-- **Then every act may be finished**, however long. -/
+theorem finish (L : Law R) (b : Base L) (h : List (Ev R)) (x : R) (p : L h x) : ∀ len y, L (List.replicate (len + 1) (.use x false) ++ h) y ↔ y = x := by
+  intro len
+  induction len with
+  | zero => exact b.unfinished h x p
+  | succ len ih =>
+    intro y
+    rw [List.replicate_succ, List.cons_append]
+    exact b.unfinished _ x ((ih x).2 rfl) y
+
+/-- Title (`keep = true`), or tenure by the act (`keep = false`): the thing is open again once the act is over. -/
+def law (keep : Bool) : Law R
+  | [], _ => True
+  | .use x last :: h, y => (law keep h x ∧ (y = x ∨ (last = true ∧ keep = false))) ∨ (¬ law keep h x ∧ law keep h y)
+  | .quit x :: h, y => law keep h x ∨ law keep h y
+
+theorem base_both (keep : Bool) : Base (law (R := R) keep) where
+  start _ := trivial
+  unfinished h x p y := by simp [law, p]
+  settled h x b p y := by simp [law, p]
+  quit h x p y := Or.inl p
+  noQuit h x p y := by simp [law, p]
+
+/-- **They part at the first act that ends.** -/
+theorem part_ways (x y : R) (ne : y ≠ x) : ¬ law true [.use x true] y ∧ law false [.use x true] y := by
+  simp [law, ne]
+
+/-- A rule is fixed by what the end of an act does. -/
+theorem by_end (L : Law R) (keep : Bool) (b : Base L) (e : ∀ h x, L h x → ∀ y, L (.use x true :: h) y ↔ (y = x ∨ keep = false)) : ∀ h y, L h y ↔ law keep h y := by
+  intro h
+  induction h with
+  | nil => intro y; exact ⟨fun _ => trivial, fun _ => b.start y⟩
+  | cons g h ih =>
+    intro y
+    cases g with
+    | use x last =>
+      by_cases p : L h x
+      · have q := (ih x).1 p
+        cases last with
+        | false => rw [b.unfinished h x p y, (base_both keep).unfinished h x q y]
+        | true => rw [e h x p y]; simp [law, q]
+      · rw [b.settled h x last p y, (base_both keep).settled h x last (fun q => p ((ih x).2 q)) y]; exact ih y
+    | quit x =>
+      by_cases p : L h x
+      · exact ⟨fun _ => Or.inl ((ih x).1 p), fun _ => b.quit h x p y⟩
+      · rw [b.noQuit h x p y, (base_both keep).noQuit h x (fun q => p ((ih x).2 q)) y]; exact ih y
+
+/-- **If the end of an act changes nothing that is permitted, title is the only rule.** -/
+theorem blind_title (L : Law R) (b : Base L) (blind : ∀ h x y, L (.use x true :: h) y ↔ L (.use x false :: h) y) : ∀ h y, L h y ↔ law true h y :=
+  by_end L true b fun h x p y => by rw [blind h x y, b.unfinished h x p y]; simp
+
+/-- If it opens the thing, tenure by the act is. -/
+theorem per_act_unique (L : Law R) (b : Base L) (opened : ∀ h x, L h x → ∀ y, L (.use x true :: h) y) : ∀ h y, L h y ↔ law false h y :=
+  by_end L false b fun h x p y => ⟨fun _ => Or.inr rfl, fun _ => opened h x p y⟩
+
+/-- **The leave it gives others doesn't hold up**: once the user takes up a new act with the thing, it is gone (as in #70). -/
+theorem leave_gone (h : List (Ev R)) (x y : R) (ne : y ≠ x) (p : law false h x) : ¬ law false (.use x false :: h) y :=
+  fun q => ne (((base_both false).unfinished h x p y).1 q)
+
+/-- **Where no act is over until its user lets go, the two rules are one.** -/
+theorem agree_undone : ∀ h : List (Ev R), (∀ x, Ev.use x true ∉ h) → ∀ y, law true h y ↔ law false h y := by
+  intro h
+  induction h with
+  | nil => intro _ _; exact Iff.rfl
+  | cons g h ih =>
+    intro n y
+    have i := ih fun x m => n x (List.mem_cons_of_mem _ m)
+    cases g with
+    | use x last =>
+      cases last with
+      | true => exact absurd (List.mem_cons_self ..) (n x)
+      | false => simp only [law, i x, i y]; simp
+    | quit x => simp only [law, i x, i y]
+
+end AE.Endpoint

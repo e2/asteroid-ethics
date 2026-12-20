@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all Lean theorems, 593 in all, checked with standard axioms only, every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 605 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -57,6 +57,7 @@ result needs of it.
 | first use, read use by use, is the one rule that meets three conditions; whole title is the case where every use bars every other; a path walked before it is taken over stays open to those who walked it (#80) | `scope_unique`, `may_meets`, `whole_title`, `never_closed`, `keep_subject` | none | none | R5, R19, R21, R24; which use bars which is an input |
 | for each criterion of when not using ends a title, one rule; every act may be finished, pauses included, exactly when no title ends by idling; a taker's use can't count as neglect (#81) | `lapse_unique`, `finish_iff`, `unused_cuts`, `neglect_moves`, `dead_hand`, `let_in` | none | none | R5, R17, R21, R24, F9; which pauses belong to an act is not settled |
 | a use by leave told apart from one in one's own right: one rule for lending, title never moves by a loan, only lender or borrower can end it, and it costs nobody but the lender (#82) | `consent_needs_leave`, `loan_unique`, `loan_meets`, `own_stays`, `guest_goes_on`, `loan_costs_lender_only` | none | none | R5, R19, R21, R24, F1; that R24 speaks of uses in one's own right is a reading |
+| acts with an end of their own: turns finish every act that may be resumed, and of unbroken ones those that fit; if the end of an act changes nothing permitted, title is the only rule, and if it opens the thing, tenure by the act is (#83) | `resumed`, `turn_fits`, `base_both`, `blind_title`, `per_act_unique`, `agree_undone` | none | none | R5, R17, R19, R21, R23; that acts are unbroken is a reading of R17 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

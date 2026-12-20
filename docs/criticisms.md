@@ -59,7 +59,9 @@ R24 can itself be derived (#79). An act of proposing takes as long as it takes, 
 the acts that don't fit into it, whatever it is (`term_cuts`).
 
 **What remains.** That derivation counts proposals as acts (R17). Whoever counts them by content can say that a speaker who is cut off here may go on elsewhere, and then a set
-time stands, with no denial of priority, exclusivity or openness to criticism. R21 is a premise too. These two do the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
+time stands, with no denial of priority, exclusivity or openness to criticism. Nor is R17 enough. Let a thing be its user's until the act it is used for is over, and then open to all.
+Every act can be finished, however long, and there is no lasting title (`per_act_unique`, #83). What excludes that rule is R23: what is permitted doesn't change because an act of arguing
+has ended (`blind_title`). So a critic who grants R17 can still deny R23, at the price named in 5 for things protected only while their user argues. R21 is a premise too. These three do the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
 ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
 reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron's argument is a different one: what was wrongly taken can become
 justly held when circumstances change, say when all the other water holes dry up. Nine replies that the change gives the taker access and not title (NI2), and Simmons that the
@@ -354,4 +356,4 @@ If all of this is granted, what remains is still worth having, but it is narrowe
   (`forbid_all_refuted_every_way`).
 
 **Where to start.** The most pressing points are now the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5),
-whether proposals count as acts, so that no rule may set a permitted use an end (R17, R24; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.
+whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether the end of an act leaves what is permitted as it was (R23; 1 and 5), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.
