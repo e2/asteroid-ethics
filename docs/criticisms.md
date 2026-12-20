@@ -114,8 +114,9 @@ holder lasting title. That is an exception made by a premise, not something the 
 - *Getting there.* A forum helps only those who can reach it, so the way to it has to be open too, and can be, by the same turns (`way_secure`, #73). The exception
   is therefore one room and the way to it. Dominiak, a defender of first possession, goes further: title gives way wherever it closes the only way to a place someone may
   use. That needs a further premise, that a permission covers what using it needs. As a general principle it conflicts with the model, since it would open bodies
-  as well as land (`step_refuted_body`, #75). So being shut in by others' land stays a cost of title, softened only by the way to the open room. A right of way over
-  land alone remains a possible choice (open question 019).
+  as well as land (`step_refuted_body`, #75). Nor is one shut in without a part in it: whoever came by a way and can't leave
+  crossed what was another's already, or has let part of the way go since (`shut_in`, #76). What remains is a robot that began inside, and a traveller ringed while
+  crossing open land, if moving on lets the path go. They have the way to the open room and nothing more (open question 019).
 
 ### 3. From using to having a right
 

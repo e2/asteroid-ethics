@@ -8945,3 +8945,81 @@ theorem arrival_counts (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R �
   simp [opens, title, free, eq_comm]
 
 end AE.Whole
+
+/-! ## How one comes to be shut in (#76; open question 019)
+
+Take a robot that came to where it is by using every place on some way in, and go through every history. Either the whole way is still its own, or for some place on it:
+it was another's already when the robot crossed it, or the robot later let it go or handed it over (`shut_in`). Force adds no further case, since
+what others do to a way doesn't end title to it (`kept_or_let_go`). What counts as letting a way go is not settled here: in this model moving on does so only if the
+robot's step there is `leave`.
+
+And a right of way that is secure while it is used isn't a small limit on title: where one at a time can use the land, the owner may not use it as long as
+the other needs the passage (`passage_takes`). -/
+
+namespace AE.Way
+
+variable {R K : Type}
+
+/-- **A secure passage takes the land.** If one at a time may use a place, and every way of `x`'s to what it may use crosses it, no one else may use it. -/
+theorem passage_takes (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (m : Means ways may)
+    (one : ∀ j y z, may y j → may z j → y = z) (x b : R) (ne : x ≠ b) (k j : K) (p : may x k) (only : ∀ w, ways x k w → w j) : ¬ may b j := by
+  intro q
+  obtain ⟨w, hw, hm⟩ := m x k p
+  exact ne (one j x b (hm j (only w hw)) q)
+
+end AE.Way
+
+namespace AE.Whole
+
+variable {R K : Type} [DecidableEq R]
+
+/-- `x`, in control, let the thing go or handed it over in one of the steps `l`, which came after `r`. -/
+def LetGo (x : R) (l r : List (Step R)) : Prop :=
+  ∃ l1 s l2, l = l1 ++ s :: l2 ∧ (s = .leave ∨ ∃ z, s = .give z) ∧ ctrl (l2 ++ r) = some x
+
+/-- Title ends only by its holder's own act, whatever others do. -/
+theorem kept_or_let_go (x : R) (r : List (Step R)) (e : title r = some x) : ∀ l, title (l ++ r) = some x ∨ LetGo x l r := by
+  intro l
+  induction l with
+  | nil => exact Or.inl e
+  | cons g l ih =>
+    rcases ih with q | ⟨l1, s, l2, rfl, hs, hc⟩
+    · by_cases c : ctrl (l ++ r) = some x
+      · cases g with
+        | use y => left; simp [title, q]
+        | leave => exact Or.inr ⟨[], _, l, rfl, Or.inl rfl, c⟩
+        | give z => exact Or.inr ⟨[], _, l, rfl, Or.inr ⟨z, rfl⟩, c⟩
+      · left
+        cases g with
+        | use y => simp [title, q]
+        | leave => simp [title, q, c]
+        | give z =>
+          cases d : ctrl (l ++ r) with
+          | none => simp [title, q, d]
+          | some y =>
+            have n : ¬ x = y := fun h => c (by rw [d, h])
+            simp [title, q, d, n]
+    · exact Or.inr ⟨g :: l1, s, l2, rfl, hs, hc⟩
+
+/-- One place on the way in: still its own, another's already when it crossed, or let go since. -/
+theorem crossed (x : R) (l r : List (Step R)) :
+    title (l ++ .use x :: r) = some x ∨ (∃ z, z ≠ x ∧ title r = some z) ∨ LetGo x l (.use x :: r) := by
+  cases e : title r with
+  | none => exact (kept_or_let_go x (.use x :: r) (by simp [title, e]) l).imp id Or.inr
+  | some z =>
+    by_cases q : z = x
+    · exact (kept_or_let_go x (.use x :: r) (by simp [title, e, q]) l).imp id Or.inr
+    · exact Or.inr (Or.inl ⟨z, q, rfl⟩)
+
+/-- **Every way of coming to be shut in.** -/
+theorem shut_in (h : List (Round R K)) (x : R) (w : K → Prop)
+    (came : ∀ j, w j → ∃ l r, track h (.good j) = l ++ .use x :: r) :
+    (∀ j, w j → title (track h (.good j)) = some x) ∨
+    ∃ j l r, w j ∧ track h (.good j) = l ++ .use x :: r ∧ ((∃ z, z ≠ x ∧ title r = some z) ∨ LetGo x l (.use x :: r)) := by
+  refine Classical.or_iff_not_imp_right.2 fun n j hj => ?_
+  obtain ⟨l, r, e⟩ := came j hj
+  rcases crossed x l r with q | q
+  · rw [e]; exact q
+  · exact absurd ⟨j, l, r, hj, e, q⟩ n
+
+end AE.Whole
