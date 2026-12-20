@@ -9181,3 +9181,94 @@ theorem term_ends (n : Nat) (x y : R) (ne : y ≠ x) :
   exact ⟨a, b, fun c => ne ((c _ x a y).1 b)⟩
 
 end AE.Settled
+
+/-! ## Why a permitted use may go on (#79)
+
+A proposal is an act, and an act takes as long as it takes. If a justified rule permits every act of proposing it that may be begun (publicity with R17), and what it
+permits no one may stop (R19), then whoever may take a thing up to argue from it may finish, however long that is (`Acts`). It is enough to ask this of acts counted from
+the taking up: with R21 it gives that a permitted use may go on (`acts_iff`), and so first possession (`acts_unique`). A rule with an end permits the acts that fit
+and cuts off the others, whatever the end is (`term_short`, `term_cuts`).
+
+Apart from that, the two rules differ in whose agreement it takes to get the other's result. Under title one robot's letting go is enough for a thing to change hands when its time
+is up (`end_by_one`). Where the rule sets the end, whoever wants to go on needs every other robot to hold back, since any one of them may take the thing and shut it out (`going_on_needs_all`). -/
+
+namespace AE.Settled
+
+variable {R : Type}
+
+/-- Whoever may take the thing up may go on with it alone for as long as its act lasts. -/
+def Acts (L : Law R) : Prop := ∀ h x, AE.holder h ≠ some x → L h x → ∀ len y, L (List.replicate (len + 1) (some x) ++ h) y ↔ y = x
+
+/-- The rounds so far, split where `x`'s present use began. -/
+theorem run (x : R) : ∀ h : AE.Hist R, ∃ k h', h = List.replicate k (some x) ++ h' ∧ AE.holder h' ≠ some x := by
+  intro h
+  induction h with
+  | nil => exact ⟨0, [], rfl, by simp [AE.holder]⟩
+  | cons g h ih =>
+    by_cases e : g = some x
+    · obtain ⟨k, h', rfl, n⟩ := ih
+      exact ⟨k + 1, h', by simp [List.replicate_succ, e], n⟩
+    · exact ⟨0, g :: h, rfl, by simpa [AE.holder] using e⟩
+
+/-- A use that began against the rule doesn't come to be permitted by going on. -/
+theorem run_settled (L : Law R) (settled : ∀ h x, ¬ L h x → ∀ y, L (some x :: h) y ↔ L h y) (x : R) (h : AE.Hist R) (n : ¬ L h x) :
+    ∀ k, ¬ L (List.replicate k (some x) ++ h) x := by
+  intro k
+  induction k with
+  | zero => exact n
+  | succ k ih => rw [List.replicate_succ, List.cons_append, settled _ x ih x]; exact ih
+
+/-- **Every act may be finished exactly when a permitted use may go on.** -/
+theorem acts_iff (L : Law R) (settled : ∀ h x, ¬ L h x → ∀ y, L (some x :: h) y ↔ L h y) :
+    Acts L ↔ ∀ h x, L h x → ∀ y, L (some x :: h) y ↔ y = x := by
+  constructor
+  · intro acts h x p y
+    obtain ⟨k, h', rfl, n⟩ := run x h
+    have p' : L h' x := Classical.byContradiction fun q => run_settled L settled x h' q k p
+    exact acts h' x n p' k y
+  · intro use h x _ p len
+    induction len with
+    | zero => exact use h x p
+    | succ len ih =>
+      intro y
+      rw [List.replicate_succ, List.cons_append]
+      exact use _ x ((ih x).2 rfl) y
+
+variable [DecidableEq R]
+
+/-- So title needs no condition that says a use goes on. -/
+theorem acts_unique (L : Law R) (start : ∀ y, L [] y) (acts : Acts L) (settled : ∀ h x, ¬ L h x → ∀ y, L (some x :: h) y ↔ L h y)
+    (release : ∀ h x, AE.holder h = some x → L h x → ∀ y, L (none :: h) y)
+    (idle : ∀ h, (∀ x, AE.holder h = some x → ¬ L h x) → ∀ y, L (none :: h) y ↔ L h y) : ∀ h y, L h y ↔ possession h y :=
+  settled_unique L ⟨start, (acts_iff L settled).1 acts, settled, release, idle⟩
+
+/-- A rule with an end lets every act finish that fits into its time. -/
+theorem term_short (n : Nat) (x : R) (i : Nat) (hi : i < n) (y : R) : term n (List.replicate (i + 1) (some x)) y ↔ y = x :=
+  term_alone n _ x _ (left_run n x i hi) y
+
+/-- **And cuts off a longer one, wherever the end is set.** -/
+theorem term_cuts (n : Nat) (x y : R) (ne : y ≠ x) : ¬ Acts (term (R := R) n) := fun acts =>
+  (term_ends n x y ne).2.2 ((acts_iff _ (term_settled n)).1 acts)
+
+/-- Under title, the holder alone can see to it that the thing is open once `n` rounds are up. -/
+theorem end_by_one (n : Nat) (x y : R) : possession (none :: List.replicate (n + 1) (some x)) y := by
+  have e : ∀ n, AE.r (List.replicate (n + 1) (some x)) = some x := by
+    intro n
+    induction n with
+    | zero => simp [AE.r]
+    | succ n ih => rw [List.replicate_succ, AE.r, ih]; simp
+  have p := possession_settled.release (List.replicate (n + 1) (some x)) x (by simp [List.replicate_succ, AE.holder])
+    (Or.inl (e n)) y
+  exact p
+
+/-- Under an end set by the rule, any other robot can shut out the one that wants to go on. -/
+theorem going_on_needs_all (n : Nat) (pos : 0 < n) (x y : R) (ne : y ≠ x) :
+    term n (List.replicate (n + 1) (some x)) y ∧ ¬ term n (some y :: List.replicate (n + 1) (some x)) x := by
+  refine ⟨(term_ends n x y ne).2.1, fun p => ?_⟩
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  have e : left (m + 1) (List.replicate (m + 1 + 1) (some x)) = none := by
+    rw [List.replicate_succ, left, left_run (m + 1) x m (by omega)]
+    simp
+  exact ne (p y (m + 1) (by rw [left, e]; simp)).symm
+
+end AE.Settled

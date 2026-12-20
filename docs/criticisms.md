@@ -9,7 +9,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
-| 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R24 and R21 (#66, #78) |
+| 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79) |
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65) |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
@@ -55,8 +55,11 @@ general point that breaking a rule doesn't alter what it permits. Without it, pr
 which this document had hidden inside security until 2026-12-20, when a reader's example showed it: a microphone that is its finder's for ten minutes and then
 the next one's. That rule meets all the other conditions, whatever the time (`term_ends`, #78).
 
-**What remains.** R24 and R21 are premises, and they do the decisive work. Whoever prefers a set time has to reject R24, and needn't deny priority,
-exclusivity or openness to criticism. The conditions are also close to those of the route through freedom (#61), so this is a better
+R24 can itself be derived (#79). An act of proposing takes as long as it takes, and a rule that permits every act of proposing it sets none an end (`acts_iff`). A set time cuts off
+the acts that don't fit into it, whatever it is (`term_cuts`).
+
+**What remains.** That derivation counts proposals as acts (R17). Whoever counts them by content can say that a speaker who is cut off here may go on elsewhere, and then a set
+time stands, with no denial of priority, exclusivity or openness to criticism. R21 is a premise too. These two do the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
 ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
 reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron's argument is a different one: what was wrongly taken can become
 justly held when circumstances change, say when all the other water holes dry up. Nine replies that the change gives the taker access and not title (NI2), and Simmons that the
@@ -345,4 +348,4 @@ If all of this is granted, what remains is still worth having, but it is narrowe
   (`forbid_all_refuted_every_way`).
 
 **Where to start.** The most pressing points are now the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5),
-whether a rule may set a permitted use an end (R24; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.
+whether proposals count as acts, so that no rule may set a permitted use an end (R17, R24; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.

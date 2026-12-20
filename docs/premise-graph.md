@@ -28,7 +28,7 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
   R17. The rest of what it rests on is facts, definitions and logic.
 - **Far goods have three alternative supports:** R17 with F9, R11, or R10. No one of them is indispensable.
 - **Title has a second route** (#66), which takes neither the test nor openness: security, extended from proposals to every permitted use by R23
-  (arguing finds, it doesn't make), R24 (a permitted use may go on), R21 (settled until changed), letting go, and that an unused good
+  (arguing finds, it doesn't make), R24 (a permitted use may go on, which rests on publicity and R17), R21 (settled until changed), letting go, and that an unused good
   is open to all.
 - **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
   lasts, among which the test doesn't choose.
@@ -58,19 +58,20 @@ on its own line.
 | Permission, claim and title (#63) | *core*,  |
 | Scarcity: what can be met (#64) | R18, R20, F3 |
 | A reserve of what is used up (#65) | R18, R20, F3 |
-| Title without tenure in the premises (#66) | R5, R19, R21, open start, R23, R24, F4, F9 |
+| Title without tenure in the premises (#66) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F4, F9 |
 | Objecting, and being heard again (#67) | R5, R21 |
 | The silent holder (#68) | R18, R19, F1 |
 | The duty to object (#69) | R5, R13, R21 |
 | Why a use is secure when no one argues (#70) | R18, R19, R23, F1, F9 |
-| One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R18, R19, R21, open start, R23, R24, F1, F4 |
+| One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, F1, F4, F9 |
 | Which case first (#72) | R18, R20, F3 |
 | Getting there (#73) | R18, F3 |
 | The innocent holder (#74) | R6, R7, R21 |
-| When the way is closed (#75) | argumentative justification, universality, R5, R6, R7, R18, R19, R21, open start, R23, R24, F1, F4 |
-| How one comes to be shut in (#76) | R5, R19, R21, open start, R24, F4 |
-| Moving is scarce too (#77) | R5, R19, R20, R21, open start, R24, F4 |
+| When the way is closed (#75) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, F1, F4, F9 |
+| How one comes to be shut in (#76) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F4, F9 |
+| Moving is scarce too (#77) | argumentative justification, universality, R5, R17, R19, R20, R21, open start, R23, F4, F9 |
 | A use with an end set by the rule (#78) | R5, R21, open start |
+| Why a permitted use may go on (#79) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -115,7 +116,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | open start | normative | What nobody has used is open to all |
 | R22 | reading | Every permitted use is secure, argued from or not |
 | R23 | normative | Arguing finds what is permitted, it doesn't make it |
-| R24 | normative | Going on: a permitted use has no end set by the rule |
+| R24 | reading | Going on: a permitted use has no end set by the rule |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -159,6 +160,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #76 | result | How one comes to be shut in |
 | #77 | result | Moving is scarce too |
 | #78 | result | A use with an end set by the rule |
+| #79 | result | Why a permitted use may go on |
 
 ## The dependencies
 
@@ -210,6 +212,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #76 | used by | R5 + R19 + R21 + R24 + open start + F4 | `shut_in`, `passage_takes` |
 | #77 | used by | R5 + R19 + R20 + R21 + R24 + open start + F4 | `at_will_collides`, `full_stuck`, `trail_takes` |
 | #78 | used by | R5 + R21 + open start | `term_settled`, `term_ends` |
+| R24 | gives | publicity + R17 + R19 + R21 + R23 + F9 | `acts_iff` (#79) |
+| #79 | used by | publicity + R17 + R19 + R21 + R23 + F9 + R5 + open start | `acts_iff`, `acts_unique`, `term_cuts` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
