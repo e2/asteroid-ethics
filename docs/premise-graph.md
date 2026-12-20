@@ -72,6 +72,7 @@ on its own line.
 | Moving is scarce too (#77) | argumentative justification, universality, R5, R17, R19, R20, R21, open start, R23, F4, F9 |
 | A use with an end set by the rule (#78) | R5, R21, open start |
 | Why a permitted use may go on (#79) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F9 |
+| Title to a use (#80) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F4, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -161,6 +162,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #77 | result | Moving is scarce too |
 | #78 | result | A use with an end set by the rule |
 | #79 | result | Why a permitted use may go on |
+| #80 | result | Title to a use |
 
 ## The dependencies
 
@@ -214,6 +216,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #78 | used by | R5 + R21 + open start | `term_settled`, `term_ends` |
 | R24 | gives | publicity + R17 + R19 + R21 + R23 + F9 | `acts_iff` (#79) |
 | #79 | used by | publicity + R17 + R19 + R21 + R23 + F9 + R5 + open start | `acts_iff`, `acts_unique`, `term_cuts` |
+| #80 | used by | R5 + R19 + R21 + R24 + open start + F4 | `scope_unique`, `never_closed`, `keep_subject` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

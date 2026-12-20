@@ -9272,3 +9272,213 @@ theorem going_on_needs_all (n : Nat) (pos : 0 < n) (x y : R) (ne : y ≠ x) :
   exact ne (p y (m + 1) (by rw [left, e]; simp)).symm
 
 end AE.Settled
+
+/-! ## Title to a use (#80; open question 019)
+
+So far whoever used a thing first had the whole of it. Here a thing has several uses, and one robot's use bars some of another's: `bars u v` says that while `u` goes on no one
+else can begin `v`. Walking a path doesn't bar others from walking it; a wall across it does. Three conditions, read for uses and not for things:
+* a permitted use may go on until its user lets it go (R24);
+* what it bars, no one else may begin (R19, F4);
+* what no one's standing use bars is open (R5, open start).
+A forbidden act adds nothing to what stands (R21, in `stand`). They fix one rule (`scope_unique`), and it meets them (`may_meets`). Where every use bars every other it is whole title
+(`whole_title`); where none does, as with copies, nothing can be owned (`nothing_barred`).
+
+For a path it gives Hoppe's village (2011, pp. 4, 7). Many may have a right to pass at once (`many_pass`); no one may close the path on one who walked it and hasn't let it go
+(`never_closed`); whoever takes the path over takes it subject to those rights, and may keep strangers out (`keep_subject`). Walking round someone takes nothing from it
+(`walk_takes_nothing`), so `trail_takes` holds only where walking takes the whole place. The price is in `never_closed` too: one walk, never let go, keeps a place from being closed for good. -/
+
+namespace AE.Scope
+
+variable {R U : Type}
+
+inductive Ev (R U : Type) where
+  | use (x : R) (u : U)
+  | leave (x : R) (u : U)
+
+/-- After the events so far, newest first: may this robot begin, or go on with, this use? -/
+abbrev Law (R U : Type) := List (Ev R U) → R → U → Prop
+
+/-- The uses taken up by permission and not let go since. -/
+def stand (L : Law R U) : Law R U
+  | [], _, _ => False
+  | .use x u :: h, y, v => stand L h y v ∨ (y = x ∧ v = u ∧ L h x u)
+  | .leave x u :: h, y, v => stand L h y v ∧ ¬ (y = x ∧ v = u)
+
+structure Conditions (bars : U → U → Prop) (L : Law R U) : Prop where
+  goOn : ∀ h y v, stand L h y v → L h y v
+  secure : ∀ h y v z w, stand L h z w → bars w v → z ≠ y → ¬ stand L h y v → ¬ L h y v
+  opened : ∀ h y v, (∀ z w, stand L h z w → bars w v → z = y) → L h y v
+
+/-- What stands under first use, use by use. -/
+def S (bars : U → U → Prop) : Law R U
+  | [], _, _ => False
+  | .use x u :: h, y, v => S bars h y v ∨ (y = x ∧ v = u ∧ (S bars h x u ∨ ∀ z w, S bars h z w → bars w u → z = x))
+  | .leave x u :: h, y, v => S bars h y v ∧ ¬ (y = x ∧ v = u)
+
+/-- **First use, use by use**: one's own standing uses, and whatever no one else's bars. -/
+def may (bars : U → U → Prop) : Law R U := fun h y v => S bars h y v ∨ ∀ z w, S bars h z w → bars w v → z = y
+
+theorem stand_may (bars : U → U → Prop) : ∀ h (y : R) v, stand (may bars) h y v ↔ S bars h y v := by
+  intro h
+  induction h with
+  | nil => intro y v; exact Iff.rfl
+  | cons e h ih =>
+    intro y v
+    cases e with
+    | use x u => simp only [stand, S, ih y v, may]
+    | leave x u => simp only [stand, S, ih y v]
+
+theorem may_meets (bars : U → U → Prop) : Conditions bars (may (R := R) bars) where
+  goOn h y v s := Or.inl ((stand_may bars h y v).1 s)
+  secure h y v z w s b ne n p := by
+    rcases p with p | p
+    · exact n ((stand_may bars h y v).2 p)
+    · exact ne (p z w ((stand_may bars h z w).1 s) b)
+  opened h y v o := Or.inr fun z w s b => o z w ((stand_may bars h z w).2 s) b
+
+theorem law_of (bars : U → U → Prop) (L : Law R U) (c : Conditions bars L) (h : List (Ev R U)) (y : R) (v : U) :
+    L h y v ↔ stand L h y v ∨ ∀ z w, stand L h z w → bars w v → z = y := by
+  constructor
+  · intro p
+    refine Classical.or_iff_not_imp_left.2 fun n z w s b => ?_
+    exact Classical.byContradiction fun ne => c.secure h y v z w s b ne n p
+  · rintro (p | p)
+    · exact c.goOn h y v p
+    · exact c.opened h y v p
+
+/-- **The three conditions fix the rule**, for every relation of barring and every history. -/
+theorem scope_unique (bars : U → U → Prop) (L : Law R U) (c : Conditions bars L) : ∀ h y v, L h y v ↔ may bars h y v := by
+  have s : ∀ h y v, stand L h y v ↔ S bars h y v := by
+    intro h
+    induction h with
+    | nil => intro y v; exact Iff.rfl
+    | cons e h ih =>
+      intro y v
+      cases e with
+      | use x u => simp only [stand, S, law_of bars L c h x u, ih]
+      | leave x u => simp only [stand, S, ih]
+  intro h y v
+  simp only [law_of bars L c h y v, may, s]
+
+/-- Where every use bars every other, at most one robot has any standing. -/
+theorem one_stands (bars : U → U → Prop) (all : ∀ u v, bars u v) : ∀ h (x y : R) u v, S bars h x u → S bars h y v → x = y := by
+  intro h
+  induction h with
+  | nil => intro x y u v p; exact p.elim
+  | cons e h ih =>
+    intro x y u v p q
+    cases e with
+    | leave z w => exact ih x y u v p.1 q.1
+    | use z w =>
+      have k : ∀ a t, S bars h a t → (S bars h z w ∨ ∀ b s, S bars h b s → bars s w → b = z) → a = z :=
+        fun a t pa o => o.elim (fun o => ih a z t w pa o) fun o => o a t pa (all t w)
+      rcases p with p | ⟨rfl, _, o⟩
+      · rcases q with q | ⟨rfl, _, o⟩
+        · exact ih x y u v p q
+        · exact k x u p o
+      · rcases q with q | ⟨rfl, _, _⟩
+        · exact (k y v q o).symm
+        · rfl
+
+/-- **Then title is whole**: the one with a standing use has the thing for every use, alone. -/
+theorem whole_title (bars : U → U → Prop) (all : ∀ u v, bars u v) (h : List (Ev R U)) (x : R) (u : U) (s : S bars h x u) (y : R) (v : U) :
+    may bars h y v ↔ y = x := by
+  constructor
+  · rintro (p | p)
+    · exact one_stands bars all h y x v u p s
+    · exact (p x u s (all u v)).symm
+  · rintro rfl
+    exact Or.inr fun z w q _ => one_stands bars all h z y w u q s
+
+/-- Where no use bars another, as with copies, everything is always open. -/
+theorem nothing_barred (bars : U → U → Prop) (none : ∀ u v, ¬ bars u v) (h : List (Ev R U)) (y : R) (v : U) : may bars h y v :=
+  Or.inr fun _ w _ b => absurd b (none w v)
+
+/-- What was taken up by permission stays permitted until its own user lets it go, whatever others do. -/
+theorem goes_on (bars : U → U → Prop) (h : List (Ev R U)) (x : R) (u : U) (s : S bars h x u) :
+    ∀ l : List (Ev R U), Ev.leave x u ∉ l → S bars (l ++ h) x u ∧ may bars (l ++ h) x u := by
+  intro l n
+  have k : S bars (l ++ h) x u := by
+    induction l with
+    | nil => exact s
+    | cons e l ih =>
+      have q := ih fun m => n (List.mem_cons_of_mem _ m)
+      cases e with
+      | use y v => exact Or.inl q
+      | leave y v => exact ⟨q, fun ⟨a, b⟩ => n (by subst a; subst b; exact List.mem_cons_self ..)⟩
+  exact ⟨k, Or.inl k⟩
+
+/-- Walking a path, looking after it and running it, closing it. -/
+inductive Path where
+  | pass | keep | close
+
+/-- Walking bars only closing. Whoever keeps the path may refuse newcomers. Closing bars everything. -/
+def blocks : Path → Path → Prop
+  | .pass, .close => True
+  | .pass, _ => False
+  | .keep, _ => True
+  | .close, _ => True
+
+/-- While one robot may pass, no other has closed the path. -/
+theorem apart : ∀ h (x y : R), S blocks h x .pass → S blocks h y .close → y = x := by
+  intro h
+  induction h with
+  | nil => intro x y p; exact p.elim
+  | cons e h ih =>
+    intro x y p q
+    cases e with
+    | leave z w => exact ih x y p.1 q.1
+    | use z w =>
+      rcases p with p | ⟨rfl, e1, o⟩
+      · rcases q with q | ⟨rfl, e2, o⟩
+        · exact ih x y p q
+        · rcases o with o | o
+          · exact ih x y p (by rw [e2]; exact o)
+          · exact (o x .pass p (by rw [← e2]; trivial)).symm
+      · rcases q with q | ⟨rfl, e2, _⟩
+        · rcases o with o | o
+          · exact ih x y (by rw [e1]; exact o) q
+          · exact o y .close q trivial
+        · rfl
+
+/-- **No one may close the path on a robot that walked it and hasn't let it go**, and it may go on walking it. -/
+theorem never_closed (h : List (Ev R Path)) (x y : R) (ne : y ≠ x) (s : S blocks h x .pass) (l : List (Ev R Path)) (n : Ev.leave x .pass ∉ l) :
+    may blocks (l ++ h) x .pass ∧ ¬ may blocks (l ++ h) y .close := by
+  have k := goes_on blocks h x .pass s l n
+  refine ⟨k.2, ?_⟩
+  rintro (p | p)
+  · exact ne (apart (l ++ h) x y k.1 p)
+  · exact ne (p x .pass k.1 trivial).symm
+
+/-- Rights to pass don't collide: after two have walked an open path each may go on. -/
+theorem many_pass (x y : R) : S blocks [.use y .pass, .use x .pass] x .pass ∧ S blocks [.use y .pass, .use x .pass] y .pass := by
+  have a : S blocks [Ev.use x .pass] x .pass := Or.inr ⟨rfl, rfl, Or.inr fun _ _ s _ => s.elim⟩
+  refine ⟨Or.inl a, Or.inr ⟨rfl, rfl, Or.inr fun z w s b => ?_⟩⟩
+  rcases s with s | ⟨_, rfl, _⟩
+  · exact s.elim
+  · exact b.elim
+
+/-- **Hoppe's village.** `x` walks an open path, then `o` takes it over. `o` may, `x` goes on walking it, a stranger may not, and `o` may not close it. -/
+theorem keep_subject (x o z : R) (zx : z ≠ x) (zo : z ≠ o) (ox : o ≠ x) :
+    may blocks [Ev.use x .pass] o .keep ∧ may blocks [.use o .keep, .use x .pass] x .pass ∧
+      ¬ may blocks [.use o .keep, .use x .pass] z .pass ∧ ¬ may blocks [.use o .keep, .use x .pass] o .close := by
+  have a : S blocks [Ev.use x .pass] x .pass := Or.inr ⟨rfl, rfl, Or.inr fun _ _ s _ => s.elim⟩
+  have b : may blocks [Ev.use x .pass] o .keep := by
+    refine Or.inr fun y w s t => ?_
+    rcases s with s | ⟨_, rfl, _⟩
+    · exact s.elim
+    · exact t.elim
+  have c : S blocks [.use o .keep, .use x .pass] o .keep := Or.inr ⟨rfl, rfl, b⟩
+  refine ⟨b, Or.inl (Or.inl a), ?_, fun p => (never_closed _ x o ox a [.use o .keep] (by simp)).2 p⟩
+  rintro (p | p)
+  · rcases p with (p | ⟨q, _, _⟩) | ⟨_, q, _⟩
+    · exact p
+    · exact zx q
+    · cases q
+  · exact zo (p o .keep c trivial).symm
+
+/-- **A walk round takes nothing from anyone**: where others have only walked, everyone may walk. -/
+theorem walk_takes_nothing (h : List (Ev R Path)) (only : ∀ z w, S blocks h z w → w = .pass) (y : R) : may blocks h y .pass :=
+  Or.inr fun z w s b => by rw [only z w s] at b; exact b.elim
+
+end AE.Scope

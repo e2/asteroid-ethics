@@ -205,6 +205,20 @@ of what it used (R4), gives exactly R7 at every history; only a claim that never
 who takes the premise with claims that never lapse gets estoppel, and needs it for late force, including the removal of a killer once a slower
 proof completes (KP14, kernel.md §5.3).
 
+### Easements, co-ownership, latecomers and occupancy (posts, 2007–2026)
+
+From the author's site, read for these topics and not in full: "Thoughts on the Latecomer and Homesteading Ideas" (15 August 2007), "A Critique of Mutualist Occupancy" (2 August 2009),
+"Libertarian Answer Man: Co-ownership and Ownership and Punishment of Criminals" (July 2025), and "Collectively Homesteaded Easements and the Enclosure Movement" (28 August 2026). No page
+numbers. Rows are KC1–KC5.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| KC1 | 2026: land can be homesteaded in part, as an easement acquired by use, by one or by a group; whoever takes the rest takes it subject to that | A | **proved** for uses (#80, `keep_subject`) |
+| KC2 | 2007: if taking a thing by force made the taker its owner, a third could take it in turn, and there would be possession only and no ownership. So, going back, only the first possessor can own without having taken | B | **an argument for R21**, from what "ownership" means. It shows that a taking by itself can't give title. It doesn't show that title must last: present possession simply has no ownership in this sense, and who holds that view loses no argument by saying so |
+| KC3 | 2009: occupancy and use as a standing requirement (Carson) differs in kind from abandonment, since ownership isn't lost by not using | A | **the model leaves it open**: what counts as letting go is C7, and Carson's rule can be read as one answer (the owner that stops using lets go). R24 doesn't decide it, since it protects a use that goes on |
+| KC4 | 2009: abandonment is the end of the intent to own | A | **compare** R5 and DV9: in the model only an act lets go |
+| KC5 | 2025: co-owners hold a right together against the world, and a contract settles things between them; if they can't agree, the thing may have to be sold and the proceeds divided | A | **discrepancy** with #28 (no joint title by agreement) and #37 (no forced sale). Where both hold at once and each needs only use, joint use passes (#59) |
+
 ## Slenzok (2022)
 
 "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language, and the Conflict-Freedom
@@ -1023,6 +1037,21 @@ Injustice" (1992), which is known here only as she and Simmons report it. Rows a
 | NI5 | But then need makes claims from history superfluous, even for groups with no tie to the land | 85–86 | B | **a price tag**: what letting need move title would cost a theory of first possession |
 
 What it adds: a clean separation of access from title, which is the one the model draws for the open room.
+
+## Hoppe, "Of Private, Common, and Public Property and the Rationale for Total Privatization" (2011)
+
+*Libertarian Papers* 3(1): 1–13. Read in full from the journal's PDF. Also chapter 5 of *The Great Fiction*, under a slightly different title (not compared). Rows are HC1–HC6.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| HC1 | Norms exist to avoid conflict; only the first appropriator can take a thing without conflict, since everyone else came later | 1–3 | A | **compare** #61: freedom from conflict with universality gives first possession, given what is named there. The model doesn't take the purpose of norms as a premise (S10) |
+| HC2 | A village street or a path through the woods that everyone uses and no one owns is neither private nor public property, but part of the surroundings in which all act | 3–4 | A | **made exact** (#80): a use that bars no other like it gives no one the whole thing, and many may have a right to it at once (`many_pass`) |
+| HC3 | Such a street may be taken over if this "does not infringe on the previously established rights—the easements"; "Everyone retains a right-of-way" | 4 | A | **proved, given that one acquires the use one makes** (`never_closed`, `keep_subject`). Under whole title it fails: the first to walk the street would own it (`trail_takes`, #77). This reopened question 019 |
+| HC4 | But "no one had an entirely unrestricted right of passage": strangers, and anyone who meets what is already owned, need leave | 7 | A | **agrees**: the right comes from earlier use, not need (`keep_subject`; `shut_in`, #76) |
+| HC5 | A street kept up by a common effort is owned by all in equal shares; the majority decides, and whoever disagrees may sell its share and keep its right of way | 5 | A | **discrepancy** with #28, where joint title by agreement is refuted. The right to pass is covered by #80; shares in deciding aren't modelled |
+| HC6 | Where a building and the land under it belong to different owners, nothing is left "but to bargain" | 11 | C | **agrees in kind**: where uses bar each other and neither came first the premises don't choose |
+
+What it adds: the clearest statement by Hoppe that first use can give less than the whole thing. It corrects a conclusion the project had drawn too quickly (#77).
 
 ## Not yet read
 

@@ -122,8 +122,10 @@ holder lasting title. That is an exception made by a premise, not something the 
   use. That needs a further premise, that a permission covers what using it needs. As a general principle it conflicts with the model, since it would open bodies
   as well as land (`step_refuted_body`, #75). Nor is one shut in without a part in it: whoever came by a way and can't leave
   crossed what was another's already, or has let part of the way go since (`shut_in`, #76). A right to pass short of title wouldn't help: two such rights
-  collide even where no one owns the land, and one can be shut in by others merely standing there (`at_will_collides`, `ringed`, #77). What remains is a price, and the
-  model accepts it: a robot that began inside, or was ringed while crossing open land, has the way to the open room and nothing more, and an owner may refuse to
+  collide even where no one owns the land, and one can be shut in by others merely standing there (`at_will_collides`, `ringed`, #77). A right to pass by
+  *earlier use* is different, and stands: if one acquires the use one makes and not the whole thing, whoever walked a path before the land was taken may go on walking it
+  (`never_closed`, `keep_subject`, #80), as in Hoppe's village. What remains is a price, and the
+  model accepts it: a robot that began inside, or came after the land was taken, has the way to the open room and nothing more, and an owner may refuse to
   sell it passage (open question 019). Whoever finds that unacceptable needs a duty toward those in need, which the model doesn't have (criticism 9).
 
 ### 3. From using to having a right
