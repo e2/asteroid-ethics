@@ -76,6 +76,8 @@ digraph premises {
   "#70" [fillcolor="#dddddd", color="#555555", label=<<b>#70</b><br/>Why a use is secure<br/>when no one argues>];
   "#71" [fillcolor="#dddddd", color="#555555", label=<<b>#71</b><br/>One model<br/>for the parts>];
   "#72" [fillcolor="#dddddd", color="#555555", label=<<b>#72</b><br/>Which case first>];
+  "#73" [fillcolor="#dddddd", color="#555555", label=<<b>#73</b><br/>Getting there>];
+  "#74" [fillcolor="#dddddd", color="#555555", label=<<b>#74</b><br/>The innocent holder>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -251,6 +253,15 @@ digraph premises {
   "R20" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j37 -> "#72" [color="#2b62b5", penwidth=1.3];
+  j38 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R18" -> j38 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F3" -> j38 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j38 -> "#73" [color="#2b62b5", penwidth=1.3];
+  j39 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R6" -> j39 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R7" -> j39 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j39 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j39 -> "#74" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

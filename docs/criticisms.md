@@ -108,7 +108,9 @@ holder lasting title. That is an exception made by a premise, not something the 
   for some of it. With too little for all, no rule can be blamed (R20, #64).
 - *What it does to the rest.* With one room open to all, a holder no longer needs its own in order to argue. Title to the others can't be defended by need
   any more, only by use (R16) or by securing every use (R22, which rests on R23; #70).
-- *Getting there.* A forum helps only those who can reach it, so a right of way may be needed as well. The model has no distances.
+- *Getting there.* A forum helps only those who can reach it, so the way to it has to be open too, and can be, by the same turns (`way_secure`, #73). The exception
+  is therefore one room and the way to it. Dominiak, a defender of first possession, goes further: title gives way wherever it closes the only way to a place someone may
+  use. That needs a further premise, that a permission covers what using it needs (open question 019).
 
 ### 3. From using to having a right
 

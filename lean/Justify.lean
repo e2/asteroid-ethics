@@ -8699,3 +8699,166 @@ theorem one_waits (g p t i : Nat) (hg : 1 ≤ g) (hi : 1 ≤ i) (h : i < heard g
   exact Nat.lt_of_lt_of_le h (first_most g p t hg le)
 
 end AE.Order
+
+/-! ## Getting there (#73; docs/criticisms.md 2, after Dominiak 2019)
+
+A permission to use a place is empty if the only way there is closed. Dominiak's case against absolute title: whoever may enter a place, and may cross
+nothing that every way to it crosses, both may and may not enter. The step he needs is `Means`: a permission covers what using it needs.
+* With it, title can't be absolute over anything that every way to another's permitted place crosses (`absolute_contradicts`).
+* Without it there is no contradiction, only a permission no one can use (`hollow_consistent`).
+* A right of way repairs it and takes nothing where a way is open already (`eased_means`, `eased_only_where_needed`).
+* For the open room the step isn't needed: R18 asks for a secure chance, and a room no one can get to gives none. Opening the way along with the room, by the
+  same turns, gives everyone both, and leaves title as it was elsewhere (`way_secure`, `way_elsewhere`). -/
+
+namespace AE.Way
+
+variable {R K : Type}
+
+/-- `ways x k w`: robot `x` can get to `k` and use it by crossing exactly the places in `w`. -/
+def Reach (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (x : R) (k : K) : Prop :=
+  ∃ w, ways x k w ∧ ∀ j, w j → may x j
+
+/-- A permission covers what using it needs. -/
+def Means (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) : Prop := ∀ x k, may x k → Reach ways may x k
+
+/-- **Absolute title over the only way contradicts another's permission at its end.** -/
+theorem absolute_contradicts (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (m : Means ways may) (x b : R) (ne : x ≠ b)
+    (k : K) (p : may x k) (B : K → Prop) (only : ∀ w, ways x k w → ∃ j, w j ∧ B j) : ¬ ∀ j, B j → ∀ y, may y j ↔ y = b := by
+  intro abs
+  obtain ⟨w, hw, hm⟩ := m x k p
+  obtain ⟨j, hj, hB⟩ := only w hw
+  exact ne ((abs j hB x).1 (hm j hj))
+
+/-- **Without that step there is no contradiction**: place `true` is open to all, the only way to it crosses `false`, and `false` is `b`'s alone. -/
+theorem hollow_consistent (x b : R) (ne : x ≠ b) :
+    ∃ (ways : R → Bool → (Bool → Prop) → Prop) (may : R → Bool → Prop),
+      may x true ∧ (∀ y, may y false ↔ y = b) ∧ (∀ w, ways x true w → w false) ∧ ¬ Reach ways may x true := by
+  refine ⟨fun _ _ w => ∀ j, w j, fun y j => j = true ∨ y = b, Or.inl rfl, fun y => by simp, fun w h => h false, ?_⟩
+  rintro ⟨w, hw, hm⟩
+  rcases hm false (hw false) with h | h
+  · cases h
+  · exact ne h
+
+/-- The rule with rights of way: where no way to a permitted place is open, the chosen way to it is. -/
+def eased (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (path : R → K → K → Prop) (x : R) (j : K) : Prop :=
+  may x j ∨ ∃ k, may x k ∧ ¬ Reach ways may x k ∧ path x k j
+
+/-- Then whoever may use a place can get there. -/
+theorem eased_means (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (path : R → K → K → Prop)
+    (good : ∀ x k, ways x k (path x k)) (x : R) (k : K) (p : may x k) : Reach ways (eased ways may path) x k := by
+  by_cases h : Reach ways may x k
+  · obtain ⟨w, hw, hm⟩ := h
+    exact ⟨w, hw, fun j hj => Or.inl (hm j hj)⟩
+  · exact ⟨path x k, good x k, fun j hj => Or.inr ⟨k, p, h, hj⟩⟩
+
+/-- And nothing changes for a robot that could get to all its places already. -/
+theorem eased_only_where_needed (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (path : R → K → K → Prop) (x : R)
+    (all : ∀ k, may x k → Reach ways may x k) (j : K) : eased ways may path x j ↔ may x j :=
+  ⟨fun h => h.elim id fun ⟨k, p, n, _⟩ => absurd (all k p) n, Or.inl⟩
+
+/-- The open room with the way to it: every place in `P` goes by the same turns, the rest by first possession. -/
+def opened [DecidableEq R] (P : K → Bool) (π : R → Nat) : AE.Room.Rule K R := fun h k y =>
+  if P k = true then π y = AE.Room.turn h.length else AE.Room.possession h k y
+
+/-- **Everyone can get there.** Whatever others do, each robot has, later and for as long as it needs, the whole way and the room to itself. -/
+theorem way_secure [DecidableEq R] (P : K → Bool) (π : R → Nat) (inj : Function.Injective π) (ω : Nat → K → Option R) (x : R) (t len : Nat) :
+    ∃ s, t ≤ s ∧ ∀ i, i < len → ∀ k, P k = true → ∀ y, opened P π (AE.Room.upto ω (s + i)) k y ↔ y = x := by
+  let m := π x + t + len
+  have hm : m < 2 ^ m := Nat.lt_two_pow_self
+  let b := 2 ^ m + π x
+  have hb : b < 2 ^ b := Nat.lt_two_pow_self
+  refine ⟨2 ^ b, by omega, fun i hi k hk y => ?_⟩
+  have e1 : (2 ^ b + i).log2 = b := AE.Room.log2_block b i (by omega)
+  have e2 : b.log2 = m := AE.Room.log2_block m (π x) (by omega)
+  have e : AE.Room.turn (2 ^ b + i) = π x := by simp only [AE.Room.turn, e1, e2]; omega
+  simp only [opened, hk, ite_true, AE.Room.upto_length, e]
+  exact ⟨fun h => inj h, fun h => h ▸ rfl⟩
+
+theorem way_elsewhere [DecidableEq R] (P : K → Bool) (π : R → Nat) (k : K) (h0 : P k = false) (h : List (K → Option R)) (y : R) :
+    opened P π h k y ↔ AE.Room.possession h k y := by simp [opened, h0]
+
+end AE.Way
+
+/-! ## The innocent holder (#74; open question 017)
+
+The one model (#71) lets anyone stop a robot that holds what isn't its, even one that received it in good faith. Here the rule may first ask for something
+more, `N`: that the holder took the thing itself, say, or was told whose it is. Every choice of `N` meets the other ten conditions
+(`notice_keeps`), so they don't decide between strict force and force after notice. Nor is title touched: the owner may take the thing back
+at once, from anyone (`owner_recovers`). Two things do bear on the choice.
+* If `N` comes about whenever the owner gives notice, any wrong that outlasts notice can be stopped, and a robot that gives the thing up when told meets no
+  force (`told_then_stopped`, `returns_when_told`).
+* If `N` is something only the holder can bring about, such as admitting that it knew, a wrong can last for ever and no one may stop it
+  (`private_excuse`). So the excuse has to turn on notice, which is public, and not on knowledge. -/
+
+namespace AE.Whole
+
+variable {R K : Type} [DecidableEq R] [DecidableEq K]
+
+/-- `whole`, but a robot holding what isn't its may be stopped only if also `N`. -/
+def noticed (N : List (Round R K) → R → Prop) (π : R → Nat) (k0 : K) : Law R K
+  | a, h, .body x, y => y = x ∨ (wrongs k0 (fun _ => opens title) a h x ∧ N h x)
+  | a, h, .good k, y => whole π k0 a h (.good k) y
+
+theorem noticed_wrong (N : List (Round R K) → R → Prop) (π : R → Nat) (k0 : K) (a : R → Bool) (h : List (Round R K)) (x : R) :
+    Wrong k0 (noticed N π k0) a h x ↔ wrongs k0 (fun _ => opens title) a h x := by
+  show Wrong k0 (whole π k0) a h x ↔ _
+  exact build_wrong ..
+
+/-- **The other ten conditions don't say whether notice is needed.** -/
+theorem notice_keeps (N : List (Round R K) → R → Prop) (π : R → Nat) (inj : Function.Injective π) (k0 : K) (c : Cond) (hc : c ≠ .enforce) :
+    holds k0 (noticed N π k0) c := by
+  have W := together π inj k0
+  cases c with
+  | enforce => exact absurd rfl hc
+  | body => exact fun _ _ _ => Or.inl rfl
+  | bodySecure => exact fun a h x y _ n p => p.resolve_right fun q => n ((noticed_wrong N π k0 a h x).2 q.1)
+  | blind =>
+    intro a a' h j y p
+    cases j with
+    | body x => exact p
+    | good k => exact W .blind a a' h (.good k) y p
+  | start => exact W .start
+  | secure => exact W .secure
+  | settled => exact W .settled
+  | release => exact W .release
+  | gift => exact W .gift
+  | idle => exact W .idle
+  | chance => exact W .chance
+
+/-- The owner may take its thing back at once, whoever holds it and whatever that robot knew. -/
+theorem owner_recovers (N : List (Round R K) → R → Prop) (π : R → Nat) (k0 k : K) (ne : k ≠ k0) (a : R → Bool) (h : List (Round R K)) (o : R)
+    (e : title (track h (.good k)) = some o) : noticed N π k0 a h (.good k) o := by
+  simp only [noticed, whole, build, ne, ite_false]; exact Or.inl e
+
+/-- Once told, a robot that still holds what isn't its may be stopped by anyone. -/
+theorem told_then_stopped (N : List (Round R K) → R → Prop) (π : R → Nat) (k0 : K) (a : R → Bool) (h : List (Round R K)) (x : R)
+    (w : wrongs k0 (fun _ => opens title) a h x) (told : N h x) (y : R) : noticed N π k0 a h (.body x) y := Or.inr ⟨w, told⟩
+
+/-- A robot that holds what isn't its only while it hasn't been told never meets force. -/
+theorem returns_when_told (N : List (Round R K) → R → Prop) (π : R → Nat) (k0 : K) (a : R → Bool) (h : List (Round R K)) (x : R)
+    (good : N h x → ¬ wrongs k0 (fun _ => opens title) a h x) (y : R) : noticed N π k0 a h (.body x) y ↔ y = x :=
+  ⟨fun p => p.resolve_right fun q => good q.2 q.1, Or.inl⟩
+
+/-- **An excuse only the holder can end shields it for ever.** If it never brings `N` about, then from the taking on it holds another's room in every round and no
+one else may stop it. -/
+theorem private_excuse (N : List (Round R K) → R → Prop) (π : R → Nat) (k0 k : K) (ne : k ≠ k0) (o b : R) (ob : o ≠ b) (a : R → Bool)
+    (silent : ∀ h, ¬ N h b) :
+    ∃ ω : Nat → Round R K, ∀ n, 2 ≤ n → wrongs k0 (fun _ => opens title) a (upto ω n) b ∧
+      ∀ y, noticed N π k0 a (upto ω n) (.body b) y ↔ y = b := by
+  refine ⟨fun n _ => .use (if n = 0 then o else b), fun n hn => ⟨⟨k, ne, ?_, ?_⟩, fun y => ?_⟩⟩
+  · obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
+    simp [upto, track, ctrl]
+  · have t : ∀ m, title (track (upto (fun n (_ : Res R K) => Step.use (if n = 0 then o else b)) (m + 1)) (.good k)) = some o := by
+      intro m
+      induction m with
+      | zero => simp [upto, track, title]
+      | succ m ih => rw [upto, track_cons, title, ih]; simp
+    obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+    intro p
+    simp only [opens, t m] at p
+    rcases p with p | p
+    · exact ob (Option.some.inj p)
+    · cases p
+  · exact ⟨fun p => p.resolve_right fun q => silent _ q.2, Or.inl⟩
+
+end AE.Whole

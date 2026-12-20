@@ -53,10 +53,10 @@ Search log:
 
 **Who stands where.** Being listed here doesn't make an author a critic. A row marks where a claim meets the
 model, and "discrepancy" means that the two differ, not that the author objects to AE. By the text read:
-- *defending or developing AE*: Hoppe, Kinsella, Van Dun, Eabrasu (2009), Block, Slenzok, Dominiak (2023), Theodoro,
+- *defending or developing AE*: Hoppe, Kinsella, Van Dun, Eabrasu (2009), Block, Slenzok, Dominiak (2019, on title only; 2023), Theodoro,
   Kalinov, Graf, and Kheir, who criticises one step and repairs it;
 - *objecting to it*: Murphy and Callahan, Long, Brennan, Frederick, Young, Ashbach, Stayton, Avalos, Juruś;
-- *neither, but next to it*: Gewirth, Beyleveld, Pilon, Habermas, Friedman (1994), Wollen, Armoutidis, the formalisations.
+- *neither, but next to it*: Gewirth, Beyleveld, Pilon, Habermas, Forst, Friedman (1994), Wollen, Armoutidis, the formalisations.
 
 Where a source speaks of punishment, its claim is restated in the model's terms (glossary.md): **late
 force** (after the act, up to its degree), **excess force** (beyond the degree) or a **surcharge** (more
@@ -944,6 +944,36 @@ ethicist's critique of Rand and Hoppe together. Rows are JU1–JU3.
 What it adds: a critique from outside the debate's terms. JU1 is the scope the model already states;
 JU2 and JU3 are about what ethics is, which the model doesn't settle.
 
+## Dominiak, "Must Right-Libertarians Embrace Easements by Necessity?" (2019)
+
+*Diametros* 16(60): 34–51, doi:10.33392/diam.1241. Read in full. A defender's argument that first possession can't be absolute, from inside right-libertarianism and
+not from argumentation. Rows are DM1–DM7.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| DM1 | The bagel: if B owns all the land around an unowned plot, absolute title lets B keep everyone off the plot, so B controls what it never homesteaded | 39–41 | A | **agrees**, as far as the model goes: title in every room leaves a latecomer no place to argue (#62). The model had no distances; #73 adds ways |
+| DM2 | The contradiction: C is free to enter the plot; entering it entails crossing B's land; C has a duty not to cross; so C has a duty not to enter | 41–43 | B | **proved, with the step it needs named**: that a permission covers what using it needs (`absolute_contradicts`). Without that step there is no contradiction, but a permission no one can use (`hollow_consistent`). Whether to accept the step is open question 019 |
+| DM3 | The remedy: an easement by necessity, only where no other way exists, ending when one appears, so a minimal limit on title | 44 | A | **agrees** (#73): a right of way is enough (`eased_means`) and changes nothing where a way is open (`eased_only_where_needed`) |
+| DM4 | The same holds for an owner shut in or out by a neighbour's land, against Block (who allows easements only for homesteading) and Kinsella (who allows none) | 45–48 | A | **reading**: it follows from the same step, for every permitted place (#73) |
+| DM5 | Such an easement is a negative right: the owner must forbear, not act | 48–50 | (reply) | **agrees**: the open room and the way to it ask others to keep out of the way and to do nothing, and no duty to give follows (#65) |
+| DM6 | No system of rights with contradictory permissions can be justified (with Steiner's compossibility) | 38, 43 | B | **agrees in part**: two permissions that can't both be used are excluded where each is secure (R19, F4; #63). The model doesn't infer that a justified rule must avoid conflict as such (#61) |
+| DM7 | When a way is "the only way" turns on what someone *can* do, so on ought implies can | 42, n. 30 | C | **outside**: ways are an input to #73. R20 is the model's own use of ought implies can |
+
+What it adds: a defender of first possession who argues that it must give way somewhere. That makes the exception for one open room (R18) less foreign to the theory than it
+looks, though his ground is consistency among titles, and the model's is everyone's chance to argue.
+
+## Forst, *Toleration, Power and the Right to Justification: Rainer Forst in Dialogue* (2020)
+
+Manchester University Press. Read in part: the series editor's foreword, in the lead essay p. 15, Horton's chapter by search (pp. 76–90), and Forst's reply, pp. 180–84 and 198–200.
+The book is on toleration and doesn't discuss Hoppe or property. *The Right to Justification* (2012), which sets out the theory, is still to be read. Rows are FT1–FT4.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| FT1 | "Every person affected always has a veto regarding the reciprocal and general character of the justification used" | 15 | A | **support for R23's weaker form**: a permission against someone has to hold up when that one contests it (#70). His veto is qualified: it bears on whether reasons are reciprocal and general. R23 says less: only that contesting doesn't by itself end the permission |
+| FT2 | A practice needn't be argued about all the time, but its implicit reasons "must remain open to the possibility of explicit justification" | 199 | A | **agrees** with openness (R13), and with R23: what is settled in silence has to be the same when it is questioned |
+| FT3 | Horton: reciprocity and generality settle too little, and need substantive values brought in | 83–85 | B | **shared, and measured here**: universality alone leaves many rules standing, so each further premise is named and its work shown by a countermodel (`independent`, #71) |
+| FT4 | Forst grants "a certain 'indeterminacy of reason'" in applying the principle, as no reason to doubt the principle | 183 | (reply) | so he supports *that* a norm must withstand challenge, not *which* norms do. The model shouldn't cite him for property |
+
 ## Not yet read
 
 Next to read and encode:
@@ -968,7 +998,7 @@ Normative Barrier (p. 626); ought implies can meets its unless clause (§§2.1, 
 justification.md §9 and Lean `AE.Form`, which checks a two-field analogue (facts, and an assignment of
 "justified"), not her theorem.
 - From Slenzok (2022): Schmelzer, "Against Absolute Certainty" (2013, a critical-rationalist critique);
-  Frederick (2013, read: FR1–FR6); Dominiak (2017, 2019) on compossibility and easements by necessity;
+  Frederick (2013, read: FR1–FR6); Dominiak, "The Blockian Proviso and the Rationality of Property Rights" (2017; the 2019 paper is read: DM1–DM7);
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
 On dialectical necessity: the rest of Gewirth, *Reason and Morality* (1978, read in part: RM1–RM16), above all the full derivation
@@ -996,14 +1026,13 @@ On authority (kernel.md §11): Locke, *Second Treatise* §§123–131 (the three
 
 On the strongest criticisms left (criticisms.md), found by search on 2026-12-20 and known only from abstracts and search summaries:
 - *Does a permission have to hold up when contested (R23; criticisms 3, 5)?* Forst, *The Right to Justification* (Columbia University Press, 2012): reciprocity and
-  generality give those affected a qualified veto, which is close to R23's weaker form; Besch's criticism of Forst on the reasonable. Against: Wellmer,
+  generality give those affected a qualified veto, which is close to R23's weaker form (a later book is read in part: FT1–FT4); Besch's criticism of Forst on the reasonable. Against: Wellmer,
   *Ethik und Dialog* (1986), and Hapla on Alexy, that treating others as partners in discourse doesn't yet show how to treat them elsewhere.
 - *Can a wrong settle a matter in time (R21; criticism 1)?* Waldron, "Superseding Historic Injustice" (*Ethics* 103, 1992); Simmons, "Historical Rights and Fair
   Shares" (*Law and Philosophy*, 1995); Meyer and Waligore (eds.), *Superseding Historical Injustice* (Routledge).
 - *May one robot's act bind all the others (open start; criticism 3)?* Van der Vossen, "Imposing Duties and Original Appropriation" (*Journal of Political Philosophy*
   23(1), 2015: 64–85); Spafford, "Does Initial Appropriation Create New Obligations?" (*Journal of Ethics and Social Philosophy* 17(2), 2020), against it.
-- *The open room (R18; criticism 2).* Dominiak, "Must Right-Libertarians Embrace Easements by Necessity?" (*Diametros*, 2019) and "Libertarian Easements Revisited" (2021):
-  a limit on title from inside libertarianism, for landlocked owners, so close to the open room and to *getting there*; Gamrot, "The Labor Theory of Property Does Not
+- *The open room (R18; criticism 2).* Dominiak, "Libertarian Easements Revisited" (2021), after the 2019 paper (DM1–DM7); Gamrot, "The Labor Theory of Property Does Not
   Mandate Easements" (2025), against it.
 
 Publicity conditions, to compare with the bridge's publicity premise (justification.md §9): Kant's

@@ -8,8 +8,8 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 590ba1c (2026-12-19, Lean 4.36.0, rustc
 1.93.1), in one uninterrupted run of 30 minutes (6.4 GB at most): all 480 Lean theorems of that commit checked with standard axioms only, every
-test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. Since then more have been added, 517 in all
-(uses outside argument, one model for the parts, which case comes first), and one definition corrected (#68); they pass the Lean check, and no Rust code changed.
+test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. Since then more have been added, 529 in all
+(uses outside argument, one model for the parts, which case comes first, ways, the innocent holder), and one definition corrected (#68); they pass the Lean check, and no Rust code changed.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the
@@ -47,6 +47,8 @@ result needs of it.
 | if what is permitted doesn't depend on who is arguing, or only if a permission holds up when contested, security of proposals covers every use, a sleeper's body included; the rival is consistent for goods, and for bodies lets a robot be kept from ever arguing (#70) | `blind_secures`, `sleeper_body`, `withstands_secures`, `contested_lapses`, `never_starts`, `arguing_only_passes` | none | none | R19, R23, F1, F9, R18 |
 | the parts in one model, gifts, recovery and force against a wrong included: consistent, they fix who may use each body and room outside the open one, none of the eleven conditions follows from the rest, and everyone gets to argue (#71) | `together`, `fixed`, `independent`, `everyone_argues`, `taking_undone`, `taker_gives_nothing`, `harmless_safe` | none | none | publicity, R18, R19, R21, R23, R5, R6, R7; compensation, degrees of force, wrongs to bodies, notice and reserves left out |
 | a case whose hearing frees rooms goes first, but not always (#72) | `freeing_first`, `one_waits`, `urgent`, `absolute_bars` | none | none | R18, R20; equal hearings, and known beforehand which case frees rooms |
+| title over the only way to another's permitted place contradicts that permission if permissions cover their means; the open room can be opened with the way to it (#73) | `absolute_contradicts`, `hollow_consistent`, `way_secure` | none | none | R18; the ways are an input |
+| force against an innocent holder may wait for notice, but not for an admission (#74) | `notice_keeps`, `owner_recovers`, `private_excuse` | none | none | R6, R7, R21; what counts as notice is an input |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

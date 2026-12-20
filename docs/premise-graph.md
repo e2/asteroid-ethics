@@ -65,6 +65,8 @@ on its own line.
 | Why a use is secure when no one argues (#70) | R18, R19, R23, F1, F9 |
 | One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R18, R19, R21, open start, R23, F1, F4 |
 | Which case first (#72) | R18, R20, F3 |
+| Getting there (#73) | R18, F3 |
+| The innocent holder (#74) | R6, R7, R21 |
 <!-- roots:end -->
 
 ## The premises
@@ -146,6 +148,8 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #70 | result | Why a use is secure when no one argues |
 | #71 | result | One model for the parts |
 | #72 | result | Which case first |
+| #73 | result | Getting there |
+| #74 | result | The innocent holder |
 
 ## The dependencies
 
@@ -191,6 +195,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #70 | used by | R19 + R23 + F1 + F9 + R18 | `blind_secures`, `withstands_secures`, `never_starts` |
 | #71 | used by | publicity + R18 + R19 + R21 + R23 + R5 + R6 + R7 + open start + F1 + F4 | `together`, `fixed`, `independent` |
 | #72 | used by | R18 + R20 + F3 | `freeing_first` |
+| #73 | used by | R18 + F3 | `way_secure`, `absolute_contradicts` |
+| #74 | used by | R6 + R7 + R21 | `notice_keeps`, `private_excuse` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
