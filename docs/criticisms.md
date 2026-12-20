@@ -55,7 +55,10 @@ that breaking a rule doesn't alter what it permits. Without it, present possessi
 
 **What remains.** R21 is a premise, and it does the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
 ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
-reject R21. The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
+reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron's argument is a different one: what was wrongly taken can become
+justly held when circumstances change, say when all the other water holes dry up. Nine replies that the change gives the taker access and not title (NI2), and Simmons that the
+taker still owes for the time before (SI3). On that reading R21 stands, since the taking gains nothing that the same need wouldn't give a stranger. But need would then
+limit title, which the model grants only for arguing (R18). The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
 
 ### 2. Whoever holds nothing has nowhere to argue
 
@@ -110,7 +113,9 @@ holder lasting title. That is an exception made by a premise, not something the 
   any more, only by use (R16) or by securing every use (R22, which rests on R23; #70).
 - *Getting there.* A forum helps only those who can reach it, so the way to it has to be open too, and can be, by the same turns (`way_secure`, #73). The exception
   is therefore one room and the way to it. Dominiak, a defender of first possession, goes further: title gives way wherever it closes the only way to a place someone may
-  use. That needs a further premise, that a permission covers what using it needs (open question 019).
+  use. That needs a further premise, that a permission covers what using it needs. As a general principle it conflicts with the model, since it would open bodies
+  as well as land (`step_refuted_body`, #75). So being shut in by others' land stays a cost of title, softened only by the way to the open room. A right of way over
+  land alone remains a possible choice (open question 019).
 
 ### 3. From using to having a right
 

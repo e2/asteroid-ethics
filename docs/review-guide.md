@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 7,000 lines, 529 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 535 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -73,7 +73,7 @@ prose, the results built on it say something else too:
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
-4. [literature.md](literature.md): 374 claims from 39 sources, each with its page and where the model
+4. [literature.md](literature.md): 393 claims from 42 sources, each with its page and where the model
    stands on it: answered, conceded, a reading, a convention, or outside the model (kind E).
 5. [criticisms.md](criticisms.md): the strongest criticisms that still stand.
 6. [open.md](open.md): what is unresolved, by the project's own account.

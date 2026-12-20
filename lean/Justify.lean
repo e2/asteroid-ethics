@@ -8862,3 +8862,86 @@ theorem private_excuse (N : List (Round R K) → R → Prop) (π : R → Nat) (k
   · exact ⟨fun p => p.resolve_right fun q => silent _ q.2, Or.inl⟩
 
 end AE.Whole
+
+/-! ## What a permission does when the way is closed (#75; open question 019)
+
+Three things can't all be kept: title is whole, a place nobody has used is open to everyone, and a permission covers what using it needs
+(`absolute_contradicts`). Any two can: the first two by `hollow_consistent`, the last two by `eased_means`, and the first and third by withdrawing
+the permission from whoever can't get there (`closed_means`, `closed_title`). But then the owner of the land around a place is the only one who may use it,
+though it never has (`closed_ring`). So the step alone doesn't say that title gives way: it says that something does.
+
+Given the conditions of the one model (#71) the step is refuted, whether what lies in the way is another's body or its room
+(`step_refuted_body`, `step_refuted_room`). The argument for it, that a permission no one can use says nothing, is the same in both cases. So it can be kept for
+rooms only by giving up security of title (R19) there, and by a reason that doesn't reach bodies.
+
+A permission that can't be used now still says something: a robot that does get there may stay, and the place becomes its own, whatever it did on
+the way (`arrival_counts`). That is Gamrot's point against Dominiak (2025), here for any history. -/
+
+namespace AE.Way
+
+variable {R K : Type}
+
+/-- The rule that withdraws a permission from whoever can't get there. -/
+def closed (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (x : R) (k : K) : Prop := may x k ∧ Reach ways may x k
+
+/-- It covers what using it needs, if whoever can get to a place can get to those on the way. -/
+theorem closed_means (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop)
+    (sub : ∀ x k w j, ways x k w → w j → ∃ v, ways x j v ∧ ∀ i, v i → w i) : Means ways (closed ways may) := by
+  rintro x k ⟨_, w, hw, hm⟩
+  refine ⟨w, hw, fun j hj => ⟨hm j hj, ?_⟩⟩
+  obtain ⟨v, hv, hs⟩ := sub x k w j hw hj
+  exact ⟨v, hv, fun i hi => hm i (hs i hi)⟩
+
+/-- Title stays whole, where the owner can get to its own. -/
+theorem closed_title (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (b : R) (j : K) (t : ∀ y, may y j ↔ y = b)
+    (own : Reach ways may b j) (y : R) : closed ways may y j ↔ y = b :=
+  ⟨fun h => (t y).1 h.1, fun h => h ▸ ⟨(t b).2 rfl, own⟩⟩
+
+/-- **But the owner of all the land around a place is then the only one who may use it.** -/
+theorem closed_ring (ways : R → K → (K → Prop) → Prop) (may : R → K → Prop) (b : R) (B : K → Prop) (t : ∀ j, B j → ∀ y, may y j ↔ y = b)
+    (k : K) (free : ∀ y, may y k) (own : Reach ways may b k) (only : ∀ y, y ≠ b → ∀ w, ways y k w → ∃ j, w j ∧ B j) (y : R) :
+    closed ways may y k ↔ y = b := by
+  constructor
+  · rintro ⟨_, w, hw, hm⟩
+    refine Classical.byContradiction fun ne => ?_
+    obtain ⟨j, hj, hB⟩ := only y ne w hw
+    exact ne ((t j hB y).1 (hm j hj))
+  · rintro rfl
+    exact ⟨free y, own⟩
+
+end AE.Way
+
+namespace AE.Whole
+
+variable {R K : Type} [DecidableEq R]
+
+/-- **The step fails where a body is in the way.** `z` holds nothing of another's, and the only way to a place `x` may use is past `z`'s body. -/
+theorem step_refuted_body (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (h : List (Round R K)) (x z : R) (ne : x ≠ z)
+    (clean : ¬ wrongs k0 (fun _ => opens title) a h z) (ways : R → Res R K → (Res R K → Prop) → Prop) (j : Res R K) (p : L a h j x)
+    (only : ∀ w, ways x j w → w (.body z)) : ¬ AE.Way.Means ways (fun y i => L a h i y) := by
+  intro m
+  obtain ⟨w, hw, hm⟩ := m x j p
+  rcases ((fixed k0 L c a h).2 z x).1 (hm _ (only w hw)) with e | e
+  · exact ne e
+  · exact clean e
+
+/-- **And where another's room is**, by the same argument. -/
+theorem step_refuted_room (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (h : List (Round R K)) (x z : R) (ne : x ≠ z)
+    (k : K) (nk : k ≠ k0) (own : title (track h (.good k)) = some z) (ways : R → Res R K → (Res R K → Prop) → Prop) (j : Res R K)
+    (p : L a h j x) (only : ∀ w, ways x j w → w (.good k)) : ¬ AE.Way.Means ways (fun y i => L a h i y) := by
+  intro m
+  obtain ⟨w, hw, hm⟩ := m x j p
+  have q := ((fixed k0 L c a h).1 k nk x).1 (hm _ (only w hw))
+  simp only [opens, own] at q
+  rcases q with q | q
+  · exact ne (Option.some.inj q).symm
+  · cases q
+
+/-- **Whoever gets there may stay.** A room no one has title to becomes its user's, whatever else happened in that round or before, a trespass on the way included. -/
+theorem arrival_counts (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (h : List (Round R K)) (g : Round R K) (x : R)
+    (k : K) (nk : k ≠ k0) (free : title (track h (.good k)) = none) (u : g (.good k) = .use x) (y : R) :
+    L a (g :: h) (.good k) y ↔ y = x := by
+  rw [(fixed k0 L c a (g :: h)).1 k nk y, track_cons, u]
+  simp [opens, title, free, eq_comm]
+
+end AE.Whole

@@ -54,9 +54,9 @@ Search log:
 **Who stands where.** Being listed here doesn't make an author a critic. A row marks where a claim meets the
 model, and "discrepancy" means that the two differ, not that the author objects to AE. By the text read:
 - *defending or developing AE*: Hoppe, Kinsella, Van Dun, Eabrasu (2009), Block, Slenzok, Dominiak (2019, on title only; 2023), Theodoro,
-  Kalinov, Graf, and Kheir, who criticises one step and repairs it;
+  Kalinov, Graf, Gamrot (2025, on title only), and Kheir, who criticises one step and repairs it;
 - *objecting to it*: Murphy and Callahan, Long, Brennan, Frederick, Young, Ashbach, Stayton, Avalos, Juruś;
-- *neither, but next to it*: Gewirth, Beyleveld, Pilon, Habermas, Forst, Friedman (1994), Wollen, Armoutidis, the formalisations.
+- *neither, but next to it*: Gewirth, Beyleveld, Pilon, Habermas, Forst, Simmons, Nine, Friedman (1994), Wollen, Armoutidis, the formalisations.
 
 Where a source speaks of punishment, its claim is restated in the model's terms (glossary.md): **late
 force** (after the act, up to its degree), **excess force** (beyond the degree) or a **surcharge** (more
@@ -952,7 +952,7 @@ not from argumentation. Rows are DM1–DM7.
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
 | DM1 | The bagel: if B owns all the land around an unowned plot, absolute title lets B keep everyone off the plot, so B controls what it never homesteaded | 39–41 | A | **agrees**, as far as the model goes: title in every room leaves a latecomer no place to argue (#62). The model had no distances; #73 adds ways |
-| DM2 | The contradiction: C is free to enter the plot; entering it entails crossing B's land; C has a duty not to cross; so C has a duty not to enter | 41–43 | B | **proved, with the step it needs named**: that a permission covers what using it needs (`absolute_contradicts`). Without that step there is no contradiction, but a permission no one can use (`hollow_consistent`). Whether to accept the step is open question 019 |
+| DM2 | The contradiction: C is free to enter the plot; entering it entails crossing B's land; C has a duty not to cross; so C has a duty not to enter | 41–43 | B | **proved, with the step it needs named**: that a permission covers what using it needs (`absolute_contradicts`). Without that step there is no contradiction, but a permission no one can use (`hollow_consistent`). Given the one model the step is refuted (#75; open question 019) |
 | DM3 | The remedy: an easement by necessity, only where no other way exists, ending when one appears, so a minimal limit on title | 44 | A | **agrees** (#73): a right of way is enough (`eased_means`) and changes nothing where a way is open (`eased_only_where_needed`) |
 | DM4 | The same holds for an owner shut in or out by a neighbour's land, against Block (who allows easements only for homesteading) and Kinsella (who allows none) | 45–48 | A | **reading**: it follows from the same step, for every permitted place (#73) |
 | DM5 | Such an easement is a negative right: the owner must forbear, not act | 48–50 | (reply) | **agrees**: the open room and the way to it ask others to keep out of the way and to do nothing, and no duty to give follows (#65) |
@@ -973,6 +973,56 @@ The book is on toleration and doesn't discuss Hoppe or property. *The Right to J
 | FT2 | A practice needn't be argued about all the time, but its implicit reasons "must remain open to the possibility of explicit justification" | 199 | A | **agrees** with openness (R13), and with R23: what is settled in silence has to be the same when it is questioned |
 | FT3 | Horton: reciprocity and generality settle too little, and need substantive values brought in | 83–85 | B | **shared, and measured here**: universality alone leaves many rules standing, so each further premise is named and its work shown by a countermodel (`independent`, #71) |
 | FT4 | Forst grants "a certain 'indeterminacy of reason'" in applying the principle, as no reason to doubt the principle | 183 | (reply) | so he supports *that* a norm must withstand challenge, not *which* norms do. The model shouldn't cite him for property |
+
+## Gamrot, "The Labor Theory Of Property Does Not Mandate Easements" (2025)
+
+*Social Communication. Online Journal* 2(27): 73–80, doi:10.57656/sc-2025-0016. Read in full. A reply to Dominiak (2019), but to a supporting argument there and not the
+main one: the general theory of easements "deserves separate treatment" (p. 77, n. 2; so too p. 78). Rows are GM1–GM6.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| GM1 | The argument answered: if only labour gives title, a firstcomer whose land blocks the way to an unowned plot would own the plot without labour, so easements are needed to avoid the contradiction. But blocking isn't owning, so there is no contradiction | 74–75, 78 | B | **agrees**: the ring's owner gains no title to the plot (`arrival_counts`, #75). It would be the only one permitted there only if permission were withdrawn from whoever can't get in (`closed_ring`) |
+| GM2 | Where several owners together surround the plot, none can keep the others off, so none owns it | 75 | B | **agrees**: title comes from use, and in the model a ring of any shape gives none |
+| GM3 | Keeping others off is temporary: it depends on the blocking land, on technique, and on being on the wrong side | 75–76 | C | **outside**: the ways are an input to #73 and #75 |
+| GM4 | Whoever gets to the plot, even by trespass, may settle there; the trespass is answered for by itself | 77–78 | B | **proved**: title to a room turns on what happens in that room (`arrival_counts`, #75). With R21, the trespass gains nothing in the land crossed |
+| GM5 | The mere possibility of getting there by contract or otherwise already shows that the plot is unowned | 77 | B | **agrees in part**: so a permission that can't be used now isn't empty. It doesn't show that the one kept off has no complaint |
+| GM6 | Easements by agreement avoid what forced ones raise: when a way counts as blocked, how wide it is, who keeps it up | 79 | A | **a cost of the other answer** to open question 019: `eased` takes the path and the test for "no other way" as given |
+
+What it adds: a defence of whole title that fits the model's, and a list of what a right of way would have to settle. It leaves Dominiak's step (DM2) unanswered.
+
+## Simmons, "Historical Rights and Fair Shares" (1995)
+
+*Law and Philosophy* 14, 1995; read in full as the SSRN preprint (abstract 1344429), whose page numbers are used. A Lockean defence of rights that depend on
+history, with the land claims of Native American tribes as its case. It doesn't discuss argumentation. Rows are SI1–SI8.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| SI1 | "Mere passage of time, considered strictly by itself, can have no effects on the substance of our moral rights"; prescription rests on evidence and on innocent third parties | 21–22 | A | **support for R21**, from outside AE (`force_moves_nothing`, #66) |
+| SI2 | Theft isn't abandonment, though both take the thing out of its owner's plans; keeping a right needn't meet the conditions for acquiring it | 22–23 | A | **agrees**: only the entitled robot's letting go ends a title (R5, #66, #67) |
+| SI3 | Against Waldron: where circumstances later make a wrongful holding rightful, the wrong isn't simply superseded, since payment is due for the time before | 20 | B | **outside**: payment for lost use isn't in the one model (#35, #71). That the taking itself gains nothing agrees with R21 |
+| SI4 | A right isn't ended by removing its holder's power to use it: it stays "a moral asset" | 23 | A | **bears on open question 019**: said of contractual rights, but it tells against taking an unusable permission to be empty (#75) |
+| SI5 | No historical theory is plausible without a proviso on holding as well as taking: when people multiply, earlier owners must reduce their holdings to a fair share | 14–16 | A | **discrepancy**: the model limits title only for arguing, by one room (R18, #62) and a reserve (#65). It has no fair shares (criticisms.md 9, 12) |
+| SI6 | The owner chooses which part to give up; newcomers must say what they need and pay for improvements; only if the owner refuses may they take, and then what matters least to it | 19–20 | A | **a candidate answer** to who gives up a room where all is owned (open question 016); not modelled |
+| SI7 | When stolen things are destroyed or altered, the right becomes one to a share of the wrongdoer's holdings, as near as possible to what was lost | 13, 17–19 | A | **compare** restitution and consumables (#35, #65) |
+| SI8 | Rights may be real though their content isn't fully determinate | 8, 17 | A | **allowed**: where the premises leave a choice the model says so, and the parties may settle it |
+
+What it adds: the strongest support found so far for R21 from outside AE, by an author who at the same time holds that title must shrink when others need room. So R21 and
+whole title are separate questions.
+
+## Nine, "Superseding historic injustice and territorial rights" (2008)
+
+*Critical Review of International Social and Political Philosophy* 11(1): 79–87, doi:10.1080/13698230701880513. Read in full. A reply to Waldron's "Superseding Historic
+Injustice" (1992), which is known here only as she and Simmons report it. Rows are NI1–NI5.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| NI1 | Waldron, as she quotes him: an act unjust when it was done "may be transformed, so far as its ongoing effect is concerned, into a just situation if circumstances change" | 79, 81 | A | **against R21's "only by acts"**, at second hand: here circumstances alone change nothing that a rule permits |
+| NI2 | The change gives the taker access, not title: if every other water hole dries up, the one who took the last must give it back, and may then buy water at a reasonable price | 83 | B | **agrees with R21**, as we read it: the taking gains nothing that need wouldn't give a stranger. The same shape as a right of way, which leaves title where it was (`eased_means`, #73). That price is a duty the model doesn't have (#37) |
+| NI3 | A right needn't be all or nothing: changed circumstances may leave it limited | 84 | A | **agrees in kind**: R18 limits title in the same way, but for arguing only |
+| NI4 | Waldron's case can be partly saved if what is at stake is a group's self-determination, which needs sovereignty and not only residence; then both groups have a claim | 84–85 | (reply) | **outside**: the model has no groups and no sovereignty |
+| NI5 | But then need makes claims from history superfluous, even for groups with no tie to the land | 85–86 | B | **a price tag**: what letting need move title would cost a theory of first possession |
+
+What it adds: a clean separation of access from title, which is the one the model draws for the open room.
 
 ## Not yet read
 
@@ -1028,12 +1078,11 @@ On the strongest criticisms left (criticisms.md), found by search on 2026-12-20 
 - *Does a permission have to hold up when contested (R23; criticisms 3, 5)?* Forst, *The Right to Justification* (Columbia University Press, 2012): reciprocity and
   generality give those affected a qualified veto, which is close to R23's weaker form (a later book is read in part: FT1–FT4); Besch's criticism of Forst on the reasonable. Against: Wellmer,
   *Ethik und Dialog* (1986), and Hapla on Alexy, that treating others as partners in discourse doesn't yet show how to treat them elsewhere.
-- *Can a wrong settle a matter in time (R21; criticism 1)?* Waldron, "Superseding Historic Injustice" (*Ethics* 103, 1992); Simmons, "Historical Rights and Fair
-  Shares" (*Law and Philosophy*, 1995); Meyer and Waligore (eds.), *Superseding Historical Injustice* (Routledge).
+- *Can a wrong settle a matter in time (R21; criticism 1)?* Waldron, "Superseding Historic Injustice" (*Ethics* 103, 1992), known so far through Simmons and Nine (SI1–SI8, NI1–NI5); Meyer and Waligore (eds.), *Superseding Historical Injustice* (Routledge).
 - *May one robot's act bind all the others (open start; criticism 3)?* Van der Vossen, "Imposing Duties and Original Appropriation" (*Journal of Political Philosophy*
   23(1), 2015: 64–85); Spafford, "Does Initial Appropriation Create New Obligations?" (*Journal of Ethics and Social Philosophy* 17(2), 2020), against it.
-- *The open room (R18; criticism 2).* Dominiak, "Libertarian Easements Revisited" (2021), after the 2019 paper (DM1–DM7); Gamrot, "The Labor Theory of Property Does Not
-  Mandate Easements" (2025), against it.
+- *The open room (R18; criticism 2).* Dominiak, "Libertarian Easements Revisited" (2021), after the 2019 paper (DM1–DM7). Gamrot (2025) is read (GM1–GM6); it announces a separate
+  study of Dominiak's general argument, the one question 019 turns on.
 
 Publicity conditions, to compare with the bridge's publicity premise (justification.md §9): Kant's
 transcendental formula of public right (*Perpetual Peace*, appendix II) and Rawls's publicity condition.
