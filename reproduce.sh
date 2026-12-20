@@ -74,11 +74,14 @@ for g in tests/golden/*.txt; do
 	if [ $all = no ]; then
 		case "$name" in variation_*|*_h4*|*_h5*|*_h6*|justify_gifts4|justify_compensation3) skipped=$((skipped + 1)); continue ;; esac
 	fi
+	# the command's own status, which a pipe would hide
+	# shellcheck disable=SC2086
+	if $ae $cmd > "$out/$name.raw" 2>/dev/null; then :; else echo "FAILED: $name ($cmd)" >&2; exit 1; fi
 	{
 		if [ $header = yes ]; then echo "$first"; fi
-		# shellcheck disable=SC2086
-		$ae $cmd 2>/dev/null | grep -v '^\[[0-9.]*s\]$'
+		grep -v '^\[[0-9.]*s\]$' "$out/$name.raw" || true
 	} > "$out/$name.txt"
+	rm -f "$out/$name.raw"
 	if cmp -s "$out/$name.txt" "$g"; then same=$((same + 1))
 	elif [ "$(sort "$out/$name.txt")" = "$(sort "$g")" ]; then reordered=$((reordered + 1))
 	else differ=$((differ + 1)); echo "DIFFERS: $name ($cmd)"; fi

@@ -9,7 +9,7 @@ row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are review
 **Last full reproduction:** `./reproduce.sh --all` at commit 590ba1c (2026-12-19, Lean 4.36.0, rustc
 1.93.1), in one uninterrupted run of 30 minutes (6.4 GB at most): all 480 Lean theorems of that commit checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. Since then more have been added, 585 in all
-(uses outside argument, one model for the parts, which case comes first, ways, the innocent holder), and one definition corrected (#68); they pass the Lean check, and no Rust code changed.
+(uses outside argument, one model for the parts, which case comes first, ways, the innocent holder), and one definition corrected (#68); they pass the Lean check. No Rust code of the programs changed; the ledger test did, to cover R23 and R24, and so did two scripts: `axioms.sh` now accepts only the three standard axioms, where it rejected two others by name, and `reproduce.sh` stops if a report's command fails.
 
 **Kinds of support.** *Lean*: a theorem, at every length and number of robots unless the row says
 otherwise, with only Lean's standard axioms (`lean/axioms.sh`). *Exhaustive*: every history (and, in the

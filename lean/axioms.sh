@@ -20,4 +20,7 @@ awk '
 lean "$tmp/Axioms.lean" > "$tmp/out.txt"
 echo "theorems: $(grep -c 'axioms' "$tmp/out.txt")"
 sed -e 's/.*depends on axioms: //' -e 's/.*does not depend on any axioms/(none)/' "$tmp/out.txt" | sort | uniq -c
-if grep -q 'sorryAx\|ofReduceBool' "$tmp/out.txt"; then echo "non-standard axiom found" >&2; exit 1; fi
+# every theorem must be reported on, and every axiom named must be one of the three
+if [ "$(grep -c '^#print axioms' "$tmp/Axioms.lean")" != "$(grep -c 'axioms' "$tmp/out.txt")" ]; then echo "some theorems weren't reported on" >&2; exit 1; fi
+tr '\n' ' ' < "$tmp/out.txt" | grep -o 'axioms: \[[^]]*\]' | sed 's/^axioms: \[//; s/\]$//' | tr ',' '\n' | tr -d ' ' | sort -u > "$tmp/used.txt"
+if grep -vx 'propext\|Classical\.choice\|Quot\.sound' "$tmp/used.txt" >&2; then echo "non-standard axiom found" >&2; exit 1; fi

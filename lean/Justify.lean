@@ -9284,8 +9284,8 @@ A forbidden act adds nothing to what stands (R21, in `stand`). They fix one rule
 (`whole_title`); where none does, as with copies, nothing can be owned (`nothing_barred`).
 
 For a path it gives Hoppe's village (2011, pp. 4, 7). Many may have a right to pass at once (`many_pass`); no one may close the path on one who walked it and hasn't let it go
-(`never_closed`); whoever takes the path over takes it subject to those rights, and may keep strangers out (`keep_subject`). Walking round someone takes nothing from it
-(`walk_takes_nothing`), so `trail_takes` holds only where walking takes the whole place. The price is in `never_closed` too: one walk, never let go, keeps a place from being closed for good. -/
+(`never_closed`); whoever takes the path over takes it subject to those rights, and may keep strangers out (`keep_subject`). Walking round someone stops no one else from walking
+(`walk_takes_nothing`), though it does keep others from closing the place, so `trail_takes` holds only where walking takes the whole place. The price is in `never_closed` too: one walk, never let go, keeps a place from being closed for good. -/
 
 namespace AE.Scope
 
@@ -9477,7 +9477,7 @@ theorem keep_subject (x o z : R) (zx : z ≠ x) (zo : z ≠ o) (ox : o ≠ x) :
     · cases q
   · exact zo (p o .keep c trivial).symm
 
-/-- **A walk round takes nothing from anyone**: where others have only walked, everyone may walk. -/
+/-- **A walk round shuts no one out**: where others have only walked, everyone may walk. What others lose by it is closing the place (`never_closed`). -/
 theorem walk_takes_nothing (h : List (Ev R Path)) (only : ∀ z w, S blocks h z w → w = .pass) (y : R) : may blocks h y .pass :=
   Or.inr fun z w s b => by rw [only z w s] at b; exact b.elim
 
