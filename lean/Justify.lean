@@ -10367,3 +10367,94 @@ theorem answer_apart (x y : R) (ne : y ≠ x) : law false ([Kind.use x true true
   simp [Kind.act, law, ne]
 
 end AE.Endpoint
+
+/-! ## Rights in a path, one by one (#87; open question 019)
+
+Hoppe's keeper of a street does several things at once: it looks after it, refuses strangers, and could close it. Schlager and Ostrom tell such rights apart (access, management,
+exclusion, alienation), and Hohfeld tells a liberty from a claim. Here they are separate uses of one path, and the rule of #80 is applied to them.
+* Looking after a path bars only a second keeper and closing, so strangers may still walk it (`manage_admits`).
+* Refusing newcomers bars their walking, but not the walking of those who came first (`guard_excludes`).
+* Neither, alone or together, lets the path be closed on someone who walked it before (`walker_claim`). The walker's right has two parts: a liberty to walk, shared with all,
+  and a claim that it not be closed, which binds even the keeper.
+So the incidents come apart, and Hoppe's street is the case where one robot holds management and exclusion together. -/
+
+namespace AE.Scope
+
+variable {R : Type}
+
+/-- Walking it, looking after it, refusing newcomers, closing it. -/
+inductive Inc where
+  | pass | manage | guard | close
+
+def inc : Inc → Inc → Prop
+  | .pass, .close => True
+  | .pass, _ => False
+  | .manage, .manage => True
+  | .manage, .close => True
+  | .manage, _ => False
+  | .guard, .pass => True
+  | .guard, .guard => True
+  | .guard, .close => True
+  | .guard, _ => False
+  | .close, _ => True
+
+/-- **Looking after a path keeps no one off it.** -/
+theorem manage_admits (x o z : R) (ox : o ≠ x) : may inc [.use o .manage, .use x .pass] o .manage ∧ may inc [.use o .manage, .use x .pass] z .pass := by
+  refine ⟨Or.inl (Or.inr ⟨rfl, rfl, Or.inr fun w u s b => ?_⟩), Or.inr fun w u s b => ?_⟩
+  · rcases s with s | ⟨rfl, rfl, _⟩
+    · exact s.elim
+    · exact b.elim
+  · rcases s with (s | ⟨rfl, rfl, _⟩) | ⟨rfl, rfl, _⟩
+    · exact s.elim
+    · exact b.elim
+    · exact b.elim
+
+/-- **Refusing newcomers bars them, and not those who came first.** -/
+theorem guard_excludes (x o z : R) (zx : z ≠ x) (zo : z ≠ o) :
+    may inc [.use o .guard, .use x .pass] x .pass ∧ ¬ may inc [.use o .guard, .use x .pass] z .pass := by
+  have a : S inc [Ev.use x .pass] x .pass := Or.inr ⟨rfl, rfl, Or.inr fun _ _ s _ => s.elim⟩
+  have g : S inc [.use o .guard, .use x .pass] o .guard := by
+    refine Or.inr ⟨rfl, rfl, Or.inr fun w u s b => ?_⟩
+    rcases s with s | ⟨rfl, rfl, _⟩
+    · exact s.elim
+    · exact b.elim
+  refine ⟨Or.inl (Or.inl a), ?_⟩
+  rintro (p | p)
+  · rcases p with (p | ⟨q, _, _⟩) | ⟨_, q, _⟩
+    · exact p
+    · exact zx q
+    · cases q
+  · exact zo (p o .guard g trivial).symm
+
+/-- While one robot may walk the path, no other has closed it. -/
+theorem walker_apart : ∀ h (x y : R), S inc h x .pass → S inc h y .close → y = x := by
+  intro h
+  induction h with
+  | nil => intro x y p; exact p.elim
+  | cons e h ih =>
+    intro x y p q
+    cases e with
+    | leave z w => exact ih x y p.1 q.1
+    | use z w =>
+      rcases p with p | ⟨rfl, e1, o⟩
+      · rcases q with q | ⟨rfl, e2, o⟩
+        · exact ih x y p q
+        · rcases o with o | o
+          · exact ih x y p (by rw [e2]; exact o)
+          · exact (o x .pass p (by rw [← e2]; trivial)).symm
+      · rcases q with q | ⟨rfl, e2, _⟩
+        · rcases o with o | o
+          · exact ih x y (by rw [e1]; exact o) q
+          · exact o y .close q trivial
+        · rfl
+
+/-- **The walker's claim binds the keeper too**: whoever looks after the path or refuses newcomers, it may not close it on one that walked it and hasn't let it go. -/
+theorem walker_claim (h : List (Ev R Inc)) (x y : R) (ne : y ≠ x) (s : S inc h x .pass) (l : List (Ev R Inc)) (n : Ev.leave x .pass ∉ l) :
+    may inc (l ++ h) x .pass ∧ ¬ may inc (l ++ h) y .close := by
+  have k := goes_on inc h x .pass s l n
+  refine ⟨k.2, ?_⟩
+  rintro (p | p)
+  · exact ne (walker_apart (l ++ h) x y k.1 p)
+  · exact ne (p x .pass k.1 trivial).symm
+
+end AE.Scope

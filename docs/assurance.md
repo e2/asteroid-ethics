@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 618 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 622 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -61,6 +61,7 @@ result needs of it.
 | R23 doesn't exclude tenure by the act; if others can't tell that an act is over, title is the only rule that depends on what they can tell; where they can, tenure by the act passes as well (#84) | `per_act_blind`, `contest_too_strong`, `holder_contests`, `unseen_title`, `title_seen`, `cant_tell`, `seen_end_passes` | none | none | R5, R17, R19, R21, R23, R25; what can be seen is an input |
 | with both parts of R13 and with R23, title is the only rule even where the end of an act is plain; with marks, the rival is title with an unmarked end read as dropping (#85) | `open_claims_title`, `without_blind`, `marks_are_title` | none | none | R5, R13, R19, R21, R23, C7; marking taken to cost nothing |
 | if answering belongs to the act of claiming, R17 gives R13(b), and with R23 title is the only rule (#86) | `answers_belong`, `answer_apart` | none | none | R13, R17, R19, R21, R23; what ends a speech is an input |
+| looking after a path, refusing newcomers and closing it are separate rights: the first admits strangers, the second bars only newcomers, and neither lets the path be closed on an earlier walker (#87) | `manage_admits`, `guard_excludes`, `walker_claim` | none | none | R5, R19, R21, R24, F4; which use bars which is an input |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

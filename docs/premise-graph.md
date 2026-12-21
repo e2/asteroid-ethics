@@ -79,6 +79,7 @@ on its own line.
 | What R23 excludes, and what it doesn't (#84) | R5, R17, R19, R21, open start, R23, R25 |
 | Why title outlasts a use that is plainly over (#85) | R5, R13, R19, R21, open start, R23 |
 | A ground for R13(b) (#86) | R13, R17, R19, R21, open start, R23 |
+| Rights in a path (#87) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -176,6 +177,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #84 | result | What R23 excludes, and what it doesn't |
 | #85 | result | Why title outlasts a use that is plainly over |
 | #86 | result | A ground for R13(b) |
+| #87 | result | Rights in a path |
 
 ## The dependencies
 
@@ -236,6 +238,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #84 | used by | R5 + R17 + R19 + R21 + R23 + R25 + open start | `per_act_blind`, `unseen_title`, `seen_end_passes` |
 | #85 | used by | R5 + R13 + R19 + R21 + R23 + open start | `open_claims_title`, `without_blind`, `marks_are_title` |
 | #86 | used by | R13 + R17 + R19 + R21 + R23 + open start | `answers_belong`, `answer_apart` |
+| #87 | used by | R5 + R19 + R21 + R24 + open start + F4 | `manage_admits`, `guard_excludes`, `walker_claim` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

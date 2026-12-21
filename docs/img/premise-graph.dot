@@ -92,6 +92,7 @@ digraph premises {
   "#84" [fillcolor="#dddddd", color="#555555", label=<<b>#84</b><br/>What R23 excludes,<br/>and what it doesn't>];
   "#85" [fillcolor="#dddddd", color="#555555", label=<<b>#85</b><br/>Why title outlasts a<br/>use that is plainly over>];
   "#86" [fillcolor="#dddddd", color="#555555", label=<<b>#86</b><br/>A ground for R13(b)>];
+  "#87" [fillcolor="#dddddd", color="#555555", label=<<b>#87</b><br/>Rights in a path>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -390,6 +391,14 @@ digraph premises {
   "R23" -> j52 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "open start" -> j52 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j52 -> "#86" [color="#2b62b5", penwidth=1.3];
+  j53 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j53 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j53 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j53 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R24" -> j53 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "open start" -> j53 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F4" -> j53 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j53 -> "#87" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
