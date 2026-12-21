@@ -36,7 +36,7 @@ digraph premises {
   "R19" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R19</b><br/>Security: no one may stop<br/>a permitted proposal<br/><font point-size="10">normative</font>>];
   "R20" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R20</b><br/>Feasibility: no blame<br/>where no rule succeeds<br/><font point-size="10">normative</font>>];
   "R21" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R21</b><br/>Settled until changed: a<br/>forbidden act settles nothing<br/><font point-size="10">normative</font>>];
-  "open start" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>open start</b><br/>What nobody has<br/>used is open to all<br/><font point-size="10">normative</font>>];
+  "open start" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>open start</b><br/>What nobody has used is open to all: impartiality gives<br/>all or none, a presumption of liberty not none (#92)<br/><font point-size="10">normative</font>>];
   "R22" [fillcolor="#ffffff", label=<<b>R22</b><br/>Every permitted use is<br/>secure, argued from or not>];
   "R23" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R23</b><br/>Arguing finds what is<br/>permitted, it doesn't make it<br/><font point-size="10">normative</font>>];
   "R24" [fillcolor="#ffffff", label=<<b>R24</b><br/>Going on: a permitted use<br/>has no end set by the rule>];
@@ -97,6 +97,7 @@ digraph premises {
   "#89" [fillcolor="#dddddd", color="#555555", label=<<b>#89</b><br/>Notice that is<br/>false or disputed>];
   "#90" [fillcolor="#dddddd", color="#555555", label=<<b>#90</b><br/>When the evidence<br/>is the thing>];
   "#91" [fillcolor="#dddddd", color="#555555", label=<<b>#91</b><br/>Title, loans and<br/>co-owners in one rule>];
+  "#92" [fillcolor="#dddddd", color="#555555", label=<<b>#92</b><br/>Rival first<br/>allocations>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -430,6 +431,12 @@ digraph premises {
   "R24" -> j57 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "open start" -> j57 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j57 -> "#91" [color="#2b62b5", penwidth=1.3];
+  j58 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "universality" -> j58 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "open start" -> j58 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j58 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j58 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j58 -> "#92" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

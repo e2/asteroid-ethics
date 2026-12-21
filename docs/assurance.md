@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 644 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 651 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -66,6 +66,7 @@ result needs of it.
 | under R25 a rule of force can both recover every wrong and spare every rightful holder exactly when the wrong can be seen; otherwise every rule fails one side, and words alone tell nothing (#89) | `just_and_seen_iff`, `disputed`, `words_alone` | none | none | R6, R19, R25; what is seen is an input |
 | where a defence needs the thing itself, tenure by the act can leave it at another's leave, and title can't (#90) | `evidence_lost`, `evidence_kept` | none | none | R5, R17, R18, R19, R21; what a defence needs is an input |
 | one rule for a good handles title, gifts, loans and co-owners, meets the joint model's conditions for rooms in its own events, and is title where only uses and giving up happen (#91) | `c_start`, `c_secure`, `c_settled`, `c_release`, `c_gift`, `c_lend`, `c_fetch`, `c_stranger`, `c_share`, `c_plain` | none | none | R5, R19, R21, R24; one good, two owners at most |
+| a lottery fails only the open start and impartiality; greatest productive use fails security; equal shares fails pauses; impartiality gives all or none at the start, and nobody may take up what nobody has used is impartial and meets the rest (#92) | `lottery_meets`, `lottery_partial`, `all_or_none`, `none_rival`, `productive_insecure`, `equal_shares_cut` | none | none | universality, open start, R19, R25 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

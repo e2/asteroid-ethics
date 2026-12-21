@@ -84,6 +84,7 @@ on its own line.
 | Notice that is false or disputed (#89) | R6, R19, R25 |
 | When the evidence is the thing (#90) | R5, R17, R18, R19, R21, open start |
 | Title, loans and co-owners in one rule (#91) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F9 |
+| Rival first allocations (#92) | universality, R19, open start, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -125,7 +126,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R19 | normative | Security: no one may stop a permitted proposal |
 | R20 | normative | Feasibility: no blame where no rule succeeds |
 | R21 | normative | Settled until changed: a forbidden act settles nothing |
-| open start | normative | What nobody has used is open to all |
+| open start | normative | What nobody has used is open to all: impartiality gives all or none, a presumption of liberty not none (#92) |
 | R22 | reading | Every permitted use is secure, argued from or not |
 | R23 | normative | Arguing finds what is permitted, it doesn't make it |
 | R24 | reading | Going on: a permitted use has no end set by the rule |
@@ -186,6 +187,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #89 | result | Notice that is false or disputed |
 | #90 | result | When the evidence is the thing |
 | #91 | result | Title, loans and co-owners in one rule |
+| #92 | result | Rival first allocations |
 
 ## The dependencies
 
@@ -251,6 +253,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #89 | used by | R6 + R19 + R25 | `just_and_seen_iff`, `disputed`, `words_alone` |
 | #90 | used by | R5 + R17 + R18 + R19 + R21 + open start | `evidence_lost`, `evidence_kept` |
 | #91 | used by | R5 + R19 + R21 + R24 + open start | `c_secure`, `c_settled`, `c_plain` |
+| #92 | used by | universality + open start + R19 + R25 | `lottery_meets`, `all_or_none`, `none_rival` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

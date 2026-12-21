@@ -10847,3 +10847,108 @@ theorem c_plain : ∀ (h : List (AE.Endpoint.Ev R)) y, may (h.map plain) y ↔ A
   · rw [a y]; simp [may, s, mayS, eq_comm]
 
 end AE.Combined
+
+/-! ## Rival first allocations, and the open start (#92)
+
+The uniqueness results (#66, #80, #81) have conditions that never say who was first. Priority still comes from one of them, that a thing nobody has used is open to all (*open
+start*), with security of the first permitted use. Here three rivals for the first allocation are run against the conditions of #66, and the open start is traced to what it rests on.
+* A *lottery* gives the thing to a drawn robot before anyone uses it. It meets every condition but the open start (`lottery_meets`, `lottery_fails_start`), and it isn't impartial:
+  renaming robots changes who wins (`lottery_partial`).
+* *Greatest productive use* lets whoever would use the thing better take it from its user. It fails security (`productive_insecure`), and which use is better isn't something others can
+  tell from the history (R25).
+* *Equal shares*, everyone a co-owner of what nobody has used, meets the open start. It fails instead in the pauses: a partner may take the thing whenever its user pauses, so an act
+  that pauses can't be finished (`equal_shares_cut`, as #81's occupancy rule with no grace).
+* The open start itself: an impartial rule admits all or none to a thing nobody has used (`all_or_none`). So the open start follows from impartiality, except against *none*: nobody
+  may ever take up what nobody has used. That rule meets every other condition and is impartial (`none_rival`). What excludes it is a presumption of liberty, that an act which takes
+  nothing from anyone is permitted (de Jasay, as Kinsella quotes him, KC2), and that is the premise the open start comes to. -/
+
+namespace AE.Rivals
+
+open AE.Settled
+
+variable {R : Type} [DecidableEq R]
+
+/-- A lottery: `a` drawn as owner before anyone has used the thing, and otherwise as title. -/
+def lottery (a : R) : Law R := fun h y => AE.rFrom a h = some y ∨ AE.rFrom a h = none
+
+theorem lottery_fails_start (a y : R) (ne : y ≠ a) : ¬ lottery a [] y := by
+  rintro (p | p)
+  · exact ne (Option.some.inj p).symm
+  · cases p
+
+/-- **The lottery meets every condition of #66 but the open start.** -/
+theorem lottery_meets (a : R) :
+    (∀ h x, lottery a h x → ∀ y, lottery a (some x :: h) y ↔ y = x) ∧
+    (∀ h x, ¬ lottery a h x → ∀ y, lottery a (some x :: h) y ↔ lottery a h y) ∧
+    (∀ h x, AE.holder h = some x → lottery a h x → ∀ y, lottery a (none :: h) y) ∧
+    (∀ h, (∀ x, AE.holder h = some x → ¬ lottery a h x) → ∀ y, lottery a (none :: h) y ↔ lottery a h y) := by
+  refine ⟨fun h x p y => ?_, fun h x p y => ?_, fun h x e p y => ?_, fun h n y => ?_⟩
+  · have e : AE.rFrom a (some x :: h) = some x := by rcases p with q | q <;> simp [AE.rFrom, q]
+    simp [lottery, e, eq_comm]
+  · have q1 : ¬ some x = AE.rFrom a h := fun e => p (Or.inl e.symm)
+    have q2 : ¬ AE.rFrom a h = none := fun e => p (Or.inr e)
+    have e : AE.rFrom a (some x :: h) = AE.rFrom a h := by simp [AE.rFrom, q1, q2]
+    simp [lottery, e]
+  · right
+    rcases p with q | q <;> simp [AE.rFrom, q, e]
+  · have e : AE.rFrom a (none :: h) = AE.rFrom a h := by
+      by_cases z : AE.rFrom a h = none
+      · simp [AE.rFrom, z]
+      · have z1 : ¬ none = AE.rFrom a h := fun q => z q.symm
+        have z2 : ¬ AE.holder h = AE.rFrom a h := by
+          intro q
+          cases w : AE.holder h with
+          | none => exact z (q.symm.trans w)
+          | some x => exact n x w (Or.inl (q.symm.trans w))
+        simp [AE.rFrom, z, z1, z2]
+    simp [lottery, e]
+
+/-- What nobody has used, treated alike for every renaming of the robots. -/
+def ImpartialStart (L : Law R) : Prop := ∀ σ : R → R, Function.Injective σ → ∀ y, L [] (σ y) ↔ L [] y
+
+/-- **An impartial rule admits all or none to what nobody has used.** -/
+theorem all_or_none (L : Law R) (imp : ImpartialStart L) : (∀ y, L [] y) ∨ ∀ y, ¬ L [] y := by
+  by_cases p : ∃ y, L [] y
+  · obtain ⟨y, p⟩ := p
+    refine Or.inl fun z => ?_
+    have k := imp (AE.Peace.swap y z) (AE.Peace.swap_injective y z) y
+    simp only [AE.Peace.swap, ite_true] at k
+    exact k.2 p
+  · exact Or.inr fun y q => p ⟨y, q⟩
+
+/-- So the lottery isn't impartial. -/
+theorem lottery_partial (a b : R) (ne : b ≠ a) : ¬ ImpartialStart (lottery a) := by
+  intro imp
+  rcases all_or_none _ imp with p | p
+  · exact lottery_fails_start a b ne (p b)
+  · exact p a (Or.inl rfl)
+
+omit [DecidableEq R] in
+/-- **Nobody may take up what nobody has used**: it meets every other condition of #66 and is impartial. -/
+theorem none_rival :
+    (∀ h x, (fun _ _ => False : Law R) h x → ∀ y, (fun _ _ => False : Law R) (some x :: h) y ↔ y = x) ∧
+    (∀ h x, ¬ (fun _ _ => False : Law R) h x → ∀ y, (fun _ _ => False : Law R) (some x :: h) y ↔ (fun _ _ => False : Law R) h y) ∧
+    (∀ h x, AE.holder h = some x → (fun _ _ => False : Law R) h x → ∀ y, (fun _ _ => False : Law R) (none :: h) y) ∧
+    (∀ h, (∀ x, AE.holder h = some x → ¬ (fun _ _ => False : Law R) h x) → ∀ y, (fun _ _ => False : Law R) (none :: h) y ↔ (fun _ _ => False : Law R) h y) ∧
+    ImpartialStart (fun _ _ => False : Law R) :=
+  ⟨fun _ _ p => p.elim, fun _ _ _ _ => Iff.rfl, fun _ _ _ p => p.elim, fun _ _ _ => Iff.rfl, fun _ _ _ => Iff.rfl⟩
+
+/-- Greatest productive use: whoever would use the thing better than its present user may take it. -/
+def productive (v : R → Nat) : Law R := fun h y => match AE.holder h with
+  | none => True
+  | some x => y = x ∨ v x < v y
+
+omit [DecidableEq R] in
+/-- **It fails security**: a better user may take the thing while its first user is using it. -/
+theorem productive_insecure (v : R → Nat) (x y : R) (ne : y ≠ x) (lt : v x < v y) :
+    productive v [] x ∧ productive v [some x] y ∧ ¬ ∀ h x, productive v h x → ∀ y, productive v (some x :: h) y ↔ y = x :=
+  ⟨trivial, Or.inr lt, fun u => ne ((u [] x trivial y).1 (Or.inr lt))⟩
+
+omit [DecidableEq R] in
+/-- **Equal shares can't be finished with pauses**: if any co-owner may take the thing up whenever its user pauses, some act is cut off. It is #81's occupancy rule with no
+grace (`unused 0`). -/
+theorem equal_shares_cut (x y : R) (ne : y ≠ x) :
+    (∀ z : R, AE.Lapse.law (AE.Lapse.unused 0) [] z) ∧ ¬ AE.Lapse.Finish (AE.Lapse.law (R := R) (AE.Lapse.unused 0)) :=
+  ⟨fun _ => trivial, (AE.Lapse.unused_cuts 0 x y ne).2⟩
+
+end AE.Rivals
