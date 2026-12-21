@@ -255,7 +255,8 @@ force that takes only the act takes nothing the test protects. F10 also selects 
 force on a body doing nothing wrong. So proportion moves from a normative reading into a claim about what force does. That claim can be
 disputed, since a blow isn't measured out to the act it stops, and enforceability (R6) is still a premise. Tested (#96): where force comes in
 steps, exact proportion fails and only the least force that stops the act survives, which still permits nothing once the act is over; through an
-innocent shield no defence passes at all.
+innocent shield no defence passes at all. And R6 follows too (#97): force that takes only the act takes nothing protected, so the
+presumption of liberty (R26) permits it, to anyone. Defence then rests on the test, R26 and F10, with R6 needed again only where F10 fails.
 
 ### 7. "The only standard" means the only one of this form
 

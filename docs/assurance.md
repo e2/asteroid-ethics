@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 686 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 689 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -71,6 +71,7 @@ result needs of it.
 | R7 follows from the test with F10 (force falls first on the act), with R6 it gives proportionate defence alone, and the lasting and settlement readings spill (#94) | `clean_iff`, `clean_unique`, `exemption_bound`, `exemption_derived`, `lasting_spills`, `restraint_spills` | none | none | R6, F1, F10 |
 | with impartiality, the presumption of liberty (R26) gives the open start; title and the lottery meet it, "none" fails it (#95) | `open_start_derived`, `possession_liberty`, `lottery_liberty`, `none_fails` | none | none | R26 |
 | force in steps: the least force that stops the act spills under a step and nothing after the act, and exact proportion fails unless the step divides the degree; through a shield no defence passes (#96) | `least_stops`, `least_least`, `least_spill`, `least_exact`, `lumpy_conflict`, `least_after`, `shield_spills`, `shield_bars` | none | none | F10 |
+| with F10, the presumption of liberty permits force that takes only the act, to anyone; with the test that is proportionate defence alone, and permitting none fails R26 (#97) | `liberty_enforces`, `liberty_defence`, `none_unfree` | none | none | R26, F10 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

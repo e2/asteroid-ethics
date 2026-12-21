@@ -89,6 +89,7 @@ on its own line.
 | A ground for the exemption (#94) | R6, F1, F10 |
 | The presumption of liberty (#95) | universality, R26 |
 | F10 under strain (#96) | R6, F1, F10 |
+| A ground for enforceability (#97) | R26, F1, F10 |
 <!-- roots:end -->
 
 ## The premises
@@ -198,6 +199,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #94 | result | A ground for the exemption |
 | #95 | result | The presumption of liberty |
 | #96 | result | F10 under strain |
+| #97 | result | A ground for enforceability |
 
 ## The dependencies
 
@@ -268,6 +270,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #94 | used by | R6 + F1 + F10 | `clean_unique`, `exemption_derived`, `lasting_spills` |
 | #95 | used by | universality + R26 | `open_start_derived`, `none_fails` |
 | #96 | used by | R6 + F1 + F10 | `lumpy_conflict`, `least_after`, `shield_bars` |
+| #97 | used by | R26 + F1 + F10 | `liberty_defence`, `none_unfree` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

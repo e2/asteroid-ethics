@@ -11292,3 +11292,36 @@ theorem shield_bars (k d : Nat) (pos : 0 < k) (c : spill 0 d = 0) : d < k := by
   have := (shield_spills d).1 c; omega
 
 end AE.Strain
+
+/-! ## A ground for enforceability (#97)
+
+R6, that one may resist being silenced, was the last premise behind defence that #94 left standing. With F10 it follows from the presumption of liberty (R26):
+force up to the act's degree, while it lasts, takes only the act, which nothing protects, so R26 permits it, to the victim and to anyone else alike (`FreeForce`).
+A reading that permits all such force enforces (`liberty_enforces`); with the test it is proportionate defence and nothing else (`liberty_defence`); and a reading
+that permits no force at all, which the test alone would allow, fails R26 (`none_unfree`). So defence now rests on the test, R26 and F10, and where F10 fails
+(#96) R6 is needed again, and must say what spill it allows. -/
+
+namespace AE.Enforce
+
+open AE.Force (defence Enforces)
+open AE.Spill (spill Clean clean_iff)
+
+/-- R26 for force: whatever force spills nothing beyond the act is permitted, to anyone. -/
+def FreeForce (g : List Nat → Nat) : Prop := ∀ ks d, spill (defence ks) d = 0 → d ≤ g ks
+
+theorem liberty_enforces (g : List Nat → Nat) (l : FreeForce g) : Enforces g :=
+  fun ks => l ks (defence ks) (by unfold spill; omega)
+
+/-- **Defence from the test, R26 and F10.** -/
+theorem liberty_defence (g : List Nat → Nat) : Clean g ∧ FreeForce g ↔ g = defence := by
+  constructor
+  · rintro ⟨c, l⟩
+    exact (AE.Spill.clean_unique g).1 ⟨c, liberty_enforces g l⟩
+  · rintro rfl
+    exact ⟨(clean_iff _).2 fun _ => Nat.le_refl _, fun ks d s => by unfold spill at s; omega⟩
+
+/-- Permitting no force passes the test, and fails R26. -/
+theorem none_unfree : ¬ FreeForce (fun _ => 0) := by
+  intro l; have := l [1] 1 (by simp [spill, defence]); simp at this
+
+end AE.Enforce
