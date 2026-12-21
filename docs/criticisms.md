@@ -359,5 +359,23 @@ If all of this is granted, what remains is still worth having, but it is narrowe
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
 
+**Lasting title, premise by premise.** The second route gives first possession, lasting until its holder lets go (#66, #71, #79, #83–#86). Each row is one premise:
+the rule that remains without it, which meets all the others, and the theorem that shows it. A critic who rejects lasting title has to accept one of these rules.
+
+| Without | What remains | Shown by |
+|---|---|---|
+| R19, security | permission to use a thing, but no claim against being stopped | `liberty_without_claim` |
+| R21, settled until changed | present possession: after a taking, the taker holds | `settled_needed` |
+| R17, acts counted as acts | a thing for a set time, then the next robot's | `term_ends` |
+| R17, acts finished unbroken | turns that keep coming round, if an act may be resumed | `resumed` |
+| R25, what others can tell | a thing until the act is over, though no one else can tell when that is | `cant_tell`, `per_act_unique` |
+| R13(b), or answers counted as part of the claim | a thing until the act is plainly over, then open to all | `answer_apart`, `seen_end_passes` |
+| R23, arguing finds | a thing only while its user argues from it | `arguing_only_passes` |
+| R5, letting go only by dropping or giving | possession as title, a holder losing title by losing hold | `r5_needed` |
+| R18, a secure chance for everyone | title everywhere, so a newcomer may have nowhere to argue | `tenure_bars` |
+| C7's reading, an unmarked end not letting go | with marks: title, an unmarked end being read as dropping | `marks_are_title` |
+
+R24 isn't in the table, since it follows from the others (#79). For bodies the table is shorter: under the rival to R23 a robot can be kept from ever arguing (`never_starts`).
+
 **Where to start.** The most pressing points are now the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5),
 whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether a claim open to criticism keeps the means it was made with (R13(b), open question 021; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.
