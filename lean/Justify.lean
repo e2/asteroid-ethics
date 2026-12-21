@@ -11325,3 +11325,78 @@ theorem none_unfree : ¬ FreeForce (fun _ => 0) := by
   intro l; have := l [1] 1 (by simp [spill, defence]); simp at this
 
 end AE.Enforce
+
+/-! ## The merged model, finished for one round of work (#98)
+
+#93 put #91's rule into the one model. Here its other results are carried over, as far as they go.
+* *Everyone gets to argue* (`m_argues`), as in #71: whatever happens, some room is a robot's own for as long as it needs, and so is its body while it has in hand nothing
+  it may not use.
+* *What the conditions fix.* On #71's steps, every law that meets #71's conditions says what the merged rule says (`m_fixed_plain`). On the new events nothing like
+  that can hold of permissions alone: a lent thing and a given one may permit the same robot now and part when the lender calls it back (`loan_needs_record`). A loan
+  must be on record, as R25 asks of anything that changes what is permitted.
+* *Loans and partners are separate institutions.* A rule that ignores lending meets the conditions for rooms and refuses the guest (`loans_apart`), and one that
+  ignores admitting a partner refuses the partner (`partners_apart`). Neither follows from the rest: each is a use of an owner's title, by consent. -/
+
+namespace AE.Combined
+
+variable {R : Type} [DecidableEq R]
+
+/-- The events a rule takes no notice of, dropped. -/
+def keep (p : Ev R → Bool) (h : List (Ev R)) : List (Ev R) := h.filter fun e => !p e
+
+omit [DecidableEq R] in
+theorem keep_use (p : Ev R → Bool) (n : ∀ x, p (.use x) = false) (x : R) (h : List (Ev R)) :
+    keep p (.use x :: h) = .use x :: keep p h := by simp [keep, n]
+
+/-- A rule that drops some events but never a use still meets security and settledness. -/
+theorem keep_meets (p : Ev R → Bool) (n : ∀ x, p (.use x) = false) :
+    (∀ y, may (keep p []) y) ∧
+    (∀ h x, may (keep p h) x → ∀ y, may (keep p (.use x :: h)) y ↔ y = x) ∧
+    (∀ h x, ¬ may (keep p h) x → st (keep p (.use x :: h)) = st (keep p h)) :=
+  ⟨fun y => c_start y, fun h x q y => by rw [keep_use p n]; exact c_secure _ x q y,
+    fun h x q => by rw [keep_use p n]; exact c_settled _ x q⟩
+
+def isLoan : Ev R → Bool
+  | .lend _ _ | .fetch _ => true
+  | _ => false
+
+def isAdmit : Ev R → Bool
+  | .admit _ _ => true
+  | _ => false
+
+/-- **Loans are a separate institution**: ignoring them meets the conditions, and refuses the guest. -/
+theorem loans_apart (x z : R) (ne : z ≠ x) :
+    may (keep isLoan [.lend x z, .use x]) x ∧ ¬ may (keep isLoan [.lend x z, .use x]) z ∧ ∀ y, may [.lend x z, .use x] y ↔ y = z := by
+  refine ⟨?_, ?_, fun y => c_lend [.use x] x z ne (by simp [st, step]) y⟩ <;>
+    simp [keep, isLoan, may, st, step, mayS, ne]
+
+/-- **So are partners**: ignoring admission refuses the partner. -/
+theorem partners_apart (x z : R) (ne : z ≠ x) :
+    ¬ may (keep isAdmit [.admit x z, .stop x, .use x]) z ∧ may [.admit x z, .stop x, .use x] z := by
+  constructor <;> simp [keep, isAdmit, may, st, step, mayS, ne]
+
+/-- **A loan must be on record**: lent and given things can permit the same robot now and part when the lender calls the thing back. -/
+theorem loan_needs_record (o g : R) (ne : g ≠ o) :
+    (∀ y, may [.lend o g, .use o] y ↔ may [.use g] y) ∧ may [.fetch o, .lend o g, .use o] o ∧ ¬ may [.fetch o, .use g] o := by
+  refine ⟨fun y => ?_, ?_, ?_⟩ <;> simp [may, st, step, mayS, ne, Ne.symm ne, eq_comm]
+
+end AE.Combined
+
+namespace AE.Merged
+
+variable {R K : Type} [DecidableEq R] [DecidableEq K]
+
+/-- **Everyone gets to argue**, in the merged model. -/
+theorem m_argues (π : R → Nat) (k0 : K) (inj : Function.Injective π) (ω : Nat → Rnd R K) (x : R) (t len : Nat) :
+    ∃ s k, t ≤ s ∧ ∀ i, i < len → ∀ y, (law π k0 (upto ω (s + i)) (.good k) y ↔ y = x) ∧
+      (¬ Wrong k0 (upto ω (s + i)) x → (law π k0 (upto ω (s + i)) (.body x) y ↔ y = x)) := by
+  obtain ⟨s, k, ts, p⟩ := m_chance π k0 inj ω x t len
+  exact ⟨s, k, ts, fun i hi y => ⟨p i hi y, fun n => ⟨m_bodySecure π k0 _ x y n, fun e => by subst e; exact m_body π k0 _ _⟩⟩⟩
+
+omit [DecidableEq K] in
+/-- **On #71's steps the conditions fix it**: every law meeting #71's conditions says what the merged rule says. -/
+theorem m_fixed_plain (k0 : K) (L : AE.Whole.Law R K) (c : ∀ i, AE.Whole.holds k0 L i) (a : R → Bool) (h : List (AE.Whole.Round R K))
+    (k : K) (ne : k ≠ k0) (y : R) : L a h (.good k) y ↔ AE.Combined.may (tr (AE.Whole.track h (.good k))) y := by
+  rw [m_extends]; exact (AE.Whole.fixed k0 L c a h).1 k ne y
+
+end AE.Merged
