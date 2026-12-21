@@ -10650,3 +10650,200 @@ theorem evidence_kept (x : R) : ∀ l : List (Ev R), Ev.quit x ∉ l → ∀ y, 
       simp only [List.cons_append, law, q, false_or]; exact i y
 
 end AE.Endpoint
+
+/-! ## Title, loans and co-owners in one rule (#91)
+
+#80–#82 and #88 were separate models. Here one rule for a good handles them together: taking up, stopping, giving up, handing over, lending and calling back, and admitting a
+partner. It meets the conditions the joint model asks of a room (#71), in its own events: a thing nobody has used is open (`c_start`); a permitted use is its user's alone
+(`c_secure`); a forbidden use changes nothing (`c_settled`); the last owner to give up its share leaves the thing open (`c_release`); handing it over leaves it to the receiver alone
+(`c_gift`). It keeps what #82 and #88 showed: a guest alone may use a lent thing (`c_lend`), calling it back returns it (`c_fetch`), strangers are barred while it has an owner
+(`c_stranger`), and a share lasts until given up or handed over (`c_share`). And where only uses and giving up happen, it is title as #83–#90 have it (`c_plain`). What this doesn't
+do is put the rule into the joint model itself, whose events have no loans or partners: there the bodies and the open room would have to be carried over as well. -/
+
+namespace AE.Combined
+
+variable {R : Type} [DecidableEq R]
+
+structure St (R : Type) where
+  owners : List R
+  guest : Option R
+  user : Option R
+
+inductive Ev (R : Type) where
+  | use (x : R)
+  | stop (x : R)
+  | quit (x : R)
+  | give (x y : R)
+  | lend (x y : R)
+  | fetch (x : R)
+  | admit (x y : R)
+
+def step : Ev R → St R → St R
+  | .use z, s =>
+    if s.owners = [] then ⟨[z], none, some z⟩
+    else if s.guest = some z ∧ s.user = none then ⟨s.owners, s.guest, some z⟩
+    else if s.guest = none ∧ s.user = none ∧ z ∈ s.owners then ⟨s.owners, none, some z⟩
+    else s
+  | .stop z, s => if s.user = some z then ⟨s.owners, s.guest, none⟩ else s
+  | .quit z, s =>
+    if z ∈ s.owners then (if s.owners.erase z = [] then ⟨[], none, none⟩ else ⟨s.owners.erase z, s.guest, if s.user = some z then none else s.user⟩)
+    else if s.guest = some z then ⟨s.owners, none, if s.user = some z then none else s.user⟩
+    else s
+  | .give x y, s => if s.owners = [x] ∧ s.guest = none then ⟨[y], none, none⟩ else s
+  | .lend x y, s => if s.owners = [x] ∧ y ≠ x then ⟨[x], some y, none⟩ else s
+  | .fetch x, s => if s.owners = [x] then ⟨[x], none, none⟩ else s
+  | .admit x y, s => if s.owners = [x] ∧ y ≠ x ∧ s.guest = none then ⟨[x, y], none, s.user⟩ else s
+
+def st : List (Ev R) → St R
+  | [] => ⟨[], none, none⟩
+  | e :: h => step e (st h)
+
+def mayS (s : St R) (y : R) : Prop :=
+  s.owners = [] ∨ match s.guest with
+    | some g => y = g
+    | none => y ∈ s.owners ∧ (s.user = none ∨ s.user = some y)
+
+def may (h : List (Ev R)) (y : R) : Prop := mayS (st h) y
+
+theorem c_start (y : R) : may [] y := Or.inl rfl
+
+/-- **A permitted use is its user's alone.** -/
+theorem c_secure (h : List (Ev R)) (x : R) (p : may h x) (y : R) : may (.use x :: h) y ↔ y = x := by
+  unfold may at *
+  simp only [st]
+  generalize st h = s at *
+  obtain ⟨o, g, u⟩ := s
+  by_cases e : o = []
+  · subst e; simp [step, mayS, eq_comm]
+  · rcases p with p | p
+    · exact absurd p e
+    · cases g with
+      | some g =>
+        subst p
+        by_cases n : u = none
+        · subst n; simp [step, mayS, e]
+        · simp [step, mayS, e, n]
+      | none =>
+        change _ ∈ _ ∧ _ at p
+        obtain ⟨m, q | q⟩ := p
+        · subst q; simp [step, mayS, e, m]; exact ⟨fun k => by simp_all, fun k => by simp_all⟩
+        · subst q; simp [step, mayS, e, m]; exact ⟨fun k => by simp_all, fun k => by simp_all⟩
+
+/-- **A forbidden use changes nothing.** -/
+theorem c_settled (h : List (Ev R)) (x : R) (p : ¬ may h x) : st (.use x :: h) = st h := by
+  unfold may at p
+  simp only [st]
+  generalize st h = s at *
+  obtain ⟨o, g, u⟩ := s
+  have e : o ≠ [] := fun e => p (Or.inl e)
+  simp only [step, e, ite_false]
+  have a : ¬ (g = some x ∧ u = none) := by
+    rintro ⟨rfl, _⟩; exact p (Or.inr rfl)
+  have b : ¬ (g = none ∧ u = none ∧ x ∈ o) := by
+    rintro ⟨rfl, rfl, m⟩; exact p (Or.inr ⟨m, Or.inl rfl⟩)
+  simp only [ite_eq_right a, ite_eq_right b]
+
+/-- **The last owner to give up its share leaves the thing open.** -/
+theorem c_release (h : List (Ev R)) (x : R) (o : (st h).owners = [x]) (y : R) : may (.quit x :: h) y := by
+  left; simp [st, step, o]
+
+/-- **Handing it over leaves it to the receiver alone.** -/
+theorem c_gift (h : List (Ev R)) (x z : R) (o : (st h).owners = [x]) (g : (st h).guest = none) (y : R) : may (.give x z :: h) y ↔ y = z := by
+  simp [may, st, step, o, g, mayS]
+
+/-- A guest alone may use a lent thing. -/
+theorem c_lend (h : List (Ev R)) (x z : R) (ne : z ≠ x) (o : (st h).owners = [x]) (y : R) : may (.lend x z :: h) y ↔ y = z := by
+  simp [may, st, step, o, ne, mayS]
+
+/-- Calling it back returns it to the owner alone. -/
+theorem c_fetch (h : List (Ev R)) (x : R) (o : (st h).owners = [x]) (y : R) : may (.fetch x :: h) y ↔ y = x := by
+  simp [may, st, step, o, mayS]
+
+/-- **Strangers are barred while it has an owner.** -/
+theorem c_stranger (h : List (Ev R)) (y : R) (o : (st h).owners ≠ []) (n : y ∉ (st h).owners) (g : (st h).guest ≠ some y) : ¬ may h y := by
+  unfold may mayS
+  rintro (p | p)
+  · exact o p
+  · cases e : (st h).guest with
+    | some w => rw [e] at p g; exact g (by rw [p])
+    | none => rw [e] at p; exact n p.1
+
+/-- **A share lasts until it is given up or handed over.** -/
+theorem c_share (x : R) (h : List (Ev R)) (m : x ∈ (st h).owners) : ∀ l : List (Ev R), Ev.quit x ∉ l → (∀ y, Ev.give x y ∉ l) → x ∈ (st (l ++ h)).owners := by
+  intro l
+  induction l with
+  | nil => intros; exact m
+  | cons e l ih =>
+    intro nq ng
+    have i := ih (fun k => nq (List.mem_cons_of_mem _ k)) fun y k => ng y (List.mem_cons_of_mem _ k)
+    have ne : (st (l ++ h)).owners ≠ [] := fun e => by rw [e] at i; cases i
+    simp only [List.cons_append, st]
+    generalize st (l ++ h) = s at i ne
+    cases e with
+    | use z => simp only [step, ne, ite_false]; split <;> (try split) <;> assumption
+    | stop z => simp only [step]; split <;> assumption
+    | quit z =>
+      have zx : z ≠ x := fun e => nq (e ▸ List.mem_cons_self ..)
+      have k : x ∈ s.owners.erase z := (List.mem_erase_of_ne (Ne.symm zx)).2 i
+      simp only [step]
+      split
+      · split
+        · next c => rw [c] at k; cases k
+        · exact k
+      · split <;> assumption
+    | give a b =>
+      simp only [step]
+      split
+      · next c =>
+        have : a = x := by rw [c.1] at i; exact (List.mem_singleton.1 i).symm
+        exact absurd (this ▸ List.mem_cons_self ..) (ng b)
+      · exact i
+    | lend a b => simp only [step]; split
+                  · next c => rw [c.1] at i; exact i
+                  · exact i
+    | fetch a => simp only [step]; split
+                 · next c => rw [c] at i; exact i
+                 · exact i
+    | admit a b => simp only [step]; split
+                   · next c => rw [c.1] at i; simp at i; simp [i]
+                   · exact i
+
+/-- Uses and giving up, as #83–#90 read them. -/
+def plain : AE.Endpoint.Ev R → Ev R
+  | .use x _ => .use x
+  | .quit x => .quit x
+
+/-- **Where only uses and giving up happen, the rule is title.** -/
+theorem c_plain : ∀ (h : List (AE.Endpoint.Ev R)) y, may (h.map plain) y ↔ AE.Endpoint.law true h y := by
+  have inv : ∀ h : List (AE.Endpoint.Ev R), (st (h.map plain) = ⟨[], none, none⟩ ∧ ∀ y, AE.Endpoint.law true h y) ∨
+      ∃ o, st (h.map plain) = ⟨[o], none, some o⟩ ∧ ∀ y, AE.Endpoint.law true h y ↔ y = o := by
+    intro h
+    induction h with
+    | nil => exact Or.inl ⟨rfl, fun _ => trivial⟩
+    | cons e h ih =>
+      cases e with
+      | use z last =>
+        rcases ih with ⟨s, a⟩ | ⟨o, s, a⟩
+        · refine Or.inr ⟨z, by simp [List.map_cons, st, plain, s, step], fun y => ?_⟩
+          simp [AE.Endpoint.law, a]
+        · by_cases zo : z = o
+          · subst zo
+            refine Or.inr ⟨z, by simp [List.map_cons, st, plain, s, step], fun y => ?_⟩
+            simp only [AE.Endpoint.law, a]
+            simp
+          · refine Or.inr ⟨o, by simp [List.map_cons, st, plain, s, step, zo], fun y => ?_⟩
+            simp only [AE.Endpoint.law, a, zo]
+            simp
+      | quit z =>
+        rcases ih with ⟨s, a⟩ | ⟨o, s, a⟩
+        · exact Or.inl ⟨by simp [List.map_cons, st, plain, s, step], fun y => Or.inl (a z)⟩
+        · by_cases zo : z = o
+          · subst zo; exact Or.inl ⟨by simp [List.map_cons, st, plain, s, step], fun y => Or.inl ((a z).2 rfl)⟩
+          · refine Or.inr ⟨o, by simp [List.map_cons, st, plain, s, step, zo], fun y => ?_⟩
+            simp only [AE.Endpoint.law, a, zo, false_or]
+  intro h y
+  rcases inv h with ⟨s, a⟩ | ⟨o, s, a⟩
+  · simp [may, s, mayS, a y]
+  · rw [a y]; simp [may, s, mayS, eq_comm]
+
+end AE.Combined

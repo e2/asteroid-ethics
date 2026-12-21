@@ -96,6 +96,7 @@ digraph premises {
   "#88" [fillcolor="#dddddd", color="#555555", label=<<b>#88</b><br/>Co-owners>];
   "#89" [fillcolor="#dddddd", color="#555555", label=<<b>#89</b><br/>Notice that is<br/>false or disputed>];
   "#90" [fillcolor="#dddddd", color="#555555", label=<<b>#90</b><br/>When the evidence<br/>is the thing>];
+  "#91" [fillcolor="#dddddd", color="#555555", label=<<b>#91</b><br/>Title, loans and<br/>co-owners in one rule>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -422,6 +423,13 @@ digraph premises {
   "R21" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "open start" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j56 -> "#90" [color="#2b62b5", penwidth=1.3];
+  j57 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j57 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j57 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j57 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R24" -> j57 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "open start" -> j57 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j57 -> "#91" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
