@@ -11595,3 +11595,66 @@ omit [DecidableEq R] in
 theorem none_public : Public (fun _ _ => False : Law R) (fun _ _ => False) := fun _ _ a _ => a
 
 end AE.Liberty
+
+/-! ## The whole-body shove (#101)
+
+A shove moves the whole body: it stops an act only by taking everything the body is doing. Let the aggressor's body do `n` in all, of which the act is `k`. A shove is
+all or nothing, so stopping the act takes `n`, and it spills `n - k`.
+* Read through F10 as #94 reads it, a shove passes the test only where the act is the whole of what the body does (`shove_clean_iff`); otherwise it spills on uses that
+  are no one's wrong (`shove_spills`), and if a shove is the only force at hand, the test and enforceability conflict once more (`shove_conflict`).
+* F7 offers another line: a strike prevents a dialogue, restraint only delays one. If the test counts only what prevents, restraint while the act lasts takes nothing it
+  protects, and the shove passes, whatever its degree (`restraint_passes`). But so does any restraint while the act lasts, however far beyond it (`restraint_any_degree`):
+  under that reading proportion binds strikes only, and the excess-force result (#5) holds for restraint no longer. What F7 keeps is the duration: restraint after the
+  act still falls on a body doing nothing wrong (`restraint_after_fails`).
+So F7 can't replace F10 without giving up proportion for restraint. For a shove the choice is real: F10 forbids it wherever the act is part of what the body does; F7
+permits it, and every other restraint while the act lasts. -/
+
+namespace AE.Shove
+
+open AE.Force (defence Enforces)
+open AE.Spill (spill)
+
+/-- A shove: everything the body does, `n`, while the act lasts, and nothing after. -/
+def shove (n : Nat) (ks : List Nat) : Nat := if 0 < defence ks then n else 0
+
+theorem shove_spills (n k : Nat) (pos : 0 < k) (lt : k < n) : 0 < spill k (shove n [k]) := by
+  simp [shove, defence, spill, pos]; omega
+
+theorem shove_clean_iff (n k : Nat) (pos : 0 < k) : spill k (shove n [k]) = 0 ↔ n ≤ k := by
+  simp [shove, defence, spill, pos]; omega
+
+/-- **If a shove is all there is, the test and enforceability conflict** wherever the act is part of what the body does. -/
+theorem shove_conflict (n k : Nat) (pos : 0 < k) (lt : k < n) : ¬ ∃ d, (d = 0 ∨ d = n) ∧ k ≤ d ∧ spill k d = 0 := by
+  rintro ⟨d, e | e, s, c⟩ <;> subst e <;> simp [spill] at c <;> omega
+
+inductive Force where
+  | strike
+  | restrain
+
+/-- What the test protects that the force takes: under F7 restraint while the act lasts takes nothing a dialogue can't resume. -/
+def harms : Force → Nat → Nat → Nat
+  | .strike, k, d => spill k d
+  | .restrain, k, d => if 0 < k then 0 else d
+
+def Passes (f : Force) (g : List Nat → Nat) : Prop := ∀ ks, harms f (defence ks) (g ks) = 0
+
+/-- **Read through F7, a shove passes**, and enforces wherever the act is part of what the body does. -/
+theorem restraint_passes (n : Nat) : Passes .restrain (shove n) ∧ (∀ k, k ≤ n → defence [k] ≤ shove n [k]) := by
+  refine ⟨fun ks => ?_, fun k le => ?_⟩
+  · by_cases p : 0 < defence ks <;> simp [harms, shove, p]
+  · by_cases p : 0 < k
+    · simp [shove, defence, p]; exact le
+    · simp [shove, defence, p]; omega
+
+/-- **But so does any restraint while the act lasts, of whatever degree**: under F7, proportion binds strikes only. -/
+theorem restraint_any_degree (g : List Nat → Nat) (after : ∀ ks, defence ks = 0 → g ks = 0) : Passes .restrain g := by
+  intro ks
+  by_cases p : 0 < defence ks
+  · simp [harms, p]
+  · simp [harms, p, after ks (by omega)]
+
+/-- What F7 keeps is the duration: restraint after the act fails. -/
+theorem restraint_after_fails : ¬ Passes .restrain (fun ks => ks.foldr max 0) := by
+  intro h; have := h [0, 1]; simp [harms, defence] at this
+
+end AE.Shove
