@@ -92,7 +92,7 @@ on its own line.
 | A ground for enforceability (#97) | R26, F1, F10 |
 | The merged model, carried further (#98) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
 | More owners, and title to uses, in one frame (#99) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
-| A ground for the presumption of liberty (#100) | R19, F9 |
+| A ground for the presumption of liberty (#100) | R19, R27, F9 |
 | The whole-body shove (#101) | R6, F1, F7, F10 |
 <!-- roots:end -->
 
@@ -141,6 +141,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R24 | reading | Going on: a permitted use has no end set by the rule |
 | R25 | normative | What others can tell: permissions change only by that |
 | R26 | normative | Presumption of liberty: an act that takes nothing protected is permitted |
+| R27 | normative | Publicity yields only to security |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -281,7 +282,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #97 | used by | R26 + F1 + F10 | `liberty_defence`, `none_unfree` |
 | #98 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + R25 + open start | `m_argues`, `m_fixed_plain`, `loan_needs_record` |
 | #99 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + open start | `c_join`, `c_pass`, `f_chance`, `uses_fixed` |
-| #100 | used by | R19 + F9 | `liberty_of_public`, `public_all_clashes` |
+| #100 | used by | R19 + R27 + F9 | `liberty_of_public`, `public_all_clashes` |
 | #101 | used by | R6 + F1 + F7 + F10 | `shove_conflict`, `restraint_any_degree` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

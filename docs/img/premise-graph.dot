@@ -42,6 +42,7 @@ digraph premises {
   "R24" [fillcolor="#ffffff", label=<<b>R24</b><br/>Going on: a permitted use<br/>has no end set by the rule>];
   "R25" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R25</b><br/>What others can tell:<br/>permissions change only by that<br/><font point-size="10">normative</font>>];
   "R26" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R26</b><br/>Presumption of liberty: an act that<br/>takes nothing protected is permitted<br/><font point-size="10">normative</font>>];
+  "R27" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R27</b><br/>Publicity yields<br/>only to security<br/><font point-size="10">normative</font>>];
   "the parties' choice" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>the parties' choice</b><br/>Every reading leaves prior<br/>agreement to the parties<br/><font point-size="10">normative</font>>];
   "holders only" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>holders only</b><br/>Universality covers only<br/>proposals from what one holds<br/><font point-size="10">normative</font>>];
   "F1" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F1</b><br/>One argues with<br/>one's own body<br/><font point-size="10">fact</font>>];
@@ -500,6 +501,7 @@ digraph premises {
   j65 -> "#99" [color="#2b62b5", penwidth=1.3];
   j66 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "R19" -> j66 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R27" -> j66 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F9" -> j66 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j66 -> "#100" [color="#2b62b5", penwidth=1.3];
   j67 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
