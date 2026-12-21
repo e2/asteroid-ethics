@@ -11180,3 +11180,41 @@ theorem restraint_spills : ∃ l, spill (AE.Force.nowS l) (AE.Force.incap l) ≠
   ⟨[(0, false), (1, false)], by simp [spill, AE.Force.incap, AE.Force.untilS, AE.Force.nowS, AE.Force.unsettled, defence]⟩
 
 end AE.Spill
+
+/-! ## The presumption of liberty (#95)
+
+#92 traced the open start to a presumption of liberty: an act that takes nothing a justified rule protects is permitted. Here it is stated (R26) and used. For one good,
+it says that a robot may use the thing whenever no one else may (`Liberty`). Title meets it (`possession_liberty`), and so does any rule of the form "this robot's, or
+open" (`opens_liberty`), the lottery included (`lottery_liberty`). "Nobody may take up what nobody has used" fails it (`none_fails`). So liberty and impartiality
+together give the open start (`open_start_derived`), and neither does alone: the lottery is free and partial, and "none" is impartial and unfree. -/
+
+namespace AE.Liberty
+
+open AE.Settled (Law possession)
+
+variable {R : Type} [DecidableEq R]
+
+/-- **The presumption of liberty**: whoever no one else's permission excludes may use the thing. -/
+def Liberty (L : Law R) : Prop := ∀ h y, (∀ z, L h z → z = y) → L h y
+
+omit [DecidableEq R] in
+theorem opens_liberty (t : List (Option R) → Option R) : Liberty (fun h y => t h = some y ∨ t h = none) := by
+  intro h y n
+  cases e : t h with
+  | none => exact Or.inr rfl
+  | some o => exact Or.inl (by rw [n o (Or.inl e)])
+
+theorem possession_liberty : Liberty (possession (R := R)) := opens_liberty _
+
+theorem lottery_liberty (a : R) : Liberty (AE.Rivals.lottery a) := opens_liberty _
+
+omit [DecidableEq R] in
+theorem none_fails (y : R) : ¬ Liberty (fun _ _ => False : Law R) := fun l => l [] y (fun _ p => p.elim)
+
+/-- **Liberty and impartiality give the open start.** -/
+theorem open_start_derived (L : Law R) (l : Liberty L) (i : AE.Rivals.ImpartialStart L) : ∀ y, L [] y := by
+  rcases AE.Rivals.all_or_none L i with p | p
+  · exact p
+  · intro y; exact absurd (l [] y fun z q => (p z q).elim) (p y)
+
+end AE.Liberty

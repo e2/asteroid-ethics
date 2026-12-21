@@ -87,6 +87,7 @@ on its own line.
 | Rival first allocations (#92) | universality, R19, open start, R25 |
 | The one model, with loans and co-owners (#93) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
 | A ground for the exemption (#94) | R6, F1, F10 |
+| The presumption of liberty (#95) | universality, R26 |
 <!-- roots:end -->
 
 ## The premises
@@ -128,11 +129,12 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R19 | normative | Security: no one may stop a permitted proposal |
 | R20 | normative | Feasibility: no blame where no rule succeeds |
 | R21 | normative | Settled until changed: a forbidden act settles nothing |
-| open start | normative | What nobody has used is open to all: impartiality gives all or none, a presumption of liberty not none (#92) |
+| open start | normative | What nobody has used is open to all: impartiality gives all or none, a presumption of liberty not none (#92); derived from R26 with impartiality (#95) |
 | R22 | reading | Every permitted use is secure, argued from or not |
 | R23 | normative | Arguing finds what is permitted, it doesn't make it |
 | R24 | reading | Going on: a permitted use has no end set by the rule |
 | R25 | normative | What others can tell: permissions change only by that |
+| R26 | normative | Presumption of liberty: an act that takes nothing protected is permitted |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -193,6 +195,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #92 | result | Rival first allocations |
 | #93 | result | The one model, with loans and co-owners |
 | #94 | result | A ground for the exemption |
+| #95 | result | The presumption of liberty |
 
 ## The dependencies
 
@@ -261,6 +264,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #92 | used by | universality + open start + R19 + R25 | `lottery_meets`, `all_or_none`, `none_rival` |
 | #93 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + open start | `m_secure`, `m_chance`, `m_extends` |
 | #94 | used by | R6 + F1 + F10 | `clean_unique`, `exemption_derived`, `lasting_spills` |
+| #95 | used by | universality + R26 | `open_start_derived`, `none_fails` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

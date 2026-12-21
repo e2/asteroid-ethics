@@ -36,11 +36,12 @@ digraph premises {
   "R19" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R19</b><br/>Security: no one may stop<br/>a permitted proposal<br/><font point-size="10">normative</font>>];
   "R20" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R20</b><br/>Feasibility: no blame<br/>where no rule succeeds<br/><font point-size="10">normative</font>>];
   "R21" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R21</b><br/>Settled until changed: a<br/>forbidden act settles nothing<br/><font point-size="10">normative</font>>];
-  "open start" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>open start</b><br/>What nobody has used is open to all: impartiality gives<br/>all or none, a presumption of liberty not none (#92)<br/><font point-size="10">normative</font>>];
+  "open start" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>open start</b><br/>What nobody has used is open to all: impartiality gives all or none, a<br/>presumption of liberty not none (#92); derived from R26 with impartiality (#95)<br/><font point-size="10">normative</font>>];
   "R22" [fillcolor="#ffffff", label=<<b>R22</b><br/>Every permitted use is<br/>secure, argued from or not>];
   "R23" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R23</b><br/>Arguing finds what is<br/>permitted, it doesn't make it<br/><font point-size="10">normative</font>>];
   "R24" [fillcolor="#ffffff", label=<<b>R24</b><br/>Going on: a permitted use<br/>has no end set by the rule>];
   "R25" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R25</b><br/>What others can tell:<br/>permissions change only by that<br/><font point-size="10">normative</font>>];
+  "R26" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R26</b><br/>Presumption of liberty: an act that<br/>takes nothing protected is permitted<br/><font point-size="10">normative</font>>];
   "the parties' choice" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>the parties' choice</b><br/>Every reading leaves prior<br/>agreement to the parties<br/><font point-size="10">normative</font>>];
   "holders only" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>holders only</b><br/>Universality covers only<br/>proposals from what one holds<br/><font point-size="10">normative</font>>];
   "F1" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F1</b><br/>One argues with<br/>one's own body<br/><font point-size="10">fact</font>>];
@@ -101,6 +102,7 @@ digraph premises {
   "#92" [fillcolor="#dddddd", color="#555555", label=<<b>#92</b><br/>Rival first<br/>allocations>];
   "#93" [fillcolor="#dddddd", color="#555555", label=<<b>#93</b><br/>The one model, with<br/>loans and co-owners>];
   "#94" [fillcolor="#dddddd", color="#555555", label=<<b>#94</b><br/>A ground for<br/>the exemption>];
+  "#95" [fillcolor="#dddddd", color="#555555", label=<<b>#95</b><br/>The presumption<br/>of liberty>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -455,6 +457,10 @@ digraph premises {
   "F1" -> j60 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F10" -> j60 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j60 -> "#94" [color="#2b62b5", penwidth=1.3];
+  j61 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "universality" -> j61 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R26" -> j61 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j61 -> "#95" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 673 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 678 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -69,6 +69,7 @@ result needs of it.
 | a lottery fails only the open start and impartiality; greatest productive use fails security; equal shares fails pauses; impartiality gives all or none at the start, and nobody may take up what nobody has used is impartial and meets the rest (#92) | `lottery_meets`, `lottery_partial`, `all_or_none`, `none_rival`, `productive_insecure`, `equal_shares_cut` | none | none | universality, open start, R19, R25 |
 | the one model with #91's rule for rooms keeps its conditions for bodies, force and the open room, meets those for rooms in the new events, and says what #71 says on #71's steps (#93) | `m_secure`, `m_settled`, `m_release`, `m_gift`, `m_lend`, `m_fetch`, `m_chance`, `m_extends` | none | none | R5, R6, R7, R18, R19, R21, R24 |
 | R7 follows from the test with F10 (force falls first on the act), with R6 it gives proportionate defence alone, and the lasting and settlement readings spill (#94) | `clean_iff`, `clean_unique`, `exemption_bound`, `exemption_derived`, `lasting_spills`, `restraint_spills` | none | none | R6, F1, F10 |
+| with impartiality, the presumption of liberty (R26) gives the open start; title and the lottery meet it, "none" fails it (#95) | `open_start_derived`, `possession_liberty`, `lottery_liberty`, `none_fails` | none | none | R26 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

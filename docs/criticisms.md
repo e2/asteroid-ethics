@@ -379,7 +379,7 @@ the rule that remains without it, which meets all the others, and the theorem th
 | R13(b), or answers counted as part of the claim | a thing until the act is plainly over, then open to all | `answer_apart`, `seen_end_passes` |
 | R23, arguing finds | a thing only while its user argues from it | `arguing_only_passes` |
 | R5, letting go only by dropping or giving | possession as title, a holder losing title by losing hold | `r5_needed` |
-| the open start, against *none* | nobody may take up what nobody has used; impartial, and the open room keeps arguing possible | `none_rival` |
+| R26, the presumption of liberty (from which, with impartiality, the open start follows, #95) | nobody may take up what nobody has used; impartial, and the open room keeps arguing possible | `none_rival` |
 | the open start, against a draw | a lottery before anyone uses the thing; not impartial | `lottery_meets`, `lottery_partial` |
 | R18, a secure chance for everyone | title everywhere, so a newcomer may have nowhere to argue | `tenure_bars` |
 | C7's reading, an unmarked end not letting go | with marks: title, an unmarked end being read as dropping | `marks_are_title` |
