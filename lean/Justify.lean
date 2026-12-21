@@ -10258,3 +10258,78 @@ theorem seen_end_passes (x y : R) (ne : y ≠ x) : let L : List (Shown R) → R 
     simp [law, ne]
 
 end AE.Endpoint
+
+/-! ## Why title outlasts a use that is plainly over (#85; open question 021)
+
+#84 left one rival standing: a thing is open once its user's act is plainly over. Two grounds reach further.
+
+*An open claim keeps its means.* A claim stays open to criticism until it is withdrawn, and its proposer answers with the means it argued from (R13, both parts). Then the end of an act of
+arguing doesn't end what the act was permitted, and if the rule treats a use nobody argues from as it treats one argued from (R23), the same goes for every act: title is the only rule
+(`open_claims_title`). Without R23 a rule may end the eater's tenure and not the speaker's (`without_blind`); without R13's second part, everyone's (`per_act_blind`, #84).
+
+*A mark.* Let a user that wants to keep a thing say so by a mark anyone can see, a fence or a note, and let a use that ends unmarked open the thing. That rule is title, with an unmarked end
+read as dropping the thing (`marks_are_title`). So the rival and title differ only in what counts as letting go (C7). -/
+
+namespace AE.Endpoint
+
+variable {R : Type}
+
+/-- Each round as it would be had nobody been arguing. -/
+def Kind.lift : Ev R → Kind R
+  | .use x last => .use x last false
+  | .quit x => .quit x
+
+theorem ev_lift (h : List (Ev R)) : (h.map Kind.lift).map Kind.ev = h := by
+  rw [List.map_map]
+  conv => rhs; rw [← List.map_id h]
+  exact List.map_congr_left fun e _ => by cases e <;> rfl
+
+/-- **An open claim keeps its means: then title is the only rule.** The rule doesn't depend on who argues (it reads rounds without their kind: R23), and the end of an act of arguing
+leaves standing what it was permitted (R13). -/
+theorem open_claims_title (L : Law R) (b : Base L) (keeps : ∀ (h : List (Kind R)) x y, L ((Kind.use x true true :: h).map Kind.ev) y ↔ L ((Kind.use x false true :: h).map Kind.ev) y) :
+    ∀ h y, L h y ↔ law true h y :=
+  blind_title L b fun h x y => by
+    have k := keeps (h.map Kind.lift) x y
+    simp only [List.map_cons, Kind.ev, ev_lift] at k
+    exact k
+
+/-- **Without R23** a rule may keep the speaker's claim and end the eater's: it opens a thing at the end of an act only if nobody argued from it. -/
+def eaterEnds : Kind R → Ev R
+  | .use x last arguing => .use x (last && !arguing)
+  | .quit x => .quit x
+
+theorem without_blind (x y : R) (ne : y ≠ x) :
+    (∀ (h : List (Kind R)) w z, law false ((Kind.use w true true :: h).map eaterEnds) z ↔ law false ((Kind.use w false true :: h).map eaterEnds) z) ∧
+      law false ([Kind.use x true false].map eaterEnds) y ∧ ¬ law false ([Kind.use x true true].map eaterEnds) y := by
+  refine ⟨fun h w z => by simp [eaterEnds], (part_ways x y ne).2, ?_⟩
+  simp [eaterEnds, law, ne]
+
+/-- A round of use, whether it ends the act, and whether its user marked the thing as still wanted. -/
+inductive Marked (R : Type) where
+  | use (x : R) (last kept : Bool)
+  | quit (x : R)
+
+/-- The rival with marks: open once an act ends unmarked. -/
+def Marked.ev : Marked R → Ev R
+  | .use x last kept => .use x (last && !kept)
+  | .quit x => .quit x
+
+/-- The same history read under title, an unmarked end being the user's dropping the thing. -/
+def Marked.drops : Marked R → List (Ev R)
+  | .use x last kept => if last && !kept then [.quit x, .use x false] else [.use x false]
+  | .quit x => [.quit x]
+
+/-- **With marks the rival is title**, an end left unmarked being read as letting go. -/
+theorem marks_are_title : ∀ (h : List (Marked R)) y, law false (h.map Marked.ev) y ↔ law true (h.flatMap Marked.drops) y := by
+  intro h
+  induction h with
+  | nil => intro _; exact Iff.rfl
+  | cons e h ih =>
+    intro y
+    cases e with
+    | use x last kept =>
+      cases last <;> cases kept <;> simp only [List.map_cons, List.flatMap_cons, Marked.ev, Marked.drops, Bool.and_true, Bool.and_false, Bool.not_true, Bool.not_false,
+        List.cons_append, List.nil_append, ite_true, ite_false, Bool.false_eq_true, law, ih x, ih y] <;> by_cases p : law true (h.flatMap Marked.drops) x <;> simp [p]
+    | quit x => simp only [List.map_cons, List.flatMap_cons, Marked.ev, Marked.drops, List.cons_append, List.nil_append, law, ih x, ih y]
+
+end AE.Endpoint

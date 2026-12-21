@@ -62,8 +62,9 @@ the acts that don't fit into it, whatever it is (`term_cuts`).
 time stands, with no denial of priority, exclusivity or openness to criticism. Nor is R17 enough. Let a thing be its user's until the act it is used for is over, and then open to all.
 Every act can be finished, however long, and there is no lasting title (`per_act_unique`, #83). R23 doesn't exclude that rule, since it can treat every act alike, arguing or not
 (`per_act_blind`, #84). What excludes it is that others often can't tell whether an act is over, and a rule can't turn on what nobody can find out (R25, `unseen_title`). Where the end is
-plain to see, the rule stands (`seen_end_passes`), and that title lasts beyond it rests on reading a finished use as no letting go. **This is the weakest point of lasting title** (open
-question 021). R21 is a premise too. R17, R21 and R25 do the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
+plain to see, the rule stands (`seen_end_passes`) unless an open claim keeps its means: with both parts of R13 and with R23, title is the only rule (`open_claims_title`, #85).
+So the microphone objection, that a claim can stay open while its microphone passes on, now bears on one premise, R13(b). **That is the weakest point of lasting title.** If a user may
+mark a thing as still wanted, the rival is title with an unmarked end read as dropping (`marks_are_title`), so the rest is C7's question. R17, R21, R25 and R13(b) do the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
 ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
 reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron's argument is a different one: what was wrongly taken can become
 justly held when circumstances change, say when all the other water holes dry up. Nine replies that the change gives the taker access and not title (NI2), and Simmons that the
@@ -358,4 +359,4 @@ If all of this is granted, what remains is still worth having, but it is narrowe
   (`forbid_all_refuted_every_way`).
 
 **Where to start.** The most pressing points are now the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5),
-whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether title outlasts an act that is plainly over (R25, open question 021; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.
+whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether a claim open to criticism keeps the means it was made with (R13(b), open question 021; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.

@@ -77,6 +77,7 @@ on its own line.
 | A use by another's leave (#82) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F1, F9 |
 | Acts with an end of their own (#83) | R5, R13, R17, R19, R21, open start |
 | What R23 excludes, and what it doesn't (#84) | R5, R17, R19, R21, open start, R23, R25 |
+| Why title outlasts a use that is plainly over (#85) | R5, R13, R19, R21, open start, R23 |
 <!-- roots:end -->
 
 ## The premises
@@ -172,6 +173,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #82 | result | A use by another's leave |
 | #83 | result | Acts with an end of their own |
 | #84 | result | What R23 excludes, and what it doesn't |
+| #85 | result | Why title outlasts a use that is plainly over |
 
 ## The dependencies
 
@@ -230,6 +232,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #82 | used by | R5 + R19 + R21 + R24 + open start + F1 | `loan_unique`, `consent_needs_leave`, `loan_costs_lender_only` |
 | #83 | used by | R5 + R13 + R17 + R19 + R21 + open start | `blind_title`, `per_act_unique`, `turn_fits` |
 | #84 | used by | R5 + R17 + R19 + R21 + R23 + R25 + open start | `per_act_blind`, `unseen_title`, `seen_end_passes` |
+| #85 | used by | R5 + R13 + R19 + R21 + R23 + open start | `open_claims_title`, `without_blind`, `marks_are_title` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

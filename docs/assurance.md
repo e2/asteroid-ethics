@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 612 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 616 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -59,6 +59,7 @@ result needs of it.
 | a use by leave told apart from one in one's own right: one rule for lending, title never moves by a loan, only lender or borrower can end it, and it costs nobody but the lender (#82) | `consent_needs_leave`, `loan_unique`, `loan_meets`, `own_stays`, `guest_goes_on`, `loan_costs_lender_only` | none | none | R5, R19, R21, R24, F1; that R24 speaks of uses in one's own right is a reading |
 | acts with an end of their own: turns finish every act that may be resumed, and of unbroken ones those that fit; if the end of an act changes nothing permitted, title is the only rule, and if it opens the thing, tenure by the act is (#83) | `resumed`, `turn_fits`, `base_both`, `blind_title`, `per_act_unique`, `agree_undone` | none | none | R5, R17, R19, R21; that acts are unbroken is a reading of R17 |
 | R23 doesn't exclude tenure by the act; if others can't tell that an act is over, title is the only rule that depends on what they can tell; where they can, tenure by the act passes as well (#84) | `per_act_blind`, `contest_too_strong`, `holder_contests`, `unseen_title`, `title_seen`, `cant_tell`, `seen_end_passes` | none | none | R5, R17, R19, R21, R23, R25; what can be seen is an input |
+| with both parts of R13 and with R23, title is the only rule even where the end of an act is plain; with marks, the rival is title with an unmarked end read as dropping (#85) | `open_claims_title`, `without_blind`, `marks_are_title` | none | none | R5, R13, R19, R21, R23, C7; marking taken to cost nothing |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |
