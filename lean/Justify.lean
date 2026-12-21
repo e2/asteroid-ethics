@@ -10333,3 +10333,37 @@ theorem marks_are_title : ∀ (h : List (Marked R)) y, law false (h.map Marked.e
     | quit x => simp only [List.map_cons, List.flatMap_cons, Marked.ev, Marked.drops, List.cons_append, List.nil_append, law, ih x, ih y]
 
 end AE.Endpoint
+
+/-! ## A ground for R13(b): answering belongs to the claim (#86)
+
+#85 put the dispute over lasting title on R13(b): a proposer answers with the means it argued from. Read a claim as dialogue logic does, as an undertaking to defend it when it is
+attacked. Then answering a criticism is part of the act of claiming, and while the claim stands the act isn't over; a speech that ends is a pause in it. Counted so, R17 (an act once
+begun is finished unbroken, with the thing it began with) already gives R13(b), and with R23 title is the only rule (`answers_belong`). The critic who says "answer from elsewhere" counts the
+answer as an act of its own, and then each speech is a whole act and the rival stands (`per_act_blind`). So R13(b) is no premise of its own: it is R17's way of counting acts, applied to
+claims and their defence. -/
+
+namespace AE.Endpoint
+
+variable {R : Type}
+
+/-- How a round counts under the dialogical reading: the end of a speech isn't the end of the act of claiming, since its defence is still owed. -/
+def Kind.act : Kind R → Ev R
+  | .use x _ true => .use x false
+  | .use x last false => .use x last
+  | .quit x => .quit x
+
+/-- **If answering belongs to the claim, title is the only rule.** A rule meets the base conditions for acts counted so (R17), and doesn't depend on who is arguing (R23): both say what it
+permits after the same rounds. -/
+theorem answers_belong (L : Law R) (b : Base L) (same : ∀ h : List (Kind R), ∀ y, L (h.map Kind.ev) y ↔ L (h.map Kind.act) y) : ∀ h y, L h y ↔ law true h y := by
+  refine open_claims_title L b fun h x y => ?_
+  have e1 := same (Kind.use x true true :: h) y
+  have e2 := same (Kind.use x false true :: h) y
+  simp only [List.map_cons, Kind.act] at e1 e2
+  exact e1.trans e2.symm
+
+/-- The rival counts each speech as a whole act: then nothing ties the rounds together, and the two readings part. -/
+theorem answer_apart (x y : R) (ne : y ≠ x) : law false ([Kind.use x true true].map Kind.ev) y ∧ ¬ law false ([Kind.use x true true].map Kind.act) y := by
+  refine ⟨(part_ways x y ne).2, ?_⟩
+  simp [Kind.act, law, ne]
+
+end AE.Endpoint
