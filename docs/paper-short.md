@@ -27,7 +27,10 @@ beyond the act's degree is refuted however long the exemption lasts; and force a
 estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
 does not select (Lean for degrees of force at any scale and any number of robots; compensation and the goods
 cases checked exhaustively within stated bounds). The model also confirms, precisely, the objection that the
-argument covers only the goods arguing needs.
+argument covers only the goods arguing needs. The contradiction is between a rule and a dialogue it binds, which
+needn't be the speaker's, so this is an argument from answerability rather than Hoppe's speaker's contradiction
+made exact; and every result is conditional on the bridge from failing the test to being unjustified, which
+is a premise, not a theorem.
 
 ## 1. The problem and the method
 

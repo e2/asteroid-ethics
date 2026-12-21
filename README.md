@@ -10,6 +10,11 @@
 > argue, and ask to be answered with words rather than force. A rule that denies this contradicts the very
 > act of proposing it.**
 
+The contradiction the model proves is a little different from Hoppe's: not that the speaker's words clash
+with the speaker's own acts, but that the rule forbids what some dialogue it would bind uses. That needn't
+be the current speaker's (it is an argument from answerability: everyone a rule binds may answer it). Where
+the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
+
 From that, a computer-checked model derives, under premises it lists openly:
 
 - **You own your body.** No one may enslave you, and you can't sell yourself into slavery either.

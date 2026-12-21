@@ -25,7 +25,8 @@ central results are proved in Lean for every horizon and any number of robots: s
 counted dialogues' closed form (for any number of goods), the self-application test for answerability, its
 characterisation (for any number of goods) and its persistence from openness; that the executable
 model equals the closed form is proved for any number of robots; the extensions are checked exhaustively
-within stated bounds, mostly two or three robots over a few rounds. Every result is conditional on named
+within stated bounds, mostly two or three robots over a few rounds. The contradiction is between a rule and a dialogue it binds, not necessarily the
+speaker's own, so this is an argument from answerability rather than the speaker's contradiction made exact. Every result is conditional on named
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
 and the principles of control that define possession. The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity, or that a dialogue
