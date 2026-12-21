@@ -283,7 +283,11 @@ Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-
 possession of what arguing uses follow from the self-application test and fresh start, among all standards
 and for any number of goods, except for one room and a reserve of what arguing uses up, so that everyone, holder or not, has the means to argue. The test's wording gives the first holder tenure. A second
 route doesn't: open access to what nobody has used, security of permitted use, that such a use may go on (R24), and the rule that a forbidden act changes nothing (R21) give
-first possession too (`settled_unique`). A silent robot's body is secure because seizing it stops its objection (`silent_body_protected`); for its goods, and for a
+first possession too (`settled_unique`). R24 rests on how acts are counted. Each act of arguing must be finished unbroken (R17), which excludes a time limit (`term_cuts`).
+A thing may still be its user's only until an act is over; that fails where others can't tell when that is, if permissions turn only on what they can tell (R25,
+`unseen_title`), and where the end is plain it fails only if answering a criticism is part of the act of claiming (R13(b), `answers_belong`). So the microphone objection,
+that a claim can stay open while its microphone passes on, is a different way of counting acts, and that is where the dispute over lasting title now lies. A loan
+doesn't move title (`own_stays`), and co-owners hold a thing together against the world (`stranger_barred`). A silent robot's body is secure because seizing it stops its objection (`silent_body_protected`); for its goods, and for a
 sleeper, the premise needed is that arguing finds out what is permitted and doesn't change it, or only that a permission to take a thing holds up when its user contests it (R23, `blind_secures`, `withstands_secures`). The conditions of this route are consistent in one model,
 where none follows from the others (`independent`). Persistence follows from openness. Possession of the goods arguing doesn't
 need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
