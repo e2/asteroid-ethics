@@ -11554,3 +11554,44 @@ theorem uses_fixed (bars : U → U → Prop) (L : AE.Scope.Law R U) (c : AE.Scop
     L (evs t h) y v ↔ (rooms bars).view h (some (t, v)) y := AE.Scope.scope_unique bars L c _ y v
 
 end AE.Uses
+
+/-! ## A ground for the presumption of liberty (#100)
+
+R26 was stated, not derived (#95). Here it is traced to publicity, read for every use a robot could argue from (F9), giving way only where security requires.
+Publicity unlimited, that a rule permits every robot that could argue from the thing, clashes with security as soon as two robots could (`public_all_clashes`): someone
+has to give way. Read as giving way to security and nothing else, it says: whoever could argue from the thing, and whom no one else's permission excludes, may use it
+(`Public`). With F9, every robot could argue from any thing at any time, and then this reading is R26 (`liberty_of_public`). Title meets it, whatever anyone could argue
+from (`possession_public`). Without F9 it gives nothing: where nobody could argue from a thing, "nobody may take it up" meets it (`none_public`). So R26 is publicity
+with F9, for the goods F9 covers, as far goods are (#4); for the rest it stays a premise. What is assumed is the reading of publicity: that it gives way to security
+and to nothing else. -/
+
+namespace AE.Liberty
+
+open AE.Settled (Law possession Conditions)
+
+variable {R : Type} [DecidableEq R]
+
+/-- Publicity, giving way only to security: whoever could argue from the thing, and whom no one else's permission excludes, may use it. -/
+def Public (L : Law R) (A : AE.Hist R → R → Prop) : Prop := ∀ h y, A h y → (∀ z, L h z → z = y) → L h y
+
+omit [DecidableEq R] in
+/-- **Unlimited publicity clashes with security** once two robots could argue from the thing. -/
+theorem public_all_clashes (L : Law R) (c : Conditions L) (A : AE.Hist R → R → Prop) (a b : R) (ne : b ≠ a)
+    (f9 : ∀ h y, A h y) : ¬ ∀ h y, A h y → L h y := by
+  intro p
+  have q := (c.use [] a (c.start a) b).1 (p _ b (f9 _ b))
+  exact ne q
+
+omit [DecidableEq R] in
+/-- **With F9, publicity is the presumption of liberty.** -/
+theorem liberty_of_public (L : Law R) (A : AE.Hist R → R → Prop) (f9 : ∀ h y, A h y) (p : Public L A) : Liberty L :=
+  fun h y n => p h y (f9 h y) n
+
+theorem possession_public (A : AE.Hist R → R → Prop) : Public (possession (R := R)) A :=
+  fun h y _ n => possession_liberty h y n
+
+omit [DecidableEq R] in
+/-- **Without F9 it gives nothing**: where nobody could argue from the thing, "nobody may take it up" meets publicity. -/
+theorem none_public : Public (fun _ _ => False : Law R) (fun _ _ => False) := fun _ _ a _ => a
+
+end AE.Liberty
