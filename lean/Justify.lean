@@ -10612,3 +10612,41 @@ theorem words_alone {N : Type} (look : H → O) (said : H → N) (h h' : H) (e :
   rw [e, same]
 
 end AE.Notice
+
+/-! ## When the evidence is the thing (#90; #86)
+
+#86 rests R13(b) on counting a claim's defence as part of the act of claiming. An independent ground for that is wanted. A general one fails: where a room is open to all and
+each robot gets it in turn for as long as it needs (#62, `forum_secure`), any defence that needs no particular thing can be given there, so "answer elsewhere" is always possible.
+What is left is the case where the defence needs the very thing: a proof written on this board, an object shown, a field whose crop is the evidence. There tenure by the act
+lets the defence be lost. Once the act is over another robot may take the thing up, and from then on its first user may not touch it until the taker lets go (`evidence_lost`).
+So the defence is at the taker's leave, against R18's chance at no one's leave. Under title it may always be given (`evidence_kept`). -/
+
+namespace AE.Endpoint
+
+variable {R : Type}
+
+/-- **Under tenure by the act the evidence can be lost**: after `x`'s act, `y` takes the thing up, and `x` may not use it again however long `y` goes on. -/
+theorem evidence_lost (x y : R) (ne : y ≠ x) : ∀ len, ¬ law false (List.replicate (len + 1) (Ev.use y false) ++ [.use x true]) x := by
+  have p : law false [Ev.use x true] y := (part_ways x y ne).2
+  intro len
+  exact fun q => ne.symm ((finish _ (base_both false) _ y p len x).1 q)
+
+/-- **Under title the evidence is kept**: whatever the others do, the first user alone may use the thing again, until it lets go itself. -/
+theorem evidence_kept (x : R) : ∀ l : List (Ev R), Ev.quit x ∉ l → ∀ y, law true (l ++ [.use x true]) y ↔ y = x := by
+  intro l
+  induction l with
+  | nil => intro _ y; simp [law]
+  | cons e l ih =>
+    intro n y
+    have i := ih fun m => n (List.mem_cons_of_mem _ m)
+    cases e with
+    | use z last =>
+      by_cases e : z = x
+      · subst e; simp [List.cons_append, law, i]
+      · have q : ¬ law true (l ++ [.use x true]) z := fun q => e ((i z).1 q)
+        simp only [List.cons_append, law, q, false_and, false_or, not_false_eq_true, true_and]; exact i y
+    | quit z =>
+      have q : ¬ law true (l ++ [.use x true]) z := fun q => n (by rw [(i z).1 q]; exact List.mem_cons_self ..)
+      simp only [List.cons_append, law, q, false_or]; exact i y
+
+end AE.Endpoint

@@ -82,6 +82,7 @@ on its own line.
 | Rights in a path (#87) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
 | Co-owners (#88) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F9 |
 | Notice that is false or disputed (#89) | R6, R19, R25 |
+| When the evidence is the thing (#90) | R5, R17, R18, R19, R21, open start |
 <!-- roots:end -->
 
 ## The premises
@@ -182,6 +183,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #87 | result | Rights in a path |
 | #88 | result | Co-owners |
 | #89 | result | Notice that is false or disputed |
+| #90 | result | When the evidence is the thing |
 
 ## The dependencies
 
@@ -245,6 +247,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #87 | used by | R5 + R19 + R21 + R24 + open start + F4 | `manage_admits`, `guard_excludes`, `walker_claim` |
 | #88 | used by | R5 + R19 + R21 + R24 + open start | `stranger_barred`, `partner_barred`, `share_lasts` |
 | #89 | used by | R6 + R19 + R25 | `just_and_seen_iff`, `disputed`, `words_alone` |
+| #90 | used by | R5 + R17 + R18 + R19 + R21 + open start | `evidence_lost`, `evidence_kept` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
