@@ -10458,3 +10458,118 @@ theorem walker_claim (h : List (Ev R Inc)) (x y : R) (ne : y ≠ x) (s : S inc h
   · exact ne (p x .pass k.1 trivial).symm
 
 end AE.Scope
+
+/-! ## Co-owners (#88; #28)
+
+#28 refutes joint ownership by agreement in the sense of a right to use or take what one's partner holds. Kinsella and Hoppe (KC5, HC5) mean something else: a thing held by
+several against the world, used among them by some arrangement. With deciding told apart from using (#82), that is consistent. Here a sole owner may admit a partner; any owner may use
+the thing while no one is using it; a robot that stops using keeps its share; and one that gives up its share leaves the rest to the others, or the thing open if it was the last.
+* Against the world it is title: no one else may use the thing while it has an owner (`stranger_barred`).
+* Between partners, a use is secure: while one uses it, the other may not (`partner_barred`), which is what #28 shows.
+* A share lasts until its holder gives it up, whatever else happens (`share_lasts`), and the last one to give up its share leaves the thing open (`last_opens`).
+* Without admissions there is at most one owner, and this is title (`one_owner`).
+So #28 stands for what it says, and joint title is something else, which passes. -/
+
+namespace AE.Joint
+
+variable {R : Type} [DecidableEq R]
+
+structure St (R : Type) where
+  owners : List R
+  user : Option R
+
+inductive Ev (R : Type) where
+  | use (x : R)
+  | stop (x : R)
+  | quit (x : R)
+  | admit (x y : R)
+
+def step : Ev R → St R → St R
+  | .use z, s => if s.owners = [] then ⟨[z], some z⟩ else if s.user = none ∧ z ∈ s.owners then ⟨s.owners, some z⟩ else s
+  | .stop z, s => if s.user = some z then ⟨s.owners, none⟩ else s
+  | .quit z, s => ⟨s.owners.erase z, if s.user = some z then none else s.user⟩
+  | .admit x y, s => if s.owners = [x] ∧ y ≠ x then ⟨[x, y], s.user⟩ else s
+
+def st : List (Ev R) → St R
+  | [] => ⟨[], none⟩
+  | e :: h => step e (st h)
+
+/-- Who may use the thing now: anyone, if it has no owner; otherwise an owner, while no one else uses it. -/
+def may (h : List (Ev R)) (y : R) : Prop := (st h).owners = [] ∨ (y ∈ (st h).owners ∧ ((st h).user = none ∨ (st h).user = some y))
+
+/-- **Against the world it is title.** -/
+theorem stranger_barred (h : List (Ev R)) (y : R) (o : (st h).owners ≠ []) (n : y ∉ (st h).owners) : ¬ may h y := by
+  rintro (p | ⟨m, _⟩)
+  · exact o p
+  · exact n m
+
+/-- **Between partners, a use is secure**: while one uses the thing, the other may not. -/
+theorem partner_barred (h : List (Ev R)) (x y : R) (ne : y ≠ x) (u : (st h).user = some x) (o : (st h).owners ≠ []) : ¬ may h y := by
+  rintro (p | ⟨_, q | q⟩)
+  · exact o p
+  · rw [u] at q; cases q
+  · rw [u] at q; exact ne (Option.some.inj q).symm
+
+/-- Whoever may take the thing up, and does, is then its user. -/
+theorem takes (h : List (Ev R)) (x : R) (p : may h x) : (st (.use x :: h)).user = some x := by
+  simp only [st, step]
+  rcases p with p | ⟨m, q | q⟩
+  · simp [p]
+  · by_cases e : (st h).owners = []
+    · simp [e]
+    · simp [e, q, m]
+  · by_cases e : (st h).owners = []
+    · simp [e]
+    · by_cases n : (st h).user = none
+      · simp [e, n, m]
+      · simp [e, q]
+
+/-- **A share lasts until its holder gives it up.** -/
+theorem share_lasts (x : R) (h : List (Ev R)) (m : x ∈ (st h).owners) : ∀ l : List (Ev R), Ev.quit x ∉ l → x ∈ (st (l ++ h)).owners := by
+  intro l
+  induction l with
+  | nil => intro _; exact m
+  | cons e l ih =>
+    intro n
+    have i := ih fun k => n (List.mem_cons_of_mem _ k)
+    have ne : (st (l ++ h)).owners ≠ [] := fun e => by rw [e] at i; cases i
+    simp only [List.cons_append, st]
+    cases e with
+    | use z => simp only [step, ne, ite_false]; split <;> assumption
+    | stop z => simp only [step]; split <;> assumption
+    | quit z =>
+      have zx : z ≠ x := fun e => n (e ▸ List.mem_cons_self ..)
+      exact (List.mem_erase_of_ne (Ne.symm zx)).2 i
+    | admit a b =>
+      simp only [step]
+      split
+      · next c => rw [c.1] at i; simp at i; simp [i]
+      · exact i
+
+/-- **The last to give up its share leaves the thing open.** -/
+theorem last_opens (h : List (Ev R)) (x : R) (o : (st h).owners = [x]) (y : R) : may (.quit x :: h) y := by
+  left; simp [st, step, o]
+
+/-- Without admissions there is never more than one owner: title. -/
+theorem one_owner : ∀ h : List (Ev R), (∀ x y, Ev.admit x y ∉ h) → (st h).owners.length ≤ 1 := by
+  intro h
+  induction h with
+  | nil => intro _; simp [st]
+  | cons e h ih =>
+    intro n
+    have i := ih fun x y m => n x y (List.mem_cons_of_mem _ m)
+    simp only [st]
+    cases e with
+    | use z => simp only [step]; split
+               · simp
+               · split <;> exact i
+    | stop z => simp only [step]; split <;> exact i
+    | quit z => exact Nat.le_trans (List.length_erase_le ..) i
+    | admit a b => exact absurd (List.mem_cons_self ..) (n a b)
+
+/-- And with one, two may own a thing together, each keeping the other off while it uses it. -/
+theorem two_owners (x y : R) (ne : y ≠ x) : (st [.admit x y, .use x]).owners = [x, y] ∧ may [.stop x, .admit x y, .use x] y ∧ ¬ may [.use x, .admit x y, .use x] y := by
+  have a : (st [Ev.admit x y, .use x]).owners = [x, y] := by simp [st, step, ne]
+  refine ⟨a, Or.inr ⟨by simp [st, step, ne], Or.inl (by simp [st, step, ne])⟩, partner_barred _ x y ne (by simp [st, step, ne]) (by simp [st, step, ne])⟩
+
+end AE.Joint
