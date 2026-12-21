@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 629 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 632 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -63,6 +63,7 @@ result needs of it.
 | if answering belongs to the act of claiming, R17 gives R13(b), and with R23 title is the only rule (#86) | `answers_belong`, `answer_apart` | none | none | R13, R17, R19, R21, R23; what ends a speech is an input |
 | looking after a path, refusing newcomers and closing it are separate rights: the first admits strangers, the second bars only newcomers, and neither lets the path be closed on an earlier walker (#87) | `manage_admits`, `guard_excludes`, `walker_claim` | none | none | R5, R19, R21, R24, F4; which use bars which is an input |
 | co-owners hold a thing together against the world, a partner's use is secure while it lasts, and a share lasts until it is given up (#88) | `stranger_barred`, `partner_barred`, `share_lasts`, `last_opens`, `two_owners` | none | none | R5, R19, R21, R24; two owners at most |
+| under R25 a rule of force can both recover every wrong and spare every rightful holder exactly when the wrong can be seen; otherwise every rule fails one side, and words alone tell nothing (#89) | `just_and_seen_iff`, `disputed`, `words_alone` | none | none | R6, R19, R25; what is seen is an input |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

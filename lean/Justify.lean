@@ -10573,3 +10573,42 @@ theorem two_owners (x y : R) (ne : y ≠ x) : (st [.admit x y, .use x]).owners =
   refine ⟨a, Or.inr ⟨by simp [st, step, ne], Or.inl (by simp [st, step, ne])⟩, partner_barred _ x y ne (by simp [st, step, ne]) (by simp [st, step, ne])⟩
 
 end AE.Joint
+
+/-! ## Notice that is false or disputed (#89; #74, R25)
+
+#74 found that a rule may wait for notice before force, and that a plea only the holder can check won't do. Here the question is the other way round: when may force recover a thing
+at all, if what is permitted may turn only on what others can tell (R25)? `wrong h` says that, after the events `h`, the holder holds what isn't its; `F h` says force against it is
+permitted. A rule *recovers* if force is permitted against every wrong, and is *safe* if never against a holder in the right.
+* Such a rule exists, depending only on what is seen, exactly when the wrong itself can be told from what is seen (`just_and_seen_iff`).
+* Where it can't, every rule fails one side: two histories look alike, one with a taker and one with a rightful holder, and the rule must treat them alike (`disputed`).
+* A notice that is only words, given alike whether it is true or false, tells nothing (`words_alone`).
+So notice settles a dispute only as evidence. Where the record doesn't show who is in the right, no rule both recovers and is safe, and the choice is between force at the risk of the
+innocent and no force until something is shown: a hearing is that. -/
+
+namespace AE.Notice
+
+variable {H O : Type}
+
+/-- **Recovery without risk to the innocent, under R25, exactly when the wrong can be seen.** -/
+theorem just_and_seen_iff (look : H → O) (wrong : H → Prop) :
+    (∃ F : H → Prop, (∀ h h', look h = look h' → (F h ↔ F h')) ∧ (∀ h, wrong h → F h) ∧ ∀ h, ¬ wrong h → ¬ F h) ↔
+      ∀ h h', look h = look h' → (wrong h ↔ wrong h') := by
+  constructor
+  · rintro ⟨F, seen, rec, safe⟩ h h' e
+    have k : ∀ h, F h ↔ wrong h := fun h => ⟨fun f => Classical.byContradiction fun n => safe h n f, rec h⟩
+    rw [← k h, ← k h']
+    exact seen h h' e
+  · intro s
+    exact ⟨wrong, s, fun _ w => w, fun _ n => n⟩
+
+/-- **Where it can't be seen, every rule fails one side.** -/
+theorem disputed (look : H → O) (wrong : H → Prop) (F : H → Prop) (seen : ∀ h h', look h = look h' → (F h ↔ F h')) (h h' : H) (e : look h = look h')
+    (taken : wrong h) (rightful : ¬ wrong h') : ¬ ((wrong h → F h) ∧ (¬ wrong h' → ¬ F h')) :=
+  fun ⟨rec, safe⟩ => safe rightful ((seen h h' e).1 (rec taken))
+
+/-- **Words alone tell nothing**: a notice given alike in both histories leaves them alike. -/
+theorem words_alone {N : Type} (look : H → O) (said : H → N) (h h' : H) (e : look h = look h') (same : said h = said h') :
+    (look h, said h) = (look h', said h') := by
+  rw [e, same]
+
+end AE.Notice
