@@ -58,24 +58,25 @@ on its own line.
 | Permission, claim and title (#63) | *core*,  |
 | Scarcity: what can be met (#64) | R18, R20, F3 |
 | A reserve of what is used up (#65) | R18, R20, F3 |
-| Title without tenure in the premises (#66) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F4, F9 |
+| Title without tenure in the premises (#66) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
 | Objecting, and being heard again (#67) | R5, R21 |
 | The silent holder (#68) | R18, R19, F1 |
 | The duty to object (#69) | R5, R13, R21 |
 | Why a use is secure when no one argues (#70) | R18, R19, R23, F1, F9 |
-| One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, F1, F4, F9 |
+| One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F1, F4, F9 |
 | Which case first (#72) | R18, R20, F3 |
 | Getting there (#73) | R18, F3 |
 | The innocent holder (#74) | R6, R7, R21 |
-| When the way is closed (#75) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, F1, F4, F9 |
-| How one comes to be shut in (#76) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F4, F9 |
-| Moving is scarce too (#77) | argumentative justification, universality, R5, R17, R19, R20, R21, open start, R23, F4, F9 |
+| When the way is closed (#75) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F1, F4, F9 |
+| How one comes to be shut in (#76) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
+| Moving is scarce too (#77) | argumentative justification, universality, R5, R17, R19, R20, R21, open start, R23, R25, F4, F9 |
 | A use with an end set by the rule (#78) | R5, R21, open start |
 | Why a permitted use may go on (#79) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F9 |
-| Title to a use (#80) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F4, F9 |
-| When someone has let go (#81) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F9 |
-| A use by another's leave (#82) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, F1, F9 |
-| Acts with an end of their own (#83) | R5, R13, R17, R19, R21, open start, R23 |
+| Title to a use (#80) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
+| When someone has let go (#81) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F9 |
+| A use by another's leave (#82) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F1, F9 |
+| Acts with an end of their own (#83) | R5, R13, R17, R19, R21, open start |
+| What R23 excludes, and what it doesn't (#84) | R5, R17, R19, R21, open start, R23, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -121,6 +122,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R22 | reading | Every permitted use is secure, argued from or not |
 | R23 | normative | Arguing finds what is permitted, it doesn't make it |
 | R24 | reading | Going on: a permitted use has no end set by the rule |
+| R25 | normative | What others can tell: permissions change only by that |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -169,6 +171,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #81 | result | When someone has let go |
 | #82 | result | A use by another's leave |
 | #83 | result | Acts with an end of their own |
+| #84 | result | What R23 excludes, and what it doesn't |
 
 ## The dependencies
 
@@ -220,12 +223,13 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #76 | used by | R5 + R19 + R21 + R24 + open start + F4 | `shut_in`, `passage_takes` |
 | #77 | used by | R5 + R19 + R20 + R21 + R24 + open start + F4 | `at_will_collides`, `full_stuck`, `trail_takes` |
 | #78 | used by | R5 + R21 + open start | `term_settled`, `term_ends` |
-| R24 | gives | publicity + R17 + R19 + R21 + R23 + F9 | `acts_iff` (#79) |
+| R24 | gives | publicity + R17 + R19 + R21 + R23 + R25 + F9 | `acts_iff` (#79) |
 | #79 | used by | publicity + R17 + R19 + R21 + R23 + F9 + R5 + open start | `acts_iff`, `acts_unique`, `term_cuts` |
 | #80 | used by | R5 + R19 + R21 + R24 + open start + F4 | `scope_unique`, `never_closed`, `keep_subject` |
 | #81 | used by | R5 + R17 + R21 + R24 + open start + F9 | `lapse_unique`, `finish_iff`, `neglect_moves` |
 | #82 | used by | R5 + R19 + R21 + R24 + open start + F1 | `loan_unique`, `consent_needs_leave`, `loan_costs_lender_only` |
-| #83 | used by | R5 + R13 + R17 + R19 + R21 + R23 + open start | `blind_title`, `per_act_unique`, `turn_fits` |
+| #83 | used by | R5 + R13 + R17 + R19 + R21 + open start | `blind_title`, `per_act_unique`, `turn_fits` |
+| #84 | used by | R5 + R17 + R19 + R21 + R23 + R25 + open start | `per_act_blind`, `unseen_title`, `seen_end_passes` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
@@ -240,7 +244,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R24.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R25.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

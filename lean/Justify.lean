@@ -9993,8 +9993,8 @@ letting the thing go (`quit x`). That splits what the derivation asks for into p
 * Let every act, once permitted, be finished unbroken. That still doesn't give title: a thing that is its user's until the act is over and then open to all (`law false`) does as well as
   title (`law true`), for acts of every length (`base_both`, `finish`), and they part at the first act that ends (`part_ways`).
 * What parts them is whether the end of an act changes what is permitted. If it doesn't, title is the only rule (`blind_title`); if it opens the thing, use by the act is
-  (`per_act_unique`). R23 says that it doesn't. Where no act is over until its user lets go, the two are the same (`agree_undone`).
-So R17 excludes timers, and it is R23 that excludes tenure by the act. -/
+  (`per_act_unique`). Where no act is over until its user lets go, the two are the same (`agree_undone`).
+So R17 excludes timers, and something else has to exclude tenure by the act. It isn't R23 (#84). -/
 
 namespace AE.Endpoint
 
@@ -10145,5 +10145,116 @@ theorem agree_undone : ∀ h : List (Ev R), (∀ x, Ev.use x true ∉ h) → ∀
       | true => exact absurd (List.mem_cons_self ..) (n x)
       | false => simp only [law, i x, i y]; simp
     | quit x => simp only [law, i x, i y]
+
+end AE.Endpoint
+
+/-! ## What R23 does and doesn't exclude (#84; R23, R25)
+
+#83 said that R23 excludes tenure by the act, a thing being its user's until the act is over. It doesn't. The rule can treat arguing like eating or sleeping, so that who is arguing makes
+no difference (`per_act_blind`). The weaker form of R23, that a permission holds up when contested, doesn't settle it either. Asked of every permission it is too strong: no rule here
+meets it, title included, since whoever takes up an open thing ends the leave the others had (`contest_too_strong`). Asked of the one that held the thing, it gives title
+(`holder_contests`), but that takes for granted that a robot still counts as the holder once its act is over, which is the point in dispute.
+
+What does decide is whether others can tell that an act is over. If they can't, then two histories look alike to them and tenure by the act permits in one what it forbids in the other
+(`cant_tell`). If what is permitted may depend only on what others can tell (R25), title is the only rule (`unseen_title`). But where the end of an act is plain to see, tenure by the
+act passes that too (`seen_end_passes`). -/
+
+namespace AE.Endpoint
+
+variable {R : Type}
+
+/-- A round of use, whether it finishes the act, and whether the act is one of arguing. -/
+inductive Kind (R : Type) where
+  | use (x : R) (last arguing : Bool)
+  | quit (x : R)
+
+def Kind.ev : Kind R → Ev R
+  | .use x last _ => .use x last
+  | .quit x => .quit x
+
+/-- The same round, whatever it was used for. -/
+def Kind.as (arguing : Bool) : Kind R → Kind R
+  | .use x last _ => .use x last arguing
+  | .quit x => .quit x
+
+/-- **Tenure by the act doesn't depend on who is arguing**, and gives no lasting title. So R23 doesn't exclude it. -/
+theorem per_act_blind (x y : R) (ne : y ≠ x) :
+    (∀ (a : Bool) (h : List (Kind R)) z, law false ((h.map (Kind.as a)).map Kind.ev) z ↔ law false (h.map Kind.ev) z) ∧
+      ∀ a, law false ([Kind.use x true a].map Kind.ev) y ∧ ¬ law true ([Kind.use x true a].map Kind.ev) y := by
+  refine ⟨fun a h z => ?_, fun a => ⟨(part_ways x y ne).2, (part_ways x y ne).1⟩⟩
+  have e : (h.map (Kind.as a)).map Kind.ev = h.map Kind.ev := by
+    rw [List.map_map]
+    refine List.map_congr_left fun k _ => ?_
+    cases k <;> rfl
+  rw [e]
+
+/-- **Asked of every permission, holding up when contested is too much**: no rule that lets an act begun by permission go on alone meets it. -/
+theorem contest_too_strong (L : Law R) (b : Base L) (x y : R) (ne : y ≠ x) : ¬ ∀ h, L h y → L (.use x false :: h) y :=
+  fun c => ne ((b.unfinished [] x (b.start x) y).1 (c [] (b.start y)))
+
+/-- **Asked of the one that held the thing, it is title**: what others may do once its act is over they might have done while it went on, and it may itself go on. -/
+theorem holder_contests (L : Law R) (b : Base L) : (∀ h y, L h y ↔ law true h y) ↔
+    (∀ h x y, L h x → L (.use x true :: h) y → L (.use x false :: h) y) ∧ ∀ h x, L h x → L (.use x true :: h) x := by
+  constructor
+  · intro e
+    refine ⟨fun h x y p q => ?_, fun h x p => ?_⟩
+    · have p' := (e h x).1 p
+      have q' := (e _ y).1 q
+      simp only [law, p', true_and, not_true, false_and, or_false] at q'
+      simp at q'
+      exact (b.unfinished h x p y).2 q'
+    · exact (e _ x).2 (Or.inl ⟨(e h x).1 p, Or.inl rfl⟩)
+  · rintro ⟨c, k⟩
+    refine by_end L true b fun h x p y => ⟨fun q => Or.inl ((b.unfinished h x p y).1 (c h x y p q)), fun q => ?_⟩
+    rcases q with rfl | q
+    · exact k h y p
+    · cases q
+
+/-- What others see of a round when they can't tell whether the act is over. -/
+def look : Ev R → Ev R
+  | .use x _ => .use x false
+  | .quit x => .quit x
+
+/-- **If what is permitted depends only on what others can tell, and they can't tell that an act is over, title is the only rule.** -/
+theorem unseen_title (L : Law R) (b : Base L) (seen : ∀ h h', h.map look = h'.map look → ∀ y, L h y ↔ L h' y) : ∀ h y, L h y ↔ law true h y :=
+  blind_title L b fun h x => seen (.use x true :: h) (.use x false :: h) rfl
+
+/-- And title does depend only on that. -/
+theorem title_seen : ∀ (h : List (Ev R)) (y : R), law true h y ↔ law true (h.map look) y := by
+  intro h
+  induction h with
+  | nil => intro _; exact Iff.rfl
+  | cons g h ih =>
+    intro y
+    cases g with
+    | use x last => simp only [List.map_cons, look, law, ← ih x, ← ih y]; simp
+    | quit x => simp only [List.map_cons, look, law, ← ih x, ← ih y]
+
+/-- **Tenure by the act can't then be followed**: two histories look alike, and it lets another take the thing in one and forbids it in the other. -/
+theorem cant_tell (x y : R) (ne : y ≠ x) : ∃ h h' : List (Ev R), h.map look = h'.map look ∧ law false h y ∧ ¬ law false h' y :=
+  ⟨[.use x true], [.use x false], rfl, (part_ways x y ne).2, by simp [law, ne]⟩
+
+/-- A round of use, whether it finishes the act, and whether anyone can see that it does. -/
+inductive Shown (R : Type) where
+  | use (x : R) (last plain : Bool)
+  | quit (x : R)
+
+/-- What is plain to all: an end only where it shows. -/
+def Shown.ev : Shown R → Ev R
+  | .use x last plain => .use x (last && plain)
+  | .quit x => .quit x
+
+/-- **Where an end is plain to see, tenure by the act passes that as well.** Let a thing be open once its user's act is plainly over. The rule depends only on what all can see, an act that
+isn't over may go on, and there is no lasting title. -/
+theorem seen_end_passes (x y : R) (ne : y ≠ x) : let L : List (Shown R) → R → Prop := fun h => law false (h.map Shown.ev)
+    (∀ h h', h.map Shown.ev = h'.map Shown.ev → ∀ z, L h z ↔ L h' z) ∧
+      (∀ h w, L h w → ∀ plain z, L (.use w false plain :: h) z ↔ z = w) ∧
+      L [.use x true true] y ∧ ¬ L [.use x true false] y := by
+  refine ⟨fun h h' e z => ?_, fun h w p plain z => ?_, (part_ways x y ne).2, ?_⟩
+  · show law false _ z ↔ law false _ z
+    rw [e]
+  · exact (base_both false).unfinished _ w p z
+  · show ¬ law false [.use x false] y
+    simp [law, ne]
 
 end AE.Endpoint
