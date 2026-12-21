@@ -11128,3 +11128,55 @@ theorem m_extends : ∀ (t : List (AE.Whole.Step R)) y, may (tr t) y ↔ AE.Whol
     rcases b with b | b <;> subst b <;> simp [eq_comm]
 
 end AE.Merged
+
+/-! ## A ground for the exemption (#94)
+
+Taken alone, the test protects the aggressor's body, so defence needed a further reading, the exemption (R7): an aggressor can't object to force up to its act's degree,
+while it acts. Here R7 is derived instead, from the test and one claim about action (F10): force against an act falls first on the act, so force up to the act's degree,
+while it lasts, takes only the act, and any more spills onto the rest of the aggressor's body. Since the act uses the victim's means, not the aggressor's (F1), no dialogue of
+the aggressor's presupposes it, and the test, which protects what a dialogue presupposes, protects only what the force spills onto. So a reading of defence passes the test
+exactly when it spills nothing (`clean_iff`), the exemption that spills nothing is at most R7 (`exemption_bound`), and with enforceability (R6) it is R7 and defence is
+proportionate (`clean_unique`, `exemption_derived`). The rival durations, the lasting exemption (R7′) and restraint until settlement (R7‴), both spill: once the act is over,
+all of their force falls on a body that is doing nothing wrong (`lasting_spills`, `restraint_spills`). So F10 also chooses among the readings of the duration, which the test
+alone left open. What moves is the premise: proportion is no longer in a normative reading but in a claim about what force does, which can be disputed (a blow can't be
+measured out to the act it stops). Enforceability (R6) stays a premise. -/
+
+namespace AE.Spill
+
+open AE.Force (defence estoppel PassesNow Enforces PassesW EnforceableW window now_unique)
+
+/-- How much of a force of degree `d`, against an act of degree `k`, falls on anything but the act (F10). -/
+def spill (k d : Nat) : Nat := d - k
+
+/-- A reading of defence that, after any history of aggression, spills nothing. -/
+def Clean (g : List Nat → Nat) : Prop := ∀ ks, spill (defence ks) (g ks) = 0
+
+/-- **The test, read through F10, is the exemption while it acts.** -/
+theorem clean_iff (g : List Nat → Nat) : Clean g ↔ PassesNow g := by
+  unfold Clean PassesNow spill
+  exact ⟨fun h ks => by have := h ks; omega, fun h ks => by have := h ks; omega⟩
+
+/-- **With enforceability, proportionate defence alone.** -/
+theorem clean_unique (g : List Nat → Nat) : Clean g ∧ Enforces g ↔ g = defence := by
+  rw [clean_iff]; exact now_unique g
+
+/-- An exemption that spills nothing is at most the act's degree. -/
+theorem exemption_bound (e : Nat → Nat) : (∀ k, spill k (e k) = 0) ↔ ∀ k, e k ≤ k := by
+  unfold spill; exact ⟨fun h k => by have := h k; omega, fun h k => by have := h k; omega⟩
+
+/-- **The exemption derived**: if some reading passes with an exemption that spills nothing and is enforceable, the exemption is the act's degree, and so is the reading. -/
+theorem exemption_derived (e f : Nat → Nat) (c : ∀ k, spill k (e k) = 0) (p : PassesW f e ∧ EnforceableW f) : e = id ∧ f = id := by
+  have w := (window f e).1 p
+  have b := (exemption_bound e).1 c
+  exact ⟨funext fun k => by have := w k; have := b k; simp only [id]; omega,
+    funext fun k => by have := w k; have := b k; simp only [id]; omega⟩
+
+/-- **The lasting exemption spills**: a robot that struck once and then stopped is struck back with nothing left to stop. -/
+theorem lasting_spills : ¬ Clean estoppel := by
+  intro h; have := h [0, 1]; simp [spill, estoppel, defence] at this
+
+/-- **So does restraint until settlement.** -/
+theorem restraint_spills : ∃ l, spill (AE.Force.nowS l) (AE.Force.incap l) ≠ 0 :=
+  ⟨[(0, false), (1, false)], by simp [spill, AE.Force.incap, AE.Force.untilS, AE.Force.nowS, AE.Force.unsettled, defence]⟩
+
+end AE.Spill

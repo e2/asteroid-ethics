@@ -52,6 +52,7 @@ digraph premises {
   "F7" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F7</b><br/>A strike prevents<br/>future dialogue<br/><font point-size="10">fact</font>>];
   "F8" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F8</b><br/>Goods held for<br/>a principal<br/><font point-size="10">fact</font>>];
   "F9" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F9</b><br/>Any good can<br/>serve in arguing<br/><font point-size="10">fact</font>>];
+  "F10" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F10</b><br/>Force falls<br/>first on the act<br/><font point-size="10">fact</font>>];
   "title" [fillcolor="#ffffff", label=<<b>title</b><br/>First possession until<br/>release (D2, #32, #33)>];
   "C1, C2, C3, C7, C8, C9" [fillcolor="#ffffff", color="#777777", style="rounded,dashed", label=<<b>C1, C2, C3, C7, C8, C9</b><br/>When, and whether,<br/>a transfer lets go>];
   "C4, C10" [fillcolor="#ffffff", color="#777777", style="rounded,dashed", label=<<b>C4, C10</b><br/>What the exemption<br/>reaches, and for whom>];
@@ -99,6 +100,7 @@ digraph premises {
   "#91" [fillcolor="#dddddd", color="#555555", label=<<b>#91</b><br/>Title, loans and<br/>co-owners in one rule>];
   "#92" [fillcolor="#dddddd", color="#555555", label=<<b>#92</b><br/>Rival first<br/>allocations>];
   "#93" [fillcolor="#dddddd", color="#555555", label=<<b>#93</b><br/>The one model, with<br/>loans and co-owners>];
+  "#94" [fillcolor="#dddddd", color="#555555", label=<<b>#94</b><br/>A ground for<br/>the exemption>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -448,6 +450,11 @@ digraph premises {
   "R24" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "open start" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j59 -> "#93" [color="#2b62b5", penwidth=1.3];
+  j60 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R6" -> j60 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j60 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F10" -> j60 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j60 -> "#94" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
