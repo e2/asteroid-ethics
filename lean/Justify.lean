@@ -10657,7 +10657,7 @@ end AE.Endpoint
 partner. It meets the conditions the joint model asks of a room (#71), in its own events: a thing nobody has used is open (`c_start`); a permitted use is its user's alone
 (`c_secure`); a forbidden use changes nothing (`c_settled`); the last owner to give up its share leaves the thing open (`c_release`); handing it over leaves it to the receiver alone
 (`c_gift`). It keeps what #82 and #88 showed: a guest alone may use a lent thing (`c_lend`), calling it back returns it (`c_fetch`), strangers are barred while it has an owner
-(`c_stranger`), and a share lasts until given up or handed over (`c_share`). And where only uses and giving up happen, it is title as #83–#90 have it (`c_plain`). What this doesn't
+(`c_stranger`), and a share lasts until given up, handed over or passed on (`c_share`). And where only uses and giving up happen, it is title as #83–#90 have it (`c_plain`). What this doesn't
 do is put the rule into the joint model itself, whose events have no loans or partners: there the bodies and the open room would have to be carried over as well. -/
 
 namespace AE.Combined
@@ -10677,6 +10677,10 @@ inductive Ev (R : Type) where
   | lend (x y : R)
   | fetch (x : R)
   | admit (x y : R)
+  /-- all the owners together admit another -/
+  | join (xs : List R) (y : R)
+  /-- one co-owner passes its share on -/
+  | pass (x y : R)
 
 def step : Ev R → St R → St R
   | .use z, s =>
@@ -10693,6 +10697,11 @@ def step : Ev R → St R → St R
   | .lend x y, s => if s.owners = [x] ∧ y ≠ x then ⟨[x], some y, none⟩ else s
   | .fetch x, s => if s.owners = [x] then ⟨[x], none, none⟩ else s
   | .admit x y, s => if s.owners = [x] ∧ y ≠ x ∧ s.guest = none then ⟨[x, y], none, s.user⟩ else s
+  | .join xs y, s => if s.owners = xs ∧ xs ≠ [] ∧ y ∉ xs ∧ s.guest = none then ⟨xs ++ [y], none, s.user⟩ else s
+  | .pass x y, s =>
+    if x ∈ s.owners ∧ y ∉ s.owners ∧ s.guest = none then
+      ⟨s.owners.map (fun z => if z = x then y else z), none, if s.user = some x then none else s.user⟩
+    else s
 
 def st : List (Ev R) → St R
   | [] => ⟨[], none, none⟩
@@ -10769,13 +10778,14 @@ theorem c_stranger (h : List (Ev R)) (y : R) (o : (st h).owners ≠ []) (n : y �
     | none => rw [e] at p; exact n p.1
 
 /-- **A share lasts until it is given up or handed over.** -/
-theorem c_share (x : R) (h : List (Ev R)) (m : x ∈ (st h).owners) : ∀ l : List (Ev R), Ev.quit x ∉ l → (∀ y, Ev.give x y ∉ l) → x ∈ (st (l ++ h)).owners := by
+theorem c_share (x : R) (h : List (Ev R)) (m : x ∈ (st h).owners) : ∀ l : List (Ev R), Ev.quit x ∉ l → (∀ y, Ev.give x y ∉ l) → (∀ y, Ev.pass x y ∉ l) →
+    x ∈ (st (l ++ h)).owners := by
   intro l
   induction l with
   | nil => intros; exact m
   | cons e l ih =>
-    intro nq ng
-    have i := ih (fun k => nq (List.mem_cons_of_mem _ k)) fun y k => ng y (List.mem_cons_of_mem _ k)
+    intro nq ng np
+    have i := ih (fun k => nq (List.mem_cons_of_mem _ k)) (fun y k => ng y (List.mem_cons_of_mem _ k)) fun y k => np y (List.mem_cons_of_mem _ k)
     have ne : (st (l ++ h)).owners ≠ [] := fun e => by rw [e] at i; cases i
     simp only [List.cons_append, st]
     generalize st (l ++ h) = s at i ne
@@ -10807,6 +10817,14 @@ theorem c_share (x : R) (h : List (Ev R)) (m : x ∈ (st h).owners) : ∀ l : Li
     | admit a b => simp only [step]; split
                    · next c => rw [c.1] at i; simp at i; simp [i]
                    · exact i
+    | join xs b => simp only [step]; split
+                   · next c => rw [c.1] at i; exact List.mem_append_left _ i
+                   · exact i
+    | pass a b =>
+      have ax : a ≠ x := fun e => np b (e ▸ List.mem_cons_self ..)
+      simp only [step]; split
+      · exact List.mem_map.2 ⟨x, i, by simp [Ne.symm ax]⟩
+      · exact i
 
 /-- Uses and giving up, as #83–#90 read them. -/
 def plain : AE.Endpoint.Ev R → Ev R
@@ -10990,6 +11008,8 @@ def hold : List (AE.Combined.Ev R) → Option R
   | .lend x y :: h => if hold h = some x then some y else hold h
   | .fetch x :: _ => some x
   | .admit _ _ :: h => hold h
+  | .join _ _ :: h => hold h
+  | .pass x y :: h => if hold h = some x then some y else hold h
 
 /-- `x` has in hand a room it may not use. -/
 def Wrong (k0 : K) (h : List (Rnd R K)) (x : R) : Prop :=
@@ -11400,3 +11420,137 @@ theorem m_fixed_plain (k0 : K) (L : AE.Whole.Law R K) (c : ∀ i, AE.Whole.holds
   rw [m_extends]; exact (AE.Whole.fixed k0 L c a h).1 k ne y
 
 end AE.Merged
+
+/-! ## More owners, and title to uses, in one frame (#99)
+
+*More owners.* #91 allowed two owners at most. Two events now lift that: all the owners together may admit another (`join`), and one co-owner may pass its own share on
+(`pass`). A partner admitted by all may use the thing as they may (`c_join`); owners short of all admit no one (`join_unanimous`), since a new partner would share
+what each of the others has. Passing a share puts the receiver in the giver's place and leaves every partner where it was, with as many owners as before (`c_pass`), so it
+takes nothing from them.
+
+*One frame.* The merged model (#93) took its rule for rooms from #91, but nothing about bodies, force or the open room depends on that rule. In `AE.Frame` the rule for
+rooms, and who has each room in hand, are any whatever, and bodies, force against a robot that has in hand what it may not use, and the open room by turns still meet
+their conditions (`f_body`, `f_bodySecure`, `f_enforce`, `f_chance`). The merged model is this frame with #91's rule (`merged_frame`). Title to uses (#80) is too
+(`uses_fixed`): each room is a use of a thing, and its rule is first use, use by use, which the three conditions of #80 fix. So title to uses sits in the one
+model with bodies, force and the open room. What isn't done is the two rules for rooms in one: loans and partners of uses. -/
+
+namespace AE.Combined
+
+variable {R : Type} [DecidableEq R]
+
+/-- **A partner admitted by all may use it as they may.** -/
+theorem c_join (h : List (Ev R)) (xs : List R) (z : R) (o : (st h).owners = xs) (ne : xs ≠ []) (n : z ∉ xs) (g : (st h).guest = none)
+    (u : (st h).user = none) (y : R) : may (.join xs z :: h) y ↔ y ∈ xs ∨ y = z := by
+  simp [may, st, step, o, ne, n, g, u, mayS]
+
+/-- **Owners short of all admit no one.** -/
+theorem join_unanimous (h : List (Ev R)) (xs : List R) (z : R) (o : (st h).owners ≠ xs) : st (.join xs z :: h) = st h := by
+  simp [st, step, o]
+
+/-- **Passing a share takes nothing from the partners.** -/
+theorem c_pass (h : List (Ev R)) (x z : R) (m : x ∈ (st h).owners) (n : z ∉ (st h).owners) (g : (st h).guest = none) :
+    z ∈ (st (.pass x z :: h)).owners ∧ x ∉ (st (.pass x z :: h)).owners ∧
+    (∀ w ∈ (st h).owners, w ≠ x → w ∈ (st (.pass x z :: h)).owners) ∧
+    (st (.pass x z :: h)).owners.length = (st h).owners.length := by
+  have zx : z ≠ x := fun e => n (e ▸ m)
+  simp only [st, step, m, n, g, not_false_eq_true, and_self, ite_true]
+  refine ⟨List.mem_map.2 ⟨x, m, by simp⟩, ?_, fun w k wx => List.mem_map.2 ⟨w, k, by simp [wx]⟩, by simp⟩
+  intro k
+  obtain ⟨w, k, e⟩ := List.mem_map.1 k
+  by_cases wx : w = x
+  · simp [wx] at e; exact zx e
+  · simp [wx] at e
+
+end AE.Combined
+
+namespace AE.Frame
+
+variable {R K ρ : Type} [DecidableEq K]
+
+/-- A rule for rooms, any whatever, and who has each room in hand. -/
+structure Rooms (R K ρ : Type) where
+  view : List ρ → K → R → Prop
+  hold : List ρ → K → Option R
+
+def Wrong (k0 : K) (V : Rooms R K ρ) (h : List ρ) (x : R) : Prop :=
+  ∃ k, k ≠ k0 ∧ V.hold h k = some x ∧ ¬ V.view h k x
+
+def law (π : R → Nat) (k0 : K) (V : Rooms R K ρ) : List ρ → AE.Silent.Res R K → R → Prop
+  | h, .body x, y => y = x ∨ Wrong k0 V h x
+  | h, .good k, y => if k = k0 then π y = AE.Room.turn h.length else V.view h k y
+
+variable (π : R → Nat) (k0 : K) (V : Rooms R K ρ)
+
+theorem f_body (h : List ρ) (x : R) : law π k0 V h (.body x) x := Or.inl rfl
+
+theorem f_bodySecure (h : List ρ) (x y : R) (n : ¬ Wrong k0 V h x) (p : law π k0 V h (.body x) y) : y = x := p.resolve_right n
+
+theorem f_enforce (h : List ρ) (x : R) (w : Wrong k0 V h x) (y : R) : law π k0 V h (.body x) y := Or.inr w
+
+def upto (ω : Nat → ρ) : Nat → List ρ
+  | 0 => []
+  | n + 1 => ω n :: upto ω n
+
+omit [DecidableEq K] in
+theorem upto_length (ω : Nat → ρ) : ∀ n, (upto ω n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg (· + 1) (upto_length ω n)
+
+/-- **Everyone has a chance, whatever the rule for rooms.** -/
+theorem f_chance (inj : Function.Injective π) (ω : Nat → ρ) (x : R) (t len : Nat) :
+    ∃ s k, t ≤ s ∧ ∀ i, i < len → ∀ y, law π k0 V (upto ω (s + i)) (.good k) y ↔ y = x := by
+  let m := π x + t + len
+  have hm : m < 2 ^ m := Nat.lt_two_pow_self
+  let b := 2 ^ m + π x
+  have hb : b < 2 ^ b := Nat.lt_two_pow_self
+  refine ⟨2 ^ b, k0, by omega, fun i hi y => ?_⟩
+  have e1 : (2 ^ b + i).log2 = b := AE.Room.log2_block b i (by omega)
+  have e2 : b.log2 = m := AE.Room.log2_block m (π x) (by omega)
+  have e : AE.Room.turn (2 ^ b + i) = π x := by simp only [AE.Room.turn, e1, e2]; omega
+  simp only [law, ite_true, upto_length, e]
+  exact ⟨fun h => inj h, fun h => h ▸ rfl⟩
+
+/-- **The merged model is this frame with #91's rule.** -/
+theorem merged_frame [DecidableEq R] : AE.Merged.law π k0 =
+    law π k0 (⟨fun h k y => AE.Combined.may (AE.Merged.evs (.good k) h) y, fun h k => AE.Merged.hold (AE.Merged.evs (.good k) h)⟩ :
+      Rooms R K (AE.Merged.Rnd R K)) := by
+  funext h j y
+  cases j <;> rfl
+
+end AE.Frame
+
+namespace AE.Uses
+
+variable {R T U : Type} [DecidableEq R] [DecidableEq T] [DecidableEq U]
+
+/-- A round: for each thing, at most one event of #80's kind. -/
+abbrev Rnd (R T U : Type) := T → Option (AE.Scope.Ev R U)
+
+def evs (t : T) : List (Rnd R T U) → List (AE.Scope.Ev R U)
+  | [] => []
+  | g :: h => match g t with
+    | none => evs t h
+    | some e => e :: evs t h
+
+/-- Who has this use in hand: whoever last began it and hasn't left it. -/
+def uhold (v : U) : List (AE.Scope.Ev R U) → Option R
+  | [] => none
+  | .use x u :: h => if u = v then some x else uhold v h
+  | .leave x u :: h => if u = v ∧ uhold v h = some x then none else uhold v h
+
+/-- The rooms are the uses of things, and `none` is the open room. -/
+def rooms (bars : U → U → Prop) : AE.Frame.Rooms R (Option (T × U)) (Rnd R T U) where
+  view h k y := match k with
+    | none => True
+    | some (t, v) => AE.Scope.may bars (evs t h) y v
+  hold h k := match k with
+    | none => none
+    | some (t, v) => uhold v (evs t h)
+
+omit [DecidableEq T] in
+/-- **And they fix it**: any rule for the uses of a thing that meets them is first use, use by use. -/
+theorem uses_fixed (bars : U → U → Prop) (L : AE.Scope.Law R U) (c : AE.Scope.Conditions bars L)
+    (h : List (Rnd R T U)) (t : T) (y : R) (v : U) :
+    L (evs t h) y v ↔ (rooms bars).view h (some (t, v)) y := AE.Scope.scope_unique bars L c _ y v
+
+end AE.Uses

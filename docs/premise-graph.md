@@ -91,6 +91,7 @@ on its own line.
 | F10 under strain (#96) | R6, F1, F10 |
 | A ground for enforceability (#97) | R26, F1, F10 |
 | The merged model, carried further (#98) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
+| More owners, and title to uses, in one frame (#99) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -202,6 +203,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #96 | result | F10 under strain |
 | #97 | result | A ground for enforceability |
 | #98 | result | The merged model, carried further |
+| #99 | result | More owners, and title to uses, in one frame |
 
 ## The dependencies
 
@@ -274,6 +276,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #96 | used by | R6 + F1 + F10 | `lumpy_conflict`, `least_after`, `shield_bars` |
 | #97 | used by | R26 + F1 + F10 | `liberty_defence`, `none_unfree` |
 | #98 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + R25 + open start | `m_argues`, `m_fixed_plain`, `loan_needs_record` |
+| #99 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + open start | `c_join`, `c_pass`, `f_chance`, `uses_fixed` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
