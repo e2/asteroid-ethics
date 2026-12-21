@@ -103,6 +103,7 @@ digraph premises {
   "#93" [fillcolor="#dddddd", color="#555555", label=<<b>#93</b><br/>The one model, with<br/>loans and co-owners>];
   "#94" [fillcolor="#dddddd", color="#555555", label=<<b>#94</b><br/>A ground for<br/>the exemption>];
   "#95" [fillcolor="#dddddd", color="#555555", label=<<b>#95</b><br/>The presumption<br/>of liberty>];
+  "#96" [fillcolor="#dddddd", color="#555555", label=<<b>#96</b><br/>F10 under strain>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -461,6 +462,11 @@ digraph premises {
   "universality" -> j61 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R26" -> j61 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j61 -> "#95" [color="#2b62b5", penwidth=1.3];
+  j62 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R6" -> j62 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j62 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F10" -> j62 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j62 -> "#96" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

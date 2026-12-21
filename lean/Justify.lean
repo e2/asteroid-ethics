@@ -11218,3 +11218,77 @@ theorem open_start_derived (L : Law R) (l : Liberty L) (i : AE.Rivals.ImpartialS
   · intro y; exact absurd (l [] y fun z q => (p z q).elim) (p y)
 
 end AE.Liberty
+
+/-! ## F10 under strain (#96)
+
+#94 derived the exemption from the test and F10, that force falls first on the act. Here F10 is put to the cases that strain it.
+* *Lumpy force.* If force comes only in steps of `q`, the least force that stops an act of degree `k` is the first step at or above `k` (`least_stops`, `least_least`),
+  and it spills less than one step (`least_spill`). It spills nothing exactly when `q` divides `k` (`least_exact`); otherwise no force both stops the act and spills
+  nothing (`lumpy_conflict`), so the test and enforceability conflict again, as they did without an exemption. What survives is a weaker reading: the least force that
+  stops the act. It still permits nothing once the act is over (`least_after`), so the verdicts against estoppel and late restraint stand; what is lost is exact
+  proportion, which holds only for force as fine as the act.
+* *A shield.* If force against the act falls on a third party, any force spills on a robot doing nothing wrong (`shield_spills`), so under the test no defence
+  through an innocent shield passes, and an act of any degree can't be stopped that way (`shield_bars`). The test sides with the shield; the victim must be defended
+  some other way or not at all.
+So F10 holds exactly where force can be measured to the act and falls on the actor. Where it can't, the exemption must say what spill it allows, and that is a
+normative reading again, for those cases only. -/
+
+namespace AE.Strain
+
+open AE.Spill (spill)
+
+/-- The least force, in steps of `q`, that stops an act of degree `k`. -/
+def least (q k : Nat) : Nat := q * ((k + q - 1) / q)
+
+theorem least_stops (q k : Nat) (hq : 0 < q) : k ≤ least q k := by
+  unfold least
+  have := Nat.div_add_mod (k + q - 1) q
+  have := Nat.mod_lt (k + q - 1) hq
+  omega
+
+theorem least_least (q k m : Nat) (hq : 0 < q) (s : k ≤ q * m) : least q k ≤ q * m := by
+  unfold least
+  apply Nat.mul_le_mul_left
+  have : (k + q - 1) / q < m + 1 := by
+    rw [Nat.div_lt_iff_lt_mul hq, Nat.succ_mul, Nat.mul_comm m q]; omega
+  omega
+
+theorem least_spill (q k : Nat) (hq : 0 < q) : spill k (least q k) < q := by
+  unfold spill least
+  have := Nat.div_add_mod (k + q - 1) q
+  have := Nat.mod_lt (k + q - 1) hq
+  omega
+
+theorem least_exact (q k : Nat) (hq : 0 < q) : spill k (least q k) = 0 ↔ q ∣ k := by
+  unfold spill least
+  have d := Nat.div_add_mod (k + q - 1) q
+  have l := Nat.mod_lt (k + q - 1) hq
+  constructor
+  · intro e; exact ⟨(k + q - 1) / q, by have := least_stops q k hq; unfold least at this; omega⟩
+  · rintro ⟨c, rfl⟩
+    have : (q * c + q - 1) / q = c :=
+      Nat.div_eq_of_lt_le (by rw [Nat.mul_comm]; omega) (by rw [Nat.succ_mul, Nat.mul_comm c q]; omega)
+    rw [this]; simp
+
+/-- **Force in steps conflicts with the test**: an act of degree 1 against force in steps of 2 or more can't be stopped without spill. -/
+theorem lumpy_conflict (q : Nat) (hq : 1 < q) : ¬ ∃ m, 1 ≤ q * m ∧ spill 1 (q * m) = 0 := by
+  rintro ⟨m, s, e⟩
+  unfold spill at e
+  cases m with
+  | zero => simp at s
+  | succ m => rw [Nat.mul_succ] at e; omega
+
+/-- The least force that stops an act permits nothing once it is over. -/
+theorem least_after (q : Nat) : least q 0 = 0 := by
+  unfold least; rcases q with _ | q
+  · simp
+  · simp [Nat.div_eq_of_lt (Nat.lt_succ_self q)]
+
+/-- Behind a shield all force falls on the third party: it spills unless it is none. -/
+theorem shield_spills (d : Nat) : spill 0 d = 0 ↔ d = 0 := by unfold spill; omega
+
+/-- **No defence through an innocent shield**: force that spills nothing stops no act. -/
+theorem shield_bars (k d : Nat) (pos : 0 < k) (c : spill 0 d = 0) : d < k := by
+  have := (shield_spills d).1 c; omega
+
+end AE.Strain

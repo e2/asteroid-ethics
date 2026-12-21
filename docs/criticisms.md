@@ -253,7 +253,9 @@ isn't a result of the test alone.
 rest of the body), the exemption follows from the test: the act uses the victim's means, so no dialogue of the aggressor's presupposes it, and
 force that takes only the act takes nothing the test protects. F10 also selects R7's duration, since after the act every rival puts its
 force on a body doing nothing wrong. So proportion moves from a normative reading into a claim about what force does. That claim can be
-disputed, since a blow isn't measured out to the act it stops, and enforceability (R6) is still a premise.
+disputed, since a blow isn't measured out to the act it stops, and enforceability (R6) is still a premise. Tested (#96): where force comes in
+steps, exact proportion fails and only the least force that stops the act survives, which still permits nothing once the act is over; through an
+innocent shield no defence passes at all.
 
 ### 7. "The only standard" means the only one of this form
 
