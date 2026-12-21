@@ -10952,3 +10952,179 @@ theorem equal_shares_cut (x y : R) (ne : y ≠ x) :
   ⟨fun _ => trivial, (AE.Lapse.unused_cuts 0 x y ne).2⟩
 
 end AE.Rivals
+
+/-! ## The one model, with loans and co-owners (#93)
+
+The one model (#71) has, for every room but the open one, a rule over three steps: use, letting go and handing over. Here the rule of #91 takes its place, so that rooms may
+also be lent and called back, shared by co-owners and stopped using. Bodies, force against a robot holding what isn't its, and the open room by turns are as in #71, and
+who is arguing makes no difference, so the conditions there are kept as they were (`m_body`, `m_bodySecure`, `m_enforce`, `m_chance`); the conditions for rooms hold in the
+new events (`m_start`, `m_secure`, `m_settled`, `m_idle`, `m_release`, `m_gift`), and so do loans and co-owners (`m_lend`, `m_fetch`, `m_stranger`). Where only #71's steps
+happen, the new rule for a room says what #71's does (`m_extends`), so this model extends that one rather than competing with it. Who holds a thing, as against who may
+use it, is followed by `hold`. -/
+
+namespace AE.Merged
+
+open AE.Combined (st mayS may c_secure c_settled c_release c_gift c_lend c_fetch c_stranger)
+
+variable {R K : Type} [DecidableEq R] [DecidableEq K]
+
+abbrev Res := AE.Silent.Res
+
+/-- In a round, each resource has at most one event. -/
+abbrev Rnd (R K : Type) := Res R K → Option (AE.Combined.Ev R)
+
+/-- The events of one resource, newest first. -/
+def evs (j : Res R K) : List (Rnd R K) → List (AE.Combined.Ev R)
+  | [] => []
+  | g :: h => match g j with
+    | none => evs j h
+    | some e => e :: evs j h
+
+/-- Who has it in hand. -/
+def hold : List (AE.Combined.Ev R) → Option R
+  | [] => none
+  | .use x :: _ => some x
+  | .stop x :: h => if hold h = some x then none else hold h
+  | .quit x :: h => if hold h = some x then none else hold h
+  | .give x y :: h => if hold h = some x then some y else hold h
+  | .lend x y :: h => if hold h = some x then some y else hold h
+  | .fetch x :: _ => some x
+  | .admit _ _ :: h => hold h
+
+/-- `x` has in hand a room it may not use. -/
+def Wrong (k0 : K) (h : List (Rnd R K)) (x : R) : Prop :=
+  ∃ k, k ≠ k0 ∧ hold (evs (.good k) h) = some x ∧ ¬ may (evs (.good k) h) x
+
+/-- Everyone its body, the open room by turns, the others by the rule of #91. -/
+def law (π : R → Nat) (k0 : K) : List (Rnd R K) → Res R K → R → Prop
+  | h, .body x, y => y = x ∨ Wrong k0 h x
+  | h, .good k, y => if k = k0 then π y = AE.Room.turn h.length else may (evs (.good k) h) y
+
+variable (π : R → Nat) (k0 : K)
+
+theorem m_body (h : List (Rnd R K)) (x : R) : law π k0 h (.body x) x := Or.inl rfl
+
+theorem m_bodySecure (h : List (Rnd R K)) (x y : R) (n : ¬ Wrong k0 h x) (p : law π k0 h (.body x) y) : y = x :=
+  p.resolve_right n
+
+theorem m_enforce (h : List (Rnd R K)) (x : R) (w : Wrong k0 h x) (y : R) : law π k0 h (.body x) y := Or.inr w
+
+theorem m_start (k : K) (ne : k ≠ k0) (y : R) : law π k0 [] (.good k) y := by
+  simp only [law, ne, ite_false]; exact AE.Combined.c_start y
+
+theorem m_secure (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (g : Rnd R K) (x : R) (e : g (.good k) = some (.use x))
+    (p : law π k0 h (.good k) x) (y : R) : law π k0 (g :: h) (.good k) y ↔ y = x := by
+  simp only [law, ne, ite_false, evs, e] at p ⊢; exact c_secure _ x p y
+
+theorem m_settled (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (g : Rnd R K) (x : R) (e : g (.good k) = some (.use x))
+    (p : ¬ law π k0 h (.good k) x) (y : R) : law π k0 (g :: h) (.good k) y ↔ law π k0 h (.good k) y := by
+  simp only [law, ne, ite_false, evs, e] at p ⊢; simp only [may]; rw [c_settled _ x p]
+
+theorem m_idle (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (g : Rnd R K) (e : g (.good k) = none) (y : R) :
+    law π k0 (g :: h) (.good k) y ↔ law π k0 h (.good k) y := by
+  simp only [law, ne, ite_false, evs, e]
+
+theorem m_release (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (g : Rnd R K) (x : R) (e : g (.good k) = some (.quit x))
+    (o : (st (evs (.good k) h)).owners = [x]) (y : R) : law π k0 (g :: h) (.good k) y := by
+  simp only [law, ne, ite_false, evs, e]; exact c_release _ x o y
+
+theorem m_gift (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (g : Rnd R K) (x z : R) (e : g (.good k) = some (.give x z))
+    (o : (st (evs (.good k) h)).owners = [x]) (n : (st (evs (.good k) h)).guest = none) (y : R) :
+    law π k0 (g :: h) (.good k) y ↔ y = z := by
+  simp only [law, ne, ite_false, evs, e]; exact c_gift _ x z o n y
+
+theorem m_lend (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (g : Rnd R K) (x z : R) (zx : z ≠ x) (e : g (.good k) = some (.lend x z))
+    (o : (st (evs (.good k) h)).owners = [x]) (y : R) : law π k0 (g :: h) (.good k) y ↔ y = z := by
+  simp only [law, ne, ite_false, evs, e]; exact c_lend _ x z zx o y
+
+theorem m_fetch (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (g : Rnd R K) (x : R) (e : g (.good k) = some (.fetch x))
+    (o : (st (evs (.good k) h)).owners = [x]) (y : R) : law π k0 (g :: h) (.good k) y ↔ y = x := by
+  simp only [law, ne, ite_false, evs, e]; exact c_fetch _ x o y
+
+theorem m_stranger (k : K) (ne : k ≠ k0) (h : List (Rnd R K)) (y : R) (o : (st (evs (.good k) h)).owners ≠ [])
+    (n : y ∉ (st (evs (.good k) h)).owners) (g : (st (evs (.good k) h)).guest ≠ some y) : ¬ law π k0 h (.good k) y := by
+  simp only [law, ne, ite_false]; exact c_stranger _ y o n g
+
+omit [DecidableEq K] in
+theorem m_stranger_holds (h : List (Rnd R K)) (x : R) (k : K) (ne : k ≠ k0) (c : hold (evs (.good k) h) = some x)
+    (n : ¬ may (evs (.good k) h) x) : Wrong k0 h x := ⟨k, ne, c, n⟩
+
+def upto (ω : Nat → Rnd R K) : Nat → List (Rnd R K)
+  | 0 => []
+  | n + 1 => ω n :: upto ω n
+
+omit [DecidableEq R] [DecidableEq K] in
+theorem upto_length (ω : Nat → Rnd R K) : ∀ n, (upto ω n).length = n
+  | 0 => rfl
+  | n + 1 => congrArg (· + 1) (upto_length ω n)
+
+/-- **Everyone still has a chance**: whatever happens, there is a later time from which the open room is its own for as long as it needs. -/
+theorem m_chance (inj : Function.Injective π) (ω : Nat → Rnd R K) (x : R) (t len : Nat) :
+    ∃ s k, t ≤ s ∧ ∀ i, i < len → ∀ y, law π k0 (upto ω (s + i)) (.good k) y ↔ y = x := by
+  let m := π x + t + len
+  have hm : m < 2 ^ m := Nat.lt_two_pow_self
+  let b := 2 ^ m + π x
+  have hb : b < 2 ^ b := Nat.lt_two_pow_self
+  refine ⟨2 ^ b, k0, by omega, fun i hi y => ?_⟩
+  have e1 : (2 ^ b + i).log2 = b := AE.Room.log2_block b i (by omega)
+  have e2 : b.log2 = m := AE.Room.log2_block m (π x) (by omega)
+  have e : AE.Room.turn (2 ^ b + i) = π x := by simp only [AE.Room.turn, e1, e2]; omega
+  simp only [law, ite_true, upto_length, e]
+  exact ⟨fun h => inj h, fun h => h ▸ rfl⟩
+
+/-- #71's steps for a room, as events of #91: letting go is giving up, and handing over is by whoever has it in hand. -/
+def tr : List (AE.Whole.Step R) → List (AE.Combined.Ev R)
+  | [] => []
+  | .use x :: h => .use x :: tr h
+  | .leave :: h => match AE.Whole.ctrl h with
+    | none => tr h
+    | some x => .quit x :: tr h
+  | .give z :: h => match AE.Whole.ctrl h with
+    | none => tr h
+    | some x => .give x z :: tr h
+
+omit [DecidableEq K] in
+/-- **It extends the one model**: on #71's steps, the rule for a room says what #71's does. -/
+theorem m_extends : ∀ (t : List (AE.Whole.Step R)) y, may (tr t) y ↔ AE.Whole.opens AE.Whole.title t y := by
+  have inv : ∀ t : List (AE.Whole.Step R),
+      (st (tr t) = ⟨[], none, none⟩ ∧ AE.Whole.title t = none ∧ AE.Whole.ctrl t = none) ∨
+      ∃ o u, st (tr t) = ⟨[o], none, u⟩ ∧ (u = none ∨ u = some o) ∧ AE.Whole.title t = some o := by
+    intro t
+    induction t with
+    | nil => exact Or.inl ⟨rfl, rfl, rfl⟩
+    | cons s t ih =>
+      cases s with
+      | use z =>
+        rcases ih with ⟨a, b, _⟩ | ⟨o, u, a, b, c⟩
+        · exact Or.inr ⟨z, some z, by simp [tr, st, a, AE.Combined.step], Or.inr rfl, by simp [AE.Whole.title, b]⟩
+        · have tz : AE.Whole.title (.use z :: t) = some o := by simp [AE.Whole.title, c]
+          by_cases zo : z = o
+          · subst zo
+            exact Or.inr ⟨z, some z, by rcases b with b | b <;> simp [tr, st, a, AE.Combined.step, b], Or.inr rfl, tz⟩
+          · exact Or.inr ⟨o, u, by simp [tr, st, a, AE.Combined.step, zo], b, tz⟩
+      | leave =>
+        rcases ih with ⟨a, b, c⟩ | ⟨o, u, a, b, c⟩
+        · exact Or.inl ⟨by simp [tr, c, a], by simp [AE.Whole.title, b, c], rfl⟩
+        · cases e : AE.Whole.ctrl t with
+          | none => exact Or.inr ⟨o, u, by simp [tr, e, a], b, by simp [AE.Whole.title, c, e]⟩
+          | some x =>
+            by_cases xo : x = o
+            · subst xo; exact Or.inl ⟨by simp [tr, e, st, a, AE.Combined.step], by simp [AE.Whole.title, c, e], rfl⟩
+            · have q : x ∉ [o] := by simp [xo]
+              exact Or.inr ⟨o, u, by simp [tr, e, st, a, AE.Combined.step, xo], b, by simp [AE.Whole.title, c, e, xo]⟩
+      | give z =>
+        rcases ih with ⟨a, b, c⟩ | ⟨o, u, a, b, c⟩
+        · exact Or.inl ⟨by simp [tr, c, a], by simp [AE.Whole.title, b, c], by simp [AE.Whole.ctrl, c]⟩
+        · cases e : AE.Whole.ctrl t with
+          | none => exact Or.inr ⟨o, u, by simp [tr, e, a], b, by simp [AE.Whole.title, c, e]⟩
+          | some x =>
+            by_cases xo : x = o
+            · subst xo; exact Or.inr ⟨z, none, by simp [tr, e, st, a, AE.Combined.step], Or.inl rfl, by simp [AE.Whole.title, c, e]⟩
+            · exact Or.inr ⟨o, u, by simp [tr, e, st, a, AE.Combined.step, Ne.symm xo], b, by simp [AE.Whole.title, c, e, Ne.symm xo]⟩
+  intro t y
+  rcases inv t with ⟨a, b, _⟩ | ⟨o, u, a, b, c⟩
+  · simp [may, a, mayS, AE.Whole.opens, b]
+  · simp only [may, a, mayS, AE.Whole.opens, c]
+    rcases b with b | b <;> subst b <;> simp [eq_comm]
+
+end AE.Merged

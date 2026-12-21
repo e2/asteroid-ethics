@@ -85,6 +85,7 @@ on its own line.
 | When the evidence is the thing (#90) | R5, R17, R18, R19, R21, open start |
 | Title, loans and co-owners in one rule (#91) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F9 |
 | Rival first allocations (#92) | universality, R19, open start, R25 |
+| The one model, with loans and co-owners (#93) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -188,6 +189,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #90 | result | When the evidence is the thing |
 | #91 | result | Title, loans and co-owners in one rule |
 | #92 | result | Rival first allocations |
+| #93 | result | The one model, with loans and co-owners |
 
 ## The dependencies
 
@@ -254,6 +256,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #90 | used by | R5 + R17 + R18 + R19 + R21 + open start | `evidence_lost`, `evidence_kept` |
 | #91 | used by | R5 + R19 + R21 + R24 + open start | `c_secure`, `c_settled`, `c_plain` |
 | #92 | used by | universality + open start + R19 + R25 | `lottery_meets`, `all_or_none`, `none_rival` |
+| #93 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + open start | `m_secure`, `m_chance`, `m_extends` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
