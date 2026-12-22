@@ -14541,3 +14541,54 @@ theorem averts_iff (l c : Nat) : bears true true l c < bears true false l c ↔ 
 theorem no_reason (l c : Nat) : bears false false l c = bears false true l c := by simp [bears, owes]
 
 end AE.Causes
+
+/-! ## Who bears a loss (#124)
+
+Compensation rests on liability (R7″), a reading. Here it is set against its rivals by asking who is left with less. Count what each robot is entitled to in rounds of use, before a wrong (`f`) and after it is answered (`g`). A good destroyed is gone, so the total falls by `n`, and somebody bears it.
+* If nobody but the wrongdoer ends with more or less, the wrongdoer bears exactly the loss: liability (`falls_on_doer`).
+* If the wrongdoer bears less, someone who did no wrong is left with less: the victim, if nothing is owed (R7), or everyone, if all contribute (`else_innocent`). If it bears more, someone gains by the wrong (`else_gain`), as a surcharge under R7′ would have it.
+* A wrongdoer that has less than it destroyed can't bear it all, and someone else must (`short`).
+So liability is the one rule on which a wrong changes nobody's entitlement but its doer's. That is R5 (what is one's own is let go only by one's own act) and R21 (a forbidden use changes nothing), read of what a robot is entitled to and not only of the thing. The step from thing to entitlement is what the rival R7 denies: the thing is gone, and nobody owns its worth. -/
+
+namespace AE.Bear
+
+variable {R : Type}
+
+def total (l : List R) (f : R → Nat) : Nat := (l.map f).sum
+
+theorem total_same (l : List R) (f g : R → Nat) (s : ∀ y ∈ l, g y = f y) : total l g = total l f := by
+  unfold total; rw [List.map_congr_left s]
+
+theorem total_le (l : List R) (f g : R → Nat) (s : ∀ y ∈ l, f y ≤ g y) : total l f ≤ total l g := by
+  induction l with
+  | nil => exact Nat.le_refl _
+  | cons a l ih =>
+    have := ih fun y m => s y (List.mem_cons_of_mem _ m)
+    have := s a (List.mem_cons_self ..)
+    simp only [total, List.map_cons, List.sum_cons] at *; omega
+
+/-- The wrongdoer `x` and the others. -/
+theorem total_doer (x : R) (l : List R) (f : R → Nat) : total (x :: l) f = f x + total l f := by simp [total]
+
+/-- **If nobody else ends with more or less, the loss falls on whoever did the wrong**, all of it and no more. -/
+theorem falls_on_doer (x : R) (l : List R) (f g : R → Nat) (n : Nat) (gone : total (x :: l) g + n = total (x :: l) f) (others : ∀ y ∈ l, g y = f y) : g x + n = f x := by
+  have := total_same l f g others
+  rw [total_doer, total_doer] at gone; omega
+
+/-- **If it bears less, someone who did no wrong is left with less.** -/
+theorem else_innocent (x : R) (l : List R) (f g : R → Nat) (n : Nat) (gone : total (x :: l) g + n = total (x :: l) f) (less : f x < g x + n) : ∃ y ∈ l, g y < f y := by
+  refine Classical.byContradiction fun no => ?_
+  have := total_le l f g fun y m => Nat.le_of_not_lt fun k => no ⟨y, m, k⟩
+  rw [total_doer, total_doer] at gone; omega
+
+/-- **If it bears more, someone gains by the wrong.** -/
+theorem else_gain (x : R) (l : List R) (f g : R → Nat) (n : Nat) (gone : total (x :: l) g + n = total (x :: l) f) (more : g x + n < f x) : ∃ y ∈ l, f y < g y := by
+  refine Classical.byContradiction fun no => ?_
+  have := total_le l g f fun y m => Nat.le_of_not_lt fun k => no ⟨y, m, k⟩
+  rw [total_doer, total_doer] at gone; omega
+
+/-- **A wrongdoer with less than it destroyed can't bear it all.** -/
+theorem short (x : R) (l : List R) (f g : R → Nat) (n : Nat) (gone : total (x :: l) g + n = total (x :: l) f) (poor : f x < n) : ∃ y ∈ l, g y < f y :=
+  else_innocent x l f g n gone (by omega)
+
+end AE.Bear

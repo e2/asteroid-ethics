@@ -320,6 +320,8 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
 - *Damages.* What is owed is the thing with its growth and the use withheld, and of what hung on choices never made only what was lost however things
   had gone (#115). A victim that would in fact have done better is left short, unless both hand the disputed part to an arbiter (the author's decision, #115) or it was
   insured. The wrongdoer has a reason to agree only as far as closing the matter is worth something to it, say because others won't deal with it meanwhile (`agrees_upto`, #120), and nothing here says what a use is worth in other goods.
+- *Why anything is owed.* If the wrongdoer doesn't bear the loss, someone who did no wrong does (`else_innocent`, #124). That is an argument for liability from what a robot is entitled to. Whoever holds that title is
+  to things only, and ends with the thing, isn't refuted by it.
 - *Several wrongdoers.* Each answers for what its act added to the loss when it was done, and not for what others wrongly do later (`turns_unique`, #123). Whether a victim is owed for a loss it could
   have averted is a convention (C12), and only one reading gives it a reason to avert (`averts_iff`).
 - *Injury and death.* A harm to a body is answered in goods, by the cost of what gives back or stands in for what was lost (#119). What nothing gives back has no price others can

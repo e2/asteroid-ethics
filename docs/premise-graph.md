@@ -116,6 +116,7 @@ on its own line.
 | What may be done to a killer (#121) | R5, R25, R28, R29 |
 | The combined model, extended (#122) | argumentative justification, universality, R5, R6, R7, R7″, R17, R18, R19, R21, open start, R23, R25, R28, R29, F9 |
 | Several wrongs, and averted losses (#123) | R7″, R21 |
+| Who bears a loss: a ground for liability (#124) | R5, R21 |
 <!-- roots:end -->
 
 ## The premises
@@ -258,6 +259,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #121 | result | What may be done to a killer |
 | #122 | result | The combined model, extended |
 | #123 | result | Several wrongs, and averted losses |
+| #124 | result | Who bears a loss: a ground for liability |
 
 ## The dependencies
 
@@ -355,6 +357,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #121 | used by | R5 + R25 + R28 + R29 | `more_excluded`, `last_resort`, `over_nothing`, `removal_excluded` |
 | #122 | used by | R5 + R6 + R7 + R7″ + R18 + R19 + R21 + R24 + R25 + R28 + R29 + open start | `old_verdicts`, `f_title_moves`, `f_books`, `f_excess`, `lend_evades` |
 | #123 | used by | R7″ + R21 | `both_needed`, `turns_unique`, `averts_iff`, `no_reason` |
+| #124 | used by | R5 + R21 | `falls_on_doer`, `else_innocent`, `else_gain`, `short` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
