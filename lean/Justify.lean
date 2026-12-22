@@ -14059,3 +14059,425 @@ theorem removal_excluded (stops : W → (Bool → Prop) → Prop) (K : W → Pro
   more_excluded _ stops K disable remove (by simp) s (fun _ _ => trivial) fun f => by have := f false trivial; cases this
 
 end AE.Shield
+
+/-! ## The combined model, extended (#122)
+
+#117 has single owners, creditors who collect for themselves, and force that is either right or wrong. Here one history also has co-owners (#88, #108), loans (#82), acting for another by its leave (#114), force
+beyond what was known to be needed and the harm it does (#118, #119), and places nobody can own, the open room (#62). A claim is held by a group, whoever owned the thing together when it was wronged, and one robot collects for a group if each other member gave it leave.
+* *Nothing old changes*: on #117's events it gives the same verdicts and the same books (`old_verdicts`, `old_books`).
+* After every history: nobody owns a common place and using it wrongs nobody (`common_open`); only leaving, the first use of an open place, and an admission every owner signed move title (`f_title_moves`); what is owed is what was wrongly done less what was answered (`f_books`).
+* A wrongdoer may be stopped by anyone (`f_enforce`), one whose last act was right may not (`f_right_safe`), and excess is a wrong to the one it hits, a wrongdoer or not, and owed for by its size; what the wrongdoer owes stands (`f_excess`).
+* Whoever collects without the leave of the one it is for does a wrong (`no_leave_wrong`).
+* *What putting them together shows*: a debtor can shut its creditor out by lending the place, or by taking in a partner, since neither the borrower nor the partner owes anything (`lend_evades`, `admit_evades`). Nothing in the premises so far says whether a debtor may. -/
+
+namespace AE.Full
+
+variable {R P : Type} [DecidableEq R] [DecidableEq P]
+
+inductive Ev (R P : Type) where
+  | use (x : R) (p : P)
+  | meantime (x : R) (p : P) (ok : Bool)
+  /-- `x` uses `p` on account of what is owed to `g` -/
+  | answer (x : R) (g : List R) (p : P)
+  | leave (x : R) (p : P)
+  /-- the owners in `signed` take in `y` -/
+  | admit (x : R) (signed : List R) (y : R) (p : P)
+  | lend (x y : R) (p : P)
+  | fetch (x : R) (p : P)
+  /-- force by `x` on `y`, `over` of it known to be more than needed -/
+  | stop (x y : R) (over : Nat)
+  /-- `x` lets `z` collect for it, or no longer -/
+  | allow (x z : R) (yes : Bool)
+
+structure St (R P : Type) where
+  common : P → Bool
+  owners : P → List R
+  guest : P → Option R
+  turn : P → Option (List R)
+  due : List R → R → Nat
+  leaves : R → R → Bool
+  bad : R → Bool
+
+def Ev.doer : Ev R P → R
+  | .use x _ => x
+  | .meantime x _ _ => x
+  | .answer x _ _ => x
+  | .leave x _ => x
+  | .admit x _ _ _ => x
+  | .lend x _ _ => x
+  | .fetch x _ => x
+  | .stop x _ _ => x
+  | .allow x _ _ => x
+
+/-- Whom `x`'s use of `p` in its own right would wrong, apart from creditors. -/
+def base (s : St R P) (x : R) (p : P) : Option (List R) :=
+  if s.guest p = some x ∨ s.owners p = [] then none
+  else if x ∈ s.owners p then (s.guest p).map fun z => [z] else some (s.owners p)
+
+def victims (s : St R P) (x : R) (p : P) : Option (List R) :=
+  if s.common p = true then none else match s.turn p with
+  | some g => if x ∈ g then base s x p else some g
+  | none => base s x p
+
+/-- The debtor whose place `p` is, if `x` may use it on account for `g`. -/
+def debtor (s : St R P) (x : R) (g : List R) (p : P) : Option R := match s.owners p with
+  | [o] => if s.common p = false ∧ s.guest p = none ∧ g ≠ [] ∧ o ∉ g ∧ 0 < s.due g o ∧ (s.turn p = none ∨ s.turn p = some g) ∧ ∀ m ∈ g, m = x ∨ s.leaves m x = true then some o else none
+  | _ => none
+
+def wrongs (s : St R P) : Ev R P → Option (List R)
+  | .use x p => victims s x p
+  | .meantime x p ok => if ok then none else victims s x p
+  | .answer x g p => if (debtor s x g p).isSome then none else victims s x p
+  | .stop _ y over => if s.bad y = true ∧ over = 0 then none else some [y]
+  | _ => none
+
+/-- How much a wrong comes to: a round of use, or the harm done by excess force. -/
+def size : Ev R P → Nat
+  | .stop _ _ over => over
+  | _ => 1
+
+def adds (s : St R P) (e : Ev R P) (g : List R) (x : R) : Nat := if wrongs s e = some g ∧ e.doer = x then size e else 0
+
+def pays (s : St R P) (e : Ev R P) (g : List R) (x : R) : Nat := match e with
+  | .answer y k p => if k = g ∧ debtor s y k p = some x then 1 else 0
+  | _ => 0
+
+def takes (s : St R P) (x : R) (p : P) : P → List R := fun q => if q = p ∧ s.common p = false ∧ s.owners p = [] ∧ victims s x p = none then [x] else s.owners q
+
+/-- `x` is on `p` as a creditor. -/
+def onAccount (s : St R P) (x : R) (p : P) : Bool := match s.turn p with
+  | some g => decide (x ∈ g)
+  | none => false
+
+def signedBy (s : St R P) (signed : List R) (y : R) (p : P) : Prop := s.owners p ≠ [] ∧ (∀ o ∈ s.owners p, o ∈ signed) ∧ y ∉ s.owners p ∧ s.guest p = none ∧ s.turn p = none
+
+instance (s : St R P) (signed : List R) (y : R) (p : P) : Decidable (signedBy s signed y p) := by unfold signedBy; infer_instance
+
+def step (s : St R P) (e : Ev R P) : St R P where
+  common := s.common
+  owners := match e with
+    | .use x p => takes s x p
+    | .answer x g p => if (debtor s x g p).isSome then s.owners else takes s x p
+    | .leave x p => fun q => if q = p ∧ onAccount s x p = false ∧ s.guest p ≠ some x then (s.owners q).filter (fun o => o ≠ x) else s.owners q
+    | .admit _ signed y p => fun q => if q = p ∧ signedBy s signed y p then y :: s.owners q else s.owners q
+    | _ => s.owners
+  guest := match e with
+    | .lend x y p => fun q => if q = p ∧ s.owners p = [x] ∧ y ≠ x ∧ s.turn p = none ∧ s.guest p = none then some y else s.guest q
+    | .fetch x p => fun q => if q = p ∧ x ∈ s.owners p then none else s.guest q
+    | .leave x p => fun q => if q = p ∧ (s.guest p = some x ∨ s.owners p = [x]) then none else s.guest q
+    | _ => s.guest
+  turn := match e with
+    | .answer x g p => match debtor s x g p with
+      | some o => if s.due g o = 1 then fun q => if s.turn q = some g ∧ s.owners q = [o] then none else s.turn q
+        else fun q => if q = p then some g else s.turn q
+      | none => s.turn
+    | .leave x p => fun q => if q = p ∧ (onAccount s x p = true ∨ x ∈ s.owners p) then none else s.turn q
+    | _ => s.turn
+  due g x := s.due g x + adds s e g x - pays s e g x
+  leaves := match e with
+    | .allow x z b => fun a c => if a = x ∧ c = z then b else s.leaves a c
+    | _ => s.leaves
+  bad z := if z = e.doer then (wrongs s e).isSome else match e with
+    | .stop _ y _ => if z = y then false else s.bad z
+    | _ => s.bad z
+
+def start (common : P → Bool) : St R P := ⟨common, fun _ => [], fun _ => none, fun _ => none, fun _ _ => 0, fun _ _ => false, fun _ => false⟩
+
+def st (common : P → Bool) : List (Ev R P) → St R P
+  | [] => start common
+  | e :: h => step (st common h) e
+
+/-! ### Nothing old changes -/
+
+def old : AE.Union.Ev R P → Ev R P
+  | .use x p => .use x p
+  | .meantime x p ok => .meantime x p ok
+  | .answer x p => .answer x [x] p
+  | .leave x p => .leave x p
+  | .stop x y => .stop x y 0
+
+/-- The two states say the same. -/
+structure Same (u : AE.Union.St R P) (s : St R P) : Prop where
+  c : ∀ p, s.common p = false
+  o : ∀ p, s.owners p = (u.owner p).toList
+  g : ∀ p, s.guest p = none
+  t : ∀ p, s.turn p = (u.turn p).map fun z => [z]
+  d : ∀ v x, s.due [v] x = u.due v x
+  b : ∀ z, s.bad z = u.bad z
+
+omit [DecidableEq P] in
+theorem same_victim (u : AE.Union.St R P) (s : St R P) (k : Same u s) (x : R) (p : P) : victims s x p = (AE.Union.victim u x p).map fun z => [z] := by
+  unfold victims AE.Union.victim base
+  rw [k.c, k.t, k.o, k.g]
+  cases u.turn p <;> cases u.owner p <;> simp <;> split <;> simp_all [eq_comm] <;> split <;> rfl
+
+omit [DecidableEq P] in
+theorem same_debtor (u : AE.Union.St R P) (s : St R P) (k : Same u s) (x : R) (p : P) : debtor s x [x] p = AE.Union.debtor u x p := by
+  unfold debtor AE.Union.debtor
+  rw [k.o]
+  cases u.owner p with
+  | none => rfl
+  | some o =>
+    simp only [Option.toList, k.c, k.g, k.t, k.d]
+    cases u.turn p <;> simp
+
+omit [DecidableEq P] in
+theorem same_wrongs (u : AE.Union.St R P) (s : St R P) (k : Same u s) (e : AE.Union.Ev R P) : wrongs s (old e) = (AE.Union.wrongs u e).map fun z => [z] := by
+  cases e with
+  | use x p => exact same_victim u s k x p
+  | meantime x p ok => cases ok <;> simp [old, wrongs, AE.Union.wrongs, same_victim u s k]
+  | answer x p =>
+    simp only [old, wrongs, AE.Union.wrongs, same_debtor u s k, same_victim u s k]
+    split <;> rfl
+  | leave x p => rfl
+  | stop x y => simp only [old, wrongs, AE.Union.wrongs, k.b]; cases u.bad y <;> simp
+
+omit [DecidableEq P] in
+theorem same_account (u : AE.Union.St R P) (s : St R P) (k : Same u s) (x : R) (p : P) : onAccount s x p = decide (u.turn p = some x) := by
+  unfold onAccount
+  rw [k.t]
+  cases u.turn p <;> simp [eq_comm]
+
+omit [DecidableEq R] [DecidableEq P] in
+theorem one_iff (o : Option R) (v : R) : (o.map fun z => [z]) = some [v] ↔ o = some v := by cases o <;> simp
+
+omit [DecidableEq P] in
+theorem same_adds (u : AE.Union.St R P) (s : St R P) (k : Same u s) (e : AE.Union.Ev R P) (v x : R) : adds s (old e) [v] x = AE.Union.adds u e v x := by
+  have w := same_wrongs u s k e
+  cases e with
+  | stop y z =>
+    unfold adds
+    split <;> rfl
+  | _ => simp only [adds, w, one_iff, AE.Union.adds]; simp [old, size, Ev.doer, AE.Union.Ev.doer]; congr
+
+omit [DecidableEq P] in
+theorem same_pays (u : AE.Union.St R P) (s : St R P) (k : Same u s) (e : AE.Union.Ev R P) (v x : R) : pays s (old e) [v] x = AE.Union.pays u e v x := by
+  cases e with
+  | answer y p => simp only [old, pays, AE.Union.pays, same_debtor u s k]; simp
+  | _ => rfl
+
+theorem same_takes (u : AE.Union.St R P) (s : St R P) (k : Same u s) (x : R) (p q : P) : takes s x p q = (AE.Union.takes u x p q).toList := by
+  unfold takes AE.Union.takes
+  rw [same_victim u s k, k.c, k.o, k.o]
+  cases u.owner p <;> cases AE.Union.victim u x p <;> simp <;> split <;> simp_all
+
+theorem same_step (u : AE.Union.St R P) (s : St R P) (k : Same u s) (e : AE.Union.Ev R P) : Same (AE.Union.step u e) (step s (old e)) where
+  c := k.c
+  o := by
+    intro q
+    cases e with
+    | use x p => exact same_takes u s k x p q
+    | meantime x p ok => exact k.o q
+    | stop x y => exact k.o q
+    | answer x p =>
+      simp only [old, step, AE.Union.step, same_debtor u s k]
+      split
+      · exact k.o q
+      · exact same_takes u s k x p q
+    | leave x p =>
+      simp only [old, step, AE.Union.step, same_account u s k, k.g, k.o]
+      by_cases e : q = p
+      · subst e
+        cases u.owner q with
+        | none => simp
+        | some o => by_cases a : u.turn q = some x <;> by_cases b : o = x <;> simp [a, b]
+      · simp [e]
+  g := by
+    intro q
+    cases e <;> simp [old, step, k.g]
+  t := by
+    intro q
+    cases e with
+    | use x p => exact k.t q
+    | meantime x p ok => exact k.t q
+    | stop x y => exact k.t q
+    | answer x p =>
+      simp only [old, step, AE.Union.step, same_debtor u s k]
+      cases AE.Union.debtor u x p with
+      | none => exact k.t q
+      | some o =>
+        simp only [k.d]
+        split
+        · simp only [k.t, k.o]
+          cases u.turn q <;> cases u.owner q <;> simp
+          split <;> rfl
+        · change (if q = p then some [x] else s.turn q) = Option.map (fun z => [z]) (if q = p then some x else u.turn q)
+          split
+          · rfl
+          · exact k.t q
+    | leave x p =>
+      simp only [old, step, AE.Union.step, same_account u s k, k.o, k.t]
+      by_cases e : q = p
+      · subst e
+        cases u.owner q <;> by_cases a : u.turn q = some x <;> simp [a, eq_comm] <;> split <;> rfl
+      · simp [e]
+  d := by
+    intro v x
+    change s.due [v] x + adds s (old e) [v] x - pays s (old e) [v] x = _
+    rw [k.d, same_adds u s k, same_pays u s k]; rfl
+  b := by
+    intro z
+    have w := same_wrongs u s k e
+    cases e <;> simp [old, step, AE.Union.step, Ev.doer, AE.Union.Ev.doer, k.b] <;> simp only [old] at w <;> simp [w] <;> congr
+
+theorem same_all (h : List (AE.Union.Ev R P)) : Same (AE.Union.st h) (st (fun _ => false) (h.map old)) := by
+  induction h with
+  | nil => exact ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ => rfl, fun _ => rfl⟩
+  | cons e h ih => exact same_step _ _ ih e
+
+/-- **On the old events the verdicts are the old ones**, after every history. -/
+theorem old_verdicts (h : List (AE.Union.Ev R P)) (e : AE.Union.Ev R P) : wrongs (st (fun _ => false) (h.map old)) (old e) = (AE.Union.wrongs (AE.Union.st h) e).map fun z => [z] :=
+  same_wrongs _ _ (same_all h) e
+
+theorem old_books (h : List (AE.Union.Ev R P)) (v x : R) : (st (fun _ => false) (h.map old)).due [v] x = (AE.Union.st h).due v x := (same_all h).d v x
+
+/-! ### After every history -/
+
+theorem f_title_moves (s : St R P) (e : Ev R P) (q : P) (m : (step s e).owners q ≠ s.owners q) :
+    (∃ x, e = .leave x q) ∨ (∃ x signed y, e = .admit x signed y q ∧ signedBy s signed y q) ∨
+      (s.owners q = [] ∧ s.common q = false ∧ wrongs s e = none ∧ (step s e).owners q = [e.doer]) := by
+  have tk : ∀ x p, takes s x p q ≠ s.owners q → s.owners q = [] ∧ s.common q = false ∧ victims s x p = none ∧ takes s x p q = [x] := by
+    intro x p m
+    unfold takes at m ⊢
+    split at m
+    · next c => obtain ⟨rfl, a, b, d⟩ := c; simp [a, b, d]
+    · exact absurd rfl m
+  cases e with
+  | use x p => right; right; simpa [step, wrongs, Ev.doer] using tk x p m
+  | answer x g p =>
+    right; right
+    simp only [step] at m ⊢
+    split at m
+    · exact absurd rfl m
+    · next c => simpa [wrongs, Ev.doer, c] using tk x p m
+  | leave x p =>
+    left
+    simp only [step] at m
+    split at m
+    · next c => exact ⟨x, by rw [c.1]⟩
+    · exact absurd rfl m
+  | admit x signed y p =>
+    right; left
+    simp only [step] at m
+    split at m
+    · next c => obtain ⟨rfl, c⟩ := c; exact ⟨x, signed, y, rfl, c⟩
+    · exact absurd rfl m
+  | meantime _ _ _ => exact absurd rfl m
+  | lend _ _ _ => exact absurd rfl m
+  | fetch _ _ => exact absurd rfl m
+  | stop _ _ _ => exact absurd rfl m
+  | allow _ _ _ => exact absurd rfl m
+
+theorem common_stays (c : P → Bool) : ∀ h : List (Ev R P), (st c h).common = c
+  | [] => rfl
+  | _ :: h => common_stays c h
+
+/-- **Nobody ever owns a common place, and using it wrongs nobody.** -/
+theorem common_open (c : P → Bool) (p : P) (k : c p = true) (h : List (Ev R P)) : (st c h).owners p = [] ∧ ∀ x, wrongs (st c h) (.use x p) = none := by
+  have o : ∀ h : List (Ev R P), (st c h).owners p = [] := by
+    intro h
+    induction h with
+    | nil => rfl
+    | cons e h ih =>
+      by_cases m : (step (st c h) e).owners p = (st c h).owners p
+      · exact m.trans ih
+      · rcases f_title_moves _ e p m with ⟨x, rfl⟩ | ⟨x, l, y, _, s⟩ | ⟨_, n, _⟩
+        · simp only [st, step, ih]; split <;> rfl
+        · exact absurd ih s.1
+        · rw [common_stays, k] at n; cases n
+  exact ⟨o h, fun x => by simp [wrongs, victims, common_stays, k]⟩
+
+def wronged (c : P → Bool) (g : List R) (x : R) : List (Ev R P) → Nat
+  | [] => 0
+  | e :: h => wronged c g x h + adds (st c h) e g x
+
+def answered (c : P → Bool) (g : List R) (x : R) : List (Ev R P) → Nat
+  | [] => 0
+  | e :: h => answered c g x h + pays (st c h) e g x
+
+omit [DecidableEq P] in
+theorem f_pays_le (s : St R P) (e : Ev R P) (g : List R) (x : R) : pays s e g x ≤ s.due g x := by
+  unfold pays
+  cases e with
+  | answer y k p =>
+    simp only; split
+    · next c =>
+      obtain ⟨rfl, d⟩ := c
+      unfold debtor at d
+      split at d
+      · split at d
+        · next a => cases d; exact a.2.2.2.2.1
+        · cases d
+      · cases d
+    · exact Nat.zero_le _
+  | _ => exact Nat.zero_le _
+
+/-- **The books balance**, groups, agents and excess force included. -/
+theorem f_books (c : P → Bool) (g : List R) (x : R) : ∀ h : List (Ev R P), (st c h).due g x + answered c g x h = wronged c g x h := by
+  intro h
+  induction h with
+  | nil => rfl
+  | cons e h ih =>
+    have := f_pays_le (st c h) e g x
+    simp only [st, step, answered, wronged]
+    omega
+
+/-! ### Force -/
+
+theorem f_enforce (s : St R P) (e : Ev R P) (w : (wrongs s e).isSome = true) (z : R) : wrongs (step s e) (.stop z e.doer 0) = none := by
+  have b : (step s e).bad e.doer = true := by simp only [step, ite_true]; exact w
+  simp [wrongs, b]
+
+theorem f_right_safe (s : St R P) (e : Ev R P) (w : wrongs s e = none) (z : R) (over : Nat) : wrongs (step s e) (.stop z e.doer over) = some [e.doer] := by
+  have b : (step s e).bad e.doer = false := by simp only [step, ite_true, w]; rfl
+  simp [wrongs, b]
+
+/-- **Excess is a wrong to the one it hits, a wrongdoer or not, and owed for by its size**; what that one owes others stands. -/
+theorem f_excess (s : St R P) (z y : R) (over : Nat) (pos : 0 < over) :
+    wrongs s (.stop z y over) = some [y] ∧ (step s (.stop z y over)).due [y] z = s.due [y] z + over ∧ ∀ g, y ≠ z → (step s (.stop z y over)).due g y = s.due g y := by
+  have w : wrongs s (.stop z y over) = some [y] := by simp [wrongs, Nat.pos_iff_ne_zero.1 pos]
+  refine ⟨w, by simp [step, adds, pays, w, Ev.doer, size], fun g ne => ?_⟩
+  simp [step, adds, pays, Ev.doer, Ne.symm ne]
+
+/-! ### Acting for another, and lending -/
+
+omit [DecidableEq P] in
+/-- **Collecting for another without its leave is a wrong**, as any use of that place would be. -/
+theorem no_leave_wrong (s : St R P) (x v o : R) (p : P) (ne : v ≠ x) (n : s.leaves v x = false) (ow : s.owners p = [o]) (xo : x ≠ o) (c : s.common p = false) (g : s.guest p = none)
+    (t : s.turn p = none) : wrongs s (.answer x [v] p) = some [o] := by
+  have d : debtor s x [v] p = none := by simp [debtor, ow, ne, n]
+  simp [wrongs, d, victims, c, t, base, g, ow, xo]
+
+omit [DecidableEq P] in
+theorem f_no_debtor (s : St R P) (x : R) (g : List R) (p : P) (b : s.guest p ≠ none ∨ 1 < (s.owners p).length) : debtor s x g p = none := by
+  unfold debtor
+  split
+  · next o e =>
+    rcases b with b | b
+    · simp [b]
+    · rw [e] at b; exact absurd b (by simp)
+  · rfl
+
+/-- **A debtor can shut its creditor out by lending the place.** -/
+theorem lend_evades (s : St R P) (o y : R) (p : P) (ow : s.owners p = [o]) (ne : y ≠ o) (t : s.turn p = none) (g : s.guest p = none) (x : R) (k : List R) :
+    wrongs s (.lend o y p) = none ∧ debtor (step s (.lend o y p)) x k p = none :=
+  ⟨rfl, f_no_debtor _ x k p (Or.inl (by simp [step, ow, ne, t, g]))⟩
+
+/-- **Or by taking in a partner.** -/
+theorem admit_evades (s : St R P) (o y : R) (p : P) (ow : s.owners p = [o]) (ne : y ≠ o) (t : s.turn p = none) (g : s.guest p = none) (x : R) (k : List R) :
+    wrongs s (.admit o [o] y p) = none ∧ debtor (step s (.admit o [o] y p)) x k p = none := by
+  refine ⟨rfl, f_no_debtor _ x k p (Or.inr ?_)⟩
+  have b : signedBy s [o] y p := ⟨by simp [ow], by simp [ow], by simp [ow, ne], g, t⟩
+  simp [step, b, ow]
+
+/-- `1` takes place 10 and takes in `2`; `3` takes 20 and then uses 10; `1` collects with `2`'s leave in 20, then `3` has it back and lends it to `4`. Oldest first. -/
+def tale : List (Ev Nat Nat) := [.use 1 10, .admit 1 [1] 2 10, .use 3 20, .use 3 10, .answer 1 [2, 1] 20, .allow 2 1 true, .answer 1 [2, 1] 20, .use 3 20, .lend 3 4 20, .use 4 20, .use 3 20]
+
+def told (s : St Nat Nat) : List (Ev Nat Nat) → List (Option (List Nat))
+  | [] => []
+  | e :: l => wrongs s e :: told (step s e) l
+
+/-- The co-owners are wronged together; collecting before the other's leave is a wrong, after it not; the lender that uses the place without calling it back wrongs the borrower. -/
+theorem tale_told : told (start fun _ => false) tale = [none, none, none, some [2, 1], some [3], none, none, none, none, none, some [4]] := by decide
+
+end AE.Full

@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 904 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 929 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -96,6 +96,7 @@ result needs of it.
 | harm to a body isn't answered from the wrongdoer's body but in goods, by the cost of the cheapest remedy that gives back what can be; what nothing gives back has no certain price; permitted force owes nothing and known excess owes for the excess (#119) | `no_body_answer`, `owed_unique`, `owed_exists`, `worse_no_less`, `beyond_repair`, `nothing_helps`, `no_price`, `allowed_owes_nothing`, `doubt_owes_nothing`, `known_excess` | `ae justify wrongs` | none | R7″ (widened to bodies), R25, R28, R29, F1 |
 | a wrongdoer agrees to arbitration up to what closing the matter is worth to it, and the victim can count on being whole exactly where that covers the doubt; an agreed sum does so without a finding; insurers gain by sparing force known to be excessive, and in doubt only by a bargain with whoever bears the attacker's harm (#120) | `within_deposit`, `true_verdict`, `exact_iff_shown`, `never_cheaper`, `agrees_upto`, `whole_iff`, `agreed_sum`, `insurer_recovers`, `share_saving`, `doubt_no_reward`, `bargain_iff` | `ae justify wrongs` | none | R5, R7″, R25, R26, R29 |
 | removing a killer isn't permitted where something sure to stop it takes less, and nothing on its body is once the act is over; a killer that is held never wins in the engine (#121) | `more_excluded`, `last_resort`, `last_resort_doubt`, `over_nothing`, `removal_excluded` | `ae variation killers`, `tests/justice.rs` | none | R5, R25, R28, R29 |
+| co-owners, loans, agents, excess force and common places join the combined model without changing its verdicts on the old events; a debtor can shut a creditor out by lending or taking in a partner (#122) | `old_verdicts`, `old_books`, `common_open`, `f_title_moves`, `f_books`, `f_enforce`, `f_right_safe`, `f_excess`, `no_leave_wrong`, `lend_evades`, `admit_evades`, `tale_told` | none | none | R5, R6, R7, R7″, R18, R19, R21, R24, R25, R28, R29; that an unused good is open to all |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

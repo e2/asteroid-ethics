@@ -114,6 +114,7 @@ on its own line.
 | Harm to a body (#119) | R7″, R25, R28, R29, F1 |
 | Arbitration and insurance (#120) | R5, R7″, R25, R26, R29 |
 | What may be done to a killer (#121) | R5, R25, R28, R29 |
+| The combined model, extended (#122) | argumentative justification, universality, R5, R6, R7, R7″, R17, R18, R19, R21, open start, R23, R25, R28, R29, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -254,6 +255,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #119 | result | Harm to a body |
 | #120 | result | Arbitration and insurance |
 | #121 | result | What may be done to a killer |
+| #122 | result | The combined model, extended |
 
 ## The dependencies
 
@@ -349,6 +351,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #119 | used by | R7″ + R25 + R28 + R29 + F1 | `no_body_answer`, `owed_exists`, `beyond_repair`, `known_excess` |
 | #120 | used by | R5 + R7″ + R25 + R26 + R29 | `agrees_upto`, `whole_iff`, `exact_iff_shown`, `doubt_no_reward` |
 | #121 | used by | R5 + R25 + R28 + R29 | `more_excluded`, `last_resort`, `over_nothing`, `removal_excluded` |
+| #122 | used by | R5 + R6 + R7 + R7″ + R18 + R19 + R21 + R24 + R25 + R28 + R29 + open start | `old_verdicts`, `f_title_moves`, `f_books`, `f_excess`, `lend_evades` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
