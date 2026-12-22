@@ -16481,3 +16481,29 @@ theorem more_known {W : Type} (could later : W → Prop) (about : W → R → R 
     (h : May could about x y) : May later about x y := fun w l => h w (adds w l)
 
 end AE.Hurry
+
+/-! ## What leaving enough costs (#151)
+
+`n` units are free, `k` robots without one are in need of one, `w` robots are without one, in need or not. -/
+
+namespace AE.Later
+
+/-- **Need that comes later finds what is left**: after takings that each left enough, one robot more in need may find nothing. -/
+theorem later_short : ∃ (l : List Bool) (n k : Nat), AE.Enough.run l (n, k) = some (0, 0) ∧ 0 < n ∧ ¬ (0 + 1 ≤ 0) :=
+  ⟨[false], 1, 0, by simp [AE.Enough.run], by decide, by decide⟩
+
+/-- **To be safe against later need, a taking has to leave a unit for everyone without one**, in need or not. -/
+theorem all_without (may : Nat → Nat → Prop) (later : ∀ n w, may n w → w ≤ n - 1 ∧ 0 < n) (n w : Nat) (h : may n w) : w < n := by
+  have := later n w h; omega
+
+/-- **The same where need can't be told**: if anyone without a unit might be in need, leaving enough for certain is leaving one for each. -/
+theorem untold_need (n w : Nat) : (∀ k, k ≤ w → AE.Enough.enough n k) ↔ w < n :=
+  ⟨fun h => h w (Nat.le_refl w), fun h _ l => Nat.lt_of_le_of_lt l h⟩
+
+/-- **A second unit then waits on everyone's first**: with no more units than robots, nobody that has one may take another. -/
+theorem first_round (units robots holders : Nat) (few : units ≤ robots) : ¬ (robots - holders < units - holders) := by omega
+
+/-- **And a newcomer can close a thing that was open**, without having done anything. -/
+theorem newcomer_closes (n w : Nat) (last : n = w + 1) : w < n ∧ ¬ (w + 1 < n) := by omega
+
+end AE.Later

@@ -166,6 +166,7 @@ digraph premises {
   "#148" [fillcolor="#dddddd", color="#555555", label=<<b>#148</b><br/>Ending an agent>];
   "#149" [fillcolor="#dddddd", color="#555555", label=<<b>#149</b><br/>Mistakes, and two<br/>that kill each other>];
   "#150" [fillcolor="#dddddd", color="#555555", label=<<b>#150</b><br/>No time to ask>];
+  "#151" [fillcolor="#dddddd", color="#555555", label=<<b>#151</b><br/>What leaving<br/>enough costs>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -876,6 +877,12 @@ digraph premises {
   "R29" -> j116 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F1" -> j116 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j116 -> "#150" [color="#2b62b5", penwidth=1.3];
+  j117 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R18" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R30" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j117 -> "#151" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
