@@ -10,29 +10,22 @@ editing (literature.md), not checked results. Names in code type are Lean theore
 Hoppe's argumentation ethics holds that whoever argues presupposes self-ownership and the property of first
 users, so that a norm denying them is refuted by the act of proposing it. The debate has stalled on what
 such a "performative contradiction" is, which dialogues it binds, and whether it reaches beyond the body. We
-make the claim exact in a model of robots, their bodies and goods over discrete rounds, where a norm says
-after every history who may use each resource, and a norm is refuted if it forbids what a counted dialogue
-uses. A standard for which dialogues count must pass a self-application test: proposed in a dialogue, it
-must leave the proposer what proposing uses. Four results follow; each says how far it is proved. (1) Under
-answerability, where an earlier dialogue, actual or prevented by force, binds every later one, each body is
-its robot's and no rival verdict survives, and every rival standard fails the test (Lean, at every horizon
-and for any number of robots). (2) Among all standards, for any number of goods and even where one good's
-verdict depends on the others' histories, those that pass the test and start afresh once their dialogues
-lapse give first possession and nothing else (Lean, at every horizon); one room, and a reserve of what arguing uses up, are excepted, so that everyone has the means to argue. (3) The main normative premise, that a
-justified rule passes the test, follows from publicity, that a justified rule permits its own advocacy by
-everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form), and, for exclusive claims, from security, that no one may stop such a proposal;
-both stay normative premises. (4) Proportionate defence is the only reading
-of the aggressor's exemption that is consistent and enforceable while the aggressor acts, and the exemption itself,
-for force on a body, follows from the test given that force falls first on the act it stops; force on a body
-beyond the act's degree is refuted however long the exemption lasts; and force after the act (Kinsella's
-estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
-does not select (Lean for degrees of force at any scale and any number of robots; compensation and the goods
-cases checked exhaustively within stated bounds). The model also confirms, precisely, the objection that the
-argument covers only the goods arguing needs. Beyond them title rests on further named premises, and reaches as far as an owner's uses
-fill a thing, not to whatever it encloses or claims. The contradiction is between a rule and a dialogue it binds, which
-needn't be the speaker's, so this is an argument from answerability rather than Hoppe's speaker's contradiction
-made exact; and every result is conditional on the bridge from failing the test to being unjustified, which
-is a premise, not a theorem.
+make the claim exact in a model of robots, bodies and goods over discrete rounds, where a norm says after
+every history who may use each resource, and is refuted if it forbids what a counted dialogue uses. A
+standard for which dialogues count must pass a self-application test: proposed in a dialogue, it must leave
+the proposer what proposing uses. (1) Under answerability, where an earlier dialogue, actual or prevented by
+force, binds every later one, each body is its robot's, and every rival standard we name fails the test. (2)
+Among all standards, those that pass the test and start afresh once their dialogues lapse give first
+possession and nothing else, except for one room and a reserve kept open so that everyone can argue. (3)
+That a justified rule passes the test follows from publicity, that it permits its own advocacy by everyone it
+applies to, with two non-normative steps; exclusive claims also need security, that no one may stop such a
+proposal. (4) Proportionate defence is the only reading of an aggressor's exemption that is consistent and
+enforceable while it acts; force after the act and compensation each need a further, named reading, which the test
+doesn't select. The central results are proved in Lean for every length of history and any number of robots. The model
+also confirms an objection: the argument covers only the goods arguing needs, and beyond them title rests on
+further premises. The contradiction is between a rule and a dialogue it binds, which needn't be the speaker's, so this
+is an argument from answerability rather than Hoppe's own made exact; and every result is conditional on the
+step from failing the test to being unjustified, which is a premise, not a theorem.
 
 ## 1. The problem and the method
 
@@ -127,43 +120,24 @@ criticism until withdrawn, with letting go as the withdrawal: for any lapse rule
 and lapsed by letting go, openness and fresh start give first possession (`openness`, `r4_unique`).
 Without openness, possession as title meets every other condition (`openness_needed`).
 
-**Far goods.** For goods arguing doesn't need, the test doesn't force `reliance`, and possession follows
-only from a further premise, that one rule covers every good. This confirms, exactly, the objection that
-the argument reaches only the body and the room one stands on. A second route, through duress, applies to
-robots that hold every good for a principal: a threat to any of them decides their answer, and the test
-then forces possession of all of them. Dependence alone reaches exactly as far as need without
-substitutes: a chain of such needs from a dialogue's means is protected, and a good with substitutes, or
-beyond every chain, is not (`AE.Reach`). But need is a costly reading for the critic. If a dialogue presupposes
-only that something that would serve is left, a robot may be evicted from the room it argues in wherever another is
-free (`need_protects_iff`). If it presupposes the means it uses, every held good that can serve in arguing is
-protected, needed or not (`argued_from`). Publicity (section 5) asks for the second: it permits every proposal of a
-justified rule, not some (`publicity_by_use`). That counts proposals as acts, not by what they say, which is a premise (R17). Its
-case is that a performative contradiction is with the act: where each act uses something of its own, under any coarser count some rule passes that an act of proposing it
-breaks (`coarse_self_violation`). Bodies don't depend on it (`common_protected`).
+**Far goods.** For goods arguing doesn't need, possession follows only from a further premise, that one rule
+covers every good. This confirms the objection that the argument reaches only the body and the room one
+stands on. What it reaches depends on what a dialogue is said to presuppose. If only that something that would serve is
+left, a robot may be evicted from the room it argues in wherever another is free (`need_protects_iff`). If the means it
+uses, every held good that can serve in arguing is protected, needed or not (`argued_from`). Publicity (section 5) asks for the
+second, if proposals are counted as acts and not by what they say (`publicity_by_use`), which is a premise (R17).
 
-**Rival first allocations.** The second route (section 9) takes as given that what nobody has used is open to all. Run
-against its conditions, a lottery before anyone uses the thing fails only that, and isn't impartial (`lottery_meets`,
-`lottery_partial`); greatest productive use fails security (`productive_insecure`); equal shares of what nobody has
-used can't be finished with pauses (`equal_shares_cut`). An impartial rule admits all or none to a thing nobody has used
-(`all_or_none`), so impartiality excludes every lottery but not "nobody may take it up", which meets every other condition
-(`none_rival`). What excludes that is a presumption of liberty, that an act which takes nothing a justified rule protects
-is permitted (R26); with impartiality it gives the open start (`open_start_derived`). R26 in turn is publicity read as
-yielding only to security (R27), for every good a robot could argue from (`liberty_of_public`); where nobody could argue
-from a thing, it gives nothing (`none_public`). The open start has a second ground, which names neither liberty nor security: a justified rule has no
-idle prohibition, one whose lifting would leave its other conditions met (R30). With impartiality that makes title the only rule (`tight_unique`), though
-only relative to those conditions: whoever holds the world to be owned in common adds one.
+**Rival first allocations.** The second route to title (section 9) assumes that what nobody has used is open to all. Impartiality
+excludes a lottery nobody agreed to, but not "nobody may take it up" (`all_or_none`, `none_rival`). Either of two
+premises excludes that: an act that takes nothing a justified rule protects is permitted (R26, `open_start_derived`), or a justified rule has no idle
+prohibition, one whose lifting would leave its other conditions met (R30, `tight_unique`). "The needy first" is excluded, where need is plain to all,
+only by a premise that a rule look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, for
+the first taking of an unused thing.
 
-Two more rivals give way or turn out to be none. A lottery all have agreed to binds its signers only (`agreed_outsider`). "The needy first" breaks R25 where need
-can't be told (`need_unseen`) and is title once everyone declares need (`declare_all`). Where need is plain to all, only one more premise excludes it, that a rule
-look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, for the first taking of an unused thing.
-
-**How much one use takes.** The core's goods have one user at a time. Many things hold several: many may walk a path at once. Security (R19) refuses whatever would stop a standing use, and
-R27 refuses nothing else, so a use bars exactly what would stop it (`bars_fixed`), and the wish that others stay out bars nothing. Title is then to uses. A robot alone in a thing owns the whole exactly when
-every use by another would stop one of its own (`whole_iff`). Whoever has worked every place of it, one after another, and let none go, meets that (`work_fills`); whoever uses a corner owns the corner, and another may take
-the rest (`corner`). A ring round unused land keeps out those who must cross it, and gives no title to what is inside (`ring_shuts`, `inside_open`). Earlier users keep their use, so a path walked before the land was
-taken stays open to those who walked it (`never_closed`). Between an owner's acts others may use the thing exactly when no situation they can't rule out would then stop the owner (`gap_fixed`). If the owner may
-come back at any moment, that means spoiling nothing and giving way at once (`any_time`). A use that gives way makes no claim, so it never grows into a right of way (`yield_no_claim`). Doubt counts for the owner: what might spoil its use is refused (`doubt_refuses`). This is less
-than ownership of land is often taken to mean. What spoils a given use is a fact the model takes as given, and disputes over boundaries will turn on it.
+**How much one use takes.** Many things hold several users. If a rule refuses what would stop a standing use, and nothing
+else, a use bars exactly what would stop it (`bars_fixed`), and the wish that others stay out bars nothing. Title is
+then to uses: a robot owns the whole of a thing exactly when any use by another would stop one of its own (`whole_iff`). Whoever has worked all of it
+meets that (`work_fills`); whoever uses a corner owns the corner (`corner`). This is less than ownership of land is often taken to mean.
 
 ## 5. The normative step
 
@@ -188,35 +162,20 @@ metaethical critic may reject (`publicity_needed`), but it mentions no body, goo
 project's proposed premise: it is akin to the universalization principle of discourse ethics (literature.md,
 Habermas), but no source cited here is shown to accept it at this exact strength.
 
-Publicity gives permissions, and a permission forbids no one anything (`liberty_without_claim`). That the proposer has its means *alone* needs
-a second normative premise, security: what a justified rule permits a proposal to use, it permits no one to stop (R19). Where one use stops
-another, that is exactly exclusive permission (`secure_iff_exclusive`). It protects a use while it lasts. Title after a taking rests on
-answerability instead (`security_not_title`).
+A permission forbids no one anything (`liberty_without_claim`). That the proposer has its means *alone* needs a second
+normative premise, security: what a justified rule permits a proposal to use, it permits no one to stop (R19, `secure_iff_exclusive`).
 
-Publicity splits further into two readings of "justified" (`publicity_iff`): **argumentative
-justification**, some proposal of a justified rule is permitted (Stayton's P1, "whatever can be justified
-can be argumentatively justified"), and **universality**, a justified rule that permits one proposal of
-itself permits every one. Neither suffices alone, and the witnesses are two of the rivals: a rule only a
-privileged robot may argue for is argumentative and fails the test (`argumentative_not_enough`), and a rule
-no one may argue for is universal and fails it (`universal_not_enough`).
+Which proposals does this cover? If only those robots can make from what they hold, a robot that comes when every room is taken makes none, and lasting
+title in every room bars it from arguing anywhere (`tenure_bars`). We read it as covering everyone bound (R18). Then some
+room must stay open to all, and one is enough: used by turns, it gives every robot a secure chance to argue, and first
+possession holds in all the others (`forum_secure`, `forum_elsewhere`). Where every room is taken already, it is the one taken last, since only that taking shut anybody out (`last_shuts`). What arguing uses up needs a reserve, one unit fewer than there are robots; if nobody's title
+is to shrink by another's act, whoever makes a newcomer adds the unit it needs (`maker_supplies`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
+One known never to argue isn't, and that verdict, which many will reject, comes from R30 (`never_unprotected`).
 
-Formally, universality covers the proposals that robots can make from what they hold. A robot that comes when every room is taken
-makes none, and lasting title in every room then bars it from arguing anywhere (`tenure_bars`). So we read universality as covering everyone
-bound (R18), and some room must stay open to all, outside the test. One is enough: used by turns, it gives every robot, later arrivals included, a secure chance
-to argue, and first possession holds in all the others (`forum_secure`, `forum_elsewhere`). The order of turns comes from outside, by lottery
-or arrival, since a rule that treats robots alike can't choose (`impartial_bars`). With too little for all, as with fuel, no rule can be
-faulted for leaving someone out (`scarce_unfaulted`).
-
-"Publicity" also names weaker premises, and the refutations need only the weakest: that a justified rule
-permits each proposer's means, which is the bridge itself (`means_refutes`). Permitting every proposal gives
-it, given use, and is not given back by it (`means_not_advocacy`). A critic who asks "why argue?" demands a
-justification, and on the premise that a challenge accepts argumentative justification for what it
-challenges, the bridge holds on every challenged rule (`bridge_on_challenged`). The sceptic's "why argue at
-all?" challenges every rule (`global_challenge_iff`). That premise is not derived (`challenge_premise_needed`).
-Rival accounts of a performative contradiction differ in whose means a proposal must leave permitted: the
-speakers arguing, the speaker and its challenger, or everyone who could argue. Refutations under a smaller
-set hold under every larger one, and the model's uniqueness results belong to the largest
-(`refutation_monotone`, `smaller_passes_more`).
+The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
+bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts
+argumentative justification for what it challenges; then the bridge holds of every challenged rule (`bridge_on_challenged`). That premise isn't
+derived either (`challenge_premise_needed`).
 
 ## 6. Force, and how long an aggressor's exemption lasts
 
@@ -240,44 +199,29 @@ any later time). The readings nest, R7 within R7‴ within R7′. The results di
 | restraint until the aggressor settles | refuted | — | consistent | consistent |
 
 ("—": not stated by the results.) So Rothbard's "two teeth for a tooth" is refuted under every reading
-(`excess_fails_lasting`, `excess_fails_settled`). Kinsella's estoppel (1996b, 1997) is consistent only
-under the lasting exemption, and the test alone doesn't select that reading (`estoppel_fails_now`, `lasting_not_unique`).
-Kinsella's own arguments for it (a change of mind, the purpose of sanctions, the irrelevance of time) each
-rest on a step the model reads differently; the premise that would select it, that an act states its
-author's view and binds it later, decides nothing alone, since an act's claim that lapses as a dialogue does
-gives exactly R7. Compensation for a destroyed good doesn't need the lasting exemption: liability permits
-it and still refutes a surcharge. The damage is what the victim lost however things would have gone: the thing with its growth and the use withheld, and not a gain that hung on another's choice
-(`certain`, `hoped_sale`); a victim that would in fact have done better is left short, unless both have put the disputed part in an arbiter's hands, or it was insured. A wrongdoer has a reason to agree only as far as closing the matter is worth something to it (`agrees_upto`). And whose force an aggressor can't object to is settled while it acts:
-anyone's, since otherwise an aggression on a robot that can't answer can't be stopped.
+(`excess_fails_lasting`, `excess_fails_settled`), and Kinsella's estoppel (1996b, 1997) is consistent only
+under the lasting exemption, which the test alone doesn't select (`estoppel_fails_now`, `lasting_not_unique`).
 
-**A ground for the exemption.** R7 follows from the test given one claim about action. Suppose force against an act falls first on the act, and only what
-goes beyond it falls on the rest of the actor's body (F10). The act uses the victim's means, so no dialogue of the
-aggressor's presupposes it, and force that takes only the act takes nothing the test protects. A reading of defence then
-passes exactly when it spills nothing beyond the act (`clean_iff`); the exemption is the act's degree while it acts
-(`exemption_derived`); and the lasting and settlement readings fail, since after the act all their force falls on a body
-doing nothing wrong (`lasting_spills`, `restraint_spills`). So F10 rules out late force and late restraint on a body; compensation in goods, R7 or R7″, it leaves open. Enforceability follows
-too: R26 permits force that takes nothing protected, to anyone, and with the test that is proportionate defence alone
-(`liberty_defence`). Proportion has moved from a normative reading into a claim about what force does, not been derived from arguing. Where the act shares
-means with the aggressor's own dialogue, as it must if the whole body argues, a reading is still needed: what an aggression engages isn't
-protected while it engages it (`whole_body`, `except_exact`). A narrower reading passes as well, necessity: only the least of that which stops the act (`need_stops`, `wide_spare`).
-We adopt the narrower (R29), so the act's degree is a ceiling; in doubt a defender may take up to the least known to be enough, or else the least that might be (`doubt_widens`). And the claim about force
-strains. Where force comes in steps, or a shove moves the whole body, nothing both stops the act and spills nothing
-(`lumpy_conflict`, `shove_conflict`); through an innocent shield no defence passes (`shield_bars`); and F7's line, that
-restraint only delays a dialogue, would pass any restraint while the act lasts (`restraint_any_degree`). For these cases
-we adopt a reading, least sufficient force (R28): beyond the act, only what nothing finer would do, and only while it lasts.
-With fine force it is proportionate defence (`least_exact`), and wherever anything stops the act it permits something
-(`least_enforces`). A defender in doubt may use the least it knows to suffice, or, where it knows of nothing that does, the least that might
-(`mixed_sure`, `mixed_enforces`); no choice made from what can be told is never too much and never too little (`no_observer_rule`).
+**A ground for the exemption.** Suppose force against an act falls first on the act, and only what goes beyond it on the rest of the
+actor's body (F10). No dialogue of the aggressor's presupposes its act, so a reading of defence passes exactly when it spills nothing
+beyond it (`clean_iff`). That gives R7 (`exemption_derived`) and excludes late force and late restraint on a body
+(`lasting_spills`, `restraint_spills`). Proportion has then moved from a normative reading into a claim about what force does. Where the act and the
+aggressor's own dialogue share means, as they must if the whole body argues, a premise is still needed: what must be taken to stop an act isn't
+protected while it goes on (R29). We read it narrowly, as necessity, so the act's degree is a ceiling. Where nothing both stops the act and spills nothing, as when a
+shove moves the whole body, we adopt least sufficient force (R28, `least_enforces`), judged by what the defender could tell (`doubt_widens`).
 
-Taking in answer to a wrong needs an earlier wrong by its target, and answers never come to more than the wrong, whoever gives them (`right_iff`, `never_over`). So where each side claims
-only to answer the act before, the verdicts alternate, and a feud has a first wrongdoer (`feud`). Title, claims, answers and force hold together in one model, provided a debtor gives way while its creditor uses what it owes (`debtor_waits`, `title_moves`, `right_safe`).
+**What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on
+someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the thing. Owed is what the victim lost however things would have gone, not a gain that hung on
+another's choice (`certain`, `hoped_sale`), and no more than averting the loss would have cost it (`cap_least`). Harm to a body is answered in goods, by the cost
+of what gives back or stands in for what was lost; a life has no price others can be sure of (`no_price`), a hard consequence. A debtor can't put its goods out of reach by passing them on
+(`never_lost`), and claims on too few goods are met in the order they arose, the only full division in which a later claim takes nothing from an earlier (`turn_unique`).
 
-Harm to a body is answered in goods, if liability is read to cover it: by the cost of the cheapest remedy that gives back or stands in for what was lost, not in kind (`no_body_answer`, `owed_exists`). What nothing gives
-back, a life above all, has no price others can be sure of (`beyond_repair`, `no_price`), a hard consequence of owing only what is certain.
+**An attack on a life.** Whether such an attack is over or only paused can't be told. We adopt R7‴ for this case alone: whoever attacked a life may be held, until its victim or heir agrees to let it go and nobody else
+is put at risk unwarned (`release_fixed`). This is restraint after the act, against F10's verdict, and rests on a premise adopted for what is at stake; the doubt by itself
+would hold every aggressor or none (`all_or_none`, in `AE.Limit`).
 
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
-the refutation of excess force hold under every reading. The repository lists every result's verdict under
-each reading, and a test keeps that list complete.
+the refutation of excess force hold under every reading, and the repository lists every result's verdict under each.
 
 ## 7. Where objections land, and what defenders add
 
@@ -315,48 +259,32 @@ Defenders' accounts, and neighbouring theories, fit the same map.
 
 ## 8. What is not shown
 
-Whether dialogues as modelled are argumentation is a matter of fit, which the model can't prove; it can
-show only that results don't depend on the details a critic targets. The readings it uses (openness, fresh start, publicity's
-yielding only to security, no idle prohibition, a rule's looking at acts and not at needs, necessity, least sufficient force) are premises, and enforceability and the exemption are derived only
-where force can be measured to the act (F10); and the model shows what follows from each, not which
-is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
-use can't be stated in the core; a richer layer states it, and directed duties, refuted only where
-performing them crowds out arguing. The model's refutation is a logical inconsistency with publicity
-(`some_iff_logical`); read as the actual speaker's only, it keeps slavery for all refuted and loses the
-results against privilege when only the privileged speak (`privileged_split`). The core assumes one holder at
-a time; a good two robots hold at once passes only as joint use (#59), and for a body part two arguers
-share the criterion that decides copies picks the use reading, under which stopping it is refuted (#60).
-Possession is fixed by three principles of control (`title_unique`). The first, that title to an
-unclaimed good begins with control (homesteading), is no premise beside the test, but it rests on one for
-goods arguing doesn't need: that a dialogue stands on any good its robot holds (R11, or R10's duress, or R16: that it
-presupposes the means it uses, with the fact that any good can serve in arguing).
-Extensions beyond the core (contracts, institutions, three parties) are checked exhaustively within stated
-bounds rather than proved at every length. Why anyone should argue at all is outside the model.
+Whether dialogues as modelled are argumentation is a matter of fit, which the model can't prove; it can show only that results
+don't depend on the details a critic targets. Its readings (openness, fresh start, security, no idle prohibition, acts and not
+needs, necessity, least sufficient force, liability) are premises, and the model shows what follows from each, not which is the concept of
+arguing. The refutation is a logical inconsistency with publicity (`some_iff_logical`); read as the actual
+speaker's only, it keeps slavery for all refuted and loses the results against privilege when only the privileged speak
+(`privileged_split`). For goods arguing doesn't need, that title begins with control rests on the premise that a dialogue
+stands on any good its robot holds, or on the second route below. Extensions beyond the core (contracts,
+institutions, three parties) are checked exhaustively within stated bounds rather than proved at every length. The definitions, the premises and the rivals
+are one author's choice. Why anyone should argue at all is outside the model.
 
 ## 9. Conclusion
 
-Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-ownership and first
-possession of what arguing uses follow from the self-application test and fresh start, among all standards
-and for any number of goods, except for one room and a reserve of what arguing uses up, so that everyone, holder or not, has the means to argue. The test's wording gives the first holder tenure. A second
-route doesn't: open access to what nobody has used, security of permitted use, that such a use may go on (R24), and the rule that a forbidden act changes nothing (R21) give
-first possession too (`settled_unique`). R24 rests on how acts are counted. Each act of arguing must be finished unbroken (R17), which excludes a time limit (`term_cuts`).
-A thing may still be its user's only until an act is over; that fails where others can't tell when that is, if permissions turn only on what they can tell (R25,
-`unseen_title`), and where the end is plain it fails only if answering a criticism is part of the act of claiming (R13(b), `answers_belong`). So the microphone objection,
-that a claim can stay open while its microphone passes on, is a different way of counting acts, and that is where the dispute over lasting title lies, unless others can't tell a use's end from a pause (F11): then title lasts without that premise, for as long as the user could come back (`able_iff`). Where the
-defence of a claim needs the thing itself, as evidence does, tenure by the act can lose it (`evidence_lost`), but what that calls for is access, and that the thing not be altered while the
-claim is open (`access_keeps`), and a true copy would do as well (`secure_iff`): it is no ground for title. A loan
-doesn't move title (`own_stays`), and co-owners hold a thing together against the world (`stranger_barred`), admitting a partner only when each has agreed (`admitted_by_all`). One rule
-handles title, gifts, loans and any number of co-owners, and is title where only use and giving up happen (`c_plain`);
-bodies, force and the open room keep their conditions whatever the rule for rooms, and both this rule and title to uses
-fit that frame (`f_chance`, `merged_frame`, `uses_fixed`). The open start this route assumes comes from R26, or from R30, with impartiality, and title reaches as far as an owner's uses fill a thing
-(section 4). A silent robot's body is secure because seizing it stops its objection (`silent_body_protected`); for its goods, and for a
-sleeper, the premise needed is that arguing finds out what is permitted and doesn't change it, or only that a permission to take a thing holds up when its user contests it (R23, `blind_secures`, `withstands_secures`). The conditions of this route are consistent in one model,
-where none follows from the others (`independent`). Persistence follows from openness. Possession of the goods arguing doesn't
-need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
-after a wrong, the model takes sides, with witnesses, under each reading of how long an aggressor's
-exemption lasts, and names that reading as the one choice the test leaves. The step from all of this to
-what is justified is one premise, publicity, in its weakest form: a justified rule permits each
-proposer's means. Exclusive claims need a second, security: no one may stop a proposal the rule permits.
+Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-ownership and first possession of what
+arguing uses follow from the self-application test and fresh start, among all standards and for any number of goods,
+except for one room and a reserve that keep the means to argue open to everyone.
+
+The test's wording gives the first holder tenure. A second route doesn't: open access to what nobody has used, security of
+permitted use, that such a use may go on (R24), and that a forbidden act changes nothing (R21) give first possession too
+(`settled_unique`). The dispute that is left is why title outlasts the act. A thing might be its user's only until the act is over. That fails where others can't
+tell when it is, if permissions turn only on what they can tell (R25, `unseen_title`). Where the end is plain, it fails if answering a criticism is part of the act of claiming
+(`answers_belong`), or as long as the user could, for all others can tell, be only pausing (F11, `able_iff`). On that last ground title ends with an owner that is gone for good, and
+what it left without a will is open to all (`no_will_open`). The conditions of this route are consistent in one model, where none follows from the others (`independent`).
+
+Where libertarians disagree about force after a wrong, the model says which reading each side needs. The step from all of this to what is justified is one
+premise, publicity, in its weakest form: a justified rule permits each proposer's means. Exclusive claims need a second, security: no one may stop a proposal
+the rule permits.
 
 ## References
 

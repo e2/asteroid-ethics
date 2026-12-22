@@ -82,79 +82,13 @@ Relative to a formal model, every objection falls into one of five kinds:
 
 ## 5. Next steps
 
-Done:
-- the Lean statement holds for any number of robots and goods; answerability passes the self-application
-  test and every rival fails it, in Lean (justification.md §4–§5);
-- every rival standard fails at every length, and the force window holds for any number of robots, in Lean;
-- the executable model is proved equal to the closed form at every length; that Rust computes the same is
-  checked, since a proof would need a verified Rust;
-- copying refutes IP; delivery passes title; voluntary slavery and title without delivery are refuted
-  (justification.md §3);
-- abundance, remote bodies and three robots change nothing (justification.md §2, §4);
-- `reliance` is forced for room and sustenance (justification.md §4);
-- property persists through resets; credit terms are a convention (justification.md §3);
-- enforceability selects proportionate defence; possibility and prevention select custody of drones:
-  survival is not a premise (justification.md §4); the engine with a drone corroborates custody
-  (kernel.md §9.10);
-- under risk, custody permits exactly the risk operation needs (justification.md §4);
-- drones commissioned in play keep the order (kernel.md §9.10); fiduciary robots keep their autonomy, and
-  their owners' link is weak (justification.md §4, kernel.md §9.11);
-- duress forces reliance for far goods held in trust; an owner's instructions are proposals, and robots
-  that evaluate nothing fail (justification.md §4, kernel.md §9.2);
-- a ransom passes nothing: a restrained robot doesn't argue, so it can't consent; delivering drones
-  between owners helps custody (justification.md §4, kernel.md §9.11);
-- only custody of a drone can be sold, never the drone (Lean: `exchange`); duress needs no rule of its
-  own in the engine (kernel.md §9.11.4);
-- a threat may be met with a threat, never a pre-emptive strike (Lean: `threat_answer`); prices for
-  drones stay collectable through estates (justification.md §4, kernel.md §9.11.3);
-- extortion passes nothing to a fiduciary's extorter: it may release only with its owner's authority
-  (justification.md §4); a seller's claim outlives its robots, but lapses with no heir (kernel.md §9.11.3);
-- with owners in the model, a fiduciary's gift passes only with its owner's authority (nemo dat), and
-  extortion is a case of it, not a separate duress principle (justification.md §4);
-- without an arbiter the possessor keeps a contested good, and abandonment on conflict, a registry as
-  source of title, and registration as homesteading are refuted (justification.md §4);
-- the engine is judged by justice properties at every step (force only on proof, proportionate force,
-  claims with holders), checked by unit tests; survival is corroboration (kernel.md §8.1);
-- firms: limited liability is a credit term, consistent toward creditors; toward victims it would make
-  taking pass title, and is refuted; a firm outlives its officers (justification.md §4);
-- E1–E3 hold at every length for an abstract step, in Lean (`AE.Justice`: `e1`, `e2`, `e2_window`, `e3`);
-  that the engine's steps are such steps is checked within three rounds (kernel.md §8.1).
-
-- restitution across two goods: in kind is required; substitute restitution (the engine's seizure) is
-  consistent exactly when an aggressor's exemption covers its goods; a surcharge in goods is refuted
-  under R7 and R7″ (justification.md §4).
-
-- promises: a binding promise is refuted under both readings; read as letting go it abandons the good;
-  contracts bind through what was delivered and retained (justification.md §3).
-
-- fraud: whether a gift obtained by a false statement lets go is a convention, both readings pass; under
-  informed consent the giver may take its good back, nothing more (justification.md §3). Among robots the
-  fraud that matters is a disguised proposal: the kernel's record needs transparency (kernel.md §9.12).
-  Holding the deceiver to account plus staged adoption (one unit adopts a new item per round) brings
-  failures to 3.14% at h=3; staging alone, with the disguise read as speech, leaves 59.77%.
-- imposed gifts: whether a gift needs its receiver's acceptance is a convention, both readings pass.
-  Acceptance protects the giver, which may recall the good; a receiver's consent would matter only for a
-  good that costs its holder, which waits on harm through consequences.
-
-- capability: whether consent can give away the means to argue (sustenance) is a reading, both pass the
-  test; the body never; need gives no title against a holder (justification.md §3).
-
-- far goods for fiduciary robots: given F8 with R10, duress forces reliance at every length (`duress_forces_reliance`), so where
-  every robot holds its goods for a principal, possession of far goods needs no uniformity (justification.md §4);
-- three parties: good-faith purchase, an arbiter's ruling and a majority's vote as sources of title are refuted;
-  arbitration binds by escrow and delivery; an owner never answers for its robot's unordered act, the author of
-  an order answers under a reading (justification.md §4).
-
-- a premise ledger (premises.md) maps every result to its premises, evidence and the criticisms it answers;
-  a paper draft (paper.md) presents them.
-
-- universalisability follows (`impartial`); estoppel needs a lasting exemption; the threatened hand answers
-  unless duress holds; necessity, last unit and surplus, gives no claim and its omission reading fails the
-  test; body parts are protected while in the body; the literature catalogued claim by claim, with page
-  numbers (literature.md).
+What has been done is in the ledger (premises.md), result by result, and isn't repeated here. In short: the core (bodies, first
+possession, the failure of every rival standard) is proved at every length; property in goods has a second route that doesn't rest on the
+test's wording; force, liability, creditors, estates and the holding of those who attack a life each rest on named premises; and the
+hardest criticisms, with what remains of each, are in criticisms.md. What is left:
 
 1. **Outside review:** circulate the repository; encode each objection received as a rule or a reading
-   (literature.md, "Adding a source"); read the sources in its queue.
+   (literature.md, "Adding a source"); read the sources in its queue. No proof can replace this step: it alone meets the criticism that one author chose the premises (criticisms.md 11).
 2. **The exemption's duration:** compensation for a destroyed good separates R7 from liability (R7″) and
    the lasting exemption (R7′) (#35); on a body the duration follows only given F10 (#94); in goods F10 is silent, and what is left is a consideration that selects between R7, R7″ and R7′,
    which is the dispute between restitution and retribution (it decides estoppel).

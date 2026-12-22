@@ -43,6 +43,14 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   above; R6, R7 and R26 following from others within limits, #94, #97, #100). Where both readings pass the test, it is a **convention** the parties choose (C1–C14).
 - **Answer** (#114): an act that takes from a wrongdoer on account of an earlier wrong. Which wrong it answers may have to be named.
 - **Fill** (#112): a robot's uses fill a thing when any use by another would stop one of them; then it owns the whole.
+- **Attack on a life** (#131): a strike at a unit, or a refusal to stand down with one, whether or not anybody died. It is the line at which the kernel holds an attacker.
+- **Hold** (#128): restrain an attacker after its act, until its victim, or the victim's heir, agrees to let it go and nobody else is put at risk without warning (#135).
+- **Loss, certain** (#115): what a victim would have had if the wrong were left out of the record, whatever anyone then chose. Only that is owed without consent, and no more than averting it would have cost (#133).
+- **Follow** (#129): a claim follows a debtor's goods when whoever gets them answers for the part the debtor can no longer cover.
+- **In turn** (#136): claims on too few goods are met in the order they arose.
+- **Gone for good** (#134): of an owner that could, for all others can tell, never come back. Until then its use may be only paused, and title lasts (F11).
+- **Idle prohibition** (R30, #109): one whose lifting would leave a rule's other conditions met.
+- **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue.
 - **Necessity** (R29, #118): of what an act engages, only the least that stops it may be taken; in doubt, up to the least known to be enough, or else the least that might be.
 - **Spill** (F10, #94): what a force against an act takes beyond the act.
 - **Dialectically necessary** (Gewirth; Beyleveld 1991, pp. 15–16): what an agent must accept from within its own standpoint,
