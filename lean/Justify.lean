@@ -12538,3 +12538,100 @@ theorem blind_impartial (F : (R → Prop) → Law R) (b : Blind F)
   exact i _ σ inj (fun _ => Iff.rfl) y
 
 end AE.Need
+
+/-! ## What evidence needs: access, not title (#111)
+
+#90 found one ground for lasting title that doesn't assume it: where a claim's defence needs the thing itself, others' use after the act may lose it. Is title what that calls for?
+* What the claimant needs is to be able to look, and that the thing not be altered while its claim is open. A rule that forbids altering and nothing else keeps the thing as it was
+  (`access_keeps`), lets anyone else look or use it without altering it (`access_shares`), and ends with the claim (`access_ends`). Tenure by the act doesn't: another may lawfully alter the
+  thing (`tenure_spoils`).
+* Only where every use alters the thing, as with a crop or a fuel, does the rule shut everyone else out, and then only while the claim is open (`all_alter`).
+* *Substitutes.* A defence is secure if it can be given whatever anyone else chooses. A copy the claimant has, if others can tell it is a true one, is as good as the thing; a witness never
+  is, since it may keep silent (`secure_iff`). So with a copy tenure loses nothing (`copy_enough`).
+So #90 supports a right of access and preservation, while a claim is open and nothing else would do, and not title. -/
+
+namespace AE.Evidence
+
+variable {R : Type}
+
+inductive Ev (R : Type) where
+  | look (x : R)
+  | alter (x : R)
+  /-- the claim is answered or withdrawn -/
+  | close
+
+inductive Act where
+  | look
+  | alter
+
+abbrev Rule (R : Type) := List (Ev R) → R → Act → Prop
+
+/-- Everyone may look; while `c`'s claim is open only `c` may alter. -/
+def access (c : R) : Rule R := fun h y a => match a with
+  | .look => True
+  | .alter => y = c ∨ Ev.close ∈ h
+
+/-- Tenure by the act: `c`'s act over, the next user may do as it likes. -/
+def tenure : Rule R := fun _ _ _ => True
+
+/-- Each act was permitted when done. -/
+def Lawful (L : Rule R) : List (Ev R) → Prop
+  | [] => True
+  | .look x :: h => L h x .look ∧ Lawful L h
+  | .alter x :: h => L h x .alter ∧ Lawful L h
+  | .close :: h => Lawful L h
+
+/-- No one but the claimant has altered the thing. -/
+def Intact (c : R) (h : List (Ev R)) : Prop := ∀ x, Ev.alter x ∈ h → x = c
+
+/-- **While the claim is open the thing stays as it was.** -/
+theorem access_keeps (c : R) : ∀ h, Lawful (access c) h → Ev.close ∉ h → Intact c h := by
+  intro h
+  induction h with
+  | nil => intro _ _ x m; cases m
+  | cons e h ih =>
+    intro l o x m
+    have o' : Ev.close ∉ h := fun q => o (List.mem_cons_of_mem _ q)
+    cases e with
+    | look z =>
+      rcases List.mem_cons.1 m with q | q
+      · cases q
+      · exact ih l.2 o' x q
+    | alter z =>
+      rcases List.mem_cons.1 m with q | q
+      · cases q; exact l.1.resolve_right o'
+      · exact ih l.2 o' x q
+    | close => exact absurd (List.mem_cons_self ..) o
+
+/-- **It shuts no one out of a use that doesn't alter the thing**, the claimant included. -/
+theorem access_shares (c : R) (h : List (Ev R)) (y : R) : access c h y .look := trivial
+
+theorem access_ends (c : R) (h : List (Ev R)) (y : R) : access c (.close :: h) y .alter := Or.inr (List.mem_cons_self ..)
+
+/-- **Tenure by the act lets the evidence be spoilt lawfully while the claim is open.** -/
+theorem tenure_spoils (c y : R) (ne : y ≠ c) : Lawful tenure [Ev.alter y] ∧ Ev.close ∉ [Ev.alter y] ∧ ¬ Intact c [Ev.alter y] :=
+  ⟨⟨trivial, trivial⟩, by simp, fun i => ne (i y (List.mem_cons_self ..))⟩
+
+/-- **Where every use alters it, the claimant alone may use it, while the claim is open.** -/
+theorem all_alter (c : R) (h : List (Ev R)) (o : Ev.close ∉ h) (y : R) : access c h y .alter ↔ y = c := by
+  simp [access, o]
+
+/-- The defence can be given whatever anyone else chooses: from the thing as it was, from a copy, or by a witness that is willing. -/
+def Secure (intact copy : Prop) (witness : Option R) : Prop := ∀ willing : R → Prop, intact ∨ copy ∨ ∃ w, witness = some w ∧ willing w
+
+/-- **A copy can stand in for the thing; a witness can't.** -/
+theorem secure_iff (intact copy : Prop) (witness : Option R) : Secure intact copy witness ↔ intact ∨ copy := by
+  constructor
+  · intro s
+    rcases s fun _ => False with p | p | ⟨_, _, p⟩
+    · exact Or.inl p
+    · exact Or.inr p
+    · exact p.elim
+  · rintro (p | p) _
+    · exact Or.inl p
+    · exact Or.inr (Or.inl p)
+
+theorem copy_enough (c y : R) (ne : y ≠ c) : ¬ Intact c [Ev.alter y] ∧ Secure (Intact c [Ev.alter y]) True (none : Option R) :=
+  ⟨(tenure_spoils c y ne).2.2, (secure_iff _ _ _).2 (Or.inr trivial)⟩
+
+end AE.Evidence

@@ -103,6 +103,7 @@ on its own line.
 | Each owner's consent, recorded (#108) | R5, R19, R21, R25 |
 | A ground for R27, and two more rivals (#109) | universality, R19, R27, R30 |
 | Impartiality and need (#110) | universality, R25, R26, R31 |
+| What evidence needs: access, not title (#111) | R17, R18, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -231,6 +232,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #108 | result | Each owner's consent, recorded |
 | #109 | result | A ground for R27, and two more rivals |
 | #110 | result | Impartiality and need |
+| #111 | result | What evidence needs: access, not title |
 
 ## The dependencies
 
@@ -315,6 +317,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #108 | used by | R5 + R19 + R21 + R25 | `admitted_by_all`, `one_blocks`, `used_up` |
 | #109 | used by | universality + R19 + R27 + R30 | `tight_start`, `agreed_outsider`, `whole_refuses` |
 | #110 | used by | universality + R25 + R26 + R31 | `need_unseen`, `declare_all`, `no_needy`, `blind_impartial` |
+| #111 | used by | R17 + R18 + R25 | `access_keeps`, `all_alter`, `secure_iff` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
