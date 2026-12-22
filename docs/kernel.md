@@ -143,7 +143,7 @@ aggression; keeping a pledge one must return is (it is taking).
 ### 3.5 Wills
 
 A claim belongs to its holder and passes by will: when a unit dies, its claims and the norms it holds pass
-to its heir. A killer's estate goes to its victim's heir instead, as restitution. A norm bound to the heir
+to its heir. A killer's estate goes to its victim's heir instead, under the rule its members agree to (§3.3). A norm bound to the heir
 itself ends, as does one whose bound unit has cut its ties with the heir. A debt inherited by its debtor
 ends. Every unit, a D included, leaves a will; nobody knows who is functional, so an heir may be a D.
 
