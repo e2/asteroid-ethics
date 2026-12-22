@@ -16111,3 +16111,61 @@ theorem luck_left {A : Type} (a : A) : ∃ may : A → Option Bool → Prop, (�
   ⟨fun _ c => c = some true, fun _ h => by simp at h, rfl, by simp⟩
 
 end AE.Enough
+
+/-! ## Whose body (#144)
+
+`acts x a`: others can't rule out that `x` will do `a`. `uses a b`: act `a` uses the thing `b`. `args a`: act `a` is arguing. -/
+
+namespace AE.Whose
+
+variable {R A T : Type}
+
+/-- `b` is a body of `x`'s: `x` acts, and never without `b`. -/
+def Body (acts : R → A → Prop) (uses : A → T → Prop) (x : R) (b : T) : Prop := (∃ a, acts x a) ∧ ∀ a, acts x a → uses a b
+
+/-- The line drawn at acting: some robot's every act uses the thing. -/
+def Acting (acts : R → A → Prop) (uses : A → T → Prop) (b : T) : Prop := ∃ x, Body acts uses x b
+
+/-- The line drawn at arguing: the same, of arguing alone. -/
+def Arguing (acts : R → A → Prop) (uses : A → T → Prop) (args : A → Prop) (b : T) : Prop :=
+  ∃ x, Body (fun x a => acts x a ∧ args a) uses x b
+
+/-- Whoever acts has its body (F1). -/
+theorem own_body (acts : R → A → Prop) (uses : A → T → Prop) (own : R → T) (f1 : ∀ x a, acts x a → uses a (own x)) (x : R) (a : A)
+    (h : acts x a) : Acting acts uses (own x) := ⟨x, ⟨a, h⟩, f1 x⟩
+
+/-- **Drawn at arguing, the limit of #141 does nothing**: if every body that is somebody's is protected anyway, to keep R30 to goods is to keep it everywhere. -/
+theorem arguing_empty (somebodys need shut : T → Prop) (all : ∀ b, somebodys b → need b) :
+    (∀ b, ¬ somebodys b → shut b → need b) ↔ ∀ b, shut b → need b :=
+  ⟨fun h b s => Classical.byCases (fun k : somebodys b => all b k) fun k => h b k s, fun h b _ => h b⟩
+
+/-- **Drawn at acting it takes in one that acts and never argues**, whose body the other line leaves among the goods. -/
+theorem acting_wider (acts : R → A → Prop) (uses : A → T → Prop) (args : A → Prop) (own : R → T) (f1 : ∀ x a, acts x a → uses a (own x))
+    (y : R) (a : A) (h : acts y a) (never : ∀ a, acts y a → ¬ args a) (alone : ∀ x, x ≠ y → ∃ a, acts x a ∧ args a ∧ ¬ uses a (own y)) :
+    Acting acts uses (own y) ∧ ¬ Arguing acts uses args (own y) := by
+  refine ⟨own_body acts uses own f1 y a h, ?_⟩
+  rintro ⟨x, ⟨c, hc, ac⟩, k⟩
+  by_cases e : x = y
+  · subst e; exact never c hc ac
+  · obtain ⟨d, h1, h2, h3⟩ := alone x e
+    exact h3 (k d ⟨h1, h2⟩)
+
+/-- **What one can act without is no part of its body**, however useful. -/
+theorem laid_down (acts : R → A → Prop) (uses : A → T → Prop) (x : R) (b : T) (a : A) (h : acts x a) (n : ¬ uses a b) : ¬ Body acts uses x b :=
+  fun k => n (k.2 a h)
+
+/-- **Where nobody will act again, there is a thing and nobody's body**: a stone, a corpse. -/
+theorem nobody_left (acts : R → A → Prop) (uses : A → T → Prop) (b : T) (still : ∀ x a, acts x a → ¬ uses a b) : ¬ Acting acts uses b :=
+  fun ⟨x, ⟨a, h⟩, k⟩ => still x a h (k a h)
+
+/-- **A machine one can't act without passes for a part of one's body**, whoever built it: the line needs its uses to be told apart from holding. -/
+theorem machine_counts (acts : R → A → Prop) (uses : A → T → Prop) (x : R) (m : T) (a : A) (h : acts x a) (n : ∀ a, acts x a → uses a m) :
+    Acting acts uses m := ⟨x, ⟨a, h⟩, n⟩
+
+/-- **Drawn by kind, the line can be put anywhere**: if some robot argues, one that doesn't is protected under one way of sorting and not under another. -/
+theorem kind_any (argues : R → Prop) (y z : R) (hz : argues z) (hy : ¬ argues y) :
+    ∃ K K' : R → R → Prop, Equivalence K ∧ Equivalence K' ∧ (∃ w, K y w ∧ argues w) ∧ ¬ ∃ w, K' y w ∧ argues w :=
+  ⟨fun _ _ => True, Eq, ⟨fun _ => trivial, fun _ => trivial, fun _ _ => trivial⟩, ⟨fun _ => rfl, Eq.symm, Eq.trans⟩, ⟨z, trivial, hz⟩,
+    fun ⟨_, e, h⟩ => hy (e ▸ h)⟩
+
+end AE.Whose

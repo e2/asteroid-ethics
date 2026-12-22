@@ -376,7 +376,8 @@ nothing. They used to say more: a rule that forbids nothing idly may not protect
 R27 with it, which came to the same (#141, `public_exposes`). Nothing else changes (`goods_same`).
 
 **The best reply.** A rule may protect those who never argue, and other grounds may ask for it. That is permission and not protection, so the criticism is met only halfway. The limit was
-drawn because of the verdict, not for a reason found in arguing, and it moves the question to what counts as somebody's body and not a good. A repugnant result also isn't a contradiction. But the project uses
+drawn because of the verdict, not for a reason found in arguing, and it moves the question to what counts as somebody's body and not a good. The best line found is acting (#144): a thing is somebody's body if some robot acts, and never without it.
+That takes in those who act and never argue. Drawn at arguing the limit would do nothing (`arguing_empty`), and drawn by kind it could be put anywhere (`kind_any`). The price is that title to animals is no longer derived. What an act is stays open. A repugnant result also isn't a contradiction. But the project uses
 intuitions when they help, as with the gagged victim in 5, so it can't dismiss them here.
 
 **What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides. The author has acted on one standard, once (#141), and it should hold for both sides: a verdict nearly everyone rejects counts against the premises that give it, the one least supported otherwise

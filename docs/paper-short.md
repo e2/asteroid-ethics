@@ -178,6 +178,7 @@ room must stay open to all, and one is enough: used by turns, it gives every rob
 possession holds in all the others (`forum_secure`, `forum_elsewhere`). Where every room is taken already, it is the one taken last, since only that taking shut anybody out (`last_shuts`). What arguing uses up needs a reserve, one unit fewer than there are robots; if nobody's title
 is to shrink by another's act, whoever makes a newcomer adds the unit it needs (`maker_supplies`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
 About one known never to argue the premises are silent, once R27 and R30 are said of goods alone (`public_exposes`, `bodies_free`).
+That needs a line between a body and a good, and one drawn at arguing would make the limit empty (`arguing_empty`); one drawn at acting wouldn't.
 
 The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
 bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts
