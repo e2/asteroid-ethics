@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1005 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1012 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -105,6 +105,7 @@ result needs of it.
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | none | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |
 | no deal puts goods out of a creditor's reach, and none costs its receiver what it had: the claim goes along so far as what the debtor keeps doesn't cover it (#129) | `passes_least`, `never_lost`, `receiver_keeps`, `others_keep`, `free_loses`, `ban_idle`, `untold` | none | none | R5, R7″, R25, R30 |
+| several claims on goods that don't cover them are met in the order they arose, the only full division in which a later claim takes nothing from an earlier; using up goods costs creditors what giving them away would have passed on (#136) | `in_turn`, `turn_unique`, `alike_shifts`, `more_no_less`, `spoil_passes`, `spoil_free` | none | none | R5, R6, R7″, R21, R25 |
 | in the combined model too, lending, taking in a partner or walking away doesn't shut a creditor out, and what it could collect stays within reach until collected (#132) | `layer_quiet`, `lend_followed`, `admit_followed`, `leave_followed`, `cover_kept`, `only_its_own` | none | none | R5, R7″, R18, R19, R21, R25, R30 |
 | of a loss its victim could have averted, the lesser of the loss and the cost of averting it is owed; the victim then bears nothing exactly when it chose what loses least (#133) | `cap_least`, `prudent_free`, `whole_wastes`, `told_cap`, `no_way` | none | none | R7″, R21, R25, C12 (decided for a victim's own losses) |
 | no ground given for holding killers draws the line exactly there: doubt holds all or none, an unsettled wrong reaches those who can't pay, a life at stake reaches attacks that failed (#130) | `all_or_none`, `unsettled_line`, `stakes_line`, `free_settles`, `held_never` | none | none | R7‴ (adopted for killers), R7″, R25, F11 |

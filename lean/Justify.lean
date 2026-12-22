@@ -15338,3 +15338,64 @@ theorem one_holds (v y : R) (agrees danger warned : R → Prop) (n : y ≠ v) (d
   fun h => (h.2 y n d).elim w a
 
 end AE.Release
+
+/-! ## Several creditors, and a debtor that uses up its goods (#136)
+
+#129 has one creditor. Let claims `d 0`, `d 1`, … come one after another on goods worth `a` in all, and say what each gets.
+* If all that is there is given, up to what is claimed, and a later claim never changes what an earlier one gets, each gets what those before it leave (`in_turn`, `turn_unique`). A later wrong is no act of the earlier creditor's, so it can't cost it anything.
+* Sharing alike lets it (`alike_shifts`): two equal claims on goods that cover one, and the first loses half when the second comes.
+* The order survives any deal: what all can reach together never falls (`never_lost`, #129), and no one's turn yields less from more (`more_no_less`).
+* A debtor that uses up `n` of its goods costs its creditors just what would have gone along had it given them away (`spoil_passes`), and nothing if what it keeps covers the debt (`spoil_free`). The debt stands as it was, so nothing is added to it: what the creditor can do is stop it. -/
+
+namespace AE.Turns
+
+def sum (d : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => sum d n + d n
+
+def share (a : Nat) (d : Nat → Nat) (i : Nat) : Nat := min (d i) (a - sum d i)
+
+/-- **Together they get all there is, up to what they claim.** -/
+theorem in_turn (a : Nat) (d : Nat → Nat) : ∀ n, sum (share a d) n = min a (sum d n)
+  | 0 => by simp [sum]
+  | n + 1 => by simp only [sum, in_turn a d n, share]; omega
+
+theorem sum_same (f g : Nat → Nat) : ∀ n, (∀ i, i < n → f i = g i) → sum f n = sum g n
+  | 0, _ => rfl
+  | n + 1, h => by simp only [sum]; rw [sum_same f g n fun i l => h i (Nat.lt_succ_of_lt l), h n (Nat.lt_succ_self n)]
+
+/-- **And no other division does so while later claims leave the earlier alone.** `S n i`: what claim `i` gets when there are `n`. -/
+theorem turn_unique (a : Nat) (d : Nat → Nat) (S : Nat → Nat → Nat) (all : ∀ n, sum (S n) n = min a (sum d n)) (later : ∀ n i, i < n → S (n + 1) i = S n i) :
+    ∀ n i, i < n → S n i = share a d i := by
+  have own : ∀ i, S (i + 1) i = share a d i := by
+    intro i
+    have x := all (i + 1); have y := all i
+    simp only [sum] at x
+    rw [sum_same _ (S i) i fun j l => later i j l] at x
+    unfold share; omega
+  intro n
+  induction n with
+  | zero => exact fun i l => absurd l (Nat.not_lt_zero i)
+  | succ n ih =>
+    intro i l
+    by_cases e : i = n
+    · subst e; exact own i
+    · rw [later n i (by omega)]; exact ih i (by omega)
+
+/-- **Sharing alike takes from the first when the second comes.** -/
+theorem alike_shifts (S : Nat → Nat → Nat) (all : ∀ n, sum (S n) n = min 2 (sum (fun _ => 2) n)) (alike : S 2 0 = S 2 1) : S 2 0 < S 1 0 := by
+  have x := all 1; have y := all 2
+  simp [sum] at x y; omega
+
+theorem more_no_less (a b : Nat) (d : Nat → Nat) (i : Nat) (h : a ≤ b) : share a d i ≤ share b d i := by unfold share; omega
+
+end AE.Turns
+
+namespace AE.Follow
+
+/-- **What using up `n` costs the creditors is what would have gone along with it.** -/
+theorem spoil_passes (b a n : Nat) (h : n ≤ a) : reach b a - reach b (a - n) = passes b a n := by unfold passes reach; omega
+
+theorem spoil_free (b a n : Nat) (h : b ≤ a - n) : reach b (a - n) = reach b a := by unfold reach; omega
+
+end AE.Follow
