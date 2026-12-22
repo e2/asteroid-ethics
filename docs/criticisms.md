@@ -310,7 +310,8 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
   (`dead_hand`), except to uses that spoil nothing and give way (#113). That a lender may have its thing back
   rests on reading R24 of uses in one's own right (#82), which consent to touch requires for bodies and nothing forces for goods (open question 020).
 - *Damages.* What is owed is the thing with its growth and the use withheld, and of what hung on choices never made only what was lost however things
-  had gone (#115). A victim that would in fact have done better is left short, and nothing here says what a use is worth in other goods.
+  had gone (#115). A victim that would in fact have done better is left short, unless both hand the disputed part to an arbiter (the author's decision, #115) or it was
+  insured. Why the wrongdoer would agree isn't answered, and nothing here says what a use is worth in other goods.
 - *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
   rule may condemn most existing titles without saying whose they are.
 
