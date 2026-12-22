@@ -374,7 +374,8 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
 - **Without a contract.** Strangers owe each other the core all the same: no force on whoever may argue, respect for holdings, repair of certain losses. Property can't begin with a contract, since a contract
   hands over what its giver owns (`contract_needs_owner`, #146). An agreement needs someone able to take an objection to what it claims. That is told by conduct and not by what is claimed, or two
   opponents might each silence the other (`silence_both`, `creed_excludes`, #147). Nor does anyone owe anything over what it had no part in, by an act, its word or a thing it keeps (R31, #155). So nobody owes for a disaster,
-  a duty of everyone to answer wrongs has to be agreed to (`everyone_fails`), and neglect counts only when it is wilful and one had a part (`neglect_only`).
+  a duty of everyone to answer wrongs has to be agreed to (`everyone_fails`), and neglect counts only when it is wilful and one had a part (`neglect_only`). Someone aboard another's ship, by leave or not, may be put out
+  only where it can live, unless it is a danger (`put_out_only`, #157); who pays goes by whose act brought it there.
 - **Conventions together.** Ten of the conventions, put on one history in all 1024 combinations, show three faults: a buyer pays for a title that has gone, a partner answers for a wrong done to itself,
   and a stranger's theft counts as collecting. Three repairs end them: such a price goes back, no one answers to itself, and only one's own claim is set off (`ae justify together`, 3 robots, 5 events, #153).
 - **Fraud.** Whether a gift obtained by a false statement lets go is a convention: both readings pass the
@@ -598,7 +599,8 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   of them.
 - **Who may argue.** A body is somebody's if somebody who, for all others can tell, may argue one day never argues without it (#144, #145). One known never to argue isn't covered, a human no more than an
   animal (`never_good`); new means of arguing change that (`category_changes`). We state this as a cost. To end the ability to argue for good is to kill, the killer gets nothing by it, directly or through a
-  friend (`barred_no_gain`, `follow_only`, #148, #152), and an irreversible act nobody declared beforehand is presumed meant until shown otherwise (`fixed_holds_cleared`, #149). How sure one must be is an input.
+  friend (`barred_no_gain`, `follow_only`, #148, #152), and an irreversible act nobody declared beforehand is presumed meant until shown otherwise (`fixed_holds_cleared`, #149). Whoever acts against another has to be sure, in every way things may be for all others can tell, unless the other made the doubt by its
+  own wrong (`one_standard`, #156). No degree short of that will do: where one of a group is innocent and nobody can tell which, each may pass it (`degree_fails`).
 - **Readings.** Prevention, duress, the letting-go readings, fresh start and openness are readings of the presupposition, stated as
   premises (premises.md), and so are publicity's yielding only to security (R27) and least sufficient force (R28), the latter adopted, not
   derived; so too that an act doesn't shield what must be taken to stop it (R29), that a rule has no idle prohibition (R30) and that it looks at acts and not at circumstances (R31). Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it

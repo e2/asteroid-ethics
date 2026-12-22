@@ -107,7 +107,8 @@ notice, because a *proposal* was defined as something a holder makes. A robot th
 
 **What the author decided (#154).** Nobody has to provide a place. Whoever comes was somewhere, and argues from there; whoever is made has a place from its maker. What a justified rule must not do is deprive a robot of its place, and under the
 model's other conditions it can't (`place_kept`). So title may last in every room there is (`all_owned`), and an asteroid that is full is full. The answer has a price: a ship may fail through nobody's act, and its robot then has nowhere to
-argue and no claim (`ruined`). A critic who finds that unacceptable has a real point, and the slave's case above is no longer the reply to it: the slave is deprived by its master's act, and the castaway by nobody's. What follows is the wider
+argue and no claim (`ruined`). A critic who finds that unacceptable has a real point, and the slave's case above is no longer the reply to it: the slave is deprived by its master's act, and the castaway by nobody's. Those aboard another's ship have no place of
+their own either, but may not be put out where they can't live (`put_out_only`, #157). What follows is the wider
 reading (R18′), which was the model's until then and which a community may still adopt.
 
 **What had been done.** The silent assumption was that universality covers only the proposals robots can make *from what they hold*. It has

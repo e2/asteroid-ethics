@@ -176,7 +176,7 @@ normative premise, security: what a justified rule permits a proposal to use, it
 Which proposals does this cover? If only those robots can make from what they hold, a robot that comes when every room is taken makes none, and lasting
 title in every room bars it from arguing anywhere (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). So we read it as asking that nobody be
 deprived of a place to argue (R18), which the conditions for title already give (`place_kept`, `all_owned`). *The price:* one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no
-part in (R31, `disaster`). The wider reading, that everyone be given a secure chance, costs title in one room, used by turns, and a reserve of what arguing uses up (`forum_secure`, `forum_elsewhere`); a community may adopt it. Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
+part in (R31, `disaster`). One aboard another's ship, stowaway or passenger, may not be put out where it can't live (`put_out_only`). The wider reading, that everyone be given a secure chance, costs title in one room, used by turns, and a reserve of what arguing uses up (`forum_secure`, `forum_elsewhere`); a community may adopt it. Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
 One known never to argue isn't, a human no more than an animal: its body is a good, which others may own or protect by agreement (`never_good`). That verdict is
 a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`). To end that ability for good is to kill, and nothing the victim leaves goes to its killer, by any route (`follow_only`).
 
@@ -221,6 +221,7 @@ shove moves the whole body, we adopt least sufficient force (R28, `least_enforce
 **Striking first.** A threat may be met with a threat. If whoever stands down when asked is to be safe and nobody is to be left helpless, one may strike only at one that is armed, was asked, didn't stand down and
 can't be stopped by less (`stand_down_only`). We except the case where waiting for the answer would clearly cost a life, by what the other is itself about to do (`hurry_only`). If its mere permission to strike
 counted, two that mean no harm might each strike (`fear_feeds`). Strangers need no contract for this: a contract hands over what is owned already (`contract_needs_owner`).
+Throughout, whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`).
 
 **What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on
 someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the thing. Owed is what the victim lost however things would have gone, not a gain that hung on

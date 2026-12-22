@@ -16800,3 +16800,53 @@ theorem bare_freezes {E : Type} (could : E → W → Prop) (g : W → Prop) (w :
   fun h => n (h w (bare e))
 
 end AE.Proof
+
+/-! ## Aboard another's ship (#157)
+
+`f leave livable danger`: its owner may put someone out. `leave`: it is aboard by leave that still stands. `livable`: it can live where it is put. `danger`: it may be
+struck in any case (#146, #150). -/
+
+namespace AE.Aboard
+
+structure Fair (f : Bool → Bool → Bool → Bool) : Prop where
+  /-- what was agreed stands -/
+  agreed : ∀ livable, f true livable false = false
+  /-- to put someone out where it can't live is to strike it, and only a danger is struck -/
+  no_strike : ∀ leave, f leave false false = false
+  /-- the owner has its room back otherwise -/
+  back : f false true false = true
+  /-- and may defend itself -/
+  defend : ∀ leave livable, f leave livable true = true
+
+/-- **One rule is left**: put out a danger, or one whose leave is over, where it can live. -/
+theorem put_out_only (f : Bool → Bool → Bool → Bool) (h : Fair f) (leave livable danger : Bool) :
+    f leave livable danger = (danger || (!leave && livable)) := by
+  cases danger
+  · cases leave
+    · cases livable
+      · simpa using h.no_strike false
+      · simpa using h.back
+    · simpa using h.agreed livable
+  · simpa using h.defend leave livable
+
+/-- **How it came aboard makes no difference to that**, stowaway, passenger, child or castaway: the rule asks only whether leave stands. -/
+theorem same_for_all {C : Type} (f : C → Bool → Bool → Bool → Bool) (h : ∀ c, Fair (f c)) (c d : C) (a l x : Bool) : f c a l x = f d a l x := by
+  rw [put_out_only _ (h c), put_out_only _ (h d)]
+
+/-- **It is carried on for as long as no place to live is reached.** -/
+theorem carried_on (f : Bool → Bool → Bool → Bool) (h : Fair f) (leave livable : Nat → Bool) (n : Nat) (none_yet : ∀ t, t < n → livable t = false) :
+    ∀ t, t < n → f (leave t) (livable t) false = false := fun t lt => by rw [none_yet t lt]; exact h.no_strike _
+
+/-- **How it came aboard decides who pays.** `part x`: `x` had a part in its being there. If somebody bears the cost, and nobody without a part, then where one
+alone had a part, that one does: the stowaway itself, whoever took it aboard, or its maker. -/
+theorem who_pays {R : Type} (part bears : R → Prop) (some_one : ∃ x, bears x) (by_acts : ∀ x, bears x → part x) (b : R) (alone : ∀ x, part x → x = b) (x : R) :
+    bears x ↔ x = b := by
+  obtain ⟨y, hy⟩ := some_one
+  have e := alone y (by_acts y hy)
+  exact ⟨fun h => alone x (by_acts x h), fun h => by rw [h, ← e]; exact hy⟩
+
+/-- **Too many aboard, by nobody's wrong**: if nobody is a danger, nobody may be put out where it can't live, though not all can live. -/
+theorem lifeboat {R : Type} (f : R → Bool → Bool → Bool → Bool) (h : ∀ x, Fair (f x)) (leave : R → Bool) (x : R) : f x (leave x) false false = false :=
+  (h x).no_strike _
+
+end AE.Aboard
