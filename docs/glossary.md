@@ -40,9 +40,10 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Covenant:** a contract by which some robots choose a reading among themselves. Every reading defers to
   it for a signer, and everyone else stays on common ground (#53).
 - **Reading:** a premise about what arguing presupposes (R1–R31 in premises.md; R1, R2, R4, R22 and R24 derived, as
-  above; R6, R7 and R26 following from others within limits, #94, #97, #100). Where both readings pass the test, it is a **convention** the parties choose (C1–C14).
+  above; R6, R7 and R26 following from others within limits, #94, #97, #100). Where both readings pass the test, it is a **convention** the parties choose (C1–C15).
 - **Answer** (#114): an act that takes from a wrongdoer on account of an earlier wrong. Which wrong it answers may have to be named.
 - **Fill** (#112): a robot's uses fill a thing when any use by another would stop one of them; then it owns the whole.
+- **Body** and **good** (#145): a thing is somebody's body if somebody who may argue never argues without it. Every other thing is a good. Who may argue is whoever others can't rule out will, in doubt for it (#139, C15).
 - **Attack on a life** (#131): a strike at a unit, or a refusal to stand down with one, whether or not anybody died. It is the line at which the kernel holds an attacker.
 - **Hold** (#128): restrain an attacker after its act, until its victim, or the victim's heir, agrees to let it go and nobody else is put at risk without warning (#135).
 - **Loss, certain** (#115): what a victim would have had if the wrong were left out of the record, whatever anyone then chose. Only that is owed without consent, and no more than averting it would have cost (#133).
@@ -51,7 +52,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Gone for good** (#134): of an owner that could, for all others can tell, never come back. Until then its use may be only paused, and title lasts (F11).
 - **Leaving enough** (#143): the proviso that a taking leaves a unit for each robot then in need. It is what is left of "the needy first" once nothing is forbidden idly.
 - **Account of claims** (#142): with which rounds a claim begins and with which it ends. The test leaves one verdict for each account and chooses none.
-- **Idle prohibition** (R30, #109; of goods alone, #141): one whose lifting would leave a rule's other conditions met.
+- **Idle prohibition** (R30, #109): one whose lifting would leave a rule's other conditions met.
 - **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue.
 - **Necessity** (R29, #118): of what an act engages, only the least that stops it may be taken; in doubt, up to the least known to be enough, or else the least that might be.
 - **Spill** (F10, #94): what a force against an act takes beyond the act.

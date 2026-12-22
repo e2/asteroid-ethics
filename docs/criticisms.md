@@ -17,7 +17,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
-| 9 | Who is left out | moral adequacy | narrowed: doubt protects whoever may yet argue (#139); about whoever never will the premises are silent (#141) |
+| 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | narrowed: a newcomer's unit comes from its maker (#138); holds where no maker can pay |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
@@ -332,7 +332,7 @@ verdict on this account of claims", and name the account.
 ### 8. The law runs out where disputes begin
 
 **The criticism.** Real conflicts turn on credit, promises, fraud, negligence, abandonment, punishment and compensation. On these the model
-reports conventions (C1–C14) or rival readings (R7 and its variants).
+reports conventions (C1–C15) or rival readings (R7 and its variants).
 
 **Why it is valid.** Each convention passes "in its own job", and their combinations aren't checked jointly. Force on common ground is a sound
 fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:
@@ -371,17 +371,20 @@ would keep it alive to argue (#26). Many will take such verdicts as evidence aga
 Infants are covered only by way of two extra readings (R8, R9), and get custody, not rights of their own. The quiet-hours case is a
 milder instance: a rule that only limits when one may argue is refuted unless it rests on someone's title (`quiet_hours`).
 
-**What has been done (#139).** Doubt protects many of them: whoever others can't rule out will argue one day is covered, asleep, ill or still growing (`doubt_covers`). About one that everyone knows never will, the premises say
-nothing. They used to say more: a rule that forbids nothing idly may not protect it for its own sake (`never_unprotected`). The author has since limited that premise (R30) to goods, and
-R27 with it, which came to the same (#141, `public_exposes`). Nothing else changes (`goods_same`).
+**What has been done (#139).** Doubt protects many of them: whoever others can't rule out will argue one day is covered, asleep, ill or still growing (`doubt_covers`). One that everyone knows never will isn't:
+a rule that forbids nothing idly may not protect it for its own sake (`never_unprotected`). A limit that would have lifted this, keeping R27 and R30 to goods, was tried and withdrawn (#141).
 
-**The best reply.** A rule may protect those who never argue, and other grounds may ask for it. That is permission and not protection, so the criticism is met only halfway. The limit was
-drawn because of the verdict, not for a reason found in arguing, and it moves the question to what counts as somebody's body and not a good. The best line found is acting (#144): a thing is somebody's body if some robot acts, and never without it.
-That takes in those who act and never argue. Drawn at arguing the limit would do nothing (`arguing_empty`), and drawn by kind it could be put anywhere (`kind_any`). The price is that title to animals is no longer derived. What an act is stays open. A repugnant result also isn't a contradiction. But the project uses
+**What the author decided (#145).** The line between a body and a good is drawn at arguing. The body of one that never will argue is a good, a human's as much as an animal's. It may be owned, and harm to it wrongs whoever owns or uses it.
+The reasons are one simple system for humans and robots, that organs nobody argues with may save a life, that the category changes when new means of arguing come (`category_changes`), and that whoever cares can protect such beings by agreement or
+by owning them.
+
+**What remains of it.** All of it, for these beings. Protection by others' care reaches only those somebody cares for. A conscious human who will never argue is not an organ, and the case of the organ doesn't settle that one: the line at acting would permit
+the transplant too. How sure "never" must be, and which means count, is partly a convention (C15), and those it is about have no say in it. Kinsella draws the line in nearly the same place (KC6), so this is a criticism of the approach and not of the model alone.
+
+**The best reply.** A repugnant result isn't a contradiction, doubt covers every case that isn't certain, and a duty to keep such beings alive would be a claim on others' bodies and goods. But the project uses
 intuitions when they help, as with the gagged victim in 5, so it can't dismiss them here.
 
-**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides. The author has acted on one standard, once (#141), and it should hold for both sides: a verdict nearly everyone rejects counts against the premises that give it, the one least supported otherwise
-first, whether it helps this account or its rivals. By that standard the gagged victim tells against the rivals' premises, and the being that never argues told against R30.
+**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides.
 
 ### 12. Rights that shift with numbers
 

@@ -16169,3 +16169,42 @@ theorem kind_any (argues : R → Prop) (y z : R) (hz : argues z) (hy : ¬ argues
     fun ⟨_, e, h⟩ => hy (e ▸ h)⟩
 
 end AE.Whose
+
+/-! ## The line at arguing (#145)
+
+A thing is somebody's body if somebody who may argue never argues without it (`Arguing`). What may argue turns on the means that count: `argues w y`,
+in the course of events `w` robot `y` argues; `known w`, others can't rule `w` out with those means. -/
+
+namespace AE.Whose
+
+variable {R A T W : Type}
+
+/-- **The body of one that never argues is a good.** -/
+theorem never_good (acts : R → A → Prop) (uses : A → T → Prop) (args : A → Prop) (own : R → T) (y : R) (never : ∀ a, acts y a → ¬ args a)
+    (alone : ∀ x, x ≠ y → ∃ a, acts x a ∧ args a ∧ ¬ uses a (own y)) : ¬ Arguing acts uses args (own y) := by
+  rintro ⟨x, ⟨c, hc, ac⟩, k⟩
+  by_cases e : x = y
+  · subst e; exact never c hc ac
+  · obtain ⟨d, h1, h2, h3⟩ := alone x e
+    exact h3 (k d ⟨h1, h2⟩)
+
+/-- **An organ nobody argues with is a good**, beating or not. -/
+theorem organ_good (acts : R → A → Prop) (uses : A → T → Prop) (args : A → Prop) (b : T)
+    (without : ∀ x a, acts x a → args a → ∃ c, acts x c ∧ args c ∧ ¬ uses c b) : ¬ Arguing acts uses args b := by
+  rintro ⟨x, ⟨a, ha, aa⟩, k⟩
+  obtain ⟨c, h1, h2, h3⟩ := without x a ha aa
+  exact h3 (k c ⟨h1, h2⟩)
+
+/-- **Once somebody can't argue without it, it is part of that body.** -/
+theorem organ_joins (acts : R → A → Prop) (uses : A → T → Prop) (args : A → Prop) (b : T) (x : R) (a : A) (h : acts x a) (g : args a)
+    (needs : ∀ a, acts x a → args a → uses a b) : Arguing acts uses args b := ⟨x, ⟨a, h, g⟩, fun c hc => needs c hc.1 hc.2⟩
+
+/-- **The category isn't fixed**: when new means bring in a course of events where `y` argues, every rule that covers whoever may argue covers `y`. -/
+theorem category_changes (argues : W → R → Prop) (known new : W → Prop) (y : R) (w : W) (n : new w) (a : argues w y) (P : R → Prop)
+    (s : AE.Silent.Safe argues (fun w => known w ∨ new w) P) : P y := s y ⟨w, Or.inr n, a⟩
+
+/-- **Not every conceivable means can count**: if each thing would argue by some means, and all count, no thing at all is left to use. -/
+theorem any_means (argues : W → R → Prop) (every : ∀ y, ∃ w, argues w y) (P : R → Prop) (s : AE.Silent.Safe argues (fun _ => True) P) (y : R) : P y :=
+  let ⟨w, h⟩ := every y; s y ⟨w, trivial, h⟩
+
+end AE.Whose

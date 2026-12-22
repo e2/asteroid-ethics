@@ -209,7 +209,7 @@ proof completes (KP14, kernel.md §5.3).
 
 From the author's site, read for these topics and not in full: "Thoughts on the Latecomer and Homesteading Ideas" (15 August 2007), "A Critique of Mutualist Occupancy" (2 August 2009),
 "Libertarian Answer Man: Co-ownership and Ownership and Punishment of Criminals" (July 2025), and "Collectively Homesteaded Easements and the Enclosure Movement" (28 August 2026). No page
-numbers. Rows are KC1–KC5.
+numbers. Rows are KC1–KC5. "How We Come to Own Ourselves" (2006, read on the author's site without its endnotes) adds KC6–KC9.
 
 | | Claim | Kind | Where it stands |
 |---|---|---|---|
@@ -218,6 +218,10 @@ numbers. Rows are KC1–KC5.
 | KC3 | 2009: occupancy and use as a standing requirement (Carson) differs in kind from abandonment, since ownership isn't lost by not using | A | **proved in part** (#81). Carson's rule, known here only through Kinsella, is one answer to what counts as letting go (C7), so the difference isn't one of kind; but a set time out of use cuts off any act that pauses longer (`unused_cuts`), and a taker's use can't count as neglect (`neglect_moves`). On letting a house, R24 read of every permission would side with Carson (`let_in`); narrowed to uses in one's own right it doesn't, and for goods that is a choice (#82, open question 020) |
 | KC4 | 2009: abandonment is the end of the intent to own | A | **compare** R5 and DV9: in the model only an act lets go |
 | KC5 | 2025: co-owners hold a right together against the world, and a contract settles things between them; if they can't agree, the thing may have to be sold and the proceeds divided | A | **agrees in part** (#88): joint title against the world passes, with a partner's use secure while it lasts, and #28 refutes only a right to take what the partner holds. A forced sale on disagreement is still refuted (#37) unless the partners agreed to it beforehand, which isn't modelled |
+| KC6 | 2006: a right in one's body comes from "rational agency + direct control". Animals "also have direct control over their bodies but can be owned because they have no rational agency" | A | **close to #145**: control says whose body it is, and arguing says who has a right. The model asks whether one may ever argue, in doubt for it. The article doesn't speak of humans who never will reason; the model gives them the animal's verdict |
+| KC7 | 2006: the body isn't homesteaded, since homesteading "presupposes one already has a body"; its link to its owner is "direct and immediate control", where for a thing it is first use | A | **agrees**: a body's right doesn't rest on having been first (#1); it is what its robot never argues without (F1, `Arguing`) |
+| KC8 | 2006: a child has the better title to its body than its parents, by direct control; they are its guardians until it has rational agency enough | A | **agrees in result**: custody, not title (#11, #12), and whoever is still growing is covered by doubt (`doubt_covers`) |
+| KC9 | 2006, quoting Hoppe: one "cannot give up the direct control over his body as long as he is alive" | A | **agrees**: a body is never let go (R5) |
 
 ## Slenzok (2022)
 

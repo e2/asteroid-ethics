@@ -131,12 +131,13 @@ on its own line.
 | Several creditors, and a debtor that uses up its goods (#136) | R5, R6, R7″, R21, R25 |
 | An owner gone without a will (#137) | R25, R30, R31, F11 |
 | Who provides for a newcomer (#138) | R5, R18, R20, R21 |
-| Those who never argue (#139) | R18, R25 |
+| Those who never argue (#139) | R18, R25, R30 |
 | Which room is opened (#140) | R18, R21, F3 |
 | R30 and R27 kept to goods (#141) | R18, R27, R30 |
 | Uniqueness with need and consent on record (#142) | R5, R12, R13, R19, R31, F4 |
 | What R31 is needed for (#143) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
 | Whose body (#144) | R25, R31, F1 |
+| The line at arguing (#145) | R18, R25, R27, R30, F1, C15 |
 <!-- roots:end -->
 
 ## The premises
@@ -208,6 +209,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | C11 | convention | An aggression's degree: act or consequences |
 | C5, C6, C12, C13 | convention | Whose act it is, and for whom one holds |
 | C14 | convention | Which wrong an unnamed taking answers |
+| C15 | convention | Which means count towards arguing some day |
 | #1 | result | Self-ownership |
 | #3 | result | Goods arguing needs |
 | #4 | result | Far goods |
@@ -301,6 +303,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #142 | result | Uniqueness with need and consent on record |
 | #143 | result | What R31 is needed for |
 | #144 | result | Whose body |
+| #145 | result | The line at arguing |
 
 ## The dependencies
 
@@ -413,12 +416,13 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #136 | used by | R5 + R6 + R7″ + R21 + R25 | `in_turn`, `turn_unique`, `alike_shifts`, `spoil_passes` |
 | #137 | used by | R25 + R30 + R31 + F11 | `no_will_open`, `kin_fails`, `others_alike` |
 | #138 | used by | R5 + R18 + R20 + R21 | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` |
-| #139 | used by | R18 + R25 | `protected_iff`, `never_unprotected`, `silent_without` |
+| #139 | used by | R18 + R25 + R30 | `protected_iff`, `never_unprotected`, `silent_without` |
 | #140 | used by | R18 + R21 + F3 | `last_shuts`, `one_shuts`, `undone` |
 | #141 | used by | R18 + R27 + R30 | `public_exposes`, `bodies_free`, `goods_same` |
 | #142 | used by | R2 + R5 + R12 + R13 + R31 | `one_each`, `each_meets`, `record_idle`, `two_left` |
 | #143 | used by | R24 + R25 + R30 + R31 | `finish_own`, `need_cuts`, `enough_only`, `waste_blind` |
 | #144 | used by | R25 + R31 + F1 | `arguing_empty`, `acting_wider`, `laid_down`, `nobody_left`, `kind_any` |
+| #145 | used by | R18 + R25 + R27 + R30 + F1 + C15 | `never_good`, `organ_good`, `organ_joins`, `category_changes`, `any_means` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
@@ -429,6 +433,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | C11 | gives in part | R14 | for a taking that silences its victim |
 | C5, C6, C12, C13 | leaves open | the test | both options pass |
 | C14 | leaves open | #114 | `setoff_differs`: both options are consistent |
+| C15 | leaves open | #145 | `any_means`: more than the means in hand, and fewer than all |
 
 **A caution about `use`.** It is a fact for an abstract proposal. In the test on standards it says more, that proposing uses the good at every
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).

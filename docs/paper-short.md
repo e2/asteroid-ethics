@@ -177,8 +177,8 @@ title in every room bars it from arguing anywhere (`tenure_bars`). We read it as
 room must stay open to all, and one is enough: used by turns, it gives every robot a secure chance to argue, and first
 possession holds in all the others (`forum_secure`, `forum_elsewhere`). Where every room is taken already, it is the one taken last, since only that taking shut anybody out (`last_shuts`). What arguing uses up needs a reserve, one unit fewer than there are robots; if nobody's title
 is to shrink by another's act, whoever makes a newcomer adds the unit it needs (`maker_supplies`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
-About one known never to argue the premises are silent, once R27 and R30 are said of goods alone (`public_exposes`, `bodies_free`).
-That needs a line between a body and a good, and one drawn at arguing would make the limit empty (`arguing_empty`); one drawn at acting wouldn't.
+One known never to argue isn't, a human no more than an animal: its body is a good, which others may own or protect by agreement (`never_good`). That verdict is
+a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`).
 
 The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
 bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts
@@ -305,6 +305,7 @@ the rule permits.
 - Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Boston: Kluwer.
 - Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
   Studies* 12(1): 51–73.
+- Kinsella, N. S. (2006). "How We Come to Own Ourselves." Mises Daily, 7 September; revised as ch. 4 of *Legal Foundations of a Free Society* (2023).
 - Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
   30: 607–45.
 - Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of
