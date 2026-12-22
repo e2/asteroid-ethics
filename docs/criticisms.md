@@ -327,7 +327,7 @@ for those in need. Then "the needy first" forbids more than that condition asks 
 the units that others need at that moment, and over nothing beyond them. Against that proviso there is only R31, which has no ground an egalitarian must share.
 
 **What the proviso costs (#151).** It holds at the moment of taking only (`later_short`). To be safe against need that comes later, or where need can't be told, a taking has to leave a unit for everyone without one
-(`all_without`, `untold_need`), and a newcomer closes what was open (`newcomer_closes`). What arguing uses up is reserved without it (R18). The model keeps R31, by choice and not by proof: someone in plain need may see the last unit
+(`all_without`, `untold_need`), and a newcomer closes what was open (`newcomer_closes`). What arguing uses up is reserved without it (R18). The author keeps R31, by choice and not by proof (R27 tells against the needy first as well, #126, but an egalitarian needn't share it): someone in plain need may see the last unit
 taken by one that has plenty.
 
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
