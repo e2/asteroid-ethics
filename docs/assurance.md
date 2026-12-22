@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1025 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1031 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -104,6 +104,7 @@ result needs of it.
 | a thing whose owner is gone without a will is open to all, under any rule that turns on acts, makes no difference by name and forbids nothing idly; giving it to the next of kin fails the first (#137) | `no_will_open`, `kin_fails`, `others_alike` | `ae justify later` | none | R25, R30, R31, F11 |
 | the reserve a newcomer needs comes from its maker, if nobody's title is to shrink by another's act, and then it is never too small (#138) | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` | `ae justify later` | none | R5, R18, R20, R21 |
 | a robot is protected for its own sake exactly if others can't rule out that it will argue; one known never to argue isn't, given R30, and without R30 the premises are silent (#139) | `protected_iff`, `doubt_covers`, `known_fewer`, `never_unprotected`, `silent_without` | `ae justify later` | none | R18, R25, R30 |
+| where every room is taken, one taking shut the last open one, the latest; that room is open still, and no earlier holder gives anything up; where the order is lost, a rule that treats rooms alike can't choose (#140) | `open_none`, `one_shuts`, `last_shuts`, `undone`, `untold_order` | none | none | R18, R21, F3 |
 | if using anything takes everyone's agreement, agreeing included, nobody may ever act; with places to agree from the rival stands, and one that never agrees closes the rest; the needy first refuses what stops nobody and rewards waste (#126) | `strict_silent`, `exempt_speaks`, `one_missing`, `need_refuses`, `waste_pays` | `ae justify later` | none | R26, R27, R30, R31, F1, F2 |
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | `ae justify later` | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |

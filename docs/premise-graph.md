@@ -132,6 +132,7 @@ on its own line.
 | An owner gone without a will (#137) | R25, R30, R31, F11 |
 | Who provides for a newcomer (#138) | R5, R18, R20, R21 |
 | Those who never argue (#139) | R18, R25, R30 |
+| Which room is opened (#140) | R18, R21, F3 |
 <!-- roots:end -->
 
 ## The premises
@@ -291,6 +292,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #137 | result | An owner gone without a will |
 | #138 | result | Who provides for a newcomer |
 | #139 | result | Those who never argue |
+| #140 | result | Which room is opened |
 
 ## The dependencies
 
@@ -404,6 +406,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #137 | used by | R25 + R30 + R31 + F11 | `no_will_open`, `kin_fails`, `others_alike` |
 | #138 | used by | R5 + R18 + R20 + R21 | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` |
 | #139 | used by | R18 + R25 + R30 | `protected_iff`, `never_unprotected`, `silent_without` |
+| #140 | used by | R18 + R21 + F3 | `last_shuts`, `one_shuts`, `undone` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

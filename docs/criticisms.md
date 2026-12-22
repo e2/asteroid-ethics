@@ -129,8 +129,9 @@ holder lasting title. That is an exception made by a premise, not something the 
   conditions change, hearings are bounded (`hearings_bounded`, #67). Robots that can copy themselves could still multiply turns.
 - *Waiting.* Turns delay, and no bound on the delay serves dialogues of every length (`no_bounded_wait`). With a fixed number of robots and a
   cap on length, the delay is bounded (`bounded_wait`). An urgent objection may still come too late.
-- *Which room.* If a room is set aside before anyone takes it, nobody loses one. In a world already fully owned someone must give one up, and
-  nothing here says who, or whether they are owed compensation.
+- *Which room.* If a room is set aside before anyone takes it, nobody loses one. In a world already fully owned it is the room taken last: taking it shut the
+  last open one, which was forbidden, so it never became its taker's and no compensation is due (#140, `last_shuts`, `undone`). Every earlier holder keeps
+  what it has. Where nobody knows the order any more, a lottery has to choose (`untold_order`), and a buyer in good faith of that room is hit hard.
 - *Who goes first.* An impartial rule can't say. Where nothing tells the robots apart, a rule that treats them alike and admits one at a time admits no
   one (`impartial_bars`). The order has to come from outside, by lottery or by arrival. Any order serves everyone, and the rule is impartial once it is
   given (`forum_impartial`). One thing does rank orders (#72). If hearing a case would free a room, then with time for two cases or more every order that hears

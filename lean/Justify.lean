@@ -15532,3 +15532,87 @@ theorem silent_without (argues : W → R → Prop) (known : W → Prop) (y : R) 
   ⟨fun _ => True, might argues known, fun _ _ => trivial, fun _ m => m, trivial, fun ⟨w, k, a⟩ => n w k a⟩
 
 end AE.Silent
+
+/-! ## The last open room (#140)
+
+One room must stay open to all (#62). In a world whose rooms are all taken, whose taking broke that? `t r` is the round
+in which room `r` was taken, if it was; no two rooms are taken at once. -/
+
+namespace AE.Last
+
+variable {R : Type}
+
+/-- Room `r` was taken when no other was open. -/
+def Shut (t : R → Option Nat) (r : R) : Prop :=
+  ∃ n, t r = some n ∧ ∀ s, s ≠ r → ∃ m, t s = some m ∧ m < n
+
+/-- While a room is open, no taking has shut the last one. -/
+theorem open_none (t : R → Option Nat) (o : R) (ho : t o = none) (r : R) : ¬ Shut t r := by
+  rintro ⟨n, hr, h⟩
+  have hne : o ≠ r := by
+    intro e
+    rw [e, hr] at ho
+    cases ho
+  obtain ⟨m, hm, _⟩ := h o hne
+  rw [ho] at hm
+  cases hm
+
+/-- At most one taking did. -/
+theorem one_shuts (t : R → Option Nat) (r s : R) (hr : Shut t r) (hs : Shut t s) : r = s := by
+  obtain ⟨n, hn, h⟩ := hr
+  obtain ⟨m, hm, k⟩ := hs
+  refine Classical.byContradiction fun hne => ?_
+  obtain ⟨m', hm', hlt⟩ := h s (fun e => hne e.symm)
+  obtain ⟨n', hn', hlt'⟩ := k r hne
+  rw [hm] at hm'
+  rw [hn] at hn'
+  cases hm'
+  cases hn'
+  omega
+
+theorem latest (f : R → Nat) (l : List R) (hl : l ≠ []) : ∃ r, r ∈ l ∧ ∀ s, s ∈ l → f s ≤ f r := by
+  induction l with
+  | nil => exact absurd rfl hl
+  | cons a l ih =>
+    by_cases h : l = []
+    · subst h
+      exact ⟨a, by simp, by simp⟩
+    · obtain ⟨r, hr, hm⟩ := ih h
+      by_cases c : f a ≤ f r
+      · refine ⟨r, List.mem_cons_of_mem _ hr, fun s hs => ?_⟩
+        cases List.mem_cons.mp hs with
+        | inl e => rw [e]; exact c
+        | inr e => exact hm s e
+      · refine ⟨a, by simp, fun s hs => ?_⟩
+        cases List.mem_cons.mp hs with
+        | inl e => rw [e]; exact Nat.le_refl _
+        | inr e => have := hm s e; omega
+
+/-- With every room taken, some taking did: the latest. -/
+theorem last_shuts (f : R → Nat) (inj : ∀ r s, f r = f s → r = s) (rooms : List R) (hne : rooms ≠ [])
+    (all : ∀ r, r ∈ rooms) : ∃ r, Shut (fun x => some (f x)) r := by
+  obtain ⟨r, _, h⟩ := latest f rooms hne
+  refine ⟨r, f r, rfl, fun s hs => ⟨f s, rfl, ?_⟩⟩
+  have := h s (all s)
+  have : f s ≠ f r := fun e => hs (inj s r e)
+  omega
+
+/-- Opening that room again puts everything right, and no earlier holder gives up anything. -/
+theorem undone [DecidableEq R] (t : R → Option Nat) (r : R) :
+    (∀ s, ¬ Shut (fun x => if x = r then none else t x) s) ∧
+      ∀ s, s ≠ r → (if s = r then none else t s) = t s :=
+  ⟨fun s => open_none _ r (by simp) s, fun s hs => by simp [hs]⟩
+
+/-- Where the order is lost, a rule that treats the rooms alike names all of them or none. -/
+theorem untold_order [DecidableEq R] (P : R → Prop)
+    (alike : ∀ σ : R → R, (∀ x, σ (σ x) = x) → ∀ x, P (σ x) ↔ P x) (r s : R) : P r ↔ P s := by
+  have h := alike (fun x => if x = r then s else if x = s then r else x) (by
+    intro x
+    by_cases a : x = r
+    · by_cases b : s = r <;> simp [a, b]
+    · by_cases b : x = s <;> simp [a, b]) s
+  by_cases b : s = r
+  · rw [b]
+  · simpa [b] using h
+
+end AE.Last
