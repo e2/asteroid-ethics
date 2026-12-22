@@ -73,6 +73,12 @@ justly held when circumstances change, say when all the other water holes dry up
 taker still owes for the time before (SI3). On that reading R21 stands, since the taking gains nothing that the same need wouldn't give a stranger. But need would then
 limit title, which the model grants only for arguing (R18). The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
 
+**A second ground, and its limit (#109).** The open start also follows from impartiality and one premise that names neither security nor liberty: a
+justified rule has no idle prohibition, one whose lifting would break none of its other conditions (R30, `tight_start`). That is less close to the
+conclusion than R27, but relative to the conditions chosen. And R27 reaches less than ownership usually claims: a thing that holds several users at
+once gives title to a place in it, and title to the whole shuts out a newcomer while there is room (`whole_refuses`). An owner that wants the whole
+must show that its use fills it.
+
 ### 2. Whoever holds nothing has nowhere to argue
 
 **The criticism.** Universality says that a justified rule bars no one it binds from arguing for it. Arguing needs room (F3).

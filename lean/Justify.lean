@@ -12275,3 +12275,197 @@ theorem used_up (h : List (Act R)) (x y : R) (n : y ∉ owners h) (m : y ∈ own
   · exact absurd m n
 
 end AE.Consent
+
+/-! ## A ground for R27, and two more rivals (#109)
+
+R27 says publicity yields to security and to nothing else, and #100 gets the presumption of liberty from it almost by restating it. Here is a ground that doesn't name security. Call a
+prohibition *idle* if lifting it breaks none of the rule's other conditions. A rule with no idle prohibition is `Tight`: nothing more could be permitted with the rest kept.
+* "Nobody may take up what nobody has used" is idle through and through: title permits more and meets the same conditions (`none_slack`). Title is tight (`title_tight`), and so is every
+  lottery (`lottery_tight`), so tightness excludes just what R27 was needed for; impartiality excludes the lotteries. Together they give the open start (`tight_start`), without F9.
+* It is still a premise (R30), and relative to the conditions: whoever holds that the world is owned in common adds a condition, and then the prohibition isn't idle.
+
+*A publicly agreed lottery.* If the robots of a set `P` agree that only the drawn one takes the thing up, the rule refuses only the signers that weren't drawn (`agreed_refuses`). An outsider may
+take it and then has title against them all (`agreed_outsider`), and if everyone signed, the drawn one alone may start (`agreed_all`). So it is a waiver among signers, not a rival for those who
+never signed.
+
+*Common access with a congestion rule.* A thing that holds `k` users admits a newcomer while there is a place. It refuses only when full (`cong_full`), never holds more than `k` (`cong_bound`),
+and secures each user's place until it leaves (`cong_secure`). So it meets R27. With one place it is one user at a time (`cong_one`), and if "leave" is read as letting go it is title to a place. But title to
+the whole of a thing that holds two refuses a newcomer while there is a place (`whole_refuses`). So R27 grants title as far as one use shuts out another, and no further: to a place, not to the hall. -/
+
+namespace AE.Idle
+
+open AE.Settled (Law possession Conditions)
+
+variable {R : Type} [DecidableEq R]
+
+/-- The conditions of #66 without the open start. -/
+structure Rest (L : Law R) : Prop where
+  use : ∀ h x, L h x → ∀ y, L (some x :: h) y ↔ y = x
+  settled : ∀ h x, ¬ L h x → ∀ y, L (some x :: h) y ↔ L h y
+  release : ∀ h x, AE.holder h = some x → L h x → ∀ y, L (none :: h) y
+  idle : ∀ h, (∀ x, AE.holder h = some x → ¬ L h x) → ∀ y, L (none :: h) y ↔ L h y
+
+/-- Nothing more can be permitted with the rest kept. -/
+def Tight (L : Law R) : Prop := Rest L ∧ ∀ M : Law R, Rest M → (∀ h y, L h y → M h y) → ∀ h y, M h y → L h y
+
+theorem title_rest : Rest (possession (R := R)) :=
+  have c := AE.Settled.possession_settled (R := R)
+  ⟨c.use, c.settled, c.release, c.idle⟩
+
+omit [DecidableEq R] in
+/-- Rules that meet the rest and agree at the start agree always. -/
+theorem same_start (L M : Law R) (l : Rest L) (m : Rest M) (s : ∀ y, L [] y ↔ M [] y) : ∀ h y, L h y ↔ M h y := by
+  intro h
+  induction h with
+  | nil => exact s
+  | cons g h ih =>
+    intro y
+    cases g with
+    | some x =>
+      by_cases p : L h x
+      · rw [l.use h x p y, m.use h x ((ih x).1 p) y]
+      · rw [l.settled h x p y, m.settled h x (fun q => p ((ih x).2 q)) y, ih y]
+    | none =>
+      by_cases p : ∃ x, AE.holder h = some x ∧ L h x
+      · obtain ⟨x, e, p⟩ := p
+        exact ⟨fun _ => m.release h x e ((ih x).1 p) y, fun _ => l.release h x e p y⟩
+      · rw [l.idle h (fun x e q => p ⟨x, e, q⟩) y, m.idle h (fun x e q => p ⟨x, e, (ih x).2 q⟩) y, ih y]
+
+/-- **Title has no idle prohibition.** -/
+theorem title_tight : Tight (possession (R := R)) :=
+  ⟨title_rest, fun M m le h y q => (same_start M possession m title_rest (fun _ => ⟨fun _ => Or.inr rfl, le [] _⟩) h y).1 q⟩
+
+theorem lottery_tight (a : R) : Tight (AE.Rivals.lottery a) := by
+  have c := AE.Rivals.lottery_meets a
+  have l : Rest (AE.Rivals.lottery a) := ⟨c.1, c.2.1, c.2.2.1, c.2.2.2⟩
+  refine ⟨l, fun M m le h y q => (same_start M _ m l (fun z => ⟨fun p => ?_, le [] z⟩) h y).1 q⟩
+  by_cases e : z = a
+  · subst e; exact Or.inl rfl
+  · have n := AE.Rivals.lottery_fails_start a z e
+    have k : AE.Rivals.lottery a [some z] a := (l.settled [] z n a).2 (Or.inl rfl)
+    exact absurd ((m.use [] z p a).1 (le _ _ k)).symm e
+
+/-- **"Nobody may" is idle**: title permits more and meets the same conditions. -/
+theorem none_slack (y : R) : ¬ Tight (fun _ _ => False : Law R) :=
+  fun t => t.2 possession title_rest (fun _ _ p => p.elim) [] y (Or.inr rfl)
+
+/-- **No idle prohibition, and impartiality, give the open start.** -/
+theorem tight_start (L : Law R) (t : Tight L) (i : AE.Rivals.ImpartialStart L) : ∀ y, L [] y := by
+  rcases AE.Rivals.all_or_none L i with p | p
+  · exact p
+  · intro y
+    have n : ∀ h z, ¬ L h z := by
+      intro h
+      induction h with
+      | nil => exact p
+      | cons g h ih =>
+        intro z
+        cases g with
+        | some x => rw [t.1.settled h x (ih x) z]; exact ih z
+        | none => rw [t.1.idle h (fun x _ => ih x) z]; exact ih z
+    exact absurd (t.2 possession title_rest (fun h z q => absurd q (n h z)) [] y (Or.inr rfl)) (p y)
+
+/-- **So title is the only tight and impartial rule.** -/
+theorem tight_unique (L : Law R) (t : Tight L) (i : AE.Rivals.ImpartialStart L) : ∀ h y, L h y ↔ possession h y :=
+  AE.Settled.settled_unique L ⟨tight_start L t i, t.1.use, t.1.settled, t.1.release, t.1.idle⟩
+
+/-! ### A publicly agreed lottery -/
+
+/-- Who may start when the robots of `P` agreed that among them only `d` does. -/
+def free (P : R → Prop) (d : R) : R → Prop := fun y => ¬ P y ∨ y = d
+
+variable (P : R → Prop) [DecidablePred P] (d : R)
+
+instance : DecidablePred (free P d) := fun y => by unfold free; infer_instance
+
+def agreed : Law R := AE.Liberty.needL (free P d)
+
+/-- It refuses only signers that weren't drawn, or whom another's use excludes. -/
+theorem agreed_refuses (A : AE.Hist R → R → Prop) : AE.Liberty.PublicY (agreed P d) A (fun _ y => P y ∧ y ≠ d) := by
+  intro h y a n ny
+  refine AE.Liberty.need_public (free P d) A h y a n fun k => ny ?_
+  exact ⟨Decidable.of_not_not fun q => k (Or.inl q), fun q => k (Or.inr q)⟩
+
+/-- **It binds no one that didn't sign**: an outsider may take the thing up, and is then its only user. -/
+theorem agreed_outsider (z : R) (o : ¬ P z) : agreed P d [] z ∧ ∀ y, agreed P d [some z] y ↔ y = z :=
+  have p : agreed P d [] z := Or.inr ⟨rfl, Or.inl o⟩
+  ⟨p, (AE.Liberty.need_meets (free P d)).1 [] z p⟩
+
+theorem agreed_all (all : ∀ y, P y) (y : R) : agreed P d [] y ↔ y = d := by
+  simp [agreed, AE.Liberty.needL, AE.Liberty.tN, free, all]
+
+/-! ### Common access with a congestion rule -/
+
+inductive Ev (R : Type) where
+  | use (x : R)
+  | leave (x : R)
+
+/-- Who is using a thing that holds `k`. -/
+def inside (k : Nat) : List (Ev R) → List R
+  | [] => []
+  | .use x :: h => if x ∈ inside k h then inside k h else if (inside k h).length < k then x :: inside k h else inside k h
+  | .leave x :: h => (inside k h).filter fun z => z ≠ x
+
+def cong (k : Nat) (h : List (Ev R)) (y : R) : Prop := y ∈ inside k h ∨ (inside k h).length < k
+
+/-- **It refuses only when the thing is full.** -/
+theorem cong_full (k : Nat) (h : List (Ev R)) (y : R) (n : ¬ cong k h y) : k ≤ (inside k h).length :=
+  Nat.le_of_not_lt fun l => n (Or.inr l)
+
+theorem cong_bound (k : Nat) : ∀ h : List (Ev R), (inside k h).length ≤ k := by
+  intro h
+  induction h with
+  | nil => exact Nat.zero_le _
+  | cons e h ih =>
+    cases e with
+    | use x =>
+      simp only [inside]; split
+      · exact ih
+      · split
+        · next l => exact l
+        · exact ih
+    | leave x => exact Nat.le_trans (List.length_filter_le _ _) ih
+
+/-- **A user's place is its own until it leaves.** -/
+theorem cong_secure (k : Nat) (h : List (Ev R)) (x : R) (m : x ∈ inside k h) : ∀ l : List (Ev R), Ev.leave x ∉ l → cong k (l ++ h) x := by
+  intro l n
+  refine Or.inl ?_
+  induction l with
+  | nil => exact m
+  | cons e l ih =>
+    have i := ih fun q => n (List.mem_cons_of_mem _ q)
+    cases e with
+    | use z =>
+      simp only [List.cons_append, inside]; split
+      · exact i
+      · split
+        · exact List.mem_cons_of_mem _ i
+        · exact i
+    | leave z =>
+      have zx : x ≠ z := fun q => n (q ▸ List.mem_cons_self ..)
+      simp only [List.cons_append, inside]
+      exact List.mem_filter.2 ⟨i, by simpa using zx⟩
+
+/-- With one place: one user at a time, and open once it leaves. -/
+theorem cong_one (x y : R) : (cong 1 [Ev.use x] y ↔ y = x) ∧ cong 1 [.leave x, .use x] y := by
+  simp [cong, inside]
+
+/-- Title to the whole thing: its first user alone, until it leaves. -/
+def first : List (Ev R) → Option R
+  | [] => none
+  | .use x :: h => match first h with
+    | none => some x
+    | some o => some o
+  | .leave x :: h => if first h = some x then none else first h
+
+def whole (h : List (Ev R)) (y : R) : Prop := first h = none ∨ first h = some y
+
+/-- **Title to the whole of a thing that holds two shuts out a newcomer while there is a place.** -/
+theorem whole_refuses (k : Nat) (two : 2 ≤ k) (x y : R) (ne : y ≠ x) :
+    ¬ whole [Ev.use x] y ∧ (inside k [Ev.use x]).length < k ∧ cong k [Ev.use x] y := by
+  have l : (inside k [Ev.use x]).length < k := by
+    have : 0 < k := by omega
+    simp [inside, this]; omega
+  exact ⟨by simp [whole, first, ne.symm], l, Or.inr l⟩
+
+end AE.Idle
