@@ -118,6 +118,7 @@ digraph premises {
   "#105" [fillcolor="#dddddd", color="#555555", label=<<b>#105</b><br/>R28 adopted in<br/>its mixed reading>];
   "#106" [fillcolor="#dddddd", color="#555555", label=<<b>#106</b><br/>A recall moves<br/>permission, not the thing>];
   "#107" [fillcolor="#dddddd", color="#555555", label=<<b>#107</b><br/>F10 with interests<br/>that overlap>];
+  "#108" [fillcolor="#dddddd", color="#555555", label=<<b>#108</b><br/>Each owner's<br/>consent, recorded>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -552,6 +553,12 @@ digraph premises {
   "F1" -> j73 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F10" -> j73 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j73 -> "#107" [color="#2b62b5", penwidth=1.3];
+  j74 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j74 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j74 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j74 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j74 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j74 -> "#108" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

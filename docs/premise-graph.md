@@ -100,6 +100,7 @@ on its own line.
 | R28 adopted in its mixed reading (#105) | R15, R25, R28 |
 | A recall moves permission, not the thing (#106) | argumentative justification, universality, R5, R6, R7, R17, R19, R21, R23, R25, F9 |
 | F10 with interests that overlap (#107) | R28, R29, F1, F10 |
+| Each owner's consent, recorded (#108) | R5, R19, R21, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -223,6 +224,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #105 | result | R28 adopted in its mixed reading |
 | #106 | result | A recall moves permission, not the thing |
 | #107 | result | F10 with interests that overlap |
+| #108 | result | Each owner's consent, recorded |
 
 ## The dependencies
 
@@ -304,6 +306,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #105 | used by | R15 + R25 + R28 | `mixed_sure`, `mixed_enforces`, `no_observer_rule` |
 | #106 | used by | R5 + R6 + R7 + R19 + R21 + R24 | `fetch_failed`, `fetch_wrongs_no_one`, `recall_ends_leave` |
 | #107 | used by | R28 + R29 + F1 + F10 | `overlap_conflict`, `whole_body`, `except_exact`, `lasting_rival` |
+| #108 | used by | R5 + R19 + R21 + R25 | `admitted_by_all`, `one_blocks`, `used_up` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

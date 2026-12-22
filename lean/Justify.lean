@@ -10677,7 +10677,7 @@ inductive Ev (R : Type) where
   | lend (x y : R)
   | fetch (x : R)
   | admit (x y : R)
-  /-- all the owners together admit another -/
+  /-- all the owners together admit another; the order they are named in doesn't matter (#108) -/
   | join (xs : List R) (y : R)
   /-- one co-owner passes its share on -/
   | pass (x y : R)
@@ -10697,7 +10697,7 @@ def step : Ev R → St R → St R
   | .lend x y, s => if s.owners = [x] ∧ y ≠ x then ⟨[x], some y, none⟩ else s
   | .fetch x, s => if s.owners = [x] then ⟨[x], none, none⟩ else s
   | .admit x y, s => if s.owners = [x] ∧ y ≠ x ∧ s.guest = none then ⟨[x, y], none, s.user⟩ else s
-  | .join xs y, s => if s.owners = xs ∧ xs ≠ [] ∧ y ∉ xs ∧ s.guest = none then ⟨xs ++ [y], none, s.user⟩ else s
+  | .join xs y, s => if s.owners.Perm xs ∧ xs ≠ [] ∧ y ∉ xs ∧ s.guest = none then ⟨s.owners ++ [y], none, s.user⟩ else s
   | .pass x y, s =>
     if x ∈ s.owners ∧ y ∉ s.owners ∧ s.guest = none then
       ⟨s.owners.map (fun z => if z = x then y else z), none, if s.user = some x then none else s.user⟩
@@ -10818,7 +10818,7 @@ theorem c_share (x : R) (h : List (Ev R)) (m : x ∈ (st h).owners) : ∀ l : Li
                    · next c => rw [c.1] at i; simp at i; simp [i]
                    · exact i
     | join xs b => simp only [step]; split
-                   · next c => rw [c.1] at i; exact List.mem_append_left _ i
+                   · exact List.mem_append_left _ i
                    · exact i
     | pass a b =>
       have ax : a ≠ x := fun e => np b (e ▸ List.mem_cons_self ..)
@@ -11440,12 +11440,12 @@ namespace AE.Combined
 variable {R : Type} [DecidableEq R]
 
 /-- **A partner admitted by all may use it as they may.** -/
-theorem c_join (h : List (Ev R)) (xs : List R) (z : R) (o : (st h).owners = xs) (ne : xs ≠ []) (n : z ∉ xs) (g : (st h).guest = none)
+theorem c_join (h : List (Ev R)) (xs : List R) (z : R) (o : (st h).owners.Perm xs) (ne : xs ≠ []) (n : z ∉ xs) (g : (st h).guest = none)
     (u : (st h).user = none) (y : R) : may (.join xs z :: h) y ↔ y ∈ xs ∨ y = z := by
-  simp [may, st, step, o, ne, n, g, u, mayS]
+  simp [may, st, step, o, ne, n, g, u, mayS, o.mem_iff]
 
 /-- **Owners short of all admit no one.** -/
-theorem join_unanimous (h : List (Ev R)) (xs : List R) (z : R) (o : (st h).owners ≠ xs) : st (.join xs z :: h) = st h := by
+theorem join_unanimous (h : List (Ev R)) (xs : List R) (z : R) (o : ¬ (st h).owners.Perm xs) : st (.join xs z :: h) = st h := by
   simp [st, step, o]
 
 /-- **Passing a share takes nothing from the partners.** -/
@@ -12108,3 +12108,170 @@ theorem both_minimal : ∀ s ∈ [(fun b : Bool => b = true), (fun b => b = fals
   · exact u
 
 end AE.Interests
+
+/-! ## Each owner's consent, recorded (#108)
+
+`join xs y` (#99) said that `xs` together admit `y`, and compared `xs` with the owners as a list: the same owners named in another order admitted no one, and nothing recorded
+that each had agreed. Now the order doesn't matter (`join_order`), and a layer above the rule records approvals one by one. An owner agrees to a partner or takes that back; the
+partner is admitted at the approval that completes the set. The layer writes the `join` itself, naming the owners there are, so every result about the rule holds of what it writes.
+* An approval counts only from an owner and lapses when its maker stops being one (`by_owners`), and each that counts was given and not taken back since (`recorded`).
+* A partner admitted this way has the approval of every owner (`admitted_by_all`), and when every owner has approved it is admitted (`all_admit`).
+* One owner's silence is enough to keep a newcomer out (`one_blocks`), and approvals are used up when they admit, so a partner that leaves isn't let back in on old ones (`used_up`).
+Not modelled: the newcomer's own acceptance, a convention as for gifts (it may give the share up at once), and approval with conditions. -/
+
+namespace AE.Consent
+
+open AE.Combined (st step)
+
+variable {R : Type} [DecidableEq R]
+
+omit [DecidableEq R] in
+theorem perm_ne {a b : List R} (p : a.Perm b) : a ≠ [] ↔ b ≠ [] := by
+  constructor
+  · rintro n rfl; exact n p.eq_nil
+  · rintro n rfl; exact n p.symm.eq_nil
+
+/-- **The order in which the owners are named doesn't matter.** -/
+theorem join_order (h : List (AE.Combined.Ev R)) (xs ys : List R) (y : R) (p : xs.Perm ys) : st (.join xs y :: h) = st (.join ys y :: h) := by
+  have a : (st h).owners.Perm xs ↔ (st h).owners.Perm ys := ⟨fun q => q.trans p, fun q => q.trans p.symm⟩
+  simp only [st, step, a, perm_ne p, p.mem_iff]
+
+inductive Act (R : Type) where
+  | ev (e : AE.Combined.Ev R)
+  | agree (x y : R)
+  | retract (x y : R)
+
+def isJoin : AE.Combined.Ev R → Bool
+  | .join _ _ => true
+  | _ => false
+
+/-- Every owner's approval of `y` is in `A`, and the thing can take a partner. -/
+def Ready (h : List (AE.Combined.Ev R)) (A : List (R × R)) (y : R) : Prop :=
+  (∀ o ∈ (st h).owners, (o, y) ∈ A) ∧ y ∉ (st h).owners ∧ (st h).guest = none
+
+instance (h : List (AE.Combined.Ev R)) (A : List (R × R)) (y : R) : Decidable (Ready h A y) := by unfold Ready; infer_instance
+
+/-- What the rule's own history is, and the approvals that stand. A bare `join` isn't an act here: only approvals admit. -/
+def run : List (Act R) → List (AE.Combined.Ev R) × List (R × R)
+  | [] => ([], [])
+  | .ev e :: h => if isJoin e then run h else (e :: (run h).1, (run h).2.filter fun p => p.1 ∈ (st (e :: (run h).1)).owners)
+  | .agree x y :: h =>
+    if x ∈ (st (run h).1).owners then
+      if Ready (run h).1 ((x, y) :: (run h).2) y then (.join (st (run h).1).owners y :: (run h).1, (run h).2.filter fun p => p.2 ≠ y)
+      else ((run h).1, (x, y) :: (run h).2)
+    else run h
+  | .retract x y :: h => ((run h).1, (run h).2.filter fun p => p ≠ (x, y))
+
+def owners (h : List (Act R)) : List R := (st (run h).1).owners
+
+theorem join_adds (h : List (AE.Combined.Ev R)) (y : R) (ne : (st h).owners ≠ []) (n : y ∉ (st h).owners) (g : (st h).guest = none) :
+    (st (.join (st h).owners y :: h)).owners = (st h).owners ++ [y] := by
+  simp [st, step, ne, n, g]
+
+/-- **Only owners' approvals stand.** -/
+theorem by_owners : ∀ (h : List (Act R)) p, p ∈ (run h).2 → p.1 ∈ owners h := by
+  intro h
+  induction h with
+  | nil => intro p m; cases m
+  | cons e h ih =>
+    intro p
+    unfold owners at *
+    cases e with
+    | ev e =>
+      simp only [run]; split
+      · exact ih p
+      · intro m; simpa using (List.mem_filter.1 m).2
+    | agree x y =>
+      simp only [run]; split
+      · next o =>
+        split
+        · next r =>
+          intro m
+          rw [join_adds _ _ (List.ne_nil_of_mem o) r.2.1 r.2.2]
+          exact List.mem_append_left _ (ih p (List.mem_filter.1 m).1)
+        · intro m
+          rcases List.mem_cons.1 m with rfl | m
+          · exact o
+          · exact ih p m
+      · exact ih p
+    | retract x y => intro m; exact ih p (List.mem_filter.1 m).1
+
+/-- **Every approval that stands was given, and not taken back since.** -/
+theorem recorded (x y : R) : ∀ h : List (Act R), (x, y) ∈ (run h).2 → ∃ l h', h = l ++ .agree x y :: h' ∧ Act.retract x y ∉ l := by
+  intro h
+  induction h with
+  | nil => intro m; cases m
+  | cons e h ih =>
+    have up : (x, y) ∈ (run h).2 → e ≠ .retract x y → ∃ l h', e :: h = l ++ .agree x y :: h' ∧ Act.retract x y ∉ l := by
+      intro m n
+      obtain ⟨l, h', q, r⟩ := ih m
+      exact ⟨e :: l, h', by rw [q]; rfl, fun k => (List.mem_cons.1 k).elim (fun k => n k.symm) r⟩
+    cases e with
+    | ev e =>
+      simp only [run]; split
+      · intro m; exact up m (by simp)
+      · intro m; exact up (List.mem_filter.1 m).1 (by simp)
+    | agree a b =>
+      simp only [run]; split
+      · split
+        · intro m; exact up (List.mem_filter.1 m).1 (by simp)
+        · intro m
+          rcases List.mem_cons.1 m with q | m
+          · cases q; exact ⟨[], h, rfl, by simp⟩
+          · exact up m (by simp)
+      · intro m; exact up m (by simp)
+    | retract a b =>
+      intro m
+      have k := List.mem_filter.1 m
+      exact up k.1 (by rintro q; cases q; simp at k)
+
+/-- **A partner admitted has every owner's approval**: the one who completes it, and each other's, standing. -/
+theorem admitted_by_all (h : List (Act R)) (x y z : R) (n : z ∉ owners h) (m : z ∈ owners (.agree x y :: h)) :
+    z = y ∧ x ∈ owners h ∧ ∀ o ∈ owners h, o = x ∨ (o, y) ∈ (run h).2 := by
+  unfold owners at *
+  simp only [run] at m
+  split at m
+  · next o =>
+    split at m
+    · next r =>
+      rw [join_adds _ _ (List.ne_nil_of_mem o) r.2.1 r.2.2] at m
+      rcases List.mem_append.1 m with m | m
+      · exact absurd m n
+      · refine ⟨List.mem_singleton.1 m, o, fun w k => ?_⟩
+        rcases List.mem_cons.1 (r.1 w k) with q | q
+        · exact Or.inl (congrArg Prod.fst q)
+        · exact Or.inr q
+    · exact absurd m n
+  · exact absurd m n
+
+/-- **When every owner has approved, the partner is in.** -/
+theorem all_admit (h : List (Act R)) (x y : R) (o : x ∈ owners h) (n : y ∉ owners h) (g : (st (run h).1).guest = none)
+    (a : ∀ w ∈ owners h, w ≠ x → (w, y) ∈ (run h).2) : owners (.agree x y :: h) = owners h ++ [y] := by
+  unfold owners at *
+  have r : Ready (run h).1 ((x, y) :: (run h).2) y := ⟨fun w k => by
+    by_cases e : w = x
+    · subst e; exact List.mem_cons_self ..
+    · exact List.mem_cons_of_mem _ (a w k e), n, g⟩
+  simp only [run, o, r, ite_true]
+  exact join_adds _ _ (List.ne_nil_of_mem o) n g
+
+/-- **One owner's silence keeps a newcomer out.** -/
+theorem one_blocks (h : List (Act R)) (x y w : R) (k : w ∈ owners h) (wx : w ≠ x) (s : (w, y) ∉ (run h).2) : (run (.agree x y :: h)).1 = (run h).1 := by
+  have r : ¬ Ready (run h).1 ((x, y) :: (run h).2) y := fun r => by
+    rcases List.mem_cons.1 (r.1 w k) with q | q
+    · exact wx (congrArg Prod.fst q)
+    · exact s q
+  simp only [run, r, ite_false]; split <;> rfl
+
+/-- **Approvals are used up when they admit.** -/
+theorem used_up (h : List (Act R)) (x y : R) (n : y ∉ owners h) (m : y ∈ owners (.agree x y :: h)) (w : R) : (w, y) ∉ (run (.agree x y :: h)).2 := by
+  unfold owners at *
+  simp only [run] at m ⊢
+  split at m
+  · next o =>
+    split at m
+    · next r => simp only [o, r, ite_true]; intro k; simpa using (List.mem_filter.1 k).2
+    · exact absurd m n
+  · exact absurd m n
+
+end AE.Consent
