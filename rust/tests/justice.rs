@@ -253,3 +253,35 @@ fn simultaneous_strikes() {
     let m = f_strikes(&ctx, Mid { s, before: 0, arming: 0 });
     assert_eq!(m.s.alive & (bit(0) | bit(1)), 0, "each struck the other in the same round");
 }
+
+/// Whoever attacked a life is held, whether or not anyone died of it (premises.md #131): a blow that failed, or arming
+/// itself and refusing to stand down. With the line at killers only, both go free after a round.
+#[test]
+fn attacks_on_a_life() {
+    use ae::ctx::bit;
+    use ae::state::wrong;
+    for p in [Params { blows: true, ..Params::default() }, Params { prepared: true, ..Params::default() }] {
+        let mut again = [0, 0];
+        for life in [false, true] {
+            let ctx = Ctx::new(Params { life, ..p });
+            let (removed, _) = check(Params { life, ..p }, 2);
+            assert_eq!(removed, 0);
+            let d = bit(ctx.d_unit(0));
+            let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+            for rnd in 0..3 {
+                let mut next = FxHashMap::default();
+                for st in &layer {
+                    for s in enforce_options_at(&ctx, st, rnd) {
+                        // held in the round after it was held already, having killed nobody
+                        again[life as usize] += (st.disabled & s.disabled & s.revealed & d != 0 && s.wrong[0] == wrong::LIFE) as usize;
+                    }
+                    if rnd < 2 {
+                        step(&ctx, st, rnd, &mut next);
+                    }
+                }
+                layer = next.into_keys().collect();
+            }
+        }
+        assert!(again[0] == 0 && again[1] > 0, "{again:?}");
+    }
+}

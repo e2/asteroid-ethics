@@ -458,6 +458,7 @@ pub fn show_example(ctx: &Ctx, h: usize, want: &str) -> String {
                 let strike = match m.strike {
                     Strike::None => "no strike".to_string(),
                     Strike::Kill(u) => format!("kills {}", ctx.name(u)),
+                    Strike::Miss(u) => format!("strikes at {} and fails", ctx.name(u)),
                     Strike::Take(u) => format!("takes from {}", ctx.name(u)),
                     Strike::Arm => "prepares a kill".to_string(),
                     Strike::Impose(u) => format!("imposes a burden on {}", ctx.name(u)),

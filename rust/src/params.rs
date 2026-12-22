@@ -370,18 +370,22 @@ pub struct Params {
     pub estate: Estate,
     /// what is done with a proven killer
     pub killer: Killer,
+    /// with `--killer held`, hold also whoever attacked a life and killed nobody (premises.md #130, #131)
+    pub life: bool,
+    /// a blow meant to kill may fail
+    pub blows: bool,
 }
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, consequence: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Held }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, consequence: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false }
     }
 }
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
     /// --nf N --nd N --nl N --defence all|choice|hired --surcharge on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed|may --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
-    /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --killer removed|disabled|held --estate agreed|victim|own
+    /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --killer removed|disabled|held --life on|off --blows on|off --estate agreed|victim|own
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
         let mut rest = Vec::new();
@@ -436,6 +440,8 @@ impl Params {
                     }
                 }
                 "--estate" => p.estate = Estate::parse(&val(&mut i)).expect("estate: agreed victim own"),
+                "--life" => p.life = on(&val(&mut i)),
+                "--blows" => p.blows = on(&val(&mut i)),
                 "--killer" => p.killer = Killer::parse(&val(&mut i)).expect("killer: removed disabled held"),
                 "--custody" => p.custody = Custody::parse(&val(&mut i)).expect("custody: begun future custodial"),
                 _ => rest.push(a.to_string()),

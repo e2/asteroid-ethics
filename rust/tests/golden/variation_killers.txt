@@ -16,3 +16,15 @@ understate it; whether any story fails, at any length (every reachable state, 2F
   a kill shows beforehand        removed    never fails
   a kill shows beforehand        disabled   never fails
   a kill shows beforehand        held       never fails
+
+held: killers only, or whoever attacked a life, a failed blow or a threat among them (premises.md #131)
+                                    killers only              any attack           
+  world                           h    unit lost    failing    unit lost    failing
+  2F, blows may fail              2       28.57%      0.00%       28.57%      0.00%
+  2F, 1 class, blows may fail     3       28.57%      0.00%       28.57%      0.00%
+  3F, 1 class, blows may fail     2       30.00%      0.00%       30.00%      0.00%
+  2F, a kill shows beforehand     3        0.00%      0.00%        0.00%      0.00%
+  2F, blows may fail             killers only never fails
+  2F, blows may fail             any attack   never fails
+  2F, a kill shows beforehand    killers only never fails
+  2F, a kill shows beforehand    any attack   never fails

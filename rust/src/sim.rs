@@ -625,6 +625,9 @@ impl Builder<'_> {
                     self.ps.alive &= !(bit(v) & !ps_after.alive);
                     self.beat(format!("{RED}{dn} smashes {}{}{OFF}", ctx.name(v), if dead { ": destroyed" } else { "" }));
                 }
+                Strike::Miss(v) => {
+                    self.beat(format!("{} strikes at {} and fails", ctx.name(d), ctx.name(v)));
+                }
                 Strike::Arm => {
                     self.ps.armed |= ps_after.armed & bit(d);
                     self.beat(format!("{RED}{dn} charges its drill at the others{OFF}"));
@@ -1724,6 +1727,7 @@ fn verdict(o: &Outcome) -> String {
             Success::DisabledForTaking => "the thief was stopped and the ore returned",
             Success::Dismantled => "the killer was dismantled",
             Success::Held => "the killer was held",
+            Success::HeldForLife => "whoever attacked a life was held",
             Success::DisabledForKill => "the killer was stopped",
             Success::Excluded => "the rogue was cut off",
             Success::Pardoned => "the victim pardoned the rogue",

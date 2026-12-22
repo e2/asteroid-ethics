@@ -28,7 +28,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
     R7″ and consistent only under R7′ (#17, #35);
   - **incapacitation:** restraint of an aggressor after its act until it **settles**: its victims are made
     whole, or they pardon it. It is consistent under R7‴ (the exemption until settlement, which after the
-    act covers restraint only) and R7′, refuted under R7 (#52). The kernel uses it for killers only (#128).
+    act covers restraint only) and R7′, refuted under R7 (#52). The kernel uses it for attacks on a life only, whether or not anyone died (#128, #131).
   The model has no term for punishment and no use for one. Its norms say what force may be used against
   whom, never why: a purpose such as retribution or deterrence adds no permission the test doesn't give
   (literature KP2), and for a robot, damage beyond what stops or restores fixes nothing. Where a source

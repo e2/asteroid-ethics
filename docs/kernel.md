@@ -125,7 +125,7 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 | Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
 | Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
 | Kill | The victim can't be given back. The killer is held, in every round in which someone able with proof holds it, until the heir pardons it (R7‴, premises.md #128), and its estate goes to the victim's heir at once. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
-| A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is disabled for the round, which disarms it. An honest unit always complies, so nobody is stopped for a mistake. |
+| A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is held as a killer is, until a member pardons it (R7‴, premises.md #131), and is disarmed. An honest unit always complies, so nobody is stopped for a mistake. |
 
 **The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death nothing certain is owed in goods (premises.md #119), so a killer's whole estate can't be claimed as compensation from one that never
 agreed. Among members it is a term of joining, a covenant (premises.md #53). A promise alone wouldn't bind (#18), so it holds for what a member has set aside for it, as a pledge is, or leaves by its own will. An outsider that kills owes only what is certain, and the
@@ -245,7 +245,7 @@ Who defends (`--defence`):
   Nothing makes anyone defend.
 - `hired`: a functional unit defends itself unless it has hired a defender (a defer of the defence class);
   every unit that has promised defence (a cover of the defence class) defends; nobody else does.
-**A killer is held** until its victim's heir pardons it (the author's decision, 22 December 2026). This is restraint after the act and needs R7‴, adopted for this case only; the reasons and the price are in premises.md #128. Until then it was removed,
+**A killer is held** until its victim's heir pardons it (the author's decision, 22 December 2026), and so is whoever attacked a life and killed nobody: one that armed itself and refused to stand down, or whose blow failed (`--blows on`). This is restraint after the act and needs R7‴, adopted for attacks on a life only; the reasons and the price are in premises.md #128, #130 and #131. `--life off` holds killers only. Until then it was removed,
 which the premises adopted don't support (premises.md #121). Under necessity (R29, #118) a killer may be removed only where nothing that is sure to stop it takes less, and disabling
 does. Agreeing to it beforehand doesn't help, since a body can't be let go. `--killer` chooses what is done: `held` (the default), disabled in every round in which someone able with proof does it; `disabled` for the round; or `removed`, the earlier rule. `ae variation killers` compares them. Held, a killer never wins (2F, every horizon), so survival doesn't need removal.
 Disabled for one round at a time it can wipe out a community that gets no warning, and where a kill shows beforehand (W7) it can't.
@@ -399,7 +399,7 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | summaries of the norm set | `ae reach --nf 3 --maxd 3 --summary noclass\|bound\|live`: no projection of norms is a bisimulation (class erased: 9,528 of 18,508 classes behave differently; holder erased: 19,209 of 28,824; live units only: merges nothing) | — |
 | what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, so a fixpoint exists in principle, though not one a search can feasibly reach; an invariant for every horizon is one about norms (Lean `safety_every_horizon` reduces every horizon to one) | — |
 | 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
-| the counts of states in this section | taken with `--estate victim --killer removed`; the defaults now also record whether a killer was a member, and keep a held killer alive, which adds a few (2F: 39,356) and changes no conclusion checked | |
+| the counts of states in this section | taken with `--estate victim --killer removed`; the defaults now also record whether a killer was a member, and keep a held killer alive, which adds a few (2F: 39,356; with W7, where a refusal to stand down is held as well, 58,956) and changes no conclusion checked | |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
 
 What becomes of D (2F, h=3): held for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,
@@ -1070,8 +1070,8 @@ code asserts it): the community enforcing instead. Both continue in character to
 | | 2F 1D, h=3 | 3F 1D, h=2 | 2F 1D, `--prepared`, h=3 |
 |---|---|---|---|
 | in character: a functional unit answered, or one killed by another | none | none | none |
-| mistakes (takings, breaches, preparations): new outcomes | none (54,728) | none (6,714) | none (73,650) |
-| imprudent norms: new outcomes | 12 of 15,368, a gap, no failure | none (1,102) | none (20,696) |
+| mistakes (takings, breaches, preparations): new outcomes | none (54,728) | none (6,714) | none (90,794) |
+| imprudent norms: new outcomes | 12 of 15,368, a gap, no failure | none (1,102) | none (25,606) |
 | imprudent pardons of a killer: new outcomes, failures among them | 72 of 72, a failure | 63 of 63, no failure | (none offered) |
 | a deviant, or another unit, answered | never | never | never |
 
@@ -1226,7 +1226,7 @@ longer rests on restraint until settlement (R7‴, §5.3).
   parties choose;
 - claims passing by will, and a killer's estate to its victim's heir;
 - the victim's (or heir's) right to pardon, and holding a killer until then,
-  consistent under restraint until settlement (R7‴), adopted for this case and not derived (§5.3);
+  consistent under restraint until settlement (R7‴), adopted for attacks on a life and not derived (§5.3);
 - the burden of proof on whoever uses force, and with it the demand to stand down before force against a
   threat.
 

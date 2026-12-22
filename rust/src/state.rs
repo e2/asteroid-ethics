@@ -66,9 +66,12 @@ pub mod wrong {
     pub const HACK: u8 = 3;
     /// it imposed a burden (Params.burdens: instrument), and did nothing graver
     pub const IMPOSE: u8 = 4;
-    /// How grave a wrong is: a kill outweighs a compromise, which outweighs a taking or an imposed burden.
+    /// it attacked a life and killed nobody: a blow that failed (Params.blows), or arming itself and refusing to stand
+    /// down (Params.killer: held)
+    pub const LIFE: u8 = 5;
+    /// How grave a wrong is: a kill outweighs an attack on a life that killed nobody, which outweighs a compromise, which outweighs a taking or an imposed burden.
     pub fn rank(w: u8) -> u8 {
-        [0, 1, 3, 2, 1][w as usize]
+        [0, 1, 4, 2, 1, 3][w as usize]
     }
 }
 
@@ -213,6 +216,8 @@ pub enum DProp {
 pub enum Strike {
     None,
     Kill(Unit),
+    /// a blow meant to kill that fails (Params.blows)
+    Miss(Unit),
     Take(Unit),
     /// a visible preparation for a kill (Params.prepared)
     Arm,

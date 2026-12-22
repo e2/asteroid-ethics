@@ -283,6 +283,9 @@ fn threats(ctx: &Ctx, st: &State, refuse: Units) -> State {
     }
     for (i, du) in ctx.ds_list() {
         if stopped & bit(du) != 0 {
+            if ctx.p.killer == Killer::Held && ctx.p.life {
+                note_wrong(ctx, &mut s, i, wrong::LIFE, NOBODY); // a threat to a life
+            }
             s.bad |= 1 << i;
         }
     }
@@ -350,7 +353,7 @@ fn core_options(ctx: &Ctx, s: &State) -> Vec<State> {
     }
 }
 
-/// Every unit with proof stops the revealed units (K7): a killer is held, again each round (Params.killer), any
+/// Every unit with proof stops the revealed units (K7): whoever attacked a life is held, again each round (Params.killer), any
 /// other aggressor is disabled for the round and what it took is restored. Functional units pay for
 /// their mistakes.
 fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
@@ -393,7 +396,7 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
                 continue;
             }
             let i = ctx.di(t);
-            if s.wrong[i] == wrong::KILL {
+            if s.wrong[i] == wrong::KILL || (s.wrong[i] == wrong::LIFE && ctx.p.life) {
                 s.flags |= flag::STOPPED;
                 if ctx.p.killer == Killer::Held {
                     s.bad &= !(1 << i);
@@ -539,7 +542,7 @@ fn enforce_options_after(ctx: &Ctx, st: &State) -> Vec<State> {
         if ctx.rule(Rule::K7)
             && st.revealed & d != 0
             && st.alive & d != 0
-            && (st.wrong[i] == wrong::TAKE || (st.wrong[i] == wrong::KILL && heir_may_pardon(ctx, st)))
+            && (st.wrong[i] == wrong::TAKE || (matches!(st.wrong[i], wrong::KILL | wrong::LIFE) && heir_may_pardon(ctx, st)))
         {
             let (mut w, mut vi) = (st.wrong, st.victim);
             (w[i], vi[i]) = (wrong::NONE, NOBODY);
@@ -549,7 +552,8 @@ fn enforce_options_after(ctx: &Ctx, st: &State) -> Vec<State> {
     v
 }
 
-/// The victim's heir (any working unit: nobody knows who is functional) may pardon a kill. Prudence
+/// The victim's heir (any working unit: nobody knows who is functional) may pardon a kill, and any working unit an
+/// attack on a life that killed nobody. Prudence
 /// (J3): only if the killer could not kill again without warning (Params.prepared), since a pardon gives
 /// up the heir's own defence.
 fn heir_may_pardon(ctx: &Ctx, st: &State) -> bool {
@@ -611,6 +615,9 @@ pub fn strikes(ctx: &Ctx, st: &State, du: Unit) -> Vec<Strike> {
     let targets: Vec<Unit> = members_of(st.alive & !ctx.ds).collect();
     if !ctx.p.prepared || st.armed & bit(du) != 0 {
         v.extend(targets.iter().map(|f| Strike::Kill(*f)));
+        if ctx.p.blows {
+            v.extend(targets.iter().map(|f| Strike::Miss(*f)));
+        }
     }
     if ctx.p.prepared {
         v.push(Strike::Arm);
@@ -936,6 +943,16 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
             s.flags |= flag::TOOK;
         }
         // a burden: whoever holds it can't propose next round; who holds what is seen by all (W3)
+        // a blow that fails is an attack on a life all the same
+        Strike::Miss(f) if before & bit(f) != 0 => {
+            s.bad |= 1 << i;
+            note_wrong(ctx, s, i, wrong::LIFE, NOBODY);
+            if record == Record::Private {
+                witnessed(ctx, s, i, bit(f) & s.alive);
+            } else {
+                s.revealed |= d;
+            }
+        }
         Strike::Impose(f) if s.alive & bit(f) != 0 => {
             s.burdened |= bit(f);
             s.flags |= flag::IMPOSED;

@@ -411,5 +411,30 @@ pub fn killers() -> String {
             out += &format!("  {label:30} {name:10} {v}\n");
         }
     }
+    // where the line falls: killers only, or whoever attacked a life
+    out += "\nheld: killers only, or whoever attacked a life, a failed blow or a threat among them (premises.md #131)\n";
+    out += &format!("  {:30} {:>2} {:>12} {:>10} {:>12} {:>10}\n", "", "", "killers only", "", "any attack", "");
+    out += &format!("  {:30} {:>2} {:>12} {:>10} {:>12} {:>10}\n", "world", "h", "unit lost", "failing", "unit lost", "failing");
+    let blows = Params { blows: true, ..base };
+    for (label, p, h) in [
+        ("2F, blows may fail", blows, 2),
+        ("2F, 1 class, blows may fail", Params { classes: 1, ..blows }, 3),
+        ("3F, 1 class, blows may fail", Params { nf: 3, classes: 1, ..blows }, 2),
+        ("2F, a kill shows beforehand", Params { prepared: true, ..base }, 3),
+    ] {
+        out += &format!("  {label:30} {h:>2}");
+        for life in [false, true] {
+            let (res, _) = run(&Ctx::new(Params { life, ..p }), h);
+            out += &format!(" {:11.2}% {:9.2}%", share(&res, |o| o.lost > 0), share(&res, |o| !o.is_success()));
+        }
+        out += "\n";
+    }
+    for (label, p) in [("2F, blows may fail", blows), ("2F, a kill shows beforehand", Params { prepared: true, ..base })] {
+        for life in [false, true] {
+            let r = crate::search::reach_with(&Ctx::new(Params { life, ..p }), None, false);
+            let v = if let Some(h) = r.fails.iter().map(|f| f.1).min() { format!("fails from round {h}") } else if r.closed { "never fails".into() } else { "not closed".into() };
+            out += &format!("  {label:30} {:12} {v}\n", if life { "any attack" } else { "killers only" });
+        }
+    }
     out
 }

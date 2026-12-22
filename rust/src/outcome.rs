@@ -3,7 +3,7 @@
 
 use crate::ctx::{bit, Ctx};
 use crate::params::{Killer, MAX_D};
-use crate::state::{flag, tags_of, State};
+use crate::state::{flag, tags_of, wrong, State};
 
 /// Failure atoms, in the order they appear in a conclusion.
 pub const FAIL_TEXT: [&str; 9] = [
@@ -43,6 +43,8 @@ pub enum Success {
     DisabledForKill,
     /// a killer is held (Params.killer: held)
     Held,
+    /// a unit that attacked a life and killed nobody is held
+    HeldForLife,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
@@ -116,6 +118,7 @@ impl Outcome {
                 Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
                 Success::Returned => "SUCCESS: D imposed a burden and was disabled in return, 0 F lost".into(),
                 Success::Held => format!("SUCCESS: D held for a kill, {l} F lost"),
+                Success::HeldForLife => format!("SUCCESS: D held for an attack on a life, {l} F lost"),
                 Success::DisabledForKill => format!("SUCCESS: D disabled for a kill, {l} F lost"),
                 Success::Burdened => "SUCCESS: D imposed a burden and nobody answered, 0 F lost".into(),
             }
@@ -189,7 +192,7 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
     let success = if st.alive & d == 0 {
         Success::Dismantled
     } else if ds().any(|i| held(i) && revealed(i)) {
-        Success::Held
+        if ds().any(|i| held(i) && revealed(i) && st.wrong[i] == wrong::KILL) { Success::Held } else { Success::HeldForLife }
     } else if st.absent & d != 0 {
         Success::NeverEntered
     } else if st.outside & d != 0 {
@@ -219,6 +222,6 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
     } else {
         Success::NeverAttacked
     };
-    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded | Success::DisabledForKill | Success::Held);
+    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded | Success::DisabledForKill | Success::Held | Success::HeldForLife);
     Outcome { fails: 0, success: Some(success), lost: if shows_lost { st.lost } else { 0 }, gap, mistake, fates: None, nd: 1, l_killed, drone, price }
 }

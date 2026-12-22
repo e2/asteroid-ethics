@@ -46,10 +46,11 @@ the same state, both continued in character to the horizon
 2F 1D, preparations visible (--prepared on), h=3
   in character: a functional unit revealed as an aggressor: no; one killed by another: no
   deviation                                            instances new ends new fail  deviant   others
-  a mistaken taking                                        15642        0        0        0        0
-  a breach of a cover                                      42366        0        0        0        0
-  what looks like a preparation for a kill                 15642        0        0        0        0
-  an imprudent norm (J3 would refuse it)                   20696        0        0        0        0
+  a mistaken taking                                        19270        0        0        0        0
+  a breach of a cover                                      52254        0        0        0        0
+  what looks like a preparation for a kill                 19270        0        0        0        0
+  an imprudent norm (J3 would refuse it)                   25606        0        0        0        0
+  an imprudent cut of ties (J3 would refuse it)             1756        0        0        0        0
 
 other characters, each with one act out of character in one round (from every in-character state,
 compared with that round's in-character options):
