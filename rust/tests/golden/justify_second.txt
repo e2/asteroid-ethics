@@ -1,0 +1,24 @@
+# justify second
+results proved in Lean, written a second time and tested over small cases
+
+  force where act and dialogue share something     #107        holds in all 4096 cases
+  partners come in by every owner's word           #108        holds in all 7095 cases
+  a thing that holds so many users                 #109        holds in all 428 cases
+  the needy first                                  #110, #126  holds in all 27 cases
+  evidence: access and a copy                      #111        holds in all 737 cases
+  when uses fill the whole                         #112        holds in all 266240 cases
+  claims and wrongs in turn: one division          #123, #136  holds in all 118098 cases
+  a loss its victim could have averted             #123, #133  holds in all 144 cases
+  who bears a loss                                 #124, #138  holds in all 2338 cases
+  a pause or an end                                #125, #134  holds in all 4374 cases
+  what spoils a use                                #127        holds in all 4160 cases
+  who is held, and what it does to a debt          #130, #131  holds in all 48 cases
+  goods a debtor passes on or uses up              #129, #136  holds in all 163500 cases
+  the claim follows the place                      #132        holds in all 7263 cases
+  letting a held attacker go: one rule             #135        holds in all 16384 cases
+  an owner gone without a will                     #137        holds in all 4096 cases
+  a reserve that keeps up with arrivals            #138        holds in all 8192 cases
+  whom doubt protects                              #139        holds in all 4096 cases
+
+not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
+would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

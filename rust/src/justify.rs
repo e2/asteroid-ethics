@@ -1874,7 +1874,7 @@ pub fn run(args: &[String]) -> String {
         Some("reach") => crate::reach::report(),
         Some("duties") => crate::duties::report(),
         Some("wrongs") => crate::wrongs::report(),
-        Some("later") => crate::later::report(),
+        Some("second") => crate::second::report(),
         Some("union-table") => crate::wrongs::union_table(),
         Some("exec-table") => exec_table(),
         Some("labelled-table") => labelled_table(),
@@ -1883,7 +1883,7 @@ pub fn run(args: &[String]) -> String {
             let w = |o: &Opts| reflect(o).err().unwrap_or_else(|| "passes".into());
             format!("{}\n  coupled: {}\n  split:   {}\n", s.name(), w(&o), w(&Opts { split: true, ..o }))
         }).collect(),
-        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|surplus|parts|characterise|openness|reach|duties|wrongs|later|union-table|exec-table|witnesses|premises] [options], not {x}"),
+        Some(x) => panic!("ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|surplus|parts|characterise|openness|reach|duties|wrongs|second|union-table|exec-table|witnesses|premises] [options], not {x}"),
     }
 }
 
@@ -1933,10 +1933,23 @@ pub const JOBS: [(&str, &str); 45] = [
     ("reach", "reach"),
     ("duties", "duties"),
     ("wrongs", "wrongs"),
-    ("later", "later"),
+    ("second", "second"),
 ];
 
 pub fn golden(args: &str) -> String {
     let a: Vec<String> = args.split_whitespace().map(String::from).collect();
     format!("# justify {args}\n{}", run(&a))
+}
+
+#[cfg(test)]
+mod job_names {
+    /// Two jobs with one name would write one golden file, and one report would go unchecked.
+    #[test]
+    fn differ() {
+        let mut names: Vec<_> = super::JOBS.iter().map(|j| j.0).collect();
+        names.sort();
+        let n = names.len();
+        names.dedup();
+        assert_eq!(names.len(), n);
+    }
 }
