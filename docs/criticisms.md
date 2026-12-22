@@ -281,6 +281,10 @@ premise, now named: what an aggression engages isn't protected while it engages 
 needs no scale and proportion follows from it (`except_exact`). But it is normative, and its present tense is what excludes late force
 (`lasting_rival`). So defence isn't a result of the test and a fact about force alone.
 
+**Rivals (#116).** Enforceability already asks for some such premise (`enforce_opens`), so the choice is how much. R29 permits any force confined to what the act engages.
+A narrower reading, necessity, permits only the least of that which stops the act; it leaves no victim undefended either (`need_stops`), and R29 permits what it
+refuses (`wide_spare`). So proportionate defence, up to the act's degree whether needed or not, isn't the only reading that passes.
+
 ### 7. "The only standard" means the only one of this form
 
 **The criticism.** Uniqueness is proved among functions from a *history of holding* to the dialogues that count. Need, consent, intention,

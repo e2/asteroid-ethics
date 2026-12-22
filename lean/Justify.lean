@@ -13329,3 +13329,105 @@ theorem certain_short (lost : W → Nat) (possible : W → Prop) (v w : W) (p : 
     (n : NoSurcharge lost possible x) : x < lost w := Nat.lt_of_le_of_lt (n v p) differ
 
 end AE.Damage
+
+/-! ## R29 against its rivals (#116)
+
+#107 found that for a whole body defence needs a premise, that an act doesn't shield what it engages (R29), and tested only the reading without its tense. Here each reading is a rule that says which force is permitted against an
+act: a force takes some interests, the act engages `act`, and the aggressor's dialogue uses its whole body. An act may be carried on in several ways, each by some of what it engages, and the aggressor picks; so a force stops it
+for sure only if it takes something from each way (`Stops`).
+* *Strict*, nothing used by a dialogue may be taken, permits no force that stops the act (`strict_helpless`).
+* *Forfeiture*, anything may be taken while the act lasts, and *lasting*, whatever was ever engaged, permit force on what the act doesn't engage (`forfeit_exceeds`, `lasting_exceeds`).
+* *R29* (`Wide`) permits exactly the force confined to the act. It stops every act (`wide_stops`).
+* *Necessity* (`Need`), only force that stops the act and than which nothing available that also stops it takes less. It leaves no victim undefended either (`need_stops`) and stays within the act (`need_confined`). So it passes whatever R29 passes, and
+  R29 permits more: taking what the act engages though it could be stopped with less (`wide_spare`). Where each thing engaged could carry the act on alone, the two agree on what stops it (`need_is_act`).
+* Enforceability alone (R6) gives some such premise: a rule that permits a stopping force lets something be taken that the dialogue uses (`enforce_opens`). So R6 and R29 aren't two supports of defence but one, and what R29 adds to R6 is how much. -/
+
+namespace AE.Shield
+
+open AE.Interests (Sub Minimal)
+
+variable {I : Type}
+
+/-- Which force is permitted. -/
+abbrev Rule (I : Type) := (I → Prop) → Prop
+
+/-- Whichever way the aggressor picks, the force takes something it needs. -/
+def Stops (ways : List (I → Prop)) (hit : I → Prop) : Prop := ∀ w ∈ ways, ∃ i, w i ∧ hit i
+
+def Strict : Rule I := fun hit => ∀ i, ¬ hit i
+def Forfeit : Rule I := fun _ => True
+def Lasting (act past : I → Prop) : Rule I := fun hit => ∀ i, hit i → act i ∨ past i
+def Wide (act : I → Prop) : Rule I := fun hit => ∀ i, hit i → act i
+def Need (avail : List (I → Prop)) (ways : List (I → Prop)) : Rule I :=
+  fun hit => hit ∈ avail ∧ Stops ways hit ∧ ∀ t ∈ avail, Stops ways t → Sub t hit → Sub hit t
+
+/-- **Strict leaves the victim helpless.** -/
+theorem strict_helpless (ways : List (I → Prop)) (w : I → Prop) (m : w ∈ ways) (hit : I → Prop) (p : Strict hit) : ¬ Stops ways hit :=
+  fun s => by obtain ⟨i, _, h⟩ := s w m; exact p i h
+
+theorem forfeit_exceeds (act : I → Prop) (i : I) (n : ¬ act i) : ∃ hit, Forfeit hit ∧ ¬ Wide act hit := ⟨fun j => j = i, trivial, fun w => n (w i rfl)⟩
+
+theorem lasting_exceeds (act past : I → Prop) (i : I) (p : past i) (n : ¬ act i) : ∃ hit, Lasting act past hit ∧ ¬ Wide act hit :=
+  ⟨fun j => j = i, fun _ e => Or.inr (e ▸ p), fun w => n (w i rfl)⟩
+
+/-- **R29 stops every act**, if each way to carry it on uses something it engages. -/
+theorem wide_stops (act : I → Prop) (ways : List (I → Prop)) (within : ∀ w ∈ ways, ∃ i, w i ∧ act i) : ∃ hit, Wide act hit ∧ Stops ways hit :=
+  ⟨act, fun _ h => h, within⟩
+
+/-- Among finitely many sets one has nothing smaller among them. -/
+theorem least_exists : ∀ A : List (I → Prop), A ≠ [] → ∃ s ∈ A, ∀ t ∈ A, Sub t s → Sub s t := by
+  intro A
+  induction A with
+  | nil => intro n; exact absurd rfl n
+  | cons a A ih =>
+    intro _
+    by_cases e : A = []
+    · subst e; exact ⟨a, List.mem_cons_self .., fun t m _ => by rcases List.mem_cons.1 m with rfl | m; exact fun _ h => h; cases m⟩
+    · obtain ⟨s, m, l⟩ := ih e
+      by_cases c : Sub a s ∧ ¬ Sub s a
+      · refine ⟨a, List.mem_cons_self .., fun t k u => ?_⟩
+        rcases List.mem_cons.1 k with rfl | k
+        · exact fun _ h => h
+        · exact fun i h => l t k (fun j q => c.1 j (u j q)) i (c.1 i h)
+      · refine ⟨s, List.mem_cons_of_mem _ m, fun t k u => ?_⟩
+        rcases List.mem_cons.1 k with rfl | k
+        · exact Classical.byContradiction fun n => c ⟨u, n⟩
+        · exact l t k u
+
+/-- **Necessity leaves no victim undefended**: if anything available stops the act, something is permitted. -/
+theorem need_stops (avail ways : List (I → Prop)) (t : I → Prop) (m : t ∈ avail) (s : Stops ways t) : ∃ hit, Need avail ways hit := by
+  classical
+  have e : avail.filter (fun u => decide (Stops ways u)) ≠ [] := List.ne_nil_of_mem (List.mem_filter.2 ⟨m, by simpa using s⟩)
+  obtain ⟨u, k, l⟩ := least_exists _ e
+  have k' := List.mem_filter.1 k
+  exact ⟨u, k'.1, by simpa using k'.2, fun v q r => l v (List.mem_filter.2 ⟨q, by simpa using r⟩)⟩
+
+/-- **And stays within the act**, where any force can be cut down to what it takes of the act. -/
+theorem need_confined (act : I → Prop) (avail ways : List (I → Prop)) (within : ∀ w ∈ ways, ∀ i, w i → act i)
+    (cut : ∀ t ∈ avail, (fun i => t i ∧ act i) ∈ avail) (hit : I → Prop) (n : Need avail ways hit) : Wide act hit := by
+  intro i h
+  have s : Stops ways fun j => hit j ∧ act j := fun w m => by
+    obtain ⟨j, a, b⟩ := n.2.1 w m
+    exact ⟨j, a, b, within w m j a⟩
+  exact (n.2.2 _ (cut hit n.1) s (fun _ q => q.1) i h).2
+
+/-- **R29 permits taking what need not be taken**: the act engages two things, either way of carrying it on uses the first, and taking both is permitted though the first alone would do. -/
+theorem wide_spare : let first : Bool → Prop := fun b => b = true
+    Wide (fun _ => True) (fun _ : Bool => True) ∧ Stops [first] first ∧ ¬ Need [first, fun _ => True] [first] (fun _ => True) := by
+  refine ⟨fun _ _ => trivial, fun w m => ⟨true, by simp at m; simp [m], rfl⟩, fun n => ?_⟩
+  have := n.2.2 (fun b => b = true) (by simp) (fun w m => ⟨true, by simp at m; simp [m], rfl⟩) (fun _ _ => trivial) false trivial
+  cases this
+
+/-- **Where each thing engaged could carry the act on alone**, only taking all of them stops it, and the two rules agree on what stops it. -/
+theorem need_is_act (act : I → Prop) (ways : List (I → Prop)) (alone : ∀ i, act i → (fun j => j = i) ∈ ways) (hit : I → Prop) (s : Stops ways hit) :
+    Wide act hit ↔ ∀ i, hit i ↔ act i := by
+  have all : ∀ i, act i → hit i := fun i a => by obtain ⟨j, e, h⟩ := s _ (alone i a); exact e ▸ h
+  exact ⟨fun w i => ⟨w i, all i⟩, fun e i h => (e i).1 h⟩
+
+/-- **To be enforceable a rule must let something the dialogue uses be taken**: R6 already asks for some form of R29. -/
+theorem enforce_opens (F : Rule I) (ways : List (I → Prop)) (w : I → Prop) (m : w ∈ ways) (e : ∃ hit, F hit ∧ Stops ways hit) : ∃ hit i, F hit ∧ hit i ∧ w i := by
+  obtain ⟨hit, p, s⟩ := e
+  obtain ⟨i, a, b⟩ := s w m
+  exact ⟨hit, i, p, b, a⟩
+
+end AE.Shield

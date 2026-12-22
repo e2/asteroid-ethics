@@ -278,7 +278,8 @@ against an act falls first on the act, and only what goes beyond it on the rest 
 takes no more than the act (`clean_iff`), and late force and late restraint take what isn't the act (`lasting_spills`, `restraint_spills`; #94).
 That moves the premise rather than removing it: proportion is then a claim about what force takes. And where the act shares means with the
 aggressor's own dialogue, as it must if the whole body argues, one reading is still needed: what an aggression engages isn't protected while it
-engages it (R29; `whole_body`, `except_exact`, `lasting_rival`; #107). Kinsella's own arguments for the lasting
+engages it (R29; `whole_body`, `except_exact`, `lasting_rival`; #107). Enforceability asks for some such reading (`enforce_opens`), and a narrower one passes too:
+necessity, only the least of what the act engages that stops it (`need_stops`, `wide_spare`; #116). Kinsella's own arguments for the lasting
 exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
 exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise

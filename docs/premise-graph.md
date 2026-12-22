@@ -108,6 +108,7 @@ on its own line.
 | What a use needs kept clear between acts (#113) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, R27, F4, F9 |
 | Which wrong a taking answers (#114) | R7, R7″, R21, R25 |
 | What a wrongdoer owes beyond what it took (#115) | R7, R7″, R25 |
+| R29 against its rivals (#116) | R6, R28, R29, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -242,6 +243,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #113 | result | What a use needs kept clear between acts |
 | #114 | result | Which wrong a taking answers |
 | #115 | result | What a wrongdoer owes beyond what it took |
+| #116 | result | R29 against its rivals |
 
 ## The dependencies
 
@@ -331,6 +333,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #113 | used by | R18 + R19 + R24 + R25 + R27 + F4 | `gap_fixed`, `any_time`, `yield_no_claim` |
 | #114 | used by | R7 + R7″ + R21 + R25 | `right_iff`, `never_over`, `feud`, `acts_dont_tell` |
 | #115 | used by | R7 + R7″ + R25 | `fruits_return`, `both_iff`, `certain`, `hoped_sale` |
+| #116 | used by | R6 + R28 + R29 + F1 | `need_stops`, `wide_spare`, `enforce_opens` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
