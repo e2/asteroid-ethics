@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 943 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 947 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -99,6 +99,7 @@ result needs of it.
 | co-owners, loans, agents, excess force and common places join the combined model without changing its verdicts on the old events; a debtor can shut a creditor out by lending or taking in a partner (#122) | `old_verdicts`, `old_books`, `common_open`, `f_title_moves`, `f_books`, `f_enforce`, `f_right_safe`, `f_excess`, `no_leave_wrong`, `lend_evades`, `admit_evades`, `tale_told` | none | none | R5, R6, R7, R7″, R18, R19, R21, R24, R25, R28, R29; that an unused good is open to all |
 | each wrong answers for what it added when it was done, the only division that comes to the loss after every act and that later acts don't change; whether a loss its victim could have averted is owed turns on C12 (#123) | `both_needed`, `either_enough`, `shares_exact`, `turns_total`, `turns_unique`, `averts_iff`, `no_reason` | none | none | R7″, R21, C12 |
 | liability is the one rule on which a wrong changes nobody's entitlement but its doer's; on any other an innocent bears some of the loss or someone gains (#124) | `falls_on_doer`, `else_innocent`, `else_gain`, `short` | none | none | R5, R21, read of entitlements |
+| a thing may be open to others exactly when no possible use that fits what was seen has rounds to come; if any use might be only paused, title lasts until let go (#125) | `pause_fixed`, `lasts`, `limit_breaks`, `limit_stands` | none | none | R17, R25, F11 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

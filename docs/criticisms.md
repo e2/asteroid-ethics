@@ -73,6 +73,11 @@ justly held when circumstances change, say when all the other water holes dry up
 taker still owes for the time before (SI3). On that reading R21 stands, since the taking gains nothing that the same need wouldn't give a stranger. But need would then
 limit title, which the model grants only for arguing (R18). The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
 
+**A pause or an end (#125).** The rival has to say when an act is over, and others have to be able to tell. If all they can see fits a use that is only paused, a rule that lets
+begun uses be finished can't open the thing, however long nothing is done (`lasts`). That needs neither R13(b) nor R23, only that no use shows its own end short of letting go
+(F11). The critic's answer is that a second visit is a new act and that everyone can tell. For a meal finished that is plausible, for a field or a workshop less so. So the weakest point
+moves from how acts are counted to a fact about what others can see, which can be argued case by case.
+
 **A second ground, and its limit (#109).** The open start also follows from impartiality and one premise that names neither security nor liberty: a
 justified rule has no idle prohibition, one whose lifting would break none of its other conditions (R30, `tight_start`). That is less close to the
 conclusion than R27, but relative to the conditions chosen. And R27 reaches less than ownership usually claims: a thing that holds several users at

@@ -47,7 +47,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Spill** (F10, #94): what a force against an act takes beyond the act.
 - **Dialectically necessary** (Gewirth; Beyleveld 1991, pp. 15–16): what an agent must accept from within its own standpoint,
   not what is asserted about the world. The self-application test is such a method (justification.md §8).
-- **Fact** (F1–F10): a premise about the world. **Design choice** (D1–D5): a premise about the model.
+- **Fact** (F1–F11): a premise about the world. **Design choice** (D1–D5): a premise about the model.
 
 ## "Norm" means two things
 

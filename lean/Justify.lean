@@ -14592,3 +14592,60 @@ theorem short (x : R) (l : List R) (f g : R → Nat) (n : Nat) (gone : total (x 
   else_innocent x l f g n gone (by omega)
 
 end AE.Bear
+
+/-! ## A pause or an end (#125)
+
+The rival to lasting title opens a thing once its user's act is plainly over (#84, #85). When is that? A use may have pauses: sowing and harvest, a long thought. Let a use be the rounds in which it goes on, and let a rule say when the thing is open to others, from what could be seen so far (R25), never while the use has rounds to come
+(R17: an act once begun may be finished). `possible` holds the uses a robot might be about.
+* The most open rule that does both opens the thing exactly when no possible use that fits what was seen has rounds to come (`pause_fixed`).
+* If any use might be only paused, the thing is never open, however long nothing is done: title lasts until it is let go (`lasts`).
+* A set time after which a use counts as over breaks any use with a longer pause (`limit_breaks`), and stands only if everyone knows no use pauses longer (`limit_stands`).
+So the rival needs an end others can tell from a pause, and with a robot free to go on only letting go shows that. This uses neither openness (R13) nor R23. -/
+
+namespace AE.Pause
+
+/-- The rounds in which a use goes on. -/
+abbrev Use := Nat → Prop
+
+def Agree (u v : Use) (t : Nat) : Prop := ∀ s, s < t → (u s ↔ v s)
+
+def ToCome (u : Use) (t : Nat) : Prop := ∃ s, t ≤ s ∧ u s
+
+/-- Whether the thing is open to others at `t`, its user having used it as `u` says. -/
+abbrev Rule := Use → Nat → Prop
+
+/-- R25: it turns only on what was seen before `t`. -/
+def Seen (O : Rule) : Prop := ∀ u v t, Agree u v t → (O u t ↔ O v t)
+
+/-- R17: no possible use is cut off with rounds to come. -/
+def Finishes (possible : Use → Prop) (O : Rule) : Prop := ∀ u t, possible u → ToCome u t → ¬ O u t
+
+/-- No possible use that fits what was seen has rounds to come. -/
+def over (possible : Use → Prop) : Rule := fun u t => ∀ v, possible v → Agree u v t → ¬ ToCome v t
+
+/-- **The most open rule there is.** -/
+theorem pause_fixed (possible : Use → Prop) : Seen (over possible) ∧ Finishes possible (over possible) ∧ ∀ O, Seen O → Finishes possible O → ∀ u t, O u t → over possible u t := by
+  refine ⟨fun u v t a => ⟨fun o w p b => o w p fun s l => (a s l).trans (b s l), fun o w p b => o w p fun s l => (a s l).symm.trans (b s l)⟩, fun u t p c o => o u p (fun _ _ => Iff.rfl) c, ?_⟩
+  intro O s f u t o v p a c
+  exact f v t p c ((s u v t a).1 o)
+
+/-- **If any use might be only paused, title lasts**: nothing done, for however long, opens the thing. -/
+theorem lasts (O : Rule) (s : Seen O) (f : Finishes (fun _ => True) O) (u : Use) (t : Nat) : ¬ O u t := fun o =>
+  (pause_fixed _).2.2 O s f u t o (fun r => (r < t ∧ u r) ∨ r = t) trivial
+    (fun _ l => ⟨fun h => Or.inl ⟨l, h⟩, fun h => h.elim (·.2) fun e => absurd e (Nat.ne_of_lt l)⟩) ⟨t, Nat.le_refl _, Or.inr rfl⟩
+
+/-- Open once nothing was done for `k` rounds. -/
+def limit (k : Nat) : Rule := fun u t => k ≤ t ∧ ∀ s, t ≤ s + k → s < t → ¬ u s
+
+/-- **A set time breaks any use with a longer pause.** -/
+theorem limit_breaks (k : Nat) (possible : Use → Prop) (u : Use) (p : possible u) (a : Nat) (pause : ∀ s, a < s → s ≤ a + k → ¬ u s) (c : ToCome u (a + k + 1)) :
+    ¬ Finishes possible (limit k) := fun f =>
+  f u (a + k + 1) p c ⟨by omega, fun s l m => pause s (by omega) (by omega)⟩
+
+/-- **It stands where no use pauses that long.** -/
+theorem limit_stands (k : Nat) (possible : Use → Prop) (short : ∀ u, possible u → ∀ t, ToCome u t → k ≤ t → ∃ s, t ≤ s + k ∧ s < t ∧ u s) : Finishes possible (limit k) := by
+  intro u t p c o
+  obtain ⟨s, l, m, h⟩ := short u p t c o.1
+  exact o.2 s l m h
+
+end AE.Pause

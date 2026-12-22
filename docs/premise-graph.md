@@ -117,6 +117,7 @@ on its own line.
 | The combined model, extended (#122) | argumentative justification, universality, R5, R6, R7, R7″, R17, R18, R19, R21, open start, R23, R25, R28, R29, F9 |
 | Several wrongs, and averted losses (#123) | R7″, R21 |
 | Who bears a loss: a ground for liability (#124) | R5, R21 |
+| A pause or an end (#125) | R17, R25, F11 |
 <!-- roots:end -->
 
 ## The premises
@@ -181,6 +182,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | F8 | fact | Goods held for a principal |
 | F9 | fact | Any good can serve in arguing |
 | F10 | fact | Force falls first on the act |
+| F11 | fact | Any use so far might be only paused |
 | title | verdict | First possession until release (D2, #32, #33) |
 | C1, C2, C3, C7, C8, C9 | convention | When, and whether, a transfer lets go |
 | C4, C10 | convention | What the exemption reaches, and for whom |
@@ -260,6 +262,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #122 | result | The combined model, extended |
 | #123 | result | Several wrongs, and averted losses |
 | #124 | result | Who bears a loss: a ground for liability |
+| #125 | result | A pause or an end |
 
 ## The dependencies
 
@@ -358,6 +361,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #122 | used by | R5 + R6 + R7 + R7″ + R18 + R19 + R21 + R24 + R25 + R28 + R29 + open start | `old_verdicts`, `f_title_moves`, `f_books`, `f_excess`, `lend_evades` |
 | #123 | used by | R7″ + R21 | `both_needed`, `turns_unique`, `averts_iff`, `no_reason` |
 | #124 | used by | R5 + R21 | `falls_on_doer`, `else_innocent`, `else_gain`, `short` |
+| #125 | used by | R17 + R25 + F11 | `pause_fixed`, `lasts`, `limit_breaks` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

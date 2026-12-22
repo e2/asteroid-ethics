@@ -165,7 +165,8 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    an act is over (`per_act_unique`, #83). That rule fails where others can't tell that an act is over, if permissions may turn only on what they can tell (R25, `unseen_title`, #84);
    where the end is plain it stands unless an open claim keeps its means (R13(b) with R23: `open_claims_title`, #85). Here security covers every permitted use, argued from or not (R22). For bodies that much
    follows from the need to object to what is done to one (`silent_body_protected`). For goods it doesn't: once a room is open to all, no one
-   needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need.
+   needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need. There is a further ground (#125): if what others can see of a use always fits one that is only paused (F11), a rule that lets begun uses be finished
+   can never open the thing before it is let go (`pause_fixed`, `lasts`).
    What extends security to them is that arguing finds out what a rule permits and doesn't change it (R23): whatever is secure while its user argues is
    secure while the user is silent or asleep (`blind_secures`, #70). It is enough that a permission to take what
    someone uses still holds when that robot contests it (`withstands_secures`). The rival, that arguing is an activity protected only while it lasts, is one way to make

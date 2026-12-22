@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 943 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 947 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -69,7 +69,7 @@ prose, the results built on it say something else too:
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 11,500 words.
 2. [premises.md](premises.md): every premise, named. R1–R31 are readings of what arguing presupposes; C1–C14
-   conventions; F1–F10 facts; D1–D5 modelling choices. Each result says which it uses.
+   conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
@@ -95,7 +95,7 @@ use it are about some other theory:
    possible proposer (`privileged_split`).
 3. **The bridge.** A justified rule passes the test. The model states it as a premise (justification.md
    §9), and every metaethical objection lands on it. Is it stated at the right strength?
-4. **The facts F1–F10**, especially F1 (a robot argues with its own body) and F3 (arguing uses the goods it
+4. **The facts F1–F11**, especially F1 (a robot argues with its own body) and F3 (arguing uses the goods it
    argues from). Do the robots' facts carry over to humans where the paper says they do? justification.md
    §11 lists every idealisation and the results that depend on it.
 5. **D3, the candidate space.** "Every norm" means every norm of the model's form: a verdict per resource
