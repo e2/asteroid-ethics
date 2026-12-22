@@ -124,7 +124,7 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 |---|---|
 | Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
 | Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
-| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
+| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. (This goes beyond what premises.md #119 finds owed in goods for a harm to a body, and is a choice of the kernel's.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
 | A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is disabled for the round, which disarms it. An honest unit always complies, so nobody is stopped for a mistake. |
 
 Force is used only against an act that already happened, or a threat whose author refused to withdraw it,

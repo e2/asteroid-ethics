@@ -111,6 +111,7 @@ on its own line.
 | R29 against its rivals (#116) | R6, R28, R29, F1 |
 | The newer results in one model (#117) | argumentative justification, universality, R5, R6, R7, R7″, R17, R19, R21, open start, R23, R25, F9 |
 | Necessity adopted, with doubt (#118) | R6, R25, R28, R29, F1 |
+| Harm to a body (#119) | R7″, R25, R28, R29, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -248,6 +249,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #116 | result | R29 against its rivals |
 | #117 | result | The newer results in one model |
 | #118 | result | Necessity adopted, with doubt |
+| #119 | result | Harm to a body |
 
 ## The dependencies
 
@@ -340,6 +342,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #116 | used by | R6 + R28 + R29 + F1 | `need_stops`, `wide_spare`, `enforce_opens` |
 | #117 | used by | R5 + R6 + R7 + R7″ + R19 + R21 + R24 + R25 + open start | `title_moves`, `books`, `debtor_waits`, `right_safe` |
 | #118 | used by | R6 + R25 + R28 + R29 + F1 | `try_less`, `never_helpless`, `doubt_widens`, `known_narrows` |
+| #119 | used by | R7″ + R25 + R28 + R29 + F1 | `no_body_answer`, `owed_exists`, `beyond_repair`, `known_excess` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

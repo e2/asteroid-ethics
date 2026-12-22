@@ -13796,3 +13796,119 @@ theorem known_narrows : Allowed [one, both] arms (fun w => w = true) one ∧ ¬ 
   cases this
 
 end AE.Shield
+
+/-! ## Harm to a body (#119)
+
+#115 says what is owed for goods. A body can't be given back or handed over, so what answers a harm to one?
+* *Not the wrongdoer's body.* What answers the lost use of a thing is a like use for as long; the like use of a body is another's body. Once the act is over any force on that takes what the wrongdoer's dialogue uses, so it fails, an eye for an eye and forced service alike
+  (`no_body_answer`). What is left is goods, if liability (R7″) is read to cover harm to a body as well as a destroyed good.
+* *What can be told.* A harm takes some functions (sight, walking, a month's work). A remedy costs so much and gives some of them back or stands in for them: treatment, a device, hired help. Owed is the cost of the cheapest remedy that gives back whatever can be given back
+  (`Owed`): one amount (`owed_unique`), there whenever such a remedy is (`owed_exists`), and no less for a worse harm (`worse_no_less`).
+* *What can't.* A function nothing gives back adds nothing (`beyond_repair`), and where nothing can be given back nothing is owed in goods (`nothing_helps`). Nor is pain or loss of life priced: if others can't rule out that a harm was worth nothing in goods, no amount is certain (`no_price`). That is
+  the hardest consequence of owing only what is certain, and it is reported as such.
+* *Excessive force.* Force within what was permitted owes nothing (`allowed_owes_nothing`), also where less would have done and that couldn't be told (`doubt_owes_nothing`). Beyond every permitted force the defender has done a wrong, and owes for the functions lost by that alone
+  (`known_excess`). The attacker keeps this claim, and owes for its own act as before. -/
+
+namespace AE.Injury
+
+open AE.Interests (Sub Except)
+open AE.Shield (Allowed Mixed one both arms)
+
+/-- **No late answer may be taken from the wrongdoer's body.** -/
+theorem no_body_answer {I : Type} (hit : I → Prop) (i : I) (h : hit i) : ¬ Except (fun _ => False) (fun _ => True) hit :=
+  (AE.Interests.late_refuted (fun _ => True) hit i h trivial).2
+
+variable {F : Type}
+
+structure Remedy (F : Type) where
+  cost : Nat
+  gives : F → Prop
+
+/-- It gives back whatever was lost and can be given back. -/
+def Full (lost : F → Prop) (avail : List (Remedy F)) (r : Remedy F) : Prop := ∀ f, lost f → (∃ t ∈ avail, t.gives f) → r.gives f
+
+/-- The cost of the cheapest full remedy. -/
+def Owed (lost : F → Prop) (avail : List (Remedy F)) (n : Nat) : Prop :=
+  (∃ r ∈ avail, Full lost avail r ∧ r.cost = n) ∧ ∀ t ∈ avail, Full lost avail t → n ≤ t.cost
+
+theorem owed_unique (lost : F → Prop) (avail : List (Remedy F)) (m n : Nat) (a : Owed lost avail m) (b : Owed lost avail n) : m = n := by
+  obtain ⟨⟨r, rm, rf, rc⟩, ra⟩ := a
+  obtain ⟨⟨t, tm, tf, tc⟩, ta⟩ := b
+  have := ra t tm tf; have := ta r rm rf
+  omega
+
+/-- **There is an amount owed wherever some remedy gives back all that can be.** -/
+theorem owed_exists (lost : F → Prop) (avail : List (Remedy F)) (r : Remedy F) (m : r ∈ avail) (f : Full lost avail r) : ∃ n, Owed lost avail n := by
+  suffices h : ∀ k (r : Remedy F), r ∈ avail → Full lost avail r → r.cost ≤ k → ∃ n, Owed lost avail n from h r.cost r m f (Nat.le_refl _)
+  intro k
+  induction k with
+  | zero => exact fun r m f c => ⟨r.cost, ⟨r, m, f, rfl⟩, fun t _ _ => by omega⟩
+  | succ k ih =>
+    intro r m f c
+    by_cases e : ∃ t ∈ avail, Full lost avail t ∧ t.cost < r.cost
+    · obtain ⟨t, tm, tf, l⟩ := e
+      exact ih t tm tf (by omega)
+    · exact ⟨r.cost, ⟨r, m, f, rfl⟩, fun t tm tf => Nat.le_of_not_lt fun l => e ⟨t, tm, tf, l⟩⟩
+
+/-- **A worse harm is owed no less.** -/
+theorem worse_no_less (lost more : F → Prop) (w : ∀ f, lost f → more f) (avail : List (Remedy F)) (m n : Nat) (a : Owed lost avail m) (b : Owed more avail n) : m ≤ n := by
+  obtain ⟨⟨t, tm, tf, rfl⟩, _⟩ := b
+  exact a.2 t tm fun f l e => tf f (w f l) e
+
+/-- **What nothing gives back adds nothing to what is owed.** -/
+theorem beyond_repair (lost : F → Prop) (avail : List (Remedy F)) (g : F) (none : ∀ t ∈ avail, ¬ t.gives g) (n : Nat) :
+    Owed (fun f => lost f ∨ f = g) avail n ↔ Owed lost avail n := by
+  have e : ∀ r, Full (fun f => lost f ∨ f = g) avail r ↔ Full lost avail r := by
+    intro r
+    constructor
+    · exact fun h f l t => h f (Or.inl l) t
+    · intro h f l t
+      rcases l with l | rfl
+      · exact h f l t
+      · obtain ⟨t, m, k⟩ := t; exact absurd k (none t m)
+  simp only [Owed, e]
+
+/-- Where nothing helps, doing nothing is a full remedy, and nothing is owed in goods. -/
+theorem nothing_helps (lost : F → Prop) : Owed lost [⟨0, fun _ => False⟩] 0 :=
+  ⟨⟨_, List.mem_singleton.2 rfl, fun f _ ⟨t, m, k⟩ => by rw [List.mem_singleton.1 m] at k; exact k, rfl⟩, fun _ _ _ => Nat.zero_le _⟩
+
+/-- **No certain price**: if others can't rule out that a harm was worth nothing in goods, no amount is sure not to be a surcharge. -/
+theorem no_price {W : Type} (worth : W → Nat) (possible : W → Prop) (w : W) (p : possible w) (z : worth w = 0) (x : Nat) :
+    AE.Damage.NoSurcharge worth possible x ↔ x = 0 := by
+  rw [AE.Damage.certain worth possible w p (fun v _ => by rw [z]; exact Nat.zero_le _) x, z]
+  exact Nat.le_zero
+
+/-! ### Excessive force -/
+
+variable {I W : Type}
+
+/-- What a force took that no permitted force would have. -/
+def Excess (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (hit : I → Prop) : I → Prop :=
+  fun i => hit i ∧ ∀ n, Allowed avail stops K n → ¬ n i
+
+/-- **Permitted force owes nothing.** -/
+theorem allowed_owes_nothing (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (hit : I → Prop) (a : Allowed avail stops K hit) (i : I) :
+    ¬ Excess avail stops K hit i := fun e => e.2 hit a e.1
+
+/-- Also where one arm would have done and that couldn't be told. -/
+theorem doubt_owes_nothing (i : Bool) : ¬ Excess [one, both] arms (fun _ => True) both i := allowed_owes_nothing _ _ _ _ AE.Shield.doubt_widens.1 i
+
+/-- **Known excess is owed for, and only the excess**: the second arm, not the first. -/
+theorem known_excess (i : Bool) : Excess [one, both] arms (fun w => w = true) both i ↔ i = false := by
+  constructor
+  · intro e
+    cases i with
+    | false => rfl
+    | true => exact absurd rfl (e.2 one AE.Shield.known_narrows.1)
+  · rintro rfl
+    refine ⟨trivial, fun n a k => AE.Shield.known_narrows.2 ?_⟩
+    obtain ⟨m, x, s⟩ := a
+    refine ⟨m, x, fun j _ => ?_⟩
+    cases j with
+    | false => exact s false k
+    | true =>
+      rcases x with ⟨_, _, q, _⟩ | ⟨_, _, ⟨w, _, q⟩, _⟩
+      · exact (q true rfl).1
+      · exact q.1
+
+end AE.Injury

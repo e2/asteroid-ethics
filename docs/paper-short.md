@@ -272,6 +272,9 @@ With fine force it is proportionate defence (`least_exact`), and wherever anythi
 Taking in answer to a wrong needs an earlier wrong by its target, and answers never come to more than the wrong, whoever gives them (`right_iff`, `never_over`). So where each side claims
 only to answer the act before, the verdicts alternate, and a feud has a first wrongdoer (`feud`). Title, claims, answers and force hold together in one model, provided a debtor gives way while its creditor uses what it owes (`debtor_waits`, `title_moves`, `right_safe`).
 
+Harm to a body is answered in goods, if liability is read to cover it: by the cost of the cheapest remedy that gives back or stands in for what was lost, not in kind (`no_body_answer`, `owed_exists`). What nothing gives
+back, a life above all, has no price others can be sure of (`beyond_repair`, `no_price`), a hard consequence of owing only what is certain.
+
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
 the refutation of excess force hold under every reading. The repository lists every result's verdict under
 each reading, and a test keeps that list complete.
