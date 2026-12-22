@@ -1067,7 +1067,8 @@ pub fn joint(o: &Opts) -> String {
     out += "\njoint ownership by agreement is no title of its own: a co-owner that holds the good can argue from it\n";
     out += "anew, so a right of the other to take it from the holder is refuted under both readings, like a binding\n";
     out += "promise. What two robots can share is the good's use by delivery: either may hand it to the other, as often\n";
-    out += "as they like. Where interests agree, nobody takes, and that is all a joint title adds.\n";
+    out += "as they like. Where interests agree, nobody takes. A joint title against the world, with each partner's use\n";
+    out += "secure while it lasts and strangers barred, is another thing and passes (#88, Lean `AE.Joint`).\n";
     out
 }
 
