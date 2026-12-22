@@ -87,7 +87,10 @@ meets that (`work_fills`). Land claimed and mostly left alone doesn't, and the w
 
 **Need (#110).** Against "the needy first" the argument has more than impartiality, but not everything. Need nobody else can tell breaks R25, and need
 that is only declared collapses into title. Need that is plain to all is excluded by one premise, that a rule look at what robots have done and not at
-what they lack (R31). An egalitarian who denies it isn't refuted here, for the first taking of an unused thing.
+what they lack (R31), or by R27 (`need_refuses`, #126). A rule that looks at need alone also rewards wasting what one has (`waste_pays`). An egalitarian who denies both isn't refuted here, for the first taking of an unused thing.
+
+**The world in common (#126).** If nothing may be used until all agree, agreeing included, nobody may ever agree (`strict_silent`), so that form fails by itself. With places left free to agree from, it is consistent, and
+it closes everything else for as long as one robot is absent or unwilling (`one_missing`). Against that form there is only R30, or R27.
 
 ### 2. Whoever holds nothing has nowhere to argue
 

@@ -118,6 +118,7 @@ on its own line.
 | Several wrongs, and averted losses (#123) | R7″, R21 |
 | Who bears a loss: a ground for liability (#124) | R5, R21 |
 | A pause or an end (#125) | R17, R25, F11 |
+| The world in common, and visible need (#126) | R26, R27, R30, R31, F1, F2 |
 <!-- roots:end -->
 
 ## The premises
@@ -263,6 +264,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #123 | result | Several wrongs, and averted losses |
 | #124 | result | Who bears a loss: a ground for liability |
 | #125 | result | A pause or an end |
+| #126 | result | The world in common, and visible need |
 
 ## The dependencies
 
@@ -362,6 +364,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #123 | used by | R7″ + R21 | `both_needed`, `turns_unique`, `averts_iff`, `no_reason` |
 | #124 | used by | R5 + R21 | `falls_on_doer`, `else_innocent`, `else_gain`, `short` |
 | #125 | used by | R17 + R25 + F11 | `pause_fixed`, `lasts`, `limit_breaks` |
+| #126 | used by | R26 + R27 + R30 + R31 + F1 + F2 | `strict_silent`, `one_missing`, `need_refuses`, `waste_pays` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

@@ -14649,3 +14649,77 @@ theorem limit_stands (k : Nat) (possible : Use → Prop) (short : ∀ u, possibl
   exact o.2 s l m h
 
 end AE.Pause
+
+/-! ## The world in common, and visible need (#126)
+
+R30 and R31 are the premises that tell against common ownership and against the needy first (#109, #110).
+* *In common.* "Nothing may be used until everyone has agreed." Agreeing is an act too, and it is done from somewhere. If that needs everyone's agreement as well, nobody may ever do anything, agree included (`strict_silent`), so the rule can't be proposed or accepted under itself. That needs no R30. The rival must leave free the places people
+  agree from (`exempt_speaks`), and then it stands against R30 only; but while anyone never agrees, being absent or unborn, nothing outside those places is ever open (`one_missing`).
+* *Need.* "The needy first, for a thing nobody uses." It refuses a use that would stop nobody's, so whoever holds R27 or R26 has excluded it already, and R31 is needed only on the way through R30 (`need_refuses`). And a robot it refuses can come to be permitted by wasting what it has (`waste_pays`); a rule that asks how the need arose looks at acts, as R31 says. -/
+
+namespace AE.Commons
+
+variable {R T : Type}
+
+/-- `x` uses `t`; or `y`, standing on `s`, agrees to `x`'s using `t`. -/
+inductive Ev (R T : Type) where
+  | use (x : R) (t : T)
+  | agree (y : R) (s : T) (x : R) (t : T)
+
+/-- Who uses what in this act. -/
+def Ev.takes : Ev R T → R × T
+  | .use x t => (x, t)
+  | .agree y s _ _ => (y, s)
+
+/-- Free without anyone's agreement, or agreed to by all. -/
+def May (free : R → T → Prop) (h : List (Ev R T)) (x : R) (t : T) : Prop := free x t ∨ ∀ y, ∃ s, Ev.agree y s x t ∈ h
+
+def Lawful (free : R → T → Prop) : List (Ev R T) → Prop
+  | [] => True
+  | e :: h => May free h e.takes.1 e.takes.2 ∧ Lawful free h
+
+/-- **If nothing is free, nobody may ever do anything**, agreeing included. -/
+theorem strict_silent (r : R) : ∀ h : List (Ev R T), Lawful (fun _ _ => False) h → h = [] := by
+  intro h
+  induction h with
+  | nil => intro _; rfl
+  | cons e h ih =>
+    intro l
+    have z := ih l.2
+    subst z
+    rcases l.1 with f | f
+    · exact f.elim
+    · obtain ⟨_, m⟩ := f r; cases m
+
+/-- With a place of one's own to agree from, everyone may agree, and what all agreed to is open. -/
+theorem exempt_speaks (free : R → T → Prop) (own : R → T) (o : ∀ y, free y (own y)) (l : List R) (x : R) (t : T) :
+    Lawful free (l.map fun y => .agree y (own y) x t) ∧ ((∀ y, y ∈ l) → May free (l.map fun y => .agree y (own y) x t) x t) := by
+  refine ⟨?_, fun all => Or.inr fun y => ⟨own y, List.mem_map.2 ⟨y, all y, rfl⟩⟩⟩
+  induction l with
+  | nil => trivial
+  | cons y l ih => exact ⟨Or.inl (o y), ih⟩
+
+/-- **While anyone never agrees, nothing else is ever open.** -/
+theorem one_missing (free : R → T → Prop) (y : R) (h : List (Ev R T)) (absent : ∀ s x t, Ev.agree y s x t ∉ h) (x : R) (t : T) (n : ¬ free x t) : ¬ May free h x t := by
+  rintro (f | f)
+  · exact n f
+  · obtain ⟨s, m⟩ := f y; exact absent s x t m
+
+/-! ### Need -/
+
+/-- Who may take up a thing nobody uses, if the needy come first: `have' y` is what `y` has. -/
+def needyFirst (have' : R → Nat) (y : R) : Prop := have' y = 0 ∨ ∀ z, have' z ≠ 0
+
+/-- A start that would stop nobody's use is permitted (R26). -/
+def Liberty (users : List R) (start : R → Prop) : Prop := users = [] → ∀ y, start y
+
+/-- **It refuses what stops nobody**, as soon as one is needy and another isn't. -/
+theorem need_refuses (have' : R → Nat) (y z : R) (a : have' y ≠ 0) (b : have' z = 0) : ¬ Liberty [] (needyFirst have') := fun l =>
+  (l rfl y).elim a fun n => n z b
+
+/-- **Wasting what one has pays.** -/
+theorem waste_pays [DecidableEq R] (have' : R → Nat) (y z : R) (a : have' y ≠ 0) (b : have' z = 0) :
+    ¬ needyFirst have' y ∧ needyFirst (fun w => if w = y then 0 else have' w) y :=
+  ⟨fun p => p.elim a fun n => n z b, Or.inl (by simp)⟩
+
+end AE.Commons
