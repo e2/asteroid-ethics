@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 804 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 816 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -87,6 +87,7 @@ result needs of it.
 | "the needy first" breaks R25 where need can't be told, is title where need is declared, and where need can be told is excluded only by a rule's blindness to circumstances (#110) | `need_unseen`, `declare_all`, `no_needy`, `repaired_open`, `blind_impartial` | none | none | universality, R25, R26, R31 |
 | where a claim's defence needs the thing, access and no altering while the claim is open is enough, and shuts others out only where every use alters it; a true copy can stand in for the thing, a witness can't (#111) | `access_keeps`, `access_shares`, `access_ends`, `tenure_spoils`, `all_alter`, `secure_iff`, `copy_enough` | none | none | R17, R18, R25 |
 | a use bars exactly what would stop it; the whole of a thing is one robot's exactly when every use would stop one of its own; working every place gives the whole, a corner only the corner, and a ring shuts out who must cross it without owning its inside (#112) | `bars_fixed`, `wish_fills`, `whole_iff`, `fills_keeps`, `covers_iff`, `work_fills`, `corner`, `ring_shuts`, `inside_open` | none | none | R5, R19, R21, R24, R25, R27, F4; what stops what is an input |
+| between an owner's acts a use by another passes exactly when it is fit for every situation others can't rule out: if the owner may come at any moment, when it spoils nothing and gives way; such a use makes no claim (#113) | `gap_fixed`, `any_time`, `till_then`, `doubt_refuses`, `wear_safe`, `yield_no_claim`, `stay_claims` | none | none | R18, R19, R24, R25, R27, F4; what spoils a use is an input |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

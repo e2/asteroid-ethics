@@ -303,11 +303,11 @@ reports conventions (C1–C13) or rival readings (R7 and its variants).
 **Why it is valid.** Each convention passes "in its own job", and their combinations aren't checked jointly. Force on common ground is a sound
 fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:
 - *What was taken up?* Partly answered (#112): a use takes what others would stop it by using, no less (R19) and no more (R27), so a thing is owned
-  whole when its owner's uses fill it. How much a given use of land, air or spectrum needs kept clear, above all after the act is over, is still a
-  fact to be put in, and disputes will turn on it.
+  whole when its owner's uses fill it. Between its acts the owner may refuse whatever others can't rule out would spoil its use or be in its way,
+  and nothing else (#113). What spoils a given use of land, air or spectrum is still a fact to be put in, and disputes will turn on it.
 - *Abandonment.* What counts as letting go is only bounded: a taker's use can't count as the owner's neglect, and a set time out of use cuts off any act
   that pauses longer (#81). Between those bounds it is a convention, and if only an express act counts, what its owner never gives up stays closed for good
-  (`dead_hand`). That a lender may have its thing back
+  (`dead_hand`), except to uses that spoil nothing and give way (#113). That a lender may have its thing back
   rests on reading R24 of uses in one's own right (#82), which consent to touch requires for bodies and nothing forces for goods (open question 020).
 - *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
   rule may condemn most existing titles without saying whose they are.
@@ -315,7 +315,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
 **The best reply.** A minimal law that leaves the rest to agreement may be a virtue, and it is an honest report. But then the model
 supports a *framework*, and doesn't show that the detailed libertarian code is justified.
 
-**What would settle it.** A joint check of the conventions, and an account of how much a use needs kept clear and of titles whose history is lost.
+**What would settle it.** A joint check of the conventions, and an account of what spoils a use and of titles whose history is lost.
 
 ### 9. Who is left out
 

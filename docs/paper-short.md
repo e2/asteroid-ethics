@@ -161,8 +161,9 @@ look at what robots have done and not at what they lack (R31). An egalitarian wh
 R27 refuses nothing else, so a use bars exactly what would stop it (`bars_fixed`), and the wish that others stay out bars nothing. Title is then to uses. A robot alone in a thing owns the whole exactly when
 every use by another would stop one of its own (`whole_iff`). Whoever has worked every place of it, one after another, and let none go, meets that (`work_fills`); whoever uses a corner owns the corner, and another may take
 the rest (`corner`). A ring round unused land keeps out those who must cross it, and gives no title to what is inside (`ring_shuts`, `inside_open`). Earlier users keep their use, so a path walked before the land was
-taken stays open to those who walked it (`never_closed`). This is less than ownership of land is often taken to mean. What a use needs kept clear once its act is over is a fact the
-model takes as given, and disputes over boundaries will turn on it.
+taken stays open to those who walked it (`never_closed`). Between an owner's acts others may use the thing exactly when no situation they can't rule out would then stop the owner (`gap_fixed`). If the owner may
+come back at any moment, that means spoiling nothing and giving way at once (`any_time`). A use that gives way makes no claim, so it never grows into a right of way (`yield_no_claim`). Doubt counts for the owner: what might spoil its use is refused (`doubt_refuses`). This is less
+than ownership of land is often taken to mean. What spoils a given use is a fact the model takes as given, and disputes over boundaries will turn on it.
 
 ## 5. The normative step
 

@@ -12788,3 +12788,119 @@ theorem inside_open (x y : R) (ne : y ≠ x) (ring inside : P) (out : inside ≠
   (corner x y ne ring inside out).1
 
 end AE.Whole
+
+/-! ## What a use needs kept clear between acts (#113)
+
+#112 leaves open how much a standing use needs kept clear while its user is away: a field between harvests, a house by day. Another may want to use the thing meanwhile. Its use is *fit* for a
+situation if the owner, coming back then, can go on as before. A situation takes in when the owner comes back and whatever facts are in doubt; some can't be ruled out by what others can tell (R25).
+* If whatever might stop the owner is refused (R19, read as R18's secure chance is: whatever happens) and nothing else is (R27), one rule is left: an interim use is permitted exactly when it is fit for every
+  situation that can't be ruled out (`gap_fixed`). Barring everything between acts refuses uses that stop nothing (`bar_all`); barring nothing lets the owner's use be stopped (`bar_none`).
+* *Time.* If the owner may come back at any moment, a use passes when it spoils nothing and either gives way at once or takes no time (`any_time`). If it is known not to come before `T`, a use that gives way or is over
+  by then passes too (`till_then`). If it is known never to come back, everything is open (`never_back`). So a thing nobody gives up isn't closed to all, as #81's `dead_hand` had it: uses that spoil nothing and give way are open meanwhile.
+* *Doubt.* The more is known the more is permitted (`more_known`), and what might spoil is refused though in fact it wouldn't (`doubt_refuses`). So a stranger may cross a bare field where it plainly harms nothing, and may be kept out of a house, where that can't be told.
+* *Wear.* Each crossing may do no harm and many together spoil the thing. A rule that looks at each alone permits all or none (`alone_fails`); one that counts those there have been keeps the wear within what the thing bears
+  (`wear_safe`).
+* *No claim.* A use that gives way needs nothing kept clear, so it bars nothing, and the owner may still change what it does with the thing (`yield_no_claim`). Such a use never grows into a right of way, unlike a walk over land nobody used
+  (#80). That also meets #81's `let_in`: whoever uses the thing meanwhile doesn't shut its owner out. -/
+
+namespace AE.Gap
+
+variable {V W : Type}
+
+/-- Nothing permitted might stop the owner. -/
+def Safe (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop) : Prop := ∀ v, permit v → ∀ w, possible w → fit v w
+
+/-- Only what might stop the owner is refused. -/
+def Sparing (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop) : Prop := ∀ v, ¬ permit v → ∃ w, possible w ∧ ¬ fit v w
+
+/-- **What is permitted between acts**: exactly what is fit for every situation that can't be ruled out. -/
+theorem gap_fixed (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop) :
+    Safe fit possible permit ∧ Sparing fit possible permit ↔ ∀ v, permit v ↔ ∀ w, possible w → fit v w := by
+  constructor
+  · rintro ⟨s, m⟩ v
+    refine ⟨s v, fun f => Classical.byContradiction fun n => ?_⟩
+    obtain ⟨w, p, q⟩ := m v n
+    exact q (f w p)
+  · intro e
+    refine ⟨fun v p => (e v).1 p, fun v n => Classical.byContradiction fun k => n ((e v).2 fun w p => ?_)⟩
+    exact Classical.byContradiction fun q => k ⟨w, p, q⟩
+
+theorem bar_all (fit : V → W → Prop) (possible : W → Prop) (v : V) (f : ∀ w, possible w → fit v w) : ¬ Sparing fit possible fun _ => False :=
+  fun s => by obtain ⟨w, p, q⟩ := s v id; exact q (f w p)
+
+theorem bar_none (fit : V → W → Prop) (possible : W → Prop) (v : V) (w : W) (p : possible w) (q : ¬ fit v w) : ¬ Safe fit possible fun _ => True :=
+  fun s => q (s v trivial w p)
+
+/-- What `possible` rules out more, permits more. -/
+theorem more_known (fit : V → W → Prop) (P Q : W → Prop) (less : ∀ w, Q w → P w) (v : V) (p : ∀ w, P w → fit v w) : ∀ w, Q w → fit v w :=
+  fun w q => p w (less w q)
+
+/-- **Doubt refuses**: a use that would do no harm as things are is refused if others can't rule out that it would. -/
+theorem doubt_refuses (fit : V → W → Prop) (possible : W → Prop) (permit : V → Prop) (s : Safe fit possible permit) (v : V) (actual other : W)
+    (_ : fit v actual) (p : possible other) (q : ¬ fit v other) : ¬ permit v := fun k => q (s v k other p)
+
+/-! ### When the owner comes back -/
+
+/-- Whether an interim use leaves the thing unfit, how long it takes, and whether it gives way at once if the owner comes. -/
+structure Interim where
+  spoils : Prop
+  takes : Nat
+  yields : Prop
+
+/-- The owner, back after `d`, can go on. -/
+def fits (v : Interim) (d : Nat) : Prop := ¬ v.spoils ∧ (v.yields ∨ v.takes ≤ d)
+
+/-- **If the owner may come at any moment**: what spoils nothing, and gives way or takes no time. -/
+theorem any_time (v : Interim) : (∀ d, True → fits v d) ↔ ¬ v.spoils ∧ (v.yields ∨ v.takes = 0) :=
+  ⟨fun f => ⟨(f 0 trivial).1, (f 0 trivial).2.imp id Nat.le_zero.1⟩, fun ⟨s, y⟩ _ _ => ⟨s, y.imp id fun e => by rw [e]; exact Nat.zero_le _⟩⟩
+
+/-- **If it is known not to come before `T`**: also what is over by then. -/
+theorem till_then (v : Interim) (T : Nat) : (∀ d, T ≤ d → fits v d) ↔ ¬ v.spoils ∧ (v.yields ∨ v.takes ≤ T) :=
+  ⟨fun f => f T (Nat.le_refl T), fun ⟨s, y⟩ _ l => ⟨s, y.imp id fun e => Nat.le_trans e l⟩⟩
+
+/-- If it is known never to come back, everything is open. -/
+theorem never_back (v : Interim) : ∀ d, False → fits v d := fun _ f => f.elim
+
+/-! ### Wear -/
+
+/-- The wear after a run of tries under a rule that judges each crossing alone. -/
+def wornAlone (permit : Bool) : Nat → Nat
+  | 0 => 0
+  | n + 1 => if permit then wornAlone permit n + 1 else wornAlone permit n
+
+/-- **Judging each crossing alone fails**: permitting one permits all, past whatever the thing bears; the only safe rule of that kind permits none. -/
+theorem alone_fails (k : Nat) : k < wornAlone true (k + 1) ∧ ∀ n, wornAlone false n = 0 := by
+  have a : ∀ n, wornAlone true n = n := by intro n; induction n with
+    | zero => rfl
+    | succ n ih => simp [wornAlone, ih]
+  refine ⟨by rw [a]; exact Nat.lt_succ_self k, fun n => ?_⟩
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [wornAlone, ih]
+
+/-- The wear after a run of tries, where a crossing is permitted only while the thing bears one more. -/
+def worn (k : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => if worn k n < k then worn k n + 1 else worn k n
+
+/-- **Counting those there have been keeps the wear within what the thing bears**, and lets in as many as it bears. -/
+theorem wear_safe (k n : Nat) : worn k n = min n k := by
+  induction n with
+  | zero => simp [worn]
+  | succ n ih => simp only [worn, ih]; split <;> omega
+
+/-! ### A use that gives way makes no claim -/
+
+open AE.Scope (S may)
+open AE.Whole (Use over)
+
+/-- **It bars nothing**: the owner may begin any new use of the thing, whoever has used it meanwhile. -/
+theorem yield_no_claim {R P : Type} (h : List (AE.Scope.Ev R (Use P))) (x : R) (others : ∀ z w, S over h z w → z ≠ x → ∀ p, ¬ w.clear p) (v : Use P) :
+    may over h x v :=
+  Or.inr fun z w s ⟨p, c, _⟩ => Classical.byContradiction fun ne => others z w s ne p c
+
+/-- A use that needs its place kept clear does make one: the owner can't then put the place to a new use. -/
+theorem stay_claims {R P : Type} (x y : R) (ne : y ≠ x) (p q : P) (pq : q ≠ p) : ¬ may over [.use y (AE.Whole.at' q), .use x (AE.Whole.at' p)] x (AE.Whole.at' q) :=
+  (AE.Whole.corner x y ne p q pq).2
+
+end AE.Gap
