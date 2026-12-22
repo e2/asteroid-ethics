@@ -12469,3 +12469,72 @@ theorem whole_refuses (k : Nat) (two : 2 ≤ k) (x y : R) (ne : y ≠ x) :
   exact ⟨by simp [whole, first, ne.symm], l, Or.inr l⟩
 
 end AE.Idle
+
+/-! ## Impartiality and need (#110)
+
+"The needy first" (#103) fails impartiality only if a rule may not see who needs what. Three kinds of need, and what excludes each.
+* *Need others can't tell.* The rule then permits differently in two cases that nobody can tell apart (`need_unseen`), against R25.
+* *Need as declared.* A robot declares it at no cost, and once all have, the rule is title (`declare_all`).
+* *Need others can tell.* Where nobody is in need the rule forbids the thing to everyone, so as stated it fails the presumption of liberty (`no_needy`); repaired, so that then all may
+  start (`repaired_open`), it passes all but one thing: that a rule not look at circumstances. That is now a reading (R31): what a justified rule permits a robot turns on what robots have
+  done, not on what they are or lack. `Blind` says it, and it turns impartiality between robots alike in need into impartiality between all (`blind_impartial`).
+So R31 carries only visible need. It is what #66's form assumes, since a verdict there is a function of the acts. -/
+
+namespace AE.Need
+
+open AE.Settled (Law possession)
+open AE.Liberty (needL tN Liberty)
+
+variable {R : Type} [DecidableEq R]
+
+/-- A rule given the facts of who is in need: it is blind if they change nothing. -/
+def Blind (F : (R → Prop) → Law R) : Prop := ∀ N M h y, F N h y ↔ F M h y
+
+/-- **Need that can't be told breaks R25**: the same acts, and a different verdict. -/
+theorem need_unseen (a : R) : needL (fun y => y = a) [] a ∧ ¬ needL (fun _ : R => False) [] a := by
+  simp [needL, tN]
+
+theorem tN_all : ∀ h : AE.Hist R, tN (fun _ => True) h = AE.r h := by
+  intro h
+  induction h with
+  | nil => rfl
+  | cons g h ih =>
+    cases e : AE.r h with
+    | none => cases g <;> simp [tN, AE.r, ih, e]
+    | some o =>
+      cases g with
+      | none => by_cases q : AE.holder h = some o <;> simp [tN, AE.r, ih, e, q]
+      | some x => by_cases q : x = o <;> simp [tN, AE.r, ih, e, q]
+
+/-- **If all declare themselves in need, "the needy first" is title.** -/
+theorem declare_all (h : AE.Hist R) (y : R) : needL (fun _ => True) h y ↔ possession h y := by
+  simp [needL, possession, tN_all]
+
+/-- **Where nobody is in need nobody may take the thing up**, against the presumption of liberty. -/
+theorem no_needy (y : R) : (∀ z : R, ¬ needL (fun _ => False) [] z) ∧ ¬ Liberty (needL (fun _ : R => False)) := by
+  have n : ∀ z : R, ¬ needL (fun _ => False) [] z := by simp [needL, tN]
+  exact ⟨n, fun l => n y (l [] y fun z p => absurd p (n z))⟩
+
+/-- Repaired: the needy first while there are any. -/
+theorem repaired_open (N : R → Prop) [DecidablePred N] [Decidable (∀ z, ¬ N z)] :
+    ((∀ z, ¬ N z) → ∀ y, needL (fun y => N y ∨ ∀ z, ¬ N z) [] y) ∧ ((∃ z, N z) → ∀ y, needL (fun y => N y ∨ ∀ z, ¬ N z) [] y ↔ N y) := by
+  constructor
+  · intro n y; exact Or.inr ⟨rfl, Or.inr n⟩
+  · rintro ⟨z, p⟩ y
+    have : ¬ ∀ z, ¬ N z := fun n => n z p
+    simp only [needL, tN, this, or_false, true_and]
+    constructor
+    · rintro (q | q)
+      · cases q
+      · exact q
+    · exact Or.inr
+
+omit [DecidableEq R] in
+/-- **Blind to need, impartial between the like is impartial between all.** -/
+theorem blind_impartial (F : (R → Prop) → Law R) (b : Blind F)
+    (i : ∀ N (σ : R → R), Function.Injective σ → (∀ y, N (σ y) ↔ N y) → ∀ y, F N [] (σ y) ↔ F N [] y) : ∀ N, AE.Rivals.ImpartialStart (F N) := by
+  intro N σ inj y
+  rw [b N (fun _ => False) [] (σ y), b N (fun _ => False) [] y]
+  exact i _ σ inj (fun _ => Iff.rfl) y
+
+end AE.Need

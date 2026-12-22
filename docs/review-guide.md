@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 779 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 785 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -68,7 +68,7 @@ prose, the results built on it say something else too:
 
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 8,000 words.
-2. [premises.md](premises.md): every premise, named. R1–R30 are readings of what arguing presupposes; C1–C13
+2. [premises.md](premises.md): every premise, named. R1–R31 are readings of what arguing presupposes; C1–C13
    conventions; F1–F10 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival

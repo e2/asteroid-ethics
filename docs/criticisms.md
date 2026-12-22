@@ -79,6 +79,10 @@ conclusion than R27, but relative to the conditions chosen. And R27 reaches less
 once gives title to a place in it, and title to the whole shuts out a newcomer while there is room (`whole_refuses`). An owner that wants the whole
 must show that its use fills it.
 
+**Need (#110).** Against "the needy first" the argument has more than impartiality, but not everything. Need nobody else can tell breaks R25, and need
+that is only declared collapses into title. Need that is plain to all is excluded by one premise, that a rule look at what robots have done and not at
+what they lack (R31). An egalitarian who denies it isn't refuted here, for the first taking of an unused thing.
+
 ### 2. Whoever holds nothing has nowhere to argue
 
 **The criticism.** Universality says that a justified rule bars no one it binds from arguing for it. Arguing needs room (F3).

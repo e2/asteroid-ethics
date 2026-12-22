@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 779 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 785 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -84,6 +84,7 @@ result needs of it.
 | where an aggressor's act shares means with its dialogue no force that stops it passes the test alone; with R29 exactly the force confined to what the act engages passes, and R29's present tense is what excludes late force (#107) | `overlap_conflict`, `whole_body`, `except_exact`, `late_refuted`, `lasting_rival`, `subtraction`, `no_least`, `both_minimal` | none | none | R28, R29, F1, F10 |
 | a partner is admitted exactly when every owner's recorded approval stands, whatever order they are named in; approvals lapse with ownership and are used up (#108) | `join_order`, `by_owners`, `recorded`, `admitted_by_all`, `all_admit`, `one_blocks`, `used_up` | none | none | R5, R19, R21, R25 |
 | no idle prohibition and impartiality give the open start and title alone; an agreed lottery binds only its signers; common access with a congestion rule meets publicity, and title to the whole of a thing that holds two doesn't (#109) | `tight_start`, `tight_unique`, `lottery_tight`, `none_slack`, `agreed_refuses`, `agreed_outsider`, `cong_full`, `cong_secure`, `whole_refuses` | none | none | universality, R19, R27, R30 |
+| "the needy first" breaks R25 where need can't be told, is title where need is declared, and where need can be told is excluded only by a rule's blindness to circumstances (#110) | `need_unseen`, `declare_all`, `no_needy`, `repaired_open`, `blind_impartial` | none | none | universality, R25, R26, R31 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

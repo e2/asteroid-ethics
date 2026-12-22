@@ -102,6 +102,7 @@ on its own line.
 | F10 with interests that overlap (#107) | R28, R29, F1, F10 |
 | Each owner's consent, recorded (#108) | R5, R19, R21, R25 |
 | A ground for R27, and two more rivals (#109) | universality, R19, R27, R30 |
+| Impartiality and need (#110) | universality, R25, R26, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -153,6 +154,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R28 | reading | Least sufficient force where force can't be measured to the act |
 | R29 | reading | An act doesn't shield what it engages |
 | R30 | normative | No idle prohibition |
+| R31 | normative | Acts, not circumstances |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -228,6 +230,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #107 | result | F10 with interests that overlap |
 | #108 | result | Each owner's consent, recorded |
 | #109 | result | A ground for R27, and two more rivals |
+| #110 | result | Impartiality and need |
 
 ## The dependencies
 
@@ -311,6 +314,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #107 | used by | R28 + R29 + F1 + F10 | `overlap_conflict`, `whole_body`, `except_exact`, `lasting_rival` |
 | #108 | used by | R5 + R19 + R21 + R25 | `admitted_by_all`, `one_blocks`, `used_up` |
 | #109 | used by | universality + R19 + R27 + R30 | `tight_start`, `agreed_outsider`, `whole_refuses` |
+| #110 | used by | universality + R25 + R26 + R31 | `need_unseen`, `declare_all`, `no_needy`, `blind_impartial` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
@@ -325,7 +329,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R30.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R31.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of
