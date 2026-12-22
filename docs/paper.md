@@ -15,8 +15,7 @@ assignments of who may use each resource after each history, and refutation as a
 counted dialogue presupposes. Seven standards for which dialogues count are put to a self-application
 test: proposed in a dialogue, a standard must guarantee the proposer what proposing presupposes. Only
 answerability, under which an earlier dialogue, actual or prevented by force, binds every later one,
-passes, and under it self-ownership and first possession are the only surviving norms, except that one room stays open to all
-and a reserve of what arguing uses up is kept back from title, so that everyone has the means to argue. The seven are
+passes, and under it self-ownership and first possession are the only surviving norms. The seven are
 illustrations, not the space: among all standards, any function from a history to the dialogues that
 count, those that pass the test and start afresh once their counted dialogues have lapsed have
 answerability's verdict. That a dialogue stays in force until its robot lets go, which the test as it
@@ -151,13 +150,12 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
 3. **Possession.** Given `reliance`, the good is its first peaceful holder's until it lets it go, and only
    that verdict survives (`counts_iff`, `verdict`). `reliance` is forced for the goods arguing needs: a
    critic who rejects it for room or sustenance can be deprived of them mid-argument, and its standard
-   fails the test (`no_reliance_fails`). For room there is one exception. If title lasts in every room, a robot that comes when all are
-   taken may argue in none (`tenure_bars`). A justified rule leaves everyone it binds a secure chance to propose it (R18), so one room
-   stays open to all, by turns or shared. One is enough, and first possession holds in the others (`forum_secure`,
-   `forum_elsewhere`; ledger #62). The test itself doesn't bind in that room. Who goes first must come
-   from outside, by lottery or arrival: a rule that treats robots alike can't choose (`impartial_bars`). What arguing uses up can't be
-   shared by turns. There a reserve kept back from title serves everyone, if it is at most one unit short of the number of robots
-   (`reserve_iff`, #65), and with too little for all no rule can be faulted for leaving someone out (R20, #64).
+   fails the test (`no_reliance_fails`). If title lasts in every room, a robot that has no place when all are
+   taken may argue in none (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place from its maker. So we read universality as asking that nobody be
+   *deprived* of a place to argue (R18), which the other conditions already give: a place stays its owner's alone until it parts with it (`place_kept`, `all_owned`, #154). The price is that
+   one whose place is destroyed by nobody has no claim to another (`ruined`). A community that won't pay it can keep a room open to all, by turns or shared (R18′). One is enough, and first possession holds in
+   the others (`forum_secure`, `forum_elsewhere`; ledger #62). Who goes first there must come from outside, by lottery or arrival: a rule that treats robots alike can't choose (`impartial_bars`). For what arguing
+   uses up, a reserve serves everyone, if it is at most one unit short of the number of robots (`reserve_iff`, #65), and with too little for all no rule can be faulted for leaving someone out (R20, #64).
    There is also a route to title that doesn't start from the test, whose wording already gives the first holder tenure. If what nobody
    has used is open, a permitted use is its user's alone (R19) and may go on (R24), a forbidden act changes nothing (R21), and letting go frees the good (R5), then
    first possession is the only rule (`settled_unique`, #66). Without R24 a rule that gives a thing to its finder for a set time passes as well (`term_ends`, #78).
@@ -173,7 +171,7 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    Murphy and Callahan's objection precise. For goods it is consistent (`arguing_only_passes`); for bodies it lets a robot be kept from ever arguing (`never_starts`), against R18.
    In one model with bodies, rooms, arguing, gifts, recovery, force against a wrong and the open room, eleven such conditions are consistent, fix who may use each body
    and each room outside the open one, and none follows from the others (`fixed`, `independent`, #71). Where rooms are short, a case whose hearing would free one
-   goes first, by R18 and R20 (`freeing_first`, #72). The exception takes in the way to the open room as well (`way_secure`, #73).
+   goes first, by R18′ and R20 (`freeing_first`, #72), and the way to an open room has to be open as well (`way_secure`, #73). Without an open room the other ten hold together with title everywhere (`all_owned`).
    No wider right to pass follows from need: two such rights collide even on unowned land (`at_will_collides`, #77). One can follow from
    earlier use: if first use gives title to the use made and not to the whole thing, a path walked before the land was taken stays open to those who walked it
    (`never_closed`, #80), as Hoppe (2011) says of a village's path.
@@ -375,7 +373,8 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   still holds.
 - **Without a contract.** Strangers owe each other the core all the same: no force on whoever may argue, respect for holdings, repair of certain losses. Property can't begin with a contract, since a contract
   hands over what its giver owns (`contract_needs_owner`, #146). An agreement needs someone able to take an objection to what it claims. That is told by conduct and not by what is claimed, or two
-  opponents might each silence the other (`silence_both`, `creed_excludes`, #147).
+  opponents might each silence the other (`silence_both`, `creed_excludes`, #147). Nor does anyone owe anything over what it had no part in, by an act, its word or a thing it keeps (R31, #155). So nobody owes for a disaster,
+  a duty of everyone to answer wrongs has to be agreed to (`everyone_fails`), and neglect counts only when it is wilful and one had a part (`neglect_only`).
 - **Conventions together.** Ten of the conventions, put on one history in all 1024 combinations, show three faults: a buyer pays for a title that has gone, a partner answers for a wrong done to itself,
   and a stranger's theft counts as collecting. Three repairs end them: such a price goes back, no one answers to itself, and only one's own claim is set off (`ae justify together`, 3 robots, 5 events, #153).
 - **Fraud.** Whether a gift obtained by a false statement lets go is a convention: both readings pass the
@@ -679,8 +678,8 @@ first possession of what arguing uses, follows from one standard of rational cri
 the seven tried that survives its own test (and, for a good, the verdict of every standard that does and
 starts afresh), and the facts of arguing, given that the test
 leaves the proposer its means alone (R2, §3.6, which rests on security, R19). Its persistence
-over time follows from openness. Since a justified rule must leave everyone somewhere to argue for it, holders or not, title stops short of
-one room, which stays open to all, and of a reserve of what arguing uses up. Its extension to all goods rests on a premise
+over time follows from openness. A justified rule may deprive nobody of the place it argues from, and title sees to that;
+it provides no place to one that has none. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. A second route to title rests on publicity yielding only to
 security (R27) and on any good's serving in arguing (F9), or on a rule's having no idle prohibition (R30). It gives title to the uses one makes, and to a whole thing only where they fill it. Defence in proportion, and only while the act lasts, follows where force can be
 measured to the act (F10) and an act doesn't shield what must be taken to stop it (R29); elsewhere it rests on enforceability and a reading we adopt (R28). Where libertarian

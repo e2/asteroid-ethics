@@ -16,7 +16,7 @@ standard for which dialogues count must pass a self-application test: proposed i
 the proposer what proposing uses. (1) Under answerability, where an earlier dialogue, actual or prevented by
 force, binds every later one, each body is its robot's, and every rival standard we name fails the test. (2)
 Among all standards, those that pass the test and start afresh once their dialogues lapse give first
-possession and nothing else, given that claims begin by holding and end by letting go; one room and a reserve stay open so that everyone can argue. (3)
+possession and nothing else, given that claims begin by holding and end by letting go; nobody can then be deprived of the place it argues from, though none is provided. (3)
 That a justified rule passes the test follows from publicity, that it permits its own advocacy by everyone it
 applies to, with two non-normative steps; exclusive claims also need security, that no one may stop such a
 proposal. (4) Proportionate defence is the only reading of an aggressor's exemption that is consistent and
@@ -174,10 +174,9 @@ A permission forbids no one anything (`liberty_without_claim`). That the propose
 normative premise, security: what a justified rule permits a proposal to use, it permits no one to stop (R19, `secure_iff_exclusive`).
 
 Which proposals does this cover? If only those robots can make from what they hold, a robot that comes when every room is taken makes none, and lasting
-title in every room bars it from arguing anywhere (`tenure_bars`). We read it as covering everyone bound (R18). Then some
-room must stay open to all, and one is enough: used by turns, it gives every robot a secure chance to argue, and first
-possession holds in all the others (`forum_secure`, `forum_elsewhere`). Where every room is taken already, it is the one taken last, since only that taking shut anybody out (`last_shuts`). What arguing uses up needs a reserve, one unit fewer than there are robots; if nobody's title
-is to shrink by another's act, whoever makes a newcomer adds the unit it needs (`maker_supplies`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
+title in every room bars it from arguing anywhere (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). So we read it as asking that nobody be
+deprived of a place to argue (R18), which the conditions for title already give (`place_kept`, `all_owned`). *The price:* one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no
+part in (R31, `disaster`). The wider reading, that everyone be given a secure chance, costs title in one room, used by turns, and a reserve of what arguing uses up (`forum_secure`, `forum_elsewhere`); a community may adopt it. Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
 One known never to argue isn't, a human no more than an animal: its body is a good, which others may own or protect by agreement (`never_good`). That verdict is
 a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`). To end that ability for good is to kill, and nothing the victim leaves goes to its killer, by any route (`follow_only`).
 
@@ -286,8 +285,8 @@ are one author's choice. Why anyone should argue at all is outside the model.
 ## 9. Conclusion
 
 Argumentation ethics, made exact, is neither refuted nor proved wholesale. Self-ownership and first possession of what
-arguing uses follow from the self-application test and fresh start, among all standards and for any number of goods,
-except for one room and a reserve that keep the means to argue open to everyone.
+arguing uses follow from the self-application test and fresh start, among all standards and for any number of goods.
+Nobody can be deprived of the place it argues from; nobody has to provide one.
 
 The test's wording gives the first holder tenure. A second route doesn't: open access to what nobody has used, security of
 permitted use, that such a use may go on (R24), and that a forbidden act changes nothing (R21) give first possession too
