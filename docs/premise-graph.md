@@ -109,6 +109,7 @@ on its own line.
 | Which wrong a taking answers (#114) | R7, R7″, R21, R25 |
 | What a wrongdoer owes beyond what it took (#115) | R7, R7″, R25 |
 | R29 against its rivals (#116) | R6, R28, R29, F1 |
+| The newer results in one model (#117) | argumentative justification, universality, R5, R6, R7, R7″, R17, R19, R21, open start, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -244,6 +245,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #114 | result | Which wrong a taking answers |
 | #115 | result | What a wrongdoer owes beyond what it took |
 | #116 | result | R29 against its rivals |
+| #117 | result | The newer results in one model |
 
 ## The dependencies
 
@@ -334,6 +336,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #114 | used by | R7 + R7″ + R21 + R25 | `right_iff`, `never_over`, `feud`, `acts_dont_tell` |
 | #115 | used by | R7 + R7″ + R25 | `fruits_return`, `both_iff`, `certain`, `hoped_sale` |
 | #116 | used by | R6 + R28 + R29 + F1 | `need_stops`, `wide_spare`, `enforce_opens` |
+| #117 | used by | R5 + R6 + R7 + R7″ + R19 + R21 + R24 + R25 + open start | `title_moves`, `books`, `debtor_waits`, `right_safe` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

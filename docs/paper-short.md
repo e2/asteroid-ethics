@@ -269,7 +269,7 @@ With fine force it is proportionate defence (`least_exact`), and wherever anythi
 (`mixed_sure`, `mixed_enforces`); no choice made from what can be told is never too much and never too little (`no_observer_rule`).
 
 Taking in answer to a wrong needs an earlier wrong by its target, and answers never come to more than the wrong, whoever gives them (`right_iff`, `never_over`). So where each side claims
-only to answer the act before, the verdicts alternate, and a feud has a first wrongdoer (`feud`).
+only to answer the act before, the verdicts alternate, and a feud has a first wrongdoer (`feud`). Title, claims, answers and force hold together in one model, provided a debtor gives way while its creditor uses what it owes (`debtor_waits`, `title_moves`, `right_safe`).
 
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
 the refutation of excess force hold under every reading. The repository lists every result's verdict under

@@ -13431,3 +13431,265 @@ theorem enforce_opens (F : Rule I) (ways : List (I → Prop)) (w : I → Prop) (
   exact ⟨hit, i, p, b, a⟩
 
 end AE.Shield
+
+/-! ## The newer results in one model (#117)
+
+#107–#116 are separate models. Here places with owners, uses in the meantime, wrongs and the claims they give, answers, and force share one history, and one step says what each event does.
+* `use x p`: `x` uses place `p` in its own right. `meantime x p ok`: it uses it between the owner's acts; `ok` says others can tell it spoils nothing and gives way (#113).
+* `answer x p`: `x` uses a debtor's place on account of a claim. A claim is counted in rounds of use, since a round withheld is answered by a round of like use (#115). `leave x p` lets go. `stop x y` is force on `y`.
+Putting them together turned up a clash that none of them showed: a debtor's title permits it to use its place, and the claim permits its creditor to. Both can't be secure. Here, once a creditor has begun, the debtor gives way until the claim is
+used up or the creditor leaves (`debtor_waits`); that is part of what liability (R7″) says the debtor can't object to. With that:
+* *Title.* A place nobody owns is open (`j_open`, `turn_owned`); only an owner's leaving or the first use of an open place moves title, and no wrong, answer, force or use in the meantime does (`title_moves`).
+* *Claims.* What is owed is what was wrongly used less what was answered (`books`), so answers never exceed wrongs (`never_more`), and the debtor has its place back when the claim is used up (`back_again`).
+* *Force.* An act that wrongs someone may be stopped by anyone (`j_enforce`); whoever's last act was right may not be stopped (`right_safe`): owners, creditors, visitors and defenders alike.
+* *Meantime.* Such a use changes neither title nor claims (`meantime_idle`), and so gives none.
+A short history in which all this happens is worked out (`story`), so the conditions aren't empty. Not in it: partners and their consent (#108), loans, evidence (#111), growth (#115), degrees of force (#116) and acting for another (#114). -/
+
+namespace AE.Union
+
+variable {R P : Type} [DecidableEq R] [DecidableEq P]
+
+inductive Ev (R P : Type) where
+  | use (x : R) (p : P)
+  | meantime (x : R) (p : P) (ok : Bool)
+  | answer (x : R) (p : P)
+  | leave (x : R) (p : P)
+  | stop (x y : R)
+
+structure St (R P : Type) where
+  owner : P → Option R
+  /-- the creditor using the place on account -/
+  turn : P → Option R
+  /-- rounds owed: to the first, by the second -/
+  due : R → R → Nat
+  /-- its last act was a wrong, and it hasn't been stopped -/
+  bad : R → Bool
+
+def Ev.doer : Ev R P → R
+  | .use x _ => x
+  | .meantime x _ _ => x
+  | .answer x _ => x
+  | .leave x _ => x
+  | .stop x _ => x
+
+/-- Whom `x`'s use of `p` in its own right would wrong: a creditor using it on account, else its owner. -/
+def victim (s : St R P) (x : R) (p : P) : Option R := match s.turn p with
+  | some z => if z = x then (if s.owner p = some x then none else s.owner p) else some z
+  | none => if s.owner p = some x then none else s.owner p
+
+/-- The debtor whose place `p` is, if `x` may use it on account. -/
+def debtor (s : St R P) (x : R) (p : P) : Option R := match s.owner p with
+  | some o => if o ≠ x ∧ 0 < s.due x o ∧ (s.turn p = none ∨ s.turn p = some x) then some o else none
+  | none => none
+
+/-- Whom an event wrongs. -/
+def wrongs (s : St R P) : Ev R P → Option R
+  | .use x p => victim s x p
+  | .meantime x p ok => if ok then none else victim s x p
+  | .answer x p => if (debtor s x p).isSome then none else victim s x p
+  | .leave _ _ => none
+  | .stop _ y => if s.bad y then none else some y
+
+/-- Rounds of use wrongly had of `v`'s by `x` in this event. -/
+def adds (s : St R P) (e : Ev R P) (v x : R) : Nat := match e with
+  | .stop _ _ => 0
+  | e => if wrongs s e = some v ∧ e.doer = x then 1 else 0
+
+/-- Rounds this event answers, owed to `v` by `x`. -/
+def pays (s : St R P) (e : Ev R P) (v x : R) : Nat := match e with
+  | .answer y p => if y = v ∧ debtor s y p = some x then 1 else 0
+  | _ => 0
+
+def takes (s : St R P) (x : R) (p : P) : P → Option R := fun q => if q = p ∧ s.owner p = none ∧ victim s x p = none then some x else s.owner q
+
+def step (s : St R P) (e : Ev R P) : St R P where
+  owner := match e with
+    | .use x p => takes s x p
+    | .answer x p => if (debtor s x p).isSome then s.owner else takes s x p
+    | .leave x p => fun q => if q = p ∧ s.turn p ≠ some x ∧ s.owner p = some x then none else s.owner q
+    | _ => s.owner
+  turn := match e with
+    | .answer x p => match debtor s x p with
+      | some o => if s.due x o = 1 then fun q => if s.turn q = some x ∧ s.owner q = some o then none else s.turn q
+        else fun q => if q = p then some x else s.turn q
+      | none => s.turn
+    | .leave x p => fun q => if q = p ∧ (s.turn p = some x ∨ s.owner p = some x) then none else s.turn q
+    | _ => s.turn
+  due v x := s.due v x + adds s e v x - pays s e v x
+  bad z := if z = e.doer then (wrongs s e).isSome else match e with
+    | .stop _ y => if z = y then false else s.bad z
+    | _ => s.bad z
+
+def start : St R P := ⟨fun _ => none, fun _ => none, fun _ _ => 0, fun _ => false⟩
+
+def st : List (Ev R P) → St R P
+  | [] => start
+  | e :: h => step (st h) e
+
+/-! ### Title -/
+
+omit [DecidableEq P] in
+/-- **A place nobody owns is open to all.** -/
+theorem j_open (s : St R P) (p : P) (o : s.owner p = none) (t : s.turn p = none) (x : R) : wrongs s (.use x p) = none := by
+  simp [wrongs, victim, o, t]
+
+/-- After any history a creditor is only ever on a place somebody owns, so a place nobody owns is open. -/
+theorem turn_owned : ∀ (h : List (Ev R P)) p, (st h).owner p = none → (st h).turn p = none := by
+  intro h
+  induction h with
+  | nil => intro p _; rfl
+  | cons e h ih =>
+    intro p
+    have k := ih p
+    simp only [st]
+    generalize st h = s at k ⊢
+    have tk : ∀ x q, takes s x q p = none → s.owner p = none := by
+      intro x q o; unfold takes at o; split at o
+      · cases o
+      · exact o
+    cases e with
+    | use x q => exact fun o => k (tk x q o)
+    | meantime x q ok => exact k
+    | stop x y => exact k
+    | leave x q =>
+      intro o
+      simp only [step] at o ⊢
+      split
+      · rfl
+      · next n =>
+        split at o
+        · next c => obtain ⟨rfl, _, w⟩ := c; exact absurd ⟨rfl, Or.inr w⟩ n
+        · exact k o
+    | answer x q =>
+      intro o
+      simp only [step] at o ⊢
+      cases d : debtor s x q with
+      | none => simp [d] at o ⊢; exact k (tk x q o)
+      | some b =>
+        simp [d] at o ⊢
+        have ne : p ≠ q := by
+          rintro rfl
+          simp [debtor, o] at d
+        split
+        · simp [k o]
+        · simp [ne, k o]
+
+/-- **Only leaving, and the first use of an open place, move title.** -/
+theorem title_moves (s : St R P) (e : Ev R P) (q : P) (m : (step s e).owner q ≠ s.owner q) :
+    (∃ x, e = .leave x q ∧ s.owner q = some x) ∨ (s.owner q = none ∧ wrongs s e = none ∧ (step s e).owner q = some e.doer) := by
+  have tk : ∀ x p, takes s x p q ≠ s.owner q → s.owner q = none ∧ victim s x p = none ∧ takes s x p q = some x := by
+    intro x p m
+    unfold takes at m ⊢
+    split at m
+    · next c => obtain ⟨rfl, a, b⟩ := c; simp [a, b]
+    · exact absurd rfl m
+  cases e with
+  | use x p => right; simpa [step, wrongs, Ev.doer] using tk x p m
+  | meantime x p ok => exact absurd rfl m
+  | answer x p =>
+    right
+    simp only [step] at m ⊢
+    split at m
+    · exact absurd rfl m
+    · next c => simpa [wrongs, Ev.doer, c] using tk x p m
+  | leave x p =>
+    left
+    simp only [step] at m
+    split at m
+    · next c => obtain ⟨rfl, _, o⟩ := c; exact ⟨x, rfl, o⟩
+    · exact absurd rfl m
+  | stop x y => exact absurd rfl m
+
+/-! ### Claims -/
+
+def wronged (v x : R) : List (Ev R P) → Nat
+  | [] => 0
+  | e :: h => wronged v x h + adds (st h) e v x
+
+def answered (v x : R) : List (Ev R P) → Nat
+  | [] => 0
+  | e :: h => answered v x h + pays (st h) e v x
+
+omit [DecidableEq P] in
+theorem pays_le (s : St R P) (e : Ev R P) (v x : R) : pays s e v x ≤ s.due v x := by
+  unfold pays
+  cases e with
+  | answer y p =>
+    simp only; split
+    · next c =>
+      obtain ⟨rfl, d⟩ := c
+      unfold debtor at d
+      split at d
+      · split at d
+        · next k => cases d; exact k.2.1
+        · cases d
+      · cases d
+    · exact Nat.zero_le _
+  | _ => exact Nat.zero_le _
+
+/-- **The books balance**: what is owed and what was answered make up what was wronged. -/
+theorem books (v x : R) : ∀ h : List (Ev R P), (st h).due v x + answered v x h = wronged v x h := by
+  intro h
+  induction h with
+  | nil => rfl
+  | cons e h ih =>
+    have := pays_le (st h) e v x
+    simp only [st, step, answered, wronged]
+    omega
+
+theorem never_more (v x : R) (h : List (Ev R P)) : answered v x h ≤ wronged v x h := by have := books v x h; omega
+
+/-- **Once a creditor has begun, the debtor gives way**: its own use would wrong the creditor. -/
+theorem debtor_waits (s : St R P) (x o : R) (p : P) (d : debtor s x p = some o) (more : s.due x o ≠ 1) :
+    (step s (.answer x p)).turn p = some x ∧ (o ≠ x → wrongs (step s (.answer x p)) (.use o p) = some x) := by
+  have t : (step s (.answer x p)).turn p = some x := by simp [step, d, more]
+  refine ⟨t, fun ne => ?_⟩
+  simp only [wrongs, victim, t]
+  rw [ite_eq_right (Ne.symm ne)]
+
+/-- **And has its place back when the claim is used up.** -/
+theorem back_again (s : St R P) (x o : R) (p : P) (d : debtor s x p = some o) (last : s.due x o = 1) :
+    (step s (.answer x p)).owner p = some o ∧ wrongs (step s (.answer x p)) (.use o p) = none := by
+  have k : s.owner p = some o ∧ (s.turn p = none ∨ s.turn p = some x) := by
+    unfold debtor at d
+    split at d
+    · next q e =>
+      split at d
+      · next c => cases d; exact ⟨e, c.2.2⟩
+      · cases d
+    · cases d
+  have ow : (step s (.answer x p)).owner p = some o := by simp [step, d, k.1]
+  have t : (step s (.answer x p)).turn p = none := by
+    rcases k.2 with q | q <;> simp [step, d, last, k.1, q]
+  exact ⟨ow, by simp [wrongs, victim, t, ow]⟩
+
+/-! ### Force, and use in the meantime -/
+
+/-- **Whoever does a wrong may be stopped by anyone.** -/
+theorem j_enforce (s : St R P) (e : Ev R P) (w : (wrongs s e).isSome = true) (z : R) : wrongs (step s e) (.stop z e.doer) = none := by
+  have b : (step s e).bad e.doer = (wrongs s e).isSome := by simp only [step, ite_true]
+  change (if (step s e).bad e.doer = true then none else some e.doer) = none
+  rw [b, w]; rfl
+
+/-- **Whoever's last act was right may not be**: an owner, a creditor, a visitor or a defender. -/
+theorem right_safe (s : St R P) (e : Ev R P) (w : wrongs s e = none) (z : R) : wrongs (step s e) (.stop z e.doer) = some e.doer := by
+  have b : (step s e).bad e.doer = (wrongs s e).isSome := by simp only [step, ite_true]
+  change (if (step s e).bad e.doer = true then none else some e.doer) = some e.doer
+  rw [b, w]; rfl
+
+theorem meantime_idle (s : St R P) (x : R) (p : P) : (step s (.meantime x p true)).owner = s.owner ∧ (step s (.meantime x p true)).turn = s.turn ∧
+    ∀ v z, (step s (.meantime x p true)).due v z = s.due v z := by
+  refine ⟨rfl, rfl, fun v z => ?_⟩
+  simp [step, adds, pays, wrongs]
+
+/-- `1` and `2` each take a place; `2` uses `1`'s twice and is stopped by `3`; `1` answers in `2`'s place twice, `2` waiting; `3` crosses `1`'s place meanwhile. Oldest first. -/
+def story : List (Ev Nat Nat) := [.use 1 10, .use 2 20, .use 2 10, .stop 3 2, .use 2 10, .answer 1 20, .use 2 20, .meantime 3 10 true, .answer 1 20, .answer 1 20, .use 2 20]
+
+/-- The verdicts, oldest first: whom each event wronged. -/
+def verdicts (s : St Nat Nat) : List (Ev Nat Nat) → List (Option Nat)
+  | [] => []
+  | e :: l => wrongs s e :: verdicts (step s e) l
+
+theorem story_told : verdicts start story = [none, none, some 1, none, some 1, none, some 1, none, none, none, none] := by decide
+
+end AE.Union

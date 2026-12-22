@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 857 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 869 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -91,6 +91,7 @@ result needs of it.
 | an act that answers a wrong is right only for an earlier wrong by its target to the one it is done for, answers never come to more than the wrong, and in a feud the verdicts alternate; whose claim is met has to be named where one acts for another, and for one's own claim is a convention (#114) | `right_iff`, `verdict_stays`, `first_wrong`, `feud`, `never_over`, `wrong_uses_nothing`, `settled_closed`, `no_leave`, `acts_dont_tell`, `setoff_differs`, `setoff_answers` | none | none | R7, R7″, R21, R25, C4, C14 |
 | a victim's loss is what it would have if the taking were left out of the record: what was taken with its growth, and the rounds of use withheld; where the loss hangs on choices never made, no amount is both never a surcharge and always enough, and liability up to the damage permits what is lost in every course (#115) | `fruits_return`, `flat`, `one_taking`, `return_short`, `rounds_kept`, `both_iff`, `certain`, `hoped_sale`, `told_more`, `whole_overcharges` | none | none | R7, R7″, R25, C4 |
 | of the readings of what an act leaves unprotected, strict leaves the victim helpless, forfeiture and lasting exceed the act, and two pass: R29 and necessity, which permits less; enforceability alone asks for some such reading (#116) | `strict_helpless`, `forfeit_exceeds`, `lasting_exceeds`, `wide_stops`, `need_stops`, `need_confined`, `wide_spare`, `need_is_act`, `enforce_opens` | none | none | R6, R28, R29, F1 |
+| title, uses in the meantime, claims, answers and force hold together in one model once a debtor gives way to a creditor that has begun: only leaving and first use move title, the books balance, whoever does wrong may be stopped and whoever's last act was right may not (#117) | `j_open`, `turn_owned`, `title_moves`, `books`, `never_more`, `debtor_waits`, `back_again`, `j_enforce`, `right_safe`, `meantime_idle`, `story_told` | none | none | R5, R6, R7, R7″, R19, R21, R24, R25 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |
