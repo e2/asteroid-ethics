@@ -300,7 +300,9 @@ and estoppel survives only as defence deferred (`sum_unique`, `estoppel_fails_su
 forced by the test, so it narrows the duration convention without settling it. Each wrong is answered once: an act that takes in answer
 needs an earlier wrong by its target to the one it is done for, answers never come to more than the wrong (`right_iff`, `never_over`, #114), and where each side claims to answer
 the act before, the verdicts alternate, so a feud has a first wrongdoer (`feud`). Defence needs no declaration (`stop_right`); whose claim is met has to be named only where one
-acts for another (`acts_dont_tell`). With two goods, restitution in kind is required, and seizing an
+acts for another (`acts_dont_tell`). What is owed is the victim's loss with the taking left out of the
+record: the thing with its growth (`fruits_return`), and a like use for as long as it was withheld (`rounds_kept`, #115). Where the loss hangs on choices never made, no amount is both never a surcharge and always
+enough (`both_iff`), and liability up to the damage permits only what is lost in every course (`certain`): a hoped-for sale adds nothing (`hoped_sale`). With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
 Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it

@@ -246,7 +246,8 @@ Kinsella's own arguments for it (a change of mind, the purpose of sanctions, the
 rest on a step the model reads differently; the premise that would select it, that an act states its
 author's view and binds it later, decides nothing alone, since an act's claim that lapses as a dialogue does
 gives exactly R7. Compensation for a destroyed good doesn't need the lasting exemption: liability permits
-it and still refutes a surcharge. And whose force an aggressor can't object to is settled while it acts:
+it and still refutes a surcharge. The damage is what the victim lost however things would have gone: the thing with its growth and the use withheld, and not a gain that hung on another's choice
+(`certain`, `hoped_sale`); a victim that would in fact have done better is left short. And whose force an aggressor can't object to is settled while it acts:
 anyone's, since otherwise an aggression on a robot that can't answer can't be stopped.
 
 **A ground for the exemption.** R7 follows from the test given one claim about action. Suppose force against an act falls first on the act, and only what

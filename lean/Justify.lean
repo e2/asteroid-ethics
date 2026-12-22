@@ -13190,3 +13190,142 @@ theorem setoff_answers (J : List (Act R × Bool)) (a : Act R) (s : a.stop = fals
   split at q <;> exact q
 
 end AE.Claims
+
+/-! ## What a wrongdoer owes beyond what it took (#115)
+
+#114 takes the size of a wrong as given. A robot takes a seed that would have grown, a tool for a week, stock that might have been sold. Does it owe the thing, or what its victim would have had?
+*What the record gives.* Leave the taking out of the history and keep everyone else's acts as they were. What the victim would then have, less what it has, is its loss (`loss`). Nothing in this turns on what anybody
+would have done.
+* Where nothing grows, the loss is what was taken (`flat`). Where things grow by themselves it is that with its growth, and it goes on growing until settled (`one_taking`), so to give back only what was taken leaves
+  the victim short (`return_short`). If the taker still has the things, and they grew with it as they would have with the victim, giving them back with their fruits is exactly the loss (`fruits_return`).
+* The use of a durable thing is lost round by round while it is withheld (`rounds_kept`): the time can't be given back, only a like use for as long.
+*What the record doesn't give.* What would have been may depend on choices never made. Let a *course* be one of the ways things might have gone that others can't rule out (R25), each with its loss.
+* An amount is never a surcharge exactly when it is at most the loss in every course (`certain`), and always makes the victim whole exactly when it is at least that. One amount does both only if every course has the same loss
+  (`both_iff`). So where the courses differ, whoever settles by what can be told must risk a surcharge or risk leaving the victim short.
+* The exemption reaches only up to the damage (R7″), and a surcharge is refuted under it (#17), so what may be taken is what is lost in every course. A gain that hung on another's choice adds nothing to it (`hoped_sale`). One that would have
+  come whatever anybody chose does count (`growing_counts`), and so does more once more can be told (`told_more`).
+* To take what makes the victim whole in every course is the other rule. It charges the wrongdoer, in some course, for more than it caused (`whole_overcharges`), and needs the aggressor's risk (R15) extended from readings to facts. -/
+
+namespace AE.Damage
+
+/-! ### What the record gives -/
+
+inductive Ev where
+  /-- everything grows, `m` for one -/
+  | grow
+  /-- the victim comes by `n`, by its own acts or another's -/
+  | add (n : Nat)
+  /-- so much is taken from it (at most what it has) -/
+  | take (k : Nat)
+
+/-- What the victim has and what the taker has of its things, newest first. -/
+def state (m : Nat) : List Ev → Nat × Nat
+  | [] => (0, 0)
+  | .grow :: h => (m * (state m h).1, m * (state m h).2)
+  | .add n :: h => ((state m h).1 + n, (state m h).2)
+  | .take k :: h => ((state m h).1 - k, (state m h).2 + min k (state m h).1)
+
+/-- The history with the takings left out. -/
+def strip : List Ev → List Ev
+  | [] => []
+  | .take _ :: h => strip h
+  | .grow :: h => .grow :: strip h
+  | .add n :: h => .add n :: strip h
+
+def loss (m : Nat) (h : List Ev) : Nat := (state m (strip h)).1 - (state m h).1
+
+/-- **What was taken, with its fruits, is exactly the loss**, whatever happened and however often it took. -/
+theorem fruits_return (m : Nat) (h : List Ev) : (state m h).1 + (state m h).2 = (state m (strip h)).1 := by
+  induction h with
+  | nil => rfl
+  | cons e h ih =>
+    cases e with
+    | grow => simp only [state, strip]; rw [← Nat.mul_add, ih]
+    | add n => simp only [state, strip]; omega
+    | take k => simp only [state, strip]; omega
+
+theorem loss_is_loot (m : Nat) (h : List Ev) : loss m h = (state m h).2 := by
+  have := fruits_return m h; unfold loss; omega
+
+/-- What was taken, at the time. -/
+def taken (m : Nat) : List Ev → Nat
+  | [] => 0
+  | .take k :: h => taken m h + min k (state m h).1
+  | _ :: h => taken m h
+
+/-- **Where nothing grows the loss is what was taken.** -/
+theorem flat (h : List Ev) : loss 1 h = taken 1 h := by
+  rw [loss_is_loot]
+  induction h with
+  | nil => rfl
+  | cons e h ih => cases e <;> simp [state, taken, ih]
+
+/-- **Where things grow the loss is what was taken with its growth**, round after round until it is settled. -/
+theorem one_taking (m n k : Nat) (le : k ≤ n) (t : Nat) : loss m (List.replicate t .grow ++ [.take k, .add n]) = m ^ t * k := by
+  rw [loss_is_loot]
+  induction t with
+  | zero => simp [state, Nat.min_eq_left le]
+  | succ t ih => simp only [List.replicate_succ, List.cons_append, state, ih]; rw [← Nat.mul_assoc, Nat.pow_succ, Nat.mul_comm m]
+
+/-- **Then to give back only what was taken leaves the victim short.** -/
+theorem return_short (m n k t : Nat) (le : k ≤ n) (pos : 0 < k) (grows : 1 < m) (later : 0 < t) :
+    k < loss m (List.replicate t .grow ++ [.take k, .add n]) := by
+  rw [one_taking m n k le t]
+  have : 1 < m ^ t := Nat.one_lt_pow (Nat.ne_of_gt later) grows
+  calc k = 1 * k := (Nat.one_mul k).symm
+    _ < m ^ t * k := Nat.mul_lt_mul_of_pos_right this pos
+
+/-- Rounds in which a thing entitled to `x` was in another's hands. -/
+def kept {R : Type} [DecidableEq R] (x : R) (h : List R) : Nat := (h.filter fun y => y ≠ x).length
+
+/-- **The use lost is one round for each round withheld**, whoever withheld it, and giving the thing back then restores none of it. -/
+theorem rounds_kept {R : Type} [DecidableEq R] (x y : R) (ne : y ≠ x) (n b : Nat) (h : List R) :
+    kept x (List.replicate b x ++ (List.replicate n y ++ h)) = n + kept x h := by
+  simp [kept, List.filter_append, ne]
+
+/-! ### What the record doesn't give -/
+
+variable {W : Type}
+
+/-- Never more than was lost, however things would have gone. -/
+def NoSurcharge (lost : W → Nat) (possible : W → Prop) (x : Nat) : Prop := ∀ w, possible w → x ≤ lost w
+
+/-- Never less. -/
+def MakesWhole (lost : W → Nat) (possible : W → Prop) (x : Nat) : Prop := ∀ w, possible w → lost w ≤ x
+
+/-- **What may be taken is what is lost in every course.** -/
+theorem certain (lost : W → Nat) (possible : W → Prop) (w : W) (p : possible w) (least : ∀ v, possible v → lost w ≤ lost v) (x : Nat) :
+    NoSurcharge lost possible x ↔ x ≤ lost w :=
+  ⟨fun n => n w p, fun l v q => Nat.le_trans l (least v q)⟩
+
+/-- **No amount does both unless every course has the same loss.** -/
+theorem both_iff (lost : W → Nat) (possible : W → Prop) (w : W) (p : possible w) :
+    (∃ x, NoSurcharge lost possible x ∧ MakesWhole lost possible x) ↔ ∀ v, possible v → lost v = lost w := by
+  constructor
+  · rintro ⟨x, n, m⟩ v q
+    have a := n v q; have b := m v q; have c := n w p; have d := m w p
+    omega
+  · intro e
+    exact ⟨lost w, fun v q => Nat.le_of_eq (e v q).symm, fun v q => Nat.le_of_eq (e v q)⟩
+
+/-- **A gain that hung on another's choice adds nothing**: if the buyer might have said no, no more than the thing itself is certain. -/
+theorem hoped_sale (thing gain x : Nat) : NoSurcharge (fun buys : Bool => if buys then thing + gain else thing) (fun _ => True) x ↔ x ≤ thing :=
+  (certain _ _ false trivial (fun v _ => by cases v <;> simp) x).trans (by simp)
+
+/-- **One that would have come whatever anyone chose counts**, over and above what hung on choice. -/
+theorem growing_counts (thing growth : Nat) (hung : W → Nat) (possible : W → Prop) : NoSurcharge (fun w => thing + growth + hung w) possible (thing + growth) :=
+  fun _ _ => Nat.le_add_right _ _
+
+/-- **Once more can be told, more may be taken**: a buyer already bound, a price already paid. -/
+theorem told_more (lost : W → Nat) (P Q : W → Prop) (less : ∀ w, Q w → P w) (x : Nat) (n : NoSurcharge lost P x) : NoSurcharge lost Q x :=
+  fun w q => n w (less w q)
+
+/-- **To make the victim whole in every course overcharges in some**, wherever they differ. -/
+theorem whole_overcharges (lost : W → Nat) (possible : W → Prop) (v w : W) (_ : possible v) (q : possible w) (differ : lost v < lost w) (x : Nat)
+    (m : MakesWhole lost possible x) : lost v < x := Nat.lt_of_lt_of_le differ (m w q)
+
+/-- Taking only what is certain leaves the victim short in some, by as much as the courses differ. -/
+theorem certain_short (lost : W → Nat) (possible : W → Prop) (v w : W) (p : possible v) (_ : possible w) (differ : lost v < lost w) (x : Nat)
+    (n : NoSurcharge lost possible x) : x < lost w := Nat.lt_of_le_of_lt (n v p) differ
+
+end AE.Damage
