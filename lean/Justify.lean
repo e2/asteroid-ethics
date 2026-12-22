@@ -16016,3 +16016,98 @@ theorem needy_begin (e : R → Round R → Round R → Prop) (x y : R) (u : Roun
   · simp [owner, hu]
 
 end AE.Records
+
+/-! ## What R31 is needed for (#143)
+
+Need can end a claim, or decide who may begin one. The first is excluded without R31. Of the second, R30 leaves a reserve and no more. -/
+
+namespace AE.Records
+
+variable {R : Type}
+
+/-- `x` does something about its claim: it lets go, or agrees to what happens. -/
+def Acts (x : R) (v u : Round R) : Prop := released x v u ∨ u.agrees x
+
+/-- Whoever has begun can finish: while it does nothing to end its claim, the claim stands. This is R24, said of an account. -/
+def Finish (e : R → Round R → Round R → Prop) : Prop :=
+  ∀ h x v u, owner Round.holds e (v :: h) = some x → ¬ Acts x v u → owner Round.holds e (u :: v :: h) = some x
+
+/-- **Ends by one's own act are enough for it.** -/
+theorem own_finish (e : R → Round R → Round R → Prop) (own : ∀ x v u, e x v u → Acts x v u) : Finish e := by
+  intro h x v u o n
+  refine owner_stays _ _ u (v :: h) x o ?_
+  rintro ⟨w, hw, k⟩
+  simp only [List.head?_cons, Option.some.injEq] at hw
+  subst hw
+  exact n (own x v u k)
+
+/-- **And needed**: no account that lets everyone finish ends a holder's claim, and hands the thing on, without its act. -/
+theorem finish_own (e : R → Round R → Round R → Prop) (f : Finish e) (x : R) (v u : Round R) (hv : v.holds = some x) (hu : u.holds ≠ some x)
+    (k : e x v u) : Acts x v u := by
+  refine Classical.byContradiction fun n => hu ?_
+  have o : owner Round.holds e [v] = some x := by simp [owner, hv]
+  have := f [] x v u o n
+  rwa [owner_ends _ _ u [v] x o ⟨v, rfl, k⟩] at this
+
+/-- **A claim that yields to need cuts its holder off.** -/
+theorem need_cuts (x y : R) (ne : y ≠ x) : ¬ Finish (yields (R := R)) := by
+  intro f
+  have := finish_own yields f x ⟨some x, fun _ => False, fun _ => False⟩ ⟨some y, fun z => z = y, fun _ => False⟩ rfl
+    (fun z => ne (Option.some.inj z)) (Or.inr ⟨y, rfl, ne, rfl, fun z => ne z.symm⟩)
+  rcases this with ⟨_, z⟩ | z
+  · cases z
+  · exact z
+
+end AE.Records
+
+namespace AE.Enough
+
+/-! `n` units are free and `k` robots without one are in need of one each. `may n k`: a robot that isn't in need may take one. -/
+
+/-- The condition an egalitarian adds: taking leaves enough for those in need. -/
+def Leaves (may : Nat → Nat → Prop) : Prop := ∀ n k, may n k → k < n
+
+def firstNeedy (n k : Nat) : Prop := k = 0 ∧ 0 < n
+def enough (n k : Nat) : Prop := k < n
+
+theorem first_leaves : Leaves firstNeedy := fun n k h => by unfold firstNeedy at h; omega
+
+/-- **"The needy first" forbids idly**, by the egalitarian's own condition: leaving enough meets it and permits more. -/
+theorem first_idle : Leaves enough ∧ (∀ n k, firstNeedy n k → enough n k) ∧ enough 2 1 ∧ ¬ firstNeedy 2 1 :=
+  ⟨fun _ _ h => h, fun n k h => by unfold firstNeedy at h; unfold enough; omega, by simp [enough], by simp [firstNeedy]⟩
+
+/-- **With no idle prohibition the condition leaves one rule**: take what you like, as long as enough is left. -/
+theorem enough_only (may : Nat → Nat → Prop) (l : Leaves may) (tight : ∀ m, Leaves m → (∀ n k, may n k → m n k) → ∀ n k, m n k → may n k)
+    (n k : Nat) : may n k ↔ k < n :=
+  ⟨l n k, tight enough (fun _ _ h => h) l n k⟩
+
+/-- One taking after another: `true` by a robot in need, `false` by another, which has to leave enough. -/
+def run : List Bool → Nat × Nat → Option (Nat × Nat)
+  | [], s => some s
+  | true :: l, (n, k) => if 0 < k ∧ 0 < n then run l (n - 1, k - 1) else none
+  | false :: l, (n, k) => if k < n then run l (n - 1, k) else none
+
+/-- **However many take and in whatever order, those in need find a unit.** -/
+theorem run_enough : ∀ (l : List Bool) (n k n' k' : Nat), k ≤ n → run l (n, k) = some (n', k') → k' ≤ n' := by
+  intro l
+  induction l with
+  | nil => intro n k n' k' h e; simp [run] at e; omega
+  | cons a l ih =>
+    intro n k n' k' h e
+    cases a <;> simp only [run] at e <;> split at e
+    · exact ih _ _ _ _ (by omega) e
+    · cases e
+    · exact ih _ _ _ _ (by omega) e
+    · cases e
+
+/-- **Need one can bring on oneself.** `may a c`: what the acts `a` permit a robot whose need has cause `c`; `none`, no need. If a rule can't tell
+waste from bad luck, and nobody gains a permission by waste, need gains nobody anything. -/
+theorem waste_blind {A C : Type} (may : A → Option C → Prop) (waste : C) (untold : ∀ a c, may a (some c) ↔ may a (some waste))
+    (no_gain : ∀ a, may a (some waste) → may a none) (a : A) (c : C) : may a (some c) → may a none :=
+  fun h => no_gain a ((untold a c).1 h)
+
+/-- **Where the cause can be told, need by bad luck may count**: a rule may give it something and waste nothing. -/
+theorem luck_left {A : Type} (a : A) : ∃ may : A → Option Bool → Prop, (∀ a, may a (some false) → may a none) ∧ may a (some true) ∧ ¬ may a none :=
+  ⟨fun _ c => c = some true, fun _ h => by simp at h, rfl, by simp⟩
+
+end AE.Enough

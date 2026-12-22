@@ -248,7 +248,9 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    and let an *account* say with which rounds a claim begins and ends. Then the same two conditions leave one verdict for each account
    (`one_each`) and rule out none (`each_meets`): an account on which a claim yields to a taker in need passes as title does, with another
    verdict (`need_takes`). First possession is singled out by two premises and not by the test: a claim ends only by its holder's own act
-   (R13 with R5), and a rule looks at acts and not at circumstances (R31, `two_left`).
+   (R13 with R5), and a rule looks at acts and not at circumstances (R31, `two_left`). R31 is needed only at the first taking (#143): that whoever has begun a use may
+   finish it (R24) already keeps need from ending a claim (`need_cuts`), and a rule that must leave enough for those in need, and forbids nothing idly, permits every taking that
+   leaves enough (`enough_only`).
 7. **Persistence, from openness.** That a dialogue stays in force until its robot lets go (R4) is not
    settled by the test as it stands. With pauses in the model, all 256 local lapse rules pass it, among
    them lapse when the robot stops arguing (Murphy and Callahan's "only while arguing") and lapse when

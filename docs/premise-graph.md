@@ -135,6 +135,7 @@ on its own line.
 | Which room is opened (#140) | R18, R21, F3 |
 | R30 and R27 kept to goods (#141) | R18, R27, R30 |
 | Uniqueness with need and consent on record (#142) | R5, R12, R13, R19, R31, F4 |
+| What R31 is needed for (#143) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -297,6 +298,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #140 | result | Which room is opened |
 | #141 | result | R30 and R27 kept to goods |
 | #142 | result | Uniqueness with need and consent on record |
+| #143 | result | What R31 is needed for |
 
 ## The dependencies
 
@@ -413,6 +415,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #140 | used by | R18 + R21 + F3 | `last_shuts`, `one_shuts`, `undone` |
 | #141 | used by | R18 + R27 + R30 | `public_exposes`, `bodies_free`, `goods_same` |
 | #142 | used by | R2 + R5 + R12 + R13 + R31 | `one_each`, `each_meets`, `record_idle`, `two_left` |
+| #143 | used by | R24 + R25 + R30 + R31 | `finish_own`, `need_cuts`, `enough_only`, `waste_blind` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#142). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#143). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -678,9 +678,26 @@ fn accounts() -> Check {
     Ok(cases)
 }
 
+/// Up to three free units and up to three robots in need of one: of all 65536 rules on when a robot not in need may take a unit, those
+/// that always leave enough, and among them the ones that forbid nothing idly. One is left, "as long as enough is left"; "the
+/// needy first" leaves enough and forbids idly.
+fn spare() -> Check {
+    let at = |n: u32, k: u32| 1u32 << (4 * n + k);
+    // enough is left if every robot in need can then be handed a unit of its own
+    let served = |n: u32, k: u32| (0..k).all(|i| i < n);
+    let leaves = |rule: u32| (0..4).all(|n| (0..4).all(|k| rule & at(n, k) == 0 || n > 0 && served(n - 1, k)));
+    let good: Vec<u32> = (0..1 << 16).filter(|&r| leaves(r)).collect();
+    let tight: Vec<u32> = good.iter().copied().filter(|&r| !good.iter().any(|&m| m != r && sub(r, m))).collect();
+    let first = (1..4).fold(0, |m, n| m | at(n, 0));
+    if tight.len() != 1 || !good.contains(&first) || tight.contains(&first) || !sub(first, tight[0]) {
+        return fail("not one rule, or the needy first is it", (tight, first));
+    }
+    Ok(1 << 16)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 19] = [
+    let checks: [(&str, &str, fn() -> Check); 20] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -700,6 +717,7 @@ pub fn report() -> String {
         ("a reserve that keeps up with arrivals", "#138", arrivals),
         ("whom doubt protects", "#139", protection),
         ("need and consent on record: one verdict each", "#142", accounts),
+        ("the needy first, or enough left for them", "#143", spare),
     ];
     for (what, result, check) in checks {
         out += &match check() {

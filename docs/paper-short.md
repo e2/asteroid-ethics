@@ -116,8 +116,8 @@ that earlier dialogues win. That earlier dialogues bind later ones (answerabilit
 **Need and consent.** Histories here record only who holds what. Let them record need, agreement or anything else, and let a claim begin and end
 as any account of claims says. Then the two conditions leave exactly one verdict for each account, and rule out no account
 (`one_each`, `each_meets`). First possession is the verdict of the account on which a claim begins by holding and ends by letting go. One on which a claim yields to a taker in need
-has its own, and passes too (`need_takes`). What excludes it isn't the test but two premises: a claim ends only by its holder's own act (openness, below), and a rule looks at
-acts and not at circumstances (R31, `two_left`).
+has its own, and passes too (`need_takes`). What excludes it isn't the test but a further premise: a claim ends only by its holder's own act (openness, below), or, on the second route, whoever has
+begun a use may finish it (R24, `need_cuts`).
 
 **Persistence.** That a dialogue stays in force until its robot lets go is not settled by the test as it
 stands: with pauses in the model, all 256 local lapse rules pass it, among them "lapse when the robot stops
@@ -137,8 +137,9 @@ second, if proposals are counted as acts and not by what they say (`publicity_by
 excludes a lottery nobody agreed to, but not "nobody may take it up" (`all_or_none`, `none_rival`). Either of two
 premises excludes that: an act that takes nothing a justified rule protects is permitted (R26, `open_start_derived`), or a justified rule has no idle
 prohibition on goods, one whose lifting would leave its other conditions met (R30, `tight_unique`). "The needy first" is excluded, where need is plain to all,
-only by a premise that a rule look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, for
-the first taking of an unused thing.
+only by a premise that a rule look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, but
+is left with less than it seems: if a taking has to leave enough for those in need, and nothing is forbidden idly, the rule is "take what you like as long as
+enough is left" (`enough_only`). First possession holds beyond that proviso on either view.
 
 **How much one use takes.** Many things hold several users. If a rule refuses what would stop a standing use, and nothing
 else, a use bars exactly what would stop it (`bars_fixed`), and the wish that others stay out bars nothing. Title is

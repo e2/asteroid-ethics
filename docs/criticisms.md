@@ -15,7 +15,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
-| 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142) |
+| 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | narrowed: doubt protects whoever may yet argue (#139); about whoever never will the premises are silent (#141) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | narrowed: a newcomer's unit comes from its maker (#138); holds where no maker can pay |
@@ -322,7 +322,12 @@ passes as well as title does, each by its own lights. So the theorem is stronger
 
 What chooses is that a claim ends only by its holder's own act (R13 with R5) and that a rule looks at acts and not at circumstances (R31). With those, title is left, and one open question about handing over (`two_left`). Both are premises. An egalitarian denies them, and the test is no argument against that.
 
-**What would settle it.** A ground for R31, and for R13 against need, that an egalitarian shares. Without one, say "the only verdict on this account of claims", and name the account.
+**Narrowed (#143).** Need can't end a claim, if whoever has begun a use may finish it (R24, `need_cuts`), and that comes from publicity and not from property. At the first taking, suppose with the egalitarian that a taking has to leave enough
+for those in need. Then "the needy first" forbids more than that condition asks for, and with no idle prohibition what is left is "take what you like as long as enough is left" (`enough_only`). So the two sides part over
+the units that others need at that moment, and over nothing beyond them. Against that proviso there is only R31, which has no ground an egalitarian must share.
+
+**What would settle it.** Either a ground for R31 at that point, or adopting the proviso and seeing what it costs. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
+verdict on this account of claims", and name the account.
 
 ### 8. The law runs out where disputes begin
 
