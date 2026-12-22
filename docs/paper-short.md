@@ -139,7 +139,8 @@ premises excludes that: an act that takes nothing a justified rule protects is p
 prohibition on goods, one whose lifting would leave its other conditions met (R30, `tight_unique`). "The needy first" is excluded, where need is plain to all,
 only by a premise that a rule look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, but
 is left with less than it seems: if a taking has to leave enough for those in need, and nothing is forbidden idly, the rule is "take what you like as long as
-enough is left" (`enough_only`). First possession holds beyond that proviso on either view.
+enough is left" (`enough_only`). First possession holds beyond that proviso on either view, and the proviso guards only against need present at the taking: made safe
+against need that comes later or can't be told, it keeps back a unit for everyone without one (`all_without`, `untold_need`).
 
 **How much one use takes.** Many things hold several users. If a rule refuses what would stop a standing use, and nothing
 else, a use bars exactly what would stop it (`bars_fixed`), and the wish that others stay out bars nothing. Title is
@@ -178,7 +179,7 @@ room must stay open to all, and one is enough: used by turns, it gives every rob
 possession holds in all the others (`forum_secure`, `forum_elsewhere`). Where every room is taken already, it is the one taken last, since only that taking shut anybody out (`last_shuts`). What arguing uses up needs a reserve, one unit fewer than there are robots; if nobody's title
 is to shrink by another's act, whoever makes a newcomer adds the unit it needs (`maker_supplies`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
 One known never to argue isn't, a human no more than an animal: its body is a good, which others may own or protect by agreement (`never_good`). That verdict is
-a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`).
+a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`). To end that ability for good is to kill, and nothing the victim leaves goes to its killer, by any route (`follow_only`).
 
 The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
 bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts
@@ -217,6 +218,10 @@ beyond it (`clean_iff`). That gives R7 (`exemption_derived`) and excludes late f
 aggressor's own dialogue share means, as they must if the whole body argues, a premise is still needed: what must be taken to stop an act isn't
 protected while it goes on (R29). We read it narrowly, as necessity, so the act's degree is a ceiling. Where nothing both stops the act and spills nothing, as when a
 shove moves the whole body, we adopt least sufficient force (R28, `least_enforces`), judged by what the defender could tell (`doubt_widens`).
+
+**Striking first.** A threat may be met with a threat. If whoever stands down when asked is to be safe and nobody is to be left helpless, one may strike only at one that is armed, was asked, didn't stand down and
+can't be stopped by less (`stand_down_only`). We except the case where waiting for the answer would clearly cost a life, by what the other is itself about to do (`hurry_only`). If its mere permission to strike
+counted, two that mean no harm might each strike (`fear_feeds`). Strangers need no contract for this: a contract hands over what is owned already (`contract_needs_owner`).
 
 **What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on
 someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the thing. Owed is what the victim lost however things would have gone, not a gain that hung on
@@ -274,7 +279,8 @@ arguing. The refutation is a logical inconsistency with publicity (`some_iff_log
 speaker's only, it keeps slavery for all refuted and loses the results against privilege when only the privileged speak
 (`privileged_split`). For goods arguing doesn't need, that title begins with control rests on the premise that a dialogue
 stands on any good its robot holds, or on the second route below. Extensions beyond the core (contracts,
-institutions, three parties) are checked exhaustively within stated bounds rather than proved at every length. The definitions, the premises and the rivals
+institutions, three parties) are checked exhaustively within stated bounds rather than proved at every length. Ten conventions of contract and liability, each consistent alone, are consistent together within those
+bounds only after three repairs, and only three kinds of fault were looked for. The definitions, the premises and the rivals
 are one author's choice. Why anyone should argue at all is outside the model.
 
 ## 9. Conclusion

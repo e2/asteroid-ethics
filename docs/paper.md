@@ -250,7 +250,8 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    verdict (`need_takes`). First possession is singled out by two premises and not by the test: a claim ends only by its holder's own act
    (R13 with R5), and a rule looks at acts and not at circumstances (R31, `two_left`). R31 is needed only at the first taking (#143): that whoever has begun a use may
    finish it (R24) already keeps need from ending a claim (`need_cuts`), and a rule that must leave enough for those in need, and forbids nothing idly, permits every taking that
-   leaves enough (`enough_only`).
+   leaves enough (`enough_only`). That proviso guards only against need present at the taking. Made safe against later or hidden need it keeps back a unit for everyone without one
+   (`all_without`, `untold_need`, #151). We keep R31, by choice.
 7. **Persistence, from openness.** That a dialogue stays in force until its robot lets go (R4) is not
    settled by the test as it stands. With pauses in the model, all 256 local lapse rules pass it, among
    them lapse when the robot stops arguing (Murphy and Callahan's "only while arguing") and lapse when
@@ -301,7 +302,9 @@ and excess force (beyond the act's degree) fail under both (`ae justify force`).
 struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
 only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never
 a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
-whatever it could do (`capability_refuted`). Prudence agrees: in the engine, a society whose units strike
+whatever it could do (`capability_refuted`). A threat lasts as a mere threat until its author refuses to stand down. If whoever stands down when asked is to be safe, and nobody is to be left
+helpless, one rule is left: strike only one that is armed, was asked, didn't stand down, and can't be stopped by less (`stand_down_only`, #146). We add an exception where waiting for the answer would clearly
+cost a life (`hurry_only`, `hurry_price`, #150). The danger must then be the other's own doing. If its being permitted to strike counted as danger, two that mean no harm might each strike (`fear_feeds`). Prudence agrees: in the engine, a society whose units strike
 first under uncertainty fails in every scenario (kernel.md §9.3). A wall that threatens no one is never
 an aggression. A counter-threat kept up after the threat ends is one under R7, so an armed peace that never
 stands down is just only under the lasting exemption (`ae justify force`, deterrence; `armed_peace_lasting`,
@@ -370,6 +373,11 @@ sustenance that silences its victim graded as a strike) or not; a need can't cou
   letting go when due, a promise abandons the good, so the promisee gets it only by taking it up first. A
   contract binds through what was delivered and retained, never through a claim on what the promisor
   still holds.
+- **Without a contract.** Strangers owe each other the core all the same: no force on whoever may argue, respect for holdings, repair of certain losses. Property can't begin with a contract, since a contract
+  hands over what its giver owns (`contract_needs_owner`, #146). An agreement needs someone able to take an objection to what it claims. That is told by conduct and not by what is claimed, or two
+  opponents might each silence the other (`silence_both`, `creed_excludes`, #147).
+- **Conventions together.** Ten of the conventions, put on one history in all 1024 combinations, show three faults: a buyer pays for a title that has gone, a partner answers for a wrong done to itself,
+  and a stranger's theft counts as collecting. Three repairs end them: such a price goes back, no one answers to itself, and only one's own claim is set off (`ae justify together`, 3 robots, 5 events, #153).
 - **Fraud.** Whether a gift obtained by a false statement lets go is a convention: both readings pass the
   test. Deception uses none of the giver's means, so fraud is implicit theft (Rothbard 1982; Kinsella
   2003) only if the parties read consent as informed. Then the giver may take its good back, and nothing
@@ -589,6 +597,9 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   depend on the details a critic targets. Which results depend on which robot-specific idealisation (resets,
   principals, a shared record, transparent proposals) is listed in justification.md §11; the core cites none
   of them.
+- **Who may argue.** A body is somebody's if somebody who, for all others can tell, may argue one day never argues without it (#144, #145). One known never to argue isn't covered, a human no more than an
+  animal (`never_good`); new means of arguing change that (`category_changes`). We state this as a cost. To end the ability to argue for good is to kill, the killer gets nothing by it, directly or through a
+  friend (`barred_no_gain`, `follow_only`, #148, #152), and an irreversible act nobody declared beforehand is presumed meant until shown otherwise (`fixed_holds_cleared`, #149). How sure one must be is an input.
 - **Readings.** Prevention, duress, the letting-go readings, fresh start and openness are readings of the presupposition, stated as
   premises (premises.md), and so are publicity's yielding only to security (R27) and least sufficient force (R28), the latter adopted, not
   derived; so too that an act doesn't shield what must be taken to stop it (R29), that a rule has no idle prohibition (R30) and that it looks at acts and not at circumstances (R31). Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it
