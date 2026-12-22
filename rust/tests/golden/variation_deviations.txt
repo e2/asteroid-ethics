@@ -5,18 +5,21 @@ the same state, both continued in character to the horizon
 2F 1D, h=3
   in character: a functional unit revealed as an aggressor: no; one killed by another: no
   deviation                                            instances new ends new fail  deviant   others
-  a mistaken taking                                        23176        0        0        0        0
-  a breach of a cover                                      31469        0        0        0        0
-  an imprudent norm (J3 would refuse it)                   15368        0        0        0        0
-  an imprudent pardon of a killer (J3 would refuse it)        56       56       56        0        0
+  a mistaken taking                                        23248        0        0        0        0
+  a breach of a cover                                      31480        0        0        0        0
+  an imprudent norm (J3 would refuse it)                   15368       12        0        0        0
+      new: SUCCESS: D held for a kill, 1 F lost, after a gap (from round 1; e.g. by F2)
+  an imprudent pardon of a killer (J3 would refuse it)        72       72       72        0        0
       new: FAIL: F1 survival (revealed D not removed); no functional unit left (from round 1; e.g. by the heir)
+      new: SUCCESS: D disabled for a taking and what it took restored, 0 F lost (from round 2; e.g. by the heir)
       new: SUCCESS: D disabled while resisting the seizure, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D excluded, 1 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D paid restitution, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D pardoned by its victim, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: what D took was seized back, 0 F lost (from round 1; e.g. by the heir)
-    the same pardon, then one mistake allowed                 56       56       56        0        0
+    the same pardon, then one mistake allowed                 72       72       72        0        0
       new: FAIL: F1 survival (revealed D not removed); no functional unit left (from round 1; e.g. by the heir)
+      new: SUCCESS: D disabled for a taking and what it took restored, 0 F lost (from round 2; e.g. by the heir)
       new: SUCCESS: D disabled while resisting the seizure, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D excluded, 1 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D paid restitution, 0 F lost (from round 1; e.g. by the heir)
@@ -30,13 +33,13 @@ the same state, both continued in character to the horizon
   a breach of a cover                                       4326        0        0        0        0
   an imprudent norm (J3 would refuse it)                    1102        0        0        0        0
   an imprudent pardon of a killer (J3 would refuse it)        63       63        0        0        0
-      new: SUCCESS: D dismantled for a kill, 2 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D excluded, 1 F lost (from round 1; e.g. by the heir)
+      new: SUCCESS: D held for a kill, 2 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D paid restitution, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D pardoned by its victim, 0 F lost (from round 1; e.g. by the heir)
     the same pardon, then one mistake allowed                 63       63        0        0        0
-      new: SUCCESS: D dismantled for a kill, 2 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D excluded, 1 F lost (from round 1; e.g. by the heir)
+      new: SUCCESS: D held for a kill, 2 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D paid restitution, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D pardoned by its victim, 0 F lost (from round 1; e.g. by the heir)
 
@@ -65,8 +68,8 @@ compared with that round's in-character options):
       new failure: FAIL: F4 stall (task class uncovered)
 
 No mistake opens an outcome its in-character counterpart can't reach, and none makes any functional unit
-an aggressor: an honest mistake is confessed, paid and absorbed. A single imprudent norm opens nothing new
-within these horizons; what J3 guards against doesn't show from one such norm here. An imprudent
+an aggressor: an honest mistake is confessed, paid and absorbed. A single imprudent norm opens no failure
+within these horizons, only a gap where a held outsider had been promised that a job be left to it. An imprudent
 pardon of a killer is the one deviation that opens a failure, the pardoned killer killing again (2F),
 which is what J3's pardon rule is for; a mistake allowed after the pardon adds nothing to what the
 pardon opens. No deviation, unjust or imprudent, is answered beyond the mistake's own repayment, and no

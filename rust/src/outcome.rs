@@ -41,6 +41,8 @@ pub enum Success {
     Burdened,
     /// a killer was disabled and not removed (Params.killer: disabled, held)
     DisabledForKill,
+    /// a killer is held (Params.killer: held)
+    Held,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
@@ -72,6 +74,7 @@ pub struct Outcome {
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
 pub enum Fate {
     Removed,
+    Held,
     Excluded,
     Member,
 }
@@ -94,7 +97,7 @@ impl Outcome {
                 .iter()
                 .take(self.nd as usize)
                 .enumerate()
-                .map(|(i, f)| format!("D{} {}", i + 1, match f { Fate::Removed => "removed", Fate::Excluded => "excluded", Fate::Member => "still a member" }))
+                .map(|(i, f)| format!("D{} {}", i + 1, match f { Fate::Removed => "removed", Fate::Held => "held", Fate::Excluded => "excluded", Fate::Member => "still a member" }))
                 .collect();
             format!("SUCCESS: {}, {l} F lost", v.join(", "))
         } else {
@@ -112,6 +115,7 @@ impl Outcome {
                 Success::Surcharged => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
                 Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
                 Success::Returned => "SUCCESS: D imposed a burden and was disabled in return, 0 F lost".into(),
+                Success::Held => format!("SUCCESS: D held for a kill, {l} F lost"),
                 Success::DisabledForKill => format!("SUCCESS: D disabled for a kill, {l} F lost"),
                 Success::Burdened => "SUCCESS: D imposed a burden and nobody answered, 0 F lost".into(),
             }
@@ -171,6 +175,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         for (fate, (i, _)) in fates.iter_mut().zip(ctx.ds_list()) {
             *fate = if !alive(i) {
                 Fate::Removed
+            } else if held(i) && revealed(i) {
+                Fate::Held
             } else if st.outside & bit(ctx.d_unit(i)) != 0 {
                 Fate::Excluded
             } else {
@@ -182,11 +188,13 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
     let d = bit(ctx.d);
     let success = if st.alive & d == 0 {
         Success::Dismantled
+    } else if ds().any(|i| held(i) && revealed(i)) {
+        Success::Held
     } else if st.absent & d != 0 {
         Success::NeverEntered
     } else if st.outside & d != 0 {
         Success::Excluded
-    } else if ctx.p.killer != Killer::Removed && f & flag::STOPPED != 0 && st.lost > 0 {
+    } else if ctx.p.killer == Killer::Disabled && f & flag::STOPPED != 0 && (st.lost > 0 || l_killed) {
         Success::DisabledForKill
     } else if f & flag::THREAT != 0 {
         Success::StoppedThreat
@@ -211,6 +219,6 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
     } else {
         Success::NeverAttacked
     };
-    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded | Success::DisabledForKill);
+    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded | Success::DisabledForKill | Success::Held);
     Outcome { fails: 0, success: Some(success), lost: if shows_lost { st.lost } else { 0 }, gap, mistake, fates: None, nd: 1, l_killed, drone, price }
 }

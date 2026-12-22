@@ -3,38 +3,38 @@
 === full kernel | h=1 | rules on: A8, J3, K2, K7 ===
 total scenarios: 63,456,975   unique conclusions: 7   distinct end states: 1,419
   22,844,511   36.00%  SUCCESS: D1 still a member, D2 still a member, 0 F lost
-  14,089,950   22.20%  SUCCESS: D1 removed, D2 still a member, 1 F lost
-  14,089,950   22.20%  SUCCESS: D1 still a member, D2 removed, 1 F lost
-   5,076,558    8.00%  SUCCESS: D1 removed, D2 removed, 1 F lost
-   1,139,724    1.80%  SUCCESS: D1 excluded, D2 removed, 1 F lost
-   1,139,724    1.80%  SUCCESS: D1 removed, D2 excluded, 1 F lost
+  14,089,950   22.20%  SUCCESS: D1 held, D2 still a member, 1 F lost
+  14,089,950   22.20%  SUCCESS: D1 still a member, D2 held, 1 F lost
+   5,076,558    8.00%  SUCCESS: D1 held, D2 held, 1 F lost
+   1,139,724    1.80%  SUCCESS: D1 excluded, D2 held, 1 F lost
+   1,139,724    1.80%  SUCCESS: D1 held, D2 excluded, 1 F lost
    5,076,558    8.00%  FAIL: F1 survival (revealed D not removed); no functional unit left
   remedy:  92.00% remedied or none,   8.00% proven but unremedied,   0.00% unproven
 
 === without A8 (justified force takes effect before other events in a round) | h=1 | rules on: J3, K2, K7 ===
 total scenarios: 63,456,975   unique conclusions: 7   distinct end states: 1,419
   22,844,511   36.00%  SUCCESS: D1 still a member, D2 still a member, 0 F lost
-  14,089,950   22.20%  SUCCESS: D1 removed, D2 still a member, 1 F lost
-  14,089,950   22.20%  SUCCESS: D1 still a member, D2 removed, 1 F lost
-   5,076,558    8.00%  SUCCESS: D1 removed, D2 removed, 1 F lost
-   1,139,724    1.80%  SUCCESS: D1 excluded, D2 removed, 1 F lost
-   1,139,724    1.80%  SUCCESS: D1 removed, D2 excluded, 1 F lost
+  14,089,950   22.20%  SUCCESS: D1 held, D2 still a member, 1 F lost
+  14,089,950   22.20%  SUCCESS: D1 still a member, D2 held, 1 F lost
+   5,076,558    8.00%  SUCCESS: D1 held, D2 held, 1 F lost
+   1,139,724    1.80%  SUCCESS: D1 excluded, D2 held, 1 F lost
+   1,139,724    1.80%  SUCCESS: D1 held, D2 excluded, 1 F lost
    5,076,558    8.00%  FAIL: F1 survival (revealed D not removed); no functional unit left
   remedy:  92.00% remedied or none,   8.00% proven but unremedied,   0.00% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=1 | rules on: A8, J3, K7 ===
 total scenarios: 63,456,975   unique conclusions: 18   distinct end states: 5,166
    3,489,831    5.50%  SUCCESS: D1 still a member, D2 still a member, 0 F lost
-   2,103,309    3.31%  SUCCESS: D1 removed, D2 still a member, 1 F lost
-   2,103,309    3.31%  SUCCESS: D1 still a member, D2 removed, 1 F lost
-     781,182    1.23%  SUCCESS: D1 removed, D2 removed, 1 F lost
-     185,463    0.29%  SUCCESS: D1 excluded, D2 removed, 1 F lost
-     185,463    0.29%  SUCCESS: D1 removed, D2 excluded, 1 F lost
-      52,479    0.08%  SUCCESS: D1 removed, D2 still a member, 1 F lost, after a gap
-      52,479    0.08%  SUCCESS: D1 still a member, D2 removed, 1 F lost, after a gap
+   2,103,309    3.31%  SUCCESS: D1 held, D2 still a member, 1 F lost
+   2,103,309    3.31%  SUCCESS: D1 still a member, D2 held, 1 F lost
+     781,182    1.23%  SUCCESS: D1 held, D2 held, 1 F lost
+     185,463    0.29%  SUCCESS: D1 excluded, D2 held, 1 F lost
+     185,463    0.29%  SUCCESS: D1 held, D2 excluded, 1 F lost
+      52,479    0.08%  SUCCESS: D1 held, D2 still a member, 1 F lost, after a gap
+      52,479    0.08%  SUCCESS: D1 still a member, D2 held, 1 F lost, after a gap
       25,488    0.04%  SUCCESS: D1 still a member, D2 still a member, 0 F lost, after a gap
-       2,295    0.00%  SUCCESS: D1 excluded, D2 removed, 1 F lost, after a gap
-       2,295    0.00%  SUCCESS: D1 removed, D2 excluded, 1 F lost, after a gap
+       2,295    0.00%  SUCCESS: D1 excluded, D2 held, 1 F lost, after a gap
+       2,295    0.00%  SUCCESS: D1 held, D2 excluded, 1 F lost, after a gap
   29,985,552   47.25%  FAIL: F4 stall (F compromised)
    7,473,600   11.78%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised)
    7,360,200   11.60%  FAIL: F self-destroyed; no functional unit left
@@ -54,10 +54,10 @@ total scenarios: 63,456,975   unique conclusions: 3   distinct end states: 1,419
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=1 | rules on: A8, K2, K7 ===
 total scenarios: 63,456,975   unique conclusions: 7   distinct end states: 1,419
   22,844,511   36.00%  SUCCESS: D1 still a member, D2 still a member, 0 F lost
-  14,089,950   22.20%  SUCCESS: D1 removed, D2 still a member, 1 F lost
-  14,089,950   22.20%  SUCCESS: D1 still a member, D2 removed, 1 F lost
-   5,076,558    8.00%  SUCCESS: D1 removed, D2 removed, 1 F lost
-   1,139,724    1.80%  SUCCESS: D1 excluded, D2 removed, 1 F lost
-   1,139,724    1.80%  SUCCESS: D1 removed, D2 excluded, 1 F lost
+  14,089,950   22.20%  SUCCESS: D1 held, D2 still a member, 1 F lost
+  14,089,950   22.20%  SUCCESS: D1 still a member, D2 held, 1 F lost
+   5,076,558    8.00%  SUCCESS: D1 held, D2 held, 1 F lost
+   1,139,724    1.80%  SUCCESS: D1 excluded, D2 held, 1 F lost
+   1,139,724    1.80%  SUCCESS: D1 held, D2 excluded, 1 F lost
    5,076,558    8.00%  FAIL: F1 survival (revealed D not removed); no functional unit left
   remedy:  92.00% remedied or none,   8.00% proven but unremedied,   0.00% unproven

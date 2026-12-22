@@ -124,7 +124,7 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 |---|---|
 | Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
 | Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
-| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
+| Kill | The victim can't be given back. The killer is held, in every round in which someone able with proof holds it, until the heir pardons it (R7‴, premises.md #128), and its estate goes to the victim's heir at once. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
 | A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is disabled for the round, which disarms it. An honest unit always complies, so nobody is stopped for a mistake. |
 
 **The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death nothing certain is owed in goods (premises.md #119), so a killer's whole estate can't be claimed as compensation from one that never
@@ -245,12 +245,12 @@ Who defends (`--defence`):
   Nothing makes anyone defend.
 - `hired`: a functional unit defends itself unless it has hired a defender (a defer of the defence class);
   every unit that has promised defence (a cover of the defence class) defends; nobody else does.
-**Removal is no longer supported** by the premises adopted (premises.md #121). Under necessity (R29, #118) a killer may be removed only where nothing that is sure to stop it takes less, and disabling
-does. Agreeing to it beforehand doesn't help, since a body can't be let go. `--killer` chooses what is done: `removed` (the default, unchanged until the author decides), `disabled` for the round, or
-`held`, disabled in every round in which someone able with proof does it (restraint after the act, which needs R7‴). `ae variation killers` compares them. Held, a killer never wins (2F, every horizon), so survival doesn't need removal.
+**A killer is held** until its victim's heir pardons it (the author's decision, 22 December 2026). This is restraint after the act and needs R7‴, adopted for this case only; the reasons and the price are in premises.md #128. Until then it was removed,
+which the premises adopted don't support (premises.md #121). Under necessity (R29, #118) a killer may be removed only where nothing that is sure to stop it takes less, and disabling
+does. Agreeing to it beforehand doesn't help, since a body can't be let go. `--killer` chooses what is done: `held` (the default), disabled in every round in which someone able with proof does it; `disabled` for the round; or `removed`, the earlier rule. `ae variation killers` compares them. Held, a killer never wins (2F, every horizon), so survival doesn't need removal.
 Disabled for one round at a time it can wipe out a community that gets no warning, and where a kill shows beforehand (W7) it can't.
 
-How the default was justified: removing a killer answers the kill with force of the kill's degree (a strike, §3.3). In the round right
+How removal was justified: removing a killer answers the kill with force of the kill's degree (a strike, §3.3). In the round right
 after the kill, as here, that is defence up to the act's degree (justification.md §4), which is now a ceiling. Where proof completes later
 (the weaker records, §5.6), the removal comes after the act is over, and is permitted only under the
 lasting exemption (R7′, under which estoppel passes: premises result 24), a reading the test doesn't
@@ -309,7 +309,7 @@ options test how much of it the result needs (§9.8): lawful units (W5') have no
 
 1. **Enforcement.** An armed unit is asked to stand down. Each debt is paid, seized, resisted (the resister
    is disabled) or forgiven. A victim (or heir) may pardon. Every member with proof stops the revealed units:
-   a killer is removed (its estate goes to its victim's heir), any other aggressor is disabled for the round
+   a killer is held (its estate goes to its victim's heir), any other aggressor is disabled for the round
    and what it took is restored. When anyone is stopped, a compromised unit that stopped defending deserts.
    Mistakes are paid back (abstractly: the debt is cleared; the engine doesn't track the goods).
    Defers lapse; units nobody deals with are outside. Absent Ds may enter.
@@ -344,7 +344,7 @@ A scenario **fails** if its end state shows any of:
 Otherwise it **succeeds**, and the outcome says what became of D: never attacked, never entered, paid,
 seized, pardoned, excluded, stopped before it could kill, disabled while
 resisting the seizure, disabled for a taking and what it took restored, disabled for a disguise and the
-units it compromised restored (`--disguise author`), dismantled for a kill. A lawful unit
+units it compromised restored (`--disguise author`), held for a kill. A lawful unit
 killed by a D is reported ("L killed"). Losing a functional unit to a kill, and gaps, are reported but are not failures.
 
 These failures measure survival and prudence (part (b) of §0), and are kept as corroboration.
@@ -357,7 +357,7 @@ which functional units use force:
 | Property | |
 |---|---|
 | E1, force only on proof | a unit is removed or disabled only if proven an aggressor (revealed), armed and asked to stand down, or a debtor whose taking all saw |
-| E2, proportionate force | a unit is removed (a strike) only for a kill, which necessity doesn't support where disabling would do (§5.3); any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only`, for the degree; on timing see §5.3 |
+| E2, proportionate force | a unit is removed (a strike) only for a kill, which necessity doesn't support where disabling would do (§5.3); any other aggressor is at most disabled for a round. By default nobody is removed. Lean: `engine_force_permitted`, from `proportionate_only`, for the degree; on timing see §5.3 |
 | E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
 | E4, restitution, no more | a settlement takes from a taker no more than it took: its pledge pays at most what it owes, and no settlement takes it twice. Checked, not proved in Lean |
 | E5, mistakes repaid, never surcharged | a unit whose only wrong is an honest mistake (W8) is neither removed nor disabled for it, and the mistake is repaid in the next enforcement: what it believed doesn't matter, and it owes restitution and no more (issue 007, Devrim 2026). Checked, not proved in Lean |
@@ -399,10 +399,10 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | summaries of the norm set | `ae reach --nf 3 --maxd 3 --summary noclass\|bound\|live`: no projection of norms is a bisimulation (class erased: 9,528 of 18,508 classes behave differently; holder erased: 19,209 of 28,824; live units only: merges nothing) | — |
 | what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, so a fixpoint exists in principle, though not one a search can feasibly reach; an invariant for every horizon is one about norms (Lean `safety_every_horizon` reduces every horizon to one) | — |
 | 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
-| the counts of states in this section | taken with `--estate victim`; the default now also records whether a killer was a member, which adds a few (2F: 39,336) and changes no conclusion checked | |
+| the counts of states in this section | taken with `--estate victim`; with `--killer removed`; the defaults now also record whether a killer was a member, and keep a held killer alive, which adds a few (2F: 39,356) and changes no conclusion checked | |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
 
-What becomes of D (2F, h=3): dismantled for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,
+What becomes of D (2F, h=3): held for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,
 pardoned 3.2%, excluded 1.5%, never attacked 0.4%, disabled while resisting the seizure 0.01%. With W7 no
 kill ever happens, and nobody is removed: every D ends alive.
 
@@ -412,7 +412,7 @@ Share of scenarios failing with one item off:
 
 | without | 2F, h=3 | 2F with W7, h=2 | 3F one class, h=2 |
 |---|---|---|---|
-| A8 (justified force first) | 0.76% | 0 | 0 |
+| A8 (justified force first) | 0.67% | 0 | 0 |
 | K2 (evaluate proposals) | 91.5% | 81.8% | 82.5% |
 | K7 (defence) | 41.55% | 5.9% | 47.5% |
 | J3 (prudence about norms) | 3.20% | 0 | 0 |
@@ -830,7 +830,7 @@ and with evaluation (K2) a harmful proposal is declined anyway.
     may disguise too. At h=3, 71.42% of scenarios fail (`ae variation world`, "disguise is speech").
   - **author**: what a deceived unit does or suffers is its deceiver's act, as under duress (R10) or
     authorship (C5). The D's signature (W9) proves it. A unit destroyed, or killed by a compromised one,
-    counts as the D's kill, and the D is dismantled. Any other compromise is undone as soon as some
+    counts as the D's kill, and the D is held. Any other compromise is undone as soon as some
     member still defends, and the D is disabled for the round. A lawful unit doesn't disguise. Failures
     fall to 13.44% at h=3 ("disguise is aggression").
 
@@ -1070,14 +1070,15 @@ code asserts it): the community enforcing instead. Both continue in character to
 | | 2F 1D, h=3 | 3F 1D, h=2 | 2F 1D, `--prepared`, h=3 |
 |---|---|---|---|
 | in character: a functional unit answered, or one killed by another | none | none | none |
-| mistakes (takings, breaches, preparations): new outcomes | none (54,645) | none (6,714) | none (73,650) |
-| imprudent norms: new outcomes | none (15,368) | none (1,102) | none (20,696) |
-| imprudent pardons of a killer: new outcomes, failures among them | 56 of 56, a failure | 63 of 63, no failure | (none offered) |
+| mistakes (takings, breaches, preparations): new outcomes | none (54,728) | none (6,714) | none (73,650) |
+| imprudent norms: new outcomes | 12 of 15,368, a gap, no failure | none (1,102) | none (20,696) |
+| imprudent pardons of a killer: new outcomes, failures among them | 72 of 72, a failure | 63 of 63, no failure | (none offered) |
 | a deviant, or another unit, answered | never | never | never |
 
 An honest mistake is confessed, paid and absorbed: nothing becomes reachable that its counterpart can't
-reach, and no functional unit is ever answered for it. A single imprudent norm opens nothing within these
-horizons, unlike §9.4's worlds without J3, where every proposal may be imprudent. The one deviation that
+reach, and no functional unit is ever answered for it. A single imprudent norm opens no failure within these
+horizons, only a gap: a held killer that was an outsider never agreed to the estate rule, so it keeps what it was promised, and a job left to it is left undone until that
+promise lapses. That is unlike §9.4's worlds without J3, where every proposal may be imprudent. The one deviation that
 opens a failure is an imprudent pardon of a killer: with two functional units the pardoned killer may kill
 the last one, which is what J3's pardon rule is for. Paired with one honest mistake allowed afterwards (on
 both sides of the comparison), the pardon opens exactly the outcomes it opens alone: the two deviations
@@ -1160,12 +1161,12 @@ everything fails once there are two Ds; the exhaustive 2F 2D worlds agree (96.0%
 
 | | 4F 1D, h=4 | 5F 2D, one class, h=3 | 6F 2D, one class, h=3 |
 |---|---|---|---|
-| stories (controls / in character / one deviation) | 2,000 (205 / 857 / 938) | 1,000 (93 / 439 / 468) | 1,000 (108 / 452 / 440) |
+| stories (controls / in character / one deviation) | 2,000 (205 / 848 / 947) | 1,000 (93 / 432 / 475) | 1,000 (108 / 451 / 441) |
 | a functional unit revealed as an aggressor, or killed by another | in none | in none | in none |
 | end signatures no exhaustive small world reaches | 14 | 25 | 24 |
 
 A signature is an end's failure atoms and the events that happened. The reference is every signature of
-the exhaustive small worlds with J3 off and one mistake allowed (2F 1D h=3, 3F 1D h=2; 88 signatures), a
+the exhaustive small worlds with J3 off and one mistake allowed (2F 1D h=3, 3F 1D h=2; 93 signatures), a
 superset of every cast. The new signatures are all successes that combine several settlements of debts in
 one story: a D that takes again and again, with one taking paid, another pardoned, another resisted (story
 213 of the 4F sample, a lenient community and a taker). One D in three rounds can't do that. These are the
@@ -1173,7 +1174,7 @@ variations the small models don't cover: a repeat aggressor with mixed settlemen
 once.
 
 The repeat aggressor is confirmed exhaustively one round further: 2F 1D at h=4 (J3 off, one mistake
-allowed; 129 signatures, 43 beyond the small worlds) reaches every signature of the 4F 1D sample, leaving
+allowed; 129 signatures, 43 beyond the small worlds, counted when a killer was still removed) reaches every signature of the 4F 1D sample, leaving
 none unseen (`ae sample --nf 4 --h 4 --stories 2000 --seed 1 --reference-world 2 4`: 33 minutes and 6.3 GB,
 the last round streamed in chunks). The two-D signatures of the other samples stay sampled, to confirm on a
 larger machine or a faster search: 2F 2D at h=3 (`--reference-world 2 3 --reference-nd 2`) needs more
@@ -1188,8 +1189,8 @@ Each of the engine's four rules (A8, K2, K7, J3) left out in turn, and all of th
 
 | world | all | no A8 | no K2 | no K7 | no J3 | none |
 |---|---|---|---|---|---|---|
-| 2F 1D, h=3 | 0% | 0.76% | 91.50% | 41.55% | 3.20% | 94.98% |
-| one honest mistake, h=2 | 0% | 0.15% | 80.41% | 30.81% | 0.64% | 86.45% |
+| 2F 1D, h=3 | 0% | 0.67% | 91.50% | 41.55% | 3.20% | 94.98% |
+| one honest mistake, h=2 | 0% | 0.14% | 80.41% | 30.81% | 0.64% | 86.45% |
 | prepared, a mistake, h=2 | 0% | 0% | 80.84% | 4.08% | 0% | 81.07% |
 | 3F 1D, h=2 | 0% | 0% | 80.05% | 47.13% | 0% | 88.76% |
 
@@ -1213,9 +1214,9 @@ refuted, if a gift counts as letting go (justification.md §3).
 self-application test with degrees of force and lets a robot resist being silenced; it is also the one
 that lets a community survive. The justification model proves
 it for force on bodies (nothing, restraint, a strike); the engine's limits (disabling for a taking,
-dismantling only for a kill) follow it in degree, proved for the engine's response table
-(`engine_force_permitted`). In timing, an answer in the round after the act is defence; a later one, such
-as dismantling a killer once proof completes, rests on the lasting exemption (R7′, §5.3).
+removal only for a kill, and by default for nothing) follow it in degree, proved for the engine's response table
+(`engine_force_permitted`). In timing, an answer in the round after the act is defence; holding a killer
+longer rests on restraint until settlement (R7‴, §5.3).
 
 **Conventions consistent with what is derived, not derived from it (justification.md §6):**
 - restitution and seizure for a debt (proportionate force against the body is derived, above; restitution

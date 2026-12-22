@@ -462,8 +462,8 @@ pub fn report() -> String {
     out += "compared with that round's in-character options):\n";
     out += &characters("2F 1D", Params::default(), 3);
     out += "\nNo mistake opens an outcome its in-character counterpart can't reach, and none makes any functional unit\n";
-    out += "an aggressor: an honest mistake is confessed, paid and absorbed. A single imprudent norm opens nothing new\n";
-    out += "within these horizons; what J3 guards against doesn't show from one such norm here. An imprudent\n";
+    out += "an aggressor: an honest mistake is confessed, paid and absorbed. A single imprudent norm opens no failure\n";
+    out += "within these horizons, only a gap where a held outsider had been promised that a job be left to it. An imprudent\n";
     out += "pardon of a killer is the one deviation that opens a failure, the pardoned killer killing again (2F),\n";
     out += "which is what J3's pardon rule is for; a mistake allowed after the pardon adds nothing to what the\n";
     out += "pardon opens. No deviation, unjust or imprudent, is answered beyond the mistake's own repayment, and no\n";

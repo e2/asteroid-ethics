@@ -1,28 +1,28 @@
 # report --record violent --ostracism on --ablations 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 89,952,762   unique conclusions: 3   distinct end states: 530
+total scenarios: 89,952,762   unique conclusions: 3   distinct end states: 538
   36,407,625   40.47%  SUCCESS: D excluded, 0 F lost
-  35,986,386   40.01%  SUCCESS: D dismantled for a kill, 1 F lost
+  35,986,386   40.01%  SUCCESS: D held for a kill, 1 F lost
   17,558,751   19.52%  SUCCESS: D never attacked, 0 F lost
   remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
 
 === without A8 (justified force takes effect before other events in a round) | h=2 | rules on: J3, K2, K7 ===
-total scenarios: 105,708,342   unique conclusions: 4   distinct end states: 538
-  46,487,172   43.98%  SUCCESS: D dismantled for a kill, 1 F lost
-  36,407,625   34.44%  SUCCESS: D excluded, 0 F lost
-  17,558,751   16.61%  SUCCESS: D never attacked, 0 F lost
-   5,254,794    4.97%  FAIL: no functional unit left
-  remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
+total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 556
+  45,707,604   43.72%  SUCCESS: D held for a kill, 1 F lost
+  36,407,625   34.83%  SUCCESS: D excluded, 0 F lost
+  17,558,751   16.80%  SUCCESS: D never attacked, 0 F lost
+   4,865,010    4.65%  FAIL: F1 survival (revealed D not removed); no functional unit left
+  remedy:  95.35% remedied or none,   4.65% proven but unremedied,   0.00% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
-total scenarios: 82,656,612   unique conclusions: 20   distinct end states: 2,846
-   6,647,526    8.04%  SUCCESS: D dismantled for a kill, 1 F lost
+total scenarios: 82,656,612   unique conclusions: 20   distinct end states: 2,946
+   6,647,526    8.04%  SUCCESS: D held for a kill, 1 F lost
    6,149,691    7.44%  SUCCESS: D excluded, 0 F lost
    2,919,017    3.53%  SUCCESS: D never attacked, 0 F lost
       43,288    0.05%  SUCCESS: D never attacked, 0 F lost, after a gap
       25,092    0.03%  SUCCESS: D excluded, 0 F lost, after a gap
-      25,056    0.03%  SUCCESS: D dismantled for a kill, 1 F lost, after a gap
+      25,056    0.03%  SUCCESS: D held for a kill, 1 F lost, after a gap
   49,874,568   60.34%  FAIL: F4 stall (F compromised)
    9,375,264   11.34%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
    4,177,800    5.05%  FAIL: F self-destroyed; no functional unit left
@@ -40,7 +40,7 @@ total scenarios: 82,656,612   unique conclusions: 20   distinct end states: 2,84
   remedy:  85.79% remedied or none,  13.11% proven but unremedied,   1.10% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
-total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 542
+total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 546
   36,376,305   34.80%  SUCCESS: D excluded, 0 F lost
   17,558,751   16.80%  SUCCESS: D never attacked, 0 F lost
   45,738,924   43.75%  FAIL: F1 survival (revealed D not removed)
@@ -48,12 +48,13 @@ total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 542
   remedy:  51.59% remedied or none,  48.41% proven but unremedied,   0.00% unproven
 
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
-total scenarios: 160,187,342   unique conclusions: 7   distinct end states: 1,512
+total scenarios: 160,187,342   unique conclusions: 8   distinct end states: 1,521
   40,919,677   25.54%  SUCCESS: D excluded, 0 F lost
-  40,495,862   25.28%  SUCCESS: D dismantled for a kill, 1 F lost
+  40,493,330   25.28%  SUCCESS: D held for a kill, 1 F lost
   19,810,913   12.37%  SUCCESS: D never attacked, 0 F lost
   14,715,288    9.19%  SUCCESS: D disabled for a taking and what it took restored, 0 F lost
   14,715,288    9.19%  SUCCESS: D pardoned by its victim, 0 F lost
    9,876,684    6.17%  SUCCESS: D excluded, 1 F lost
+       2,532    0.00%  SUCCESS: D held for a kill, 1 F lost, after a gap
   19,653,630   12.27%  FAIL: F1 survival (revealed D not removed); no functional unit left
   remedy:  87.73% remedied or none,  12.27% proven but unremedied,   0.00% unproven

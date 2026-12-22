@@ -1,8 +1,8 @@
 # report --defence hired --classes 1 --ablations 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 619,180,719   unique conclusions: 7   distinct end states: 5,716
-  247,654,620   40.00%  SUCCESS: D dismantled for a kill, 1 F lost
+total scenarios: 619,180,719   unique conclusions: 7   distinct end states: 5,728
+  247,654,620   40.00%  SUCCESS: D held for a kill, 1 F lost
   207,550,980   33.52%  SUCCESS: D paid restitution, 0 F lost
   103,775,490   16.76%  SUCCESS: what D took was seized back, 0 F lost
    34,591,830    5.59%  SUCCESS: D pardoned by its victim, 0 F lost
@@ -12,20 +12,20 @@ total scenarios: 619,180,719   unique conclusions: 7   distinct end states: 5,71
   remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
 
 === without A8 (justified force takes effect before other events in a round) | h=2 | rules on: J3, K2, K7 ===
-total scenarios: 811,540,161   unique conclusions: 8   distinct end states: 6,972
-  328,758,858   40.51%  SUCCESS: D dismantled for a kill, 1 F lost
-  207,550,980   25.57%  SUCCESS: D paid restitution, 0 F lost
-  103,775,490   12.79%  SUCCESS: D disabled while resisting the seizure, 0 F lost
-  103,775,490   12.79%  SUCCESS: what D took was seized back, 0 F lost
-   34,591,830    4.26%  SUCCESS: D pardoned by its victim, 0 F lost
+total scenarios: 810,387,369   unique conclusions: 8   distinct end states: 6,996
+  327,990,330   40.47%  SUCCESS: D held for a kill, 1 F lost
+  207,550,980   25.61%  SUCCESS: D paid restitution, 0 F lost
+  103,775,490   12.81%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+  103,775,490   12.81%  SUCCESS: what D took was seized back, 0 F lost
+   34,591,830    4.27%  SUCCESS: D pardoned by its victim, 0 F lost
    17,295,915    2.13%  SUCCESS: D never attacked, 0 F lost
    10,613,106    1.31%  SUCCESS: D excluded, 0 F lost
-    5,178,492    0.64%  FAIL: no functional unit left
-  remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
+    4,794,228    0.59%  FAIL: F1 survival (revealed D not removed); no functional unit left
+  remedy:  99.41% remedied or none,   0.59% proven but unremedied,   0.00% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
-total scenarios: 562,513,499   unique conclusions: 25   distinct end states: 27,712
-   44,729,856    7.95%  SUCCESS: D dismantled for a kill, 1 F lost
+total scenarios: 562,513,499   unique conclusions: 25   distinct end states: 27,978
+   44,729,856    7.95%  SUCCESS: D held for a kill, 1 F lost
    33,775,380    6.00%  SUCCESS: D paid restitution, 0 F lost
    16,887,690    3.00%  SUCCESS: what D took was seized back, 0 F lost
     5,629,230    1.00%  SUCCESS: D pardoned by its victim, 0 F lost
@@ -33,7 +33,7 @@ total scenarios: 562,513,499   unique conclusions: 25   distinct end states: 27,
     1,428,246    0.25%  SUCCESS: D excluded, 0 F lost
       488,736    0.09%  SUCCESS: D paid restitution, 0 F lost, after a gap
       244,368    0.04%  SUCCESS: what D took was seized back, 0 F lost, after a gap
-      171,360    0.03%  SUCCESS: D dismantled for a kill, 1 F lost, after a gap
+      171,360    0.03%  SUCCESS: D held for a kill, 1 F lost, after a gap
        81,456    0.01%  SUCCESS: D pardoned by its victim, 0 F lost, after a gap
        40,728    0.01%  SUCCESS: D never attacked, 0 F lost, after a gap
        22,586    0.00%  SUCCESS: D disabled while resisting the seizure, 0 F lost
@@ -53,7 +53,7 @@ total scenarios: 562,513,499   unique conclusions: 25   distinct end states: 27,
   remedy:  87.57% remedied or none,  12.43% proven but unremedied,   0.00% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
-total scenarios: 633,554,685   unique conclusions: 8   distinct end states: 5,728
+total scenarios: 633,554,685   unique conclusions: 8   distinct end states: 5,736
   207,550,980   32.76%  SUCCESS: D paid restitution, 0 F lost
   103,775,490   16.38%  SUCCESS: what D took was seized back, 0 F lost
    34,591,830    5.46%  SUCCESS: D pardoned by its victim, 0 F lost
@@ -65,8 +65,8 @@ total scenarios: 633,554,685   unique conclusions: 8   distinct end states: 5,72
   remedy:  58.64% remedied or none,  41.36% proven but unremedied,   0.00% unproven
 
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
-total scenarios: 755,293,249   unique conclusions: 9   distinct end states: 16,188
-  278,854,432   36.92%  SUCCESS: D dismantled for a kill, 1 F lost
+total scenarios: 755,293,249   unique conclusions: 9   distinct end states: 16,200
+  278,854,432   36.92%  SUCCESS: D held for a kill, 1 F lost
   248,794,938   32.94%  SUCCESS: D paid restitution, 0 F lost
   117,146,574   15.51%  SUCCESS: what D took was seized back, 0 F lost
    53,550,648    7.09%  SUCCESS: D pardoned by its victim, 0 F lost

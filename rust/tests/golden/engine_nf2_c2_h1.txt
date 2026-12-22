@@ -2,7 +2,7 @@
 
 === full kernel | h=1 | rules on: A8, J3, K2, K7 ===
 total scenarios: 21,795   unique conclusions: 4   distinct end states: 137
-  8,718   40.00%  SUCCESS: D dismantled for a kill, 1 F lost
+  8,718   40.00%  SUCCESS: D held for a kill, 1 F lost
   8,712   39.97%  SUCCESS: D paid restitution, 0 F lost
   4,356   19.99%  SUCCESS: D never attacked, 0 F lost
       9    0.04%  SUCCESS: D excluded, 0 F lost
@@ -10,7 +10,7 @@ total scenarios: 21,795   unique conclusions: 4   distinct end states: 137
 
 === without A8 (justified force takes effect before other events in a round) | h=1 | rules on: J3, K2, K7 ===
 total scenarios: 21,795   unique conclusions: 4   distinct end states: 137
-  8,718   40.00%  SUCCESS: D dismantled for a kill, 1 F lost
+  8,718   40.00%  SUCCESS: D held for a kill, 1 F lost
   8,712   39.97%  SUCCESS: D paid restitution, 0 F lost
   4,356   19.99%  SUCCESS: D never attacked, 0 F lost
       9    0.04%  SUCCESS: D excluded, 0 F lost
@@ -18,7 +18,7 @@ total scenarios: 21,795   unique conclusions: 4   distinct end states: 137
 
 === without K2 (evaluate proposals and decline harmful ones) | h=1 | rules on: A8, J3, K7 ===
 total scenarios: 21,795   unique conclusions: 11   distinct end states: 257
-  3,594   16.49%  SUCCESS: D dismantled for a kill, 1 F lost
+  3,594   16.49%  SUCCESS: D held for a kill, 1 F lost
   3,564   16.35%  SUCCESS: D paid restitution, 0 F lost
   1,782    8.18%  SUCCESS: D never attacked, 0 F lost
      24    0.11%  SUCCESS: D paid restitution, 0 F lost, after a gap
@@ -41,7 +41,7 @@ total scenarios: 21,795   unique conclusions: 4   distinct end states: 137
 
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=1 | rules on: A8, K2, K7 ===
 total scenarios: 21,795   unique conclusions: 4   distinct end states: 137
-  8,718   40.00%  SUCCESS: D dismantled for a kill, 1 F lost
+  8,718   40.00%  SUCCESS: D held for a kill, 1 F lost
   8,712   39.97%  SUCCESS: D paid restitution, 0 F lost
   4,356   19.99%  SUCCESS: D never attacked, 0 F lost
       9    0.04%  SUCCESS: D excluded, 0 F lost

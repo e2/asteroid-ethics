@@ -36,7 +36,10 @@ fn check(p: Params, h: usize) -> (usize, usize) {
 
 #[test]
 fn kernel() {
+    // a killer is held, so nobody is ever removed (premises.md #121)
     let (removed, disabled) = check(Params::default(), 3);
+    assert!(removed == 0 && disabled > 0, "removed {removed}, disabled {disabled}");
+    let (removed, disabled) = check(Params { killer: Killer::Removed, ..Params::default() }, 3);
     assert!(removed > 0 && disabled > 0, "removed {removed}, disabled {disabled}");
 }
 
@@ -115,6 +118,41 @@ fn estate_by_agreement() {
     let (member, outsider) = bound(Estate::Agreed);
     assert!(member.contains(&true) && !outsider.is_empty() && !outsider.contains(&true));
     assert!(!bound(Estate::Victim).1.contains(&false) && !bound(Estate::Own).0.contains(&true));
+}
+
+/// A held killer lives on, but what was promised to it passes in the round of the kill if it agreed to the estate rule, and it stays held in
+/// every later round in which someone able holds it.
+#[test]
+fn held_killers() {
+    use ae::ctx::bit;
+    use ae::state::NOBODY;
+    let ctx = Ctx::new(Params::default());
+    let d = ctx.d_unit(0);
+    let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+    let (mut passed, mut again) = (0, 0);
+    for rnd in 0..3 {
+        let mut next = FxHashMap::default();
+        for st in &layer {
+            for s in enforce_options_at(&ctx, st, rnd) {
+                if s.revealed & s.disabled & bit(d) != 0 {
+                    assert!(s.victim[0] == NOBODY && s.alive & bit(d) != 0);
+                    again += (st.disabled & bit(d) != 0) as usize;
+                }
+            }
+            let mut one = FxHashMap::default();
+            step(&ctx, st, rnd, &mut one);
+            if ctx.norms(st.norms).any(|n| n.holder == d) {
+                // it held a promise, and killed as a member: by the end of that round the promise has passed
+                for s in one.keys().filter(|s| s.revealed & bit(d) != 0 && s.victim[0] != NOBODY && st.victim[0] == NOBODY) {
+                    assert!(!ctx.norms(s.norms).any(|n| n.holder == d || n.bound == d));
+                    passed += 1;
+                }
+            }
+            next.extend(one);
+        }
+        layer = next.into_keys().collect();
+    }
+    assert!(passed > 0 && again > 0, "passed {passed}, held again {again}");
 }
 
 /// Pre-emption: the strikers are aggressors, and enforcement against them stays just.

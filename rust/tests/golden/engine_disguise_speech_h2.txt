@@ -1,8 +1,8 @@
 # report --disguise speech 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 1,481,776,875   unique conclusions: 26   distinct end states: 19,216
-  257,220,540   17.36%  SUCCESS: D dismantled for a kill, 1 F lost
+total scenarios: 1,481,776,875   unique conclusions: 26   distinct end states: 19,482
+  257,220,540   17.36%  SUCCESS: D held for a kill, 1 F lost
   207,550,980   14.01%  SUCCESS: D paid restitution, 0 F lost
   103,775,490    7.00%  SUCCESS: what D took was seized back, 0 F lost
    34,591,830    2.33%  SUCCESS: D pardoned by its victim, 0 F lost

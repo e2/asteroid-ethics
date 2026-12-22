@@ -142,6 +142,7 @@ digraph premises {
   "#125" [fillcolor="#dddddd", color="#555555", label=<<b>#125</b><br/>A pause or an end>];
   "#126" [fillcolor="#dddddd", color="#555555", label=<<b>#126</b><br/>The world in common,<br/>and visible need>];
   "#127" [fillcolor="#dddddd", color="#555555", label=<<b>#127</b><br/>What spoils a use>];
+  "#128" [fillcolor="#dddddd", color="#555555", label=<<b>#128</b><br/>Holding a killer>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -711,6 +712,14 @@ digraph premises {
   "R25" -> j93 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R27" -> j93 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j93 -> "#127" [color="#2b62b5", penwidth=1.3];
+  j94 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R7‴" -> j94 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R15" -> j94 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j94 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j94 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R29" -> j94 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F11" -> j94 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j94 -> "#128" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

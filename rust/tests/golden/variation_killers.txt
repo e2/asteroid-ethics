@@ -6,7 +6,7 @@ a proven killer removed, disabled for the round, or held while someone able hold
   3F                              2      0.00%    0.00%      0.00%    0.00%      0.00%    0.00%
   3F, 1 class                     3      0.00%    0.00%      0.00%    0.00%      0.00%    0.00%
   2F, a kill shows beforehand     3      0.00%    0.00%      0.00%    0.00%      0.00%    0.00%
-  2F, defence by choice           2      0.76%    0.76%      0.83%    0.83%      0.83%    0.83%
+  2F, defence by choice           2      0.76%    0.76%      0.83%    0.83%      0.76%    0.76%
   2F, violence seen only          2     34.26%    0.00%     34.26%    0.00%     34.26%    0.00%
 failing: some failure atom; no F: no functional unit left. A story with a kill branches little, so shares
 understate it; whether any story fails, at any length (every reachable state, 2F and 1 D):

@@ -136,11 +136,16 @@ impl State {
     pub fn workers(&self) -> Units {
         self.alive & !self.revealed & !self.outside
     }
-    /// The revealed units that enforcement removes for good: killers. Any other revealed unit is only
-    /// disabled for a round.
+    /// The revealed units whose estate passes at the next enforcement: killers, which it removes for good or holds
+    /// (Params.killer). Any other revealed unit is only disabled for a round.
     pub fn doomed(&self, ctx: &Ctx) -> Units {
-        if ctx.p.killer != Killer::Removed {
+        if ctx.p.killer == Killer::Disabled {
             return 0;
+        }
+        if ctx.p.killer == Killer::Held {
+            // it isn't removed, but if it agreed to the estate rule its estate passes when it is first held
+            let bound = ctx.ds_list().filter(|&(i, _)| self.wrong[i] == wrong::KILL && self.victim[i] != NOBODY);
+            return self.revealed & self.alive & bound.fold(0, |m, (_, du)| m | bit(du));
         }
         let mut killers = ctx.fs;
         for (i, du) in ctx.ds_list() {

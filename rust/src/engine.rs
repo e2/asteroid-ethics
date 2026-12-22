@@ -154,8 +154,9 @@ fn settle_shun(ctx: &Ctx, alive: Units, revealed: Units, outside: Units, shunned
     (out & alive, sh)
 }
 
-/// x is removed for good. Its estate (its claims) passes to its heir, or, for a killer, to its victim's.
-fn remove_unit(ctx: &Ctx, s: &mut State, x: Unit) {
+/// x's estate (its claims, and what others promised it) passes to its heir, or, for a killer that agreed to it, to its
+/// victim's; its own promises end.
+fn pass_estate(ctx: &Ctx, s: &mut State, x: Unit) {
     let heirs = s.alive & !s.revealed & !bit(x);
     let h = ctx.estate_heir(x, &s.victim, heirs, s.moved);
     for i in 0..ctx.na as usize {
@@ -190,9 +191,14 @@ fn remove_unit(ctx: &Ctx, s: &mut State, x: Unit) {
             }
         }
     }
+    s.norms = ctx.bequeath(s.norms, x, h, s.shunned, s.apart);
+}
+
+/// x is removed for good.
+fn remove_unit(ctx: &Ctx, s: &mut State, x: Unit) {
+    pass_estate(ctx, s, x);
     s.alive &= !bit(x);
     s.tags &= !tags_of(x);
-    s.norms = ctx.bequeath(s.norms, x, h, s.shunned, s.apart);
     if x >= ctx.nf {
         let i = ctx.di(x);
         (s.wrong[i], s.victim[i], s.known[i], s.owed[i], s.hacked[i]) = (wrong::NONE, NOBODY, 0, 0, 0);
@@ -344,7 +350,7 @@ fn core_options(ctx: &Ctx, s: &State) -> Vec<State> {
     }
 }
 
-/// Every unit with proof stops the revealed units (K7): a killer is removed for good (dismantled), any
+/// Every unit with proof stops the revealed units (K7): a killer is held, again each round (Params.killer), any
 /// other aggressor is disabled for the round and what it took is restored. Functional units pay for
 /// their mistakes.
 fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
@@ -373,7 +379,7 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
                 kept |= bit(t);
                 continue; // too strong to stop: it stays revealed and free (#46)
             }
-            if doomed & bit(t) != 0 {
+            if ctx.p.killer == Killer::Removed && doomed & bit(t) != 0 {
                 remove_unit(ctx, &mut s, t);
                 s.flags |= if t >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
                 continue;
@@ -381,6 +387,9 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
             s.disabled |= bit(t);
             if t < ctx.nf {
                 s.flags |= flag::STOPPED; // a functional unit that killed (it was compromised), and isn't removed
+                if ctx.p.killer == Killer::Held {
+                    kept |= bit(t);
+                }
                 continue;
             }
             let i = ctx.di(t);
@@ -388,6 +397,11 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
                 s.flags |= flag::STOPPED;
                 if ctx.p.killer == Killer::Held {
                     s.bad &= !(1 << i);
+                    if s.victim[i] != NOBODY {
+                        // the rule it agreed to: its estate goes to its victim's heir, though it lives on
+                        pass_estate(ctx, &mut s, t);
+                        s.victim[i] = NOBODY;
+                    }
                     kept |= bit(t); // it stays revealed, and is disabled again next round
                     continue;
                 }
@@ -453,12 +467,15 @@ pub fn enforce_options(ctx: &Ctx, st: &State) -> Vec<State> {
 }
 
 /// `enforce_options` at the start of round `rnd`. Under `--delay` the court sits only in even rounds: in
-/// the others nothing is enforced, settled or pardoned, and the units disabled last round are restored.
+/// the others nothing is enforced, settled or pardoned, and the units disabled last round are restored, but for a held killer.
 pub fn enforce_options_at(ctx: &Ctx, st: &State, rnd: usize) -> Vec<State> {
+    let before = st.disabled;
     let st = &restore(ctx, &State { disabled: 0, ..*st });
     let armed_ds = st.armed & st.alive & !st.revealed & ctx.ds;
     let v = if ctx.p.delay && rnd % 2 == 1 {
-        vec![*st]
+        // a held killer stays held between sittings, while someone able holds it
+        let held = if ctx.p.killer == Killer::Held && defenders(ctx, st, None) != 0 { before & st.revealed } else { 0 };
+        vec![State { disabled: held, ..*st }]
     } else if armed_ds != 0 && ctx.rule(Rule::K7) {
         subsets(armed_ds).flat_map(|r| enforce_options_after(ctx, &threats(ctx, st, r))).collect()
     } else {

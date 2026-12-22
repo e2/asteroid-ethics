@@ -588,6 +588,10 @@ impl Builder<'_> {
             self.ps.disabled |= bit(u);
             self.beat(format!("the others stop {}: it can't act this shift", ctx.name(u)));
         }
+        for u in members_of(after.disabled & before.disabled & after.revealed) {
+            self.ps.disabled |= bit(u);
+            self.beat(format!("the others go on holding {}", ctx.name(u)));
+        }
         // debts, settled as the engine did in the shift's opening enforcement
         let how = settlements(ctx, &before, opened);
         self.settlements(&before, how);
@@ -1712,13 +1716,14 @@ fn verdict(o: &Outcome) -> String {
         f.iter()
             .take(o.nd as usize)
             .enumerate()
-            .map(|(i, f)| format!("rogue D{} {}", i + 1, match f { Fate::Removed => "dismantled", Fate::Excluded => "cut off", Fate::Member => "still on the crew, its debts settled" }))
+            .map(|(i, f)| format!("rogue D{} {}", i + 1, match f { Fate::Removed => "dismantled", Fate::Held => "held", Fate::Excluded => "cut off", Fate::Member => "still on the crew, its debts settled" }))
             .collect::<Vec<_>>()
             .join(", ")
     } else {
         match o.success.unwrap() {
             Success::DisabledForTaking => "the thief was stopped and the ore returned",
             Success::Dismantled => "the killer was dismantled",
+            Success::Held => "the killer was held",
             Success::DisabledForKill => "the killer was stopped",
             Success::Excluded => "the rogue was cut off",
             Success::Pardoned => "the victim pardoned the rogue",

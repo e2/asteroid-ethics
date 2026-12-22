@@ -14772,3 +14772,29 @@ theorem visits (seen : S → Prop) (s : S) (h : seen s) : ∀ l : List (S → S)
 theorem wear_first (k n : Nat) : Fit (fun w => w ≤ k) (n + 1) ↔ n < k := by rw [fit_iff]; exact Iff.rfl
 
 end AE.Spoil
+
+/-! ## Holding a killer (#128)
+
+The author decided that the kernel holds a killer until its victim's heir pardons it, and adopted restraint until settlement (R7‴) for that case. Read an attack as #125 reads a use: rounds in which it goes on, with pauses. Whether it is over turns on what was seen, and who bears the doubt decides.
+* If nobody may be let go whose attack might have rounds to come, and any attack might be only paused, a killer is never let go for lack of further attacks (`doubt_holds`): that is R7‴, with the doubt on the aggressor (R15).
+* If it may be held only when what was seen shows that the attack goes on, it is never held (`proof_frees`), since any attack might also be over. That is R7.
+* The first holds some whose attack is in fact over (`holds_harmless`). That is its price, and only a settlement or a pardon, which others can see, ends it. -/
+
+namespace AE.Pause
+
+/-- `O u t`: an attacker whose attack was `u` is let go at `t`. -/
+theorem doubt_holds (O : Rule) (seen : Seen O) (safe : Finishes (fun _ => True) O) (u : Use) (t : Nat) : ¬ O u t := lasts O seen safe u t
+
+/-- What was seen shows that it goes on. -/
+def Shown (u : Use) (t : Nat) : Prop := ∀ v, Agree u v t → ToCome v t
+
+/-- **With the burden on the others, nobody is ever held.** -/
+theorem proof_frees (u : Use) (t : Nat) : ¬ Shown u t := fun s => by
+  obtain ⟨r, l, h⟩ := s (fun r => r < t ∧ u r) fun _ l => ⟨fun h => ⟨l, h⟩, fun h => h.2⟩
+  exact absurd h.1 (Nat.not_lt.2 l)
+
+/-- **With it on the attacker, one whose attack is over is held as well.** -/
+theorem holds_harmless : ∃ (u : Use) (t : Nat), ¬ ToCome u t ∧ ∀ O, Seen O → Finishes (fun _ => True) O → ¬ O u t :=
+  ⟨fun s => s = 0, 1, fun ⟨s, l, e⟩ => by omega, fun O a b => lasts O a b _ _⟩
+
+end AE.Pause

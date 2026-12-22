@@ -295,7 +295,10 @@ refuses (`wide_spare`). So proportionate defence, up to the act's degree whether
 
 **Necessity adopted (#118).** The author took the narrower reading: an act doesn't shield what must be taken to stop it (R29 as it now stands). The act's degree is then a
 ceiling. In doubt a defender may take up to the least known to be enough, or else the least that might be, and is judged by what could be told at the time (`doubt_widens`). The
-premise asks less than before, and it is still a premise. It also tells against the model's own kernel, which removes a killer though disabling would stop it (`removal_excluded`, #121).
+premise asks less than before, and it is still a premise. It also told against the model's own kernel, which removed a killer though disabling would stop it (`removal_excluded`, #121).
+
+**Holding a killer (#128).** The kernel now holds a killer until the heir pardons it. That is force on a body after the act, which the test with F10 refutes, so it rests on a further premise adopted for this case (R7‴): that the doubt
+whether an attack is over falls on the attacker (`doubt_holds`). With the doubt on the others nobody could ever be held (`proof_frees`). A critic may say that here the argument bends to what a community needs.
 
 ### 7. "The only standard" means the only one of this form
 
