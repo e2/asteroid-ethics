@@ -142,6 +142,7 @@ on its own line.
 | Proposals that undermine the rules (#147) | R18, R19, R25 |
 | Ending an agent (#148) | R21, R25, R30, R31, F7, F11 |
 | Mistakes, and two that kill each other (#149) | R7″, R7‴, R25 |
+| No time to ask (#150) | R25, R28, R29, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -312,6 +313,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #147 | result | Proposals that undermine the rules |
 | #148 | result | Ending an agent |
 | #149 | result | Mistakes, and two that kill each other |
+| #150 | result | No time to ask |
 
 ## The dependencies
 
@@ -435,6 +437,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #147 | used by | R18 + R19 + R25 | `silence_both`, `creed_excludes`, `conduct_alike`, `signs_all`, `slip` |
 | #148 | used by | R21 + R25 + R30 + R31 + F7 + F11 | `killer_gains`, `barred_no_gain`, `others_come`, `waking_clears` |
 | #149 | used by | R7″ + R7‴ + R25 | `presumed_iff`, `fixed_holds_cleared`, `declaring_helps`, `set_off` |
+| #150 | used by | R25 + R28 + R29 + F1 | `hurry_only`, `hurry_price`, `fear_feeds`, `calm_stays` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

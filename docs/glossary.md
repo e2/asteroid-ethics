@@ -48,6 +48,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Title**, **custody**, **trust** (#148): an agent's right to a good; the care of one that may argue some day (#11); goods an agent holds for such a one.
 - **Body** and **good** (#145): a thing is somebody's body if somebody who may argue never argues without it. Every other thing is a good. Who may argue is whoever others can't rule out will, in doubt for it (#139, C15).
 - **Stand down** (#146; kernel W7): give up a readied strike when asked. Only one that was asked and doesn't may be struck, and only where less won't do.
+- **Hurry** (#150): that waiting for the answer would, for all others can tell, cost a life, by what the other is about to do of its own accord. Then one may strike without asking, where less won't do.
 - **Floor** (#146): what everyone owes everyone without a contract: no force on whoever may argue, respect for holdings, defence only while an attack lasts, repair of the certain loss. Contracts add to it.
 - **Attack on a life** (#131): a strike at a unit, or a refusal to stand down with one, whether or not anybody died. A life is the ability to argue (#148). It is the line at which the kernel holds an attacker.
 - **Hold** (#128): restrain an attacker after its act, until its victim, or the victim's heir, agrees to let it go and nobody else is put at risk without warning (#135).

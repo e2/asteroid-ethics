@@ -16416,3 +16416,68 @@ def net (a b : Nat) : Nat := a - b
 theorem set_off (life a b : Nat) : net (life + a) (life + b) = net a b ∧ (net a b = 0 ∨ net b a = 0) := by unfold net; omega
 
 end AE.Fault
+
+/-! ## No time to ask (#150)
+
+As in #146, with one thing more that can be told: `hurry`, that waiting for an answer would cost a life. -/
+
+namespace AE.Hurry
+
+abbrev Rule := (armed asked stood lesser hurry : Bool) → Bool
+
+/-- Where there is time, whoever stands down when asked is never struck; one that has stood down never is. -/
+def Avoidable (f : Rule) : Prop := ∀ armed asked lesser hurry, (asked = true ∨ hurry = false) → f armed asked asked lesser hurry = false
+
+/-- Where nothing less helps, one that was asked and refused may be struck, and so may one that can't be waited for. -/
+def Guards (f : Rule) : Prop := ∀ asked hurry, (asked = true ∨ hurry = true) → f true asked false false hurry = true
+
+def Least (f : Rule) : Prop := (∀ q s l h, f false q s l h = false) ∧ ∀ a q s h, f a q s true h = false
+
+/-- **The exception leaves one rule as well**: strike one that is armed, can't be stopped by less, and has refused or can't be waited for. -/
+theorem hurry_only (f : Rule) (v : Avoidable f) (g : Guards f) (l : Least f) (armed asked complies lesser hurry : Bool) :
+    f armed asked (asked && complies) lesser hurry = (armed && !lesser && !(asked && complies) && (asked || hurry)) := by
+  cases armed
+  · simp [l.1]
+  · cases lesser
+    · cases asked
+      · cases hurry
+        · simpa using v true false false false (Or.inr rfl)
+        · simpa using g false true (Or.inr rfl)
+      · cases complies
+        · simpa using g true hurry (Or.inl rfl)
+        · simpa using v true true false hurry (Or.inl rfl)
+    · simp [l.2]
+
+/-- **Its price**: no rule guards in a hurry and also spares, there, everyone that would have stood down if asked. -/
+theorem hurry_price (f : Rule) (g : Guards f) : ¬ ∀ armed asked lesser hurry, f armed asked asked lesser hurry = false := fun h => by
+  have := g false true (Or.inr rfl)
+  rw [h true false false true] at this
+  cases this
+
+/-! What makes a hurry? `about x y`: `x` is about to strike `y` of its own accord. `may x y`: `x` may strike `y`. -/
+
+variable {R : Type}
+
+/-- Fear of the other's permission counted as danger. -/
+def Fear (about may : R → R → Prop) : Prop := ∀ x y, may x y ↔ (about y x ∨ may y x)
+
+/-- **Then fear feeds itself**: though nobody is about to strike, that each may strike the other meets the rule. -/
+theorem fear_feeds : ∃ (about may : Bool → Bool → Prop), (∀ x y, ¬ about x y) ∧ Fear about may ∧ may true false ∧ may false true :=
+  ⟨fun _ _ => False, fun _ _ => True, fun _ _ h => h, fun _ _ => by simp, trivial, trivial⟩
+
+/-- **And nothing settles it**: that nobody may strike meets it too. -/
+theorem fear_unsettled : ∃ (about may : Bool → Bool → Prop), (∀ x y, ¬ about x y) ∧ Fear about may ∧ ∀ x y, ¬ may x y :=
+  ⟨fun _ _ => False, fun _ _ => False, fun _ _ h => h, fun _ _ => by simp, fun _ _ h => h⟩
+
+/-- Only what the other is about to do of its own accord counts, and it must be certain: so in every way `w` things may be, for all others can tell. -/
+def May {W : Type} (could : W → Prop) (about : W → R → R → Prop) (x y : R) : Prop := ∀ w, could w → about w y x
+
+/-- **Where, for all others can tell, nobody is about to strike, nobody may.** -/
+theorem calm_stays {W : Type} (could : W → Prop) (about : W → R → R → Prop) (x y : R) (w : W) (c : could w) (n : ¬ about w y x) : ¬ May could about x y :=
+  fun h => n (h w c)
+
+/-- **What turns up later can take the ground away and never makes a ground that was there weaker.** -/
+theorem more_known {W : Type} (could later : W → Prop) (about : W → R → R → Prop) (adds : ∀ w, later w → could w) (x y : R)
+    (h : May could about x y) : May later about x y := fun w l => h w (adds w l)
+
+end AE.Hurry
