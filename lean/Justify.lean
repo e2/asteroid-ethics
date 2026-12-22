@@ -15228,3 +15228,35 @@ theorem only_its_own (l : Layer R P) (e : EvL R P) (q : P) (g : List R) (o : R) 
     · exact a _ m
 
 end AE.Full
+
+/-! ## The cap on losses that could have been averted (#133)
+
+#123 left C12 open for losses. The author adopts the cap: owed is the lesser of the loss and what averting it would have cost.
+* A victim bears nothing exactly when it chose what loses least (`cap_least`), and one that averts when that is cheaper, and only then, never bears anything (`prudent_free`).
+* If the whole is owed whatever it does, the victim bears nothing either way, so more may be lost than need be (`whole_wastes`).
+* What averting would have cost is taken as the victim could tell it (R25): the less it could tell, the more it is owed (`told_cap`), and where it could tell of no way to avert, the whole (`no_way`). -/
+
+namespace AE.Causes
+
+/-- What is lost in all: the loss, or what averting it cost. -/
+def lost (averts : Bool) (l c : Nat) : Nat := if averts then c else l
+
+/-- What the victim bears under the cap. -/
+def capped (averts : Bool) (l c : Nat) : Nat := lost averts l c - owes true l c
+
+/-- **It bears nothing exactly when it chose what loses least.** -/
+theorem cap_least (averts : Bool) (l c : Nat) : capped averts l c = 0 ↔ lost averts l c = min l c := by
+  cases averts <;> simp [capped, lost, owes] <;> omega
+
+theorem prudent_free (l c : Nat) : capped (decide (c < l)) l c = 0 := by
+  by_cases h : c < l <;> simp [capped, lost, owes, h] <;> omega
+
+/-- **If all of it is owed whatever the victim does, it loses nothing by letting the loss grow.** -/
+theorem whole_wastes (l c : Nat) (h : c < l) : (∀ a, lost a l c - lost a l c = 0) ∧ lost true l c < lost false l c := ⟨fun _ => Nat.sub_self _, h⟩
+
+/-- **The less it could tell, the more it is owed**: `t` is the least cost it could tell of. -/
+theorem told_cap (l c t : Nat) (h : c ≤ t) : owes true l c ≤ owes true l t := by simp [owes]; omega
+
+theorem no_way (l t : Nat) (h : l ≤ t) : owes true l t = l := by simp [owes]; omega
+
+end AE.Causes

@@ -147,6 +147,7 @@ digraph premises {
   "#130" [fillcolor="#dddddd", color="#555555", label=<<b>#130</b><br/>Why only killers>];
   "#131" [fillcolor="#dddddd", color="#555555", label=<<b>#131</b><br/>Holding whoever<br/>attacked a life>];
   "#132" [fillcolor="#dddddd", color="#555555", label=<<b>#132</b><br/>The claim follows the<br/>good, in the combined model>];
+  "#133" [fillcolor="#dddddd", color="#555555", label=<<b>#133</b><br/>The cap on losses that<br/>could have been averted>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -752,6 +753,11 @@ digraph premises {
   "R25" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R30" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j98 -> "#132" [color="#2b62b5", penwidth=1.3];
+  j99 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R7″" -> j99 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j99 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j99 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j99 -> "#133" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
