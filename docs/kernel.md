@@ -124,8 +124,12 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 |---|---|
 | Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
 | Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
-| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. (This goes beyond what premises.md #119 finds owed in goods for a harm to a body, and is a choice of the kernel's.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
+| Kill | The victim can't be given back. The killer is stopped for good and its estate goes to the victim's heir: in effect it is dismantled. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). When this is defence and when it rests on the lasting exemption: §5.3. |
 | A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is disabled for the round, which disarms it. An honest unit always complies, so nobody is stopped for a mistake. |
+
+**The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death nothing certain is owed in goods (premises.md #119), so a killer's whole estate can't be claimed as compensation from one that never
+agreed. Among members it is a term of joining, a covenant (premises.md #53). A promise alone wouldn't bind (#18), so it holds for what a member has set aside for it, as a pledge is, or leaves by its own will. An outsider that kills owes only what is certain, and the
+rest of its estate goes where its own will says. *The engine doesn't yet make this difference*: it gives every killer's estate to the victim's heir, whether or not the killer agreed (`estate_heir`), so its results are those of a world where everyone has.
 
 Force is used only against an act that already happened, or a threat whose author refused to withdraw it,
 and only a kill is answered with more than disabling for a round.

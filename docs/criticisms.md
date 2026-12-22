@@ -321,8 +321,8 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
   had gone (#115). A victim that would in fact have done better is left short, unless both hand the disputed part to an arbiter (the author's decision, #115) or it was
   insured. The wrongdoer has a reason to agree only as far as closing the matter is worth something to it, say because others won't deal with it meanwhile (`agrees_upto`, #120), and nothing here says what a use is worth in other goods.
 - *Injury and death.* A harm to a body is answered in goods, by the cost of what gives back or stands in for what was lost (#119). What nothing gives back has no price others can
-  be sure of, so for pain, or a death, the certain loss may be nothing. Most readers will count that against owing only what is certain. The kernel gives a killer's estate to the heir, which
-  #119 doesn't support.
+  be sure of, so for pain, or a death, the certain loss may be nothing. Most readers will count that against owing only what is certain. The kernel gives a killer's estate to the heir, but
+  as a rule its members agree to beforehand; an outsider that kills would still owe only what is certain.
 - *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
   rule may condemn most existing titles without saying whose they are.
 
