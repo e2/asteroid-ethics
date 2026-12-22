@@ -238,7 +238,7 @@ order must be `k + 1` (§9.5).
 ### 5.3 K7: defence
 
 Every member with proof of an aggression stops the aggressor at the start of the next round, as far as
-§3.3 allows. It is prudence, not duty: a unit defends because an aggressor left alone may strike it next.
+§3.3 allows. It is prudence, not duty, unless a member agreed to it on joining (premises.md #155): a unit defends because an aggressor left alone may strike it next.
 Who defends (`--defence`):
 - `all` (default): every functional unit with proof. Lawful units don't.
 - `choice`: every functional or lawful unit with proof decides for itself; every combination is a scenario.

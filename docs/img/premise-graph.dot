@@ -47,7 +47,7 @@ digraph premises {
   "R28" [fillcolor="#fbe6a2", penwidth=2.4, label=<<b>R28</b><br/>Least sufficient force where<br/>force can't be measured to the act<br/><font point-size="10">reading</font>>];
   "R29" [fillcolor="#fbe6a2", penwidth=2.4, label=<<b>R29</b><br/>An act doesn't shield what<br/>must be taken to stop it<br/><font point-size="10">reading</font>>];
   "R30" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R30</b><br/>No idle prohibition<br/><font point-size="10">normative</font>>];
-  "R31" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R31</b><br/>Acts, not<br/>circumstances<br/><font point-size="10">normative</font>>];
+  "R31" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R31</b><br/>Acts, not circumstances,<br/>for permissions and duties<br/><font point-size="10">normative</font>>];
   "the parties' choice" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>the parties' choice</b><br/>Every reading leaves prior<br/>agreement to the parties<br/><font point-size="10">normative</font>>];
   "holders only" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>holders only</b><br/>Universality covers only<br/>proposals from what one holds<br/><font point-size="10">normative</font>>];
   "F1" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F1</b><br/>One argues with<br/>one's own body<br/><font point-size="10">fact</font>>];
@@ -171,6 +171,7 @@ digraph premises {
   "#152" [fillcolor="#dddddd", color="#555555", label=<<b>#152</b><br/>By way of a friend>];
   "#153" [fillcolor="#dddddd", color="#555555", label=<<b>#153</b><br/>The conventions<br/>together>];
   "#154" [fillcolor="#dddddd", color="#555555", label=<<b>#154</b><br/>A place of one's own>];
+  "#155" [fillcolor="#dddddd", color="#555555", label=<<b>#155</b><br/>Duties come from acts>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -904,6 +905,12 @@ digraph premises {
   "open start" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j120 -> "#154" [color="#2b62b5", penwidth=1.3];
+  j121 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j121 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j121 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j121 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j121 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j121 -> "#155" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

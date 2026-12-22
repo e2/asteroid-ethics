@@ -147,6 +147,7 @@ on its own line.
 | By way of a friend (#152) | R21, R25 |
 | The conventions together (#153) | R5, R7″ |
 | A place of one's own (#154) | argumentative justification, universality, R5, R17, R18, R19, R21, open start, R23, R25, F3, F9 |
+| Duties come from acts (#155) | R5, R20, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -199,7 +200,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R28 | reading | Least sufficient force where force can't be measured to the act |
 | R29 | reading | An act doesn't shield what must be taken to stop it |
 | R30 | normative | No idle prohibition |
-| R31 | normative | Acts, not circumstances |
+| R31 | normative | Acts, not circumstances, for permissions and duties |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -323,6 +324,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #152 | result | By way of a friend |
 | #153 | result | The conventions together |
 | #154 | result | A place of one's own |
+| #155 | result | Duties come from acts |
 
 ## The dependencies
 
@@ -451,6 +453,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #152 | used by | R21 + R25 | `never_his`, `others_same`, `follow_only`, `dead_gift` |
 | #153 | used by | R5 + R7″ | `ae justify together`: three faults between conventions, none after three repairs |
 | #154 | used by | R5 + R18 + R19 + R21 + R23 + R24 + open start + F3 | `place_kept`, `all_owned`, `comes_keeps`, `ruined` |
+| #155 | used by | R5 + R20 + R25 + R31 | `everyone_fails`, `disaster`, `neglect_only`, `bystander` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

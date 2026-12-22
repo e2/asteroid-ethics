@@ -16658,3 +16658,42 @@ theorem ruined : ∃ (own : Bool → Option Bool) (x : Bool), own x = some x ∧
   ⟨some, true, rfl, by simp, fun p => by cases p <;> simp [step]⟩
 
 end AE.Arrive
+
+/-! ## Duties come from acts (#155)
+
+`ground x w`: `x` caused what happened, `w`, or had agreed to answer for it, or keeps the thing it came from. -/
+
+namespace AE.Duty
+
+variable {R W : Type}
+
+/-- Nobody owes anything over what it had no part in. -/
+def ByActs (ground : R → W → Prop) (owes : R → W → Prop) : Prop := ∀ x w, owes x w → ground x w
+
+/-- **A duty of everyone to answer a wrong fails that**, as soon as someone had no part in it. -/
+theorem everyone_fails (ground : R → W → Prop) (wrong : W → Prop) (x : R) (w : W) (hw : wrong w) (n : ¬ ground x w) :
+    ¬ ByActs ground (fun _ w => wrong w) := fun h => n (h x w hw)
+
+/-- **A disaster nobody caused, agreed to answer for, or keeps the source of, is owed for by nobody.** -/
+theorem disaster (ground owes : R → W → Prop) (h : ByActs ground owes) (w : W) (nobody : ∀ x, ¬ ground x w) (x : R) : ¬ owes x w :=
+  fun o => nobody x (h x w o)
+
+/-- `told x w`: `x` could tell that `w` was coming; `able x w`: it could have averted it; `did x w`: it did what averting took. -/
+def Wilful (told able did : R → W → Prop) (x : R) (w : W) : Prop := told x w ∧ able x w ∧ ¬ did x w
+
+/-- **One rule for neglect.** If nobody answers without a part in it, nor for what it couldn't tell or avert or did what it took to avert, and whoever had a part
+and stood by knowing answers, then exactly those that wilfully neglected what they had a part in do. -/
+theorem neglect_only (ground told able did answers : R → W → Prop) (part : ByActs ground answers)
+    (fair : ∀ x w, answers x w → Wilful told able did x w) (stood_by : ∀ x w, ground x w → Wilful told able did x w → answers x w) (x : R) (w : W) :
+    answers x w ↔ ground x w ∧ Wilful told able did x w :=
+  ⟨fun h => ⟨part x w h, fair x w h⟩, fun h => stood_by x w h.1 h.2⟩
+
+/-- **A bystander doesn't answer, however wilfully it stood by.** -/
+theorem bystander (ground answers : R → W → Prop) (part : ByActs ground answers) (x : R) (w : W) (n : ¬ ground x w) : ¬ answers x w :=
+  fun h => n (part x w h)
+
+/-- **Whoever agrees to answer gives itself a part**, and nobody else one. -/
+theorem joining [DecidableEq R] (ground : R → W → Prop) (x : R) (w : W) (n : ∀ y, ¬ ground y w) (y : R) :
+    (ground y w ∨ y = x) ↔ y = x := by simp [n y]
+
+end AE.Duty
