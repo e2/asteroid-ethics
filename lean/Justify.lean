@@ -14481,3 +14481,63 @@ def told (s : St Nat Nat) : List (Ev Nat Nat) → List (Option (List Nat))
 theorem tale_told : told (start fun _ => false) tale = [none, none, none, some [2, 1], some [3], none, none, none, none, none, some [4]] := by decide
 
 end AE.Full
+
+/-! ## Several wrongs, and losses that could have been averted (#123)
+
+#115 finds a loss by leaving one taking out of the record. With several wrongs that goes astray.
+* *Leaving out.* Where a loss took both of two wrongs (one breaks the door, another steals), leaving out either removes it, so each would owe the whole and the victim have it twice (`both_needed`); where either would have done, neither owes anything (`either_enough`). The two shares come to the loss exactly
+  when the wrongs' separate losses do (`shares_exact`).
+* *In turn.* Let each act answer for what it added to the loss when it was done. The shares then always come to the loss (`turns_total`), and this is the only division that does so after every act and that no later act changes (`turns_unique`). So a wrongdoer doesn't answer for what others wrongly do later: they do.
+* *Averting.* A loss `l` its victim could have averted at a cost `c`. If letting it grow counts as the victim's own act (the reading of C12 on which a hazard spreads by its holder's act), the wrongdoer owes the lesser of the two; if as nobody's, the whole. On the first a victim that doesn't avert, though it was
+  cheaper, bears the difference, so it has a reason to (`averts_iff`); on the second it has none (`no_reason`). -/
+
+namespace AE.Causes
+
+/-- The loss leaving out the first wrong removes, and the second. `loss a b`: what is lost if the first is done (`a`) and the second (`b`). -/
+def without1 (loss : Bool → Bool → Nat) : Nat := loss true true - loss false true
+def without2 (loss : Bool → Bool → Nat) : Nat := loss true true - loss true false
+
+/-- **Where both were needed, leaving out charges the loss twice.** -/
+theorem both_needed (l : Nat) : without1 (fun a b => if a && b then l else 0) + without2 (fun a b => if a && b then l else 0) = 2 * l := by
+  simp [without1, without2]; omega
+
+/-- **Where either was enough, it charges nobody.** -/
+theorem either_enough (l : Nat) : without1 (fun a b => if a || b then l else 0) = 0 ∧ without2 (fun a b => if a || b then l else 0) = 0 := by
+  simp [without1, without2]
+
+theorem shares_exact (loss : Bool → Bool → Nat) (a : loss false true ≤ loss true true) (b : loss true false ≤ loss true true) :
+    without1 loss + without2 loss = loss true true ↔ loss true true = loss true false + loss false true := by
+  unfold without1 without2; omega
+
+/-- What the first `n` acts owe together, act `i` owing `owe i`. -/
+def sum (owe : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => sum owe n + owe n
+
+/-- **What each act added comes to the whole loss**, whatever the acts. `f n`: the loss after `n` acts. -/
+theorem turns_total (f : Nat → Nat) (z : f 0 = 0) (grows : ∀ n, f n ≤ f (n + 1)) : ∀ n, sum (fun i => f (i + 1) - f i) n = f n := by
+  intro n
+  induction n with
+  | zero => exact z.symm
+  | succ n ih => have := grows n; simp only [sum]; omega
+
+/-- **And no other division does**, if it is to come to the loss after every act and no later act may change a share. -/
+theorem turns_unique (f : Nat → Nat) (owe : Nat → Nat) (total : ∀ n, sum owe n = f n) (i : Nat) : owe i = f (i + 1) - f i := by
+  have a := total (i + 1); have b := total i
+  simp only [sum] at a; omega
+
+/-! ### Averting -/
+
+/-- What the wrongdoer owes for a loss `l` that could have been averted for `c`, if letting it grow is the victim's own act (`own`) or nobody's. -/
+def owes (own : Bool) (l c : Nat) : Nat := if own then min l c else l
+
+/-- What the victim is left bearing. If it averts, it is owed what averting cost. -/
+def bears (own averts : Bool) (l c : Nat) : Nat := if averts then c - c else l - owes own l c
+
+/-- **If letting it grow is its own act, a victim does better by averting exactly when that costs less.** -/
+theorem averts_iff (l c : Nat) : bears true true l c < bears true false l c ↔ c < l := by simp [bears, owes]; omega
+
+/-- **If it is nobody's, it has no reason to.** -/
+theorem no_reason (l c : Nat) : bears false false l c = bears false true l c := by simp [bears, owes]
+
+end AE.Causes
