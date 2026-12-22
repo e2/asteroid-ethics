@@ -46,7 +46,7 @@
    its own act's degree. Given both, proportionate defence is unique at any scale of force; with no
    exemption, nothing passes; with a wider one, it isn't unique (`window`). Both follow, from the test and the
    presumption of liberty (R26), where force can be measured to the act (F10; #94, #97). Where the act shares means with a
-   dialogue, a further reading is needed (R29, #107). F10 is a claim about what force takes, and a critic can press it there: where force is lumpy, or moves the whole body, defence rests on enforceability again and on an adopted reading, least
+   dialogue, a further reading is needed: necessity, that an act doesn't shield what must be taken to stop it (R29, #107, #118). F10 is a claim about what force takes, and a critic can press it there: where force is lumpy, or moves the whole body, defence rests on enforceability again and on an adopted reading, least
    sufficient force (R28; #96, #101–#105). The second route to title likewise rests on R27 and F9 (#100). Prevention is not tested
    against its rivals by any self-application test: it remains a reading.
 5. **The last link is a check.** The executable Lean model is proved equal to the closed form at every

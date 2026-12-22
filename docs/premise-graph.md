@@ -110,6 +110,7 @@ on its own line.
 | What a wrongdoer owes beyond what it took (#115) | R7, R7″, R25 |
 | R29 against its rivals (#116) | R6, R28, R29, F1 |
 | The newer results in one model (#117) | argumentative justification, universality, R5, R6, R7, R7″, R17, R19, R21, open start, R23, R25, F9 |
+| Necessity adopted, with doubt (#118) | R6, R25, R28, R29, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -159,7 +160,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R26 | normative | Presumption of liberty: an act that takes nothing protected is permitted |
 | R27 | normative | Publicity yields only to security |
 | R28 | reading | Least sufficient force where force can't be measured to the act |
-| R29 | reading | An act doesn't shield what it engages |
+| R29 | reading | An act doesn't shield what must be taken to stop it |
 | R30 | normative | No idle prohibition |
 | R31 | normative | Acts, not circumstances |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
@@ -246,6 +247,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #115 | result | What a wrongdoer owes beyond what it took |
 | #116 | result | R29 against its rivals |
 | #117 | result | The newer results in one model |
+| #118 | result | Necessity adopted, with doubt |
 
 ## The dependencies
 
@@ -337,6 +339,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #115 | used by | R7 + R7″ + R25 | `fruits_return`, `both_iff`, `certain`, `hoped_sale` |
 | #116 | used by | R6 + R28 + R29 + F1 | `need_stops`, `wide_spare`, `enforce_opens` |
 | #117 | used by | R5 + R6 + R7 + R7″ + R19 + R21 + R24 + R25 + open start | `title_moves`, `books`, `debtor_waits`, `right_safe` |
+| #118 | used by | R6 + R25 + R28 + R29 + F1 | `try_less`, `never_helpless`, `doubt_widens`, `known_narrows` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

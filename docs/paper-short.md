@@ -259,7 +259,8 @@ doing nothing wrong (`lasting_spills`, `restraint_spills`). So F10 rules out lat
 too: R26 permits force that takes nothing protected, to anyone, and with the test that is proportionate defence alone
 (`liberty_defence`). Proportion has moved from a normative reading into a claim about what force does, not been derived from arguing. Where the act shares
 means with the aggressor's own dialogue, as it must if the whole body argues, a reading is still needed: what an aggression engages isn't
-protected while it engages it (R29; `whole_body`, `except_exact`). A narrower reading passes as well, necessity: only the least of that which stops the act (`need_stops`, `wide_spare`). And the claim about force
+protected while it engages it (`whole_body`, `except_exact`). A narrower reading passes as well, necessity: only the least of that which stops the act (`need_stops`, `wide_spare`).
+We adopt the narrower (R29), so the act's degree is a ceiling; in doubt a defender may take up to the least known to be enough, or else the least that might be (`doubt_widens`). And the claim about force
 strains. Where force comes in steps, or a shove moves the whole body, nothing both stops the act and spills nothing
 (`lumpy_conflict`, `shove_conflict`); through an innocent shield no defence passes (`shield_bars`); and F7's line, that
 restraint only delays a dialogue, would pass any restraint while the act lasts (`restraint_any_degree`). For these cases
@@ -313,7 +314,7 @@ Defenders' accounts, and neighbouring theories, fit the same map.
 
 Whether dialogues as modelled are argumentation is a matter of fit, which the model can't prove; it can
 show only that results don't depend on the details a critic targets. The readings it uses (openness, fresh start, publicity's
-yielding only to security, no idle prohibition, a rule's looking at acts and not at needs, an act's not shielding what it engages, least sufficient force) are premises, and enforceability and the exemption are derived only
+yielding only to security, no idle prohibition, a rule's looking at acts and not at needs, necessity, least sufficient force) are premises, and enforceability and the exemption are derived only
 where force can be measured to the act (F10); and the model shows what follows from each, not which
 is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
 use can't be stated in the core; a richer layer states it, and directed duties, refuted only where

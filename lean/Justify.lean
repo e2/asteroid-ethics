@@ -13693,3 +13693,106 @@ def verdicts (s : St Nat Nat) : List (Ev Nat Nat) → List (Option Nat)
 theorem story_told : verdicts start story = [none, none, some 1, none, some 1, none, some 1, none, none, none, none] := by decide
 
 end AE.Union
+
+/-! ## Necessity adopted, with doubt (#118)
+
+Of the two readings #116 left, the author adopted necessity (22 December): R29 now says that an act doesn't shield what must be taken to stop it. A defender rarely knows what that is, so necessity is joined here with the mixed reading of
+R28 (#105): the least of what is known to stop the act, and where nothing is known to, the least of what might. `K` holds the situations others couldn't rule out at the time.
+* What is permitted is force *up to* that (`Allowed`): a defender may always take less, and so may try something gentler first (`try_less`). Read as permitting only the least sure force, #105 would have refused that.
+* No victim is left undefended if anything available might work (`never_helpless`), and where something is sure to, so is what is permitted in full (`sure_stops`).
+* *Doubt widens.* Where one arm might be enough and might not, both may be taken, though in fact one would have done; once it is known that one is enough, not both (`doubt_widens`, `known_narrows`). So force is judged by what could be told at
+  the time, and what looks excessive afterwards needn't be a wrong; what was known to be more than needed is.
+* It stays within the act (`mixed_confined`), so the act's degree is a ceiling and no longer an entitlement. -/
+
+namespace AE.Shield
+
+open AE.Interests (Sub)
+
+variable {I W : Type}
+
+/-- Available, does the job `S`, and nothing available that does it takes less. -/
+def LeastFor (avail : List (I → Prop)) (S : (I → Prop) → Prop) (hit : I → Prop) : Prop :=
+  hit ∈ avail ∧ S hit ∧ ∀ t ∈ avail, S t → Sub t hit → Sub hit t
+
+theorem need_is_least (avail ways : List (I → Prop)) (hit : I → Prop) : Need avail ways hit ↔ LeastFor avail (Stops ways) hit := Iff.rfl
+
+theorem least_for (avail : List (I → Prop)) (S : (I → Prop) → Prop) (t : I → Prop) (m : t ∈ avail) (s : S t) : ∃ hit, LeastFor avail S hit := by
+  classical
+  have e : avail.filter (fun u => decide (S u)) ≠ [] := List.ne_nil_of_mem (List.mem_filter.2 ⟨m, by simpa using s⟩)
+  obtain ⟨u, k, l⟩ := least_exists _ e
+  have k' := List.mem_filter.1 k
+  exact ⟨u, k'.1, by simpa using k'.2, fun v q r => l v (List.mem_filter.2 ⟨q, by simpa using r⟩)⟩
+
+/-- It stops the act in every situation that can't be ruled out; it does in some. -/
+def Sure (stops : W → (I → Prop) → Prop) (K : W → Prop) (t : I → Prop) : Prop := ∀ w, K w → stops w t
+def Might (stops : W → (I → Prop) → Prop) (K : W → Prop) (t : I → Prop) : Prop := ∃ w, K w ∧ stops w t
+
+def Mixed (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (hit : I → Prop) : Prop :=
+  ((∃ t ∈ avail, Sure stops K t) ∧ LeastFor avail (Sure stops K) hit) ∨ ((¬ ∃ t ∈ avail, Sure stops K t) ∧ LeastFor avail (Might stops K) hit)
+
+/-- **Force up to what is necessary**, as far as can be told. -/
+def Allowed (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (hit : I → Prop) : Prop := ∃ n, Mixed avail stops K n ∧ Sub hit n
+
+/-- **Less is always allowed**, so a defender may try something gentler first. -/
+theorem try_less (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (hit less : I → Prop) (a : Allowed avail stops K hit) (l : Sub less hit) :
+    Allowed avail stops K less := by
+  obtain ⟨n, m, s⟩ := a
+  exact ⟨n, m, fun i h => s i (l i h)⟩
+
+/-- **No victim is left undefended** if anything available might stop the act. -/
+theorem never_helpless (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (t : I → Prop) (m : t ∈ avail) (s : Might stops K t) :
+    ∃ hit, Mixed avail stops K hit ∧ Allowed avail stops K hit := by
+  by_cases e : ∃ t ∈ avail, Sure stops K t
+  · obtain ⟨u, k, q⟩ := e
+    obtain ⟨hit, l⟩ := least_for avail _ u k q
+    have x : Mixed avail stops K hit := Or.inl ⟨⟨u, k, q⟩, l⟩
+    exact ⟨hit, x, hit, x, fun _ h => h⟩
+  · obtain ⟨hit, l⟩ := least_for avail _ t m s
+    have x : Mixed avail stops K hit := Or.inr ⟨e, l⟩
+    exact ⟨hit, x, hit, x, fun _ h => h⟩
+
+/-- Where something is sure to stop it, what is permitted in full is too. -/
+theorem sure_stops (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (e : ∃ t ∈ avail, Sure stops K t) (hit : I → Prop)
+    (x : Mixed avail stops K hit) : Sure stops K hit := by
+  rcases x with x | x
+  · exact x.2.2.1
+  · exact absurd e x.1
+
+/-- **It stays within the act**, where any force can be cut down to what it takes of the act and stops it as well. -/
+theorem mixed_confined (act : I → Prop) (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (cut : ∀ t ∈ avail, (fun i => t i ∧ act i) ∈ avail)
+    (same : ∀ w t, stops w t → stops w fun i => t i ∧ act i) (hit : I → Prop) (a : Allowed avail stops K hit) : Wide act hit := by
+  obtain ⟨n, x, s⟩ := a
+  intro i h
+  have sub : Sub (fun i => n i ∧ act i) n := fun _ q => q.1
+  rcases x with ⟨_, m, q, l⟩ | ⟨_, m, ⟨w, k, q⟩, l⟩
+  · exact (l _ (cut n m) (fun w k => same w n (q w k)) sub i (s i h)).2
+  · exact (l _ (cut n m) ⟨w, k, same w n q⟩ sub i (s i h)).2
+
+/-! ### Two arms: in the situation `true` holding the first is enough, in `false` it takes both. -/
+
+def one : Bool → Prop := fun b => b = true
+def both : Bool → Prop := fun _ => True
+def arms (w : Bool) (t : Bool → Prop) : Prop := t true ∧ (w = false → t false)
+
+/-- **In doubt both may be taken**, though as things are one would have done. -/
+theorem doubt_widens : Allowed [one, both] arms (fun _ => True) both ∧ arms true one := by
+  have s : Sure arms (fun _ => True) both := fun _ _ => ⟨trivial, fun _ => trivial⟩
+  refine ⟨⟨both, Or.inl ⟨⟨both, by simp, s⟩, by simp, s, fun t m q _ => ?_⟩, fun _ h => h⟩, rfl, fun e => by cases e⟩
+  rcases List.mem_cons.1 m with rfl | m
+  · have := (q false trivial).2 rfl; cases this
+  · rw [List.mem_singleton.1 m]; exact fun _ h => h
+
+/-- **Once it is known that one is enough, not both.** -/
+theorem known_narrows : Allowed [one, both] arms (fun w => w = true) one ∧ ¬ Allowed [one, both] arms (fun w => w = true) both := by
+  have s : Sure arms (fun w => w = true) one := fun w e => ⟨rfl, fun f => by rw [e] at f; cases f⟩
+  have only : ∀ n, Mixed [one, both] arms (fun w => w = true) n → Sub n one := by
+    intro n x
+    rcases x with ⟨_, _, q, l⟩ | ⟨e, _⟩
+    · exact l one (by simp) s fun i h => by rw [show i = true from h]; exact (q true rfl).1
+    · exact absurd ⟨one, by simp, s⟩ e
+  refine ⟨⟨one, Or.inl ⟨⟨one, by simp, s⟩, by simp, s, fun t _ q _ i h => by rw [show i = true from h]; exact (q true rfl).1⟩, fun _ h => h⟩, ?_⟩
+  rintro ⟨n, x, sub⟩
+  have := only n x false (sub false trivial)
+  cases this
+
+end AE.Shield

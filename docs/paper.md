@@ -30,7 +30,7 @@ speaker's own, so this is an argument from answerability rather than the speaker
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
 and the principles of control that define possession; on the second route to title, that publicity yields only to security (R27)
 and that any good can serve in arguing (F9), or that a justified rule has no idle prohibition (R30), and that a rule looks at what robots have done, not at what they lack (R31); and for defence, enforceability and the exemption, which follow from the test and R26 where force
-can be measured to the act (F10) and an act doesn't shield what it engages (R29), and elsewhere a reading of our own, least sufficient force (R28). The model confirms one classic objection precisely: possession
+can be measured to the act (F10) and an act doesn't shield what must be taken to stop it (R29), and elsewhere a reading of our own, least sufficient force (R28). The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity, or that a dialogue
 presupposes the means it uses rather than something that would serve), unless every good is held for a principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
@@ -278,8 +278,9 @@ against an act falls first on the act, and only what goes beyond it on the rest 
 takes no more than the act (`clean_iff`), and late force and late restraint take what isn't the act (`lasting_spills`, `restraint_spills`; #94).
 That moves the premise rather than removing it: proportion is then a claim about what force takes. And where the act shares means with the
 aggressor's own dialogue, as it must if the whole body argues, one reading is still needed: what an aggression engages isn't protected while it
-engages it (R29; `whole_body`, `except_exact`, `lasting_rival`; #107). Enforceability asks for some such reading (`enforce_opens`), and a narrower one passes too:
-necessity, only the least of what the act engages that stops it (`need_stops`, `wide_spare`; #116). Kinsella's own arguments for the lasting
+engages it (`whole_body`, `except_exact`, `lasting_rival`; #107). Enforceability asks for some such reading (`enforce_opens`), and a narrower one passes too:
+necessity, only the least of what the act engages that stops it (`need_stops`, `wide_spare`; #116). We adopt the narrower (R29, #118), so the act's degree is a ceiling, not an entitlement. In doubt a
+defender may take up to the least known to be enough, or else the least that might be, and is judged by what could be told at the time (`never_helpless`, `doubt_widens`, `known_narrows`). Kinsella's own arguments for the lasting
 exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
 exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
@@ -577,7 +578,7 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   of them.
 - **Readings.** Prevention, duress, the letting-go readings, fresh start and openness are readings of the presupposition, stated as
   premises (premises.md), and so are publicity's yielding only to security (R27) and least sufficient force (R28), the latter adopted, not
-  derived; so too that an act doesn't shield what it engages (R29), that a rule has no idle prohibition (R30) and that it looks at acts and not at circumstances (R31). Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it
+  derived; so too that an act doesn't shield what must be taken to stop it (R29), that a rule has no idle prohibition (R30) and that it looks at acts and not at circumstances (R31). Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it
   can't, defence rests on enforceability again, and on R28 for what force may take beyond the act (#94–#105). The model shows what follows
   from each, not which is the concept of arguing.
 - **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9):
@@ -658,7 +659,7 @@ over time follows from openness. Since a justified rule must leave everyone some
 one room, which stays open to all, and of a reserve of what arguing uses up. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. A second route to title rests on publicity yielding only to
 security (R27) and on any good's serving in arguing (F9), or on a rule's having no idle prohibition (R30). It gives title to the uses one makes, and to a whole thing only where they fill it. Defence in proportion, and only while the act lasts, follows where force can be
-measured to the act (F10) and an act doesn't shield the means it engages (R29); elsewhere it rests on enforceability and a reading we adopt (R28). Where libertarian
+measured to the act (F10) and an act doesn't shield what must be taken to stop it (R29); elsewhere it rests on enforceability and a reading we adopt (R28). Where libertarian
 theorists disagree among themselves, on force after the act, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take
 sides (credit, fraud, acceptance of gifts, labour and abandonment, whether a lasting exemption is against

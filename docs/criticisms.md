@@ -285,6 +285,10 @@ needs no scale and proportion follows from it (`except_exact`). But it is normat
 A narrower reading, necessity, permits only the least of that which stops the act; it leaves no victim undefended either (`need_stops`), and R29 permits what it
 refuses (`wide_spare`). So proportionate defence, up to the act's degree whether needed or not, isn't the only reading that passes.
 
+**Necessity adopted (#118).** The author took the narrower reading: an act doesn't shield what must be taken to stop it (R29 as it now stands). The act's degree is then a
+ceiling. In doubt a defender may take up to the least known to be enough, or else the least that might be, and is judged by what could be told at the time (`doubt_widens`). The
+premise asks less than before, and it is still a premise.
+
 ### 7. "The only standard" means the only one of this form
 
 **The criticism.** Uniqueness is proved among functions from a *history of holding* to the dialogues that count. Need, consent, intention,
