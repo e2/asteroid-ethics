@@ -320,7 +320,8 @@ reports conventions (C1–C14) or rival readings (R7 and its variants).
 fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:
 - *What was taken up?* Partly answered (#112): a use takes what others would stop it by using, no less (R19) and no more (R27), so a thing is owned
   whole when its owner's uses fill it. Between its acts the owner may refuse whatever others can't rule out would spoil its use or be in its way,
-  and nothing else (#113). What spoils a given use of land, air or spectrum is still a fact to be put in, and disputes will turn on it.
+  and nothing else (#113). What spoils a use is leaving the thing in a state in which that use hasn't been seen to go on (`fit_iff`, #127), up to differences everyone can
+  tell are idle. Which those are is still a fact to be put in, and disputes will turn on it.
 - *Abandonment.* What counts as letting go is only bounded: a taker's use can't count as the owner's neglect, and a set time out of use cuts off any act
   that pauses longer (#81). Between those bounds it is a convention, and if only an express act counts, what its owner never gives up stays closed for good
   (`dead_hand`), except to uses that spoil nothing and give way (#113). That a lender may have its thing back
@@ -341,7 +342,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
 **The best reply.** A minimal law that leaves the rest to agreement may be a virtue, and it is an honest report. But then the model
 supports a *framework*, and doesn't show that the detailed libertarian code is justified.
 
-**What would settle it.** A joint check of the conventions, and an account of what spoils a use and of titles whose history is lost.
+**What would settle it.** A joint check of the conventions, and an account of which changes to a thing are idle and of titles whose history is lost.
 
 ### 9. Who is left out
 

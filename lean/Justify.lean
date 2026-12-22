@@ -14723,3 +14723,52 @@ theorem waste_pays [DecidableEq R] (have' : R → Nat) (y z : R) (a : have' y �
   ⟨fun p => p.elim a fun n => n z b, Or.inl (by simp)⟩
 
 end AE.Commons
+
+/-! ## What spoils a use (#127)
+
+#113 permits another's use of an owner's thing between acts if it leaves the thing fit, and took what is fit as given. Who is to say? If the owner's word settled it, a wish would bar anything (#112). Take only what others can tell (R25): the states in which the use has been seen to go on (`seen`). What the use needs is some condition true of them all, and others
+can't rule out any such condition.
+* Then the thing is sure to be fit exactly if it is left in a state in which the use has gone on (`fit_iff`): as it was found, or as it has been before.
+* If everyone can tell that some differences don't matter to it, it is enough to leave it in a state no different in what might (`fit_upto`), and an owner that says less is needed permits more (`says_less`); one that claims more than was seen bars nothing by it, since what was seen serves whatever it needs (`claims_more`).
+* Uses that each leave it so leave it so together, however many (`visits`). Wear is no exception: the crossing that first leaves the path worse than it has ever been used is the one that spoils it (`wear_first`).
+So spoiling isn't an input any more, only the record is, and which differences everyone can tell are idle. -/
+
+namespace AE.Spoil
+
+variable {S : Type}
+
+/-- What the use might need: any condition that held whenever it was seen to go on. -/
+def Need (seen : S → Prop) (N : S → Prop) : Prop := ∀ s, seen s → N s
+
+/-- Fit whatever it needs. -/
+def Fit (seen : S → Prop) (s : S) : Prop := ∀ N, Need seen N → N s
+
+/-- **Fit is as the use has gone on before.** -/
+theorem fit_iff (seen : S → Prop) (s : S) : Fit seen s ↔ seen s := ⟨fun f => f seen fun _ h => h, fun h _ n => n s h⟩
+
+/-- **Up to differences everyone can tell are idle**, `same s t`. -/
+theorem fit_upto (seen : S → Prop) (same : S → S → Prop) (refl : ∀ s, same s s) (trans : ∀ a b c, same a b → same b c → same a c) (s : S) :
+    (∀ N, Need seen N → (∀ a b, same a b → N a → N b) → N s) ↔ ∃ t, seen t ∧ same t s := by
+  constructor
+  · intro f
+    exact f (fun s => ∃ t, seen t ∧ same t s) (fun t h => ⟨t, h, refl t⟩) fun a b k ⟨t, h, q⟩ => ⟨t, h, trans t a b q k⟩
+  · rintro ⟨t, h, q⟩ N n c
+    exact c t s q (n t h)
+
+/-- An owner that says a condition is enough permits whatever meets it. -/
+theorem says_less (seen enough : S → Prop) (s : S) (h : seen s ∨ enough s) : ∀ N, Need seen N → (∀ t, enough t → N t) → N s := fun _ n e => h.elim (n s) (e s)
+
+/-- **Claiming to need more bars nothing** that was seen to serve. -/
+theorem claims_more (seen claimed : S → Prop) (s : S) (h : seen s) : Need seen claimed → claimed s := fun n => n s h
+
+/-- **Any number of uses that each leave it fit leave it fit.** -/
+theorem visits (seen : S → Prop) (s : S) (h : seen s) : ∀ l : List (S → S), (∀ v ∈ l, ∀ t, Fit seen t → Fit seen (v t)) → Fit seen (l.foldr (fun v t => v t) s) := by
+  intro l
+  induction l with
+  | nil => intro _; exact (fit_iff seen s).2 h
+  | cons v l ih => intro a; exact a v (List.mem_cons_self ..) _ (ih fun w m => a w (List.mem_cons_of_mem _ m))
+
+/-- **Wear**: if the use has gone on at every wear up to `k`, the crossing from `k` to `k + 1` spoils it, and none before does. -/
+theorem wear_first (k n : Nat) : Fit (fun w => w ≤ k) (n + 1) ↔ n < k := by rw [fit_iff]; exact Iff.rfl
+
+end AE.Spoil
