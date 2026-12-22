@@ -11936,3 +11936,50 @@ theorem doubt_bars (o : Opt Bool) : ¬ LeastBy [pryA, pryB] (known [true, false]
   · have := s true (by simp); simp [pryB] at this
 
 end AE.Doubt
+
+/-! ## R28 adopted in its mixed reading (#105)
+
+#104 left R28 a choice of what "would do" means in doubt. The reading adopted (the author's decision of 22 December): where some option is known to stop the act, the
+least of those known to; where none is, the least of those that might (`Mixed`). It turns only on what can be ruled out, so it keeps R25. Where something is sure, what
+it permits always stops the act and the cost of doubt falls on the aggressor, as R15 has it (`mixed_sure`); and wherever anything might work it permits something
+(`mixed_enforces`), so no victim is left undefended for want of certainty. In the clamp, unsure whether prying works, it permits the shove (`mixed_clamp`); with two prys,
+each working in one state and neither sure, it permits a pry (`mixed_two_prys`). The price is named: none of the readings that turn only on what can be told can both
+always stop the act and refuse the shove wherever prying would in fact do (`no_observer_rule`), since the two states look alike. -/
+
+namespace AE.Doubt
+
+variable {W : Type}
+
+/-- **R28, mixed**: the least known to suffice where something is known to, otherwise the least that might. -/
+def Mixed (avail : List (Opt W)) (K : List W) (o : Opt W) : Prop :=
+  ((∃ o' ∈ avail, known K o') ∧ LeastBy avail (known K) o) ∨ ((¬ ∃ o' ∈ avail, known K o') ∧ LeastBy avail (possible K) o)
+
+theorem mixed_sure (avail : List (Opt W)) (K : List W) (e : ∃ o' ∈ avail, known K o') (o : Opt W) (p : Mixed avail K o) (w : W) (m : w ∈ K) :
+    o.stops w = true := by
+  rcases p with ⟨_, p⟩ | ⟨n, _⟩
+  · exact p.2.1 w m
+  · exact absurd e n
+
+theorem mixed_enforces (avail : List (Opt W)) (K : List W) (e : ∃ o ∈ avail, possible K o) : ∃ o, Mixed avail K o := by
+  by_cases k : ∃ o' ∈ avail, known K o'
+  · obtain ⟨o, p⟩ := leastBy_exists _ avail k; exact ⟨o, Or.inl ⟨k, p⟩⟩
+  · obtain ⟨o, p⟩ := leastBy_exists _ avail e; exact ⟨o, Or.inr ⟨k, p⟩⟩
+
+theorem mixed_clamp (n k : Nat) : Mixed [pry, shove n k] [true, false] (shove n k) := by
+  have e : ∃ o' ∈ [pry, shove n k], known [true, false] o' := ⟨shove n k, by simp, fun _ _ => rfl⟩
+  exact Or.inl ⟨e, (doubt_costs n k).1⟩
+
+theorem mixed_two_prys : Mixed [pryA, pryB] [true, false] pryA := by
+  have n : ¬ ∃ o' ∈ [pryA, pryB], known [true, false] o' := fun ⟨o, m, s⟩ => (doubt_bars o).1 ⟨m, s, fun o' m' s' => by
+    simp at m m'; rcases m with rfl | rfl <;> rcases m' with rfl | rfl <;> simp [pryA, pryB]⟩
+  exact Or.inr ⟨n, by simp, ⟨true, by simp, rfl⟩, fun o' _ _ => Nat.zero_le _⟩
+
+/-- **No rule that sees only what can be told does both**: always stop the act, and refuse the shove wherever prying would in fact do. -/
+theorem no_observer_rule (n k : Nat) :
+    ¬ ∃ o ∈ [pry, shove n k], (∀ w ∈ [true, false], o.stops w = true) ∧ (∀ w ∈ [true, false], pry.stops w = true → o = pry) := by
+  rintro ⟨o, m, s, q⟩
+  have e := q true (by simp) rfl
+  subst e
+  have := s false (by simp); simp [pry] at this
+
+end AE.Doubt

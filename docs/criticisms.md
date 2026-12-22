@@ -260,7 +260,9 @@ presumption of liberty (R26) permits it, to anyone. Defence then rests on the te
 fails F10 wherever the act is part of what the body does (#101). F7, that restraint only delays a dialogue, would permit it, but then any restraint
 while the act lasts passes, so proportion would bind strikes only. The author chose a third reading (R28, #102): beyond the act only
 what nothing finer would do, and only while it lasts. With fine force it is proportionate defence. In doubt (#104) it needs a further reading
-of "would do": by belief it breaks R25; known to suffice, it can leave a victim undefended; might suffice, it never does.
+of "would do": by belief it breaks R25; known to suffice, it can leave a victim undefended; might suffice, it never does. The author adopted the mix (#105): known to suffice where
+something is, otherwise might. No reading that turns on what can be told can always stop the act and also refuse a shove wherever prying
+would in fact do (`no_observer_rule`).
 
 ### 7. "The only standard" means the only one of this form
 

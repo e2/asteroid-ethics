@@ -97,6 +97,7 @@ on its own line.
 | Least sufficient force (#102) | R6, R28, F1, F10 |
 | R27 against its rivals (#103) | universality, R27 |
 | Least sufficient force in doubt (#104) | R15, R25, R28 |
+| R28 adopted in its mixed reading (#105) | R15, R25, R28 |
 <!-- roots:end -->
 
 ## The premises
@@ -216,6 +217,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #102 | result | Least sufficient force |
 | #103 | result | R27 against its rivals |
 | #104 | result | Least sufficient force in doubt |
+| #105 | result | R28 adopted in its mixed reading |
 
 ## The dependencies
 
@@ -294,6 +296,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #102 | used by | R6 + R28 + F1 + F10 | `least_exact`, `least_enforces`, `clamp_pry` |
 | #103 | used by | universality + R27 | `need_partial`, `need_impartial_by`, `common_public` |
 | #104 | used by | R15 + R25 + R28 | `doubt_costs`, `doubt_bars`, `belief_unseen` |
+| #105 | used by | R15 + R25 + R28 | `mixed_sure`, `mixed_enforces`, `no_observer_rule` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

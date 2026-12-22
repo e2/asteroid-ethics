@@ -114,6 +114,7 @@ digraph premises {
   "#102" [fillcolor="#dddddd", color="#555555", label=<<b>#102</b><br/>Least sufficient force>];
   "#103" [fillcolor="#dddddd", color="#555555", label=<<b>#103</b><br/>R27 against its rivals>];
   "#104" [fillcolor="#dddddd", color="#555555", label=<<b>#104</b><br/>Least sufficient<br/>force in doubt>];
+  "#105" [fillcolor="#dddddd", color="#555555", label=<<b>#105</b><br/>R28 adopted in<br/>its mixed reading>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -529,6 +530,11 @@ digraph premises {
   "R25" -> j70 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R28" -> j70 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j70 -> "#104" [color="#2b62b5", penwidth=1.3];
+  j71 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R15" -> j71 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j71 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j71 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j71 -> "#105" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
