@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 980 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 992 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -104,6 +104,7 @@ result needs of it.
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | none | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |
 | no deal puts goods out of a creditor's reach, and none costs its receiver what it had: the claim goes along so far as what the debtor keeps doesn't cover it (#129) | `passes_least`, `never_lost`, `receiver_keeps`, `others_keep`, `free_loses`, `ban_idle`, `untold` | none | none | R5, R7″, R25, R30 |
+| in the combined model too, lending, taking in a partner or walking away doesn't shut a creditor out, and what it could collect stays within reach until collected (#132) | `layer_quiet`, `lend_followed`, `admit_followed`, `leave_followed`, `cover_kept`, `only_its_own` | none | none | R5, R7″, R18, R19, R21, R25, R30 |
 | no ground given for holding killers draws the line exactly there: doubt holds all or none, an unsettled wrong reaches those who can't pay, a life at stake reaches attacks that failed (#130) | `all_or_none`, `unsettled_line`, `stakes_line`, `free_settles`, `held_never` | none | none | R7‴ (adopted for killers), R7″, R25, F11 |
 | whoever attacked a life is held, killer or not: the line spares every debtor that is no danger to a life (#131) | `stakes_line`, `stakes_spares` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for attacks on a life), R15, R25, R28, R29 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |

@@ -15007,3 +15007,224 @@ theorem idle_never (held : Bool) (d : Nat) : ∀ t, left held 0 d t = d
   | t + 1 => by simp [left, idle_never held d t]
 
 end AE.Limit
+
+/-! ## The claim follows the good, in the combined model (#132)
+
+#122 lets a debtor shut its creditor out by lending its place or taking in a partner; #129 found the rule that prevents it. Here the rule joins the model as a layer over it.
+* A debtor has a place *free* if it is its own alone and not lent. Whenever an event leaves a debtor without any, the places it had free until then answer for what it owes at that moment, whoever has them next (`after`). A creditor may use such a place on that account, a round for a round, and until it is done the others there give way, as a debtor does.
+* *Nothing old changes* while nobody collects in this way: the same verdicts, the same state (`layer_quiet`).
+* Lending, taking in a partner and walking away no longer shut the creditor out (`lend_followed`, `admit_followed`, `leave_followed`).
+* What a creditor could once collect stays within its reach, less what it has collected, after every history (`cover_kept`).
+* Only a place a debtor had free ever comes to answer for its debt (`only_its_own`). -/
+
+namespace AE.Full
+
+variable {R P : Type} [DecidableEq R] [DecidableEq P]
+
+structure Layer (R P : Type) where
+  s : St R P
+  /-- how much of what the third owes the second the place answers for -/
+  lien : P → List R → R → Nat
+  /-- the creditors using the place on that account, and whose debt it is -/
+  on : P → Option (List R × R)
+
+inductive EvL (R P : Type) where
+  | old (e : Ev R P)
+  /-- `x` uses `p` for `g`, on account of what `o` owes, though `o` no longer has it free -/
+  | follow (x : R) (g : List R) (o : R) (p : P)
+
+def free (s : St R P) (o : R) (q : P) : Prop := s.common q = false ∧ s.owners q = [o] ∧ s.guest q = none
+
+def follows (l : Layer R P) (p : P) : Option (List R) := match l.on p with
+  | some (g, o) => if 0 < l.lien p g o ∧ 0 < l.s.due g o then some g else none
+  | none => none
+
+/-- The state with those creditors in their turn. -/
+def view (l : Layer R P) : St R P := { l.s with turn := fun q => (l.s.turn q).or (follows l q) }
+
+def may (l : Layer R P) (x : R) (g : List R) (o : R) (p : P) : Prop :=
+  l.s.common p = false ∧ g ≠ [] ∧ 0 < l.lien p g o ∧ 0 < l.s.due g o ∧ ((view l).turn p = none ∨ (view l).turn p = some g) ∧ ∀ m ∈ g, m = x ∨ l.s.leaves m x = true
+
+open Classical in
+/-- What each place answers for once the state has become `s'`. -/
+noncomputable def after (l : Layer R P) (s' : St R P) : P → List R → R → Nat := fun q g o =>
+  if free l.s o q ∧ ¬ ∃ r, free s' o r then max (l.lien q g o) (s'.due g o) else l.lien q g o
+
+noncomputable def ordinary (l : Layer R P) (e : Ev R P) : Layer R P :=
+  let s' := step (view l) e
+  ⟨{ s' with turn := fun q => if l.s.turn q = none ∧ follows l q ≠ none then none else s'.turn q }, after l s', fun q => match e with
+    | .leave x p => if q = p ∧ onAccount (view l) x p = true then none else l.on q
+    | _ => l.on q⟩
+
+open Classical in
+noncomputable def stepL (l : Layer R P) : EvL R P → Layer R P
+  | .old e => ordinary l e
+  | .follow x g o p => if may l x g o p then
+      ⟨{ l.s with due := fun k y => if k = g ∧ y = o then l.s.due k y - 1 else l.s.due k y, bad := fun z => if z = x then false else l.s.bad z },
+        fun q k y => if q = p ∧ k = g ∧ y = o then l.lien q k y - 1 else l.lien q k y, fun q => if q = p then some (g, o) else l.on q⟩
+      else ordinary l (.use x p)
+
+open Classical in
+noncomputable def wrongsL (l : Layer R P) : EvL R P → Option (List R)
+  | .old e => wrongs (view l) e
+  | .follow x g o p => if may l x g o p then none else victims (view l) x p
+
+/-! ### Nothing old changes -/
+
+omit [DecidableEq R] [DecidableEq P] in
+theorem view_quiet (l : Layer R P) (h : ∀ q, l.on q = none) : view l = l.s := by
+  have : ∀ q, follows l q = none := fun q => by simp [follows, h q]
+  simp [view, this]
+
+/-- **While nobody collects by following a good, the model is the old one.** -/
+theorem layer_quiet (l : Layer R P) (h : ∀ q, l.on q = none) (e : Ev R P) :
+    wrongsL l (.old e) = wrongs l.s e ∧ (stepL l (.old e)).s = step l.s e ∧ ∀ q, (stepL l (.old e)).on q = none := by
+  have f : ∀ q, follows l q = none := fun q => by simp [follows, h q]
+  refine ⟨by simp [wrongsL, view_quiet l h], by simp [stepL, ordinary, view_quiet l h, f], fun q => ?_⟩
+  cases e <;> simp [stepL, ordinary, h q]
+
+/-! ### Nobody is shut out -/
+
+/-- **Whatever leaves a debtor without a free place, the ones it had answer for all it then owes.** -/
+theorem shed_answers (l : Layer R P) (e : Ev R P) (g : List R) (o : R) (p : P) (f : free l.s o p) (n : ¬ ∃ r, free (step (view l) e) o r) :
+    (step (view l) e).due g o ≤ (stepL l (.old e)).lien p g o := by
+  simp only [stepL, ordinary, after, ite_eq_left (And.intro f n)]
+  exact Nat.le_max_right _ _
+
+omit [DecidableEq R] [DecidableEq P] in
+theorem alone (s : St R P) (o : R) (p : P) (one : ∀ r, free s o r → r = p) (s' : St R P) (c : s'.common = s.common) (np : ¬ free s' o p)
+    (same : ∀ r, r ≠ p → s'.owners r = s.owners r ∧ s'.guest r = s.guest r) : ¬ ∃ r, free s' o r := fun ⟨r, a, b, d⟩ => by
+  by_cases e : r = p
+  · subst e; exact np ⟨a, b, d⟩
+  · exact e (one r ⟨by rw [← c]; exact a, by rw [← (same r e).1]; exact b, by rw [← (same r e).2]; exact d⟩)
+
+/-- A creditor `x` of `o`, whose only free place is `p`, on which nobody is collecting. -/
+structure Setting (l : Layer R P) (o x : R) (p : P) : Prop where
+  f : free l.s o p
+  one : ∀ r, free l.s o r → r = p
+  t : l.s.turn p = none
+  on : l.on p = none
+  owed : 0 < l.s.due [x] o
+
+theorem followed (l : Layer R P) (o x : R) (p : P) (k : Setting l o x p) (e : Ev R P) (np : ¬ free (step (view l) e) o p)
+    (same : ∀ r, r ≠ p → (step (view l) e).owners r = l.s.owners r ∧ (step (view l) e).guest r = l.s.guest r)
+    (d : (step (view l) e).due [x] o = l.s.due [x] o) (t : (step (view l) e).turn p = none) (o' : (stepL l (.old e)).on p = none) :
+    may (stepL l (.old e)) x [x] o p := by
+  have a := shed_answers l e [x] o p k.f (alone l.s o p k.one _ rfl np same)
+  have w := k.owed
+  refine ⟨k.f.1, by simp, by omega, ?_, Or.inl ?_, by simp⟩
+  · change 0 < (step (view l) e).due [x] o; omega
+  · have : follows (stepL l (.old e)) p = none := by simp [follows, o']
+    simp only [view, this, Option.or_none]
+    simp only [stepL, ordinary, t]; split <;> rfl
+
+/-- **Lending the place doesn't shut the creditor out,** -/
+theorem lend_followed (l : Layer R P) (o x y : R) (p : P) (k : Setting l o x p) (ne : y ≠ o) : may (stepL l (.old (.lend o y p))) x [x] o p := by
+  have f : follows l p = none := by simp [follows, k.on]
+  refine followed l o x p k _ ?_ ?_ ?_ ?_ ?_
+  · intro h
+    have := h.2.2
+    simp [step, view, k.f.2.1, k.f.2.2, k.t, f, ne] at this
+  · intro r n; simp [step, view, n]
+  · simp [step, view, adds, pays, wrongs]
+  · simp [step, view, k.t, f]
+  · simp [stepL, ordinary, k.on]
+
+/-- **nor does taking in a partner,** -/
+theorem admit_followed (l : Layer R P) (o x y : R) (p : P) (k : Setting l o x p) (ne : y ≠ o) : may (stepL l (.old (.admit o [o] y p))) x [x] o p := by
+  have f : follows l p = none := by simp [follows, k.on]
+  refine followed l o x p k _ ?_ ?_ ?_ ?_ ?_
+  · intro h
+    have := h.2.1
+    simp [step, view, signedBy, k.f.2.1, k.f.2.2, k.t, f, ne] at this
+  · intro r n; simp [step, view, n]
+  · simp [step, view, adds, pays, wrongs]
+  · simp [step, view, k.t, f]
+  · simp [stepL, ordinary, k.on]
+
+/-- **nor walking away from it**: whoever takes it up takes it with the claim. -/
+theorem leave_followed (l : Layer R P) (o x : R) (p : P) (k : Setting l o x p) : may (stepL l (.old (.leave o p))) x [x] o p := by
+  have f : follows l p = none := by simp [follows, k.on]
+  refine followed l o x p k _ ?_ ?_ ?_ ?_ ?_
+  · intro h
+    have := h.2.1
+    simp [step, view, onAccount, k.f.2.1, k.f.2.2, k.t, f] at this
+  · intro r n; simp [step, view, n]
+  · simp [step, view, adds, pays, wrongs]
+  · simp [step, view, k.f.2.1]
+  · simp [stepL, ordinary, k.on]
+
+/-! ### After every history -/
+
+/-- `n` rounds of what `o` owes `g` are within reach. -/
+def Cover (l : Layer R P) (g : List R) (o : R) (n : Nat) : Prop := n ≤ l.s.due g o ∧ ((∃ q, free l.s o q) ∨ ∃ q, n ≤ l.lien q g o)
+
+open Classical in
+/-- What an event collects of it. -/
+noncomputable def got (l : Layer R P) (g : List R) (o : R) : EvL R P → Nat
+  | .old e => pays (view l) e g o
+  | .follow x k y p => if may l x k y p then (if g = k ∧ o = y then 1 else 0) else 0
+
+theorem cover_ordinary (l : Layer R P) (g : List R) (o : R) (n : Nat) (c : Cover l g o n) (e : Ev R P) : Cover (ordinary l e) g o (n - pays (view l) e g o) := by
+  have d : n - pays (view l) e g o ≤ (step (view l) e).due g o := by
+    have := c.1
+    change _ ≤ l.s.due g o + _ - _
+    omega
+  refine ⟨d, ?_⟩
+  by_cases h : ∃ r, free (step (view l) e) o r
+  · exact Or.inl h
+  · right
+    rcases c.2 with ⟨q, f⟩ | ⟨q, m⟩
+    · exact ⟨q, Nat.le_trans d (shed_answers l e g o q f h)⟩
+    · refine ⟨q, ?_⟩
+      have : l.lien q g o ≤ after l (step (view l) e) q g o := by unfold after; split <;> omega
+      exact Nat.le_trans (Nat.le_trans (Nat.sub_le _ _) m) this
+
+/-- **No event puts any of it out of reach**: what is no longer there to collect has been collected. -/
+theorem cover_step (l : Layer R P) (g : List R) (o : R) (n : Nat) (c : Cover l g o n) (e : EvL R P) : Cover (stepL l e) g o (n - got l g o e) := by
+  cases e with
+  | old e => exact cover_ordinary l g o n c e
+  | follow x k y p =>
+    simp only [stepL, got]
+    split
+    · obtain ⟨a, b⟩ := c
+      refine ⟨?_, b.imp (fun h => h) fun ⟨q, m⟩ => ⟨q, ?_⟩⟩
+      · simp only; split <;> omega
+      · simp only
+        by_cases e : g = k ∧ o = y
+        · simp only [e, and_self, and_true, ite_true]; rw [e.1, e.2] at m; split <;> omega
+        · simp only [e, and_false, ite_false]; omega
+    · exact cover_ordinary l g o n c (.use x p)
+
+noncomputable def run (l : Layer R P) : List (EvL R P) → Layer R P
+  | [] => l
+  | e :: h => stepL (run l h) e
+
+noncomputable def collected (l : Layer R P) (g : List R) (o : R) : List (EvL R P) → Nat
+  | [] => 0
+  | e :: h => collected l g o h + got (run l h) g o e
+
+/-- **After every history** (newest event first). -/
+theorem cover_kept (l : Layer R P) (g : List R) (o : R) (n : Nat) (c : Cover l g o n) : ∀ h : List (EvL R P), Cover (run l h) g o (n - collected l g o h)
+  | [] => c
+  | e :: h => by
+    have := cover_step _ g o _ (cover_kept l g o n c h) e
+    rwa [Nat.sub_sub] at this
+
+/-- **Only a place the debtor had free comes to answer for its debt.** -/
+theorem only_its_own (l : Layer R P) (e : EvL R P) (q : P) (g : List R) (o : R) (m : l.lien q g o < (stepL l e).lien q g o) : free l.s o q := by
+  have a : ∀ s', l.lien q g o < after l s' q g o → free l.s o q := by
+    intro s' m
+    unfold after at m
+    split at m
+    · next c => exact c.1
+    · exact absurd m (Nat.lt_irrefl _)
+  cases e with
+  | old e => exact a _ m
+  | follow x k y p =>
+    simp only [stepL] at m
+    split at m
+    · simp only at m; split at m <;> omega
+    · exact a _ m
+
+end AE.Full
