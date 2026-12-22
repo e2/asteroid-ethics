@@ -29,7 +29,7 @@ within stated bounds, mostly two or three robots over a few rounds. The contradi
 speaker's own, so this is an argument from answerability rather than the speaker's contradiction made exact. Every result is conditional on named
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
 and the principles of control that define possession; on the second route to title, that publicity yields only to security (R27)
-and that any good can serve in arguing (F9); and for defence, enforceability and the exemption, which follow from the test and R26 where force
+and that any good can serve in arguing (F9), or that a justified rule has no idle prohibition (R30), and that a rule looks at what robots have done, not at what they lack (R31); and for defence, enforceability and the exemption, which follow from the test and R26 where force
 can be measured to the act (F10) and an act doesn't shield what it engages (R29), and elsewhere a reading of our own, least sufficient force (R28). The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity, or that a dialogue
 presupposes the means it uses rather than something that would serve), unless every good is held for a principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
@@ -176,6 +176,17 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    No wider right to pass follows from need: two such rights collide even on unowned land (`at_will_collides`, #77). One can follow from
    earlier use: if first use gives title to the use made and not to the whole thing, a path walked before the land was taken stays open to those who walked it
    (`never_closed`, #80), as Hoppe (2011) says of a village's path.
+   *How much one use takes.* A use bars exactly what would stop it: security (R19) refuses that much and publicity yielding only to security (R27) refuses no more (`bars_fixed`, #112). So the wish
+   that others stay out bars nothing. A thing that holds several users gives title to a place in it (`whole_refuses`, #109), and a robot alone in it owns the whole exactly when every use by another
+   would stop one of its own (`whole_iff`). Working every place in turn meets that (`work_fills`); a corner used is a corner owned (`corner`); a ring keeps out whoever must cross it and gives no
+   title to its inside (`ring_shuts`, `inside_open`). The goods of the core, with one user at a time, are things any use of which fills them. How much a use needs kept clear once its act is over is an input.
+   *Why what nobody has used is open.* An impartial rule admits all or none to it (`all_or_none`, #92), so impartiality excludes every lottery and leaves "nobody may". A presumption of liberty excludes
+   that (R26, `open_start_derived`, #95), and follows from R27 for whatever a robot could argue from (`liberty_of_public`, #100). A second ground names neither: a justified rule has no idle prohibition, one whose lifting
+   leaves its other conditions met (R30, `tight_start`, `tight_unique`, #109). Both are premises, and whoever holds the world to be owned in common rejects them. An agreed lottery binds only its signers (`agreed_outsider`).
+   "The needy first" breaks R25 where need can't be told and is title where need is declared (`need_unseen`, `declare_all`); where need is plain, only R31 excludes it, that a rule look at acts and not at circumstances (#110).
+   *Evidence.* Where a claim's defence needs the thing itself, tenure by the act can lose it (`evidence_lost`, #90). That calls for access, and that the thing not be altered while the claim is open, and a true copy serves as well
+   (`access_keeps`, `secure_iff`, #111), so it is no ground for lasting title, which rests on how acts are counted, on what others can tell, or on marks.
+   *Loans and partners.* A loan moves no title (`own_stays`, #82), co-owners hold a thing together against the world (`stranger_barred`, #88), and a partner is admitted only when each has agreed (`admitted_by_all`, #108).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
    covers bodies and standing room only. There is a second route: a threat to a good one holds decides
@@ -557,7 +568,7 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   of them.
 - **Readings.** Prevention, duress, the letting-go readings, fresh start and openness are readings of the presupposition, stated as
   premises (premises.md), and so are publicity's yielding only to security (R27) and least sufficient force (R28), the latter adopted, not
-  derived. Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it
+  derived; so too that an act doesn't shield what it engages (R29), that a rule has no idle prohibition (R30) and that it looks at acts and not at circumstances (R31). Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it
   can't, defence rests on enforceability again, and on R28 for what force may take beyond the act (#94–#105). The model shows what follows
   from each, not which is the concept of arguing.
 - **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9):
@@ -637,7 +648,7 @@ leaves the proposer its means alone (R2, §3.6, which rests on security, R19). I
 over time follows from openness. Since a justified rule must leave everyone somewhere to argue for it, holders or not, title stops short of
 one room, which stays open to all, and of a reserve of what arguing uses up. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. A second route to title rests on publicity yielding only to
-security (R27) and on any good's serving in arguing (F9). Defence in proportion, and only while the act lasts, follows where force can be
+security (R27) and on any good's serving in arguing (F9), or on a rule's having no idle prohibition (R30). It gives title to the uses one makes, and to a whole thing only where they fill it. Defence in proportion, and only while the act lasts, follows where force can be
 measured to the act (F10) and an act doesn't shield the means it engages (R29); elsewhere it rests on enforceability and a reading we adopt (R28). Where libertarian
 theorists disagree among themselves, on force after the act, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take

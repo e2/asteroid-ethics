@@ -28,7 +28,8 @@ beyond the act's degree is refuted however long the exemption lasts; and force a
 estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
 does not select (Lean for degrees of force at any scale and any number of robots; compensation and the goods
 cases checked exhaustively within stated bounds). The model also confirms, precisely, the objection that the
-argument covers only the goods arguing needs. The contradiction is between a rule and a dialogue it binds, which
+argument covers only the goods arguing needs. Beyond them title rests on further named premises, and reaches as far as an owner's uses
+fill a thing, not to whatever it encloses or claims. The contradiction is between a rule and a dialogue it binds, which
 needn't be the speaker's, so this is an argument from answerability rather than Hoppe's speaker's contradiction
 made exact; and every result is conditional on the bridge from failing the test to being unjustified, which
 is a premise, not a theorem.
@@ -148,7 +149,20 @@ used can't be finished with pauses (`equal_shares_cut`). An impartial rule admit
 (`none_rival`). What excludes that is a presumption of liberty, that an act which takes nothing a justified rule protects
 is permitted (R26); with impartiality it gives the open start (`open_start_derived`). R26 in turn is publicity read as
 yielding only to security (R27), for every good a robot could argue from (`liberty_of_public`); where nobody could argue
-from a thing, it gives nothing (`none_public`).
+from a thing, it gives nothing (`none_public`). The open start has a second ground, which names neither liberty nor security: a justified rule has no
+idle prohibition, one whose lifting would leave its other conditions met (R30). With impartiality that makes title the only rule (`tight_unique`), though
+only relative to those conditions: whoever holds the world to be owned in common adds one.
+
+Two more rivals give way or turn out to be none. A lottery all have agreed to binds its signers only (`agreed_outsider`). "The needy first" breaks R25 where need
+can't be told (`need_unseen`) and is title once everyone declares need (`declare_all`). Where need is plain to all, only one more premise excludes it, that a rule
+look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, for the first taking of an unused thing.
+
+**How much one use takes.** The core's goods have one user at a time. Many things hold several: many may walk a path at once. Security (R19) refuses whatever would stop a standing use, and
+R27 refuses nothing else, so a use bars exactly what would stop it (`bars_fixed`), and the wish that others stay out bars nothing. Title is then to uses. A robot alone in a thing owns the whole exactly when
+every use by another would stop one of its own (`whole_iff`). Whoever has worked every place of it, one after another, and let none go, meets that (`work_fills`); whoever uses a corner owns the corner, and another may take
+the rest (`corner`). A ring round unused land keeps out those who must cross it, and gives no title to what is inside (`ring_shuts`, `inside_open`). Earlier users keep their use, so a path walked before the land was
+taken stays open to those who walked it (`never_closed`). This is less than ownership of land is often taken to mean. What a use needs kept clear once its act is over is a fact the
+model takes as given, and disputes over boundaries will turn on it.
 
 ## 5. The normative step
 
@@ -294,7 +308,7 @@ Defenders' accounts, and neighbouring theories, fit the same map.
 
 Whether dialogues as modelled are argumentation is a matter of fit, which the model can't prove; it can
 show only that results don't depend on the details a critic targets. The readings it uses (openness, fresh start, publicity's
-yielding only to security, least sufficient force) are premises, and enforceability and the exemption are derived only
+yielding only to security, no idle prohibition, a rule's looking at acts and not at needs, an act's not shielding what it engages, least sufficient force) are premises, and enforceability and the exemption are derived only
 where force can be measured to the act (F10); and the model shows what follows from each, not which
 is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
 use can't be stated in the core; a richer layer states it, and directed duties, refuted only where
@@ -320,11 +334,12 @@ first possession too (`settled_unique`). R24 rests on how acts are counted. Each
 A thing may still be its user's only until an act is over; that fails where others can't tell when that is, if permissions turn only on what they can tell (R25,
 `unseen_title`), and where the end is plain it fails only if answering a criticism is part of the act of claiming (R13(b), `answers_belong`). So the microphone objection,
 that a claim can stay open while its microphone passes on, is a different way of counting acts, and that is where the dispute over lasting title now lies. Where the
-defence of a claim needs the thing itself, as evidence does, lasting title has a ground of its own (`evidence_lost`). A loan
-doesn't move title (`own_stays`), and co-owners hold a thing together against the world (`stranger_barred`). One rule
+defence of a claim needs the thing itself, as evidence does, tenure by the act can lose it (`evidence_lost`), but what that calls for is access, and that the thing not be altered while the
+claim is open (`access_keeps`), and a true copy would do as well (`secure_iff`): it is no ground for title. A loan
+doesn't move title (`own_stays`), and co-owners hold a thing together against the world (`stranger_barred`), admitting a partner only when each has agreed (`admitted_by_all`). One rule
 handles title, gifts, loans and any number of co-owners, and is title where only use and giving up happen (`c_plain`);
 bodies, force and the open room keep their conditions whatever the rule for rooms, and both this rule and title to uses
-fit that frame (`f_chance`, `merged_frame`, `uses_fixed`). The open start this route assumes comes from R26 and impartiality
+fit that frame (`f_chance`, `merged_frame`, `uses_fixed`). The open start this route assumes comes from R26, or from R30, with impartiality, and title reaches as far as an owner's uses fill a thing
 (section 4). A silent robot's body is secure because seizing it stops its objection (`silent_body_protected`); for its goods, and for a
 sleeper, the premise needed is that arguing finds out what is permitted and doesn't change it, or only that a permission to take a thing holds up when its user contests it (R23, `blind_secures`, `withstands_secures`). The conditions of this route are consistent in one model,
 where none follows from the others (`independent`). Persistence follows from openness. Possession of the goods arguing doesn't
