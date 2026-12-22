@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 354c625 (2026-12-22, Lean 4.36.0, rustc
-1.93.1), from a fresh clone in one run of 424 minutes: all the Lean theorems (1099 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone in one run of 424 minutes: all the Lean theorems (1103 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 95 reports identical to their golden files. One report it should have had, `justify --standard later`, was missing: a new report had overwritten its file, restored since. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -116,6 +116,7 @@ result needs of it.
 | whoever might have meant an irreversible act is held and nobody else, so "undeclared, so meant" can only be a presumption, and declaring beforehand can only help; equal losses of two that kill each other cancel (#149) | `presumed_iff`, `fixed_holds_cleared`, `declaring_helps`, `set_off` | none | none | R7″, R7‴ (adopted for attacks on a life), R25 |
 | where waiting for an answer would cost a life one rule is left as well, at the price of striking some that would have stood down; if the other's permission to strike counted as danger, two that mean no harm might each strike (#150) | `hurry_only`, `hurry_price`, `fear_feeds`, `fear_unsettled`, `calm_stays`, `more_known` | none | none | R25, R28, R29, F1 |
 | a taking that leaves enough for those now in need may leave nothing for one in need later; to be safe against that, or where need can't be told, it has to leave a unit for everyone without one (#151) | `later_short`, `all_without`, `untold_need`, `first_round`, `newcomer_closes` | none | none | R18, R25, R30, R31 |
+| one rule keeps what a victim leaves from its killer by every route and leaves everyone else where it was: the bar follows the thing (#152) | `never_his`, `others_same`, `follow_only`, `dead_gift` | none | none | R21 (read of later steps too), R25 |
 | if using anything takes everyone's agreement, agreeing included, nobody may ever act; with places to agree from the rival stands, and one that never agrees closes the rest; the needy first refuses what stops nobody and rewards waste (#126) | `strict_silent`, `exempt_speaks`, `one_missing`, `need_refuses`, `waste_pays` | `ae justify second` | none | R26, R27, R30, R31, F1, F2 |
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | `ae justify second` | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |

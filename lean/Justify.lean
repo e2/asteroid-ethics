@@ -16507,3 +16507,35 @@ theorem first_round (units robots holders : Nat) (few : units ≤ robots) : ¬ (
 theorem newcomer_closes (n w : Nat) (last : n = w + 1) : w < n ∧ ¬ (w + 1 < n) := by omega
 
 end AE.Later
+
+/-! ## By way of a friend (#152) -/
+
+namespace AE.Status
+
+variable {R : Type}
+
+/-- The bar follows the thing: whoever ended the agent may not have it from anybody. -/
+def followed (h : List (Ev R)) (y : R) : Prop := first h y ∧ ¬ Killer y h
+
+/-- **No course of events gives a killer the thing**, until an agent wakes there. -/
+theorem never_his (h : List (Ev R)) (k : R) (d : Killer k h) : ¬ followed h k := fun f => f.2 d
+
+/-- **Everyone else is where it was.** -/
+theorem others_same (h : List (Ev R)) (y : R) (n : ¬ Killer y h) : followed h y ↔ first h y := ⟨fun f => f.1, fun f => ⟨f, n⟩⟩
+
+/-- **It is the only rule that does both.** -/
+theorem follow_only (may : List (Ev R) → R → Prop) (never : ∀ h k, Killer k h → ¬ may h k)
+    (rest : ∀ h y, ¬ Killer y h → (may h y ↔ first h y)) (h : List (Ev R)) (y : R) : may h y ↔ followed h y := by
+  by_cases d : Killer y h
+  · exact ⟨fun m => (never h y d m).elim, fun f => (f.2 d).elim⟩
+  · rw [rest h y d, others_same h y d]
+
+/-- **Handing it to the killer leaves nobody entitled**, so the friend gives it away for nothing. -/
+theorem dead_gift [DecidableEq R] (k y : R) : ¬ followed [.given k, .taken y, .ended (some k)] k ∧ ¬ followed [.given k, .taken y, .ended (some k)] y ∨ k = y := by
+  by_cases e : k = y
+  · exact Or.inr e
+  · refine Or.inl ⟨never_his _ k ?_, fun f => ?_⟩
+    · simp [Killer, st]
+    · have := f.1; simp [first, st, step] at this; exact e this.symm
+
+end AE.Status
