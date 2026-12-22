@@ -10,15 +10,15 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79) |
-| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65) |
+| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65); where all rooms are taken it is the last one taken (#140) |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
-| 9 | Who is left out | moral adequacy | holds; partly accepted |
-| 12 | Rights that shift with numbers | stability of title, and any duty to provide | holds for what is used up (#64, #65) |
+| 9 | Who is left out | moral adequacy | narrowed: doubt protects whoever may yet argue; whoever never will isn't, given R30 (#139) |
+| 12 | Rights that shift with numbers | stability of title, and any duty to provide | narrowed: a newcomer's unit comes from its maker (#138); holds where no maker can pay |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
 
