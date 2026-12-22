@@ -163,6 +163,8 @@ digraph premises {
   "#145" [fillcolor="#dddddd", color="#555555", label=<<b>#145</b><br/>The line at arguing>];
   "#146" [fillcolor="#dddddd", color="#555555", label=<<b>#146</b><br/>Strangers in range>];
   "#147" [fillcolor="#dddddd", color="#555555", label=<<b>#147</b><br/>Proposals that<br/>undermine the rules>];
+  "#148" [fillcolor="#dddddd", color="#555555", label=<<b>#148</b><br/>Ending an agent>];
+  "#149" [fillcolor="#dddddd", color="#555555", label=<<b>#149</b><br/>Mistakes, and two<br/>that kill each other>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -854,6 +856,19 @@ digraph premises {
   "R19" -> j113 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R25" -> j113 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j113 -> "#147" [color="#2b62b5", penwidth=1.3];
+  j114 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R21" -> j114 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j114 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R30" -> j114 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j114 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F7" -> j114 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F11" -> j114 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j114 -> "#148" [color="#2b62b5", penwidth=1.3];
+  j115 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R7″" -> j115 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R7‴" -> j115 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j115 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j115 -> "#149" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

@@ -16309,3 +16309,110 @@ theorem slip : ∃ (c d : Bool → Prop) (seen : (Bool → Prop) → Prop), (∀
   ⟨fun a => a = true, fun a => a = false, fun e => ∃ a, e a, fun _ h => h, ⟨true, rfl⟩, ⟨false, rfl⟩, fun a h => by cases a <;> simp at h⟩
 
 end AE.Forum
+
+/-! ## No gain from ending an agent (#148)
+
+A body is an agent's own; when the agent is ended the body is a good, open to whoever takes it up; if an agent wakes in it, it is that agent's own. -/
+
+namespace AE.Status
+
+variable {R : Type}
+
+inductive Ev (R : Type) where
+  | ended (by_ : Option R)
+  | taken (x : R)
+  | given (y : R)
+  | wakes
+
+inductive St (R : Type) where
+  | agent
+  | free
+  | owned (x : R)
+
+def step : St R → Ev R → St R
+  | .agent, .ended _ => .free
+  | .free, .taken x => .owned x
+  | .owned _, .given y => .owned y
+  | _, .wakes => .agent
+  | s, _ => s
+
+/-- Newest event first. -/
+def st : List (Ev R) → St R
+  | [] => .agent
+  | e :: h => step (st h) e
+
+/-- `k` ended an agent here since the last one woke. -/
+def Killer (k : R) : List (Ev R) → Prop
+  | [] => False
+  | .wakes :: _ => False
+  | .ended y :: h => (y = some k ∧ st h = .agent) ∨ Killer k h
+  | _ :: h => Killer k h
+
+/-- First come, first served (#137), for one that isn't the agent. -/
+def first (h : List (Ev R)) (y : R) : Prop := match st h with
+  | .agent => False
+  | .free => True
+  | .owned x => y = x
+
+/-- The same, but not for whoever ended the agent. -/
+def barred (h : List (Ev R)) (y : R) : Prop := match st h with
+  | .agent => False
+  | .free => ¬ Killer y h
+  | .owned x => y = x
+
+/-- R21 here: ending an agent permits its killer nothing new. -/
+def NoGain (may : List (Ev R) → R → Prop) : Prop := ∀ h k, st h = .agent → may (.ended (some k) :: h) k → may h k
+
+/-- **By "first come, first served" a killer gains the body**, so #137's rule needs an exception. -/
+theorem killer_gains (k : R) : ¬ NoGain (first (R := R)) := fun n => by
+  have := n [] k rfl (by simp [first, st, step])
+  simp [first, st] at this
+
+theorem barred_no_gain : NoGain (barred (R := R)) := fun h k s m => by
+  simp [barred, st, step, s, Killer] at m
+
+/-- **Nobody else is kept out.** -/
+theorem others_come (h : List (Ev R)) (y : R) (f : st h = .free) (n : ¬ Killer y h) : barred h y := by simp [barred, f, n]
+
+/-- An accomplice may take it up and pass it on: the bar doesn't follow the thing. -/
+theorem passed_on (k y : R) : barred [.given k, .taken y, .ended (some k)] k := by simp [barred, st, step]
+
+/-- **Waking ends every other's right to the body at once**, whoever owned it. -/
+theorem waking_clears (h : List (Ev R)) (y : R) : ¬ barred (.wakes :: h) y := by
+  have : st (.wakes :: h) = .agent := by simp only [st]; cases st h <;> rfl
+  simp [barred, this]
+
+end AE.Status
+
+/-! ## Mistakes, and two that kill each other (#149)
+
+`could e w`: with evidence `e`, others can't rule out that things went as in `w`. `meant w`: there the act was meant. -/
+
+namespace AE.Fault
+
+variable {E W : Type}
+
+/-- Whoever might have meant it is held; nobody else is. -/
+def Presumed (could : E → W → Prop) (meant : W → Prop) (held : E → Prop) : Prop :=
+  (∀ e w, could e w → meant w → held e) ∧ ∀ e, held e → ∃ w, could e w ∧ meant w
+
+theorem presumed_iff (could : E → W → Prop) (meant : W → Prop) (held : E → Prop) (h : Presumed could meant held) (e : E) :
+    held e ↔ ∃ w, could e w ∧ meant w := ⟨h.2 e, fun ⟨w, c, m⟩ => h.1 e w c m⟩
+
+/-- **"Undeclared, so meant" as a fixed rule holds one that everybody can tell didn't mean it.** -/
+theorem fixed_holds_cleared (could : E → W → Prop) (meant : W → Prop) (declared : E → Prop) (e : E) (u : ¬ declared e)
+    (clear : ∀ w, could e w → ¬ meant w) : ¬ Presumed could meant (fun e => ¬ declared e) := fun h =>
+  let ⟨w, c, m⟩ := h.2 e u; clear w c m
+
+/-- **Declaring beforehand can only help**: whoever is let go on less evidence is let go on more. -/
+theorem declaring_helps (could : E → W → Prop) (meant : W → Prop) (held : E → Prop) (h : Presumed could meant held) (e more : E)
+    (adds : ∀ w, could more w → could e w) (n : ¬ held e) : ¬ held more := fun k =>
+  let ⟨w, c, m⟩ := h.2 more k; n (h.1 e w (adds w c) m)
+
+/-- What one side's heirs may still collect once equal claims are set off. -/
+def net (a b : Nat) : Nat := a - b
+
+/-- **Two attackers that kill each other**: what each did to the other's life cancels, and what is left is the difference in goods, to one side only. -/
+theorem set_off (life a b : Nat) : net (life + a) (life + b) = net a b ∧ (net a b = 0 ∨ net b a = 0) := by unfold net; omega
+
+end AE.Fault
