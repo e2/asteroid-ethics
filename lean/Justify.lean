@@ -15399,3 +15399,68 @@ theorem spoil_passes (b a n : Nat) (h : n ≤ a) : reach b a - reach b (a - n) =
 theorem spoil_free (b a n : Nat) (h : b ≤ a - n) : reach b (a - n) = reach b a := by unfold reach; omega
 
 end AE.Follow
+
+/-! ## An owner gone without a will (#137)
+
+A thing's owner is gone for good, so the ground of #125 no longer keeps the thing (`gone_opens`, #134). Who may use it? `V will kin x`: whether `x` may, where the owner named `will` while it could, and `kin` is whoever stands closest to it.
+* A rule that turns on acts and not on circumstances (R31), treats alike those whom no act tells apart, and forbids nothing to everyone (R30) leaves a thing with no will open to all (`no_will_open`): the first to use it has it, with the claims on it (`leave_followed`, #132).
+* A rule that gives it to the next of kin meets the rest and fails only R31 (`kin_fails`).
+* Where there is a will, everyone but the named one is treated alike (`others_alike`): so either it alone may use the thing, or all may, or all but it. Naming somebody is an act, so a rule may honour it. Nothing here says it must. -/
+
+namespace AE.Estate
+
+variable {R : Type} [DecidableEq R]
+
+abbrev Rule (R : Type) := Option R → Option R → R → Prop
+
+/-- R31: the next of kin makes no difference. -/
+def Acts (V : Rule R) : Prop := ∀ w k k' x, V w k x ↔ V w k' x
+
+/-- Names make no difference. -/
+def Alike (V : Rule R) : Prop := ∀ f : R → R, (∀ a b, f a = f b → a = b) → ∀ w k x, V (w.map f) (k.map f) (f x) ↔ V w k x
+
+/-- R30: the thing isn't closed to everyone. -/
+def Used (V : Rule R) : Prop := ∀ w k, ∃ x, V w k x
+
+def swap (a b x : R) : R := if x = a then b else if x = b then a else x
+
+theorem swap_inj (a b : R) : ∀ x y, swap a b x = swap a b y → x = y := by
+  intro x y h
+  unfold swap at h
+  split at h <;> split at h <;> (try split at h) <;> (try split at h) <;> simp_all
+
+/-- **Without a will it is open to all.** -/
+theorem no_will_open (V : Rule R) (acts : Acts V) (alike : Alike V) (used : Used V) (k : Option R) (x : R) : V none k x := by
+  obtain ⟨y, h⟩ := used none none
+  have := (alike (swap y x) (swap_inj y x) none none y).2 h
+  rw [acts none k none]
+  simpa [swap] using this
+
+omit [DecidableEq R] in
+/-- **The next of kin has it only by a rule that looks at circumstances.** -/
+theorem kin_fails (a b : R) (n : a ≠ b) : ∃ V : Rule R, Alike V ∧ Used V ∧ ¬ Acts V := by
+  refine ⟨fun w k x => w = some x ∨ (w = none ∧ (k = some x ∨ k = none)), ?_, ?_, ?_⟩
+  · intro f inj w k x
+    have e : ∀ o : Option R, o.map f = some (f x) ↔ o = some x := by
+      intro o; cases o with
+      | none => simp
+      | some z => exact ⟨fun h => by rw [inj z x (by simpa using h)], fun h => by rw [h]; rfl⟩
+    simp only [e, Option.map_eq_none_iff]
+  · intro w k
+    cases w with
+    | some z => exact ⟨z, Or.inl rfl⟩
+    | none => cases k with
+      | some z => exact ⟨z, Or.inr ⟨rfl, Or.inl rfl⟩⟩
+      | none => exact ⟨a, Or.inr ⟨rfl, Or.inr rfl⟩⟩
+  · intro acts
+    have := (acts none (some a) (some b) a).1 (Or.inr ⟨rfl, Or.inl rfl⟩)
+    simp [Ne.symm n] at this
+
+/-- **A will tells only the named one apart.** -/
+theorem others_alike (V : Rule R) (acts : Acts V) (alike : Alike V) (h x y : R) (a : x ≠ h) (b : y ≠ h) (k : Option R) : V (some h) k x ↔ V (some h) k y := by
+  have := alike (swap x y) (swap_inj x y) (some h) none x
+  simp only [Option.map, swap, Ne.symm a, Ne.symm b, ite_true, ite_false] at this
+  rw [acts _ k none x, acts _ k none y]
+  exact this.symm
+
+end AE.Estate

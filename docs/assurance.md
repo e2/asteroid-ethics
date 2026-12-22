@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1012 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1016 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -101,6 +101,7 @@ result needs of it.
 | liability is the one rule on which a wrong changes nobody's entitlement but its doer's; on any other an innocent bears some of the loss or someone gains (#124) | `falls_on_doer`, `else_innocent`, `else_gain`, `short` | none | none | R5, R21, read of entitlements |
 | a thing may be open to others exactly when no possible use that fits what was seen has rounds to come; if any use might be only paused, title lasts until let go (#125) | `pause_fixed`, `lasts`, `limit_breaks`, `limit_stands` | none | none | R17, R25, F11 |
 | title by a use that might be only paused lasts exactly as long as its user could, so far as others can tell, come back to it; a plan nobody else can tell of doesn't end it (#134) | `lasts_iff`, `able_iff`, `gone_opens`, `plan_unseen` | none | none | R17, R25, F11 |
+| a thing whose owner is gone without a will is open to all, under any rule that turns on acts, makes no difference by name and forbids nothing idly; giving it to the next of kin fails the first (#137) | `no_will_open`, `kin_fails`, `others_alike` | none | none | R25, R30, R31, F11 |
 | if using anything takes everyone's agreement, agreeing included, nobody may ever act; with places to agree from the rival stands, and one that never agrees closes the rest; the needy first refuses what stops nobody and rewards waste (#126) | `strict_silent`, `exempt_speaks`, `one_missing`, `need_refuses`, `waste_pays` | none | none | R26, R27, R30, R31, F1, F2 |
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | none | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |
