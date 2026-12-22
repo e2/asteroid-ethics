@@ -60,6 +60,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Account of claims** (#142): with which rounds a claim begins and with which it ends. The test leaves one verdict for each account and chooses none.
 - **Idle prohibition** (R30, #109): one whose lifting would leave a rule's other conditions met.
 - **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue. Asked for by R18′, which a community may adopt; the model no longer does (#154).
+- **Sure** (#156): true in every way things may be, for all others can tell. A doubt counts if some finding could settle it. Whoever acts against another has to be sure, unless the other made the doubt by its own wrong.
 - **Having a part** (#155): having caused something, agreed to answer for it, or keeping the thing it came from. Without a part nobody owes anything.
 - **Wilful neglect** (#155): to have a part in what is coming, to be able to tell and to avert it, and not to.
 - **A place of one's own** (#154): where a robot argues from, be it a ship, its land or what its maker gave it. Nobody may deprive it of that; nobody has to provide it.

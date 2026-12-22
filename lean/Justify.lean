@@ -16697,3 +16697,106 @@ theorem joining [DecidableEq R] (ground : R → W → Prop) (x : R) (w : W) (n :
     (ground y w ∨ y = x) ↔ y = x := by simp [n y]
 
 end AE.Duty
+
+/-! ## One standard of proof (#156)
+
+`could w`: for all others can tell, things may be as in `w`. `g w`: there the ground for acting against someone holds. `made w`: there it was that one's own wrong
+that made the doubt whether `g` holds. -/
+
+namespace AE.Proof
+
+variable {W : Type}
+
+def Sure (could : W → Prop) (g : W → Prop) : Prop := ∀ w, could w → g w
+
+/-- `P`: one may act against it. -/
+structure Standard (could g made : W → Prop) (P : Prop) : Prop where
+  /-- one that may have given no ground, and may not have made the doubt, is left alone -/
+  shield : ∀ w, could w → ¬ g w → ¬ made w → ¬ P
+  /-- once no doubt is left that the ground is gone, so is the permission -/
+  over : (∀ w, could w → ¬ g w) → ¬ P
+  /-- otherwise the victim needn't bear a doubt that the other made -/
+  answer : (∀ w, could w → g w ∨ made w) → (∃ w, could w ∧ g w) → P
+
+/-- **One standard is left.** -/
+theorem one_standard (could g made : W → Prop) (P : Prop) (s : Standard could g made P) :
+    P ↔ (∀ w, could w → g w ∨ made w) ∧ ∃ w, could w ∧ g w := by
+  constructor
+  · intro p
+    refine ⟨fun w c => ?_, ?_⟩
+    · by_cases a : g w
+      · exact Or.inl a
+      · by_cases b : made w
+        · exact Or.inr b
+        · exact absurd p (s.shield w c a b)
+    · by_cases e : ∃ w, could w ∧ g w
+      · exact e
+      · exact absurd p (s.over fun w c a => e ⟨w, c, a⟩)
+  · exact fun h => s.answer h.1 h.2
+
+/-- **Against one that made no doubt, one has to be sure.** -/
+theorem actor_bears (could g made : W → Prop) (P : Prop) (s : Standard could g made P) (some_way : ∃ w, could w) (none_made : ∀ w, could w → ¬ made w) :
+    P ↔ Sure could g := by
+  rw [one_standard could g made P s]
+  exact ⟨fun h w c => (h.1 w c).resolve_right (none_made w c), fun h => ⟨fun w c => Or.inl (h w c), some_way.imp fun w c => ⟨c, h w c⟩⟩⟩
+
+/-- **Against one that surely made the doubt, it is enough that the ground may hold** (R15). -/
+theorem doer_bears (could g made : W → Prop) (P : Prop) (s : Standard could g made P) (it_made : Sure could made) : P ↔ ∃ w, could w ∧ g w := by
+  rw [one_standard could g made P s]
+  exact ⟨fun h => h.2, fun h => ⟨fun w c => Or.inr (it_made w c), h⟩⟩
+
+/-! The rules that turned on doubt already say this. -/
+
+theorem hurry_same {R : Type} (could : W → Prop) (about : W → R → R → Prop) (x y : R) : AE.Hurry.May could about x y ↔ Sure could (fun w => about w y x) := Iff.rfl
+
+/-- Whom doubt protects (#139): one is a good only if it is sure that it will never argue. -/
+theorem never_same {R : Type} (argues : W → R → Prop) (known : W → Prop) (P : R → Prop) (s : AE.Silent.Safe argues known P) (t : AE.Silent.Tight argues known P)
+    (y : R) : ¬ P y ↔ Sure known (fun w => ¬ argues w y) := by
+  rw [AE.Silent.protected_iff argues known P s t y]
+  exact ⟨fun h w k a => h ⟨w, k, a⟩, fun h ⟨w, k, a⟩ => h w k a⟩
+
+/-- Who is held for what may have been a mistake (#149): whoever may have meant it, its own act having made the doubt. -/
+theorem mistake_same {E : Type} (could : E → W → Prop) (meant : W → Prop) (held : E → Prop) (h : AE.Fault.Presumed could meant held) (e : E) :
+    held e ↔ ¬ Sure (could e) (fun w => ¬ meant w) := by
+  rw [AE.Fault.presumed_iff could meant held h e]
+  constructor
+  · rintro ⟨w, c, m⟩ s; exact s w c m
+  · intro n
+    by_cases x : ∃ w, could e w ∧ meant w
+    · exact x
+    · exact absurd (fun w c m => x ⟨w, c, m⟩) n
+
+/-! How sure is sure? -/
+
+/-- What is sure one by one is sure together, however much it is. -/
+theorem sure_together {I : Type} (could : W → Prop) (g : I → W → Prop) : (∀ i, Sure could (g i)) ↔ Sure could (fun w => ∀ i, g i w) :=
+  ⟨fun h w c i => h i w c, fun h i w c => h w c i⟩
+
+/-- How many of the first `n` ways things may be have `p`. -/
+def count (p : Nat → Bool) : Nat → Nat
+  | 0 => 0
+  | n + 1 => count p n + if p n then 1 else 0
+
+theorem count_others (x : Nat) : ∀ n, count (fun w => w != x) n + (if x < n then 1 else 0) = n
+  | 0 => by simp [count]
+  | n + 1 => by
+    have ih := count_others x n
+    by_cases a : x < n
+    · have b : n ≠ x := by omega
+      simp [count, a, b, show x < n + 1 by omega] at ih ⊢; omega
+    · by_cases b : n = x
+      · subst b; simp [count] at ih ⊢; omega
+      · simp [count, a, b, show ¬ x < n + 1 by omega] at ih ⊢; omega
+
+/-- **No degree short of sure will do.** Let one of `m` robots be innocent, nobody can tell which, all ways alike. Whatever share `k / m` below one is asked for,
+each of them is guilty in at least that share of the ways, so all may be struck, and one of them is surely innocent. -/
+theorem degree_fails (k m : Nat) (short : k < m) : (∀ x, x < m → k ≤ count (fun w => w != x) m) ∧ ∀ w, w < m → ∃ x, x < m ∧ (w != x) = false := by
+  refine ⟨fun x h => ?_, fun w h => ⟨w, h, by simp⟩⟩
+  have := count_others x m
+  simp only [h, ite_true] at this; omega
+
+/-- **A bare doubt**, one that no finding could remove, would leave nothing sure, whatever was found. So a doubt counts only if something could settle it. -/
+theorem bare_freezes {E : Type} (could : E → W → Prop) (g : W → Prop) (w : W) (bare : ∀ e, could e w) (n : ¬ g w) (e : E) : ¬ Sure (could e) g :=
+  fun h => n (h w (bare e))
+
+end AE.Proof

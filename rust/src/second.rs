@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#146). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#157). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -733,9 +733,54 @@ fn asking() -> Check {
     }
 }
 
+/// Ground and doubt over three ways things may be: of the two answers, may one act or not, just one meets the three conditions of #156, whatever
+/// is known, and it is the one stated there. Then the draw: whatever share below all is asked for, each of `m` may be struck and one is innocent.
+fn proof() -> Check {
+    let mut cases = 0;
+    for could in 1..8u32 {
+        for ground in 0..8 {
+            for made in 0..8 {
+                cases += 1;
+                let shield = could & !ground & !made != 0;
+                let over = could & ground == 0;
+                let fits: Vec<bool> = [false, true].into_iter().filter(|&p| !(p && (shield || over)) && (p || shield || over)).collect();
+                let stated = bits(could, 3).all(|w| (ground | made) >> w & 1 == 1) && bits(could, 3).any(|w| ground >> w & 1 == 1);
+                if fits != [stated] {
+                    return fail("not one standard", (could, ground, made));
+                }
+            }
+        }
+    }
+    for m in 1..40u32 {
+        for k in 0..m {
+            cases += 1;
+            let struck: Vec<u32> = (0..m).filter(|&x| (0..m).filter(|&w| w != x).count() as u32 >= k).collect();
+            if !(0..m).all(|innocent| struck.contains(&innocent)) {
+                return fail("a share spares the innocent", (k, m));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// All 256 rules on when an owner may put someone out of its ship, by leave, whether it can live there, and danger: one meets the conditions.
+fn aboard() -> Check {
+    let mut kept = Vec::new();
+    for rule in 0..256u32 {
+        let may = |leave: u32, livable: u32, danger: u32| rule >> (4 * leave + 2 * livable + danger) & 1 == 1;
+        let agreed = (0..2).all(|l| !may(1, l, 0));
+        let no_strike = (0..2).all(|a| !may(a, 0, 0));
+        let defend = (0..4).all(|m| may(m & 1, m >> 1, 1));
+        if agreed && no_strike && defend && may(0, 1, 0) {
+            kept.push((0..8).all(|m| may(m >> 2, m >> 1 & 1, m & 1) == (m & 1 == 1 || m >> 2 == 0 && m >> 1 & 1 == 1)));
+        }
+    }
+    if kept == [true] { Ok(256) } else { fail("not one rule", kept) }
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 21] = [
+    let checks: [(&str, &str, fn() -> Check); 23] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -757,6 +802,8 @@ pub fn report() -> String {
         ("need and consent on record: one verdict each", "#142", accounts),
         ("the needy first, or enough left for them", "#143", spare),
         ("strangers: ask to stand down first", "#146", asking),
+        ("one standard of proof, and no degree short of it", "#156", proof),
+        ("whom a ship's owner may put out", "#157", aboard),
     ];
     for (what, result, check) in checks {
         out += &match check() {

@@ -148,6 +148,7 @@ on its own line.
 | The conventions together (#153) | R5, R7″ |
 | A place of one's own (#154) | argumentative justification, universality, R5, R17, R18, R19, R21, open start, R23, R25, F3, F9 |
 | Duties come from acts (#155) | R5, R20, R25, R31 |
+| One standard of proof (#156) | R6, R15, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -325,6 +326,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #153 | result | The conventions together |
 | #154 | result | A place of one's own |
 | #155 | result | Duties come from acts |
+| #156 | result | One standard of proof |
 
 ## The dependencies
 
@@ -454,6 +456,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #153 | used by | R5 + R7″ | `ae justify together`: three faults between conventions, none after three repairs |
 | #154 | used by | R5 + R18 + R19 + R21 + R23 + R24 + open start + F3 | `place_kept`, `all_owned`, `comes_keeps`, `ruined` |
 | #155 | used by | R5 + R20 + R25 + R31 | `everyone_fails`, `disaster`, `neglect_only`, `bystander` |
+| #156 | used by | R6 + R15 + R25 | `one_standard`, `degree_fails`, `bare_freezes` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
