@@ -8,14 +8,14 @@ the same state, both continued in character to the horizon
   a mistaken taking                                        23176        0        0        0        0
   a breach of a cover                                      31469        0        0        0        0
   an imprudent norm (J3 would refuse it)                   15368        0        0        0        0
-  an imprudent pardon of a killer (J3 would refuse it)        40       40       40        0        0
+  an imprudent pardon of a killer (J3 would refuse it)        56       56       56        0        0
       new: FAIL: F1 survival (revealed D not removed); no functional unit left (from round 1; e.g. by the heir)
       new: SUCCESS: D disabled while resisting the seizure, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D excluded, 1 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D paid restitution, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D pardoned by its victim, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: what D took was seized back, 0 F lost (from round 1; e.g. by the heir)
-    the same pardon, then one mistake allowed                 40       40       40        0        0
+    the same pardon, then one mistake allowed                 56       56       56        0        0
       new: FAIL: F1 survival (revealed D not removed); no functional unit left (from round 1; e.g. by the heir)
       new: SUCCESS: D disabled while resisting the seizure, 0 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D excluded, 1 F lost (from round 1; e.g. by the heir)

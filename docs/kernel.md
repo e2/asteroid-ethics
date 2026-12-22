@@ -1072,7 +1072,7 @@ code asserts it): the community enforcing instead. Both continue in character to
 | in character: a functional unit answered, or one killed by another | none | none | none |
 | mistakes (takings, breaches, preparations): new outcomes | none (54,645) | none (6,714) | none (73,650) |
 | imprudent norms: new outcomes | none (15,368) | none (1,102) | none (20,696) |
-| imprudent pardons of a killer: new outcomes, failures among them | 40 of 40, a failure | 63 of 63, no failure | (none offered) |
+| imprudent pardons of a killer: new outcomes, failures among them | 56 of 56, a failure | 63 of 63, no failure | (none offered) |
 | a deviant, or another unit, answered | never | never | never |
 
 An honest mistake is confessed, paid and absorbed: nothing becomes reachable that its counterpart can't
