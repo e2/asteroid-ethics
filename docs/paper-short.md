@@ -241,7 +241,9 @@ passes exactly when it spills nothing beyond the act (`clean_iff`); the exemptio
 (`exemption_derived`); and the lasting and settlement readings fail, since after the act all their force falls on a body
 doing nothing wrong (`lasting_spills`, `restraint_spills`). So F10 rules out late force and late restraint on a body; compensation in goods, R7 or R7″, it leaves open. Enforceability follows
 too: R26 permits force that takes nothing protected, to anyone, and with the test that is proportionate defence alone
-(`liberty_defence`). Proportion has moved from a normative reading into a claim about what force does, not been derived from arguing, and that claim
+(`liberty_defence`). Proportion has moved from a normative reading into a claim about what force does, not been derived from arguing. Where the act shares
+means with the aggressor's own dialogue, as it must if the whole body argues, a reading is still needed: what an aggression engages isn't
+protected while it engages it (R29; `whole_body`, `except_exact`). And the claim about force
 strains. Where force comes in steps, or a shove moves the whole body, nothing both stops the act and spills nothing
 (`lumpy_conflict`, `shove_conflict`); through an innocent shield no defence passes (`shield_bars`); and F7's line, that
 restraint only delays a dialogue, would pass any restraint while the act lasts (`restraint_any_degree`). For these cases

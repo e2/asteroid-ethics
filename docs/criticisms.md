@@ -264,6 +264,12 @@ of "would do": by belief it breaks R25; known to suffice, it can leave a victim 
 something is, otherwise might. No reading that turns on what can be told can always stop the act and also refuse a shove wherever prying
 would in fact do (`no_observer_rule`).
 
+**The criticism returns in part (#107).** #94 supposed that an act uses nothing the aggressor's dialogue needs. If a robot argues with its whole
+body, they always share something, and then no force that stops the act passes the test (`whole_body`). What lets defence through is a further
+premise, now named: what an aggression engages isn't protected while it engages it (R29). It is an exemption again, narrower than R7, since it
+needs no scale and proportion follows from it (`except_exact`). But it is normative, and its present tense is what excludes late force
+(`lasting_rival`). So defence isn't a result of the test and a fact about force alone.
+
 ### 7. "The only standard" means the only one of this form
 
 **The criticism.** Uniqueness is proved among functions from a *history of holding* to the dialogues that count. Need, consent, intention,

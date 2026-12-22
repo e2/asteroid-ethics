@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 743 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 755 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -81,6 +81,7 @@ result needs of it.
 | in doubt, R28 read by belief breaks R25, read as known to suffice always stops the act but may permit nothing, read as might suffice always permits something (#104) | `known_stops`, `doubt_costs`, `doubt_bars`, `belief_fails`, `belief_unseen`, `possible_enforces`, `possible_le_known` | none | none | R15, R25, R28 |
 | R28 mixed: known to suffice where something is, otherwise might; it keeps R25, stops the act wherever something is sure, and always permits something when anything might work; no choice from what can be told does both of R28's tasks in every state (#105) | `mixed_sure`, `mixed_enforces`, `mixed_clamp`, `mixed_two_prys`, `no_observer_rule` | none | none | R15, R25, R28 |
 | in the merged model a recall moves permission and not the thing: a failed one changes nothing and wrongs no one, and a valid one ends the guest's leave (#106) | `fetch_failed`, `fetch_wrongs_no_one`, `recall_ends_leave` | none | none | R5, R19, R21, R24 |
+| where an aggressor's act shares means with its dialogue no force that stops it passes the test alone; with R29 exactly the force confined to what the act engages passes, and R29's present tense is what excludes late force (#107) | `overlap_conflict`, `whole_body`, `except_exact`, `late_refuted`, `lasting_rival`, `subtraction`, `no_least`, `both_minimal` | none | none | R28, R29, F1, F10 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

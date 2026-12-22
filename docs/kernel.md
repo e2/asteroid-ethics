@@ -1186,7 +1186,7 @@ Every rule fails some world when left out, so none is idle; K2 (evaluating propo
 and only without it does a functional unit kill another (1.6–2.9%). A8 and J3 cost little where they are
 missing (under 3.2%), and nothing in the prepared and 3F worlds at h=2: what they guard against needs
 rounds, or a mistake, to show. These
-are the engine's rules, not the readings: R1–R28 are how the justification models are defined, so leaving
+are the engine's rules, not the readings: R1–R29 are how the justification models are defined, so leaving
 one out is a different model, which the ledger's §3 sets out by hand.
 
 ## 10. Relation to argumentation ethics

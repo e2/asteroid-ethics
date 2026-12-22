@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 743 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 755 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -68,7 +68,7 @@ prose, the results built on it say something else too:
 
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 8,000 words.
-2. [premises.md](premises.md): every premise, named. R1–R28 are readings of what arguing presupposes; C1–C13
+2. [premises.md](premises.md): every premise, named. R1–R29 are readings of what arguing presupposes; C1–C13
    conventions; F1–F10 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
@@ -102,7 +102,7 @@ use it are about some other theory:
    per history. What can't be said in that form (premises.md D3) is outside every uniqueness claim.
 6. **F10 and R28**, what force takes. The test alone leaves open whether an aggressor's exemption ends with its act (R7) or lasts (R7′,
    Kinsella's estoppel). F10, that force falls first on the act it stops, excludes late force on a body (#94). Is F10 a fair claim about
-   force? Where it fails, is least sufficient force (R28) the right fallback?
+   force? Is R29, that an act doesn't shield the means it engages, argumentation ethics' own? Where it fails, is least sufficient force (R28) the right fallback?
 
 **Four questions first.** Each is where a critic's objection would land, and where the project most needs
 an outside view:

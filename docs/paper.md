@@ -30,7 +30,7 @@ speaker's own, so this is an argument from answerability rather than the speaker
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
 and the principles of control that define possession; on the second route to title, that publicity yields only to security (R27)
 and that any good can serve in arguing (F9); and for defence, enforceability and the exemption, which follow from the test and R26 where force
-can be measured to the act (F10), and elsewhere a reading of our own, least sufficient force (R28). The model confirms one classic objection precisely: possession
+can be measured to the act (F10) and an act doesn't shield what it engages (R29), and elsewhere a reading of our own, least sufficient force (R28). The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity, or that a dialogue
 presupposes the means it uses rather than something that would serve), unless every good is held for a principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
@@ -264,7 +264,9 @@ then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption l
 too, and the test alone selects nothing between it and defence (`lasting_not_unique`). One claim about action does: if force
 against an act falls first on the act, and only what goes beyond it on the rest of the body (F10), then a reading passes exactly when it
 takes no more than the act (`clean_iff`), and late force and late restraint take what isn't the act (`lasting_spills`, `restraint_spills`; #94).
-That moves the premise rather than removing it: proportion is then a claim about what force takes, no longer a reading of the exemption. Kinsella's own arguments for the lasting
+That moves the premise rather than removing it: proportion is then a claim about what force takes. And where the act shares means with the
+aggressor's own dialogue, as it must if the whole body argues, one reading is still needed: what an aggression engages isn't protected while it
+engages it (R29; `whole_body`, `except_exact`, `lasting_rival`; #107). Kinsella's own arguments for the lasting
 exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
 exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
@@ -636,7 +638,7 @@ over time follows from openness. Since a justified rule must leave everyone some
 one room, which stays open to all, and of a reserve of what arguing uses up. Its extension to all goods rests on a premise
 its critics were right to point at, which an economy of fiduciary robots supplies. A second route to title rests on publicity yielding only to
 security (R27) and on any good's serving in arguing (F9). Defence in proportion, and only while the act lasts, follows where force can be
-measured to the act (F10); elsewhere it rests on enforceability and a reading we adopt (R28). Where libertarian
+measured to the act (F10) and an act doesn't shield the means it engages (R29); elsewhere it rests on enforceability and a reading we adopt (R28). Where libertarian
 theorists disagree among themselves, on force after the act, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take
 sides (credit, fraud, acceptance of gifts, labour and abandonment, whether a lasting exemption is against

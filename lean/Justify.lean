@@ -12028,3 +12028,83 @@ theorem recall_ends_leave (x z : R) (ne : z ≠ x) (h : List (AE.Combined.Ev R))
   refine ⟨by simp [hold, c], fun p => ne ((AE.Combined.c_fetch h x o z).1 p)⟩
 
 end AE.Merged
+
+/-! ## F10 with interests that overlap (#107)
+
+`spill k d := d - k` measures force on one scale. Here a force takes a set of interests, `hit`; the act engages some of the body's interests, `act`; and the robot's
+dialogue uses some, `own`. Two readings of what the test protects: all that the dialogue uses (`Strict`), or all of it but what the act engages (`Except`).
+* Where act and dialogue share nothing the readings agree (`disjoint_agree`) and force confined to the act passes (`disjoint_stops`). That is F10's case.
+* Where they share something that must be taken to stop the act, no force that stops it passes the strict reading (`overlap_conflict`). And a robot argues with its body (F1):
+  if that means the whole of it, act and dialogue always overlap (`whole_body`). So F10 as a fact isn't enough: defence also needs the second reading, that what an
+  aggression engages isn't protected though a dialogue uses it too. That is normative, and is now named (R29).
+* With it, for a whole body, the test passes exactly the force that takes nothing but what the act engages (`except_exact`): proportion as inclusion, with no scale.
+* The duration needs neither the scale nor disjointness: once the act is over, force on anything the dialogue uses fails under both readings (`late_refuted`), and force on
+  what it doesn't use passes both (`late_idle`), so what is ruled out late depends on how much of the body a dialogue uses. That takes R29 in the
+  present tense. Read as "what an aggression has ever engaged isn't protected", it passes late force on the same interests (`lasting_rival`), which is R7′ again; so for a
+  whole body it is R29's tense, not F10, that ends the exemption with the act.
+* Subtraction is right when force takes units one by one, the act's first (`subtraction`); taken in another order the smallest force already spills (`order_matters`).
+* Without a scale "least" can fail to exist: of two ways to stop an act that spill on different things neither spills less (`no_least`), and R28 can ask only that nothing
+  strictly less would do, which permits both (`both_minimal`). -/
+
+namespace AE.Interests
+
+variable {I : Type}
+
+def Strict (own hit : I → Prop) : Prop := ∀ i, hit i → ¬ own i
+def Except (act own hit : I → Prop) : Prop := ∀ i, hit i → own i → act i
+
+theorem disjoint_agree (act own hit : I → Prop) (d : ∀ i, act i → ¬ own i) : Strict own hit ↔ Except act own hit :=
+  ⟨fun s i h o => absurd o (s i h), fun e i h o => d i (e i h o) o⟩
+
+theorem disjoint_stops (act own : I → Prop) (d : ∀ i, act i → ¬ own i) : Strict own act := d
+
+/-- **Overlap brings the conflict back**: if stopping the act means taking something the dialogue uses, no force that stops it passes. -/
+theorem overlap_conflict (own need : I → Prop) (i : I) (n : need i) (o : own i) : ¬ ∃ hit : I → Prop, (∀ j, need j → hit j) ∧ Strict own hit :=
+  fun ⟨_, s, p⟩ => p i (s i n) o
+
+/-- **If a robot argues with its whole body, act and dialogue always overlap.** -/
+theorem whole_body (act : I → Prop) (i : I) (a : act i) : ¬ ∃ hit : I → Prop, (∀ j, act j → hit j) ∧ Strict (fun _ => True) hit :=
+  overlap_conflict _ act i a trivial
+
+/-- **With R29 proportion is inclusion**: force passes exactly when it takes nothing but what the act engages. -/
+theorem except_exact (act hit : I → Prop) : Except act (fun _ => True) hit ↔ ∀ i, hit i → act i :=
+  ⟨fun e i h => e i h trivial, fun e i h _ => e i h⟩
+
+/-- **Late force fails on either reading** where it takes anything the dialogue uses. -/
+theorem late_refuted (own hit : I → Prop) (i : I) (h : hit i) (o : own i) : ¬ Strict own hit ∧ ¬ Except (fun _ => False) own hit :=
+  ⟨fun s => s i h o, fun e => e i h o⟩
+
+/-- **R29 without its tense is the lasting exemption**: if what a past act engaged stays unprotected, late force on it passes. -/
+theorem lasting_rival (past : I → Prop) (i : I) (a : past i) : Except past (fun _ => True) past ∧ ¬ Except (fun _ => False) (fun _ => True) past :=
+  ⟨fun _ h _ => h, fun e => e i a trivial⟩
+
+theorem late_idle (own hit : I → Prop) (n : ∀ i, hit i → ¬ own i) : Strict own hit ∧ Except (fun _ => False) own hit :=
+  ⟨n, fun i h o => n i h o⟩
+
+/-- **What makes spill a subtraction**: units taken one by one, the act's first. -/
+theorem subtraction (act rest : List I) (d : Nat) : (act ++ rest).take d = act.take d ++ rest.take (AE.Spill.spill act.length d) := by
+  simp [AE.Spill.spill, List.take_append]
+
+/-- In another order the smallest force already takes what isn't the act. -/
+theorem order_matters (act rest : List I) (r : I) : (r :: rest ++ act).take 1 = [r] := by simp
+
+def Sub (a b : I → Prop) : Prop := ∀ i, a i → b i
+
+/-- **Without a scale there may be no least**: two ways to stop an act, spilling on different things. -/
+theorem no_least : ¬ Sub (fun b : Bool => b = true) (fun b => b = false) ∧ ¬ Sub (fun b : Bool => b = false) (fun b => b = true) :=
+  ⟨fun s => by simpa using s true rfl, fun s => by simpa using s false rfl⟩
+
+/-- `s` is among the spills `A`, and nothing in `A` is strictly less. -/
+def Minimal (A : List (I → Prop)) (s : I → Prop) : Prop := s ∈ A ∧ ∀ t ∈ A, Sub t s → Sub s t
+
+theorem both_minimal : ∀ s ∈ [(fun b : Bool => b = true), (fun b => b = false)], Minimal [(fun b : Bool => b = true), (fun b => b = false)] s := by
+  intro s m
+  refine ⟨m, fun t n u => ?_⟩
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at m n
+  rcases m with rfl | rfl <;> rcases n with rfl | rfl
+  · exact u
+  · exact absurd u no_least.2
+  · exact absurd u no_least.1
+  · exact u
+
+end AE.Interests

@@ -44,6 +44,7 @@ digraph premises {
   "R26" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R26</b><br/>Presumption of liberty: an act that<br/>takes nothing protected is permitted<br/><font point-size="10">normative</font>>];
   "R27" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R27</b><br/>Publicity yields<br/>only to security<br/><font point-size="10">normative</font>>];
   "R28" [fillcolor="#fbe6a2", penwidth=2.4, label=<<b>R28</b><br/>Least sufficient force where<br/>force can't be measured to the act<br/><font point-size="10">reading</font>>];
+  "R29" [fillcolor="#fbe6a2", penwidth=2.4, label=<<b>R29</b><br/>An act doesn't shield<br/>what it engages<br/><font point-size="10">reading</font>>];
   "the parties' choice" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>the parties' choice</b><br/>Every reading leaves prior<br/>agreement to the parties<br/><font point-size="10">normative</font>>];
   "holders only" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>holders only</b><br/>Universality covers only<br/>proposals from what one holds<br/><font point-size="10">normative</font>>];
   "F1" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F1</b><br/>One argues with<br/>one's own body<br/><font point-size="10">fact</font>>];
@@ -116,6 +117,7 @@ digraph premises {
   "#104" [fillcolor="#dddddd", color="#555555", label=<<b>#104</b><br/>Least sufficient<br/>force in doubt>];
   "#105" [fillcolor="#dddddd", color="#555555", label=<<b>#105</b><br/>R28 adopted in<br/>its mixed reading>];
   "#106" [fillcolor="#dddddd", color="#555555", label=<<b>#106</b><br/>A recall moves<br/>permission, not the thing>];
+  "#107" [fillcolor="#dddddd", color="#555555", label=<<b>#107</b><br/>F10 with interests<br/>that overlap>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -544,6 +546,12 @@ digraph premises {
   "R21" -> j72 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R24" -> j72 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j72 -> "#106" [color="#2b62b5", penwidth=1.3];
+  j73 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R28" -> j73 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R29" -> j73 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j73 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F10" -> j73 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j73 -> "#107" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
