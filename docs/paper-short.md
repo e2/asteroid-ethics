@@ -342,7 +342,7 @@ route doesn't: open access to what nobody has used, security of permitted use, t
 first possession too (`settled_unique`). R24 rests on how acts are counted. Each act of arguing must be finished unbroken (R17), which excludes a time limit (`term_cuts`).
 A thing may still be its user's only until an act is over; that fails where others can't tell when that is, if permissions turn only on what they can tell (R25,
 `unseen_title`), and where the end is plain it fails only if answering a criticism is part of the act of claiming (R13(b), `answers_belong`). So the microphone objection,
-that a claim can stay open while its microphone passes on, is a different way of counting acts, and that is where the dispute over lasting title lies, unless others can never tell a use's end from a pause (F11): then title lasts without that premise (`lasts`). Where the
+that a claim can stay open while its microphone passes on, is a different way of counting acts, and that is where the dispute over lasting title lies, unless others can't tell a use's end from a pause (F11): then title lasts without that premise, for as long as the user could come back (`able_iff`). Where the
 defence of a claim needs the thing itself, as evidence does, tenure by the act can lose it (`evidence_lost`), but what that calls for is access, and that the thing not be altered while the
 claim is open (`access_keeps`), and a true copy would do as well (`secure_iff`): it is no ground for title. A loan
 doesn't move title (`own_stays`), and co-owners hold a thing together against the world (`stranger_barred`), admitting a partner only when each has agreed (`admitted_by_all`). One rule

@@ -166,7 +166,7 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    where the end is plain it stands unless an open claim keeps its means (R13(b) with R23: `open_claims_title`, #85). Here security covers every permitted use, argued from or not (R22). For bodies that much
    follows from the need to object to what is done to one (`silent_body_protected`). For goods it doesn't: once a room is open to all, no one
    needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need. There is a further ground (#125): if what others can see of a use always fits one that is only paused (F11), a rule that lets begun uses be finished
-   can never open the thing before it is let go (`pause_fixed`, `lasts`).
+   can never open the thing before it is let go (`pause_fixed`, `lasts`). That holds as long as the user could, so far as others can tell, come back to it (`able_iff`, #134): not for one gone for good, nor for a use whose end was plain to all from the start.
    What extends security to them is that arguing finds out what a rule permits and doesn't change it (R23): whatever is secure while its user argues is
    secure while the user is silent or asleep (`blind_secures`, #70). It is enough that a permission to take what
    someone uses still holds when that robot contests it (`withstands_secures`). The rival, that arguing is an activity protected only while it lasts, is one way to make
@@ -622,7 +622,7 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   testimonies defeat a rule requiring two, and three are needed; revising findings undoes less than
   against one aggressor (kernel.md §9.6). The evidence model alone reaches three units over four rounds.
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
-  up to the damage (R7″), lasts until it settles (R7‴) or lasts (R7′): the test alone passes all. The kernel holds a killer until the victim's heir pardons it, which takes R7‴, adopted for attacks on a life only (#128, #131). Given F10, late force and late restraint
+  up to the damage (R7″), lasts until it settles (R7‴) or lasts (R7′): the test alone passes all. The kernel holds whoever attacked a life until the victim or its heir pardons it, which takes R7‴, adopted for attacks on a life only (#128, #131). Given F10, late force and late restraint
   on a body fail (#94); between R7 and R7″, compensation in goods, F10 says nothing. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′. The results that turn on it are force and
   compensation after the act; self-ownership, possession, the characterisation and the refutation of
