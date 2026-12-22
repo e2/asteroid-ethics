@@ -123,7 +123,7 @@ countable population, later arrivals included, and first possession stays as it 
 | one forum by turns, the rest owned | all but one | yes, after a wait | yes |
 | one room shared, the rest owned | all but one | yes, at once | no |
 
-So the result is now *first possession, except for one room open to all*. The self-application test can't bind in that room, since it would give its first
+Under R18′ the result is *first possession, except for one room open to all*. The self-application test can't bind in that room, since it would give its first
 holder lasting title. That is an exception made by a premise, not something the test finds.
 
 **The best reply to the change.** A rule owes people permission and not opportunity. But here permission is the very thing that is missing.
@@ -146,7 +146,7 @@ holder lasting title. That is an exception made by a premise, not something the 
 - *Not every act.* The forum forbids arguing there out of turn. So it gives each robot a chance, not leave for each act, and it is outside R17's count
   of acts as well as the test. The three demands, every act, one at a time, and everyone, can't all be met in one room (`not_every_act`).
 - *Fuel.* Turns work because a room is there again afterwards. What arguing uses up needs a reserve: one unit fewer than there are robots, kept back
-  from title, serves everyone and lets title last on the rest (`reserve_iff`, #65). Where no reserve was set aside and others own a surplus, R18 asks
+  from title, serves everyone and lets title last on the rest (`reserve_iff`, #65). Where no reserve was set aside and others own a surplus, R18′ asks
   for some of it. With too little for all, no rule can be blamed (R20, #64).
 - *What it does to the rest.* With one room open to all, a holder no longer needs its own in order to argue. Title to the others can't be defended by need
   any more, only by use (R16) or by securing every use (R22, which rests on R23; #70).
@@ -158,7 +158,7 @@ holder lasting title. That is an exception made by a premise, not something the 
   collide even where no one owns the land, and one can be shut in by others merely standing there (`at_will_collides`, `ringed`, #77). A right to pass by
   *earlier use* is different, and stands: if one acquires the use one makes and not the whole thing, whoever walked a path before the land was taken may go on walking it
   (`never_closed`, `keep_subject`, #80), as in Hoppe's village. What remains is a price, and the
-  model accepts it: a robot that began inside, or came after the land was taken, has the way to the open room and nothing more, and an owner may refuse to
+  model accepts it: a robot that began inside, or came after the land was taken, has the way to the open room, if there is one, and nothing more, and an owner may refuse to
   sell it passage (open question 019). Whoever finds that unacceptable needs a duty toward those in need, which the model doesn't have (criticism 9).
 
 ### 3. From using to having a right
@@ -253,7 +253,7 @@ objection can be read that way (the reading is ours). The rival is consistent, b
 - *For bodies it fails R18.* A robot that isn't arguing may be taken hold of, and one that is held never starts (`never_starts`). Each step is permitted, and the robot
   never argues.
 
-**What remains.** For goods the rival stands: a robot whose goods are taken while it is silent can still argue, in the open room. Its defender has to accept permissions
+**What remains.** For goods the rival stands: a robot whose goods are taken while it is silent can still argue, as long as it is left the place it argues from, which R18 sees to (#154). Its defender has to accept permissions
 that vanish when questioned, and may say that this is no fault, since the facts have changed: the robot is now arguing. So for bodies the criticism is met as far as
 R18 is accepted, and for goods the dispute is over one sentence. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost
 anything held could be argued from.
@@ -406,7 +406,7 @@ who is counted. Where there is too little for all, the theory falls silent just 
 (`impartial_serves_none`).
 
 **The best reply.** The instability is confined to claims to be provided with something. Self-ownership and claims against interference
-can be met by everyone at any level of supply, and one open room serves however many come. Conditional rights are also familiar: the theorem
+can be met by everyone at any level of supply, and whoever comes keeps the place it came with (#154). Conditional rights are also familiar: the theorem
 is fixed, and only the facts change.
 
 **What has been done (#138).** If nobody's title may shrink by another's act, whoever makes a newcomer supplies the unit it needs (`maker_supplies`), and then the reserve is never too small (`reserve_kept`), so nobody

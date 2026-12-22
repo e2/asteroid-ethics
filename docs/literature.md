@@ -1114,7 +1114,7 @@ On the strongest criticisms left (criticisms.md), found by search on 2026-12-20 
 - *Can a wrong settle a matter in time (R21; criticism 1)?* Waldron, "Superseding Historic Injustice" (*Ethics* 103, 1992), known so far through Simmons and Nine (SI1–SI8, NI1–NI5); Meyer and Waligore (eds.), *Superseding Historical Injustice* (Routledge).
 - *May one robot's act bind all the others (open start; criticism 3)?* Van der Vossen, "Imposing Duties and Original Appropriation" (*Journal of Political Philosophy*
   23(1), 2015: 64–85); Spafford, "Does Initial Appropriation Create New Obligations?" (*Journal of Ethics and Social Philosophy* 17(2), 2020), against it.
-- *The open room (R18; criticism 2).* Dominiak, "Libertarian Easements Revisited" (2021), after the 2019 paper (DM1–DM7). Gamrot (2025) is read (GM1–GM6); it announces a separate
+- *The open room (R18′; criticism 2).* Dominiak, "Libertarian Easements Revisited" (2021), after the 2019 paper (DM1–DM7). Gamrot (2025) is read (GM1–GM6); it announces a separate
   study of Dominiak's general argument, the one question 019 turns on.
 
 Publicity conditions, to compare with the bridge's publicity premise (justification.md §9): Kant's
