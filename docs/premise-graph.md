@@ -131,6 +131,7 @@ on its own line.
 | Several creditors, and a debtor that uses up its goods (#136) | R5, R6, R7″, R21, R25 |
 | An owner gone without a will (#137) | R25, R30, R31, F11 |
 | Who provides for a newcomer (#138) | R5, R18, R20, R21 |
+| Those who never argue (#139) | R18, R25, R30 |
 <!-- roots:end -->
 
 ## The premises
@@ -289,6 +290,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #136 | result | Several creditors, and a debtor that uses up its goods |
 | #137 | result | An owner gone without a will |
 | #138 | result | Who provides for a newcomer |
+| #139 | result | Those who never argue |
 
 ## The dependencies
 
@@ -401,6 +403,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #136 | used by | R5 + R6 + R7″ + R21 + R25 | `in_turn`, `turn_unique`, `alike_shifts`, `spoil_passes` |
 | #137 | used by | R25 + R30 + R31 + F11 | `no_will_open`, `kin_fails`, `others_alike` |
 | #138 | used by | R5 + R18 + R20 + R21 | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` |
+| #139 | used by | R18 + R25 + R30 | `protected_iff`, `never_unprotected`, `silent_without` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

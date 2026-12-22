@@ -359,11 +359,15 @@ would keep it alive to argue (#26). Many will take such verdicts as evidence aga
 Infants are covered only by way of two extra readings (R8, R9), and get custody, not rights of their own. The quiet-hours case is a
 milder instance: a rule that only limits when one may argue is refuted unless it rests on someone's title (`quiet_hours`).
 
-**The best reply.** The test is silent about those who never argue; it doesn't license harming them, and other grounds may protect
+**What has been done (#139).** Doubt protects many of them: whoever others can't rule out will argue one day is covered, asleep, ill or still growing (`doubt_covers`). One that everyone knows never will is not. The reply that the premises are merely
+silent there fails if nothing may be forbidden idly (R30): then a rule may not protect it for its own sake (`never_unprotected`), only for the sake of someone who cares for it. Without R30 they are silent (`silent_without`).
+
+**The best reply.** The test itself is silent about those who never argue; it is R30 that isn't, and whoever finds the verdict unacceptable can give R30 up for bodies and keep the rest. Other grounds may protect
 them. A repugnant result also isn't a contradiction. But the project uses intuitions when they help, as with the gagged
 victim in 5, so it can't dismiss them here.
 
-**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides.
+**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides. A proposal, not yet adopted: a verdict nearly everyone rejects counts against the premises that give it, the one least supported otherwise
+first, whether it helps this account or its rivals. By that standard the gagged victim tells against the rivals' premises, and the being that never argues tells against R30.
 
 ### 12. Rights that shift with numbers
 

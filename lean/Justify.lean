@@ -15498,3 +15498,37 @@ theorem reserve_kept (n r : Nat) (s : n ≤ r + 1) : ∀ h : List Bool, (∀ b �
 theorem reserve_short (n : Nat) : ¬ (world (n + 1) n [false]).1 ≤ (world (n + 1) n [false]).2 + 1 := by simp [world]
 
 end AE.Newcomer
+
+/-! ## Those who never argue (#139)
+
+The usual reply to criticism 9 is that the premises are silent about those who never argue, and don't license harming them. Is that so? `argues w y`: in situation `w`, `y` argues at some time; `known w`: others can't rule `w` out. `P y`: the rule protects `y`'s body for its own sake.
+* If all who may turn out to argue are protected and nothing is forbidden idly (R30), a robot is protected exactly if others can't rule out that it will argue (`protected_iff`). So whoever sleeps, is ill or is still growing is covered, by doubt alone (`doubt_covers`), and the more is known the fewer are (`known_fewer`).
+* One that everyone knows will never argue is not, and under R30 a rule may not protect it for its own sake (`never_unprotected`). So the premises aren't silent: they permit what the critic objects to, unless it wrongs somebody else.
+* Without R30 they are silent: protecting everyone passes as well (`silent_without`).
+* What someone else's standing use needs, such as care, stays protected on that robot's account (`bars_fixed`, #112). -/
+
+namespace AE.Silent
+
+variable {R W : Type}
+
+def might (argues : W → R → Prop) (known : W → Prop) (y : R) : Prop := ∃ w, known w ∧ argues w y
+
+/-- Whoever may turn out to argue is protected. -/
+def Safe (argues : W → R → Prop) (known : W → Prop) (P : R → Prop) : Prop := ∀ y, might argues known y → P y
+
+/-- R30: nobody is protected for its own sake whom no condition asks for. -/
+def Tight (argues : W → R → Prop) (known : W → Prop) (P : R → Prop) : Prop := ∀ y, P y → might argues known y
+
+theorem protected_iff (argues : W → R → Prop) (known : W → Prop) (P : R → Prop) (s : Safe argues known P) (t : Tight argues known P) (y : R) : P y ↔ ∃ w, known w ∧ argues w y := ⟨t y, s y⟩
+
+theorem doubt_covers (argues : W → R → Prop) (known : W → Prop) (P : R → Prop) (s : Safe argues known P) (y : R) (w : W) (k : known w) (a : argues w y) : P y := s y ⟨w, k, a⟩
+
+theorem known_fewer (argues : W → R → Prop) (known less : W → Prop) (h : ∀ w, less w → known w) (y : R) (m : might argues less y) : might argues known y := m.imp fun w a => ⟨h w a.1, a.2⟩
+
+theorem never_unprotected (argues : W → R → Prop) (known : W → Prop) (P : R → Prop) (t : Tight argues known P) (y : R) (n : ∀ w, known w → ¬ argues w y) : ¬ P y :=
+  fun p => let ⟨w, k, a⟩ := t y p; n w k a
+
+theorem silent_without (argues : W → R → Prop) (known : W → Prop) (y : R) (n : ∀ w, known w → ¬ argues w y) : ∃ P Q : R → Prop, Safe argues known P ∧ Safe argues known Q ∧ P y ∧ ¬ Q y :=
+  ⟨fun _ => True, might argues known, fun _ _ => trivial, fun _ m => m, trivial, fun ⟨w, k, a⟩ => n w k a⟩
+
+end AE.Silent
