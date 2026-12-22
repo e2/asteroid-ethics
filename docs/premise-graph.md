@@ -98,6 +98,7 @@ on its own line.
 | R27 against its rivals (#103) | universality, R27 |
 | Least sufficient force in doubt (#104) | R15, R25, R28 |
 | R28 adopted in its mixed reading (#105) | R15, R25, R28 |
+| A recall moves permission, not the thing (#106) | argumentative justification, universality, R5, R6, R7, R17, R19, R21, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -218,6 +219,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #103 | result | R27 against its rivals |
 | #104 | result | Least sufficient force in doubt |
 | #105 | result | R28 adopted in its mixed reading |
+| #106 | result | A recall moves permission, not the thing |
 
 ## The dependencies
 
@@ -297,6 +299,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #103 | used by | universality + R27 | `need_partial`, `need_impartial_by`, `common_public` |
 | #104 | used by | R15 + R25 + R28 | `doubt_costs`, `doubt_bars`, `belief_unseen` |
 | #105 | used by | R15 + R25 + R28 | `mixed_sure`, `mixed_enforces`, `no_observer_rule` |
+| #106 | used by | R5 + R6 + R7 + R19 + R21 + R24 | `fetch_failed`, `fetch_wrongs_no_one`, `recall_ends_leave` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

@@ -10998,7 +10998,8 @@ def evs (j : Res R K) : List (Rnd R K) → List (AE.Combined.Ev R)
     | none => evs j h
     | some e => e :: evs j h
 
-/-- Who has it in hand. -/
+/-- Who has it in hand. Only physical events move it: a use takes hold, and stopping, giving up, handing over or lending lets go. A recall (`fetch`) is a
+change of permission, not of hand (#106). -/
 def hold : List (AE.Combined.Ev R) → Option R
   | [] => none
   | .use x :: _ => some x
@@ -11006,7 +11007,7 @@ def hold : List (AE.Combined.Ev R) → Option R
   | .quit x :: h => if hold h = some x then none else hold h
   | .give x y :: h => if hold h = some x then some y else hold h
   | .lend x y :: h => if hold h = some x then some y else hold h
-  | .fetch x :: _ => some x
+  | .fetch _ :: h => hold h
   | .admit _ _ :: h => hold h
   | .join _ _ :: h => hold h
   | .pass x y :: h => if hold h = some x then some y else hold h
@@ -11983,3 +11984,47 @@ theorem no_observer_rule (n k : Nat) :
   have := s false (by simp); simp [pry] at this
 
 end AE.Doubt
+
+/-! ## A recall moves permission, not the thing (#106)
+
+The review of 22 December found that `hold` counted a recall (`fetch x`) as `x` taking the thing in hand, whether or not the recall was valid. A robot whose recall
+failed then had in hand a room it may not use, and its body was open to force (`m_enforce`). Now a recall moves no one's hold: physical taking is a use, and a recall
+changes only who may use the thing. A recall that fails changes nothing at all (`fetch_failed`), so it can't make anyone a wrongdoer (`fetch_wrongs_no_one`). A recall
+that succeeds ends the guest's permission and leaves the thing where it is: a guest that keeps it then has in hand what it may not use, as at the end of any loan
+(`recall_ends_leave`), and may be stopped. -/
+
+namespace AE.Merged
+
+variable {R K : Type} [DecidableEq R] [DecidableEq K]
+
+theorem fetch_failed (x : R) (h : List (AE.Combined.Ev R)) (o : (AE.Combined.st h).owners ≠ [x]) :
+    AE.Combined.st (.fetch x :: h) = AE.Combined.st h ∧ hold (.fetch x :: h) = hold h := by
+  simp [AE.Combined.st, AE.Combined.step, o, hold]
+
+/-- **A failed recall wrongs no one**: everyone who has a room in hand without leave did so before. -/
+theorem fetch_wrongs_no_one (k0 : K) (h : List (Rnd R K)) (g : Rnd R K) (k : K) (x : R) (e : g (.good k) = some (.fetch x))
+    (o : (AE.Combined.st (evs (.good k) h)).owners ≠ [x]) (others : ∀ j, j ≠ .good k → g j = none) (y : R) :
+    Wrong k0 (g :: h) y ↔ Wrong k0 h y := by
+  have same : ∀ j : K, evs (.good j) (g :: h) = if j = k then .fetch x :: evs (.good k) h else evs (.good j) h := by
+    intro j
+    by_cases jk : j = k
+    · subst jk; simp [evs, e]
+    · have : g (.good j) = none := others _ (by simp [jk])
+      simp [evs, this, jk]
+  have f := fetch_failed x _ o
+  unfold Wrong
+  constructor <;> rintro ⟨j, ne, c, n⟩ <;> refine ⟨j, ne, ?_, ?_⟩
+  all_goals by_cases jk : j = k
+  all_goals simp only [same, jk, ite_true, ite_false] at c n ⊢
+  all_goals first
+    | (subst jk; simp only [AE.Combined.may, f.1, f.2] at c n ⊢; exact c)
+    | (subst jk; simp only [AE.Combined.may, f.1, f.2] at c n ⊢; exact n)
+    | exact c
+    | exact n
+
+/-- **A valid recall ends the guest's leave**, and leaves the thing where it is. -/
+theorem recall_ends_leave (x z : R) (ne : z ≠ x) (h : List (AE.Combined.Ev R)) (o : (AE.Combined.st h).owners = [x]) (c : hold h = some z) :
+    hold (.fetch x :: h) = some z ∧ ¬ AE.Combined.may (.fetch x :: h) z := by
+  refine ⟨by simp [hold, c], fun p => ne ((AE.Combined.c_fetch h x o z).1 p)⟩
+
+end AE.Merged
