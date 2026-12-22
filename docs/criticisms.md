@@ -259,7 +259,8 @@ innocent shield no defence passes at all. And R6 follows too (#97): force that t
 presumption of liberty (R26) permits it, to anyone. Defence then rests on the test, R26 and F10, with R6 needed again only where F10 fails. A whole-body shove
 fails F10 wherever the act is part of what the body does (#101). F7, that restraint only delays a dialogue, would permit it, but then any restraint
 while the act lasts passes, so proportion would bind strikes only. The author chose a third reading (R28, #102): beyond the act only
-what nothing finer would do, and only while it lasts. With fine force it is proportionate defence.
+what nothing finer would do, and only while it lasts. With fine force it is proportionate defence. In doubt (#104) it needs a further reading
+of "would do": by belief it breaks R25; known to suffice, it can leave a victim undefended; might suffice, it never does.
 
 ### 7. "The only standard" means the only one of this form
 

@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 727 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 735 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -78,6 +78,7 @@ result needs of it.
 | a shove passes F10 only where the act is all the body does; read through F7 restraint while the act lasts passes at any degree, and after it fails (#101) | `shove_spills`, `shove_clean_iff`, `shove_conflict`, `restraint_passes`, `restraint_any_degree`, `restraint_after_fails` | none | none | F7, F10 |
 | least sufficient force (R28): with fine force it is proportionate defence, it never leaves a victim undefended when anything works, and it settles the four clamp scenarios (#102) | `least_exact`, `least_enforces`, `clamp_pry`, `clamp_shove_only`, `clamp_after` | none | none | R28 |
 | publicity yielding to need passes "the needy first" and every condition but openness to all, which impartiality blind to need excludes; yielding to owners in common passes "nobody may", which only R27 excludes (#103) | `need_public`, `need_meets`, `need_reopens`, `need_partial`, `need_impartial_by`, `common_public` | none | none | R27 |
+| in doubt, R28 read by belief breaks R25, read as known to suffice always stops the act but may permit nothing, read as might suffice always permits something (#104) | `known_stops`, `doubt_costs`, `doubt_bars`, `belief_fails`, `belief_unseen`, `possible_enforces`, `possible_le_known` | none | none | R15, R25, R28 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

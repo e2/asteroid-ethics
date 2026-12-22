@@ -11826,3 +11826,113 @@ theorem common_public (A : AE.Hist R → R → Prop) : PublicY (fun _ _ => False
   fun _ _ _ _ y => (y trivial).elim
 
 end AE.Liberty
+
+/-! ## Least sufficient force in doubt (#104)
+
+R28 permits beyond the act only what nothing finer would do. A defender rarely knows what would do. Let `W` be the states the facts might be in, `K` those the defender
+can't rule out, and let each option stop the act in some states. Four readings of "would do":
+* *actual*: it stops the act in the state the facts are in. Nobody acting can tell which that is.
+* *belief*: it stops it in the state the defender believes. A defender who is wrong is permitted what fails: in the clamp, believing the clamp can be pried off when
+  it can't permits prying, which leaves B clamped (`belief_fails`); and two defenders who can't rule out the same states but believe differently are permitted
+  different things (`belief_unseen`), against R25.
+* *known*: it stops the act in every state the defender can't rule out. What it permits always stops the act (`known_stops`), and depends only on what can be ruled
+  out. Doubt costs the aggressor: unsure whether the clamp can be pried, the defender may shove, though in fact prying would have done (`doubt_costs`). That is R15's
+  allocation, the aggressor's risk. But where no option is sure, nothing is permitted, though each would work in some state (`doubt_bars`).
+* *possible*: it stops the act in some state the defender can't rule out. It permits something wherever anything might work (`possible_enforces`), never spills more
+  than the known reading (`possible_le_known`), and where it fails the act goes on and the next option may be tried.
+So R28 needs a reading of "would do". The known reading keeps R25 and R15 and fails a victim when nothing is sure; the possible reading never fails it, at the cost of
+tries that don't work. -/
+
+namespace AE.Doubt
+
+variable {W : Type}
+
+structure Opt (W : Type) where
+  stops : W → Bool
+  spill : Nat
+
+/-- Least spill among the options that are `ok`. -/
+def LeastBy (avail : List (Opt W)) (ok : Opt W → Prop) (o : Opt W) : Prop :=
+  o ∈ avail ∧ ok o ∧ ∀ o' ∈ avail, ok o' → o.spill ≤ o'.spill
+
+def known (K : List W) (o : Opt W) : Prop := ∀ w ∈ K, o.stops w = true
+def possible (K : List W) (o : Opt W) : Prop := ∃ w ∈ K, o.stops w = true
+def believed (b : W) (o : Opt W) : Prop := o.stops b = true
+
+theorem leastBy_exists (ok : Opt W → Prop) : ∀ avail : List (Opt W), (∃ o ∈ avail, ok o) → ∃ o, LeastBy avail ok o := by
+  classical
+  intro avail
+  induction avail with
+  | nil => rintro ⟨o, m, _⟩; cases m
+  | cons a l ih =>
+    rintro ⟨o, m, s⟩
+    by_cases hl : ∃ o ∈ l, ok o
+    · obtain ⟨b, bm, bs, bl⟩ := ih hl
+      by_cases as : ok a ∧ a.spill < b.spill
+      · refine ⟨a, List.mem_cons_self .., as.1, fun o' m' s' => ?_⟩
+        rcases List.mem_cons.1 m' with e | m'
+        · rw [e]; exact Nat.le_refl _
+        · have := bl o' m' s'; omega
+      · refine ⟨b, List.mem_cons_of_mem _ bm, bs, fun o' m' s' => ?_⟩
+        rcases List.mem_cons.1 m' with e | m'
+        · subst e; by_cases q : o'.spill < b.spill
+          · exact absurd ⟨s', q⟩ as
+          · omega
+        · exact bl o' m' s'
+    · have as : ok a := by
+        rcases List.mem_cons.1 m with e | m
+        · rw [← e]; exact s
+        · exact absurd ⟨o, m, s⟩ hl
+      refine ⟨a, List.mem_cons_self .., as, fun o' m' s' => ?_⟩
+      rcases List.mem_cons.1 m' with e | m'
+      · rw [e]; exact Nat.le_refl _
+      · exact absurd ⟨o', m', s'⟩ hl
+
+/-- **What the known reading permits always stops the act.** -/
+theorem known_stops (avail : List (Opt W)) (K : List W) (o : Opt W) (p : LeastBy avail (known K) o) (w : W) (m : w ∈ K) :
+    o.stops w = true := p.2.1 w m
+
+theorem possible_enforces (avail : List (Opt W)) (K : List W) (e : ∃ o ∈ avail, possible K o) : ∃ o, LeastBy avail (possible K) o :=
+  leastBy_exists _ avail e
+
+/-- **The possible reading never spills more than the known one.** -/
+theorem possible_le_known (avail : List (Opt W)) (K : List W) (ne : K ≠ []) (o o' : Opt W)
+    (p : LeastBy avail (possible K) o) (q : LeastBy avail (known K) o') : o.spill ≤ o'.spill := by
+  obtain ⟨w, ws⟩ := List.exists_mem_of_ne_nil K ne
+  exact p.2.2 o' q.1 ⟨w, ws, q.2.1 w ws⟩
+
+/-- The clamp, where `true` is the state in which it can be pried off. -/
+def pry : Opt Bool := ⟨fun w => w, 0⟩
+def shove (n k : Nat) : Opt Bool := ⟨fun _ => true, n - k⟩
+
+/-- **Doubt costs the aggressor**: unsure whether prying works, the defender may shove, though prying would have done. -/
+theorem doubt_costs (n k : Nat) : LeastBy [pry, shove n k] (known [true, false]) (shove n k) ∧
+    ¬ LeastBy [pry, shove n k] (known [true, false]) pry ∧ pry.stops true = true := by
+  refine ⟨⟨by simp, fun w _ => rfl, fun o' m s => ?_⟩, fun ⟨_, s, _⟩ => ?_, rfl⟩
+  · simp at m; rcases m with rfl | rfl
+    · have := s false (by simp); simp [pry] at this
+    · exact Nat.le_refl _
+  · have := s false (by simp); simp [pry] at this
+
+/-- **A wrong belief permits what fails.** -/
+theorem belief_fails (n k : Nat) : LeastBy [pry, shove n k] (believed true) pry ∧ pry.stops false = false :=
+  ⟨⟨by simp, rfl, fun _ _ _ => Nat.zero_le _⟩, rfl⟩
+
+/-- **Belief is unseen**: the same doubt, different beliefs, different permissions. -/
+theorem belief_unseen (n k : Nat) :
+    LeastBy [pry, shove n k] (believed true) pry ∧ ¬ LeastBy [pry, shove n k] (believed false) pry := by
+  refine ⟨(belief_fails n k).1, fun ⟨_, s, _⟩ => ?_⟩
+  simp [believed, pry] at s
+
+/-- Two ways of prying, each working in one state. -/
+def pryA : Opt Bool := ⟨fun w => w, 0⟩
+def pryB : Opt Bool := ⟨fun w => !w, 0⟩
+
+/-- **Where nothing is sure, the known reading permits nothing**, though something would work in every state. -/
+theorem doubt_bars (o : Opt Bool) : ¬ LeastBy [pryA, pryB] (known [true, false]) o ∧ ∀ w, pryA.stops w = true ∨ pryB.stops w = true := by
+  refine ⟨fun ⟨m, s, _⟩ => ?_, fun w => by cases w <;> simp [pryA, pryB]⟩
+  simp at m; rcases m with rfl | rfl
+  · have := s false (by simp); simp [pryA] at this
+  · have := s true (by simp); simp [pryB] at this
+
+end AE.Doubt
