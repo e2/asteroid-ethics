@@ -16208,3 +16208,65 @@ theorem any_means (argues : W → R → Prop) (every : ∀ y, ∃ w, argues w y)
   let ⟨w, h⟩ := every y; s y ⟨w, trivial, h⟩
 
 end AE.Whose
+
+/-! ## Asking first (#146)
+
+What can be told of a stranger in range: it is armed or not, it was asked to stand down or not, it did or not; and whether anything less than a strike would
+end the danger. `f` says when a strike is allowed. `complies` is whether it stands down when asked; it shows only once asked. -/
+
+namespace AE.Truce
+
+abbrev Rule := (armed asked stood lesser : Bool) → Bool
+
+/-- Whoever stands down when asked is never struck: there is something each can do to be safe. -/
+def Avoidable (f : Rule) : Prop := ∀ armed asked lesser, f armed asked (asked && true) lesser = false
+
+/-- An armed one that was asked and didn't stand down may be struck where nothing less helps: nobody is left helpless. -/
+def Guards (f : Rule) : Prop := f true true false false = true
+
+/-- Nothing is done to the unarmed, nor by a strike what less would do (R28, R29). -/
+def Least (f : Rule) : Prop := (∀ q s l, f false q s l = false) ∧ ∀ a q s, f a q s true = false
+
+/-- **The duty to ask first follows**: before asking nobody can tell who would have stood down. -/
+theorem ask_first (f : Rule) (h : Avoidable f) (armed lesser : Bool) : f armed false false lesser = false := h armed false lesser
+
+/-- **One rule is left**: strike only one that is armed, was asked, didn't stand down, and can't be stopped by less. -/
+theorem stand_down_only (f : Rule) (h : Avoidable f) (g : Guards f) (l : Least f) (armed asked complies lesser : Bool) :
+    f armed asked (asked && complies) lesser = (armed && asked && !complies && !lesser) := by
+  cases armed
+  · simp [l.1]
+  · cases lesser
+    · cases asked
+      · simpa using h true false false
+      · cases complies
+        · simpa [Guards] using g
+        · simpa using h true true false
+    · simp [l.2]
+
+/-- **Striking any armed stranger** (a standoff until a truce) strikes one that would have stood down. -/
+theorem standoff_strikes : ¬ Avoidable (fun armed _ _ _ => armed) := fun h => by simpa using h true false false
+
+/-- **And it allows each of two to strike the other first.** -/
+theorem both_strike (R : Type) (armed : R → Bool) (x y : R) (hx : armed x = true) (hy : armed y = true) (f : Rule) (hf : f = fun a _ _ _ => a) :
+    f (armed y) false false false = true ∧ f (armed x) false false false = true := by subst hf; exact ⟨hy, hx⟩
+
+/-! Can property itself start with a contract? A contract hands over what its giver owns. -/
+
+structure Deal (R G : Type) where
+  giver : R
+  good : G
+  taker : R
+
+variable {R G : Type} [DecidableEq R] [DecidableEq G]
+
+def deal (own : G → Option R) (d : Deal R G) : G → Option R :=
+  fun g => if g = d.good ∧ own d.good = some d.giver then some d.taker else own g
+
+/-- **If nobody owns anything before a contract, no contract gives anybody anything**, however many are made. -/
+theorem contract_needs_owner (own : G → Option R) (none_yet : ∀ g, own g = none) : ∀ (l : List (Deal R G)) (g : G), l.foldl deal own g = none := by
+  intro l
+  induction l generalizing own with
+  | nil => exact none_yet
+  | cons d l ih => exact ih (deal own d) (fun g => by simp [deal, none_yet])
+
+end AE.Truce

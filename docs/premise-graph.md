@@ -138,6 +138,7 @@ on its own line.
 | What R31 is needed for (#143) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
 | Whose body (#144) | R25, R31, F1 |
 | The line at arguing (#145) | R18, R25, R27, R30, F1, C15 |
+| Strangers in range (#146) | R25, R28, R29, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -304,6 +305,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #143 | result | What R31 is needed for |
 | #144 | result | Whose body |
 | #145 | result | The line at arguing |
+| #146 | result | Strangers in range |
 
 ## The dependencies
 
@@ -423,6 +425,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #143 | used by | R24 + R25 + R30 + R31 | `finish_own`, `need_cuts`, `enough_only`, `waste_blind` |
 | #144 | used by | R25 + R31 + F1 | `arguing_empty`, `acting_wider`, `laid_down`, `nobody_left`, `kind_any` |
 | #145 | used by | R18 + R25 + R27 + R30 + F1 + C15 | `never_good`, `organ_good`, `organ_joins`, `category_changes`, `any_means` |
+| #146 | used by | R25 + R28 + R29 + F1 | `ask_first`, `stand_down_only`, `standoff_strikes`, `contract_needs_owner` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

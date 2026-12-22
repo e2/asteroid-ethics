@@ -161,6 +161,7 @@ digraph premises {
   "#143" [fillcolor="#dddddd", color="#555555", label=<<b>#143</b><br/>What R31 is needed for>];
   "#144" [fillcolor="#dddddd", color="#555555", label=<<b>#144</b><br/>Whose body>];
   "#145" [fillcolor="#dddddd", color="#555555", label=<<b>#145</b><br/>The line at arguing>];
+  "#146" [fillcolor="#dddddd", color="#555555", label=<<b>#146</b><br/>Strangers in range>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -841,6 +842,12 @@ digraph premises {
   "F1" -> j111 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "C15" -> j111 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j111 -> "#145" [color="#2b62b5", penwidth=1.3];
+  j112 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R25" -> j112 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j112 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R29" -> j112 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j112 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j112 -> "#146" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

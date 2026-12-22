@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#143). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#146). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -695,9 +695,47 @@ fn spare() -> Check {
     Ok(1 << 16)
 }
 
+/// Two strangers in range, each armed or not, and each of a kind that stands down when asked or doesn't. All 65536 rules on when one may
+/// strike, by what it can tell: armed, asked, stood down, whether less than a strike would do. Every course of up to two moves (ask,
+/// or strike if the rule allows) is played out. The rules under which one that stands down is never struck, nor an unarmed one, nor where less would
+/// do, and under which an armed one that doesn't stand down can be stopped, all agree wherever the game can get to.
+fn asking() -> Check {
+    let bit = |armed: u32, asked: u32, stood: u32, lesser: u32| 1u32 << (8 * armed + 4 * asked + 2 * stood + lesser);
+    let mut cases = 0;
+    let mut kept: Option<u32> = None;
+    let mut reached = 0;
+    for rule in 0..1u32 << 16 {
+        let (mut fine, mut plays) = (true, 0);
+        for (armed, complies, lesser) in (0..8).map(|m| (m & 1, m >> 1 & 1, m >> 2 & 1)) {
+            // moves: at once, or after asking
+            let mut struck = false;
+            for asked in 0..2 {
+                cases += 1;
+                let seen = bit(armed, asked, asked & complies, lesser);
+                plays |= seen;
+                struck |= rule & seen != 0;
+            }
+            let deserves = armed == 1 && complies == 0 && lesser == 0;
+            // before asking, one that wouldn't comply looks like one that would
+            fine &= struck == deserves;
+        }
+        if fine {
+            reached = plays;
+            if *kept.get_or_insert(rule & plays) != rule & plays {
+                return fail("two rules", rule);
+            }
+        }
+    }
+    let standoff = (0..8).fold(0, |m, i| m | bit(1, i >> 2 & 1, i >> 1 & 1, i & 1));
+    match kept {
+        Some(k) if k == bit(1, 1, 0, 0) && standoff & reached != k => Ok(cases),
+        k => fail("not the rule of asking first", k),
+    }
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 20] = [
+    let checks: [(&str, &str, fn() -> Check); 21] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -718,6 +756,7 @@ pub fn report() -> String {
         ("whom doubt protects", "#139", protection),
         ("need and consent on record: one verdict each", "#142", accounts),
         ("the needy first, or enough left for them", "#143", spare),
+        ("strangers: ask to stand down first", "#146", asking),
     ];
     for (what, result, check) in checks {
         out += &match check() {

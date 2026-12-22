@@ -44,6 +44,8 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Answer** (#114): an act that takes from a wrongdoer on account of an earlier wrong. Which wrong it answers may have to be named.
 - **Fill** (#112): a robot's uses fill a thing when any use by another would stop one of them; then it owns the whole.
 - **Body** and **good** (#145): a thing is somebody's body if somebody who may argue never argues without it. Every other thing is a good. Who may argue is whoever others can't rule out will, in doubt for it (#139, C15).
+- **Stand down** (#146; kernel W7): give up a readied strike when asked. Only one that was asked and doesn't may be struck, and only where less won't do.
+- **Floor** (#146): what everyone owes everyone without a contract: no force on whoever may argue, respect for holdings, defence only while an attack lasts, repair of the certain loss. Contracts add to it.
 - **Attack on a life** (#131): a strike at a unit, or a refusal to stand down with one, whether or not anybody died. It is the line at which the kernel holds an attacker.
 - **Hold** (#128): restrain an attacker after its act, until its victim, or the victim's heir, agrees to let it go and nobody else is put at risk without warning (#135).
 - **Loss, certain** (#115): what a victim would have had if the wrong were left out of the record, whatever anyone then chose. Only that is owed without consent, and no more than averting it would have cost (#133).
