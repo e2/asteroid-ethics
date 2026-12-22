@@ -64,6 +64,7 @@ digraph premises {
   "C4, C10" [fillcolor="#ffffff", color="#777777", style="rounded,dashed", label=<<b>C4, C10</b><br/>What the exemption<br/>reaches, and for whom>];
   "C11" [fillcolor="#ffffff", color="#777777", style="rounded,dashed", label=<<b>C11</b><br/>An aggression's degree:<br/>act or consequences>];
   "C5, C6, C12, C13" [fillcolor="#ffffff", color="#777777", style="rounded,dashed", label=<<b>C5, C6, C12, C13</b><br/>Whose act it is, and<br/>for whom one holds>];
+  "C14" [fillcolor="#ffffff", color="#777777", style="rounded,dashed", label=<<b>C14</b><br/>Which wrong an<br/>unnamed taking answers>];
   "#1" [fillcolor="#dddddd", color="#555555", label=<<b>#1</b><br/>Self-ownership>];
   "#3" [fillcolor="#dddddd", color="#555555", label=<<b>#3</b><br/>Goods arguing needs>];
   "#4" [fillcolor="#dddddd", color="#555555", label=<<b>#4</b><br/>Far goods>];
@@ -126,6 +127,7 @@ digraph premises {
   "#111" [fillcolor="#dddddd", color="#555555", label=<<b>#111</b><br/>What evidence needs:<br/>access, not title>];
   "#112" [fillcolor="#dddddd", color="#555555", label=<<b>#112</b><br/>When a use fills<br/>the whole thing>];
   "#113" [fillcolor="#dddddd", color="#555555", label=<<b>#113</b><br/>What a use needs kept<br/>clear between acts>];
+  "#114" [fillcolor="#dddddd", color="#555555", label=<<b>#114</b><br/>Which wrong a<br/>taking answers>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -600,6 +602,12 @@ digraph premises {
   "R27" -> j79 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F4" -> j79 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j79 -> "#113" [color="#2b62b5", penwidth=1.3];
+  j80 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R7" -> j80 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R7″" -> j80 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j80 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j80 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j80 -> "#114" [color="#2b62b5", penwidth=1.3];
   "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
@@ -609,4 +617,5 @@ digraph premises {
   "R7" -> "C11" [color="#777777", style=dotted, penwidth=1.4];
   "R14" -> "C11" [color="#c8680a", style=dashed, penwidth=1.5];
   "the test" -> "C5, C6, C12, C13" [color="#777777", style=dotted, penwidth=1.4];
+  "#114" -> "C14" [color="#777777", style=dotted, penwidth=1.4];
 }

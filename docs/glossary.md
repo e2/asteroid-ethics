@@ -40,7 +40,8 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Covenant:** a contract by which some robots choose a reading among themselves. Every reading defers to
   it for a signer, and everyone else stays on common ground (#53).
 - **Reading:** a premise about what arguing presupposes (R1–R31 in premises.md; R1, R2, R4, R22 and R24 derived, as
-  above; R6, R7 and R26 following from others within limits, #94, #97, #100). Where both readings pass the test, it is a **convention** the parties choose (C1–C13).
+  above; R6, R7 and R26 following from others within limits, #94, #97, #100). Where both readings pass the test, it is a **convention** the parties choose (C1–C14).
+- **Answer** (#114): an act that takes from a wrongdoer on account of an earlier wrong. Which wrong it answers may have to be named.
 - **Fill** (#112): a robot's uses fill a thing when any use by another would stop one of them; then it owns the whole.
 - **Spill** (F10, #94): what a force against an act takes beyond the act.
 - **Dialectically necessary** (Gewirth; Beyleveld 1991, pp. 15–16): what an agent must accept from within its own standpoint,

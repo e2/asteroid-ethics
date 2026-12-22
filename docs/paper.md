@@ -297,7 +297,10 @@ stands down is just only under the lasting exemption (`ae justify force`, deterr
 `armed_peace_now`, every length). Read proportion as a bound over time, so that the force an aggressor
 meets, summed, is at most what it used. Then, with enforceability, proportionate defence is again unique,
 and estoppel survives only as defence deferred (`sum_unique`, `estoppel_fails_sum`). That reading is not
-forced by the test, so it narrows the duration convention without settling it. With two goods, restitution in kind is required, and seizing an
+forced by the test, so it narrows the duration convention without settling it. Each wrong is answered once: an act that takes in answer
+needs an earlier wrong by its target to the one it is done for, answers never come to more than the wrong (`right_iff`, `never_over`, #114), and where each side claims to answer
+the act before, the verdicts alternate, so a feud has a first wrongdoer (`feud`). Defence needs no declaration (`stop_right`); whose claim is met has to be named only where one
+acts for another (`acts_dont_tell`). With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
 
 Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it

@@ -298,7 +298,7 @@ refuted rules, though, not a uniqueness theorem over the theories people hold.
 ### 8. The law runs out where disputes begin
 
 **The criticism.** Real conflicts turn on credit, promises, fraud, negligence, abandonment, punishment and compensation. On these the model
-reports conventions (C1–C13) or rival readings (R7 and its variants).
+reports conventions (C1–C14) or rival readings (R7 and its variants).
 
 **Why it is valid.** Each convention passes "in its own job", and their combinations aren't checked jointly. Force on common ground is a sound
 fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:

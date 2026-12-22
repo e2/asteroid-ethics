@@ -106,6 +106,7 @@ on its own line.
 | What evidence needs: access, not title (#111) | R17, R18, R25 |
 | When a use fills the whole thing (#112) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R27, F4, F9 |
 | What a use needs kept clear between acts (#113) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, R27, F4, F9 |
+| Which wrong a taking answers (#114) | R7, R7″, R21, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -175,6 +176,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | C4, C10 | convention | What the exemption reaches, and for whom |
 | C11 | convention | An aggression's degree: act or consequences |
 | C5, C6, C12, C13 | convention | Whose act it is, and for whom one holds |
+| C14 | convention | Which wrong an unnamed taking answers |
 | #1 | result | Self-ownership |
 | #3 | result | Goods arguing needs |
 | #4 | result | Far goods |
@@ -237,6 +239,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #111 | result | What evidence needs: access, not title |
 | #112 | result | When a use fills the whole thing |
 | #113 | result | What a use needs kept clear between acts |
+| #114 | result | Which wrong a taking answers |
 
 ## The dependencies
 
@@ -324,6 +327,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #111 | used by | R17 + R18 + R25 | `access_keeps`, `all_alter`, `secure_iff` |
 | #112 | used by | R5 + R19 + R21 + R24 + R25 + R27 + F4 | `bars_fixed`, `whole_iff`, `work_fills`, `ring_shuts` |
 | #113 | used by | R18 + R19 + R24 + R25 + R27 + F4 | `gap_fixed`, `any_time`, `yield_no_claim` |
+| #114 | used by | R7 + R7″ + R21 + R25 | `right_iff`, `never_over`, `feud`, `acts_dont_tell` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
@@ -333,6 +337,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | C11 | leaves open | R7 | open only under contact |
 | C11 | gives in part | R14 | for a taking that silences its victim |
 | C5, C6, C12, C13 | leaves open | the test | both options pass |
+| C14 | leaves open | #114 | `setoff_differs`: both options are consistent |
 
 **A caution about `use`.** It is a fact for an abstract proposal. In the test on standards it says more, that proposing uses the good at every
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).

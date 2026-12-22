@@ -12904,3 +12904,289 @@ theorem stay_claims {R P : Type} (x y : R) (ne : y ≠ x) (p q : P) (pq : q ≠ 
   (AE.Whole.corner x y ne p q pq).2
 
 end AE.Gap
+
+/-! ## Which wrong a taking answers (#114)
+
+A taking from one that owes is restitution if it answers a wrong, and a wrong itself if it doesn't (#17). Here each act that would be wrong by itself may name the earlier act it answers. An act is right if it only stops
+an act going on (`stop`), or if the act it names was wrong, was done by its target to the one it is done for, with that one's leave if the doer is another, and leaves the claim no more than used up. What is taken is
+supposed to go to the one it is done for. Retaking the very thing names its claim by what it takes.
+* Every history has one verdict on each act, and later acts don't change it (`verdict_stays`). An answer needs an earlier wrong (`right_iff`), so the first act that isn't mere stopping is wrong (`first_wrong`): there is no feud in
+  which everybody only answers. Where each side answers the act before, the verdicts alternate (`feud`).
+* Answers may be partial (`part_used`), never come to more than the wrong (`never_over`), and an act that names a claim wrongly uses up nothing (`wrong_uses_nothing`). An answer to what was right is wrong (`right_unanswerable`).
+* One that acts for the victim uses up the victim's claim (`settled_closed`), and without its leave does wrong (`no_leave`).
+* *What the naming adds.* It never makes stopping an act right or wrong (`stop_right`). But where one acts for another, and the taker owes two, the acts alone don't tell whose claim is met (`acts_dont_tell`). For one's own claim a rule could do without:
+  count any taking from one's debtor as an answer (*set-off*). Then an unnamed taking that is wrong here is right (`setoff_differs`), and which to have is a convention (C14). -/
+
+namespace AE.Claims
+
+variable {R : Type} [DecidableEq R]
+
+structure Act (R : Type) where
+  doer : R
+  target : R
+  size : Nat
+  /-- it only stops an act going on -/
+  stop : Bool
+  /-- whom it is done for, and whether that one agreed -/
+  victim : R
+  leave : Bool
+  /-- the number of the act it answers, counted from the first -/
+  names : Option Nat
+
+/-- Number `j` of a history kept newest first. -/
+def nth {A : Type} : List A → Nat → Option A
+  | [], _ => none
+  | a :: h, j => if j = h.length then some a else nth h j
+
+/-- How much of the claim from act `j` right answers have used up. -/
+def used : List (Act R × Bool) → Nat → Nat
+  | [], _ => 0
+  | (a, g) :: h, j => if g = true ∧ a.stop = false ∧ a.names = some j then used h j + a.size else used h j
+
+def Answers (J : List (Act R × Bool)) (a : Act R) (j : Nat) (b : Act R) : Prop :=
+  nth J j = some (b, false) ∧ b.doer = a.target ∧ b.target = a.victim ∧ (a.doer = a.victim ∨ a.leave = true) ∧ used J j + a.size ≤ b.size
+
+/-- The verdict on an act after acts judged so far: `true` if right. -/
+def ok (J : List (Act R × Bool)) (a : Act R) : Bool :=
+  a.stop || match a.names with
+    | none => false
+    | some j => match nth J j with
+      | none => false
+      | some (b, g) => decide (g = false ∧ b.doer = a.target ∧ b.target = a.victim ∧ (a.doer = a.victim ∨ a.leave = true) ∧ used J j + a.size ≤ b.size)
+
+def judged : List (Act R) → List (Act R × Bool)
+  | [] => []
+  | a :: h => (a, ok (judged h) a) :: judged h
+
+theorem judged_length (h : List (Act R)) : (judged h).length = h.length := by
+  induction h with
+  | nil => rfl
+  | cons a h ih => simp [judged, ih]
+
+theorem nth_lt {A : Type} : ∀ (h : List A) j a, nth h j = some a → j < h.length := by
+  intro h
+  induction h with
+  | nil => intro j a e; cases e
+  | cons b h ih =>
+    intro j a e
+    simp only [nth] at e
+    split at e
+    · next q => subst q; simp
+    · exact Nat.lt_succ_of_lt (ih j a e)
+
+/-- **Later acts change no verdict.** -/
+theorem verdict_stays (h : List (Act R)) (j : Nat) (p : Act R × Bool) (e : nth (judged h) j = some p) : ∀ l, nth (judged (l ++ h)) j = some p := by
+  intro l
+  induction l with
+  | nil => exact e
+  | cons a l ih =>
+    have := nth_lt _ _ _ ih
+    simp only [List.cons_append, judged, nth]
+    rw [ite_eq_right (Nat.ne_of_lt this)]
+    exact ih
+
+/-- **An act that isn't mere stopping is right exactly when it answers an earlier wrong.** -/
+theorem right_iff (J : List (Act R × Bool)) (a : Act R) (s : a.stop = false) : ok J a = true ↔ ∃ j b, a.names = some j ∧ Answers J a j b := by
+  unfold ok Answers
+  rw [s]
+  cases n : a.names with
+  | none => simp
+  | some j =>
+    cases e : nth J j with
+    | none => simp [e]
+    | some p => obtain ⟨b, g⟩ := p; cases g <;> simp [e]
+
+theorem stop_right (J : List (Act R × Bool)) (a : Act R) (s : a.stop = true) : ok J a = true := by simp [ok, s]
+
+/-- **The first act that isn't mere stopping is wrong**, whatever it says it answers. -/
+theorem first_wrong (h : List (Act R)) (a : Act R) (s : a.stop = false) (before : ∀ b ∈ h, b.stop = true) : ok (judged h) a = false := by
+  have all : ∀ (h : List (Act R)), (∀ b ∈ h, b.stop = true) → ∀ j b, nth (judged h) j ≠ some (b, false) := by
+    intro h
+    induction h with
+    | nil => intro _ j b e; cases e
+    | cons c h ih =>
+      intro m j b e
+      simp only [judged, nth] at e
+      split at e
+      · rw [stop_right _ c (m c (List.mem_cons_self ..))] at e; cases e
+      · exact ih (fun d k => m d (List.mem_cons_of_mem _ k)) j b e
+  refine Bool.eq_false_iff.2 fun r => ?_
+  obtain ⟨j, b, _, e, _⟩ := (right_iff _ a s).1 r
+  exact all h before j b e
+
+/-- **What was right can't be answered.** -/
+theorem right_unanswerable (J : List (Act R × Bool)) (a b : Act R) (j : Nat) (s : a.stop = false) (n : a.names = some j) (e : nth J j = some (b, true)) :
+    ok J a = false := by
+  refine Bool.eq_false_iff.2 fun r => ?_
+  obtain ⟨i, c, m, k, _⟩ := (right_iff _ a s).1 r
+  rw [n] at m; cases m
+  rw [e] at k; cases k
+
+/-- Acting for another without its leave is wrong. -/
+theorem no_leave (J : List (Act R × Bool)) (a : Act R) (s : a.stop = false) (o : a.doer ≠ a.victim) (n : a.leave = false) : ok J a = false := by
+  refine Bool.eq_false_iff.2 fun r => ?_
+  obtain ⟨_, _, _, _, _, _, k, _⟩ := (right_iff _ a s).1 r
+  rcases k with k | k
+  · exact o k
+  · rw [n] at k; cases k
+
+/-- **A wrong act uses up no claim**, whatever it names. -/
+theorem wrong_uses_nothing (h : List (Act R)) (a : Act R) (w : ok (judged h) a = false) (j : Nat) : used (judged (a :: h)) j = used (judged h) j := by
+  simp [judged, used, w]
+
+/-- **A right answer uses up its size, and the rest stays owed.** -/
+theorem part_used (h : List (Act R)) (a : Act R) (s : a.stop = false) (j : Nat) (n : a.names = some j) (r : ok (judged h) a = true) :
+    used (judged (a :: h)) j = used (judged h) j + a.size := by
+  simp [judged, used, s, n, r]
+
+theorem used_later : ∀ (h : List (Act R)) j, h.length ≤ j → used (judged h) j = 0 := by
+  intro h
+  induction h with
+  | nil => intros; rfl
+  | cons a h ih =>
+    intro j l
+    have l' : h.length ≤ j := Nat.le_of_succ_le l
+    simp only [judged, used]
+    split
+    · next c =>
+      obtain ⟨i, b, n, e, _⟩ := (right_iff _ a c.2.1).1 c.1
+      have q := nth_lt _ _ _ e
+      rw [judged_length] at q
+      have : i = j := Option.some.inj (n.symm.trans c.2.2)
+      simp only [List.length_cons] at l
+      omega
+    · exact ih j l'
+
+/-- **Answers never come to more than the wrong**, however many there are and whoever gives them. -/
+theorem never_over : ∀ (h : List (Act R)) j b g, nth (judged h) j = some (b, g) → used (judged h) j ≤ b.size := by
+  intro h
+  induction h with
+  | nil => intro j b g e; cases e
+  | cons a h ih =>
+    intro j b g e
+    simp only [judged, nth] at e
+    split at e
+    · next q =>
+      rw [judged_length] at q
+      have z := used_later h j (Nat.le_of_eq q.symm)
+      simp only [judged, used]
+      split
+      · next c =>
+        obtain ⟨i, d, n, k, _⟩ := (right_iff _ a c.2.1).1 c.1
+        have l := nth_lt _ _ _ k
+        rw [judged_length] at l
+        have : i = j := Option.some.inj (n.symm.trans c.2.2)
+        omega
+      · omega
+    · simp only [judged, used]
+      split
+      · next c =>
+        obtain ⟨i, d, n, k, _, _, _, m⟩ := (right_iff _ a c.2.1).1 c.1
+        have : i = j := Option.some.inj (n.symm.trans c.2.2)
+        subst this
+        rw [e] at k; cases k
+        exact m
+      · exact ih j b g e
+
+/-- **Once a claim is used up, no one can answer it again**, the victim or one acting for it. -/
+theorem settled_closed (J : List (Act R × Bool)) (a b : Act R) (g : Bool) (j : Nat) (s : a.stop = false) (n : a.names = some j) (e : nth J j = some (b, g))
+    (full : used J j = b.size) (pos : 0 < a.size) : ok J a = false := by
+  refine Bool.eq_false_iff.2 fun r => ?_
+  obtain ⟨i, d, m, k, _, _, _, l⟩ := (right_iff _ a s).1 r
+  rw [n] at m; cases m
+  rw [e] at k; cases k
+  omega
+
+/-! ### A feud -/
+
+/-- `x` takes from `y`, and from then on each answers the act before. -/
+def feudAct (x y : R) (k : Nat) : Nat → Act R
+  | 0 => ⟨x, y, k, false, x, false, none⟩
+  | n + 1 => if n % 2 = 0 then ⟨y, x, k, false, y, false, some n⟩ else ⟨x, y, k, false, x, false, some n⟩
+
+def feudH (x y : R) (k : Nat) : Nat → List (Act R)
+  | 0 => []
+  | n + 1 => feudAct x y k n :: feudH x y k n
+
+omit [DecidableEq R] in
+theorem feud_length (x y : R) (k n : Nat) : (feudH x y k n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [feudH, ih]
+
+/-- **In a feud the verdicts alternate**: the first act is wrong, the answer right, the answer to that wrong, and so on. -/
+theorem feud (x y : R) (k : Nat) : ∀ n, ok (judged (feudH x y k n)) (feudAct x y k n) = decide (n % 2 = 1) := by
+  intro n
+  induction n with
+  | zero => simp [ok, feudAct]
+  | succ n ih =>
+    have e : nth (judged (feudH x y k (n + 1))) n = some (feudAct x y k n, decide (n % 2 = 1)) := by
+      simp [feudH, judged, nth, judged_length, feud_length, ih]
+    have u : used (judged (feudH x y k (n + 1))) n = 0 := by
+      have z := used_later (feudH x y k n) n (by rw [feud_length]; exact Nat.le_refl n)
+      have nn : (feudAct x y k n).names ≠ some n := by
+        cases n with
+        | zero => simp [feudAct]
+        | succ m => simp only [feudAct]; split <;> simp
+      simp [feudH, judged, used, z, nn]
+    have sz : ∀ m, (feudAct x y k m).size = k := by
+      intro m; cases m with
+      | zero => rfl
+      | succ m => simp only [feudAct]; split <;> rfl
+    have who : ∀ m, m % 2 = 0 → (feudAct x y k m).doer = x ∧ (feudAct x y k m).target = y := by
+      intro m p; cases m with
+      | zero => exact ⟨rfl, rfl⟩
+      | succ m => have : ¬ m % 2 = 0 := by omega
+                  simp [feudAct, this]
+    by_cases p : n % 2 = 0
+    · have q : (n + 1) % 2 = 1 := by omega
+      have p1 : ¬ n % 2 = 1 := by omega
+      simp only [q, decide_true]
+      refine (right_iff _ _ (by simp [feudAct, p])).2 ⟨n, feudAct x y k n, by simp [feudAct, p], ?_⟩
+      refine ⟨by rw [e]; simp [p1], ?_, ?_, ?_, ?_⟩
+      · rw [(who n p).1]; simp [feudAct, p]
+      · rw [(who n p).2]; simp [feudAct, p]
+      · left; simp [feudAct, p]
+      · rw [u, sz, sz]; omega
+    · have p1 : n % 2 = 1 := by omega
+      have q : ¬ (n + 1) % 2 = 1 := by omega
+      simp only [q, decide_false]
+      exact right_unanswerable _ _ (feudAct x y k n) n (by simp [feudAct, p]) (by simp [feudAct, p]) (by rw [e]; simp [p1])
+
+/-! ### What the naming adds -/
+
+/-- What others see of an act that isn't named: who took how much from whom. -/
+def seen {R : Type} (a : Act R) : R × R × Nat := (a.doer, a.target, a.size)
+
+/-- What is still owed for act `j`. -/
+def owed (h : List (Act R)) (j : Nat) : Nat := match nth (judged h) j with
+  | some (b, false) => b.size - used (judged h) j
+  | _ => 0
+
+/-- `0` has wronged `1` and `2`; `3` then takes from `0`, for one of them and with its leave. -/
+def forOne (v j : Nat) : List (Act Nat) := [⟨3, 0, 1, false, v, true, some j⟩, ⟨0, 2, 1, false, 0, false, none⟩, ⟨0, 1, 1, false, 0, false, none⟩]
+
+/-- **The acts alone don't tell whose claim is met**: the same takings, and either victim may be the one still owed. -/
+theorem acts_dont_tell : (forOne 1 0).map seen = (forOne 2 1).map seen ∧ owed (forOne 1 0) 0 = 0 ∧ owed (forOne 1 0) 1 = 1 ∧ owed (forOne 2 1) 0 = 1 ∧ owed (forOne 2 1) 1 = 0 := by
+  decide
+
+/-- Set-off: a taking that names nothing answers the first claim its doer still has open against its target. -/
+def setoff (J : List (Act R × Bool)) (a : Act R) : Act R := match a.names with
+  | some _ => a
+  | none => { a with names := (List.range J.length).find? fun j => ok J { a with names := some j } }
+
+/-- **An unnamed taking from one's debtor is wrong where claims must be named, and right under set-off.** -/
+theorem setoff_differs : let J := judged [(⟨0, 1, 1, false, 0, false, none⟩ : Act Nat)]
+    let a : Act Nat := ⟨1, 0, 1, false, 1, false, none⟩
+    ok J a = false ∧ ok J (setoff J a) = true := by
+  decide
+
+/-- Set-off permits nothing more once the claim is used up: whatever it calls right answers a wrong, within its size. -/
+theorem setoff_answers (J : List (Act R × Bool)) (a : Act R) (s : a.stop = false) (r : ok J (setoff J a) = true) : ∃ j b, Answers J a j b := by
+  have s' : (setoff J a).stop = false := by unfold setoff; split <;> exact s
+  obtain ⟨j, b, _, q⟩ := (right_iff _ _ s').1 r
+  refine ⟨j, b, ?_⟩
+  unfold setoff at q
+  split at q <;> exact q
+
+end AE.Claims
