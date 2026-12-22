@@ -15616,3 +15616,35 @@ theorem untold_order [DecidableEq R] (P : R → Prop)
   · simpa [b] using h
 
 end AE.Last
+
+/-! ## R27 and R30 kept to goods (#141)
+
+`need y`: some condition asks that `y` be shut to others. `from_ y`: somebody could argue from `y`. `shut y`: the rule forbids `y` to others.
+A thing is a body or a good. -/
+
+namespace AE.Scope
+
+variable {R G : Type}
+
+/-- R30 over a kind of thing: nothing is shut that no condition asks for. -/
+def Tight {T : Type} (need shut : T → Prop) : Prop := ∀ y, shut y → need y
+
+/-- R27 over a kind of thing: what somebody could argue from is shut only where a condition asks for it. -/
+def Yields {T : Type} (from_ need shut : T → Prop) : Prop := ∀ y, from_ y → shut y → need y
+
+/-- **R27 does over bodies what R30 does**: a body somebody could argue from, and that no condition protects, is open to all. -/
+theorem public_exposes (from_ need shut : R → Prop) (p : Yields from_ need shut) (y : R) (f : from_ y) (n : ¬ need y) : ¬ shut y :=
+  fun s => n (p y f s)
+
+/-- **Both kept to goods, a rule may protect any body besides those it must**, and its goods are as before. -/
+theorem bodies_free (needB : R → Prop) (needG : G → Prop) (Q : R → Prop) (sub : ∀ y, needB y → Q y) :
+    ∃ shut : Sum R G → Prop, (∀ y, needB y → shut (.inl y)) ∧ (∀ g, needG g → shut (.inr g)) ∧
+      Tight needG (fun g => shut (.inr g)) ∧ ∀ y, shut (.inl y) ↔ Q y :=
+  ⟨fun | .inl y => Q y | .inr g => needG g, sub, fun _ h => h, fun _ h => h, fun _ => Iff.rfl⟩
+
+/-- **The goods don't notice**: any two rules that meet the conditions and are tight over goods shut the same goods. -/
+theorem goods_same (needG : G → Prop) (shut shut' : Sum R G → Prop) (a : ∀ g, needG g → shut (.inr g)) (a' : ∀ g, needG g → shut' (.inr g))
+    (t : Tight needG fun g => shut (.inr g)) (t' : Tight needG fun g => shut' (.inr g)) (g : G) : shut (.inr g) ↔ shut' (.inr g) :=
+  ⟨fun h => a' g (t g h), fun h => a g (t' g h)⟩
+
+end AE.Scope

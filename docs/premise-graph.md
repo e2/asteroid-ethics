@@ -127,12 +127,13 @@ on its own line.
 | The claim follows the good, in the combined model (#132) | R5, R7″, R18, R19, R21, R25, R30 |
 | The cap on losses that could have been averted (#133) | R7″, R21, R25 |
 | When might a use be only paused (#134) | R17, R25, F11 |
-| Who may let a held attacker go (#135) | R7‴, R25, R30 |
+| Who may let a held attacker go (#135) | R7‴, R25, R29 |
 | Several creditors, and a debtor that uses up its goods (#136) | R5, R6, R7″, R21, R25 |
 | An owner gone without a will (#137) | R25, R30, R31, F11 |
 | Who provides for a newcomer (#138) | R5, R18, R20, R21 |
-| Those who never argue (#139) | R18, R25, R30 |
+| Those who never argue (#139) | R18, R25 |
 | Which room is opened (#140) | R18, R21, F3 |
+| R30 and R27 kept to goods (#141) | R18, R27, R30 |
 <!-- roots:end -->
 
 ## The premises
@@ -293,6 +294,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #138 | result | Who provides for a newcomer |
 | #139 | result | Those who never argue |
 | #140 | result | Which room is opened |
+| #141 | result | R30 and R27 kept to goods |
 
 ## The dependencies
 
@@ -401,12 +403,13 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #132 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R30 | `layer_quiet`, `lend_followed`, `admit_followed`, `leave_followed`, `cover_kept`, `only_its_own` |
 | #133 | used by | R7″ + R21 + R25 | `cap_least`, `prudent_free`, `whole_wastes`, `told_cap` |
 | #134 | used by | R17 + R25 + F11 | `lasts_iff`, `able_iff`, `gone_opens`, `plan_unseen` |
-| #135 | used by | R7‴ + R25 + R30 | `release_fixed`, `victim_enough`, `one_holds` |
+| #135 | used by | R7‴ + R25 + R29 | `release_fixed`, `victim_enough`, `one_holds` |
 | #136 | used by | R5 + R6 + R7″ + R21 + R25 | `in_turn`, `turn_unique`, `alike_shifts`, `spoil_passes` |
 | #137 | used by | R25 + R30 + R31 + F11 | `no_will_open`, `kin_fails`, `others_alike` |
 | #138 | used by | R5 + R18 + R20 + R21 | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` |
-| #139 | used by | R18 + R25 + R30 | `protected_iff`, `never_unprotected`, `silent_without` |
+| #139 | used by | R18 + R25 | `protected_iff`, `never_unprotected`, `silent_without` |
 | #140 | used by | R18 + R21 + F3 | `last_shuts`, `one_shuts`, `undone` |
+| #141 | used by | R18 + R27 + R30 | `public_exposes`, `bodies_free`, `goods_same` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

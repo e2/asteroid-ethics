@@ -130,7 +130,7 @@ second, if proposals are counted as acts and not by what they say (`publicity_by
 **Rival first allocations.** The second route to title (section 9) assumes that what nobody has used is open to all. Impartiality
 excludes a lottery nobody agreed to, but not "nobody may take it up" (`all_or_none`, `none_rival`). Either of two
 premises excludes that: an act that takes nothing a justified rule protects is permitted (R26, `open_start_derived`), or a justified rule has no idle
-prohibition, one whose lifting would leave its other conditions met (R30, `tight_unique`). "The needy first" is excluded, where need is plain to all,
+prohibition on goods, one whose lifting would leave its other conditions met (R30, `tight_unique`). "The needy first" is excluded, where need is plain to all,
 only by a premise that a rule look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, for
 the first taking of an unused thing.
 
@@ -170,7 +170,7 @@ title in every room bars it from arguing anywhere (`tenure_bars`). We read it as
 room must stay open to all, and one is enough: used by turns, it gives every robot a secure chance to argue, and first
 possession holds in all the others (`forum_secure`, `forum_elsewhere`). Where every room is taken already, it is the one taken last, since only that taking shut anybody out (`last_shuts`). What arguing uses up needs a reserve, one unit fewer than there are robots; if nobody's title
 is to shrink by another's act, whoever makes a newcomer adds the unit it needs (`maker_supplies`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
-One known never to argue isn't, and that verdict, which many will reject, comes from R30 (`never_unprotected`).
+About one known never to argue the premises are silent, once R27 and R30 are said of goods alone (`public_exposes`, `bodies_free`).
 
 The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
 bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts

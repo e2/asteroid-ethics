@@ -17,7 +17,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
-| 9 | Who is left out | moral adequacy | narrowed: doubt protects whoever may yet argue; whoever never will isn't, given R30 (#139) |
+| 9 | Who is left out | moral adequacy | narrowed: doubt protects whoever may yet argue (#139); about whoever never will the premises are silent (#141) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | narrowed: a newcomer's unit comes from its maker (#138); holds where no maker can pay |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
@@ -360,15 +360,16 @@ would keep it alive to argue (#26). Many will take such verdicts as evidence aga
 Infants are covered only by way of two extra readings (R8, R9), and get custody, not rights of their own. The quiet-hours case is a
 milder instance: a rule that only limits when one may argue is refuted unless it rests on someone's title (`quiet_hours`).
 
-**What has been done (#139).** Doubt protects many of them: whoever others can't rule out will argue one day is covered, asleep, ill or still growing (`doubt_covers`). One that everyone knows never will is not. The reply that the premises are merely
-silent there fails if nothing may be forbidden idly (R30): then a rule may not protect it for its own sake (`never_unprotected`), only for the sake of someone who cares for it. Without R30 they are silent (`silent_without`).
+**What has been done (#139).** Doubt protects many of them: whoever others can't rule out will argue one day is covered, asleep, ill or still growing (`doubt_covers`). About one that everyone knows never will, the premises say
+nothing. They used to say more: a rule that forbids nothing idly may not protect it for its own sake (`never_unprotected`). The author has since limited that premise (R30) to goods, and
+R27 with it, which came to the same (#141, `public_exposes`). Nothing else changes (`goods_same`).
 
-**The best reply.** The test itself is silent about those who never argue; it is R30 that isn't, and whoever finds the verdict unacceptable can give R30 up for bodies and keep the rest. Other grounds may protect
-them. A repugnant result also isn't a contradiction. But the project uses intuitions when they help, as with the gagged
-victim in 5, so it can't dismiss them here.
+**The best reply.** A rule may protect those who never argue, and other grounds may ask for it. That is permission and not protection, so the criticism is met only halfway. The limit was
+drawn because of the verdict, not for a reason found in arguing, and it moves the question to what counts as somebody's body and not a good. A repugnant result also isn't a contradiction. But the project uses
+intuitions when they help, as with the gagged victim in 5, so it can't dismiss them here.
 
-**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides. A proposal, not yet adopted: a verdict nearly everyone rejects counts against the premises that give it, the one least supported otherwise
-first, whether it helps this account or its rivals. By that standard the gagged victim tells against the rivals' premises, and the being that never argues tells against R30.
+**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides. The author has acted on one standard, once (#141), and it should hold for both sides: a verdict nearly everyone rejects counts against the premises that give it, the one least supported otherwise
+first, whether it helps this account or its rivals. By that standard the gagged victim tells against the rivals' premises, and the being that never argues told against R30.
 
 ### 12. Rights that shift with numbers
 
