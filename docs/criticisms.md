@@ -77,7 +77,8 @@ limit title, which the model grants only for arguing (R18). The route through th
 justified rule has no idle prohibition, one whose lifting would break none of its other conditions (R30, `tight_start`). That is less close to the
 conclusion than R27, but relative to the conditions chosen. And R27 reaches less than ownership usually claims: a thing that holds several users at
 once gives title to a place in it, and title to the whole shuts out a newcomer while there is room (`whole_refuses`). An owner that wants the whole
-must show that its use fills it.
+must show that its use fills it: that every use by another would stop one of its own (`whole_iff`, #112). What is built, made or worked throughout
+meets that (`work_fills`). Land claimed and mostly left alone doesn't, and the wish to keep others out adds nothing (`bars_fixed`).
 
 **Need (#110).** Against "the needy first" the argument has more than impartiality, but not everything. Need nobody else can tell breaks R25, and need
 that is only declared collapses into title. Need that is plain to all is excluded by one premise, that a rule look at what robots have done and not at
@@ -301,7 +302,9 @@ reports conventions (C1–C13) or rival readings (R7 and its variants).
 
 **Why it is valid.** Each convention passes "in its own job", and their combinations aren't checked jointly. Force on common ground is a sound
 fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:
-- *What was taken up?* Holding is primitive, so nothing says how much land, air or spectrum one act of use acquires.
+- *What was taken up?* Partly answered (#112): a use takes what others would stop it by using, no less (R19) and no more (R27), so a thing is owned
+  whole when its owner's uses fill it. How much a given use of land, air or spectrum needs kept clear, above all after the act is over, is still a
+  fact to be put in, and disputes will turn on it.
 - *Abandonment.* What counts as letting go is only bounded: a taker's use can't count as the owner's neglect, and a set time out of use cuts off any act
   that pauses longer (#81). Between those bounds it is a convention, and if only an express act counts, what its owner never gives up stays closed for good
   (`dead_hand`). That a lender may have its thing back
@@ -312,7 +315,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
 **The best reply.** A minimal law that leaves the rest to agreement may be a virtue, and it is an honest report. But then the model
 supports a *framework*, and doesn't show that the detailed libertarian code is justified.
 
-**What would settle it.** A joint check of the conventions, and an account of boundaries and of titles whose history is lost.
+**What would settle it.** A joint check of the conventions, and an account of how much a use needs kept clear and of titles whose history is lost.
 
 ### 9. Who is left out
 

@@ -12635,3 +12635,156 @@ theorem copy_enough (c y : R) (ne : y ≠ c) : ¬ Intact c [Ev.alter y] ∧ Secu
   ⟨(tenure_spoils c y ne).2.2, (secure_iff _ _ _).2 (Or.inr trivial)⟩
 
 end AE.Evidence
+
+/-! ## When a use fills the whole thing (#112)
+
+#109 found that publicity yielding only to security (R27) gives title to a place and not to the hall. When does a robot own the whole of a thing that could hold others? #80 has title use by use, with
+`bars u v`, that while `u` stands no one else may begin `v`, as an input. Two questions: what may count as barring, and when do one robot's uses add up to the whole?
+* *What bars.* Security refuses whatever would stop a standing use; R27 refuses nothing else. Together they fix barring: a use bars exactly what would stop it (`bars_fixed`). So the wish that others
+  stay out bars nothing by itself. If it did, one use anywhere would take the whole (`wish_fills`), refusing uses that stop nothing.
+* *The whole.* The only robot with standing uses in a thing may refuse everyone every use exactly when each use would stop one of its own (`whole_iff`): its uses fill the thing. Whoever used it earlier
+  keeps that use even then (`fills_keeps`).
+* *Places.* Let a use occupy some places and need some kept clear, which may be more (a house lived in needs quiet) or fewer (a walk needs only that the way not be closed). Then the
+  whole is owned exactly when every place is needed clear by some standing use (`covers_iff`). Uses add up over time: whoever has worked every place, one after another, and let none go, has the whole
+  (`work_fills`). So what one makes, builds or tills throughout is owned throughout, and a corner used is a corner owned: another may take the rest, and then the first can't grow into it (`corner`).
+* *A ring.* Whoever holds the places round an unused one keeps out everyone that would have to cross them (`ring_shuts`), but doesn't own what is inside: one that gets there without crossing may use it
+  (`inside_open`). A fence shuts others out by what crossing it does to the fence, not by making its inside the fencer's. -/
+
+namespace AE.Whole
+
+open AE.Scope (S may)
+
+variable {R U : Type}
+
+theorem one_use (bars : U → U → Prop) (x y : R) (ne : y ≠ x) (u v : U) : may bars [.use x u] y v ↔ ¬ bars u v := by
+  have s : S bars [.use x u] x u := Or.inr ⟨rfl, rfl, Or.inr fun _ _ s _ => s.elim⟩
+  constructor
+  · rintro (p | p) b
+    · rcases p with p | ⟨p, _, _⟩
+      · exact p
+      · exact ne p
+    · exact ne (p x u s b).symm
+  · intro n
+    refine Or.inr fun z w s b => ?_
+    rcases s with s | ⟨_, rfl, _⟩
+    · exact s.elim
+    · exact absurd b n
+
+/-- **A use bars exactly what would stop it**, if whatever would stop a standing use is refused (R19) and nothing else is (R27). -/
+theorem bars_fixed (stops bars : U → U → Prop) (x y : R) (ne : y ≠ x) :
+    ((∀ u v, stops u v → ¬ may bars [.use x u] y v) ∧ ∀ u v, ¬ may bars [.use x u] y v → stops u v) ↔ ∀ u v, bars u v ↔ stops u v := by
+  simp only [one_use bars x y ne, Classical.not_not]
+  exact ⟨fun ⟨a, b⟩ u v => ⟨b u v, a u v⟩, fun e => ⟨fun u v => (e u v).2, fun u v => (e u v).1⟩⟩
+
+/-- Barring by wish: a use with `w` bars everything, whatever it stops. -/
+def wished (stops : U → U → Prop) (w : U → Prop) (u v : U) : Prop := stops u v ∨ w u
+
+/-- **If the wish to exclude counted, one use would take the whole**, and refuse uses that stop nothing. -/
+theorem wish_fills (stops : U → U → Prop) (w : U → Prop) (x : R) (u : U) (wu : w u) :
+    (∀ y v, y ≠ x → ¬ may (wished stops w) [.use x u] y v) ∧ ∀ y v, y ≠ x → ¬ stops u v → may stops [.use x u] y v :=
+  ⟨fun y v ne p => (one_use _ x y ne u v).1 p (Or.inr wu), fun y v ne n => (one_use _ x y ne u v).2 n⟩
+
+/-- Every use would stop one of `x`'s standing uses. -/
+def Fills (bars : U → U → Prop) (h : List (AE.Scope.Ev R U)) (x : R) : Prop := ∀ v, ∃ u, S bars h x u ∧ bars u v
+
+/-- **One robot has the whole exactly when its uses fill the thing.** -/
+theorem whole_iff (bars : U → U → Prop) (h : List (AE.Scope.Ev R U)) (x y : R) (ne : y ≠ x) (only : ∀ z w, S bars h z w → z = x) :
+    (∀ z v, z ≠ x → ¬ may bars h z v) ↔ Fills bars h x := by
+  constructor
+  · intro a v
+    refine Classical.byContradiction fun n => a y v ne (Or.inr fun z w s b => ?_)
+    have e := only z w s
+    subst e
+    exact absurd ⟨w, s, b⟩ n
+  · intro f z v nz p
+    rcases p with p | p
+    · exact nz (only z v p)
+    · obtain ⟨u, s, b⟩ := f v
+      exact nz (p x u s b).symm
+
+/-- **What others used before stays theirs**, and that is all they may use. -/
+theorem fills_keeps (bars : U → U → Prop) (h : List (AE.Scope.Ev R U)) (x : R) (f : Fills bars h x) (y : R) (ne : y ≠ x) (v : U) :
+    may bars h y v ↔ S bars h y v := by
+  refine ⟨fun p => p.elim id fun p => ?_, Or.inl⟩
+  obtain ⟨u, s, b⟩ := f v
+  exact absurd (p x u s b).symm ne
+
+/-! ### Places -/
+
+variable {P : Type}
+
+structure Use (P : Type) where
+  occupies : P → Prop
+  clear : P → Prop
+
+/-- A use bars one that would occupy a place it needs clear. -/
+def over (u v : Use P) : Prop := ∃ p, u.clear p ∧ v.occupies p
+
+/-- Using one place and needing it clear. -/
+def at' (p : P) : Use P := ⟨fun q => q = p, fun q => q = p⟩
+
+/-- **The whole is owned exactly when every place is needed clear.** -/
+theorem covers_iff (h : List (AE.Scope.Ev R (Use P))) (x : R) :
+    (∀ v : Use P, (∃ p, v.occupies p) → ∃ u, S over h x u ∧ over u v) ↔ ∀ p, ∃ u, S over h x u ∧ u.clear p := by
+  constructor
+  · intro a p
+    obtain ⟨u, s, q, c, e⟩ := a (at' p) ⟨p, rfl⟩
+    exact ⟨u, s, by cases e; exact c⟩
+  · rintro a v ⟨p, o⟩
+    obtain ⟨u, s, c⟩ := a p
+    exact ⟨u, s, p, c, o⟩
+
+theorem own_only (bars : U → U → Prop) (x : R) : ∀ (l : List U) z w, S bars (l.map (AE.Scope.Ev.use x)) z w → z = x := by
+  intro l
+  induction l with
+  | nil => intro z w s; exact s.elim
+  | cons u l ih =>
+    intro z w s
+    rcases s with s | ⟨e, _, _⟩
+    · exact ih z w s
+    · exact e
+
+theorem own_all (bars : U → U → Prop) (x : R) : ∀ (l : List U) u, u ∈ l → S bars (l.map (AE.Scope.Ev.use x)) x u := by
+  intro l
+  induction l with
+  | nil => intro u m; cases m
+  | cons v l ih =>
+    intro u m
+    rcases List.mem_cons.1 m with rfl | m
+    · exact Or.inr ⟨rfl, rfl, Or.inr fun z w s _ => own_only bars x l z w s⟩
+    · exact Or.inl (ih u m)
+
+/-- **Working every place, one after another, gives the whole.** -/
+theorem work_fills (x y : R) (ne : y ≠ x) (l : List P) (every : ∀ p, p ∈ l) (v : Use P) (some : ∃ p, v.occupies p) :
+    ¬ may over ((l.map at').map (AE.Scope.Ev.use x)) y v := by
+  obtain ⟨p, o⟩ := some
+  rintro (q | q)
+  · exact ne (own_only over x _ y v q)
+  · exact ne (q x (at' p) (own_all over x _ _ (List.mem_map.2 ⟨p, every p, rfl⟩)) ⟨p, rfl, o⟩).symm
+
+/-- **A corner used is a corner owned**: another may take the rest, and then the first can't grow into it. -/
+theorem corner (x y : R) (ne : y ≠ x) (p q : P) (pq : q ≠ p) :
+    may over [.use x (at' p)] y (at' q) ∧ ¬ may over [.use y (at' q), .use x (at' p)] x (at' q) := by
+  have n : ¬ over (at' p) (at' q) := by rintro ⟨r, a, b⟩; exact pq (b.symm.trans a)
+  have m : may over [.use x (at' p)] y (at' q) := (one_use over x y ne _ _).2 n
+  refine ⟨m, ?_⟩
+  have s : S over [.use y (at' q), .use x (at' p)] y (at' q) := Or.inr ⟨rfl, rfl, m⟩
+  have b : over (at' q) (at' q) := ⟨q, rfl, rfl⟩
+  rintro (k | k)
+  · rcases k with (k | ⟨_, e, _⟩) | ⟨e, _, _⟩
+    · exact k
+    · have : (at' q).occupies q = (at' p).occupies q := by rw [e]
+      exact pq (this.mp rfl)
+    · exact ne e.symm
+  · exact ne (k y _ s b)
+
+/-- **A ring keeps out whoever would have to cross it.** -/
+theorem ring_shuts (x y : R) (ne : y ≠ x) (ring inside : P) (c : P → Prop) :
+    ¬ may over [.use x (at' ring)] y ⟨fun p => p = ring ∨ p = inside, c⟩ :=
+  fun p => (one_use over x y ne _ _).1 p ⟨ring, rfl, Or.inl rfl⟩
+
+/-- **It doesn't own what is inside.** -/
+theorem inside_open (x y : R) (ne : y ≠ x) (ring inside : P) (out : inside ≠ ring) : may over [.use x (at' ring)] y (at' inside) :=
+  (corner x y ne ring inside out).1
+
+end AE.Whole

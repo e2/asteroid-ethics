@@ -104,6 +104,7 @@ on its own line.
 | A ground for R27, and two more rivals (#109) | universality, R19, R27, R30 |
 | Impartiality and need (#110) | universality, R25, R26, R31 |
 | What evidence needs: access, not title (#111) | R17, R18, R25 |
+| When a use fills the whole thing (#112) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, R27, F4, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -233,6 +234,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #109 | result | A ground for R27, and two more rivals |
 | #110 | result | Impartiality and need |
 | #111 | result | What evidence needs: access, not title |
+| #112 | result | When a use fills the whole thing |
 
 ## The dependencies
 
@@ -318,6 +320,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #109 | used by | universality + R19 + R27 + R30 | `tight_start`, `agreed_outsider`, `whole_refuses` |
 | #110 | used by | universality + R25 + R26 + R31 | `need_unseen`, `declare_all`, `no_needy`, `blind_impartial` |
 | #111 | used by | R17 + R18 + R25 | `access_keeps`, `all_alter`, `secure_iff` |
+| #112 | used by | R5 + R19 + R21 + R24 + R25 + R27 + F4 | `bars_fixed`, `whole_iff`, `work_fills`, `ring_shuts` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
