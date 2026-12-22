@@ -319,7 +319,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
   rests on reading R24 of uses in one's own right (#82), which consent to touch requires for bodies and nothing forces for goods (open question 020).
 - *Damages.* What is owed is the thing with its growth and the use withheld, and of what hung on choices never made only what was lost however things
   had gone (#115). A victim that would in fact have done better is left short, unless both hand the disputed part to an arbiter (the author's decision, #115) or it was
-  insured. Why the wrongdoer would agree isn't answered, and nothing here says what a use is worth in other goods.
+  insured. The wrongdoer has a reason to agree only as far as closing the matter is worth something to it, say because others won't deal with it meanwhile (`agrees_upto`, #120), and nothing here says what a use is worth in other goods.
 - *Injury and death.* A harm to a body is answered in goods, by the cost of what gives back or stands in for what was lost (#119). What nothing gives back has no price others can
   be sure of, so for pain, or a death, the certain loss may be nothing. Most readers will count that against owing only what is certain. The kernel gives a killer's estate to the heir, which
   #119 doesn't support.

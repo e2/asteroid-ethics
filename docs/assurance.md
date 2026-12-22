@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 887 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 899 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -94,6 +94,7 @@ result needs of it.
 | title, uses in the meantime, claims, answers and force hold together in one model once a debtor gives way to a creditor that has begun: only leaving and first use move title, the books balance, whoever does wrong may be stopped and whoever's last act was right may not (#117) | `j_open`, `turn_owned`, `title_moves`, `books`, `never_more`, `debtor_waits`, `back_again`, `j_enforce`, `right_safe`, `meantime_idle`, `story_told` | none | none | R5, R6, R7, R7″, R19, R21, R24, R25 |
 | necessity with doubt: force up to the least known to stop the act, or else the least that might, leaves no victim undefended, lets a defender try less, and is judged by what could be told at the time (#118) | `try_less`, `never_helpless`, `sure_stops`, `mixed_confined`, `doubt_widens`, `known_narrows` | none | none | R6, R25, R28, R29, F1 |
 | harm to a body isn't answered from the wrongdoer's body but in goods, by the cost of the cheapest remedy that gives back what can be; what nothing gives back has no certain price; permitted force owes nothing and known excess owes for the excess (#119) | `no_body_answer`, `owed_unique`, `owed_exists`, `worse_no_less`, `beyond_repair`, `nothing_helps`, `no_price`, `allowed_owes_nothing`, `doubt_owes_nothing`, `known_excess` | none | none | R7″ (widened to bodies), R25, R28, R29, F1 |
+| a wrongdoer agrees to arbitration up to what closing the matter is worth to it, and the victim can count on being whole exactly where that covers the doubt; an agreed sum does so without a finding; insurers gain by sparing force known to be excessive, and in doubt only by a bargain with whoever bears the attacker's harm (#120) | `within_deposit`, `true_verdict`, `exact_iff_shown`, `never_cheaper`, `agrees_upto`, `whole_iff`, `agreed_sum`, `insurer_recovers`, `share_saving`, `doubt_no_reward`, `bargain_iff` | none | none | R5, R7″, R25, R26, R29 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

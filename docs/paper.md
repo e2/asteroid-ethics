@@ -305,7 +305,8 @@ the act before, the verdicts alternate, so a feud has a first wrongdoer (`feud`)
 acts for another (`acts_dont_tell`). What is owed is the victim's loss with the taking left out of the
 record: the thing with its growth (`fruits_return`), and a like use for as long as it was withheld (`rounds_kept`, #115). Where the loss hangs on choices never made, no amount is both never a surcharge and always
 enough (`both_iff`), and liability up to the damage permits only what is lost in every course (`certain`): a hoped-for sale adds nothing (`hoped_sale`). More than that takes the wrongdoer's consent, by handing
-the disputed part to an arbiter beforehand, since a promise to accept a verdict doesn't bind by itself (section 5). Title, uses in the meantime, claims, answers and force hold together in one
+the disputed part to an arbiter beforehand, since a promise to accept a verdict doesn't bind by itself (section 5). It has a reason to only as far as closing the matter is worth something to it, as when others won't deal with it meanwhile
+(`agrees_upto`, `whole_iff`, #120); an insured sum needs no verdict (`agreed_sum`). Title, uses in the meantime, claims, answers and force hold together in one
 model (#117) once one clash is settled: a debtor and its creditor can't both be secure in the same place, so the debtor gives way until the claim is used up (`debtor_waits`, `books`, `right_safe`). Harm to a body can't be answered from the wrongdoer's
 body once the act is over (`no_body_answer`, #119). If liability is read to cover it, what is owed in goods is the cost of the cheapest remedy that gives back or stands in for what was lost (`owed_exists`); what nothing gives
 back has no certain price (`beyond_repair`, `no_price`), so for a death the certain loss may be nothing. With two goods, restitution in kind is required, and seizing an

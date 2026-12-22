@@ -13912,3 +13912,103 @@ theorem known_excess (i : Bool) : Excess [one, both] arms (fun w => w = true) bo
       · exact q.1
 
 end AE.Injury
+
+/-! ## Arbitration and insurance (#120)
+
+Without consent only the certain loss may be taken (#115). The author's reasons were that arbitration and insurance take care of the rest, and that insurers would reward sparing force (#118). Here those are tested. Courses, their losses and what others can rule out are as in #115;
+`c` is the certain loss.
+*Arbitration.* The wrongdoer hands `d` to the arbiter, who passes on as much as the verdict says and gives back the rest; a promise to pay wouldn't bind (#18, #20).
+* It never takes more than was handed over (`within_deposit`). A verdict that finds the course pays exactly the loss, if the deposit covers the doubt (`true_verdict`). But a verdict can turn only on what is shown, and it is exact in every course only if what is shown settles the loss
+  (`exact_iff_shown`).
+* The verdict alone never gives a wrongdoer a reason to agree: it pays `c` either way and perhaps more (`never_cheaper`). It has one if closing the matter is worth something to it, for instance because others, as they may, won't deal with it while the matter is open. Then it will hand over any deposit up to that
+  worth and no more (`agrees_upto`), so a victim can count on being made whole exactly where that worth covers the doubt (`whole_iff`). Under the opposite rule, the most first and a refund by verdict, it is the victim that never gains (`refund_never_gains`): the rules differ in who needs whose consent.
+*Insurance.* A sum agreed beforehand needs no finding of the loss.
+* With it the victim is whole in every course exactly when the sum covers the doubt (`agreed_sum`), and the insurer, taking over the claim, may take from the wrongdoer the certain loss and no more (`insurer_recovers`).
+* *Sparing force.* An insurer that pays for its client's wrongs saves by its client's not using force known to be excessive, and any part of the saving can be shared (`share_saving`). In doubt it doesn't: permitted force owes nothing (#119), and a gentler try may fail, so gentleness costs it and saves it nothing
+  (`doubt_no_reward`). There it takes a bargain with whoever would bear the attacker's harm, and there is one exactly when the harm spared is worth at least the added risk (`bargain_iff`).
+So the economic argument holds for known excess, and for doubt only by such a bargain. -/
+
+namespace AE.Settle
+
+variable {W : Type}
+
+/-- What the arbiter passes on: the verdict, as far as the deposit goes. -/
+def passed (verdict deposit : Nat) : Nat := min verdict deposit
+
+theorem within_deposit (c v d : Nat) : c + passed v d ≤ c + d := Nat.add_le_add_left (Nat.min_le_right _ _) _
+
+/-- **A verdict that finds the course pays exactly the loss**, if the deposit covers the doubt. -/
+theorem true_verdict (lost : W → Nat) (possible : W → Prop) (c d : Nat) (least : ∀ w, possible w → c ≤ lost w) (enough : ∀ w, possible w → lost w ≤ c + d) (w : W) (p : possible w) :
+    c + passed (lost w - c) d = lost w := by
+  have := least w p; have := enough w p
+  unfold passed; omega
+
+/-- **A verdict can be exact in every course only if what is shown settles the loss.** -/
+theorem exact_iff_shown {O : Type} (lost : W → Nat) (possible : W → Prop) (shown : W → O) :
+    (∃ verdict : O → Nat, ∀ w, possible w → verdict (shown w) = lost w) ↔ ∀ v w, possible v → possible w → shown v = shown w → lost v = lost w := by
+  classical
+  constructor
+  · rintro ⟨f, e⟩ v w p q s
+    rw [← e v p, ← e w q, s]
+  · intro e
+    refine ⟨fun o => if h : ∃ w, possible w ∧ shown w = o then lost h.choose else 0, fun w p => ?_⟩
+    have h : ∃ v, possible v ∧ shown v = shown w := ⟨w, p, rfl⟩
+    simp only [dite_eq_left h]
+    exact e _ _ h.choose_spec.1 p h.choose_spec.2
+
+/-- **The verdict alone gives a wrongdoer no reason to agree.** -/
+theorem never_cheaper (c v d : Nat) : c ≤ c + passed v d := Nat.le_add_right _ _
+
+/-- It agrees to a deposit if, whatever the verdict, it does no worse than with the matter left open at a cost of `worth`. -/
+def Agrees (c worth d : Nat) : Prop := ∀ v, c + passed v d ≤ c + worth
+
+/-- **So it hands over what closing the matter is worth to it, and no more.** -/
+theorem agrees_upto (c worth d : Nat) : Agrees c worth d ↔ d ≤ worth := by
+  constructor
+  · intro a; have := a d; simp only [passed, Nat.min_self] at this; omega
+  · intro l v; have := Nat.min_le_right v d; unfold passed; omega
+
+/-- **The victim can count on being whole exactly where that worth covers the doubt.** -/
+theorem whole_iff (lost : W → Nat) (possible : W → Prop) (c worth : Nat) :
+    (∃ d, Agrees c worth d ∧ ∀ w, possible w → lost w ≤ c + d) ↔ ∀ w, possible w → lost w ≤ c + worth := by
+  constructor
+  · rintro ⟨d, a, e⟩ w p
+    have := (agrees_upto c worth d).1 a; have := e w p
+    omega
+  · intro e; exact ⟨worth, (agrees_upto c worth worth).2 (Nat.le_refl _), e⟩
+
+/-- Under the opposite rule the victim has the most first, and a verdict can only give some of it back. -/
+theorem refund_never_gains (most refund : Nat) : most - refund ≤ most := Nat.sub_le _ _
+
+/-! ### Insurance -/
+
+/-- **A sum agreed beforehand makes the victim whole in every course exactly when it covers the doubt.** -/
+theorem agreed_sum (lost : W → Nat) (possible : W → Prop) (c s : Nat) : AE.Damage.MakesWhole lost possible (c + s) ↔ ∀ w, possible w → lost w - c ≤ s := by
+  constructor
+  · intro m w p; have := m w p; omega
+  · intro e w p; have := e w p; omega
+
+/-- **The insurer may take from the wrongdoer the certain loss, and no more**, whatever it paid. -/
+theorem insurer_recovers (lost : W → Nat) (possible : W → Prop) (w : W) (p : possible w) (least : ∀ v, possible v → lost w ≤ lost v) (paid x : Nat)
+    (within : x ≤ paid) (fair : AE.Damage.NoSurcharge lost possible x) : x ≤ min paid (lost w) :=
+  Nat.le_min.2 ⟨within, (AE.Damage.certain lost possible w p least x).1 fair⟩
+
+/-- What a client's force costs its insurer: what is owed for excess, and the client's own loss if the attack goes on. -/
+def costs (excess failure : Nat) : Nat := excess + failure
+
+/-- **Where excess is owed for, sparing it saves something to share**: client and insurer can both gain exactly when more than one unit is saved. -/
+theorem share_saving (owed : Nat) : (∃ reward, 0 < reward ∧ costs 0 0 + reward < costs owed 0) ↔ 1 < owed := by
+  unfold costs
+  exact ⟨fun ⟨r, a, b⟩ => by omega, fun h => ⟨1, by omega, by omega⟩⟩
+
+/-- **In doubt it doesn't**: permitted force owes nothing, so a gentler try that may fail is never cheaper for the defender's insurer. -/
+theorem doubt_no_reward (risk : Nat) : costs 0 0 ≤ costs 0 risk ∧ ¬ ∃ reward, 0 < reward ∧ costs 0 risk + reward ≤ costs 0 0 := by
+  unfold costs
+  exact ⟨by omega, fun ⟨r, a, b⟩ => by omega⟩
+
+/-- **A bargain with whoever bears the attacker's harm** makes up for the risk exactly when the harm spared is at least as great. -/
+theorem bargain_iff (spared risk : Nat) : (∃ pay, costs 0 risk ≤ pay ∧ pay ≤ spared) ↔ risk ≤ spared := by
+  unfold costs
+  exact ⟨fun ⟨p, a, b⟩ => by omega, fun h => ⟨risk, by omega, h⟩⟩
+
+end AE.Settle
