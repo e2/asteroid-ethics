@@ -4900,7 +4900,7 @@ theorem prevention_thresholds :
 The engine (`rust/src/justice.rs`, property E2) answers each aggression with one response. On the scale of
 `threat_answer` (nothing 0, restraint 1, a threat 2, a strike 3): a taking or resisting a seizure is
 control without destruction (1), and is answered by disabling for a round (1); arming and refusing to
-stand down is a threat (2), answered by disabling (1); a kill is a strike (3), answered by dismantling (3).
+stand down is a threat (2), answered by disabling (1); a kill is a strike (3), answered by holding (1), or at most, as the kernel used to, by dismantling (3).
 Proportionate defence, the only reading that passes the test and is enforceable (`proportionate_only`),
 permits up to the aggression's own degree; every response is within it. This bounds the degree only. The
 timing is `step`'s: an act permits force in the round after it. A response delayed further, such as
@@ -14015,7 +14015,7 @@ end AE.Settle
 
 /-! ## What may be done to a killer (#121)
 
-The kernel removes a proven killer for good, in the round after the kill. Under necessity (#118) that needs removal to be what stops an act still going on.
+The kernel used to remove a proven killer for good, in the round after the kill. Under necessity (#118) that needs removal to be what stops an act still going on.
 * If something sure to stop the act takes less, more isn't permitted (`more_excluded`). The kernel itself has units disabled for a round to stop an armed one, so against a kill it can stop that way removal is excluded (`removal_excluded`).
 * Removal is permitted as a last resort: where it is sure and nothing sure takes less (`last_resort`), or where nothing is sure and nothing that might do takes less (`last_resort_doubt`).
 * Once the act is over, taking nothing stops it, and nothing is permitted, holding included (`over_nothing`). So holding a killer for longer is restraint after the act, which needs the exemption until settlement (R7‴), and removing it afterwards the lasting one (R7′).

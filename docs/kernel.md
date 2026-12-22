@@ -399,7 +399,7 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | summaries of the norm set | `ae reach --nf 3 --maxd 3 --summary noclass\|bound\|live`: no projection of norms is a bisimulation (class erased: 9,528 of 18,508 classes behave differently; holder erased: 19,209 of 28,824; live units only: merges nothing) | — |
 | what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, so a fixpoint exists in principle, though not one a search can feasibly reach; an invariant for every horizon is one about norms (Lean `safety_every_horizon` reduces every horizon to one) | — |
 | 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
-| the counts of states in this section | taken with `--estate victim`; with `--killer removed`; the defaults now also record whether a killer was a member, and keep a held killer alive, which adds a few (2F: 39,356) and changes no conclusion checked | |
+| the counts of states in this section | taken with `--estate victim --killer removed`; the defaults now also record whether a killer was a member, and keep a held killer alive, which adds a few (2F: 39,356) and changes no conclusion checked | |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
 
 What becomes of D (2F, h=3): held for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,
@@ -1225,8 +1225,8 @@ longer rests on restraint until settlement (R7‴, §5.3).
   passes title; in a sale on credit, title on delivery and title on payment are both consistent, so the
   parties choose;
 - claims passing by will, and a killer's estate to its victim's heir;
-- the victim's (or heir's) right to pardon, and a killer's removal after the round following the kill,
-  consistent under the lasting exemption (R7′) and not derived (§5.3);
+- the victim's (or heir's) right to pardon, and holding a killer until then,
+  consistent under restraint until settlement (R7‴), adopted for this case and not derived (§5.3);
 - the burden of proof on whoever uses force, and with it the demand to stand down before force against a
   threat.
 
@@ -1336,8 +1336,8 @@ leaves its victim's word alone, or nothing if the victim is dead. The kernel det
 strategy counts, so coverage buys stoppability, not deterrence. Criminology's finding is the human analogue:
 the certainty of being caught deters far more than the severity of the sanction (Nagin 2013), and police
 deter most as visible sentinels. The kernel's design matches it. Severity is outside the kernel's common ground (beyond the degree refuted, up to it
-permitted only under R7′), and everything rests on the record (certainty). The kernel's removal of killers is
-incapacitation, not deterrence: E2 allows it only for a kill.
+permitted only under R7′), and everything rests on the record (certainty). The kernel's holding of killers is
+incapacitation, not deterrence.
 
 **A deterrable D** (`ae variation deterrable`). This D chooses its strategy instead of trying every one. It
 weighs a gain G, kept if it goes free, against a cost c of acting. If stopped, it loses the gain (the just

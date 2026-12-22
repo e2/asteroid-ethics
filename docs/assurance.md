@@ -116,7 +116,7 @@ result needs of it.
 
 | claim | Lean | exhaustive (Rust) | how Lean and Rust are matched | premises beyond the engine's world (W1–W10) |
 |---|---|---|---|---|
-| force only on proof, proportionate, claims with holders (E1–E3, #21) | `e1`, `e2`, `e2_window`, `e3`, `engine_force_permitted`, for an abstract enforcement step | `cargo test --test justice`: every step reachable within 3 rounds, in each listed world | that each Rust step is such an abstract step is tested, not proved | #5, D5. Dismantling a killer after the round that follows the kill rests on the lasting exemption (R7′) |
+| force only on proof, proportionate, claims with holders (E1–E3, #21) | `e1`, `e2`, `e2_window`, `e3`, `engine_force_permitted`, for an abstract enforcement step | `cargo test --test justice`: every step reachable within 3 rounds, in each listed world | that each Rust step is such an abstract step is tested, not proved | #5, D5. Holding a killer after the round that follows the kill rests on restraint until settlement (R7‴, #128) |
 | restitution and no more; honest mistakes repaid, never surcharged (E4, E5) | none | as above | — | D5, W8 |
 | in-character play never fails | none (open question 014) | the small worlds of kernel.md §9 (2F 1D at h=3, 3F 1D at h=2, and their variants); single deviations in 2F 1D, h=3 (§9.16) | — | the four engine rules (A8, K2, K7, J3); the ablation (kernel.md §9.18) shows each is needed |
 | robots that accept proposals without evaluating them fail ("obey orders" is the wrong first law) | none | ablation without K2: 80–92% of scenarios fail in four small worlds | — | W1–W10 |

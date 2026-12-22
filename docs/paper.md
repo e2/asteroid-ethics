@@ -442,9 +442,9 @@ proved is any step that respects the engine's response table, not the Rust engin
 to take such steps on every state reachable within three rounds. A fourth property, restitution and no more
 (E4), is checked only; it rejects a surcharge, which the community survives. A fifth, also checked only
 (E5, `cargo test --test justice`): a unit whose only wrong is an honest mistake is neither removed nor
-disabled for it, and the mistake is repaid; what it believed doesn't change what it owes. Dismantling a killer matches
-the kill's degree; it is defence in the round after the kill, and a later one rests on the lasting
-exemption (section 4). The kernel's record also rests on proposals being transparent: a robot sees what
+disabled for it, and the mistake is repaid; what it believed doesn't change what it owes. A killer is held, which is less
+than the kill's degree; it is defence in the round after the kill, and holding it longer rests on restraint until settlement
+(R7‴, section 4). The kernel's record also rests on proposals being transparent: a robot sees what
 an item does before it accepts. A dysfunctional robot that disguises a harmful item defeats that
 evaluation. If the disguise is speech, most scenarios fail. If it is its author's act, as under duress,
 the deceiver is stopped and what can be undone is restored. Then failures remain only where one message
