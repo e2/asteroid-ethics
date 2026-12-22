@@ -14798,3 +14798,123 @@ theorem holds_harmless : ∃ (u : Use) (t : Nat), ¬ ToCome u t ∧ ∀ O, Seen 
   ⟨fun s => s = 0, 1, fun ⟨s, l, e⟩ => by omega, fun O a b => lasts O a b _ _⟩
 
 end AE.Pause
+
+/-! ## Goods out of a creditor's reach (#129)
+
+A creditor may use its debtor's goods up to the damage (R7″). May the debtor pass them on (question 022)? Count in rounds of use: `a y` is what `y` has, `b y` how much of it answers for a wrong done to one creditor. A deal moves `n` from `y` to `z`, net of what `z` gave for it, so a fair exchange moves nothing.
+* `passes`: of the claim, as much goes along as what `y` keeps doesn't cover. It is the least that leaves the creditor what it could reach (`passes_least`), and after any run of deals it can reach as much as before (`never_lost`).
+* The receiver never ends with less of its own than it had (`receiver_keeps`): the claim is never more than what it got for nothing. What passes free is what was the giver's own (`gives_own`).
+* The rivals: if nothing goes along, a gift leaves the creditor with nothing (`free_loses`). If a debtor may not deal at all, that forbids deals that cost the creditor nothing (`ban_idle`).
+* A claim nobody else could tell of doesn't go along (`untold`), and then the creditor bears it. -/
+
+namespace AE.Follow
+
+variable {R : Type} [DecidableEq R]
+
+/-- What a creditor can reach of `a`, where `b` is claimed. -/
+def reach (b a : Nat) : Nat := min b a
+
+/-- How much of the claim goes along with `n`. -/
+def passes (b a n : Nat) : Nat := reach b a - (a - n)
+
+/-- **The least that leaves the creditor what it had**, however much of the claim the giver still bears. -/
+theorem passes_least (b a n : Nat) (h : n ≤ a) :
+    reach b a ≤ reach (b - passes b a n) (a - n) + passes b a n ∧ ∀ b' p, reach b a ≤ reach b' (a - n) + p → passes b a n ≤ p := by
+  unfold passes reach; constructor
+  · omega
+  · intro b' p; omega
+
+/-- **What passes free was the giver's own.** -/
+theorem gives_own (b a n : Nat) (h : n ≤ a) : n - passes b a n ≤ a - b := by unfold passes reach; omega
+
+/-- **The receiver keeps all it had**, whatever claims it answers for already. -/
+theorem receiver_keeps (b a n b' a' : Nat) (h : n ≤ a) : a' - b' ≤ (a' + n) - (b' + passes b a n) := by unfold passes reach; omega
+
+/-- A debtor that keeps enough passes the rest on free. -/
+theorem covered_free (b a n : Nat) (h : b ≤ a - n) : passes b a n = 0 := by unfold passes reach; omega
+
+/-! ### Any run of deals -/
+
+structure St (R : Type) where
+  has : R → Nat
+  claim : R → Nat
+
+structure Deal (R : Type) where
+  giver : R
+  taker : R
+  net : Nat
+
+def deal (s : St R) (d : Deal R) : St R :=
+  if d.giver = d.taker ∨ s.has d.giver < d.net then s else
+    let p := passes (s.claim d.giver) (s.has d.giver) d.net
+    ⟨fun y => if y = d.giver then s.has y - d.net else if y = d.taker then s.has y + d.net else s.has y,
+     fun y => if y = d.giver then s.claim y - p else if y = d.taker then s.claim y + p else s.claim y⟩
+
+def deals (s : St R) (l : List (Deal R)) : St R := l.foldl deal s
+
+/-- What the creditor can reach, over the robots in `l`. -/
+def all (l : List R) (s : St R) : Nat := (l.map fun y => reach (s.claim y) (s.has y)).sum
+
+theorem sum_two (f g : R → Nat) (x z : R) (ne : x ≠ z) (o : ∀ y, y ≠ x → y ≠ z → g y = f y) :
+    ∀ l : List R, l.Nodup → (l.map g).sum + (if x ∈ l then f x else 0) + (if z ∈ l then f z else 0) = (l.map f).sum + (if x ∈ l then g x else 0) + (if z ∈ l then g z else 0) := by
+  intro l
+  induction l with
+  | nil => intro _; simp
+  | cons a l ih =>
+    intro nd
+    have i := ih (List.nodup_cons.1 nd).2
+    have na := (List.nodup_cons.1 nd).1
+    simp only [List.map_cons, List.sum_cons, List.mem_cons]
+    by_cases e : x = a
+    · subst e
+      have : z ≠ x := fun h => ne h.symm
+      simp [na, this] at i ⊢; omega
+    · by_cases e' : z = a
+      · subst e'
+        simp [na, ne] at i ⊢; omega
+      · have := o a (Ne.symm e) (Ne.symm e')
+        simp [e, e'] at i ⊢; omega
+
+theorem deal_keeps (l : List R) (nd : l.Nodup) (m : ∀ y, y ∈ l) (s : St R) (d : Deal R) : all l s ≤ all l (deal s d) := by
+  unfold deal
+  split
+  · exact Nat.le_refl _
+  · next c =>
+    have ne : d.giver ≠ d.taker := fun h => c (Or.inl h)
+    have en : d.net ≤ s.has d.giver := Nat.le_of_not_lt fun h => c (Or.inr h)
+    have t := sum_two (fun y => reach (s.claim y) (s.has y)) (fun y => reach ((if y = d.giver then s.claim y - passes (s.claim d.giver) (s.has d.giver) d.net else if y = d.taker then s.claim y + passes (s.claim d.giver) (s.has d.giver) d.net else s.claim y)) (if y = d.giver then s.has y - d.net else if y = d.taker then s.has y + d.net else s.has y)) d.giver d.taker ne (fun y a b => by simp [a, b]) l nd
+    simp only [m, ite_true, Ne.symm ne, ite_false] at t
+    unfold all
+    simp only [passes, reach] at t ⊢
+    omega
+
+/-- **No run of deals puts anything out of the creditor's reach.** -/
+theorem never_lost (l : List R) (nd : l.Nodup) (m : ∀ y, y ∈ l) (ds : List (Deal R)) : ∀ s : St R, all l s ≤ all l (deals s ds) := by
+  induction ds with
+  | nil => exact fun s => Nat.le_refl _
+  | cons d ds ih => exact fun s => Nat.le_trans (deal_keeps l nd m s d) (ih (deal s d))
+
+/-- **No deal between others costs anyone what is its own.** -/
+theorem others_keep (s : St R) (d : Deal R) (y : R) (h : y ≠ d.giver) : s.has y - s.claim y ≤ (deal s d).has y - (deal s d).claim y := by
+  unfold deal
+  split
+  · exact Nat.le_refl _
+  · next c =>
+    have en : d.net ≤ s.has d.giver := Nat.le_of_not_lt fun h => c (Or.inr h)
+    simp only [h, ite_false]
+    split
+    · exact receiver_keeps _ _ _ _ _ en
+    · exact Nat.le_refl _
+
+/-! ### The rivals -/
+
+/-- **If nothing goes along, giving all away leaves the creditor nothing.** -/
+theorem free_loses (b a : Nat) (h : 0 < reach b a) : reach b (a - a) = 0 ∧ 0 < reach b a := ⟨by unfold reach; omega, h⟩
+
+/-- **To forbid a debtor every deal is idle**: with one round owed and two in hand, one may go and the creditor loses nothing. -/
+theorem ban_idle : ∃ b a n, 0 < b ∧ 0 < n ∧ n ≤ a ∧ reach b (a - n) = reach b a := ⟨1, 2, 1, by decide⟩
+
+/-- **What nobody could tell of doesn't go along**; `b` of it could be told, and the creditor is short of the rest. -/
+theorem untold (b a : Nat) : passes 0 a a = 0 ∧ reach b a - (reach 0 a + reach b (a - a)) = reach b a := by unfold passes reach; omega
+
+end AE.Follow
