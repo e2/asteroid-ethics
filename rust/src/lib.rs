@@ -48,4 +48,5 @@ pub mod sim;
 pub mod state;
 pub mod table;
 pub mod second;
+pub mod together;
 pub mod wrongs;

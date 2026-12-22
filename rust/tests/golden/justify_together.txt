@@ -1,0 +1,30 @@
+# justify together
+the conventions together: 3 robots, 2 goods, up to 5 events, all 1024 combinations of ten conventions
+
+second readings:
+  C1   title passes on payment
+  C2   a promise passes title when due
+  C4   a debtor's other goods may be taken
+  C5   an order is its author's act too
+  C7   dropping lets nothing go
+  C8   a lie lets nothing go
+  C9   a gift must be accepted
+  C10  only the victim may collect
+  C13  partners answer for each other
+  C14  an unnamed taking is set off
+
+as each convention stands by itself: 688 of 1024 combinations show a fault (6481272 states)
+  a buyer pays, gets no title, and nobody answers for it: 256
+    when C1, not C8
+  a victim is made to answer for the wrong done to it: 512
+    when C13
+  a third robot's plain theft counts as collecting for another: 128
+    when C4, not C10, C14
+
+with the three repairs: 0 of 1024 combinations show a fault (6437376 states)
+  a buyer pays, gets no title, and nobody answers for it: 0
+  a victim is made to answer for the wrong done to it: 0
+  a third robot's plain theft counts as collecting for another: 0
+
+the repairs: what is paid for something that doesn't pass goes back; no one answers to itself; only one's own claim is set off
+not here: C3, which acts on title as C9 does; C6, C11, C12 and C15, on status, degree, averted losses and who may argue

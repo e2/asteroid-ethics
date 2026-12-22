@@ -338,7 +338,7 @@ verdict on this account of claims", and name the account.
 **The criticism.** Real conflicts turn on credit, promises, fraud, negligence, abandonment, punishment and compensation. On these the model
 reports conventions (C1–C15) or rival readings (R7 and its variants).
 
-**Why it is valid.** Each convention passes "in its own job", and their combinations aren't checked jointly. Force on common ground is a sound
+**Why it is valid.** Each convention passes "in its own job". Put on one history, in all 1024 combinations of ten of them, they showed three faults, which three small repairs end (#153); other faults weren't looked for. Force on common ground is a sound
 fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:
 - *What was taken up?* Partly answered (#112): a use takes what others would stop it by using, no less (R19) and no more (R27), so a thing is owned
   whole when its owner's uses fill it. Between its acts the owner may refuse whatever others can't rule out would spoil its use or be in its way,
@@ -364,7 +364,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
 **The best reply.** A minimal law that leaves the rest to agreement may be a virtue, and it is an honest report. But then the model
 supports a *framework*, and doesn't show that the detailed libertarian code is justified.
 
-**What would settle it.** A joint check of the conventions, and an account of which changes to a thing are idle and of titles whose history is lost.
+**What would settle it.** A joint check with more goods, more events and faults not thought of here, and an account of which changes to a thing are idle and of titles whose history is lost.
 
 ### 9. Who is left out
 

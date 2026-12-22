@@ -145,6 +145,7 @@ on its own line.
 | No time to ask (#150) | R25, R28, R29, F1 |
 | What leaving enough costs (#151) | R18, R25, R30, R31 |
 | By way of a friend (#152) | R21, R25 |
+| The conventions together (#153) | R5, R7″ |
 <!-- roots:end -->
 
 ## The premises
@@ -318,6 +319,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #150 | result | No time to ask |
 | #151 | result | What leaving enough costs |
 | #152 | result | By way of a friend |
+| #153 | result | The conventions together |
 
 ## The dependencies
 
@@ -444,6 +446,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #150 | used by | R25 + R28 + R29 + F1 | `hurry_only`, `hurry_price`, `fear_feeds`, `calm_stays` |
 | #151 | used by | R18 + R25 + R30 + R31 | `later_short`, `all_without`, `untold_need`, `first_round`, `newcomer_closes` |
 | #152 | used by | R21 + R25 | `never_his`, `others_same`, `follow_only`, `dead_gift` |
+| #153 | used by | R5 + R7″ | `ae justify together`: three faults between conventions, none after three repairs |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
