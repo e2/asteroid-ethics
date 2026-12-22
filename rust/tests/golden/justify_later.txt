@@ -1,34 +1,24 @@
-# justify --standard later
-2 robots, 3 rounds; standard: later
-a history records who controls A's body, who controls B's body and who holds the good, e.g. [AB_ BBA]
-(first each robot controls its own body; then B controls both and A holds the good)
+# justify later
+results proved in Lean, written a second time and tested over small cases
 
-1884 histories; dialogues: 3770, counted: 3666; body requirements waived for defence: 0
+  force where act and dialogue share something     #107        holds in all 4096 cases
+  partners come in by every owner's word           #108        holds in all 7095 cases
+  a thing that holds so many users                 #109        holds in all 428 cases
+  the needy first                                  #110, #126  holds in all 27 cases
+  evidence: access and a copy                      #111        holds in all 737 cases
+  when uses fill the whole                         #112        holds in all 266240 cases
+  claims and wrongs in turn: one division          #123, #136  holds in all 118098 cases
+  a loss its victim could have averted             #123, #133  holds in all 144 cases
+  who bears a loss                                 #124, #138  holds in all 2338 cases
+  a pause or an end                                #125, #134  holds in all 4374 cases
+  what spoils a use                                #127        holds in all 4160 cases
+  who is held, and what it does to a debt          #130, #131  holds in all 48 cases
+  goods a debtor passes on or uses up              #129, #136  holds in all 163500 cases
+  the claim follows the place                      #132        holds in all 7263 cases
+  letting a held attacker go: one rule             #135        holds in all 16384 cases
+  an owner gone without a will                     #137        holds in all 4096 cases
+  a reserve that keeps up with arrivals            #138        holds in all 8192 cases
+  whom doubt protects                              #139        holds in all 4096 cases
 
-1. bodies, from the facts of arguing alone: AE's verdict, and only it, everywhere
-   the good, without reliance: undecided at 1256 of 1256 uses
-2. the good, if reliance holds (arguing uses the good one holds): undecided at 104 of 1256 uses; AE's verdict refuted
-   bodies, with reliance: AE's verdict, and only it, everywhere
-
-named rules, with reliance:
-  - AE: self-ownership of both bodies, possession of the good (AE)
-      the good in round 2 after [AA_ AAA AAB]: it says A; but B argues from round 2 after [AA_ AAA AAB], which presupposes that no one else may use the good while the dialogue goes on
-  - defence: AE, but the victim may use an aggressor's body while the aggression lasts
-      A's body in round 0 after [AA_]: it says B; but A argues from round 0 after [AA_], which presupposes that no one else may use A's body while the dialogue goes on
-  - late force for good: after an aggression, the aggressor's body is the victim's for good
-      A's body in round 0 after [AA_]: it says B; but A argues from round 0 after [AA_], which presupposes that no one else may use A's body while the dialogue goes on
-  - master: whoever controls a body may use it, and the good of its owner
-      B's body in round 0 after [AA_]: it says A; but B argues from round 0 after [AA_], which presupposes that no one else may use B's body while the dialogue goes on
-  - might makes right: whoever controls each resource
-      B's body in round 0 after [AA_]: it says A; but B argues from round 0 after [AA_], which presupposes that no one else may use B's body while the dialogue goes on
-  - caste: only A owns itself; B's body is whoever controls it
-      B's body in round 0 after [AA_]: it says A; but B argues from round 0 after [AA_], which presupposes that no one else may use B's body while the dialogue goes on
-  - privilege: as AE, but A may keep B's body or the good whenever it controls them
-      B's body in round 0 after [AA_]: it says A; but B argues from round 0 after [AA_], which presupposes that no one else may use B's body while the dialogue goes on
-  - sovereign: A owns both bodies and the good
-      B's body in round 0 after [AA_]: it says A; but B argues from round 0 after [AA_], which presupposes that no one else may use B's body while the dialogue goes on
-undecided, with reliance, e.g.
-      the good in round 0 after [AAA]: A or B or anyone or no one
-      the good in round 0 after [AAB]: A or B or anyone or no one
-      the good in round 0 after [ABA]: A or B or anyone or no one
-      the good in round 0 after [ABB]: A or B or anyone or no one
+not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
+would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

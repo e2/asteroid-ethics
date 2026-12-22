@@ -1,0 +1,658 @@
+//! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
+//! small cases (`ae justify later`; ../docs/premises.md #107–#112 and #122–#139). As in wrongs.rs, agreement shows that two
+//! ways of writing a definition match, not that the definition is the right one.
+
+use rustc_hash::FxHashSet;
+
+type Check = Result<u64, String>;
+
+fn sub(a: u32, b: u32) -> bool {
+    a & !b == 0
+}
+
+fn bits(m: u32, n: u32) -> impl Iterator<Item = u32> {
+    (0..n).filter(move |i| m >> i & 1 == 1)
+}
+
+fn fail<T: std::fmt::Debug>(what: &str, case: T) -> Check {
+    Err(format!("{what}: {case:?}"))
+}
+
+/// Force on interests, by the strict reading (nothing the dialogue uses) and by R29's (of that, only what the act engages).
+fn interests() -> Check {
+    let mut cases = 0;
+    for act in 0..16 {
+        for own in 0..16 {
+            let strict = |hit: u32| hit & own == 0;
+            let except = |hit: u32| sub(hit & own, act);
+            for hit in 0..16 {
+                cases += 1;
+                if act & own == 0 && strict(hit) != except(hit) {
+                    return fail("the readings differ though nothing overlaps", (act, own, hit));
+                }
+                if own == 15 && except(hit) != sub(hit, act) {
+                    return fail("whole body", (act, hit));
+                }
+            }
+            if act & own != 0 && (0..16).any(|hit| sub(act, hit) && strict(hit)) {
+                return fail("a force stops an overlapping act and passes", (act, own));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Approvals: an owner agrees to a partner or takes it back, an owner leaves. The partner is in at the approval that completes the set.
+fn consent() -> Check {
+    #[derive(Clone, Copy, Debug, PartialEq)]
+    enum E {
+        Agree(u32, u32),
+        Retract(u32, u32),
+        Leave(u32),
+    }
+    let mut evs = Vec::new();
+    for x in 0..3 {
+        evs.push(E::Leave(x));
+        for y in (0..3).filter(|&y| y != x) {
+            evs.extend([E::Agree(x, y), E::Retract(x, y)]);
+        }
+    }
+    let mut cases = 0;
+    // (owners, approvals standing as pairs, the history)
+    let mut layer: Vec<(u32, u32, Vec<E>)> = vec![(1, 0, vec![])];
+    for _ in 0..5 {
+        let mut next = Vec::new();
+        for (owners, said, h) in &layer {
+            for &e in &evs {
+                let (mut o, mut s, mut h2) = (*owners, *said, h.clone());
+                let pair = |x: u32, y: u32| 1 << (3 * x + y);
+                match e {
+                    E::Agree(x, y) if o >> x & 1 == 1 && o >> y & 1 == 0 => {
+                        s |= pair(x, y);
+                        if bits(o, 3).all(|z| s & pair(z, y) != 0) {
+                            o |= 1 << y;
+                            (0..3).for_each(|z| s &= !pair(z, y));
+                        }
+                    }
+                    E::Retract(x, y) => s &= !pair(x, y),
+                    E::Leave(x) => {
+                        o &= !(1 << x);
+                        (0..3).for_each(|z| s &= !pair(x, z));
+                    }
+                    _ => {}
+                }
+                h2.push(e);
+                cases += 1;
+                // the approvals that let someone in are used up
+                if bits(o & !owners, 3).any(|y| (0..3).any(|z| s & pair(z, y) != 0)) {
+                    return fail("an approval outlives the admission", h2);
+                }
+                // whoever came in has the word of every owner there was, given and not taken back since
+                for y in bits(o & !owners, 3) {
+                    for x in bits(*owners, 3) {
+                        let last = h2.iter().rev().find(|k| matches!(**k, E::Agree(a, b) | E::Retract(a, b) if (a, b) == (x, y)));
+                        if !matches!(last, Some(E::Agree(..))) {
+                            return fail("in without an owner's word", h2);
+                        }
+                    }
+                }
+                if !(0..3).all(|x| (0..3).all(|y| s & pair(x, y) == 0 || o >> x & 1 == 1)) {
+                    return fail("an approval of one that is no owner stands", h2);
+                }
+                next.push((o, s, h2));
+            }
+        }
+        // the history is needed only to look back: keep one for each state and each set of last words
+        let mut seen = FxHashSet::default();
+        next.retain(|(o, s, h)| {
+            let words: Vec<bool> = (0..9).map(|k| h.iter().rev().find_map(|e| match *e { E::Agree(a, b) if 3 * a + b == k => Some(true), E::Retract(a, b) if 3 * a + b == k => Some(false), _ => None }).unwrap_or(false)).collect();
+            seen.insert((*o, *s, words))
+        });
+        layer = next;
+    }
+    Ok(cases)
+}
+
+/// A thing that holds `k` users: come in while there is room, stay until you leave. With one place it is title.
+fn crowd() -> Check {
+    let mut cases = 0;
+    for k in 1..4u32 {
+        let mut layer = vec![0u32];
+        for _ in 0..5 {
+            let mut next = Vec::new();
+            for &inside in &layer {
+                for x in 0..4 {
+                    let may = inside >> x & 1 == 1 || inside.count_ones() < k;
+                    let after = if may { inside | 1 << x } else { inside };
+                    cases += 1;
+                    if after.count_ones() > k || !sub(inside, after) {
+                        return fail("too many in, or one put out", (k, inside, x));
+                    }
+                    if !may && inside.count_ones() != k {
+                        return fail("refused though there is room", (k, inside, x));
+                    }
+                    if k == 1 && may != (inside == 0 || inside == 1 << x) {
+                        return fail("one place isn't title", (inside, x));
+                    }
+                    next.extend([after, inside & !(1 << x)]);
+                }
+            }
+            next.sort();
+            next.dedup();
+            layer = next;
+        }
+    }
+    Ok(cases)
+}
+
+/// The needy first, for a thing nobody uses: where nobody is in need it is shut to all, and one it refuses gets in by wasting
+/// what it has.
+fn need() -> Check {
+    let mut cases = 0;
+    let first = |has: [u32; 3], y: usize| has[y] == 0;
+    let repaired = |has: [u32; 3], y: usize| has[y] == 0 || has.iter().all(|&n| n > 0);
+    for code in 0..27u32 {
+        let has = [code % 3, code / 3 % 3, code / 9];
+        cases += 1;
+        if has.iter().all(|&n| n > 0) && ((0..3).any(|y| first(has, y)) || !(0..3).all(|y| repaired(has, y))) {
+            return fail("nobody in need", has);
+        }
+        for y in 0..3 {
+            let mut wasted = has;
+            wasted[y] = 0;
+            if !repaired(wasted, y) {
+                return fail("wasting didn't pay", (has, y));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Evidence: who may only look keeps the thing as it was until the claim closes; a defence is sure if the thing or a copy is
+/// there, whatever the witness does.
+fn evidence() -> Check {
+    let mut cases = 0;
+    for (intact, copy, witness) in (0..8).map(|m| (m & 1 != 0, m & 2 != 0, m & 4 != 0)) {
+        let sure = [false, true].iter().all(|&speaks| intact || copy || witness && speaks);
+        cases += 1;
+        if sure != (intact || copy) {
+            return fail("a sure defence", (intact, copy, witness));
+        }
+    }
+    // events: 0 look, 1 alter, 2 close
+    for h in 0..729u32 {
+        let evs: Vec<u32> = (0..6).map(|i| h / 3u32.pow(i) % 3).collect();
+        let mut open = true;
+        let mut lawful = true;
+        let mut altered_open = false;
+        for e in evs {
+            lawful &= !(open && e == 1);
+            altered_open |= open && e == 1;
+            open &= e != 2;
+        }
+        cases += 1;
+        if lawful && altered_open {
+            return fail("altered while the claim was open", h);
+        }
+    }
+    Ok(cases)
+}
+
+/// Three uses of a thing: of all relations of barring, only "would stop it" refuses all that stops a standing use and nothing
+/// else; and a sole user keeps everyone out exactly when each use would stop one of its own.
+fn whole() -> Check {
+    let mut cases = 0;
+    for stops in 0..512u32 {
+        let stop = |u: u32, v: u32| stops >> (3 * u + v) & 1 == 1;
+        for bars in 0..512u32 {
+            let refused = |u: u32, v: u32| bars >> (3 * u + v) & 1 == 1;
+            cases += 1;
+            let meets = (0..3).all(|u| (0..3).all(|v| (!stop(u, v) || refused(u, v)) && (!refused(u, v) || stop(u, v))));
+            if meets != (bars == stops) {
+                return fail("another barring passes", (stops, bars));
+            }
+        }
+        for own in 0..8u32 {
+            cases += 1;
+            let shut = (0..3).all(|v| bits(own, 3).any(|u| stop(u, v)));
+            let gets_in = (0..3).any(|v| !bits(own, 3).any(|u| stop(u, v)));
+            if shut == gets_in {
+                return fail("the whole", (stops, own));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Shares: every table of what claims get when one, two and three have come, against taking turns. With goods enough for all
+/// it is each wrong answering for what it added (#123).
+fn turns() -> Check {
+    let mut cases = 0;
+    for a in 0..6u32 {
+        for code in 0..27u32 {
+            let d = [code % 3, code / 3 % 3, code / 9];
+            let turn = |i: usize| d[i].min(a.saturating_sub(d[..i].iter().sum()));
+            let mut found = 0;
+            for t in 0..729u32 {
+                let v = |k: u32| t / 3u32.pow(k) % 3;
+                let (one, two, three) = ([v(0)], [v(1), v(2)], [v(3), v(4), v(5)]);
+                cases += 1;
+                let all = one[0] == a.min(d[0]) && two.iter().sum::<u32>() == a.min(d[0] + d[1]) && three.iter().sum::<u32>() == a.min(d.iter().sum());
+                if all && two[0] == one[0] && three[..2] == two {
+                    found += 1;
+                    if (0..3).any(|i| three[i] != turn(i)) {
+                        return fail("another division passes", (a, d, three));
+                    }
+                }
+            }
+            if found != 1 {
+                return fail("not exactly one division", (a, d, found));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Averting under the cap: a victim that picks what costs it least loses nothing and leaves the least lost.
+fn averting() -> Check {
+    let mut cases = 0;
+    for loss in 0..12u32 {
+        for cost in 0..12u32 {
+            let owed = loss.min(cost);
+            let bears = |averts: bool| (if averts { cost } else { loss }) - owed;
+            cases += 1;
+            for averts in [false, true] {
+                let lost = if averts { cost } else { loss };
+                if (bears(averts) == 0) != (lost == loss.min(cost)) {
+                    return fail("the cap", (loss, cost, averts));
+                }
+            }
+            if bears(false).min(bears(true)) != 0 {
+                return fail("no way to bear nothing", (loss, cost));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// What three robots are entitled to before and after a good is gone: if only the first's changes it bears all; if it bears less
+/// another loses, if more another gains.
+fn bearer() -> Check {
+    let mut cases = 0;
+    for f in 0..64u32 {
+        for g in 0..64u32 {
+            let v = |c: u32| [c % 4, c / 4 % 4, c / 16];
+            let (f, g) = (v(f), v(g));
+            let (sf, sg) = (f.iter().sum::<u32>(), g.iter().sum::<u32>());
+            if sg > sf {
+                continue;
+            }
+            let n = sf - sg;
+            cases += 1;
+            let bears = f[0] as i32 - g[0] as i32;
+            if f[1..] == g[1..] && bears != n as i32 {
+                return fail("others the same", (f, g));
+            }
+            if bears < n as i32 && !(1..3).any(|y| g[y] < f[y]) || bears > n as i32 && !(1..3).any(|y| g[y] > f[y]) {
+                return fail("nobody else changed", (f, g));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Uses of six rounds by one that could be at it only in some: shut at `t` exactly if a use fitting what was seen has rounds to
+/// come, exactly if it could still come back.
+fn pauses() -> Check {
+    let mut cases = 0;
+    for can in 0..64u32 {
+        for seen in (0..64u32).filter(|&u| sub(u, can)) {
+            for t in 0..6 {
+                let past = (1 << t) - 1;
+                let more = (0..64u32).any(|v| sub(v, can) && v & past == seen & past && v & !past != 0);
+                cases += 1;
+                if more != (can & !past != 0) {
+                    return fail("shut or open", (can, seen, t));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Fit: a state meets every condition that held whenever the use was seen to go on exactly if it is one of those seen; and
+/// whatever goes from seen states to seen states keeps it so.
+fn fitness() -> Check {
+    let mut cases = 0;
+    for seen in 0..16u32 {
+        for s in 0..4 {
+            let fit = (0..16u32).filter(|&n| sub(seen, n)).all(|n| n >> s & 1 == 1);
+            cases += 1;
+            if fit != (seen >> s & 1 == 1) {
+                return fail("fit", (seen, s));
+            }
+        }
+        for visit in 0..256u32 {
+            let to = |s: u32| visit >> (2 * s) & 3;
+            let keeps = bits(seen, 4).all(|s| seen >> to(s) & 1 == 1);
+            cases += 1;
+            if keeps && bits(seen, 4).any(|s| seen >> to(to(to(s))) & 1 == 0) {
+                return fail("visits together", (seen, visit));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Who is held: a debtor let go that earns pays in the end, held it never does; "until it settles" and "while a life is at
+/// stake" part from "killers only" exactly at those who can't pay and at blows that failed.
+fn holding() -> Check {
+    let mut cases = 0;
+    for debt in 0..8u32 {
+        for earns in 0..4u32 {
+            let (mut free, held) = (debt, debt);
+            (0..debt).for_each(|_| free = free.saturating_sub(earns));
+            cases += 1;
+            if earns > 0 && free != 0 || debt > 0 && held == 0 || earns == 0 && free != debt {
+                return fail("a debt", (debt, earns));
+            }
+        }
+    }
+    for code in 0..16u32 {
+        let (died, lethal, pays, pardoned) = (code & 1 != 0, code & 3 != 0, code & 4 != 0, code & 8 != 0);
+        let killers = died && !pardoned;
+        cases += 1;
+        if ((died || !pays) && !pardoned) != killers && !(!died && !pays && !pardoned) {
+            return fail("until it settles", code);
+        }
+        if (lethal && !pardoned) != killers && !(!died && lethal && !pardoned) {
+            return fail("a life at stake", code);
+        }
+    }
+    Ok(cases)
+}
+
+/// Goods passed on: every two deals among three robots, with every claim on them. What the creditor reaches never falls, and only
+/// the giver's own shrinks; less of the claim passed on would cost the creditor.
+fn deals() -> Check {
+    let mut cases = 0;
+    let reach = |s: &[(u32, u32); 3]| s.iter().map(|&(has, claim)| has.min(claim)).sum::<u32>();
+    let own = |(has, claim): (u32, u32)| has.saturating_sub(claim);
+    let mut seen = FxHashSet::default();
+    let mut layer: Vec<[(u32, u32); 3]> = (0..4096u32).map(|c| [(c & 3, c >> 2 & 3), (c >> 4 & 3, c >> 6 & 3), (c >> 8 & 3, c >> 10 & 3)]).collect();
+    for _ in 0..2 {
+        let mut next = Vec::new();
+        for s in &layer {
+            for (x, z) in [(0, 1), (0, 2), (1, 0), (1, 2), (2, 0), (2, 1)] {
+                for n in 1..=s[x].0 {
+                    let goes = s[x].0.min(s[x].1).saturating_sub(s[x].0 - n);
+                    let with = |p: u32| {
+                        let mut t = *s;
+                        t[x] = (s[x].0 - n, s[x].1.saturating_sub(p));
+                        t[z] = (s[z].0 + n, s[z].1 + p);
+                        t
+                    };
+                    let t = with(goes);
+                    cases += 1;
+                    if reach(&t) < reach(s) {
+                        return fail("out of reach", (s, x, z, n));
+                    }
+                    if (0..3).any(|y| y != x && own(t[y]) < own(s[y])) {
+                        return fail("someone else lost by it", (s, x, z, n));
+                    }
+                    // what the giver still answers for and the part that went: one unit less wouldn't do
+                    if goes > 0 && (s[x].0 - n).min(s[x].1) + goes - 1 >= s[x].0.min(s[x].1) {
+                        return fail("less would have done", (s, x, z, n));
+                    }
+                    // using it up costs the creditor as much
+                    if s[x].0.min(s[x].1) - (s[x].0 - n).min(s[x].1) != goes {
+                        return fail("used up", (s, x, n));
+                    }
+                    if seen.insert(t) {
+                        next.push(t);
+                    }
+                }
+            }
+        }
+        layer = next;
+    }
+    Ok(cases)
+}
+
+/// The places of a debtor (robot 0) that owes two rounds to a creditor (1), and another (2): lending, taking in, walking away,
+/// taking up, collecting and further wrongs, seven events deep. While anything is owed that was once in reach, some place answers for it.
+fn places() -> Check {
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+    struct P {
+        owners: u32,
+        lent: bool,
+        /// rounds of the debt it answers for, whoever has it
+        lien: u32,
+    }
+    #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+    struct S {
+        p: [P; 2],
+        owes: u32,
+        /// rounds that were in reach and haven't been collected
+        due: u32,
+    }
+    let free = |p: &P| p.owners == 1 && !p.lent;
+    let mut cases = 0;
+    let none = P { owners: 0, lent: false, lien: 0 };
+    let mut seen = FxHashSet::default();
+    let mut layer = vec![S { p: [P { owners: 1, ..none }, none], owes: 2, due: 2 }];
+    for _ in 0..7 {
+        let mut next = Vec::new();
+        for s in &layer {
+            for q in 0..2 {
+                let mut outs: Vec<S> = Vec::new();
+                let mut set = |f: &dyn Fn(&mut S)| {
+                    let mut t = *s;
+                    f(&mut t);
+                    outs.push(t);
+                };
+                if free(&s.p[q]) {
+                    set(&|t| t.p[q].lent = true);
+                    set(&|t| t.p[q].owners |= 4);
+                }
+                if s.p[q].lent {
+                    set(&|t| t.p[q].lent = false);
+                }
+                for x in bits(s.p[q].owners, 3) {
+                    set(&|t| {
+                        t.p[q].owners &= !(1 << x);
+                        t.p[q].lent &= t.p[q].owners != 0;
+                    });
+                }
+                if s.p[q].owners == 0 {
+                    set(&|t| t.p[q].owners = 1);
+                    set(&|t| t.p[q].owners = 4);
+                }
+                if s.owes > 0 && (free(&s.p[q]) || s.p[q].lien > 0) {
+                    set(&|t| {
+                        t.owes -= 1;
+                        t.due = t.due.saturating_sub(1);
+                        if !free(&t.p[q]) {
+                            t.p[q].lien -= 1;
+                        }
+                    });
+                }
+                if s.owes < 3 {
+                    set(&|t| t.owes += 1); // another wrong
+                }
+                for mut t in outs {
+                    if !t.p.iter().any(free) {
+                        for r in 0..2 {
+                            if free(&s.p[r]) {
+                                t.p[r].lien = t.p[r].lien.max(t.owes);
+                            }
+                        }
+                    }
+                    cases += 1;
+                    if t.p.iter().any(free) {
+                        t.due = t.owes;
+                    } else if t.due > t.owes || t.due > 0 && !t.p.iter().any(|p| p.lien >= t.due) {
+                        return fail("shut out", (s, t));
+                    }
+                    for r in 0..2 {
+                        if t.p[r].lien > s.p[r].lien && !free(&s.p[r]) {
+                            return fail("a place that wasn't the debtor's answers", (s, t));
+                        }
+                    }
+                    if seen.insert(t) {
+                        next.push(t);
+                    }
+                }
+            }
+        }
+        layer = next;
+    }
+    Ok(cases)
+}
+
+/// Letting an attacker go: of the 256 rules that look at which of three robots agree, one meets the conditions, whoever is in
+/// danger and whoever is warned. Robot 0 is the victim.
+fn release() -> Check {
+    let mut cases = 0;
+    for danger in 0..8u32 {
+        for warned in 0..8u32 {
+            let exposed = danger & !warned & !1;
+            let meets = |rule: u32| {
+                (0..8u32).all(|agrees| {
+                    let goes = rule >> agrees & 1 == 1;
+                    let fine = agrees & 1 == 1 && exposed & !agrees == 0;
+                    (!goes || agrees & 1 == 1) && (!goes || exposed & !agrees == 0) && (goes || !fine)
+                })
+            };
+            let found: Vec<u32> = (0..256).filter(|&r| meets(r)).collect();
+            cases += 256;
+            if found.len() != 1 {
+                return fail("not one rule", (danger, warned, found));
+            }
+            if exposed == 0 && (0..8u32).any(|a| (found[0] >> a & 1 == 1) != (a & 1 == 1)) {
+                return fail("the victim's word isn't enough", (danger, warned));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Every rule for three robots that says who may use a thing whose owner is gone, given whom its will names (none, or one of them):
+/// if names make no difference and nothing is shut to all, a thing with no will is open to all. A rule that looks at the next of kin escapes.
+fn estates() -> Check {
+    let perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    let moved = |set: u32, p: &[u32; 3]| bits(set, 3).fold(0, |m, x| m | 1 << p[x as usize]);
+    // who: 0 nobody, k + 1 robot k; the rule gives a set of users for each
+    let alike = |rule: u32| {
+        let set = |who: u32| rule >> (3 * who) & 7;
+        perms.iter().all(|p| (0..4).all(|who| set(if who == 0 { 0 } else { p[who as usize - 1] + 1 }) == moved(set(who), p)))
+    };
+    let used = |rule: u32| (0..4).all(|who| rule >> (3 * who) & 7 != 0);
+    let mut cases = 0;
+    let mut kin = 0;
+    for rule in 0..4096u32 {
+        cases += 1;
+        if alike(rule) && used(rule) {
+            if rule & 7 != 7 {
+                return fail("not open without a will", rule);
+            }
+            for h in 0..3 {
+                let others = (rule >> (3 * (h + 1)) & 7) & !(1 << h);
+                if others != 0 && others != 7 & !(1 << h) {
+                    return fail("a will tells others apart", (rule, h));
+                }
+            }
+            // read with the next of kin in the will's place: does it give the thing to the kin alone?
+            kin += (0..3).all(|k| rule >> (3 * (k + 1)) & 7 == 1 << k) as u32;
+        }
+    }
+    if kin == 0 {
+        return fail("no rule for the next of kin", kin);
+    }
+    Ok(cases)
+}
+
+/// Arrivals: the reserve stays one short of the robots at worst while every maker adds a unit.
+fn arrivals() -> Check {
+    let mut cases = 0;
+    for start in 1..5u32 {
+        for h in 0..256u32 {
+            let (mut robots, mut kept) = (start, start - 1);
+            for i in 0..8 {
+                robots += 1;
+                kept += h >> i & 1;
+                cases += 1;
+                let all = (1u32 << (i + 1)) - 1;
+                if (kept + 1 >= robots) != (h & all == all) {
+                    return fail("the reserve", (start, h, i));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
+/// Whom a rule protects: of all choices among three robots, the one that covers whoever may turn out to argue and nobody idly.
+fn protection() -> Check {
+    let mut cases = 0;
+    for argues in 0..512u32 {
+        for known in 0..8u32 {
+            let may = (0..3).filter(|y| bits(known, 3).any(|w| argues >> (3 * w + y) & 1 == 1)).fold(0u32, |m, y| m | 1 << y);
+            let safe: Vec<u32> = (0..8u32).filter(|&p| sub(may, p)).collect();
+            cases += 1;
+            if safe.iter().filter(|&&p| sub(p, may)).collect::<Vec<_>>() != [&may] {
+                return fail("not one rule", (argues, known));
+            }
+            if may != 7 && safe.len() < 2 {
+                return fail("one rule without R30", (argues, known));
+            }
+            if bits(known, 3).any(|w| {
+                let less = known & !(1 << w);
+                (0..3).any(|y| bits(less, 3).any(|w| argues >> (3 * w + y) & 1 == 1) && may >> y & 1 == 0)
+            }) {
+                return fail("more known, more covered", (argues, known));
+            }
+        }
+    }
+    Ok(cases)
+}
+
+pub fn report() -> String {
+    let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
+    let checks: [(&str, &str, fn() -> Check); 18] = [
+        ("force where act and dialogue share something", "#107", interests),
+        ("partners come in by every owner's word", "#108", consent),
+        ("a thing that holds so many users", "#109", crowd),
+        ("the needy first", "#110, #126", need),
+        ("evidence: access and a copy", "#111", evidence),
+        ("when uses fill the whole", "#112", whole),
+        ("claims and wrongs in turn: one division", "#123, #136", turns),
+        ("a loss its victim could have averted", "#123, #133", averting),
+        ("who bears a loss", "#124, #138", bearer),
+        ("a pause or an end", "#125, #134", pauses),
+        ("what spoils a use", "#127", fitness),
+        ("who is held, and what it does to a debt", "#130, #131", holding),
+        ("goods a debtor passes on or uses up", "#129, #136", deals),
+        ("the claim follows the place", "#132", places),
+        ("letting a held attacker go: one rule", "#135", release),
+        ("an owner gone without a will", "#137", estates),
+        ("a reserve that keeps up with arrivals", "#138", arrivals),
+        ("whom doubt protects", "#139", protection),
+    ];
+    for (what, result, check) in checks {
+        out += &match check() {
+            Ok(n) => format!("  {what:<48} {result:<11} holds in all {n} cases\n"),
+            Err(e) => format!("  {what:<48} {result:<11} FAILS: {e}\n"),
+        };
+    }
+    out += "\nnot checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which\nwould only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)\n";
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn holds() {
+        assert!(!super::report().contains("FAILS"), "{}", super::report());
+    }
+}
