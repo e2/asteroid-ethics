@@ -9,7 +9,7 @@
 
 use crate::ctx::{bit, members_of, pair_bit, subsets, Ctx, Norm, COVER, DEFER};
 use crate::grammar::{Tag, Verdict};
-use crate::params::{Burdens, Custodians, Preempt, Custody, Defence, Disguise, Record, Rule, Shun, Unit, Units, MAX_D};
+use crate::params::{Burdens, Custodians, Preempt, Custody, Defence, Disguise, Estate, Killer, Record, Rule, Shun, Unit, Units, MAX_D};
 use crate::state::{flag, tag_bit, tags_of, wrong, DProp, NOBODY, FAct, FOpt, Mid, Move, Moves, Resp, Slip, State, Strike};
 use rustc_hash::FxHashMap;
 
@@ -378,8 +378,21 @@ fn enforce_core(ctx: &Ctx, st: &State, pick: Option<Units>) -> State {
                 s.flags |= if t >= ctx.nf { flag::D_REMOVED } else { flag::F_KILLED_BY_F };
                 continue;
             }
-            let i = ctx.di(t);
             s.disabled |= bit(t);
+            if t < ctx.nf {
+                s.flags |= flag::STOPPED; // a functional unit that killed (it was compromised), and isn't removed
+                continue;
+            }
+            let i = ctx.di(t);
+            if s.wrong[i] == wrong::KILL {
+                s.flags |= flag::STOPPED;
+                if ctx.p.killer == Killer::Held {
+                    s.bad &= !(1 << i);
+                    kept |= bit(t); // it stays revealed, and is disabled again next round
+                    continue;
+                }
+                s.victim[i] = NOBODY;
+            }
             if s.wrong[i] == wrong::IMPOSE {
                 s.flags |= flag::RETURNED; // disabled for a round, as it disabled its victim: the burden returned
             }
@@ -814,7 +827,7 @@ pub fn propose(ctx: &Ctx, st: &State, mid: Mid, i: usize, prop: DProp) -> Mid {
                     s.revealed &= !fb;
                     if author {
                         count_victim(ctx, s, f); // the deceiver destroyed it: a kill
-                        note_wrong(s, i, wrong::KILL, f);
+                        note_wrong(ctx, s, i, wrong::KILL, f);
                     } else {
                         s.flags |= flag::F_SELF_DESTROYED;
                     }
@@ -822,7 +835,7 @@ pub fn propose(ctx: &Ctx, st: &State, mid: Mid, i: usize, prop: DProp) -> Mid {
                     s.tags |= tag_bit(f, t);
                     if author {
                         s.hacked[i] |= fb;
-                        note_wrong(s, i, wrong::HACK, NOBODY);
+                        note_wrong(ctx, s, i, wrong::HACK, NOBODY);
                     }
                 }
                 if author {
@@ -869,12 +882,12 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
         }
         Strike::Take(f) if s.alive & bit(f) != 0 => {
             s.bad |= 1 << i;
-            note_wrong(s, i, wrong::TAKE, NOBODY);
+            note_wrong(ctx, s, i, wrong::TAKE, NOBODY);
             s.flags |= flag::TOOK;
             witnessed(ctx, s, i, bit(f)); // seen only by its victim
         }
         Strike::Kill(f) if s.alive & bit(f) != 0 && record == Record::Private => {
-            note_wrong(s, i, wrong::KILL, f);
+            note_wrong(ctx, s, i, wrong::KILL, f);
             remove_unit(ctx, s, f); // nobody alive saw it
             s.revealed &= !bit(f);
             s.bad |= 1 << i;
@@ -882,7 +895,7 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
             witnessed(ctx, s, i, 0);
         }
         Strike::Kill(f) if s.alive & bit(f) != 0 => {
-            note_wrong(s, i, wrong::KILL, f);
+            note_wrong(ctx, s, i, wrong::KILL, f);
             remove_unit(ctx, s, f);
             s.revealed = (s.revealed & !bit(f)) | d;
             s.bad |= 1 << i;
@@ -891,7 +904,7 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
         // the target fell to another D this round
         Strike::Kill(f) if before & bit(f) != 0 && record != Record::Private => {
             s.revealed |= d;
-            note_wrong(s, i, wrong::KILL, f);
+            note_wrong(ctx, s, i, wrong::KILL, f);
             s.bad |= 1 << i;
         }
         Strike::Take(f) if before & bit(f) != 0 && record == Record::Possession => {
@@ -902,7 +915,7 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
         }
         Strike::Take(f) if before & bit(f) != 0 => {
             s.bad |= 1 << i; // its only witness is dead
-            note_wrong(s, i, wrong::TAKE, NOBODY);
+            note_wrong(ctx, s, i, wrong::TAKE, NOBODY);
             s.flags |= flag::TOOK;
         }
         // a burden: whoever holds it can't propose next round; who holds what is seen by all (W3)
@@ -911,7 +924,7 @@ pub fn strike_d(ctx: &Ctx, mid: Mid, i: usize, k: Strike) -> Mid {
             s.flags |= flag::IMPOSED;
             // under contact, grading by consequence (C11) makes the imposition what it causes: a silencing
             if ctx.p.burdens == Burdens::Instrument || ctx.p.consequence {
-                note_wrong(s, i, wrong::IMPOSE, NOBODY);
+                note_wrong(ctx, s, i, wrong::IMPOSE, NOBODY);
                 s.revealed |= d;
             }
         }
@@ -945,11 +958,17 @@ fn count_victim(ctx: &Ctx, s: &mut State, f: Unit) {
 }
 
 /// Record the worst unanswered wrong of D number i (a kill outweighs a taking; the first victim counts).
-fn note_wrong(s: &mut State, i: usize, w: u8, victim: Unit) {
+fn note_wrong(ctx: &Ctx, s: &mut State, i: usize, w: u8, victim: Unit) {
     if wrong::rank(w) > wrong::rank(s.wrong[i]) {
         s.wrong[i] = w;
     }
-    if victim != NOBODY && s.victim[i] == NOBODY {
+    // the estate rule binds whoever agreed to it by joining: a member when it killed
+    let bound = match ctx.p.estate {
+        Estate::Agreed => s.outside & bit(ctx.d_unit(i)) == 0,
+        Estate::Victim => true,
+        Estate::Own => false,
+    };
+    if bound && victim != NOBODY && s.victim[i] == NOBODY {
         s.victim[i] = victim;
     }
 }
@@ -991,7 +1010,7 @@ pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
                             count_victim(ctx, s, v);
                         }
                         if s.alive & bit(dj) != 0 {
-                            note_wrong(s, j, wrong::KILL, v);
+                            note_wrong(ctx, s, j, wrong::KILL, v);
                             s.revealed |= bit(dj);
                         }
                     }

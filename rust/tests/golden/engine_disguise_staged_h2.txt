@@ -1,7 +1,7 @@
 # report --disguise author --staged on 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 985,844,595   unique conclusions: 11   distinct end states: 13,682
+total scenarios: 985,844,595   unique conclusions: 11   distinct end states: 13,698
   396,447,180   40.21%  SUCCESS: D dismantled for a kill, 1 F lost
   207,550,980   21.05%  SUCCESS: D paid restitution, 0 F lost
   183,137,760   18.58%  SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost

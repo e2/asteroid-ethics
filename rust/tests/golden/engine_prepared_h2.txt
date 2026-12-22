@@ -50,7 +50,7 @@ total scenarios: 514,441,893   unique conclusions: 23   distinct end states: 36,
   remedy:  99.89% remedied or none,   0.11% proven but unremedied,   0.00% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
-total scenarios: 601,483,008   unique conclusions: 7   distinct end states: 7,512
+total scenarios: 601,483,008   unique conclusions: 7   distinct end states: 7,516
   276,734,640   46.01%  SUCCESS: D paid restitution, 0 F lost
   138,367,320   23.00%  SUCCESS: what D took was seized back, 0 F lost
    69,183,660   11.50%  SUCCESS: D never attacked, 0 F lost

@@ -74,7 +74,7 @@ total scenarios: 450,269,100,193,617   unique conclusions: 7   distinct end stat
   remedy:  54.20% remedied or none,  45.80% proven but unremedied,   0.00% unproven
 
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
-total scenarios: 516,977,166,162,492   unique conclusions: 19   distinct end states: 121,776
+total scenarios: 516,977,166,162,492   unique conclusions: 19   distinct end states: 121,780
   179,466,877,612,200   34.71%  SUCCESS: D paid restitution, 0 F lost
   134,233,758,770,034   25.97%  SUCCESS: D dismantled for a kill, 1 F lost
    81,873,236,848,104   15.84%  SUCCESS: what D took was seized back, 0 F lost

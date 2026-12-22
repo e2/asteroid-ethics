@@ -239,6 +239,52 @@ pub enum Custodians {
     Anyone,
 }
 
+/// Whose heir receives a killer's estate (docs/kernel.md §3.3).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Estate {
+    /// its victim's, if it was a member when it killed (members agree to this on joining); an outsider's estate
+    /// goes by its own will
+    Agreed,
+    /// its victim's always, whether it agreed or not
+    Victim,
+    /// its own always
+    Own,
+}
+
+impl Estate {
+    pub fn parse(s: &str) -> Option<Estate> {
+        Some(match s {
+            "agreed" => Estate::Agreed,
+            "victim" => Estate::Victim,
+            "own" => Estate::Own,
+            _ => return None,
+        })
+    }
+}
+
+/// What the members do with a unit proven to have killed (docs/kernel.md §5.3).
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Killer {
+    /// it is removed for good. Its act is over, and disabling would stop another, so necessity (R29) doesn't
+    /// permit this (premises.md #121)
+    Removed,
+    /// it is disabled for the round, like any other aggressor
+    Disabled,
+    /// it is disabled in every round in which someone able with proof disables it (restraint after the act: R7‴)
+    Held,
+}
+
+impl Killer {
+    pub fn parse(s: &str) -> Option<Killer> {
+        Some(match s {
+            "removed" => Killer::Removed,
+            "disabled" => Killer::Disabled,
+            "held" => Killer::Held,
+            _ => return None,
+        })
+    }
+}
+
 /// One scenario family: everything the counts depend on, except the horizon.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub struct Params {
@@ -319,18 +365,22 @@ pub struct Params {
     /// a price (with transfer): the robot that receives a drone owes the other owner a good, paid at the start
     /// of the next round it works; if it is removed first, the debt passes with its estate
     pub price: bool,
+    /// whose heir receives a killer's estate
+    pub estate: Estate,
+    /// what is done with a proven killer
+    pub killer: Killer,
 }
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, consequence: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, consequence: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Removed }
     }
 }
 
 impl Params {
     /// Parse the scenario options of the command line; returns the other arguments.
     /// --nf N --nd N --nl N --defence all|choice|hired --surcharge on|off --disguise off|speech|author --staged on|off --preempt off|first|always|armed|may --burdens off|instrument|contact --spread on|off --consequence on|off --strength N --delay on|off --wills on|off --ostracism on|off --admission on|off --classes C --j3 J --without RULE --record R --prepared on|off --late on|off
-    /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off
+    /// --slips N --pledge N --drone M --drones N --custody begun|future|custodial --commission on|off --fiduciary on|off --custodians owner|anyone --transfer on|off --price on|off --killer removed|disabled|held --estate agreed|victim|own
     pub fn parse(args: &[String]) -> (Params, Vec<String>) {
         let mut p = Params::default();
         let mut rest = Vec::new();
@@ -384,6 +434,8 @@ impl Params {
                         x => panic!("custodians: owner anyone, not {x}"),
                     }
                 }
+                "--estate" => p.estate = Estate::parse(&val(&mut i)).expect("estate: agreed victim own"),
+                "--killer" => p.killer = Killer::parse(&val(&mut i)).expect("killer: removed disabled held"),
                 "--custody" => p.custody = Custody::parse(&val(&mut i)).expect("custody: begun future custodial"),
                 _ => rest.push(a.to_string()),
             }

@@ -3,13 +3,13 @@
 use crate::ctx::{bit, Ctx, DEFER};
 use crate::engine::{f_options, step};
 use crate::outcome::Outcome;
-use crate::params::{Burdens, Custodians, Custody, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
+use crate::params::{Killer, Burdens, Custodians, Custody, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
 use crate::search::{commas, key_of, period, reach, run, Counts, Key, Reach};
 use crate::state::{flag, FAct, State};
 use rayon::prelude::*;
 use rustc_hash::{FxHashMap, FxHashSet};
 
-pub const NAMES: [&str; 19] = ["ablation", "resolutions", "world", "mistakes", "deviations", "sampled", "coalition", "defence", "evidence", "authority", "coverage", "deterrable", "custody", "revision", "dominance", "conventions", "mixed", "drones", "fleets"];
+pub const NAMES: [&str; 20] = ["ablation", "resolutions", "world", "mistakes", "deviations", "sampled", "coalition", "defence", "evidence", "authority", "coverage", "deterrable", "custody", "revision", "dominance", "conventions", "mixed", "drones", "fleets", "killers"];
 
 pub fn by_name(name: &str) -> Option<String> {
     Some(match name {
@@ -29,6 +29,7 @@ pub fn by_name(name: &str) -> Option<String> {
         "revision" => crate::evidence::revision(2, 3),
         "dominance" => crate::dominance::dominance(6),
         "conventions" => conventions(),
+        "killers" => killers(),
         "mixed" => crate::mixed::mixed(4),
         "drones" => drones(),
         "fleets" => fleets(),
@@ -374,5 +375,41 @@ pub fn fleets() -> String {
     out += "two drones: F4 is the first owner's drone, F3 the second's; F1 and F2 operate them\n";    out += "transfers: a custodian may deliver its drone, once, to a working robot of the other owner\n";    out += "for a price: the receiver owes the other owner a good, paid when it next works; if it is removed first the\n";
     out += "debt passes with its estate (to its owner's robots, else by will), and is lost only with no heir; the seller's\n";
     out += "claim passes with its estate too, and, with no heir, lapses: the owner's claim outlives its robots, unenforced\n";
+    out
+}
+
+/// What a community loses if a proven killer isn't removed (premises.md #121): removal, disabling it for the
+/// round, and holding it, in small worlds. Corroboration: it says what a rule costs, not whether it is just.
+pub fn killers() -> String {
+    let base = Params::default();
+    let worlds: [(&str, Params, usize); 7] = [
+        ("2F", base, 2),
+        ("2F", base, 3),
+        ("3F", Params { nf: 3, ..base }, 2),
+        ("3F, 1 class", Params { nf: 3, classes: 1, ..base }, 3),
+        ("2F, a kill shows beforehand", Params { prepared: true, ..base }, 3),
+        ("2F, defence by choice", Params { defence: Defence::Choice, ..base }, 2),
+        ("2F, violence seen only", Params { record: Record::Violent, ..base }, 2),
+    ];
+    let mut out = String::from("a proven killer removed, disabled for the round, or held while someone able holds it: share of scenarios, 1 D\n");
+    out += &format!("  {:30} {:>2} {:>19} {:>19} {:>19}\n", "world", "h", "removed", "disabled", "held");
+    out += &format!("  {:30} {:>2} {:>10} {:>8} {:>10} {:>8} {:>10} {:>8}\n", "", "", "failing", "no F", "failing", "no F", "failing", "no F");
+    for (label, p, h) in worlds {
+        out += &format!("  {label:30} {h:>2}");
+        for killer in [Killer::Removed, Killer::Disabled, Killer::Held] {
+            let (res, _) = run(&Ctx::new(Params { killer, ..p }), h);
+            out += &format!(" {:9.2}% {:7.2}%", share(&res, |o| !o.is_success()), share(&res, |o| o.fails & (1 << 7) != 0));
+        }
+        out += "\n";
+    }
+    out += "failing: some failure atom; no F: no functional unit left. A story with a kill branches little, so shares\n";
+    out += "understate it; whether any story fails, at any length (every reachable state, 2F and 1 D):\n";
+    for (label, p) in [("a kill comes without warning", base), ("a kill shows beforehand", Params { prepared: true, ..base })] {
+        for (name, killer) in [("removed", Killer::Removed), ("disabled", Killer::Disabled), ("held", Killer::Held)] {
+            let r = crate::search::reach_with(&Ctx::new(Params { killer, ..p }), None, false);
+            let v = if let Some(h) = r.fails.iter().map(|f| f.1).min() { format!("fails from round {h}") } else if r.closed { "never fails".into() } else { "not closed".into() };
+            out += &format!("  {label:30} {name:10} {v}\n");
+        }
+    }
     out
 }

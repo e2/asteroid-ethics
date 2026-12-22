@@ -287,7 +287,7 @@ refuses (`wide_spare`). So proportionate defence, up to the act's degree whether
 
 **Necessity adopted (#118).** The author took the narrower reading: an act doesn't shield what must be taken to stop it (R29 as it now stands). The act's degree is then a
 ceiling. In doubt a defender may take up to the least known to be enough, or else the least that might be, and is judged by what could be told at the time (`doubt_widens`). The
-premise asks less than before, and it is still a premise.
+premise asks less than before, and it is still a premise. It also tells against the model's own kernel, which removes a killer though disabling would stop it (`removal_excluded`, #121).
 
 ### 7. "The only standard" means the only one of this form
 

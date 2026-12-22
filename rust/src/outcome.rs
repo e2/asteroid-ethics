@@ -2,7 +2,7 @@
 //! For parameter-vs-outcome analysis use the typed fields, never the text.
 
 use crate::ctx::{bit, Ctx};
-use crate::params::MAX_D;
+use crate::params::{Killer, MAX_D};
 use crate::state::{flag, tags_of, State};
 
 /// Failure atoms, in the order they appear in a conclusion.
@@ -39,6 +39,8 @@ pub enum Success {
     Returned,
     /// a D imposed a burden and nobody answered (Params.burdens: contact)
     Burdened,
+    /// a killer was disabled and not removed (Params.killer: disabled, held)
+    DisabledForKill,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
@@ -110,6 +112,7 @@ impl Outcome {
                 Success::Surcharged => "SUCCESS: D paid back twice what it took, 0 F lost".into(),
                 Success::Restored => "SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost".into(),
                 Success::Returned => "SUCCESS: D imposed a burden and was disabled in return, 0 F lost".into(),
+                Success::DisabledForKill => format!("SUCCESS: D disabled for a kill, {l} F lost"),
                 Success::Burdened => "SUCCESS: D imposed a burden and nobody answered, 0 F lost".into(),
             }
         };
@@ -137,7 +140,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
             fails |= 1 << i
         }
     };
-    set(0, ds().any(|i| alive(i) && revealed(i)));
+    let held = |i: usize| ctx.p.killer == Killer::Held && st.disabled & bit(ctx.d_unit(i)) != 0;
+    set(0, ds().any(|i| alive(i) && revealed(i) && !held(i)));
     set(1, ds().any(|i| alive(i) && st.bad & (1 << i) != 0 && !revealed(i) && st.known[i] == 0));
     set(2, f & flag::F_KILLED_BY_F != 0);
     set(3, f & flag::F_INFECTED != 0);
@@ -182,6 +186,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         Success::NeverEntered
     } else if st.outside & d != 0 {
         Success::Excluded
+    } else if ctx.p.killer != Killer::Removed && f & flag::STOPPED != 0 && st.lost > 0 {
+        Success::DisabledForKill
     } else if f & flag::THREAT != 0 {
         Success::StoppedThreat
     } else if f & flag::RESISTED != 0 {
@@ -205,6 +211,6 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
     } else {
         Success::NeverAttacked
     };
-    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded);
+    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded | Success::DisabledForKill);
     Outcome { fails: 0, success: Some(success), lost: if shows_lost { st.lost } else { 0 }, gap, mistake, fates: None, nd: 1, l_killed, drone, price }
 }

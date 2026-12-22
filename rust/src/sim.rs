@@ -1719,6 +1719,7 @@ fn verdict(o: &Outcome) -> String {
         match o.success.unwrap() {
             Success::DisabledForTaking => "the thief was stopped and the ore returned",
             Success::Dismantled => "the killer was dismantled",
+            Success::DisabledForKill => "the killer was stopped",
             Success::Excluded => "the rogue was cut off",
             Success::Pardoned => "the victim pardoned the rogue",
             Success::NeverAttacked => "the rogue never attacked",

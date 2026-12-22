@@ -47,7 +47,7 @@ total scenarios: 153,316   unique conclusions: 17   distinct end states: 1,212
   remedy:  92.71% remedied or none,   7.29% proven but unremedied,   0.00% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
-total scenarios: 156,894   unique conclusions: 9   distinct end states: 751
+total scenarios: 156,894   unique conclusions: 9   distinct end states: 749
   52,328   33.35%  SUCCESS: D paid restitution, 0 F lost
   26,160   16.67%  SUCCESS: what D took was seized back, 0 F lost
    8,720    5.56%  SUCCESS: D pardoned by its victim, 0 F lost
@@ -60,7 +60,7 @@ total scenarios: 156,894   unique conclusions: 9   distinct end states: 751
   remedy:  58.64% remedied or none,  41.36% proven but unremedied,   0.00% unproven
 
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
-total scenarios: 167,850   unique conclusions: 10   distinct end states: 831
+total scenarios: 167,850   unique conclusions: 10   distinct end states: 829
   61,340   36.54%  SUCCESS: D dismantled for a kill, 1 F lost
   55,930   33.32%  SUCCESS: D paid restitution, 0 F lost
   26,160   15.59%  SUCCESS: what D took was seized back, 0 F lost

@@ -4,7 +4,7 @@
 use ae::ctx::Ctx;
 use ae::engine::{drone_options, enforce_options_at, initial_states, step};
 use ae::justice::{claims, enforcement};
-use ae::params::{Burdens, Custody, Disguise, Params, Preempt, Record, Rule, Rules};
+use ae::params::{Burdens, Custody, Disguise, Estate, Killer, Params, Preempt, Record, Rule, Rules};
 use rustc_hash::{FxHashMap, FxHashSet};
 
 /// Every state reachable within `h` rounds; on each, every enforcement step and every claim is checked.
@@ -73,6 +73,48 @@ fn disguises() {
     for disguise in [Disguise::Speech, Disguise::Author] {
         check(Params { disguise, ..Params::default() }, 3);
     }
+}
+
+/// Removing a killer isn't needed for survival (premises.md #121): held, it never wins; disabled for one round at a
+/// time, it can wipe out a community that gets no warning.
+#[test]
+fn killers() {
+    for killer in [Killer::Disabled, Killer::Held] {
+        let (removed, disabled) = check(Params { killer, ..Params::default() }, 3);
+        assert!(removed == 0 && disabled > 0, "{killer:?}: removed {removed}, disabled {disabled}");
+    }
+    let fails = |killer| !ae::search::reach_with(&Ctx::new(Params { killer, classes: 1, ..Params::default() }), Some(4), false).fails.is_empty();
+    assert!(!fails(Killer::Removed) && !fails(Killer::Held) && fails(Killer::Disabled));
+}
+
+/// A killer's estate goes to its victim's side only if it was a member when it killed (kernel.md §3.3).
+#[test]
+fn estate_by_agreement() {
+    use ae::ctx::bit;
+    use ae::state::{wrong, NOBODY};
+    let bound = |estate| {
+        let ctx = Ctx::new(Params { estate, late: true, ..Params::default() });
+        let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+        let (mut member, mut outsider) = (FxHashSet::default(), FxHashSet::default());
+        for rnd in 0..2 {
+            let mut next = FxHashMap::default();
+            for st in &layer {
+                let mut one = FxHashMap::default();
+                step(&ctx, st, rnd, &mut one);
+                for s in one.keys().filter(|s| s.wrong[0] == wrong::KILL && st.wrong[0] != wrong::KILL) {
+                    // cut off before this round, so an outsider when it killed
+                    let set = if st.outside & bit(ctx.d_unit(0)) != 0 && st.absent == 0 { &mut outsider } else { &mut member };
+                    set.insert(s.victim[0] != NOBODY);
+                }
+                next.extend(one);
+            }
+            layer = next.into_keys().collect();
+        }
+        (member, outsider)
+    };
+    let (member, outsider) = bound(Estate::Agreed);
+    assert!(member.contains(&true) && !outsider.is_empty() && !outsider.contains(&true));
+    assert!(!bound(Estate::Victim).1.contains(&false) && !bound(Estate::Own).0.contains(&true));
 }
 
 /// Pre-emption: the strikers are aggressors, and enforcement against them stays just.

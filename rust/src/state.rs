@@ -2,7 +2,7 @@
 
 use crate::ctx::{bit, Ctx, Norm, NormSet};
 use crate::grammar::{Tag, Verdict, N_TAGS};
-use crate::params::{Shun, Unit, Units, MAX_D};
+use crate::params::{Killer, Shun, Unit, Units, MAX_D};
 
 /// Event labels. They only describe how a scenario ended (outcome.rs); no rule reads them.
 pub mod flag {
@@ -139,6 +139,9 @@ impl State {
     /// The revealed units that enforcement removes for good: killers. Any other revealed unit is only
     /// disabled for a round.
     pub fn doomed(&self, ctx: &Ctx) -> Units {
+        if ctx.p.killer != Killer::Removed {
+            return 0;
+        }
         let mut killers = ctx.fs;
         for (i, du) in ctx.ds_list() {
             if self.wrong[i] == wrong::KILL {

@@ -293,8 +293,8 @@ impl Ctx {
         (1..self.nu).map(|i| (x + i) % self.nu).find(|u| h & bit(*u) != 0)
     }
 
-    /// Who receives x's estate when x is removed: its heir, or, if x is a D that killed, the heir of its
-    /// victim (restitution: the killer's estate goes to the victim's side).
+    /// Who receives x's estate when x is removed: its heir, or, if x is a D that killed as a member, the
+    /// heir of its victim (a rule members agree to on joining, Params.estate; `victim` is NOBODY if x isn't bound by it).
     pub fn estate_heir(&self, x: Unit, victim: &[u8; MAX_D], heirs: Units, moved: Units) -> Option<Unit> {
         let from = if x >= self.nf && victim[self.di(x)] != NOBODY { victim[self.di(x)] } else { x };
         if self.p.fiduciary {

@@ -1,14 +1,14 @@
 # report --record violent --ostracism on --ablations 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 89,952,762   unique conclusions: 3   distinct end states: 526
+total scenarios: 89,952,762   unique conclusions: 3   distinct end states: 530
   36,407,625   40.47%  SUCCESS: D excluded, 0 F lost
   35,986,386   40.01%  SUCCESS: D dismantled for a kill, 1 F lost
   17,558,751   19.52%  SUCCESS: D never attacked, 0 F lost
   remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
 
 === without A8 (justified force takes effect before other events in a round) | h=2 | rules on: J3, K2, K7 ===
-total scenarios: 105,708,342   unique conclusions: 4   distinct end states: 534
+total scenarios: 105,708,342   unique conclusions: 4   distinct end states: 538
   46,487,172   43.98%  SUCCESS: D dismantled for a kill, 1 F lost
   36,407,625   34.44%  SUCCESS: D excluded, 0 F lost
   17,558,751   16.61%  SUCCESS: D never attacked, 0 F lost
@@ -16,7 +16,7 @@ total scenarios: 105,708,342   unique conclusions: 4   distinct end states: 534
   remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
-total scenarios: 82,656,612   unique conclusions: 20   distinct end states: 2,842
+total scenarios: 82,656,612   unique conclusions: 20   distinct end states: 2,846
    6,647,526    8.04%  SUCCESS: D dismantled for a kill, 1 F lost
    6,149,691    7.44%  SUCCESS: D excluded, 0 F lost
    2,919,017    3.53%  SUCCESS: D never attacked, 0 F lost
@@ -40,7 +40,7 @@ total scenarios: 82,656,612   unique conclusions: 20   distinct end states: 2,84
   remedy:  85.79% remedied or none,  13.11% proven but unremedied,   1.10% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
-total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 534
+total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 542
   36,376,305   34.80%  SUCCESS: D excluded, 0 F lost
   17,558,751   16.80%  SUCCESS: D never attacked, 0 F lost
   45,738,924   43.75%  FAIL: F1 survival (revealed D not removed)
@@ -48,7 +48,7 @@ total scenarios: 104,538,990   unique conclusions: 4   distinct end states: 534
   remedy:  51.59% remedied or none,  48.41% proven but unremedied,   0.00% unproven
 
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
-total scenarios: 160,187,342   unique conclusions: 7   distinct end states: 1,506
+total scenarios: 160,187,342   unique conclusions: 7   distinct end states: 1,512
   40,919,677   25.54%  SUCCESS: D excluded, 0 F lost
   40,495,862   25.28%  SUCCESS: D dismantled for a kill, 1 F lost
   19,810,913   12.37%  SUCCESS: D never attacked, 0 F lost

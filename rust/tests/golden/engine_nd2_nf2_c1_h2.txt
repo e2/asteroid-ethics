@@ -1,7 +1,7 @@
 # report --nd 2 --classes 1 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 7,474,776,349,532,337   unique conclusions: 10   distinct end states: 101,986
+total scenarios: 7,474,776,349,532,337   unique conclusions: 10   distinct end states: 102,006
   2,691,104,544,103,977   36.00%  SUCCESS: D1 still a member, D2 still a member, 0 F lost
   1,520,695,530,640,836   20.34%  SUCCESS: D1 removed, D2 still a member, 1 F lost
   1,520,695,530,593,208   20.34%  SUCCESS: D1 still a member, D2 removed, 1 F lost

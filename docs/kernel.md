@@ -129,7 +129,8 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 
 **The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death nothing certain is owed in goods (premises.md #119), so a killer's whole estate can't be claimed as compensation from one that never
 agreed. Among members it is a term of joining, a covenant (premises.md #53). A promise alone wouldn't bind (#18), so it holds for what a member has set aside for it, as a pledge is, or leaves by its own will. An outsider that kills owes only what is certain, and the
-rest of its estate goes where its own will says. *The engine doesn't yet make this difference*: it gives every killer's estate to the victim's heir, whether or not the killer agreed (`estate_heir`), so its results are those of a world where everyone has.
+rest of its estate goes where its own will says. The engine makes this difference (`--estate agreed`, the default): the rule binds a killer
+that was a member when it killed. `--estate victim` is the earlier rule, for every killer, and `own` never applies it. Every outcome and share compared is the same under the first two (2F at h=3, late entry, a pledge, two Ds), since an outsider holds nothing in the engine that could pass.
 
 Force is used only against an act that already happened, or a threat whose author refused to withdraw it,
 and only a kill is answered with more than disabling for a round.
@@ -244,8 +245,13 @@ Who defends (`--defence`):
   Nothing makes anyone defend.
 - `hired`: a functional unit defends itself unless it has hired a defender (a defer of the defence class);
   every unit that has promised defence (a cover of the defence class) defends; nobody else does.
-Removing a killer answers the kill with force of the kill's degree (a strike, §3.3). In the round right
-after the kill, as here, that is proportionate defence (justification.md §4). Where proof completes later
+**Removal is no longer supported** by the premises adopted (premises.md #121). Under necessity (R29, #118) a killer may be removed only where nothing that is sure to stop it takes less, and disabling
+does. Agreeing to it beforehand doesn't help, since a body can't be let go. `--killer` chooses what is done: `removed` (the default, unchanged until the author decides), `disabled` for the round, or
+`held`, disabled in every round in which someone able with proof does it (restraint after the act, which needs R7‴). `ae variation killers` compares them. Held, a killer never wins (2F, every horizon), so survival doesn't need removal.
+Disabled for one round at a time it can wipe out a community that gets no warning, and where a kill shows beforehand (W7) it can't.
+
+How the default was justified: removing a killer answers the kill with force of the kill's degree (a strike, §3.3). In the round right
+after the kill, as here, that is defence up to the act's degree (justification.md §4), which is now a ceiling. Where proof completes later
 (the weaker records, §5.6), the removal comes after the act is over, and is permitted only under the
 lasting exemption (R7′, under which estoppel passes: premises result 24), a reading the test doesn't
 select. Either way it belongs to the victim's heir, and the others carry it out as the heir's agents unless
@@ -351,7 +357,7 @@ which functional units use force:
 | Property | |
 |---|---|
 | E1, force only on proof | a unit is removed or disabled only if proven an aggressor (revealed), armed and asked to stand down, or a debtor whose taking all saw |
-| E2, proportionate force | a unit is removed (a strike) only for a kill; any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only`, for the degree; on timing see §5.3 |
+| E2, proportionate force | a unit is removed (a strike) only for a kill, which necessity doesn't support where disabling would do (§5.3); any other aggressor is at most disabled for a round. Lean: `engine_force_permitted`, from `proportionate_only`, for the degree; on timing see §5.3 |
 | E3, claims have holders | every claim (owed, a price) is held and owed by units alive, or has lapsed. Lean: `e3`, by induction on runs |
 | E4, restitution, no more | a settlement takes from a taker no more than it took: its pledge pays at most what it owes, and no settlement takes it twice. Checked, not proved in Lean |
 | E5, mistakes repaid, never surcharged | a unit whose only wrong is an honest mistake (W8) is neither removed nor disabled for it, and the mistake is repaid in the next enforcement: what it believed doesn't matter, and it owes restitution and no more (issue 007, Devrim 2026). Checked, not proved in Lean |
@@ -393,6 +399,7 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | summaries of the norm set | `ae reach --nf 3 --maxd 3 --summary noclass\|bound\|live`: no projection of norms is a bisimulation (class erased: 9,528 of 18,508 classes behave differently; holder erased: 19,209 of 28,824; live units only: merges nothing) | — |
 | what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, so a fixpoint exists in principle, though not one a search can feasibly reach; an invariant for every horizon is one about norms (Lean `safety_every_horizon` reduces every horizon to one) | — |
 | 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
+| the counts of states in this section | taken with `--estate victim`; the default now also records whether a killer was a member, which adds a few (2F: 39,336) and changes no conclusion checked | |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
 
 What becomes of D (2F, h=3): dismantled for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,

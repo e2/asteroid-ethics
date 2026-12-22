@@ -14012,3 +14012,50 @@ theorem bargain_iff (spared risk : Nat) : (∃ pay, costs 0 risk ≤ pay ∧ pay
   exact ⟨fun ⟨p, a, b⟩ => by omega, fun h => ⟨risk, by omega, h⟩⟩
 
 end AE.Settle
+
+/-! ## What may be done to a killer (#121)
+
+The kernel removes a proven killer for good, in the round after the kill. Under necessity (#118) that needs removal to be what stops an act still going on.
+* If something sure to stop the act takes less, more isn't permitted (`more_excluded`). The kernel itself has units disabled for a round to stop an armed one, so against a kill it can stop that way removal is excluded (`removal_excluded`).
+* Removal is permitted as a last resort: where it is sure and nothing sure takes less (`last_resort`), or where nothing is sure and nothing that might do takes less (`last_resort_doubt`).
+* Once the act is over, taking nothing stops it, and nothing is permitted, holding included (`over_nothing`). So holding a killer for longer is restraint after the act, which needs the exemption until settlement (R7‴), and removing it afterwards the lasting one (R7′).
+An agreement beforehand can pass goods but not this: a promise doesn't bind, and a body is never let go (R5, #8, #18). -/
+
+namespace AE.Shield
+
+open AE.Interests (Sub)
+
+variable {I W : Type}
+
+/-- **More than something sure is not permitted.** -/
+theorem more_excluded (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (less more : I → Prop) (m : less ∈ avail) (s : Sure stops K less)
+    (sub : Sub less more) (n : ¬ Sub more less) : ¬ Allowed avail stops K more := by
+  rintro ⟨u, x, l⟩
+  rcases x with ⟨_, _, _, least⟩ | ⟨e, _⟩
+  · exact n fun i h => least less m s (fun j k => l j (sub j k)) i (l i h)
+  · exact e ⟨less, m, s⟩
+
+/-- **Removal as a last resort**: it is sure, and nothing sure takes less. -/
+theorem last_resort (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (hit : I → Prop) (m : hit ∈ avail) (s : Sure stops K hit)
+    (none : ∀ t ∈ avail, Sure stops K t → Sub t hit → Sub hit t) : Allowed avail stops K hit := ⟨hit, Or.inl ⟨⟨hit, m, s⟩, m, s, none⟩, fun _ h => h⟩
+
+theorem last_resort_doubt (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (hit : I → Prop) (m : hit ∈ avail) (s : Might stops K hit)
+    (unsure : ¬ ∃ t ∈ avail, Sure stops K t) (none : ∀ t ∈ avail, Might stops K t → Sub t hit → Sub hit t) : Allowed avail stops K hit :=
+  ⟨hit, Or.inr ⟨unsure, m, s, none⟩, fun _ h => h⟩
+
+/-- **Once the act is over nothing is permitted**: taking nothing is enough. -/
+theorem over_nothing (avail : List (I → Prop)) (stops : W → (I → Prop) → Prop) (K : W → Prop) (m : (fun _ => False) ∈ avail) (over : Sure stops K fun _ => False)
+    (hit : I → Prop) (a : Allowed avail stops K hit) (i : I) : ¬ hit i := by
+  intro h
+  exact more_excluded avail stops K _ hit m over (fun _ f => f.elim) (fun s => s i h) a
+
+/-! ### The kernel's two answers: `true` is acting this round, `false` everything after it. -/
+
+def disable : Bool → Prop := fun b => b = true
+def remove : Bool → Prop := fun _ => True
+
+/-- **Where disabling stops the act, removal is excluded.** -/
+theorem removal_excluded (stops : W → (Bool → Prop) → Prop) (K : W → Prop) (s : Sure stops K disable) : ¬ Allowed [disable, remove] stops K remove :=
+  more_excluded _ stops K disable remove (by simp) s (fun _ _ => trivial) fun f => by have := f false trivial; cases this
+
+end AE.Shield
