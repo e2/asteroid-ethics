@@ -130,6 +130,7 @@ on its own line.
 | Who may let a held attacker go (#135) | R7‴, R25, R30 |
 | Several creditors, and a debtor that uses up its goods (#136) | R5, R6, R7″, R21, R25 |
 | An owner gone without a will (#137) | R25, R30, R31, F11 |
+| Who provides for a newcomer (#138) | R5, R18, R20, R21 |
 <!-- roots:end -->
 
 ## The premises
@@ -287,6 +288,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #135 | result | Who may let a held attacker go |
 | #136 | result | Several creditors, and a debtor that uses up its goods |
 | #137 | result | An owner gone without a will |
+| #138 | result | Who provides for a newcomer |
 
 ## The dependencies
 
@@ -398,6 +400,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #135 | used by | R7‴ + R25 + R30 | `release_fixed`, `victim_enough`, `one_holds` |
 | #136 | used by | R5 + R6 + R7″ + R21 + R25 | `in_turn`, `turn_unique`, `alike_shifts`, `spoil_passes` |
 | #137 | used by | R25 + R30 + R31 + F11 | `no_will_open`, `kin_fails`, `others_alike` |
+| #138 | used by | R5 + R18 + R20 + R21 | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

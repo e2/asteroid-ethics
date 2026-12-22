@@ -379,8 +379,11 @@ who is counted. Where there is too little for all, the theory falls silent just 
 can be met by everyone at any level of supply, and one open room serves however many come. Conditional rights are also familiar: the theorem
 is fixed, and only the facts change.
 
-**What would settle it.** A rule for setting the reserve in advance that says who bears the cost of new arrivals (those who made them, perhaps), and a ground for
-the order used when there is too little.
+**What has been done (#138).** If nobody's title may shrink by another's act, whoever makes a newcomer supplies the unit it needs (`maker_supplies`), and then the reserve is never too small (`reserve_kept`), so nobody
+can dilute the others' title by building robots. Where there is too little, serving claims in the order they arose is the only full division in which an arrival takes nothing from those already there (`turn_unique`).
+
+**What remains open.** A newcomer that nobody here made has no maker to ask, and neither has one whose maker has nothing. There title still shifts with numbers. And going by arrival leaves the late with nothing, which many will
+find as hard as shifting rights.
 
 ## The method
 

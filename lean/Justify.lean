@@ -15464,3 +15464,37 @@ theorem others_alike (V : Rule R) (acts : Acts V) (alike : Alike V) (h x y : R) 
   exact this.symm
 
 end AE.Estate
+
+/-! ## Who provides for a newcomer (#138)
+
+What arguing uses up needs a reserve, one unit fewer than there are robots (#65), so each arrival calls for one more, and criticism 12 asks at whose cost. Count what each robot has title to, before (`f`) and after (`g`).
+* If the unit is to come from somebody and nobody's title is to shrink by another's act, it comes from whoever made the newcomer (`maker_supplies`); otherwise someone who did nothing loses by it (`else_shifts`). It is #124's argument, for a cost instead of a loss.
+* If every maker adds a unit for each it makes, the reserve is never too small, however many come (`reserve_kept`); if one doesn't, it can be (`reserve_short`).
+* *Too little for all.* If what there is goes to claims in turn, a later arrival never takes from an earlier one, and no other full division has that (`turn_unique`, #136). So rights needn't shift with numbers there either. The price: late arrivals may get nothing. -/
+
+namespace AE.Newcomer
+
+variable {R : Type}
+
+theorem maker_supplies (m : R) (l : List R) (f g : R → Nat) (gone : AE.Bear.total (m :: l) g + 1 = AE.Bear.total (m :: l) f) (others : ∀ y ∈ l, g y = f y) : g m + 1 = f m :=
+  AE.Bear.falls_on_doer m l f g 1 gone others
+
+theorem else_shifts (m : R) (l : List R) (f g : R → Nat) (gone : AE.Bear.total (m :: l) g + 1 = AE.Bear.total (m :: l) f) (less : f m < g m + 1) : ∃ y ∈ l, g y < f y :=
+  AE.Bear.else_innocent m l f g 1 gone less
+
+/-- The robots and the reserve after some arrivals; `true`: its maker added a unit. -/
+def world (n r : Nat) : List Bool → Nat × Nat
+  | [] => (n, r)
+  | b :: h => ((world n r h).1 + 1, (world n r h).2 + if b then 1 else 0)
+
+/-- **The reserve keeps up with any number of arrivals.** -/
+theorem reserve_kept (n r : Nat) (s : n ≤ r + 1) : ∀ h : List Bool, (∀ b ∈ h, b = true) → (world n r h).1 ≤ (world n r h).2 + 1
+  | [], _ => s
+  | b :: h, a => by
+    have := reserve_kept n r s h fun c m => a c (List.mem_cons_of_mem _ m)
+    have e := a b (List.mem_cons_self ..)
+    simp only [world, e, ite_true]; omega
+
+theorem reserve_short (n : Nat) : ¬ (world (n + 1) n [false]).1 ≤ (world (n + 1) n [false]).2 + 1 := by simp [world]
+
+end AE.Newcomer
