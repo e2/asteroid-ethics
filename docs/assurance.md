@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit b76e25d (2026-12-22, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1001 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 735 Lean theorems of that commit checked with standard axioms only (since then more have been added, 1005 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -109,6 +109,7 @@ result needs of it.
 | of a loss its victim could have averted, the lesser of the loss and the cost of averting it is owed; the victim then bears nothing exactly when it chose what loses least (#133) | `cap_least`, `prudent_free`, `whole_wastes`, `told_cap`, `no_way` | none | none | R7″, R21, R25, C12 (decided for a victim's own losses) |
 | no ground given for holding killers draws the line exactly there: doubt holds all or none, an unsettled wrong reaches those who can't pay, a life at stake reaches attacks that failed (#130) | `all_or_none`, `unsettled_line`, `stakes_line`, `free_settles`, `held_never` | none | none | R7‴ (adopted for killers), R7″, R25, F11 |
 | whoever attacked a life is held, killer or not: the line spares every debtor that is no danger to a life (#131) | `stakes_line`, `stakes_spares` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for attacks on a life), R15, R25, R28, R29 |
+| a held attacker is let go exactly when its victim agrees and everyone else in danger is warned or agrees (#135) | `release_fixed`, `victim_enough`, `all_warned`, `one_holds` | `tests/justice.rs` | none | R7‴ (adopted for attacks on a life), R25, R30 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |

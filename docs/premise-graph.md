@@ -127,6 +127,7 @@ on its own line.
 | The claim follows the good, in the combined model (#132) | R5, R7″, R18, R19, R21, R25, R30 |
 | The cap on losses that could have been averted (#133) | R7″, R21, R25 |
 | When might a use be only paused (#134) | R17, R25, F11 |
+| Who may let a held attacker go (#135) | R7‴, R25, R30 |
 <!-- roots:end -->
 
 ## The premises
@@ -281,6 +282,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #132 | result | The claim follows the good, in the combined model |
 | #133 | result | The cap on losses that could have been averted |
 | #134 | result | When might a use be only paused |
+| #135 | result | Who may let a held attacker go |
 
 ## The dependencies
 
@@ -389,6 +391,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #132 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R30 | `layer_quiet`, `lend_followed`, `admit_followed`, `leave_followed`, `cover_kept`, `only_its_own` |
 | #133 | used by | R7″ + R21 + R25 | `cap_least`, `prudent_free`, `whole_wastes`, `told_cap` |
 | #134 | used by | R17 + R25 + F11 | `lasts_iff`, `able_iff`, `gone_opens`, `plan_unseen` |
+| #135 | used by | R7‴ + R25 + R30 | `release_fixed`, `victim_enough`, `one_holds` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

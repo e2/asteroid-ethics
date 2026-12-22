@@ -15302,3 +15302,39 @@ theorem plan_unseen (O : Nat → Rule) (hidden : ∀ k k' u t, O k u t ↔ O k' 
   fun o => finishes (t + 1) u t ⟨t, Nat.le_refl _, Nat.lt_succ_self _⟩ ((hidden k (t + 1) u t).1 o)
 
 end AE.Pause
+
+/-! ## Who may let a held attacker go (#135)
+
+The author's decision: an attacker held for an attack on a life (#131) is let go only if that puts nobody else at risk without warning. `agrees y`: `y` agrees to it; `danger y`: the attack, if it goes on, may be on `y`; `warned y`: it would show beforehand, so that `y` could answer it.
+* If nobody is to be exposed unwarned against its will, and nothing else is to stand in the way of the victim's pardon, one rule is left (`release_fixed`).
+* The victim's word is then enough exactly where everyone else in danger is warned or agrees (`victim_enough`); where every further attack shows beforehand it always is (`all_warned`), and that is the engine's rule.
+* One robot in danger, unwarned and unwilling, keeps it held (`one_holds`). -/
+
+namespace AE.Release
+
+variable {R : Type}
+
+/-- Everyone else in danger is warned or agrees. -/
+def covered (v : R) (agrees danger warned : R → Prop) : Prop := ∀ y, y ≠ v → danger y → warned y ∨ agrees y
+
+def goes (v : R) (agrees danger warned : R → Prop) : Prop := agrees v ∧ covered v agrees danger warned
+
+/-- **One rule is left.** `L`: whether it is let go. -/
+theorem release_fixed (v : R) (danger warned : R → Prop) (L : (R → Prop) → Prop)
+    (pardon : ∀ agrees, L agrees → agrees v) (safe : ∀ agrees, L agrees → ∀ y, y ≠ v → danger y → ¬ warned y → agrees y)
+    (tight : ∀ agrees, agrees v → (∀ y, y ≠ v → danger y → ¬ warned y → agrees y) → L agrees) (agrees : R → Prop) :
+    L agrees ↔ goes v agrees danger warned := by
+  constructor
+  · exact fun l => ⟨pardon _ l, fun y n d => (Classical.em (warned y)).imp id (safe _ l y n d)⟩
+  · exact fun ⟨a, c⟩ => tight _ a fun y n d w => (c y n d).resolve_left w
+
+theorem victim_enough (v : R) (agrees danger warned : R → Prop) : (agrees v → goes v agrees danger warned) ↔ (agrees v → covered v agrees danger warned) :=
+  ⟨fun h a => (h a).2, fun h a => ⟨a, h a⟩⟩
+
+theorem all_warned (v : R) (agrees danger warned : R → Prop) (w : ∀ y, warned y) : goes v agrees danger warned ↔ agrees v :=
+  ⟨And.left, fun a => ⟨a, fun y _ _ => Or.inl (w y)⟩⟩
+
+theorem one_holds (v y : R) (agrees danger warned : R → Prop) (n : y ≠ v) (d : danger y) (w : ¬ warned y) (a : ¬ agrees y) : ¬ goes v agrees danger warned :=
+  fun h => (h.2 y n d).elim w a
+
+end AE.Release
