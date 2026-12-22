@@ -11736,3 +11736,93 @@ theorem clamp_after (n : Nat) (o : Opt) : ¬ Least [⟨false, 0⟩, ⟨false, n�
   rintro ⟨m, s, _⟩; simp at m; rcases m with rfl | rfl <;> simp at s
 
 end AE.Least
+
+/-! ## R27 against its rivals (#103)
+
+R27 says publicity yields to security and nothing else. Its rivals let it yield to something more, and in one good what they change is who may first take up a thing
+nobody holds; after that, #66's conditions give title under each.
+* *Yield to need.* "The needy first, then title" meets publicity yielding to need (`need_public`), and every condition of #66 but the two that open a thing to all:
+  security, settledness and idleness hold (`need_meets`), and a release reopens the thing as at the start, to the needy (`need_reopens`). It fails impartiality
+  as stated, which renames robots with their facts fixed (`need_partial`), and passes it read as renaming only robots alike in need (`need_impartial_by`). So the
+  dispute between R27 and need moves into impartiality: whether a rule may see who needs what.
+* *Yield to equality.* Equal shares of what nobody holds fails in the pauses whatever publicity yields to (`equal_shares_cut`, #92).
+* *Yield to joint owners.* If no one may take up what all own until all consent, and consent is never given, the rule is "nobody may": it meets publicity yielding to
+  the owners in common (`common_public`) and fails only R26 (`none_fails`). This rival R27 alone excludes.
+So of the three, one fails on its own, one turns on impartiality, and one, the world as owned in common, is excluded by R27 and nothing else. -/
+
+namespace AE.Liberty
+
+open AE.Settled (Law)
+
+variable {R : Type} [DecidableEq R]
+
+/-- Publicity yielding to security and to `Y` as well: `Y h y` excuses refusing `y`. -/
+def PublicY (L : Law R) (A : AE.Hist R → R → Prop) (Y : AE.Hist R → R → Prop) : Prop :=
+  ∀ h y, A h y → (∀ z, L h z → z = y) → ¬ Y h y → L h y
+
+variable (N : R → Prop) [DecidablePred N]
+
+/-- Title, where only the needy may take up what nobody is entitled to. -/
+def tN : AE.Hist R → Option R
+  | [] => none
+  | g :: h => match tN h with
+    | none => match g with
+      | some x => if N x then some x else none
+      | none => none
+    | some o => if AE.holder h = some o ∧ g = none then none else some o
+
+/-- The needy first, then title. -/
+def needL : Law R := fun h y => tN N h = some y ∨ (tN N h = none ∧ N y)
+
+theorem need_public (A : AE.Hist R → R → Prop) : PublicY (needL N) A (fun _ y => ¬ N y) := by
+  intro h y _ n ny
+  cases e : tN N h with
+  | none => exact Or.inr ⟨e, Decidable.of_not_not ny⟩
+  | some o => exact Or.inl (by rw [e, n o (Or.inl e)])
+
+theorem need_meets :
+    (∀ h x, needL N h x → ∀ y, needL N (some x :: h) y ↔ y = x) ∧
+    (∀ h x, ¬ needL N h x → ∀ y, needL N (some x :: h) y ↔ needL N h y) ∧
+    (∀ h, (∀ x, AE.holder h = some x → ¬ needL N h x) → ∀ y, needL N (none :: h) y ↔ needL N h y) := by
+  refine ⟨fun h x p y => ?_, fun h x p y => ?_, fun h n y => ?_⟩
+  · have e : tN N (some x :: h) = some x := by
+      rcases p with p | ⟨p, q⟩
+      · simp [tN, p]
+      · simp [tN, p, q]
+    simp [needL, e, eq_comm]
+  · have e : tN N (some x :: h) = tN N h := by
+      cases q : tN N h with
+      | none => have : ¬ N x := fun k => p (Or.inr ⟨q, k⟩); simp [tN, q, this]
+      | some o => simp [tN, q]
+    simp [needL, e]
+  · have e : tN N (none :: h) = tN N h := by
+      cases q : tN N h with
+      | none => simp [tN, q]
+      | some o =>
+        have : ¬ AE.holder h = some o := fun k => n o k (Or.inl q)
+        simp [tN, q, this]
+    simp [needL, e]
+
+/-- A release reopens the thing as at the start: to the needy. -/
+theorem need_reopens (h : AE.Hist R) (x : R) (o : AE.holder h = some x) (p : tN N h = some x) (y : R) :
+    needL N (none :: h) y ↔ needL N [] y := by
+  simp [needL, tN, p, o]
+
+theorem need_partial (a b : R) (na : N a) (nb : ¬ N b) : ¬ AE.Rivals.ImpartialStart (needL N) := by
+  intro i
+  rcases AE.Rivals.all_or_none _ i with p | p
+  · rcases p b with q | ⟨_, q⟩
+    · simp [tN] at q
+    · exact nb q
+  · exact p a (Or.inr ⟨rfl, na⟩)
+
+/-- Impartial, if renaming keeps who needs what. -/
+theorem need_impartial_by (σ : R → R) (keep : ∀ y, N (σ y) ↔ N y) (y : R) : needL N [] (σ y) ↔ needL N [] y := by
+  simp [needL, tN, keep]
+
+omit [DecidableEq R] in
+/-- Yielding to owners in common who never consent, "nobody may" meets publicity. -/
+theorem common_public (A : AE.Hist R → R → Prop) : PublicY (fun _ _ => False : Law R) A (fun _ _ => True) :=
+  fun _ _ _ _ y => (y trivial).elim
+
+end AE.Liberty

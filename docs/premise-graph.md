@@ -95,6 +95,7 @@ on its own line.
 | A ground for the presumption of liberty (#100) | R19, R27, F9 |
 | The whole-body shove (#101) | R6, F1, F7, F10 |
 | Least sufficient force (#102) | R6, R28, F1, F10 |
+| R27 against its rivals (#103) | universality, R27 |
 <!-- roots:end -->
 
 ## The premises
@@ -212,6 +213,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #100 | result | A ground for the presumption of liberty |
 | #101 | result | The whole-body shove |
 | #102 | result | Least sufficient force |
+| #103 | result | R27 against its rivals |
 
 ## The dependencies
 
@@ -288,6 +290,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #100 | used by | R19 + R27 + F9 | `liberty_of_public`, `public_all_clashes` |
 | #101 | used by | R6 + F1 + F7 + F10 | `shove_conflict`, `restraint_any_degree` |
 | #102 | used by | R6 + R28 + F1 + F10 | `least_exact`, `least_enforces`, `clamp_pry` |
+| #103 | used by | universality + R27 | `need_partial`, `need_impartial_by`, `common_public` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
