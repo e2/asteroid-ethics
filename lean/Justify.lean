@@ -11658,3 +11658,81 @@ theorem restraint_after_fails : ¬ Passes .restrain (fun ks => ks.foldr max 0) :
   intro h; have := h [0, 1]; simp [harms, defence] at this
 
 end AE.Shove
+
+/-! ## Least sufficient force (#102)
+
+Where force can't be measured to the act (#96, #101), something has to say what spill the exemption allows. The reading adopted (R28, the author's decision of
+22 December, over strict F10 and F7): force or restraint that goes beyond the act is permitted only if nothing finer would stop it, and only while the act lasts.
+Each way of stopping an act is an option, with whether it stops the act and how much it spills. Permitted are the options that stop it and spill no more than any other
+that does (`Least`). Where some option spills nothing, these are exactly the options that spill nothing, so where force is fine R28 is #94's proportionate defence
+(`least_exact`). Where any option stops the act, some option is permitted, so the victim is never left undefended for want of fine force (`least_enforces`). In the
+scenarios put to the author, of a robot A clamping B's arm and C stopping it: shoving A when the clamp could be pried off is refused (`clamp_pry`); a shove where
+nothing else works passes (`clamp_shove_only`); once A has let go, nothing stops anything and nothing is permitted (`clamp_after`); and pinning A's whole body when
+prying would do is refused as in the first (`clamp_pry`). With force in steps it permits the least step, as #96 found. -/
+
+namespace AE.Least
+
+/-- A way of stopping an act: whether it stops it, and how much falls beyond it. -/
+structure Opt where
+  stops : Bool
+  spill : Nat
+
+/-- **R28**: permitted is a stopping option that spills no more than any other stopping option. -/
+def Least (avail : List Opt) (o : Opt) : Prop :=
+  o ∈ avail ∧ o.stops = true ∧ ∀ o' ∈ avail, o'.stops = true → o.spill ≤ o'.spill
+
+/-- **Where force is fine, R28 is proportionate defence**: if some option stops the act and spills nothing, the permitted ones are exactly those. -/
+theorem least_exact (avail : List Opt) (z : Opt) (zm : z ∈ avail) (zs : z.stops = true) (z0 : z.spill = 0) (o : Opt) :
+    Least avail o ↔ o ∈ avail ∧ o.stops = true ∧ o.spill = 0 := by
+  constructor
+  · rintro ⟨m, s, l⟩; exact ⟨m, s, by have := l z zm zs; omega⟩
+  · rintro ⟨m, s, e⟩; exact ⟨m, s, fun _ _ _ => by omega⟩
+
+/-- **The victim is never left undefended**: where some option stops the act, some option is permitted. -/
+theorem least_enforces : ∀ (avail : List Opt), (∃ o ∈ avail, o.stops = true) → ∃ o, Least avail o := by
+  intro avail
+  induction avail with
+  | nil => rintro ⟨o, m, _⟩; cases m
+  | cons a l ih =>
+    rintro ⟨o, m, s⟩
+    by_cases hl : ∃ o ∈ l, o.stops = true
+    · obtain ⟨b, ⟨bm, bs, bl⟩⟩ := ih hl
+      by_cases as : a.stops = true ∧ a.spill < b.spill
+      · refine ⟨a, List.mem_cons_self .., as.1, fun o' m' s' => ?_⟩
+        rcases List.mem_cons.1 m' with e | m'
+        · rw [e]; exact Nat.le_refl _
+        · have := bl o' m' s'; omega
+      · refine ⟨b, List.mem_cons_of_mem _ bm, bs, fun o' m' s' => ?_⟩
+        rcases List.mem_cons.1 m' with e | m'
+        · subst e; by_cases q : o'.spill < b.spill
+          · exact absurd ⟨s', q⟩ as
+          · omega
+        · exact bl o' m' s'
+    · have as : a.stops = true := by
+        rcases List.mem_cons.1 m with e | m
+        · rw [← e]; exact s
+        · exact absurd ⟨o, m, s⟩ hl
+      refine ⟨a, List.mem_cons_self .., as, fun o' m' s' => ?_⟩
+      rcases List.mem_cons.1 m' with e | m'
+      · rw [e]; exact Nat.le_refl _
+      · exact absurd ⟨o', m', s'⟩ hl
+
+/-- The clamp: prying takes only the act; a shove or a pin takes the whole body, `n`, of which the act is `k`. -/
+def pry : Opt := ⟨true, 0⟩
+def shove (n k : Nat) : Opt := ⟨true, n - k⟩
+
+/-- **Scenarios 1 and 4**: shoving or pinning when prying would do is refused, and prying is permitted. -/
+theorem clamp_pry (n k : Nat) (lt : k < n) : ¬ Least [pry, shove n k] (shove n k) ∧ Least [pry, shove n k] pry := by
+  constructor
+  · rintro ⟨_, _, l⟩; have := l pry (by simp) rfl; simp [pry, shove] at this; omega
+  · exact ⟨by simp, rfl, fun o' _ _ => by simp [pry]⟩
+
+/-- **Scenario 2**: where only a shove stops the act, it passes. -/
+theorem clamp_shove_only (n k : Nat) : Least [shove n k] (shove n k) :=
+  ⟨by simp, rfl, fun o' m _ => by simp at m; rw [m]; exact Nat.le_refl _⟩
+
+/-- **Scenario 3**: once the act is over nothing stops anything, and nothing is permitted. -/
+theorem clamp_after (n : Nat) (o : Opt) : ¬ Least [⟨false, 0⟩, ⟨false, n⟩] o := by
+  rintro ⟨m, s, _⟩; simp at m; rcases m with rfl | rfl <;> simp at s
+
+end AE.Least

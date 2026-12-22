@@ -94,6 +94,7 @@ on its own line.
 | More owners, and title to uses, in one frame (#99) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
 | A ground for the presumption of liberty (#100) | R19, R27, F9 |
 | The whole-body shove (#101) | R6, F1, F7, F10 |
+| Least sufficient force (#102) | R6, R28, F1, F10 |
 <!-- roots:end -->
 
 ## The premises
@@ -142,6 +143,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R25 | normative | What others can tell: permissions change only by that |
 | R26 | normative | Presumption of liberty: an act that takes nothing protected is permitted |
 | R27 | normative | Publicity yields only to security |
+| R28 | reading | Least sufficient force where force can't be measured to the act |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -209,6 +211,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #99 | result | More owners, and title to uses, in one frame |
 | #100 | result | A ground for the presumption of liberty |
 | #101 | result | The whole-body shove |
+| #102 | result | Least sufficient force |
 
 ## The dependencies
 
@@ -284,6 +287,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #99 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + open start | `c_join`, `c_pass`, `f_chance`, `uses_fixed` |
 | #100 | used by | R19 + R27 + F9 | `liberty_of_public`, `public_all_clashes` |
 | #101 | used by | R6 + F1 + F7 + F10 | `shove_conflict`, `restraint_any_degree` |
+| #102 | used by | R6 + R28 + F1 + F10 | `least_exact`, `least_enforces`, `clamp_pry` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

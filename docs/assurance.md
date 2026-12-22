@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 6646d27 (2026-12-20, Lean 4.36.0, rustc
-1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 716 in all, which pass the Lean check), every
+1.93.1), in one uninterrupted run of 30 minutes: all 593 Lean theorems of that commit checked with standard axioms only (since then more have been added, 721 in all, which pass the Lean check), every
 test that isn't marked ignored passed (one is), and all 93 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -76,6 +76,7 @@ result needs of it.
 | all owners together may admit another, and passing a share takes nothing from partners; bodies, force and the open room meet their conditions for any rule for rooms, which covers the merged model and title to uses (#99) | `c_join`, `join_unanimous`, `c_pass`, `f_chance`, `merged_frame`, `uses_fixed` | none | none | R5, R18, R19, R21, R24 |
 | unlimited publicity clashes with security; giving way only to security, with F9, it is the presumption of liberty, which title meets and which fails without F9 (#100) | `public_all_clashes`, `liberty_of_public`, `possession_public`, `none_public` | none | none | R19, F9 |
 | a shove passes F10 only where the act is all the body does; read through F7 restraint while the act lasts passes at any degree, and after it fails (#101) | `shove_spills`, `shove_clean_iff`, `shove_conflict`, `restraint_passes`, `restraint_any_degree`, `restraint_after_fails` | none | none | F7, F10 |
+| least sufficient force (R28): with fine force it is proportionate defence, it never leaves a victim undefended when anything works, and it settles the four clamp scenarios (#102) | `least_exact`, `least_enforces`, `clamp_pry`, `clamp_shove_only`, `clamp_after` | none | none | R28 |
 | gifts by delivery; title by declaration and voluntary slavery refuted (#8) | `gift` | `ae justify --gifts` | as for #1 | R4, R5 |
 | forced sale refuted whatever the price (#37) | `forced_sale`, `sale_not_r5` | `ae justify sale`, 3 rounds | as for #1 | R5 |
 | good-faith purchase, arbiters and majorities make no title (#20) | — | `ae justify parties`, 3 rounds | — | R4, R5, R7, C5 |
