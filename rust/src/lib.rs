@@ -47,3 +47,4 @@ pub mod search;
 pub mod sim;
 pub mod state;
 pub mod table;
+pub mod wrongs;

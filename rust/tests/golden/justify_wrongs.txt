@@ -1,0 +1,12 @@
+# justify wrongs
+the law of wrongs, written a second time and tested over small cases
+
+  force up to the necessary, with doubt                    #118, #121  holds in all 10223616 cases
+  uses between acts: one rule                              #113        holds in all 512 cases
+  the certain loss                                         #115        holds in all 3840 cases
+  what is owed for an injury                               #119        holds in all 262144 cases
+  answers never exceed the wrong                           #114        holds in all 1259712 cases
+  arbitration: when the victim can count on being whole    #120        holds in all 125 cases
+  title, uses, claims, answers and force together          #117        holds in all 4620 cases
+
+the combined model's verdicts agree with Lean's after every short history (../lean/union_table.txt)

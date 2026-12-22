@@ -1,0 +1,1014 @@
+: ____________________BA
+uA0: __________A_AA______BA
+mA0: ____________________BA
+nA0: ____________________BA
+aA0: __________A_AA______BA
+lA0: ____________________BA
+uA1: _______________A_AA_BA
+mA1: ____________________BA
+nA1: ____________________BA
+aA1: _______________A_AA_BA
+lA1: ____________________BA
+uB0: B_BB________________BA
+mB0: ____________________BA
+nB0: ____________________BA
+aB0: B_BB________________BA
+lB0: ____________________BA
+uB1: _____B_BB___________BA
+mB1: ____________________BA
+nB1: ____________________BA
+aB1: _____B_BB___________BA
+lB1: ____________________BA
+sAB: ____________________B_
+sBA: _____________________A
+uA0 uA0: __________A_AA______BA
+uA0 mA0: __________A_AA______BA
+uA0 nA0: __________A_AA______BA
+uA0 aA0: __________A_AA______BA
+uA0 lA0: ____________________BA
+uA0 uA1: __________A_AA_A_AA_BA
+uA0 mA1: __________A_AA______BA
+uA0 nA1: __________A_AA______BA
+uA0 aA1: __________A_AA_A_AA_BA
+uA0 lA1: __________A_AA______BA
+uA0 uB0: __________A_AA_______A
+uA0 mB0: __________A_AA______BA
+uA0 nB0: __________A_AA_______A
+uA0 aB0: __________A_AA_______A
+uA0 lB0: __________A_AA______BA
+uA0 uB1: _____B_BB_A_AA______BA
+uA0 mB1: __________A_AA______BA
+uA0 nB1: __________A_AA______BA
+uA0 aB1: _____B_BB_A_AA______BA
+uA0 lB1: __________A_AA______BA
+uA0 sAB: __________A_AA______B_
+uA0 sBA: __________A_AA_______A
+mA0 uA0: __________A_AA______BA
+mA0 mA0: ____________________BA
+mA0 nA0: ____________________BA
+mA0 aA0: __________A_AA______BA
+mA0 lA0: ____________________BA
+mA0 uA1: _______________A_AA_BA
+mA0 mA1: ____________________BA
+mA0 nA1: ____________________BA
+mA0 aA1: _______________A_AA_BA
+mA0 lA1: ____________________BA
+mA0 uB0: B_BB________________BA
+mA0 mB0: ____________________BA
+mA0 nB0: ____________________BA
+mA0 aB0: B_BB________________BA
+mA0 lB0: ____________________BA
+mA0 uB1: _____B_BB___________BA
+mA0 mB1: ____________________BA
+mA0 nB1: ____________________BA
+mA0 aB1: _____B_BB___________BA
+mA0 lB1: ____________________BA
+mA0 sAB: ____________________B_
+mA0 sBA: _____________________A
+nA0 uA0: __________A_AA______BA
+nA0 mA0: ____________________BA
+nA0 nA0: ____________________BA
+nA0 aA0: __________A_AA______BA
+nA0 lA0: ____________________BA
+nA0 uA1: _______________A_AA_BA
+nA0 mA1: ____________________BA
+nA0 nA1: ____________________BA
+nA0 aA1: _______________A_AA_BA
+nA0 lA1: ____________________BA
+nA0 uB0: B_BB________________BA
+nA0 mB0: ____________________BA
+nA0 nB0: ____________________BA
+nA0 aB0: B_BB________________BA
+nA0 lB0: ____________________BA
+nA0 uB1: _____B_BB___________BA
+nA0 mB1: ____________________BA
+nA0 nB1: ____________________BA
+nA0 aB1: _____B_BB___________BA
+nA0 lB1: ____________________BA
+nA0 sAB: ____________________B_
+nA0 sBA: _____________________A
+aA0 uA0: __________A_AA______BA
+aA0 mA0: __________A_AA______BA
+aA0 nA0: __________A_AA______BA
+aA0 aA0: __________A_AA______BA
+aA0 lA0: ____________________BA
+aA0 uA1: __________A_AA_A_AA_BA
+aA0 mA1: __________A_AA______BA
+aA0 nA1: __________A_AA______BA
+aA0 aA1: __________A_AA_A_AA_BA
+aA0 lA1: __________A_AA______BA
+aA0 uB0: __________A_AA_______A
+aA0 mB0: __________A_AA______BA
+aA0 nB0: __________A_AA_______A
+aA0 aB0: __________A_AA_______A
+aA0 lB0: __________A_AA______BA
+aA0 uB1: _____B_BB_A_AA______BA
+aA0 mB1: __________A_AA______BA
+aA0 nB1: __________A_AA______BA
+aA0 aB1: _____B_BB_A_AA______BA
+aA0 lB1: __________A_AA______BA
+aA0 sAB: __________A_AA______B_
+aA0 sBA: __________A_AA_______A
+lA0 uA0: __________A_AA______BA
+lA0 mA0: ____________________BA
+lA0 nA0: ____________________BA
+lA0 aA0: __________A_AA______BA
+lA0 lA0: ____________________BA
+lA0 uA1: _______________A_AA_BA
+lA0 mA1: ____________________BA
+lA0 nA1: ____________________BA
+lA0 aA1: _______________A_AA_BA
+lA0 lA1: ____________________BA
+lA0 uB0: B_BB________________BA
+lA0 mB0: ____________________BA
+lA0 nB0: ____________________BA
+lA0 aB0: B_BB________________BA
+lA0 lB0: ____________________BA
+lA0 uB1: _____B_BB___________BA
+lA0 mB1: ____________________BA
+lA0 nB1: ____________________BA
+lA0 aB1: _____B_BB___________BA
+lA0 lB1: ____________________BA
+lA0 sAB: ____________________B_
+lA0 sBA: _____________________A
+uA1 uA0: __________A_AA_A_AA_BA
+uA1 mA0: _______________A_AA_BA
+uA1 nA0: _______________A_AA_BA
+uA1 aA0: __________A_AA_A_AA_BA
+uA1 lA0: _______________A_AA_BA
+uA1 uA1: _______________A_AA_BA
+uA1 mA1: _______________A_AA_BA
+uA1 nA1: _______________A_AA_BA
+uA1 aA1: _______________A_AA_BA
+uA1 lA1: ____________________BA
+uA1 uB0: B_BB___________A_AA_BA
+uA1 mB0: _______________A_AA_BA
+uA1 nB0: _______________A_AA_BA
+uA1 aB0: B_BB___________A_AA_BA
+uA1 lB0: _______________A_AA_BA
+uA1 uB1: _______________A_AA__A
+uA1 mB1: _______________A_AA_BA
+uA1 nB1: _______________A_AA__A
+uA1 aB1: _______________A_AA__A
+uA1 lB1: _______________A_AA_BA
+uA1 sAB: _______________A_AA_B_
+uA1 sBA: _______________A_AA__A
+mA1 uA0: __________A_AA______BA
+mA1 mA0: ____________________BA
+mA1 nA0: ____________________BA
+mA1 aA0: __________A_AA______BA
+mA1 lA0: ____________________BA
+mA1 uA1: _______________A_AA_BA
+mA1 mA1: ____________________BA
+mA1 nA1: ____________________BA
+mA1 aA1: _______________A_AA_BA
+mA1 lA1: ____________________BA
+mA1 uB0: B_BB________________BA
+mA1 mB0: ____________________BA
+mA1 nB0: ____________________BA
+mA1 aB0: B_BB________________BA
+mA1 lB0: ____________________BA
+mA1 uB1: _____B_BB___________BA
+mA1 mB1: ____________________BA
+mA1 nB1: ____________________BA
+mA1 aB1: _____B_BB___________BA
+mA1 lB1: ____________________BA
+mA1 sAB: ____________________B_
+mA1 sBA: _____________________A
+nA1 uA0: __________A_AA______BA
+nA1 mA0: ____________________BA
+nA1 nA0: ____________________BA
+nA1 aA0: __________A_AA______BA
+nA1 lA0: ____________________BA
+nA1 uA1: _______________A_AA_BA
+nA1 mA1: ____________________BA
+nA1 nA1: ____________________BA
+nA1 aA1: _______________A_AA_BA
+nA1 lA1: ____________________BA
+nA1 uB0: B_BB________________BA
+nA1 mB0: ____________________BA
+nA1 nB0: ____________________BA
+nA1 aB0: B_BB________________BA
+nA1 lB0: ____________________BA
+nA1 uB1: _____B_BB___________BA
+nA1 mB1: ____________________BA
+nA1 nB1: ____________________BA
+nA1 aB1: _____B_BB___________BA
+nA1 lB1: ____________________BA
+nA1 sAB: ____________________B_
+nA1 sBA: _____________________A
+aA1 uA0: __________A_AA_A_AA_BA
+aA1 mA0: _______________A_AA_BA
+aA1 nA0: _______________A_AA_BA
+aA1 aA0: __________A_AA_A_AA_BA
+aA1 lA0: _______________A_AA_BA
+aA1 uA1: _______________A_AA_BA
+aA1 mA1: _______________A_AA_BA
+aA1 nA1: _______________A_AA_BA
+aA1 aA1: _______________A_AA_BA
+aA1 lA1: ____________________BA
+aA1 uB0: B_BB___________A_AA_BA
+aA1 mB0: _______________A_AA_BA
+aA1 nB0: _______________A_AA_BA
+aA1 aB0: B_BB___________A_AA_BA
+aA1 lB0: _______________A_AA_BA
+aA1 uB1: _______________A_AA__A
+aA1 mB1: _______________A_AA_BA
+aA1 nB1: _______________A_AA__A
+aA1 aB1: _______________A_AA__A
+aA1 lB1: _______________A_AA_BA
+aA1 sAB: _______________A_AA_B_
+aA1 sBA: _______________A_AA__A
+lA1 uA0: __________A_AA______BA
+lA1 mA0: ____________________BA
+lA1 nA0: ____________________BA
+lA1 aA0: __________A_AA______BA
+lA1 lA0: ____________________BA
+lA1 uA1: _______________A_AA_BA
+lA1 mA1: ____________________BA
+lA1 nA1: ____________________BA
+lA1 aA1: _______________A_AA_BA
+lA1 lA1: ____________________BA
+lA1 uB0: B_BB________________BA
+lA1 mB0: ____________________BA
+lA1 nB0: ____________________BA
+lA1 aB0: B_BB________________BA
+lA1 lB0: ____________________BA
+lA1 uB1: _____B_BB___________BA
+lA1 mB1: ____________________BA
+lA1 nB1: ____________________BA
+lA1 aB1: _____B_BB___________BA
+lA1 lB1: ____________________BA
+lA1 sAB: ____________________B_
+lA1 sBA: _____________________A
+uB0 uA0: B_BB________________B_
+uB0 mA0: B_BB________________BA
+uB0 nA0: B_BB________________B_
+uB0 aA0: B_BB________________B_
+uB0 lA0: B_BB________________BA
+uB0 uA1: B_BB___________A_AA_BA
+uB0 mA1: B_BB________________BA
+uB0 nA1: B_BB________________BA
+uB0 aA1: B_BB___________A_AA_BA
+uB0 lA1: B_BB________________BA
+uB0 uB0: B_BB________________BA
+uB0 mB0: B_BB________________BA
+uB0 nB0: B_BB________________BA
+uB0 aB0: B_BB________________BA
+uB0 lB0: ____________________BA
+uB0 uB1: B_BB_B_BB___________BA
+uB0 mB1: B_BB________________BA
+uB0 nB1: B_BB________________BA
+uB0 aB1: B_BB_B_BB___________BA
+uB0 lB1: B_BB________________BA
+uB0 sAB: B_BB________________B_
+uB0 sBA: B_BB_________________A
+mB0 uA0: __________A_AA______BA
+mB0 mA0: ____________________BA
+mB0 nA0: ____________________BA
+mB0 aA0: __________A_AA______BA
+mB0 lA0: ____________________BA
+mB0 uA1: _______________A_AA_BA
+mB0 mA1: ____________________BA
+mB0 nA1: ____________________BA
+mB0 aA1: _______________A_AA_BA
+mB0 lA1: ____________________BA
+mB0 uB0: B_BB________________BA
+mB0 mB0: ____________________BA
+mB0 nB0: ____________________BA
+mB0 aB0: B_BB________________BA
+mB0 lB0: ____________________BA
+mB0 uB1: _____B_BB___________BA
+mB0 mB1: ____________________BA
+mB0 nB1: ____________________BA
+mB0 aB1: _____B_BB___________BA
+mB0 lB1: ____________________BA
+mB0 sAB: ____________________B_
+mB0 sBA: _____________________A
+nB0 uA0: __________A_AA______BA
+nB0 mA0: ____________________BA
+nB0 nA0: ____________________BA
+nB0 aA0: __________A_AA______BA
+nB0 lA0: ____________________BA
+nB0 uA1: _______________A_AA_BA
+nB0 mA1: ____________________BA
+nB0 nA1: ____________________BA
+nB0 aA1: _______________A_AA_BA
+nB0 lA1: ____________________BA
+nB0 uB0: B_BB________________BA
+nB0 mB0: ____________________BA
+nB0 nB0: ____________________BA
+nB0 aB0: B_BB________________BA
+nB0 lB0: ____________________BA
+nB0 uB1: _____B_BB___________BA
+nB0 mB1: ____________________BA
+nB0 nB1: ____________________BA
+nB0 aB1: _____B_BB___________BA
+nB0 lB1: ____________________BA
+nB0 sAB: ____________________B_
+nB0 sBA: _____________________A
+aB0 uA0: B_BB________________B_
+aB0 mA0: B_BB________________BA
+aB0 nA0: B_BB________________B_
+aB0 aA0: B_BB________________B_
+aB0 lA0: B_BB________________BA
+aB0 uA1: B_BB___________A_AA_BA
+aB0 mA1: B_BB________________BA
+aB0 nA1: B_BB________________BA
+aB0 aA1: B_BB___________A_AA_BA
+aB0 lA1: B_BB________________BA
+aB0 uB0: B_BB________________BA
+aB0 mB0: B_BB________________BA
+aB0 nB0: B_BB________________BA
+aB0 aB0: B_BB________________BA
+aB0 lB0: ____________________BA
+aB0 uB1: B_BB_B_BB___________BA
+aB0 mB1: B_BB________________BA
+aB0 nB1: B_BB________________BA
+aB0 aB1: B_BB_B_BB___________BA
+aB0 lB1: B_BB________________BA
+aB0 sAB: B_BB________________B_
+aB0 sBA: B_BB_________________A
+lB0 uA0: __________A_AA______BA
+lB0 mA0: ____________________BA
+lB0 nA0: ____________________BA
+lB0 aA0: __________A_AA______BA
+lB0 lA0: ____________________BA
+lB0 uA1: _______________A_AA_BA
+lB0 mA1: ____________________BA
+lB0 nA1: ____________________BA
+lB0 aA1: _______________A_AA_BA
+lB0 lA1: ____________________BA
+lB0 uB0: B_BB________________BA
+lB0 mB0: ____________________BA
+lB0 nB0: ____________________BA
+lB0 aB0: B_BB________________BA
+lB0 lB0: ____________________BA
+lB0 uB1: _____B_BB___________BA
+lB0 mB1: ____________________BA
+lB0 nB1: ____________________BA
+lB0 aB1: _____B_BB___________BA
+lB0 lB1: ____________________BA
+lB0 sAB: ____________________B_
+lB0 sBA: _____________________A
+uB1 uA0: _____B_BB_A_AA______BA
+uB1 mA0: _____B_BB___________BA
+uB1 nA0: _____B_BB___________BA
+uB1 aA0: _____B_BB_A_AA______BA
+uB1 lA0: _____B_BB___________BA
+uB1 uA1: _____B_BB___________B_
+uB1 mA1: _____B_BB___________BA
+uB1 nA1: _____B_BB___________B_
+uB1 aA1: _____B_BB___________B_
+uB1 lA1: _____B_BB___________BA
+uB1 uB0: B_BB_B_BB___________BA
+uB1 mB0: _____B_BB___________BA
+uB1 nB0: _____B_BB___________BA
+uB1 aB0: B_BB_B_BB___________BA
+uB1 lB0: _____B_BB___________BA
+uB1 uB1: _____B_BB___________BA
+uB1 mB1: _____B_BB___________BA
+uB1 nB1: _____B_BB___________BA
+uB1 aB1: _____B_BB___________BA
+uB1 lB1: ____________________BA
+uB1 sAB: _____B_BB___________B_
+uB1 sBA: _____B_BB____________A
+mB1 uA0: __________A_AA______BA
+mB1 mA0: ____________________BA
+mB1 nA0: ____________________BA
+mB1 aA0: __________A_AA______BA
+mB1 lA0: ____________________BA
+mB1 uA1: _______________A_AA_BA
+mB1 mA1: ____________________BA
+mB1 nA1: ____________________BA
+mB1 aA1: _______________A_AA_BA
+mB1 lA1: ____________________BA
+mB1 uB0: B_BB________________BA
+mB1 mB0: ____________________BA
+mB1 nB0: ____________________BA
+mB1 aB0: B_BB________________BA
+mB1 lB0: ____________________BA
+mB1 uB1: _____B_BB___________BA
+mB1 mB1: ____________________BA
+mB1 nB1: ____________________BA
+mB1 aB1: _____B_BB___________BA
+mB1 lB1: ____________________BA
+mB1 sAB: ____________________B_
+mB1 sBA: _____________________A
+nB1 uA0: __________A_AA______BA
+nB1 mA0: ____________________BA
+nB1 nA0: ____________________BA
+nB1 aA0: __________A_AA______BA
+nB1 lA0: ____________________BA
+nB1 uA1: _______________A_AA_BA
+nB1 mA1: ____________________BA
+nB1 nA1: ____________________BA
+nB1 aA1: _______________A_AA_BA
+nB1 lA1: ____________________BA
+nB1 uB0: B_BB________________BA
+nB1 mB0: ____________________BA
+nB1 nB0: ____________________BA
+nB1 aB0: B_BB________________BA
+nB1 lB0: ____________________BA
+nB1 uB1: _____B_BB___________BA
+nB1 mB1: ____________________BA
+nB1 nB1: ____________________BA
+nB1 aB1: _____B_BB___________BA
+nB1 lB1: ____________________BA
+nB1 sAB: ____________________B_
+nB1 sBA: _____________________A
+aB1 uA0: _____B_BB_A_AA______BA
+aB1 mA0: _____B_BB___________BA
+aB1 nA0: _____B_BB___________BA
+aB1 aA0: _____B_BB_A_AA______BA
+aB1 lA0: _____B_BB___________BA
+aB1 uA1: _____B_BB___________B_
+aB1 mA1: _____B_BB___________BA
+aB1 nA1: _____B_BB___________B_
+aB1 aA1: _____B_BB___________B_
+aB1 lA1: _____B_BB___________BA
+aB1 uB0: B_BB_B_BB___________BA
+aB1 mB0: _____B_BB___________BA
+aB1 nB0: _____B_BB___________BA
+aB1 aB0: B_BB_B_BB___________BA
+aB1 lB0: _____B_BB___________BA
+aB1 uB1: _____B_BB___________BA
+aB1 mB1: _____B_BB___________BA
+aB1 nB1: _____B_BB___________BA
+aB1 aB1: _____B_BB___________BA
+aB1 lB1: ____________________BA
+aB1 sAB: _____B_BB___________B_
+aB1 sBA: _____B_BB____________A
+lB1 uA0: __________A_AA______BA
+lB1 mA0: ____________________BA
+lB1 nA0: ____________________BA
+lB1 aA0: __________A_AA______BA
+lB1 lA0: ____________________BA
+lB1 uA1: _______________A_AA_BA
+lB1 mA1: ____________________BA
+lB1 nA1: ____________________BA
+lB1 aA1: _______________A_AA_BA
+lB1 lA1: ____________________BA
+lB1 uB0: B_BB________________BA
+lB1 mB0: ____________________BA
+lB1 nB0: ____________________BA
+lB1 aB0: B_BB________________BA
+lB1 lB0: ____________________BA
+lB1 uB1: _____B_BB___________BA
+lB1 mB1: ____________________BA
+lB1 nB1: ____________________BA
+lB1 aB1: _____B_BB___________BA
+lB1 lB1: ____________________BA
+lB1 sAB: ____________________B_
+lB1 sBA: _____________________A
+sAB uA0: __________A_AA______BA
+sAB mA0: ____________________BA
+sAB nA0: ____________________BA
+sAB aA0: __________A_AA______BA
+sAB lA0: ____________________BA
+sAB uA1: _______________A_AA_BA
+sAB mA1: ____________________BA
+sAB nA1: ____________________BA
+sAB aA1: _______________A_AA_BA
+sAB lA1: ____________________BA
+sAB uB0: B_BB________________B_
+sAB mB0: ____________________B_
+sAB nB0: ____________________B_
+sAB aB0: B_BB________________B_
+sAB lB0: ____________________B_
+sAB uB1: _____B_BB___________B_
+sAB mB1: ____________________B_
+sAB nB1: ____________________B_
+sAB aB1: _____B_BB___________B_
+sAB lB1: ____________________B_
+sAB sAB: ____________________B_
+sAB sBA: ____________________BA
+sBA uA0: __________A_AA_______A
+sBA mA0: _____________________A
+sBA nA0: _____________________A
+sBA aA0: __________A_AA_______A
+sBA lA0: _____________________A
+sBA uA1: _______________A_AA__A
+sBA mA1: _____________________A
+sBA nA1: _____________________A
+sBA aA1: _______________A_AA__A
+sBA lA1: _____________________A
+sBA uB0: B_BB________________BA
+sBA mB0: ____________________BA
+sBA nB0: ____________________BA
+sBA aB0: B_BB________________BA
+sBA lB0: ____________________BA
+sBA uB1: _____B_BB___________BA
+sBA mB1: ____________________BA
+sBA nB1: ____________________BA
+sBA aB1: _____B_BB___________BA
+sBA lB1: ____________________BA
+sBA sAB: ____________________BA
+sBA sBA: _____________________A
+uA0 uB0 uB0: __________A_AA_______A
+uA0 uB0 uB0 uA0: __________A_AA_______A
+uA0 uB0 uB0 mA0: __________A_AA_______A
+uA0 uB0 uB0 nA0: __________A_AA_______A
+uA0 uB0 uB0 aA0: __________A_AA_______A
+uA0 uB0 uB0 lA0: _____________________A
+uA0 uB0 uB0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 mA1: __________A_AA_______A
+uA0 uB0 uB0 nA1: __________A_AA_______A
+uA0 uB0 uB0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 lA1: __________A_AA_______A
+uA0 uB0 uB0 uB0: __________A_AA_______A
+uA0 uB0 uB0 mB0: __________A_AA______BA
+uA0 uB0 uB0 nB0: __________A_AA_______A
+uA0 uB0 uB0 aB0: __________A_AA_______A
+uA0 uB0 uB0 lB0: __________A_AA______BA
+uA0 uB0 uB0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mB1: __________A_AA______BA
+uA0 uB0 uB0 nB1: __________A_AA______BA
+uA0 uB0 uB0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 lB1: __________A_AA______BA
+uA0 uB0 uB0 sAB: __________A_AA______BA
+uA0 uB0 uB0 sBA: __________A_AA_______A
+uA0 uB0 uB0 uA0 uA0: __________A_AA_______A
+uA0 uB0 uB0 uA0 mA0: __________A_AA_______A
+uA0 uB0 uB0 uA0 nA0: __________A_AA_______A
+uA0 uB0 uB0 uA0 aA0: __________A_AA_______A
+uA0 uB0 uB0 uA0 lA0: _____________________A
+uA0 uB0 uB0 uA0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA0 mA1: __________A_AA_______A
+uA0 uB0 uB0 uA0 nA1: __________A_AA_______A
+uA0 uB0 uB0 uA0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA0 lA1: __________A_AA_______A
+uA0 uB0 uB0 uA0 uB0: __________A_AA_______A
+uA0 uB0 uB0 uA0 mB0: __________A_AA______BA
+uA0 uB0 uB0 uA0 nB0: __________A_AA_______A
+uA0 uB0 uB0 uA0 aB0: __________A_AA_______A
+uA0 uB0 uB0 uA0 lB0: __________A_AA______BA
+uA0 uB0 uB0 uA0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uA0 mB1: __________A_AA______BA
+uA0 uB0 uB0 uA0 nB1: __________A_AA______BA
+uA0 uB0 uB0 uA0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uA0 lB1: __________A_AA______BA
+uA0 uB0 uB0 uA0 sAB: __________A_AA______BA
+uA0 uB0 uB0 uA0 sBA: __________A_AA_______A
+uA0 uB0 uB0 mA0 uA0: __________A_AA_______A
+uA0 uB0 uB0 mA0 mA0: __________A_AA_______A
+uA0 uB0 uB0 mA0 nA0: __________A_AA_______A
+uA0 uB0 uB0 mA0 aA0: __________A_AA_______A
+uA0 uB0 uB0 mA0 lA0: _____________________A
+uA0 uB0 uB0 mA0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 mA0 mA1: __________A_AA_______A
+uA0 uB0 uB0 mA0 nA1: __________A_AA_______A
+uA0 uB0 uB0 mA0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 mA0 lA1: __________A_AA_______A
+uA0 uB0 uB0 mA0 uB0: __________A_AA_______A
+uA0 uB0 uB0 mA0 mB0: __________A_AA______BA
+uA0 uB0 uB0 mA0 nB0: __________A_AA_______A
+uA0 uB0 uB0 mA0 aB0: __________A_AA_______A
+uA0 uB0 uB0 mA0 lB0: __________A_AA______BA
+uA0 uB0 uB0 mA0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mA0 mB1: __________A_AA______BA
+uA0 uB0 uB0 mA0 nB1: __________A_AA______BA
+uA0 uB0 uB0 mA0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mA0 lB1: __________A_AA______BA
+uA0 uB0 uB0 mA0 sAB: __________A_AA______BA
+uA0 uB0 uB0 mA0 sBA: __________A_AA_______A
+uA0 uB0 uB0 nA0 uA0: __________A_AA_______A
+uA0 uB0 uB0 nA0 mA0: __________A_AA_______A
+uA0 uB0 uB0 nA0 nA0: __________A_AA_______A
+uA0 uB0 uB0 nA0 aA0: __________A_AA_______A
+uA0 uB0 uB0 nA0 lA0: _____________________A
+uA0 uB0 uB0 nA0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 nA0 mA1: __________A_AA_______A
+uA0 uB0 uB0 nA0 nA1: __________A_AA_______A
+uA0 uB0 uB0 nA0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 nA0 lA1: __________A_AA_______A
+uA0 uB0 uB0 nA0 uB0: __________A_AA_______A
+uA0 uB0 uB0 nA0 mB0: __________A_AA______BA
+uA0 uB0 uB0 nA0 nB0: __________A_AA_______A
+uA0 uB0 uB0 nA0 aB0: __________A_AA_______A
+uA0 uB0 uB0 nA0 lB0: __________A_AA______BA
+uA0 uB0 uB0 nA0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nA0 mB1: __________A_AA______BA
+uA0 uB0 uB0 nA0 nB1: __________A_AA______BA
+uA0 uB0 uB0 nA0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nA0 lB1: __________A_AA______BA
+uA0 uB0 uB0 nA0 sAB: __________A_AA______BA
+uA0 uB0 uB0 nA0 sBA: __________A_AA_______A
+uA0 uB0 uB0 aA0 uA0: __________A_AA_______A
+uA0 uB0 uB0 aA0 mA0: __________A_AA_______A
+uA0 uB0 uB0 aA0 nA0: __________A_AA_______A
+uA0 uB0 uB0 aA0 aA0: __________A_AA_______A
+uA0 uB0 uB0 aA0 lA0: _____________________A
+uA0 uB0 uB0 aA0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA0 mA1: __________A_AA_______A
+uA0 uB0 uB0 aA0 nA1: __________A_AA_______A
+uA0 uB0 uB0 aA0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA0 lA1: __________A_AA_______A
+uA0 uB0 uB0 aA0 uB0: __________A_AA_______A
+uA0 uB0 uB0 aA0 mB0: __________A_AA______BA
+uA0 uB0 uB0 aA0 nB0: __________A_AA_______A
+uA0 uB0 uB0 aA0 aB0: __________A_AA_______A
+uA0 uB0 uB0 aA0 lB0: __________A_AA______BA
+uA0 uB0 uB0 aA0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aA0 mB1: __________A_AA______BA
+uA0 uB0 uB0 aA0 nB1: __________A_AA______BA
+uA0 uB0 uB0 aA0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aA0 lB1: __________A_AA______BA
+uA0 uB0 uB0 aA0 sAB: __________A_AA______BA
+uA0 uB0 uB0 aA0 sBA: __________A_AA_______A
+uA0 uB0 uB0 lA0 uA0: __________A_AA_______A
+uA0 uB0 uB0 lA0 mA0: _____________________A
+uA0 uB0 uB0 lA0 nA0: _____________________A
+uA0 uB0 uB0 lA0 aA0: __________A_AA_______A
+uA0 uB0 uB0 lA0 lA0: _____________________A
+uA0 uB0 uB0 lA0 uA1: _______________A_AA__A
+uA0 uB0 uB0 lA0 mA1: _____________________A
+uA0 uB0 uB0 lA0 nA1: _____________________A
+uA0 uB0 uB0 lA0 aA1: _______________A_AA__A
+uA0 uB0 uB0 lA0 lA1: _____________________A
+uA0 uB0 uB0 lA0 uB0: B_B_________________BA
+uA0 uB0 uB0 lA0 mB0: ____________________BA
+uA0 uB0 uB0 lA0 nB0: ____________________BA
+uA0 uB0 uB0 lA0 aB0: B_B_________________BA
+uA0 uB0 uB0 lA0 lB0: ____________________BA
+uA0 uB0 uB0 lA0 uB1: _____B_B____________BA
+uA0 uB0 uB0 lA0 mB1: ____________________BA
+uA0 uB0 uB0 lA0 nB1: ____________________BA
+uA0 uB0 uB0 lA0 aB1: _____B_B____________BA
+uA0 uB0 uB0 lA0 lB1: ____________________BA
+uA0 uB0 uB0 lA0 sAB: ____________________BA
+uA0 uB0 uB0 lA0 sBA: _____________________A
+uA0 uB0 uB0 uA1 uA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 mA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 nA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 aA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 lA0: _______________A_AA__A
+uA0 uB0 uB0 uA1 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 mA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 nA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 lA1: __________A_AA_______A
+uA0 uB0 uB0 uA1 uB0: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 mB0: __________A_AA_A_AA_BA
+uA0 uB0 uB0 uA1 nB0: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 aB0: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 lB0: __________A_AA_A_AA_BA
+uA0 uB0 uB0 uA1 uB1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 mB1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 uA1 nB1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 aB1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uA1 lB1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 uA1 sAB: __________A_AA_A_AA_BA
+uA0 uB0 uB0 uA1 sBA: __________A_AA_A_AA__A
+uA0 uB0 uB0 mA1 uA0: __________A_AA_______A
+uA0 uB0 uB0 mA1 mA0: __________A_AA_______A
+uA0 uB0 uB0 mA1 nA0: __________A_AA_______A
+uA0 uB0 uB0 mA1 aA0: __________A_AA_______A
+uA0 uB0 uB0 mA1 lA0: _____________________A
+uA0 uB0 uB0 mA1 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 mA1 mA1: __________A_AA_______A
+uA0 uB0 uB0 mA1 nA1: __________A_AA_______A
+uA0 uB0 uB0 mA1 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 mA1 lA1: __________A_AA_______A
+uA0 uB0 uB0 mA1 uB0: __________A_AA_______A
+uA0 uB0 uB0 mA1 mB0: __________A_AA______BA
+uA0 uB0 uB0 mA1 nB0: __________A_AA_______A
+uA0 uB0 uB0 mA1 aB0: __________A_AA_______A
+uA0 uB0 uB0 mA1 lB0: __________A_AA______BA
+uA0 uB0 uB0 mA1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mA1 mB1: __________A_AA______BA
+uA0 uB0 uB0 mA1 nB1: __________A_AA______BA
+uA0 uB0 uB0 mA1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mA1 lB1: __________A_AA______BA
+uA0 uB0 uB0 mA1 sAB: __________A_AA______BA
+uA0 uB0 uB0 mA1 sBA: __________A_AA_______A
+uA0 uB0 uB0 nA1 uA0: __________A_AA_______A
+uA0 uB0 uB0 nA1 mA0: __________A_AA_______A
+uA0 uB0 uB0 nA1 nA0: __________A_AA_______A
+uA0 uB0 uB0 nA1 aA0: __________A_AA_______A
+uA0 uB0 uB0 nA1 lA0: _____________________A
+uA0 uB0 uB0 nA1 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 nA1 mA1: __________A_AA_______A
+uA0 uB0 uB0 nA1 nA1: __________A_AA_______A
+uA0 uB0 uB0 nA1 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 nA1 lA1: __________A_AA_______A
+uA0 uB0 uB0 nA1 uB0: __________A_AA_______A
+uA0 uB0 uB0 nA1 mB0: __________A_AA______BA
+uA0 uB0 uB0 nA1 nB0: __________A_AA_______A
+uA0 uB0 uB0 nA1 aB0: __________A_AA_______A
+uA0 uB0 uB0 nA1 lB0: __________A_AA______BA
+uA0 uB0 uB0 nA1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nA1 mB1: __________A_AA______BA
+uA0 uB0 uB0 nA1 nB1: __________A_AA______BA
+uA0 uB0 uB0 nA1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nA1 lB1: __________A_AA______BA
+uA0 uB0 uB0 nA1 sAB: __________A_AA______BA
+uA0 uB0 uB0 nA1 sBA: __________A_AA_______A
+uA0 uB0 uB0 aA1 uA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 mA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 nA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 aA0: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 lA0: _______________A_AA__A
+uA0 uB0 uB0 aA1 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 mA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 nA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 lA1: __________A_AA_______A
+uA0 uB0 uB0 aA1 uB0: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 mB0: __________A_AA_A_AA_BA
+uA0 uB0 uB0 aA1 nB0: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 aB0: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 lB0: __________A_AA_A_AA_BA
+uA0 uB0 uB0 aA1 uB1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 mB1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 aA1 nB1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 aB1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aA1 lB1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 aA1 sAB: __________A_AA_A_AA_BA
+uA0 uB0 uB0 aA1 sBA: __________A_AA_A_AA__A
+uA0 uB0 uB0 lA1 uA0: __________A_AA_______A
+uA0 uB0 uB0 lA1 mA0: __________A_AA_______A
+uA0 uB0 uB0 lA1 nA0: __________A_AA_______A
+uA0 uB0 uB0 lA1 aA0: __________A_AA_______A
+uA0 uB0 uB0 lA1 lA0: _____________________A
+uA0 uB0 uB0 lA1 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 lA1 mA1: __________A_AA_______A
+uA0 uB0 uB0 lA1 nA1: __________A_AA_______A
+uA0 uB0 uB0 lA1 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 lA1 lA1: __________A_AA_______A
+uA0 uB0 uB0 lA1 uB0: __________A_AA_______A
+uA0 uB0 uB0 lA1 mB0: __________A_AA______BA
+uA0 uB0 uB0 lA1 nB0: __________A_AA_______A
+uA0 uB0 uB0 lA1 aB0: __________A_AA_______A
+uA0 uB0 uB0 lA1 lB0: __________A_AA______BA
+uA0 uB0 uB0 lA1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 lA1 mB1: __________A_AA______BA
+uA0 uB0 uB0 lA1 nB1: __________A_AA______BA
+uA0 uB0 uB0 lA1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 lA1 lB1: __________A_AA______BA
+uA0 uB0 uB0 lA1 sAB: __________A_AA______BA
+uA0 uB0 uB0 lA1 sBA: __________A_AA_______A
+uA0 uB0 uB0 uB0 uA0: __________A_AA_______A
+uA0 uB0 uB0 uB0 mA0: __________A_AA_______A
+uA0 uB0 uB0 uB0 nA0: __________A_AA_______A
+uA0 uB0 uB0 uB0 aA0: __________A_AA_______A
+uA0 uB0 uB0 uB0 lA0: _____________________A
+uA0 uB0 uB0 uB0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uB0 mA1: __________A_AA_______A
+uA0 uB0 uB0 uB0 nA1: __________A_AA_______A
+uA0 uB0 uB0 uB0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 uB0 lA1: __________A_AA_______A
+uA0 uB0 uB0 uB0 uB0: __________A_AA_______A
+uA0 uB0 uB0 uB0 mB0: __________A_AA______BA
+uA0 uB0 uB0 uB0 nB0: __________A_AA_______A
+uA0 uB0 uB0 uB0 aB0: __________A_AA_______A
+uA0 uB0 uB0 uB0 lB0: __________A_AA______BA
+uA0 uB0 uB0 uB0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB0 mB1: __________A_AA______BA
+uA0 uB0 uB0 uB0 nB1: __________A_AA______BA
+uA0 uB0 uB0 uB0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB0 lB1: __________A_AA______BA
+uA0 uB0 uB0 uB0 sAB: __________A_AA______BA
+uA0 uB0 uB0 uB0 sBA: __________A_AA_______A
+uA0 uB0 uB0 mB0 uA0: __________A_AA______BA
+uA0 uB0 uB0 mB0 mA0: __________A_AA______BA
+uA0 uB0 uB0 mB0 nA0: __________A_AA______BA
+uA0 uB0 uB0 mB0 aA0: __________A_AA______BA
+uA0 uB0 uB0 mB0 lA0: ____________________BA
+uA0 uB0 uB0 mB0 uA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 mB0 mA1: __________A_AA______BA
+uA0 uB0 uB0 mB0 nA1: __________A_AA______BA
+uA0 uB0 uB0 mB0 aA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 mB0 lA1: __________A_AA______BA
+uA0 uB0 uB0 mB0 uB0: __________A_AA_______A
+uA0 uB0 uB0 mB0 mB0: __________A_AA______BA
+uA0 uB0 uB0 mB0 nB0: __________A_AA_______A
+uA0 uB0 uB0 mB0 aB0: __________A_AA_______A
+uA0 uB0 uB0 mB0 lB0: __________A_AA______BA
+uA0 uB0 uB0 mB0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mB0 mB1: __________A_AA______BA
+uA0 uB0 uB0 mB0 nB1: __________A_AA______BA
+uA0 uB0 uB0 mB0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mB0 lB1: __________A_AA______BA
+uA0 uB0 uB0 mB0 sAB: __________A_AA______B_
+uA0 uB0 uB0 mB0 sBA: __________A_AA_______A
+uA0 uB0 uB0 nB0 uA0: __________A_AA_______A
+uA0 uB0 uB0 nB0 mA0: __________A_AA_______A
+uA0 uB0 uB0 nB0 nA0: __________A_AA_______A
+uA0 uB0 uB0 nB0 aA0: __________A_AA_______A
+uA0 uB0 uB0 nB0 lA0: _____________________A
+uA0 uB0 uB0 nB0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 nB0 mA1: __________A_AA_______A
+uA0 uB0 uB0 nB0 nA1: __________A_AA_______A
+uA0 uB0 uB0 nB0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 nB0 lA1: __________A_AA_______A
+uA0 uB0 uB0 nB0 uB0: __________A_AA_______A
+uA0 uB0 uB0 nB0 mB0: __________A_AA______BA
+uA0 uB0 uB0 nB0 nB0: __________A_AA_______A
+uA0 uB0 uB0 nB0 aB0: __________A_AA_______A
+uA0 uB0 uB0 nB0 lB0: __________A_AA______BA
+uA0 uB0 uB0 nB0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nB0 mB1: __________A_AA______BA
+uA0 uB0 uB0 nB0 nB1: __________A_AA______BA
+uA0 uB0 uB0 nB0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nB0 lB1: __________A_AA______BA
+uA0 uB0 uB0 nB0 sAB: __________A_AA______BA
+uA0 uB0 uB0 nB0 sBA: __________A_AA_______A
+uA0 uB0 uB0 aB0 uA0: __________A_AA_______A
+uA0 uB0 uB0 aB0 mA0: __________A_AA_______A
+uA0 uB0 uB0 aB0 nA0: __________A_AA_______A
+uA0 uB0 uB0 aB0 aA0: __________A_AA_______A
+uA0 uB0 uB0 aB0 lA0: _____________________A
+uA0 uB0 uB0 aB0 uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aB0 mA1: __________A_AA_______A
+uA0 uB0 uB0 aB0 nA1: __________A_AA_______A
+uA0 uB0 uB0 aB0 aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 aB0 lA1: __________A_AA_______A
+uA0 uB0 uB0 aB0 uB0: __________A_AA_______A
+uA0 uB0 uB0 aB0 mB0: __________A_AA______BA
+uA0 uB0 uB0 aB0 nB0: __________A_AA_______A
+uA0 uB0 uB0 aB0 aB0: __________A_AA_______A
+uA0 uB0 uB0 aB0 lB0: __________A_AA______BA
+uA0 uB0 uB0 aB0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB0 mB1: __________A_AA______BA
+uA0 uB0 uB0 aB0 nB1: __________A_AA______BA
+uA0 uB0 uB0 aB0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB0 lB1: __________A_AA______BA
+uA0 uB0 uB0 aB0 sAB: __________A_AA______BA
+uA0 uB0 uB0 aB0 sBA: __________A_AA_______A
+uA0 uB0 uB0 lB0 uA0: __________A_AA______BA
+uA0 uB0 uB0 lB0 mA0: __________A_AA______BA
+uA0 uB0 uB0 lB0 nA0: __________A_AA______BA
+uA0 uB0 uB0 lB0 aA0: __________A_AA______BA
+uA0 uB0 uB0 lB0 lA0: ____________________BA
+uA0 uB0 uB0 lB0 uA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 lB0 mA1: __________A_AA______BA
+uA0 uB0 uB0 lB0 nA1: __________A_AA______BA
+uA0 uB0 uB0 lB0 aA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 lB0 lA1: __________A_AA______BA
+uA0 uB0 uB0 lB0 uB0: __________A_AA_______A
+uA0 uB0 uB0 lB0 mB0: __________A_AA______BA
+uA0 uB0 uB0 lB0 nB0: __________A_AA_______A
+uA0 uB0 uB0 lB0 aB0: __________A_AA_______A
+uA0 uB0 uB0 lB0 lB0: __________A_AA______BA
+uA0 uB0 uB0 lB0 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 lB0 mB1: __________A_AA______BA
+uA0 uB0 uB0 lB0 nB1: __________A_AA______BA
+uA0 uB0 uB0 lB0 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 lB0 lB1: __________A_AA______BA
+uA0 uB0 uB0 lB0 sAB: __________A_AA______B_
+uA0 uB0 uB0 lB0 sBA: __________A_AA_______A
+uA0 uB0 uB0 uB1 uA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 mA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 nA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 aA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 lA0: _____B_B____________BA
+uA0 uB0 uB0 uB1 uA1: _____B_B__A_A_______B_
+uA0 uB0 uB0 uB1 mA1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 nA1: _____B_B__A_A_______B_
+uA0 uB0 uB0 uB1 aA1: _____B_B__A_AA_A_AA_BA
+uA0 uB0 uB0 uB1 lA1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 uB0: _____B_B__A_AA_______A
+uA0 uB0 uB0 uB1 mB0: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 nB0: _____B_B__A_AA_______A
+uA0 uB0 uB0 uB1 aB0: _____B_B__A_AA_______A
+uA0 uB0 uB0 uB1 lB0: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 mB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 nB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 uB1 lB1: __________A_AA______BA
+uA0 uB0 uB0 uB1 sAB: _____B_B__A_AA______B_
+uA0 uB0 uB0 uB1 sBA: _____B_B__A_AA_______A
+uA0 uB0 uB0 mB1 uA0: __________A_AA______BA
+uA0 uB0 uB0 mB1 mA0: __________A_AA______BA
+uA0 uB0 uB0 mB1 nA0: __________A_AA______BA
+uA0 uB0 uB0 mB1 aA0: __________A_AA______BA
+uA0 uB0 uB0 mB1 lA0: ____________________BA
+uA0 uB0 uB0 mB1 uA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 mB1 mA1: __________A_AA______BA
+uA0 uB0 uB0 mB1 nA1: __________A_AA______BA
+uA0 uB0 uB0 mB1 aA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 mB1 lA1: __________A_AA______BA
+uA0 uB0 uB0 mB1 uB0: __________A_AA_______A
+uA0 uB0 uB0 mB1 mB0: __________A_AA______BA
+uA0 uB0 uB0 mB1 nB0: __________A_AA_______A
+uA0 uB0 uB0 mB1 aB0: __________A_AA_______A
+uA0 uB0 uB0 mB1 lB0: __________A_AA______BA
+uA0 uB0 uB0 mB1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mB1 mB1: __________A_AA______BA
+uA0 uB0 uB0 mB1 nB1: __________A_AA______BA
+uA0 uB0 uB0 mB1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 mB1 lB1: __________A_AA______BA
+uA0 uB0 uB0 mB1 sAB: __________A_AA______B_
+uA0 uB0 uB0 mB1 sBA: __________A_AA_______A
+uA0 uB0 uB0 nB1 uA0: __________A_AA______BA
+uA0 uB0 uB0 nB1 mA0: __________A_AA______BA
+uA0 uB0 uB0 nB1 nA0: __________A_AA______BA
+uA0 uB0 uB0 nB1 aA0: __________A_AA______BA
+uA0 uB0 uB0 nB1 lA0: ____________________BA
+uA0 uB0 uB0 nB1 uA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 nB1 mA1: __________A_AA______BA
+uA0 uB0 uB0 nB1 nA1: __________A_AA______BA
+uA0 uB0 uB0 nB1 aA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 nB1 lA1: __________A_AA______BA
+uA0 uB0 uB0 nB1 uB0: __________A_AA_______A
+uA0 uB0 uB0 nB1 mB0: __________A_AA______BA
+uA0 uB0 uB0 nB1 nB0: __________A_AA_______A
+uA0 uB0 uB0 nB1 aB0: __________A_AA_______A
+uA0 uB0 uB0 nB1 lB0: __________A_AA______BA
+uA0 uB0 uB0 nB1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nB1 mB1: __________A_AA______BA
+uA0 uB0 uB0 nB1 nB1: __________A_AA______BA
+uA0 uB0 uB0 nB1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 nB1 lB1: __________A_AA______BA
+uA0 uB0 uB0 nB1 sAB: __________A_AA______B_
+uA0 uB0 uB0 nB1 sBA: __________A_AA_______A
+uA0 uB0 uB0 aB1 uA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 mA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 nA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 aA0: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 lA0: _____B_B____________BA
+uA0 uB0 uB0 aB1 uA1: _____B_B__A_A_______B_
+uA0 uB0 uB0 aB1 mA1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 nA1: _____B_B__A_A_______B_
+uA0 uB0 uB0 aB1 aA1: _____B_B__A_AA_A_AA_BA
+uA0 uB0 uB0 aB1 lA1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 uB0: _____B_B__A_AA_______A
+uA0 uB0 uB0 aB1 mB0: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 nB0: _____B_B__A_AA_______A
+uA0 uB0 uB0 aB1 aB0: _____B_B__A_AA_______A
+uA0 uB0 uB0 aB1 lB0: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 mB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 nB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 aB1 lB1: __________A_AA______BA
+uA0 uB0 uB0 aB1 sAB: _____B_B__A_AA______B_
+uA0 uB0 uB0 aB1 sBA: _____B_B__A_AA_______A
+uA0 uB0 uB0 lB1 uA0: __________A_AA______BA
+uA0 uB0 uB0 lB1 mA0: __________A_AA______BA
+uA0 uB0 uB0 lB1 nA0: __________A_AA______BA
+uA0 uB0 uB0 lB1 aA0: __________A_AA______BA
+uA0 uB0 uB0 lB1 lA0: ____________________BA
+uA0 uB0 uB0 lB1 uA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 lB1 mA1: __________A_AA______BA
+uA0 uB0 uB0 lB1 nA1: __________A_AA______BA
+uA0 uB0 uB0 lB1 aA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 lB1 lA1: __________A_AA______BA
+uA0 uB0 uB0 lB1 uB0: __________A_AA_______A
+uA0 uB0 uB0 lB1 mB0: __________A_AA______BA
+uA0 uB0 uB0 lB1 nB0: __________A_AA_______A
+uA0 uB0 uB0 lB1 aB0: __________A_AA_______A
+uA0 uB0 uB0 lB1 lB0: __________A_AA______BA
+uA0 uB0 uB0 lB1 uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 lB1 mB1: __________A_AA______BA
+uA0 uB0 uB0 lB1 nB1: __________A_AA______BA
+uA0 uB0 uB0 lB1 aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 lB1 lB1: __________A_AA______BA
+uA0 uB0 uB0 lB1 sAB: __________A_AA______B_
+uA0 uB0 uB0 lB1 sBA: __________A_AA_______A
+uA0 uB0 uB0 sAB uA0: __________A_AA______BA
+uA0 uB0 uB0 sAB mA0: __________A_AA______BA
+uA0 uB0 uB0 sAB nA0: __________A_AA______BA
+uA0 uB0 uB0 sAB aA0: __________A_AA______BA
+uA0 uB0 uB0 sAB lA0: ____________________BA
+uA0 uB0 uB0 sAB uA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 sAB mA1: __________A_AA______BA
+uA0 uB0 uB0 sAB nA1: __________A_AA______BA
+uA0 uB0 uB0 sAB aA1: __________A_AA_A_AA_BA
+uA0 uB0 uB0 sAB lA1: __________A_AA______BA
+uA0 uB0 uB0 sAB uB0: __________A_AA_______A
+uA0 uB0 uB0 sAB mB0: __________A_AA______BA
+uA0 uB0 uB0 sAB nB0: __________A_AA_______A
+uA0 uB0 uB0 sAB aB0: __________A_AA_______A
+uA0 uB0 uB0 sAB lB0: __________A_AA______BA
+uA0 uB0 uB0 sAB uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 sAB mB1: __________A_AA______BA
+uA0 uB0 uB0 sAB nB1: __________A_AA______BA
+uA0 uB0 uB0 sAB aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 sAB lB1: __________A_AA______BA
+uA0 uB0 uB0 sAB sAB: __________A_AA______B_
+uA0 uB0 uB0 sAB sBA: __________A_AA_______A
+uA0 uB0 uB0 sBA uA0: __________A_AA_______A
+uA0 uB0 uB0 sBA mA0: __________A_AA_______A
+uA0 uB0 uB0 sBA nA0: __________A_AA_______A
+uA0 uB0 uB0 sBA aA0: __________A_AA_______A
+uA0 uB0 uB0 sBA lA0: _____________________A
+uA0 uB0 uB0 sBA uA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 sBA mA1: __________A_AA_______A
+uA0 uB0 uB0 sBA nA1: __________A_AA_______A
+uA0 uB0 uB0 sBA aA1: __________A_AA_A_AA__A
+uA0 uB0 uB0 sBA lA1: __________A_AA_______A
+uA0 uB0 uB0 sBA uB0: __________A_AA_______A
+uA0 uB0 uB0 sBA mB0: __________A_AA______BA
+uA0 uB0 uB0 sBA nB0: __________A_AA_______A
+uA0 uB0 uB0 sBA aB0: __________A_AA_______A
+uA0 uB0 uB0 sBA lB0: __________A_AA______BA
+uA0 uB0 uB0 sBA uB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 sBA mB1: __________A_AA______BA
+uA0 uB0 uB0 sBA nB1: __________A_AA______BA
+uA0 uB0 uB0 sBA aB1: _____B_B__A_AA______BA
+uA0 uB0 uB0 sBA lB1: __________A_AA______BA
+uA0 uB0 uB0 sBA sAB: __________A_AA______BA
+uA0 uB0 uB0 sBA sBA: __________A_AA_______A

@@ -47,6 +47,11 @@ echo "lean/premise_map.txt is Lean's output ($(wc -l < lean/premise_map.txt) the
 if ! cmp -s "$out/lean-labelled-table.txt" lean/labelled_table.txt; then echo "lean/labelled_table.txt is not Lean's output" >&2; exit 1; fi
 echo "lean/labelled_table.txt is Lean's output ($(wc -l < lean/labelled_table.txt) sequences)"
 
+# whom each event of the combined model wrongs, which rust_and_lean_agree_on_the_combined_model compares with Rust's
+(cd lean && sh union_table.sh) > "$out/lean-union-table.txt"
+if ! cmp -s "$out/lean-union-table.txt" lean/union_table.txt; then echo "lean/union_table.txt is not Lean's output" >&2; exit 1; fi
+echo "lean/union_table.txt is Lean's output ($(wc -l < lean/union_table.txt) histories)"
+
 # AE_MEMORY_KB caps the memory of what follows (ulimit -v); Lean can't run under such a cap, so it starts here
 if [ -n "${AE_MEMORY_KB:-}" ]; then ulimit -v "$AE_MEMORY_KB"; fi
 

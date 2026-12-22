@@ -406,3 +406,14 @@ fn rust_and_lean_agree_on_transfers() {
     let rust = ae::justify::labelled_table();
     assert_eq!(rust, lean, "ae justify labelled-table differs from lean/labelled_table.txt");
 }
+
+/// The combined model of wrongs (#117): Rust's own version wrongs whom Lean's does, after every short history of two
+/// robots and two places: lean/union_table.txt is Lean's output (reproduce.sh checks it).
+#[test]
+fn rust_and_lean_agree_on_the_combined_model() {
+    let (lean, rust) = (read("lean/union_table.txt"), ae::wrongs::union_table());
+    for (l, r) in lean.lines().zip(rust.lines()) {
+        assert_eq!(r, l, "ae justify union-table differs from lean/union_table.txt");
+    }
+    assert_eq!(rust.lines().count(), lean.lines().count());
+}
