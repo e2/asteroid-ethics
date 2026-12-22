@@ -977,7 +977,7 @@ not from argumentation. Rows are DM1–DM7.
 | DM6 | No system of rights with contradictory permissions can be justified (with Steiner's compossibility) | 38, 43 | B | **agrees in part**: two permissions that can't both be used are excluded where each is secure (R19, F4; #63). The model doesn't infer that a justified rule must avoid conflict as such (#61) |
 | DM7 | When a way is "the only way" turns on what someone *can* do, so on ought implies can | 42, n. 30 | C | **outside**: ways are an input to #73. R20 is the model's own use of ought implies can |
 
-What it adds: a defender of first possession who argues that it must give way somewhere. That makes the exception for one open room (R18) less foreign to the theory than it
+What it adds: a defender of first possession who argues that it must give way somewhere. That makes the exception for one open room (R18′, since dropped, #154) less foreign to the theory than it
 looks, though his ground is consistency among titles, and the model's is everyone's chance to argue.
 
 ## Forst, *Toleration, Power and the Right to Justification: Rainer Forst in Dialogue* (2020)
@@ -1019,7 +1019,7 @@ history, with the land claims of Native American tribes as its case. It doesn't 
 | SI2 | Theft isn't abandonment, though both take the thing out of its owner's plans; keeping a right needn't meet the conditions for acquiring it | 22–23 | A | **agrees**: only the entitled robot's letting go ends a title (R5, #66, #67) |
 | SI3 | Against Waldron: where circumstances later make a wrongful holding rightful, the wrong isn't simply superseded, since payment is due for the time before | 20 | B | **outside**: payment for lost use isn't in the one model (#35, #71). That the taking itself gains nothing agrees with R21 |
 | SI4 | A right isn't ended by removing its holder's power to use it: it stays "a moral asset" | 23 | A | **bears on open question 019**: said of contractual rights, but it tells against taking an unusable permission to be empty (#75) |
-| SI5 | No historical theory is plausible without a proviso on holding as well as taking: when people multiply, earlier owners must reduce their holdings to a fair share | 14–16 | A | **discrepancy**: the model limits title only for arguing, by one room (R18, #62) and a reserve (#65). It has no fair shares (criticisms.md 9, 12) |
+| SI5 | No historical theory is plausible without a proviso on holding as well as taking: when people multiply, earlier owners must reduce their holdings to a fair share | 14–16 | A | **discrepancy**: the model limits title nowhere (#154); a community may keep a room (R18′, #62) and a reserve (#65). It has no fair shares (criticisms.md 9, 12) |
 | SI6 | The owner chooses which part to give up; newcomers must say what they need and pay for improvements; only if the owner refuses may they take, and then what matters least to it | 19–20 | A | **a candidate answer** to who gives up a room where all is owned (open question 016); not modelled |
 | SI7 | When stolen things are destroyed or altered, the right becomes one to a share of the wrongdoer's holdings, as near as possible to what was lost | 13, 17–19 | A | **compare** restitution and consumables (#35, #65) |
 | SI8 | Rights may be real though their content isn't fully determinate | 8, 17 | A | **allowed**: where the premises leave a choice the model says so, and the parties may settle it |
@@ -1036,7 +1036,7 @@ Injustice" (1992), which is known here only as she and Simmons report it. Rows a
 |---|---|---|---|---|
 | NI1 | Waldron, as she quotes him: an act unjust when it was done "may be transformed, so far as its ongoing effect is concerned, into a just situation if circumstances change" | 79, 81 | A | **against R21's "only by acts"**, at second hand: here circumstances alone change nothing that a rule permits |
 | NI2 | The change gives the taker access, not title: if every other water hole dries up, the one who took the last must give it back, and may then buy water at a reasonable price | 83 | B | **agrees with R21**, as we read it: the taking gains nothing that need wouldn't give a stranger. The same shape as a right of way, which leaves title where it was (`eased_means`, #73). That price is a duty the model doesn't have (#37) |
-| NI3 | A right needn't be all or nothing: changed circumstances may leave it limited | 84 | A | **agrees in kind**: R18 limits title in the same way, but for arguing only |
+| NI3 | A right needn't be all or nothing: changed circumstances may leave it limited | 84 | A | **agrees in kind**: R18′, which the model no longer adopts, limits title in the same way, but for arguing only |
 | NI4 | Waldron's case can be partly saved if what is at stake is a group's self-determination, which needs sovereignty and not only residence; then both groups have a claim | 84–85 | (reply) | **outside**: the model has no groups and no sovereignty |
 | NI5 | But then need makes claims from history superfluous, even for groups with no tie to the land | 85–86 | B | **a price tag**: what letting need move title would cost a theory of first possession |
 

@@ -25,7 +25,7 @@ model (§7).
      participant's means are its alone while the dialogue goes on;
    - performative contradiction: a norm that forbids what a counted dialogue presupposes is refuted;
    - the facts of arguing: a robot argues with its own body, and either robot may propose.
-2. **Possession of a good** (by its first peaceful holder, until it lets go; one room stays open to all, and a reserve of what arguing uses up, R18) follows from the same, **if
+2. **Possession of a good** (by its first peaceful holder, until it lets go) follows from the same, **if
    `reliance` holds**: arguing uses the good the arguer holds. Without `reliance`, nothing about goods
    follows. `reliance` is itself forced for the goods arguing needs, now (room) or to go on arguing
    (sustenance): a critic who rejects it can be deprived of them mid-argument, so its standard fails the

@@ -32,7 +32,8 @@ digraph premises {
   "R15" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R15</b><br/>The aggressor's risk<br/><font point-size="10">normative</font>>];
   "R16" [fillcolor="#ffffff", label=<<b>R16</b><br/>Use, not need>];
   "R17" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R17</b><br/>Proposals are<br/>acts, not contents<br/><font point-size="10">normative</font>>];
-  "R18" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R18</b><br/>A secure chance to<br/>argue for everyone<br/><font point-size="10">normative</font>>];
+  "R18" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R18</b><br/>Nobody deprived of<br/>a place to argue<br/><font point-size="10">normative</font>>];
+  "R18′" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R18′</b><br/>A room kept open<br/>to everyone<br/><font point-size="10">normative</font>>];
   "R19" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R19</b><br/>Security: no one may stop<br/>a permitted proposal<br/><font point-size="10">normative</font>>];
   "R20" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R20</b><br/>Feasibility: no blame<br/>where no rule succeeds<br/><font point-size="10">normative</font>>];
   "R21" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R21</b><br/>Settled until changed: a<br/>forbidden act settles nothing<br/><font point-size="10">normative</font>>];
@@ -169,6 +170,7 @@ digraph premises {
   "#151" [fillcolor="#dddddd", color="#555555", label=<<b>#151</b><br/>What leaving<br/>enough costs>];
   "#152" [fillcolor="#dddddd", color="#555555", label=<<b>#152</b><br/>By way of a friend>];
   "#153" [fillcolor="#dddddd", color="#555555", label=<<b>#153</b><br/>The conventions<br/>together>];
+  "#154" [fillcolor="#dddddd", color="#555555", label=<<b>#154</b><br/>A place of one's own>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -223,7 +225,6 @@ digraph premises {
   j15 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "title" -> j15 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j15 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j15 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R16" -> j15 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j15 -> "#3" [color="#2b62b5", penwidth=1.3];
   j16 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
@@ -275,7 +276,7 @@ digraph premises {
   "the parties' choice" -> j25 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j25 -> "#53" [color="#2b62b5", penwidth=1.3];
   j26 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
-  "R18" -> j26 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j26 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j26 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j26 -> "#62" [color="#2b62b5", penwidth=1.3];
   j27 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
@@ -284,12 +285,12 @@ digraph premises {
   "R4" -> j27 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j27 -> "#63" [color="#2b62b5", penwidth=1.3];
   j28 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
-  "R18" -> j28 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j28 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R20" -> j28 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j28 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j28 -> "#64" [color="#2b62b5", penwidth=1.3];
   j29 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
-  "R18" -> j29 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j29 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R20" -> j29 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j29 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j29 -> "#65" [color="#2b62b5", penwidth=1.3];
@@ -308,7 +309,7 @@ digraph premises {
   j32 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "R19" -> j32 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F1" -> j32 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j32 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j32 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j32 -> "#68" [color="#2b62b5", penwidth=1.3];
   j33 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "R21" -> j33 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -329,7 +330,7 @@ digraph premises {
   j35 -> "#70" [color="#2b62b5", penwidth=1.3];
   j36 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "publicity" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R23" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -342,12 +343,12 @@ digraph premises {
   "F4" -> j36 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j36 -> "#71" [color="#2b62b5", penwidth=1.3];
   j37 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
-  "R18" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R20" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j37 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j37 -> "#72" [color="#2b62b5", penwidth=1.3];
   j38 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
-  "R18" -> j38 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j38 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j38 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j38 -> "#73" [color="#2b62b5", penwidth=1.3];
   j39 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
@@ -357,7 +358,7 @@ digraph premises {
   j39 -> "#74" [color="#2b62b5", penwidth=1.3];
   j40 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "publicity" -> j40 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j40 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j40 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j40 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j40 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R23" -> j40 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -490,7 +491,7 @@ digraph premises {
   j56 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "R5" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R17" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "open start" -> j56 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -512,7 +513,7 @@ digraph premises {
   "R5" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R6" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R24" -> j59 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -541,7 +542,7 @@ digraph premises {
   "R5" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R6" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R24" -> j64 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -552,7 +553,7 @@ digraph premises {
   "R5" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R6" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R24" -> j65 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -703,7 +704,7 @@ digraph premises {
   "R6" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7″" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R24" -> j88 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -768,7 +769,7 @@ digraph premises {
   j98 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "R5" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7″" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R19" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R25" -> j98 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -804,7 +805,7 @@ digraph premises {
   j103 -> "#137" [color="#2b62b5", penwidth=1.3];
   j104 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "R5" -> j104 [color="#2b62b5", penwidth=1.3, arrowhead=none];
-  "R18" -> j104 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j104 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R20" -> j104 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j104 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j104 -> "#138" [color="#2b62b5", penwidth=1.3];
@@ -814,7 +815,7 @@ digraph premises {
   "R30" -> j105 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j105 -> "#139" [color="#2b62b5", penwidth=1.3];
   j106 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
-  "R18" -> j106 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j106 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R21" -> j106 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F3" -> j106 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j106 -> "#140" [color="#2b62b5", penwidth=1.3];
@@ -880,7 +881,7 @@ digraph premises {
   "F1" -> j116 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j116 -> "#150" [color="#2b62b5", penwidth=1.3];
   j117 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
-  "R18" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18′" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R25" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R30" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j117 [color="#2b62b5", penwidth=1.3, arrowhead=none];
@@ -893,7 +894,18 @@ digraph premises {
   "R5" -> j119 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R7″" -> j119 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j119 -> "#153" [color="#2b62b5", penwidth=1.3];
-  "holders only" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
+  j120 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R23" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R24" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "open start" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F3" -> j120 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j120 -> "#154" [color="#2b62b5", penwidth=1.3];
+  "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
+  "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7″" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7‴" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

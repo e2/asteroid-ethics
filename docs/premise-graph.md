@@ -45,8 +45,8 @@ on its own line.
 | Result | Roots |
 |---|---|
 | Self-ownership (#1) | argumentative justification, universality, closure, use, R1 for bodies, R3, R19, F1, F2, F4 |
-| Goods arguing needs (#3) | *core*, R17, R18, F3 |
-| Far goods (#4) | *core*, R17, R18, F3, F9; **or** *core*, R11, R17, R18, F3; **or** *core*, R10, R17, R18, F3 |
+| Goods arguing needs (#3) | *core*, R17, F3 |
+| Far goods (#4) | *core*, R17, F3, F9; **or** *core*, R11, R17, F3; **or** *core*, R10, R17, F3 |
 | Proportionate defence (#5) | *core*, R6, R7 |
 | No intellectual property (#7) | *core*, F5 |
 | Transfer by delivery (#8) | *core*, F2 |
@@ -54,20 +54,20 @@ on its own line.
 | Custody of drones (#11) | argumentative justification, universality, closure, use, R3, R8, R9, R12, R19, F4, F7 |
 | Burdens (#40) | *core*, R7, R14 |
 | Risk on the aggressor (#53) | argumentative justification, universality, closure, use, R3, R7‴, R15, R19, the parties' choice, F4 |
-| One room open to all (#62) | R18, F3 |
+| One room open to all (#62) | R18′, F3 |
 | Permission, claim and title (#63) | *core*,  |
-| Scarcity: what can be met (#64) | R18, R20, F3 |
-| A reserve of what is used up (#65) | R18, R20, F3 |
+| Scarcity: what can be met (#64) | R18′, R20, F3 |
+| A reserve of what is used up (#65) | R18′, R20, F3 |
 | Title without tenure in the premises (#66) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
 | Objecting, and being heard again (#67) | R5, R21 |
-| The silent holder (#68) | R18, R19, F1 |
+| The silent holder (#68) | R18′, R19, F1 |
 | The duty to object (#69) | R5, R13, R21 |
 | Why a use is secure when no one argues (#70) | R18, R19, R23, F1, F9 |
-| One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F1, F4, F9 |
-| Which case first (#72) | R18, R20, F3 |
-| Getting there (#73) | R18, F3 |
+| One model for the parts (#71) | argumentative justification, universality, R5, R6, R7, R17, R18′, R19, R21, open start, R23, R25, F1, F4, F9 |
+| Which case first (#72) | R18′, R20, F3 |
+| Getting there (#73) | R18′, F3 |
 | The innocent holder (#74) | R6, R7, R21 |
-| When the way is closed (#75) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F1, F4, F9 |
+| When the way is closed (#75) | argumentative justification, universality, R5, R6, R7, R17, R18′, R19, R21, open start, R23, R25, F1, F4, F9 |
 | How one comes to be shut in (#76) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
 | Moving is scarce too (#77) | argumentative justification, universality, R5, R17, R19, R20, R21, open start, R23, R25, F4, F9 |
 | A use with an end set by the rule (#78) | R5, R21, open start |
@@ -82,16 +82,16 @@ on its own line.
 | Rights in a path (#87) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F4, F9 |
 | Co-owners (#88) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F9 |
 | Notice that is false or disputed (#89) | R6, R19, R25 |
-| When the evidence is the thing (#90) | R5, R17, R18, R19, R21, open start |
+| When the evidence is the thing (#90) | R5, R17, R18′, R19, R21, open start |
 | Title, loans and co-owners in one rule (#91) | argumentative justification, universality, R5, R17, R19, R21, open start, R23, R25, F9 |
 | Rival first allocations (#92) | universality, R19, open start, R25 |
-| The one model, with loans and co-owners (#93) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
+| The one model, with loans and co-owners (#93) | argumentative justification, universality, R5, R6, R7, R17, R18′, R19, R21, open start, R23, R25, F9 |
 | A ground for the exemption (#94) | R6, F1, F10 |
 | The presumption of liberty (#95) | universality, R26 |
 | F10 under strain (#96) | R6, F1, F10 |
 | A ground for enforceability (#97) | R26, F1, F10 |
-| The merged model, carried further (#98) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
-| More owners, and title to uses, in one frame (#99) | argumentative justification, universality, R5, R6, R7, R17, R18, R19, R21, open start, R23, R25, F9 |
+| The merged model, carried further (#98) | argumentative justification, universality, R5, R6, R7, R17, R18′, R19, R21, open start, R23, R25, F9 |
+| More owners, and title to uses, in one frame (#99) | argumentative justification, universality, R5, R6, R7, R17, R18′, R19, R21, open start, R23, R25, F9 |
 | A ground for the presumption of liberty (#100) | R19, R27, F9 |
 | The whole-body shove (#101) | R6, F1, F7, F10 |
 | Least sufficient force (#102) | R6, R28, F1, F10 |
@@ -114,7 +114,7 @@ on its own line.
 | Harm to a body (#119) | R7″, R25, R28, R29, F1 |
 | Arbitration and insurance (#120) | R5, R7″, R25, R26, R29 |
 | What may be done to a killer (#121) | R5, R25, R28, R29 |
-| The combined model, extended (#122) | argumentative justification, universality, R5, R6, R7, R7″, R17, R18, R19, R21, open start, R23, R25, R28, R29, F9 |
+| The combined model, extended (#122) | argumentative justification, universality, R5, R6, R7, R7″, R17, R18′, R19, R21, open start, R23, R25, R28, R29, F9 |
 | Several wrongs, and averted losses (#123) | R7″, R21 |
 | Who bears a loss: a ground for liability (#124) | R5, R21 |
 | A pause or an end (#125) | R17, R25, F11 |
@@ -124,15 +124,15 @@ on its own line.
 | Goods out of a creditor's reach (#129) | R5, R7″, R25, R30 |
 | Why only killers (#130) | R7″, R7‴, R25, F11 |
 | Holding whoever attacked a life (#131) | R7‴, R15, R25, R28, R29 |
-| The claim follows the good, in the combined model (#132) | R5, R7″, R18, R19, R21, R25, R30 |
+| The claim follows the good, in the combined model (#132) | R5, R7″, R18′, R19, R21, R25, R30 |
 | The cap on losses that could have been averted (#133) | R7″, R21, R25 |
 | When might a use be only paused (#134) | R17, R25, F11 |
 | Who may let a held attacker go (#135) | R7‴, R25, R29 |
 | Several creditors, and a debtor that uses up its goods (#136) | R5, R6, R7″, R21, R25 |
 | An owner gone without a will (#137) | R25, R30, R31, F11 |
-| Who provides for a newcomer (#138) | R5, R18, R20, R21 |
+| Who provides for a newcomer (#138) | R5, R18′, R20, R21 |
 | Those who never argue (#139) | R18, R25, R30 |
-| Which room is opened (#140) | R18, R21, F3 |
+| Which room is opened (#140) | R18′, R21, F3 |
 | R30 and R27 kept to goods (#141) | R18, R27, R30 |
 | Uniqueness with need and consent on record (#142) | R5, R12, R13, R19, R31, F4 |
 | What R31 is needed for (#143) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
@@ -143,9 +143,10 @@ on its own line.
 | Ending an agent (#148) | R21, R25, R30, R31, F7, F11 |
 | Mistakes, and two that kill each other (#149) | R7″, R7‴, R25 |
 | No time to ask (#150) | R25, R28, R29, F1 |
-| What leaving enough costs (#151) | R18, R25, R30, R31 |
+| What leaving enough costs (#151) | R18′, R25, R30, R31 |
 | By way of a friend (#152) | R21, R25 |
 | The conventions together (#153) | R5, R7″ |
+| A place of one's own (#154) | argumentative justification, universality, R5, R17, R18, R19, R21, open start, R23, R25, F3, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -183,7 +184,8 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R15 | normative | The aggressor's risk |
 | R16 | reading | Use, not need |
 | R17 | normative | Proposals are acts, not contents |
-| R18 | normative | A secure chance to argue for everyone |
+| R18 | normative | Nobody deprived of a place to argue |
+| R18′ | normative | A room kept open to everyone |
 | R19 | normative | Security: no one may stop a permitted proposal |
 | R20 | normative | Feasibility: no blame where no rule succeeds |
 | R21 | normative | Settled until changed: a forbidden act settles nothing |
@@ -320,6 +322,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #151 | result | What leaving enough costs |
 | #152 | result | By way of a friend |
 | #153 | result | The conventions together |
+| #154 | result | A place of one's own |
 
 ## The dependencies
 
@@ -342,7 +345,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | R11 | gives in part | R16 + F9 | for goods that can serve in arguing: `argued_from`, `not_argued_from` |
 | R10 | gives in part | F8 | for a robot that holds its goods for a principal |
 | #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
-| #3 | used by | title + F3 + R18 + R16 | `counts_iff`, `verdict`; R18 excepts one room (`forum_elsewhere`), and then title to the others rests on use (`forum_frees`) |
+| #3 | used by | title + F3 + R16 | `counts_iff`, `verdict`; with a room kept open (R18′) title to the others rests on use (`forum_frees`) |
 | #4 | used by | #3 + R16 + F9 | `argued_from` |
 | #4 | used by | #3 + R11 | `r_relabel_goods` |
 | #4 | used by | #3 + R10 | `duress_forces_reliance` |
@@ -353,21 +356,21 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #11 | used by | R1 + R8 + R9 + F7 | `commissioning`, `prevention_selects_custody` |
 | #40 | used by | title + R7 + R14 | `consent_test`; under contact instead of R14, consent is a convention |
 | #53 | used by | the test + R15 + R7‴ + the parties' choice | `owed_dilemma`, `risk_run`; R15 chooses among readings that pass the test; the parties' choice is premised (#51) |
-| #62 | used by | R18 + F3 | `tenure_bars`, `forum_secure` |
+| #62 | used by | R18′ + F3 | `tenure_bars`, `forum_secure` |
 | #63 | used by | R2 + R1 + R4 | `liberty_without_claim`, `peaceful_title`, `security_not_title` |
-| #64 | used by | R18 + R20 + F3 | `all_at_once_iff`, `scarce_unfaulted` |
-| #65 | used by | R18 + R20 + F3 | `reserve_iff` |
+| #64 | used by | R18′ + R20 + F3 | `all_at_once_iff`, `scarce_unfaulted` |
+| #65 | used by | R18′ + R20 + F3 | `reserve_iff` |
 | #66 | used by | R2 + R22 + R24 + R21 + R5 + open start | `settled_unique`, `settled_needed`; a second route to title, for one good |
 | #67 | used by | R5 + R21 | `accepted_moves`, `hearings_bounded` |
-| #68 | used by | R19 + F1 + R18 | `objection_protects_iff`, `forum_frees` |
+| #68 | used by | R19 + F1 + R18′ | `objection_protects_iff`, `forum_frees` |
 | #69 | used by | R21 + R5 + R13 | `clean_iff` |
 | R22 | gives | R19 + R23 + F9 | `blind_secures` (#70) |
 | #70 | used by | R19 + R23 + F1 + F9 + R18 | `blind_secures`, `withstands_secures`, `never_starts` |
-| #71 | used by | publicity + R18 + R19 + R21 + R23 + R24 + R5 + R6 + R7 + open start + F1 + F4 | `together`, `fixed`, `independent` |
-| #72 | used by | R18 + R20 + F3 | `freeing_first` |
-| #73 | used by | R18 + F3 | `way_secure`, `absolute_contradicts` |
+| #71 | used by | publicity + R18′ + R19 + R21 + R23 + R24 + R5 + R6 + R7 + open start + F1 + F4 | `together`, `fixed`, `independent` |
+| #72 | used by | R18′ + R20 + F3 | `freeing_first` |
+| #73 | used by | R18′ + F3 | `way_secure`, `absolute_contradicts` |
 | #74 | used by | R6 + R7 + R21 | `notice_keeps`, `private_excuse` |
-| #75 | used by | publicity + R18 + R19 + R21 + R23 + R24 + R5 + R6 + R7 + open start + F1 + F4 | `step_refuted_body`, `step_refuted_room`, `arrival_counts` |
+| #75 | used by | publicity + R18′ + R19 + R21 + R23 + R24 + R5 + R6 + R7 + open start + F1 + F4 | `step_refuted_body`, `step_refuted_room`, `arrival_counts` |
 | #76 | used by | R5 + R19 + R21 + R24 + open start + F4 | `shut_in`, `passage_takes` |
 | #77 | used by | R5 + R19 + R20 + R21 + R24 + open start + F4 | `at_will_collides`, `full_stuck`, `trail_takes` |
 | #78 | used by | R5 + R21 + open start | `term_settled`, `term_ends` |
@@ -383,16 +386,16 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #87 | used by | R5 + R19 + R21 + R24 + open start + F4 | `manage_admits`, `guard_excludes`, `walker_claim` |
 | #88 | used by | R5 + R19 + R21 + R24 + open start | `stranger_barred`, `partner_barred`, `share_lasts` |
 | #89 | used by | R6 + R19 + R25 | `just_and_seen_iff`, `disputed`, `words_alone` |
-| #90 | used by | R5 + R17 + R18 + R19 + R21 + open start | `evidence_lost`, `evidence_kept` |
+| #90 | used by | R5 + R17 + R18′ + R19 + R21 + open start | `evidence_lost`, `evidence_kept` |
 | #91 | used by | R5 + R19 + R21 + R24 + open start | `c_secure`, `c_settled`, `c_plain` |
 | #92 | used by | universality + open start + R19 + R25 | `lottery_meets`, `all_or_none`, `none_rival` |
-| #93 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + open start | `m_secure`, `m_chance`, `m_extends` |
+| #93 | used by | R5 + R6 + R7 + R18′ + R19 + R21 + R24 + open start | `m_secure`, `m_chance`, `m_extends` |
 | #94 | used by | R6 + F1 + F10 | `clean_unique`, `exemption_derived`, `lasting_spills` |
 | #95 | used by | universality + R26 | `open_start_derived`, `none_fails` |
 | #96 | used by | R6 + F1 + F10 | `lumpy_conflict`, `least_after`, `shield_bars` |
 | #97 | used by | R26 + F1 + F10 | `liberty_defence`, `none_unfree` |
-| #98 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + R25 + open start | `m_argues`, `m_fixed_plain`, `loan_needs_record` |
-| #99 | used by | R5 + R6 + R7 + R18 + R19 + R21 + R24 + open start | `c_join`, `c_pass`, `f_chance`, `uses_fixed` |
+| #98 | used by | R5 + R6 + R7 + R18′ + R19 + R21 + R24 + R25 + open start | `m_argues`, `m_fixed_plain`, `loan_needs_record` |
+| #99 | used by | R5 + R6 + R7 + R18′ + R19 + R21 + R24 + open start | `c_join`, `c_pass`, `f_chance`, `uses_fixed` |
 | #100 | used by | R19 + R27 + F9 | `liberty_of_public`, `public_all_clashes` |
 | #101 | used by | R6 + F1 + F7 + F10 | `shove_conflict`, `restraint_any_degree` |
 | #102 | used by | R6 + R28 + F1 + F10 | `least_exact`, `least_enforces`, `clamp_pry` |
@@ -415,7 +418,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #119 | used by | R7″ + R25 + R28 + R29 + F1 | `no_body_answer`, `owed_exists`, `beyond_repair`, `known_excess` |
 | #120 | used by | R5 + R7″ + R25 + R26 + R29 | `agrees_upto`, `whole_iff`, `exact_iff_shown`, `doubt_no_reward` |
 | #121 | used by | R5 + R25 + R28 + R29 | `more_excluded`, `last_resort`, `over_nothing`, `removal_excluded` |
-| #122 | used by | R5 + R6 + R7 + R7″ + R18 + R19 + R21 + R24 + R25 + R28 + R29 + open start | `old_verdicts`, `f_title_moves`, `f_books`, `f_excess`, `lend_evades` |
+| #122 | used by | R5 + R6 + R7 + R7″ + R18′ + R19 + R21 + R24 + R25 + R28 + R29 + open start | `old_verdicts`, `f_title_moves`, `f_books`, `f_excess`, `lend_evades` |
 | #123 | used by | R7″ + R21 | `both_needed`, `turns_unique`, `averts_iff`, `no_reason` |
 | #124 | used by | R5 + R21 | `falls_on_doer`, `else_innocent`, `else_gain`, `short` |
 | #125 | used by | R17 + R25 + F11 | `pause_fixed`, `lasts`, `limit_breaks` |
@@ -425,15 +428,15 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #129 | used by | R5 + R7″ + R25 + R30 | `passes_least`, `never_lost`, `receiver_keeps`, `free_loses`, `ban_idle` |
 | #130 | used by | R7‴ + R7″ + R25 + F11 | `all_or_none`, `unsettled_line`, `stakes_line`, `free_settles`, `held_never` |
 | #131 | used by | R7‴ + R15 + R25 + R28 + R29 | `stakes_line`, `stakes_spares` |
-| #132 | used by | R5 + R7″ + R18 + R19 + R21 + R25 + R30 | `layer_quiet`, `lend_followed`, `admit_followed`, `leave_followed`, `cover_kept`, `only_its_own` |
+| #132 | used by | R5 + R7″ + R18′ + R19 + R21 + R25 + R30 | `layer_quiet`, `lend_followed`, `admit_followed`, `leave_followed`, `cover_kept`, `only_its_own` |
 | #133 | used by | R7″ + R21 + R25 | `cap_least`, `prudent_free`, `whole_wastes`, `told_cap` |
 | #134 | used by | R17 + R25 + F11 | `lasts_iff`, `able_iff`, `gone_opens`, `plan_unseen` |
 | #135 | used by | R7‴ + R25 + R29 | `release_fixed`, `victim_enough`, `one_holds` |
 | #136 | used by | R5 + R6 + R7″ + R21 + R25 | `in_turn`, `turn_unique`, `alike_shifts`, `spoil_passes` |
 | #137 | used by | R25 + R30 + R31 + F11 | `no_will_open`, `kin_fails`, `others_alike` |
-| #138 | used by | R5 + R18 + R20 + R21 | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` |
+| #138 | used by | R5 + R18′ + R20 + R21 | `maker_supplies`, `else_shifts`, `reserve_kept`, `reserve_short` |
 | #139 | used by | R18 + R25 + R30 | `protected_iff`, `never_unprotected`, `silent_without` |
-| #140 | used by | R18 + R21 + F3 | `last_shuts`, `one_shuts`, `undone` |
+| #140 | used by | R18′ + R21 + F3 | `last_shuts`, `one_shuts`, `undone` |
 | #141 | used by | R18 + R27 + R30 | `public_exposes`, `bodies_free`, `goods_same` |
 | #142 | used by | R2 + R5 + R12 + R13 + R31 | `one_each`, `each_meets`, `record_idle`, `two_left` |
 | #143 | used by | R24 + R25 + R30 + R31 | `finish_own`, `need_cuts`, `enough_only`, `waste_blind` |
@@ -444,10 +447,12 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #148 | used by | R21 + R25 + R30 + R31 + F7 + F11 | `killer_gains`, `barred_no_gain`, `others_come`, `waking_clears` |
 | #149 | used by | R7″ + R7‴ + R25 | `presumed_iff`, `fixed_holds_cleared`, `declaring_helps`, `set_off` |
 | #150 | used by | R25 + R28 + R29 + F1 | `hurry_only`, `hurry_price`, `fear_feeds`, `calm_stays` |
-| #151 | used by | R18 + R25 + R30 + R31 | `later_short`, `all_without`, `untold_need`, `first_round`, `newcomer_closes` |
+| #151 | used by | R18′ + R25 + R30 + R31 | `later_short`, `all_without`, `untold_need`, `first_round`, `newcomer_closes` |
 | #152 | used by | R21 + R25 | `never_his`, `others_same`, `follow_only`, `dead_gift` |
 | #153 | used by | R5 + R7″ | `ae justify together`: three faults between conventions, none after three repairs |
-| R18 | rival | holders only | two readings of whom universality covers |
+| #154 | used by | R5 + R18 + R19 + R21 + R23 + R24 + open start + F3 | `place_kept`, `all_owned`, `comes_keeps`, `ruined` |
+| R18 | rival | R18′ | provide a place, or take none away (#154) |
+| R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |
 | R7 | rival | R7‴ | `settled_not_unique` |

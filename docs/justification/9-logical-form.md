@@ -133,12 +133,12 @@ different proposal, with different uses. Publicity covers them all, and so prote
 cell to argue in passes (`some_proposal_by_need`, `cell_passes_by_need`). That derives R16 from publicity, if proposals are counted
 as acts and not by what they say: R17, a premise of its own, argued for in §4.
 
-**Whom universality covers (R18).** Formally, "every proposal" is every proposal a robot can make from what it holds. A robot that holds no
-room makes none, so read that way universality says nothing for it. R18 adds what the premise says in words: everyone bound by a justified rule has a
-secure chance to propose it. No rule gives that and lasting title in every room as well (`tenure_bars`), and one room open to all by turns is
+**Whom universality covers (R18, R18′).** Formally, "every proposal" is every proposal a robot can make from what it holds. A robot that holds no
+room makes none, so read that way universality says nothing for it. R18 adds that nobody it binds may be deprived of the place it argues from, which the conditions for title already give
+(`place_kept`, #154); whoever comes with a place then makes proposals like anyone else. The wider R18′, not adopted, asks that everyone have a secure chance to propose the rule, with a place or not. No rule gives that and lasting title in every room as well (`tenure_bars`), and one room open to all by turns is
 enough, with first possession in the others (`forum_secure`, `forum_elsewhere`; #62). In that room the self-application test doesn't
 bind, since it would give the first holder lasting title ([criticisms.md](../criticisms.md), 2). The order of turns is given from outside, since no impartial
-rule can supply it (`impartial_bars`), and R18 binds only as far as it can be met (R20, #64).
+rule can supply it (`impartial_bars`), and R18′ binds only as far as it can be met (R20, #64).
 
 **Publicity's variants.** "Publicity" names four different premises, and they are not interchangeable:
 (a) every proposal of a justified rule is permitted (`Publicity`); (b) the same, on the rules someone

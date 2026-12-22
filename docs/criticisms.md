@@ -10,7 +10,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79) |
-| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | accepted: everyone is covered (R18), at the price of one open room (#62) and, for what is used up, a reserve (#65); where all rooms are taken it is the last one taken (#140) |
+| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
@@ -18,7 +18,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139) |
-| 12 | Rights that shift with numbers | stability of title, and any duty to provide | narrowed: a newcomer's unit comes from its maker (#138); holds where no maker can pay |
+| 12 | Rights that shift with numbers | stability of title, and any duty to provide | met: no title shifts when others come (#138, #154); the price has moved to criticism 2 |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
 
@@ -71,7 +71,7 @@ ground more than a new theorem. Legal systems often let long possession settle a
 reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron's argument is a different one: what was wrongly taken can become
 justly held when circumstances change, say when all the other water holes dry up. Nine replies that the change gives the taker access and not title (NI2), and Simmons that the
 taker still owes for the time before (SI3). On that reading R21 stands, since the taking gains nothing that the same need wouldn't give a stranger. But need would then
-limit title, which the model grants only for arguing (R18). The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
+limit title, which the model grants nowhere now (R18, #154). The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
 
 **A pause or an end (#125).** The rival has to say when an act is over, and others have to be able to tell. If all they can see fits a use that is only paused, a rule that lets
 begun uses be finished can't open the thing, however long nothing is done (`lasts`). That needs neither R13(b) nor R23, only that no use shows its own end short of letting go
@@ -105,8 +105,13 @@ notice, because a *proposal* was defined as something a holder makes. A robot th
 
 "The owner may let it in" is a weak answer. A slave may also argue by its master's leave, and the model counts that as a refutation of slavery.
 
-**What has been done.** The silent assumption was that universality covers only the proposals robots can make *from what they hold*. It has
-been replaced by R18: everyone bound by a justified rule must have a secure chance to propose it, at no one's leave. That is what the premise
+**What the author decided (#154).** Nobody has to provide a place. Whoever comes was somewhere, and argues from there; whoever is made has a place from its maker. What a justified rule must not do is deprive a robot of its place, and under the
+model's other conditions it can't (`place_kept`). So title may last in every room there is (`all_owned`), and an asteroid that is full is full. The answer has a price: a ship may fail through nobody's act, and its robot then has nowhere to
+argue and no claim (`ruined`). A critic who finds that unacceptable has a real point, and the slave's case above is no longer the reply to it: the slave is deprived by its master's act, and the castaway by nobody's. What follows is the wider
+reading (R18′), which was the model's until then and which a community may still adopt.
+
+**What had been done.** The silent assumption was that universality covers only the proposals robots can make *from what they hold*. It has
+been replaced by R18, in what is now called R18′: everyone bound by a justified rule must have a secure chance to propose it, at no one's leave. That is what the premise
 says in words ("by everyone it applies to"), and a universality that covers owners alone is close to the privilege it was meant to exclude.
 
 The price is exact (#62). Lasting title gives way in one room, and one is enough: a single room open to everyone by turns serves any finite or
@@ -123,7 +128,7 @@ holder lasting title. That is an exception made by a premise, not something the 
 
 **The best reply to the change.** A rule owes people permission and not opportunity. But here permission is the very thing that is missing.
 
-**What remains open.**
+**What remains open under R18′.**
 - *Why the demand binds.* That everyone needs a secure chance is a premise. It isn't proved here, only priced.
 - *Repeated demands.* Turns stop anyone from occupying the room, but a hearing also costs whoever has to answer. If each ground is heard once until
   conditions change, hearings are bounded (`hearings_bounded`, #67). Robots that can copy themselves could still multiply turns.
@@ -327,7 +332,7 @@ for those in need. Then "the needy first" forbids more than that condition asks 
 the units that others need at that moment, and over nothing beyond them. Against that proviso there is only R31, which has no ground an egalitarian must share.
 
 **What the proviso costs (#151).** It holds at the moment of taking only (`later_short`). To be safe against need that comes later, or where need can't be told, a taking has to leave a unit for everyone without one
-(`all_without`, `untold_need`), and a newcomer closes what was open (`newcomer_closes`). What arguing uses up is reserved without it (R18). The author keeps R31, by choice and not by proof (R27 tells against the needy first as well, #126, but an egalitarian needn't share it): someone in plain need may see the last unit
+(`all_without`, `untold_need`), and a newcomer closes what was open (`newcomer_closes`). What arguing uses up a newcomer brings with it or has from its maker (#138, #154). The author keeps R31, by choice and not by proof (R27 tells against the needy first as well, #126, but an egalitarian needn't share it): someone in plain need may see the last unit
 taken by one that has plenty.
 
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
@@ -407,8 +412,8 @@ is fixed, and only the facts change.
 **What has been done (#138).** If nobody's title may shrink by another's act, whoever makes a newcomer supplies the unit it needs (`maker_supplies`), and then the reserve is never too small (`reserve_kept`), so nobody
 can dilute the others' title by building robots. Where there is too little, serving claims in the order they arose is the only full division in which an arrival takes nothing from those already there (`turn_unique`).
 
-**What remains open.** A newcomer that nobody here made has no maker to ask, and neither has one whose maker has nothing. There title still shifts with numbers. And going by arrival leaves the late with nothing, which many will
-find as hard as shifting rights.
+**Met (#154).** A newcomer that nobody here made came with a place of its own, and no owner has to find it another. So no title shifts with numbers. The cost is on the other side: one whose maker has nothing, or whose place is destroyed, has no claim,
+which many will find as hard as shifting rights.
 
 ## The method
 
@@ -450,7 +455,7 @@ objections published alongside.
 
 If all of this is granted, what remains is still worth having, but it is narrower than "libertarian law derived from argument":
 - a precise *conditional*: given equal standing to argue, security, openness and fresh start, first possession is the only
-  verdict on a history of holding, except for one room that stays open to all;
+  verdict on a history of holding;
 - a map of which premise each libertarian claim costs, including claims libertarians take as obvious;
 - refutations of some rules, such as slavery for all, that, given the bridge, hold under every reading of refutation considered
   (`forbid_all_refuted_every_way`).
@@ -470,7 +475,6 @@ the rule that remains without it, which meets all the others, and the theorem th
 | R5, letting go only by dropping or giving | possession as title, a holder losing title by losing hold | `r5_needed` |
 | R26, the presumption of liberty (from which, with impartiality, the open start follows, #95; itself R27, publicity yielding only to security, with F9, #100; against R27's rivals, the world owned in common is excluded by R27 alone, and need by impartiality blind to need, #103) | nobody may take up what nobody has used; impartial, and the open room keeps arguing possible | `none_rival` |
 | the open start, against a draw | a lottery before anyone uses the thing; not impartial | `lottery_meets`, `lottery_partial` |
-| R18, a secure chance for everyone | title everywhere, so a newcomer may have nowhere to argue | `tenure_bars` |
 | C7's reading, an unmarked end not letting go | with marks: title, an unmarked end being read as dropping | `marks_are_title` |
 
 R24 isn't in the table, since it follows from the others (#79). For bodies the table is shorter: under the rival to R23 a robot can be kept from ever arguing (`never_starts`).

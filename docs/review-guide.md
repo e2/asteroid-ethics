@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 1103 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 1111 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -110,8 +110,8 @@ an outside view:
    proposer's means (`means_refutes`). Is that premise argumentation ethics' own, or is the step to it from
    "a justified rule permits its own advocacy" (`bridge_of_publicity`) one Hoppe doesn't take?
 2. **Publicity's variants** (justification.md §9). Publicity gives permissions; that no one may stop a permitted proposal is a premise
-   of its own (R19, #63). Is it argumentation ethics' own, or only natural to add? Universality is read as covering every robot, not only those that
-   hold somewhere to argue (R18), which costs lasting title in one room (#62). Is that the right reading, and why should it stop at room? Publicity, the challenge premise (`bridge_on_challenged`),
+   of its own (R19, #63). Is it argumentation ethics' own, or only natural to add? Universality is read as forbidding that anyone be deprived of a place
+   to argue, and not as asking that one be provided (R18 against R18′, #154). Is that the right reading, and is its price, a castaway with no claim, one argumentation ethics accepts? Publicity, the challenge premise (`bridge_on_challenged`),
    the bridge itself and a protected set's version (`bridge_Q`) are different premises. Which does the
    literature use, and does the paper ever cite a stronger one than its results need?
 3. **Acquisition** (premises.md D2, P1, R10, R11, R16, R17). Title to an unclaimed good begins with control: the

@@ -86,8 +86,8 @@ are as many units as robots is a theorem, and how many there are is a fact. Thre
 | Supply | What follows |
 |---|---|
 | one use doesn't stop another | no exclusive claims (`secure_shared`; copies, #7) |
-| uses conflict, and all can be served | claims, title and a chance for everyone stand together, at the price of one room (#62) and a reserve (#65) |
-| too little for all | no rule serves everyone (`all_at_once_iff`), and R18 doesn't choose (`scarce_unfaulted`) |
+| uses conflict, and all can be served | claims and title stand together, and whoever comes with a place keeps it (#154); a chance for one without a place too costs one room (#62) and a reserve (#65) |
+| too little for all | no rule serves everyone (`all_at_once_iff`), and R18′ doesn't choose (`scarce_unfaulted`) |
 
 Claims not to be interfered with don't depend on supply: everyone can meet them at once by doing nothing. Self-ownership is the safest case, since there
 are always as many bodies as robots. Only a claim to be provided with something needs enough of it.
@@ -98,8 +98,8 @@ with that in mind, by reading, not by a check:
   (`answerability_axioms`), so a rule that fails had an alternative. Priority among victims (#56) is a scarce case, and the survivor there is first come.
 - *Where every rule fails under a reading* (no exemption, R7; exclusive use of a good two hold at once, #59, or of a shared part, #60): the failure counts
   against the reading, as those results already say.
-- *Need* (#19, #26): that need gives no title stands. The reason changes with supply. For the last unit, R18 blames neither the holder nor the one in need, and
-  the test decides for the holder. For a surplus, R18 asks that everyone be served, so a reserve has to be set aside or some of the surplus given.
+- *Need* (#19, #26): that need gives no title stands. The reason changes with supply. For the last unit, R18′ blames neither the holder nor the one in need, and
+  the test decides for the holder. For a surplus, R18′ would ask that everyone be served, from a reserve or the surplus; R18 as now read (#154) doesn't.
 
 **Rival acquisition principles.** Possession is fixed by three principles (`title_unique`): nobody is
 entitled before the first round (P0), title to an unclaimed good begins with control (P1, homesteading),

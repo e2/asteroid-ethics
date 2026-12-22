@@ -59,7 +59,8 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Leaving enough** (#143): the proviso that a taking leaves a unit for each robot then in need. It is what is left of "the needy first" once nothing is forbidden idly.
 - **Account of claims** (#142): with which rounds a claim begins and with which it ends. The test leaves one verdict for each account and chooses none.
 - **Idle prohibition** (R30, #109): one whose lifting would leave a rule's other conditions met.
-- **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue.
+- **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue. Asked for by R18′, which a community may adopt; the model no longer does (#154).
+- **A place of one's own** (#154): where a robot argues from, be it a ship, its land or what its maker gave it. Nobody may deprive it of that; nobody has to provide it.
 - **Necessity** (R29, #118): of what an act engages, only the least that stops it may be taken; in doubt, up to the least known to be enough, or else the least that might be.
 - **Spill** (F10, #94): what a force against an act takes beyond the act.
 - **Dialectically necessary** (Gewirth; Beyleveld 1991, pp. 15–16): what an agent must accept from within its own standpoint,

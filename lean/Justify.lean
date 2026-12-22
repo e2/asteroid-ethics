@@ -8204,9 +8204,8 @@ theorem together (π : R → Nat) (inj : Function.Injective π) (k0 : K) (c : Co
   | _ => exact build_goods k0 _ _ _ _ (title_goods _) (by simp)
 
 omit [DecidableEq K] in
-/-- **What they fix.** Every law that meets them gives every room but the open one to its first user until that robot lets go or hands it over, and
-each body to its robot, arguing or not, except that a robot holding what isn't its may be stopped. -/
-theorem fixed (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (h : List (Round R K)) :
+/-- The same without asking for an open room (#154): the chance of `Cond.chance` isn't used. -/
+theorem fixed_rest (k0 : K) (L : Law R K) (c : ∀ i, i ≠ .chance → holds k0 L i) (a : R → Bool) (h : List (Round R K)) :
     (∀ k, k ≠ k0 → ∀ y, L a h (.good k) y ↔ opens title (track h (.good k)) y) ∧
       ∀ x y, L a h (.body x) y ↔ y = x ∨ wrongs k0 (fun _ => opens title) a h x := by
   have P1 : ∀ h x, opens (title (R := R)) h x → ∀ y, opens title (.use x :: h) y ↔ y = x :=
@@ -8222,48 +8221,57 @@ theorem fixed (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) 
   have rooms : ∀ k, k ≠ k0 → ∀ y, L a h (.good k) y ↔ opens title (track h (.good k)) y := by
     intro k ne
     induction h with
-    | nil => intro y; exact ⟨fun _ => Or.inr rfl, fun _ => c .start k ne a y⟩
+    | nil => intro y; exact ⟨fun _ => Or.inr rfl, fun _ => c .start (by simp) k ne a y⟩
     | cons g h ih =>
       intro y
       rw [track_cons]
       cases e : g (.good k) with
       | use x =>
         by_cases p : L a h (.good k) x
-        · have q := c .secure k ne (fun _ => true) h g x rfl e (c .blind _ _ _ _ _ p) y
+        · have q := c .secure (by simp) k ne (fun _ => true) h g x rfl e (c .blind (by simp) _ _ _ _ _ p) y
           rw [P1 _ x ((ih x).1 p) y, ← q]
-          exact ⟨c .blind _ _ _ _ _, c .blind _ _ _ _ _⟩
-        · rw [c .settled k ne a h g x e p y, P2 _ x (fun q => p ((ih x).2 q)) y]
+          exact ⟨c .blind (by simp) _ _ _ _ _, c .blind (by simp) _ _ _ _ _⟩
+        · rw [c .settled (by simp) k ne a h g x e p y, P2 _ x (fun q => p ((ih x).2 q)) y]
           exact ih y
       | leave =>
         by_cases n : ∃ x, ctrl (track h (.good k)) = some x ∧ L a h (.good k) x
         · obtain ⟨x, hh, p⟩ := n
-          exact ⟨fun _ => P3 _ x hh ((ih x).1 p) y, fun _ => c .release k ne a h g x e hh p y⟩
-        · rw [c .idle k ne a h g (by simp [e]) (fun x hh p => n ⟨x, hh, p⟩) y,
+          exact ⟨fun _ => P3 _ x hh ((ih x).1 p) y, fun _ => c .release (by simp) k ne a h g x e hh p y⟩
+        · rw [c .idle (by simp) k ne a h g (by simp [e]) (fun x hh p => n ⟨x, hh, p⟩) y,
             P5 _ .leave (by simp) (fun x hh p => n ⟨x, hh, (ih x).2 p⟩) y]
           exact ih y
       | give z =>
         by_cases n : ∃ x, ctrl (track h (.good k)) = some x ∧ L a h (.good k) x
         · obtain ⟨x, hh, p⟩ := n
-          rw [c .gift k ne a h g x z e hh p y, P4 _ x z hh ((ih x).1 p) y]
-        · rw [c .idle k ne a h g (by simp [e]) (fun x hh p => n ⟨x, hh, p⟩) y,
+          rw [c .gift (by simp) k ne a h g x z e hh p y, P4 _ x z hh ((ih x).1 p) y]
+        · rw [c .idle (by simp) k ne a h g (by simp [e]) (fun x hh p => n ⟨x, hh, p⟩) y,
             P5 _ (.give z) (by simp) (fun x hh p => n ⟨x, hh, (ih x).2 p⟩) y]
           exact ih y
   refine ⟨rooms, fun x y => ?_⟩
   have w : ∀ b, Wrong k0 L b h x ↔ wrongs k0 (fun _ => opens title) a h x := by
     intro b
     have r : ∀ k, k ≠ k0 → (L b h (.good k) x ↔ opens title (track h (.good k)) x) := fun k ne =>
-      ⟨fun p => (rooms k ne x).1 (c .blind _ _ _ _ _ p), fun p => c .blind _ _ _ _ _ ((rooms k ne x).2 p)⟩
+      ⟨fun p => (rooms k ne x).1 (c .blind (by simp) _ _ _ _ _ p), fun p => c .blind (by simp) _ _ _ _ _ ((rooms k ne x).2 p)⟩
     exact ⟨fun ⟨k, ne, hc, n⟩ => ⟨k, ne, hc, fun q => n ((r k ne).2 q)⟩, fun ⟨k, ne, hc, n⟩ => ⟨k, ne, hc, fun q => n ((r k ne).1 q)⟩⟩
   constructor
   · intro p
     by_cases q : wrongs k0 (fun _ => opens title) a h x
     · exact Or.inr q
-    · exact Or.inl (c .bodySecure (fun _ => true) h x y rfl (fun q' => q ((w _).1 q')) (c .blind _ _ _ _ _ p))
+    · exact Or.inl (c .bodySecure (by simp) (fun _ => true) h x y rfl (fun q' => q ((w _).1 q')) (c .blind (by simp) _ _ _ _ _ p))
   · rintro (e | q)
-    · exact e ▸ c .body a h y
-    · exact c .enforce a h x ((w a).2 q) y
+    · exact e ▸ c .body (by simp) a h y
+    · exact c .enforce (by simp) a h x ((w a).2 q) y
 
 omit [DecidableEq K] in
+/-- **What they fix.** Every law that meets them gives every room but the open one to its first user until that robot lets go or hands it over, and
+each body to its robot, arguing or not, except that a robot holding what isn't its may be stopped. -/
+theorem fixed (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (h : List (Round R K)) :
+    (∀ k, k ≠ k0 → ∀ y, L a h (.good k) y ↔ opens title (track h (.good k)) y) ∧
+      ∀ x y, L a h (.body x) y ↔ y = x ∨ wrongs k0 (fun _ => opens title) a h x :=
+  fixed_rest k0 L (fun i _ => c i) a h
+
+omit [DecidableEq K] in
+
 /-- **Everyone gets to argue**: whatever others do, there is a later time from which, for as long as it likes, some room is its own to use and no
 one else's, and so is its body while it holds nothing that isn't its. -/
 theorem everyone_argues (k0 : K) (L : Law R K) (c : ∀ i, holds k0 L i) (a : R → Bool) (ω : Nat → Round R K) (x : R) (t len : Nat) :
@@ -16539,3 +16547,114 @@ theorem dead_gift [DecidableEq R] (k y : R) : ¬ followed [.given k, .taken y, .
     · have := f.1; simp [first, st, step] at this; exact e this.symm
 
 end AE.Status
+
+/-! ## A place of one's own (#154)
+
+R18 used to ask for a room open to all, since one that comes when every room is taken may argue in none (`tenure_bars`). But whoever comes was
+somewhere, and whoever is made is made somewhere by somebody. Read as "nobody may be deprived of a place to argue", R18 asks nothing of the other owners. -/
+
+namespace AE.Whole
+
+variable {R K : Type} [DecidableEq R]
+
+/-- `x` parts with the thing in the step `g` after `h`: it lets go or hands over what it has in hand. -/
+def Parts (x : R) (g : Step R) (h : List (Step R)) : Prop := (∀ y, g ≠ .use y) ∧ ctrl h = some x
+
+/-- In the steps `l` after `h`, `x` never parts with it. -/
+def Keeps (x : R) : List (Step R) → List (Step R) → Prop
+  | [], _ => True
+  | g :: l, h => ¬ Parts x g (l ++ h) ∧ Keeps x l h
+
+/-- **Title stays with whoever doesn't part with it**, whatever others do with the thing, uses, gifts and all. -/
+theorem title_stays (x : R) (h : List (Step R)) (e : title h = some x) : ∀ l, Keeps x l h → title (l ++ h) = some x := by
+  intro l
+  induction l with
+  | nil => intro _; exact e
+  | cons g l ih =>
+    intro k
+    have q := ih k.2
+    cases g with
+    | use y => simp [title, q]
+    | leave =>
+      have n : ctrl (l ++ h) ≠ some x := fun c => k.1 ⟨by simp, c⟩
+      simp [title, q, n]
+    | give z =>
+      have n : ctrl (l ++ h) ≠ some x := fun c => k.1 ⟨by simp, c⟩
+      cases c : ctrl (l ++ h) with
+      | none => simp [title, c, q]
+      | some y =>
+        have ne : x ≠ y := fun e => n (by rw [c, e])
+        simp [title, c, q, ne]
+
+omit [DecidableEq R] in
+theorem track_append (l h : List (Round R K)) (j : Res R K) : track (l ++ h) j = track l j ++ track h j := by simp [track]
+
+/-- **Nobody can be deprived of its place**, under any law that meets the conditions other than the one for an open room: whoever has a place and
+doesn't part with it may use it, and nobody else may, whatever happens. So for places R18, read this way, is no further premise. -/
+theorem place_kept (k0 : K) (L : Law R K) (c : ∀ i, i ≠ .chance → holds k0 L i) (a : R → Bool) (h l : List (Round R K)) (k : K) (ne : k ≠ k0)
+    (x : R) (e : title (track h (.good k)) = some x) (s : Keeps x (track l (.good k)) (track h (.good k))) (y : R) :
+    L a (l ++ h) (.good k) y ↔ y = x := by
+  rw [(fixed_rest k0 L c a (l ++ h)).1 k ne y, track_append, opens, title_stays x _ e _ s]
+  simp [eq_comm]
+
+/-- **No room need be open**: with `none` for a room that isn't there, everything else holds with title in every room there is. -/
+theorem all_owned [DecidableEq K] (π : R → Nat) (inj : Function.Injective π) :
+    (∀ c, holds (none : Option K) (whole π none) c) ∧
+      ∀ a h (k : K) y, whole π (none : Option K) a h (.good (some k)) y ↔ opens title (track h (.good (some k))) y :=
+  ⟨together π inj none, fun a h k y => by simp [whole, build]⟩
+
+end AE.Whole
+
+namespace AE.Arrive
+
+variable {R P : Type} [DecidableEq R] [DecidableEq P]
+
+/-- What happens to places. `comes x p`: `x` is there from now on, with the place `p`, brought along or supplied by its maker. `ruin p`: `p` is destroyed, by
+nobody. -/
+inductive Ev (R P : Type) where
+  | comes (x : R) (p : P)
+  | takes (x : R) (p : P)
+  | leaves (x : R) (p : P)
+  | gives (x y : R) (p : P)
+  | ruin (p : P)
+
+def step (own : P → Option R) : Ev R P → P → Option R
+  | .comes x p => fun q => if q = p ∧ own p = none then some x else own q
+  | .takes x p => fun q => if q = p ∧ own p = none then some x else own q
+  | .leaves x p => fun q => if q = p ∧ own p = some x then none else own q
+  | .gives x y p => fun q => if q = p ∧ own p = some x then some y else own q
+  | .ruin p => fun q => if q = p then none else own q
+
+/-- `x` parts with `p`, or `p` is destroyed. -/
+def Ends (x : R) (p : P) : Ev R P → Prop
+  | .leaves y q => y = x ∧ q = p
+  | .gives y _ q => y = x ∧ q = p
+  | .ruin q => q = p
+  | _ => False
+
+theorem keeps_place : ∀ (l : List (Ev R P)) (own : P → Option R) (x : R) (p : P), own p = some x → (∀ e ∈ l, ¬ Ends x p e) →
+    l.foldl step own p = some x := by
+  intro l
+  induction l with
+  | nil => intro own x p h _; exact h
+  | cons e l ih =>
+    intro own x p h n
+    refine ih (step own e) x p ?_ (fun e' m => n e' (List.mem_cons_of_mem _ m))
+    have ne := n e List.mem_cons_self
+    cases e with
+    | comes y q => simp only [step]; split <;> simp_all
+    | takes y q => simp only [step]; split <;> simp_all
+    | leaves y q => simp only [step]; split <;> simp_all [Ends]
+    | gives y z q => simp only [step]; split <;> simp_all [Ends]
+    | ruin q => simp only [step]; split <;> simp_all [Ends]
+
+/-- **Whoever comes with a place has one for good**, however many others come and whatever is owned, unless it parts with it or it is destroyed. -/
+theorem comes_keeps (l : List (Ev R P)) (own : P → Option R) (x : R) (p : P) (free : own p = none) (n : ∀ e ∈ l, ¬ Ends x p e) :
+    (Ev.comes x p :: l).foldl step own p = some x :=
+  keeps_place l _ x p (by simp [step, free]) n
+
+/-- **What is left**: a place may be destroyed by nobody, and then its owner may have none though every other place is owned and nobody did anything wrong. -/
+theorem ruined : ∃ (own : Bool → Option Bool) (x : Bool), own x = some x ∧ (∀ p, own p ≠ none) ∧ ∀ p, step own (.ruin x) p ≠ some x :=
+  ⟨some, true, rfl, by simp, fun p => by cases p <;> simp [step]⟩
+
+end AE.Arrive
