@@ -16,7 +16,7 @@
 - With degrees of force, proportionate defence is the only reading that passes the test and is enforceable:
   defence up to the aggression's degree while it acts, no force beyond that degree, from the test and the
   reading of enforceability, proven in Lean for every history. It is also the one that survives. Force
-  after the act up to its degree is a matter of the exemption's duration, which the test doesn't settle.
+  after the act up to its degree is a matter of the exemption's duration, which the test alone doesn't settle; given F10 it fails (#94).
 - Where goods can be copied, an exclusive right to every copy (IP) is refuted.
 - Delivered gifts pass title; title without delivery and voluntary slavery are refuted.
 - Abundance, remote bodies and more robots change nothing: by proof, by the model's form, and by an
@@ -44,7 +44,10 @@
 4. **Enforceability and the exemption are readings of the presupposition.** Enforceability says the arguer
    presupposes it may resist being silenced; the exemption, that an aggressor can't object to force up to
    its own act's degree. Given both, proportionate defence is unique at any scale of force; with no
-   exemption, nothing passes; with a wider one, it isn't unique (`window`). Prevention is not tested
+   exemption, nothing passes; with a wider one, it isn't unique (`window`). Both follow, from the test and the
+   presumption of liberty (R26), where force can be measured to the act (F10; #94, #97). F10 is a claim about what force takes, and a critic can
+   press it there: where force is lumpy, or moves the whole body, defence rests on enforceability again and on an adopted reading, least
+   sufficient force (R28; #96, #101–#105). The second route to title likewise rests on R27 and F9 (#100). Prevention is not tested
    against its rivals by any self-application test: it remains a reading.
 5. **The last link is a check.** The executable Lean model is proved equal to the closed form at every
    length; that the Rust code computes the same as it is checked, not proved. The Rust reports couple body

@@ -44,7 +44,7 @@ and every named rival rule is refuted by a concrete history.
    on a body (excess force, excessive defence) is refuted under every duration of the exemption; a surcharge in
    goods is refuted under R7 and R7″ and passes under R7′ (#17, #35). Force after the act
    up to its degree (Kinsella's estoppel) is consistent only if the exemption outlasts the act (R7′), which
-   nothing selects (§4). The kernel's two clocks follow: removing a killer in the round after the kill is
+   the test alone doesn't select and F10 excludes (§4, #94). The kernel's two clocks follow: removing a killer in the round after the kill is
    defence; removing it later, once a weaker record's proof completes, rests on R7′ (kernel.md §5.3).
 4. **No intellectual property.** Where a good can be copied, an exclusive right to every copy is refuted:
    whoever argues from its own copy presupposes that it may use it (§3).

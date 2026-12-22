@@ -98,7 +98,8 @@ runs.**
   contradicts itself somewhere. Renaming the robots renames the verdict, and that is proved.
 - **Self-defence: yes, proportionate, and right away.** A robot may use as much force as the attacker
   used, and no more. Extra force on a body is refuted however long you wait. "An eye for an eye, next
-  week" holds only on one reading of the argument, and nothing in the argument picks that reading.
+  week" holds only on one reading of the argument. The test alone doesn't rule that reading out; one further claim, about
+  what force takes, does.
 - **No magic titles.** A majority's vote, an arbiter's ruling, a forced sale at a fair price, or simple
   need doesn't make another's fuel cell yours. Neither does buying it in good faith from the thief.
 - **You can't sell yourself into slavery.** A robot that argues presupposes its body is its own while

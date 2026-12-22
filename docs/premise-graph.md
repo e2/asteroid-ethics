@@ -31,7 +31,7 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
   (arguing finds, it doesn't make), R24 (a permitted use may go on, which rests on publicity and R17), R21 (settled until changed), letting go, and that an unused good
   is open to all.
 - **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
-  lasts, among which the test doesn't choose.
+  lasts, among which the test alone doesn't choose; given F10, late force on a body fails (#94).
 
 ## The roots of each result
 
@@ -314,7 +314,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R25.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R28.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

@@ -311,7 +311,7 @@ fn no_claim_rests_on_the_simulator() {
     }
 }
 
-/// The independence table of docs/premises.md has a row for every reading R1–R15, and every row names its
+/// The independence table of docs/premises.md has a row for every reading R1–R28, and every row names its
 /// evidence (a Lean theorem or an `ae` command in backticks), which `documents_cite_only_what_exists`
 /// checks exists.
 #[test]

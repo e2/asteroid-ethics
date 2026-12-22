@@ -290,7 +290,8 @@ bodies R7″ is R7, so the durations there are three: R7, R7‴ and R7′. The r
 So R7‴ permits holding an aggressor and nothing beyond it: no later strike, and once the victims are
 whole, nothing at all. Without the cap at restraint, late force up to the unsettled degree would pass as
 well. It doesn't select incapacitation (`settled_not_unique`), and it is
-itself a reading, not derived: the test passes R7, R7‴ and R7′ alike. A premise on how an a priori model resolves
+itself a reading, not derived: the test alone passes R7, R7‴ and R7′ alike. With F10, that force falls first on the act it stops, late force and
+late restraint fail (#94: `lasting_spills`, `restraint_spills`); what follows is for whoever rejects F10. A premise on how an a priori model resolves
 that ambiguity can choose R7‴ over R7 (R15, the aggressor's risk); even then nothing selects
 incapacitation over defence within it.
 
@@ -329,7 +330,7 @@ aggressor that causes more than it can pay is borne by its victims under every r
 differ only in how far they let victims protect themselves from it meanwhile. Bonds and insurance against
 it can be required in advance by contract (a covenant, below).
 
-**The aggressor's risk (R15, #53).** The test passes R7, R7‴ and R7′ alike, so it can't say which one an a
+**The aggressor's risk (R15, #53).** The test alone passes R7, R7‴ and R7′ alike, so without F10 it can't say which one an a
 priori model uses, and a society can't avoid acting on some answer: one that keeps to common ground acts as
 R7 does on every disputed answer. Common ground (force only where every reading present permits it: W3 read
 for the classification as well as the facts) wrongs no one under any reading where the wider reading only

@@ -22,8 +22,8 @@ lapse give first possession and nothing else (Lean, at every horizon); one room,
 justified rule passes the test, follows from publicity, that a justified rule permits its own advocacy by
 everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form), and, for exclusive claims, from security, that no one may stop such a proposal;
 both stay normative premises. (4) Proportionate defence is the only reading
-of the aggressor's exemption that is consistent and enforceable while the aggressor acts, and the exemption itself
-follows from the test where force falls first on the act, which also selects its duration; force on a body
+of the aggressor's exemption that is consistent and enforceable while the aggressor acts, and the exemption itself,
+for force on a body, follows from the test given that force falls first on the act it stops; force on a body
 beyond the act's degree is refuted however long the exemption lasts; and force after the act (Kinsella's
 estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
 does not select (Lean for degrees of force at any scale and any number of robots; compensation and the goods
@@ -226,7 +226,7 @@ any later time). The readings nest, R7 within R7‴ within R7′. The results di
 
 ("—": not stated by the results.) So Rothbard's "two teeth for a tooth" is refuted under every reading
 (`excess_fails_lasting`, `excess_fails_settled`). Kinsella's estoppel (1996b, 1997) is consistent only
-under the lasting exemption, and nothing selects that reading (`estoppel_fails_now`, `lasting_not_unique`).
+under the lasting exemption, and the test alone doesn't select that reading (`estoppel_fails_now`, `lasting_not_unique`).
 Kinsella's own arguments for it (a change of mind, the purpose of sanctions, the irrelevance of time) each
 rest on a step the model reads differently; the premise that would select it, that an act states its
 author's view and binds it later, decides nothing alone, since an act's claim that lapses as a dialogue does
@@ -234,20 +234,21 @@ gives exactly R7. Compensation for a destroyed good doesn't need the lasting exe
 it and still refutes a surcharge. And whose force an aggressor can't object to is settled while it acts:
 anyone's, since otherwise an aggression on a robot that can't answer can't be stopped.
 
-**A ground for the exemption.** R7 need not be read in. Suppose force against an act falls first on the act, and only what
+**A ground for the exemption.** R7 follows from the test given one claim about action. Suppose force against an act falls first on the act, and only what
 goes beyond it falls on the rest of the actor's body (F10). The act uses the victim's means, so no dialogue of the
 aggressor's presupposes it, and force that takes only the act takes nothing the test protects. A reading of defence then
 passes exactly when it spills nothing beyond the act (`clean_iff`); the exemption is the act's degree while it acts
 (`exemption_derived`); and the lasting and settlement readings fail, since after the act all their force falls on a body
-doing nothing wrong (`lasting_spills`, `restraint_spills`). So F10 also selects R7 among the four. Enforceability follows
+doing nothing wrong (`lasting_spills`, `restraint_spills`). So F10 rules out late force and late restraint on a body; compensation in goods, R7 or R7″, it leaves open. Enforceability follows
 too: R26 permits force that takes nothing protected, to anyone, and with the test that is proportionate defence alone
-(`liberty_defence`). Proportion has moved from a normative reading into a claim about what force does, and that claim
+(`liberty_defence`). Proportion has moved from a normative reading into a claim about what force does, not been derived from arguing, and that claim
 strains. Where force comes in steps, or a shove moves the whole body, nothing both stops the act and spills nothing
 (`lumpy_conflict`, `shove_conflict`); through an innocent shield no defence passes (`shield_bars`); and F7's line, that
 restraint only delays a dialogue, would pass any restraint while the act lasts (`restraint_any_degree`). For these cases
 we adopt a reading, least sufficient force (R28): beyond the act, only what nothing finer would do, and only while it lasts.
 With fine force it is proportionate defence (`least_exact`), and wherever anything stops the act it permits something
-(`least_enforces`).
+(`least_enforces`). A defender in doubt may use the least it knows to suffice, or, where it knows of nothing that does, the least that might
+(`mixed_sure`, `mixed_enforces`); no choice made from what can be told is never too much and never too little (`no_observer_rule`).
 
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
 the refutation of excess force hold under every reading. The repository lists every result's verdict under

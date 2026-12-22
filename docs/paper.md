@@ -28,14 +28,16 @@ model equals the closed form is proved for any number of robots; the extensions 
 within stated bounds, mostly two or three robots over a few rounds. The contradiction is between a rule and a dialogue it binds, not necessarily the
 speaker's own, so this is an argument from answerability rather than the speaker's contradiction made exact. Every result is conditional on named
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
-and the principles of control that define possession. The model confirms one classic objection precisely: possession
+and the principles of control that define possession; on the second route to title, that publicity yields only to security (R27)
+and that any good can serve in arguing (F9); and for defence, enforceability and the exemption, which follow from the test and R26 where force
+can be measured to the act (F10), and elsewhere a reading of our own, least sufficient force (R28). The model confirms one classic objection precisely: possession
 of goods that arguing doesn't need rests on a premise (uniformity, or that a dialogue
 presupposes the means it uses rather than something that would serve), unless every good is held for a principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
 libertarian theory, some against their authors: proportionate defence is the unique reading that is both
 consistent and enforceable while the aggressor acts; force on a body beyond the act's degree is refuted
 however long the exemption lasts, while a surcharge in goods is refuted under R7 and R7″ and passes under
 R7′; and force after the act, up to its degree (Kinsella's estoppel), holds only if the
-exemption outlasts the act, a reading that nothing selects; compensation for a destroyed good needs a weaker reading (liability)
+exemption outlasts the act, a reading that the test alone doesn't select and that fails if force falls first on the act it stops (F10); compensation for a destroyed good needs a weaker reading (liability)
 that still refutes a surcharge after the act; anyone may stop an aggression, but force adds up, so only one at a time; a
 forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
 the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
@@ -259,7 +261,10 @@ to the act after it has ended; whether that is consistent turns on how long the 
 aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
 only rule that passes and is enforceable, and estoppel is refuted: an aggressor that restrained once and
 then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption lasts, estoppel passes
-too, and nothing selects between it and defence (`lasting_not_unique`). Kinsella's own arguments for the lasting
+too, and the test alone selects nothing between it and defence (`lasting_not_unique`). One claim about action does: if force
+against an act falls first on the act, and only what goes beyond it on the rest of the body (F10), then a reading passes exactly when it
+takes no more than the act (`clean_iff`), and late force and late restraint take what isn't the act (`lasting_spills`, `restraint_spills`; #94).
+That moves the premise rather than removing it: proportion is then a claim about what force takes, no longer a reading of the exemption. Kinsella's own arguments for the lasting
 exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
 exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
@@ -288,8 +293,8 @@ docs/open.md, 012).
 It lies between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until it settles,
 and nothing more: incapacitation passes, a later strike is refuted, and so is late force for good once it
 settles. Defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A
-mistaken custodian is itself an aggressor, whatever it believed, and is held to the same rule. The test passes
-all three durations, so an a priori model must still choose. Common ground, the answer every reading
+mistaken custodian is itself an aggressor, whatever it believed, and is held to the same rule. The test alone passes
+all three durations, so without F10 an a priori model must still choose. Common ground, the answer every reading
 permits, wrongs no one where the wider reading only permits more. If the wider reading makes the answer
 owed to the victim, a premise about that reading, then unless the aggressor pays or the victim pardons,
 common ground leaves the claim standing, and every resolution leaves a wrong under some reading
@@ -548,9 +553,11 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   depend on the details a critic targets. Which results depend on which robot-specific idealisation (resets,
   principals, a shared record, transparent proposals) is listed in justification.md §11; the core cites none
   of them.
-- **Readings.** Enforceability, the exemption, prevention, duress, the letting-go readings, fresh start and
-  openness are readings of the presupposition, stated as premises (premises.md); the model shows what
-  follows from each, not which is the concept of arguing.
+- **Readings.** Prevention, duress, the letting-go readings, fresh start and openness are readings of the presupposition, stated as
+  premises (premises.md), and so are publicity's yielding only to security (R27) and least sufficient force (R28), the latter adopted, not
+  derived. Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it
+  can't, defence rests on enforceability again, and on R28 for what force may take beyond the act (#94–#105). The model shows what follows
+  from each, not which is the concept of arguing.
 - **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9):
   the model's (a rule forbids some proposer's means), the logical one (it can't be justified together with
   publicity), advocacy, the actual speaker's ("self") and all proposers' at once ("every"). The model's
@@ -587,7 +594,8 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   testimonies defeat a rule requiring two, and three are needed; revising findings undoes less than
   against one aggressor (kernel.md §9.6). The evidence model alone reaches three units over four rounds.
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
-  up to the damage (R7″) or lasts (R7′): all pass the test. Compensation for a destroyed good separates R7
+  up to the damage (R7″), lasts until it settles (R7‴) or lasts (R7′): the test alone passes all. Given F10, late force and late restraint
+  on a body fail (#94); between R7 and R7″, compensation in goods, F10 says nothing. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′. The results that turn on it are force and
   compensation after the act; self-ownership, possession, the characterisation and the refutation of
   excess force hold under every reading. premises.md ("The exemption's duration, result by result") lists
@@ -626,7 +634,9 @@ starts afresh), and the facts of arguing, given that the test
 leaves the proposer its means alone (R2, §3.6, which rests on security, R19). Its persistence
 over time follows from openness. Since a justified rule must leave everyone somewhere to argue for it, holders or not, title stops short of
 one room, which stays open to all, and of a reserve of what arguing uses up. Its extension to all goods rests on a premise
-its critics were right to point at, which an economy of fiduciary robots supplies. Where libertarian
+its critics were right to point at, which an economy of fiduciary robots supplies. A second route to title rests on publicity yielding only to
+security (R27) and on any good's serving in arguing (F9). Defence in proportion, and only while the act lasts, follows where force can be
+measured to the act (F10); elsewhere it rests on enforceability and a reading we adopt (R28). Where libertarian
 theorists disagree among themselves, on force after the act, compensation, who may defend, title transfer, forced
 sale, limited liability and arbitration, the model takes sides, with witnesses. Where the test can't take
 sides (credit, fraud, acceptance of gifts, labour and abandonment, whether a lasting exemption is against

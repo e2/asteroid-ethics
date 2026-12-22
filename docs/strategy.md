@@ -156,7 +156,7 @@ Done:
 1. **Outside review:** circulate the repository; encode each objection received as a rule or a reading
    (literature.md, "Adding a source"); read the sources in its queue.
 2. **The exemption's duration:** compensation for a destroyed good separates R7 from liability (R7″) and
-   the lasting exemption (R7′) (#35); what is left is a consideration that selects between R7″ and R7′,
+   the lasting exemption (R7′) (#35); on a body the duration follows only given F10 (#94); in goods F10 is silent, and what is left is a consideration that selects between R7, R7″ and R7′,
    which is the dispute between restitution and retribution (it decides estoppel).
 3. **Lean coverage of the extensions:** gifts, credit, restitution and parties are checked within bounds
    only (necessity, copies, resets, forced sale, strangers and consequences are proved at every length).
