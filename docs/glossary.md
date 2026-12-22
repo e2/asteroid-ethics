@@ -43,6 +43,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   above; R6, R7 and R26 following from others within limits, #94, #97, #100). Where both readings pass the test, it is a **convention** the parties choose (C1–C15).
 - **Answer** (#114): an act that takes from a wrongdoer on account of an earlier wrong. Which wrong it answers may have to be named.
 - **Fill** (#112): a robot's uses fill a thing when any use by another would stop one of them; then it owns the whole.
+- **Able to argue** (#147): able to make a claim, to take an objection as one to that claim, and to keep or withdraw it in answer. A threshold and not a scale. It is told by conduct, never by what is claimed.
 - **Body** and **good** (#145): a thing is somebody's body if somebody who may argue never argues without it. Every other thing is a good. Who may argue is whoever others can't rule out will, in doubt for it (#139, C15).
 - **Stand down** (#146; kernel W7): give up a readied strike when asked. Only one that was asked and doesn't may be struck, and only where less won't do.
 - **Floor** (#146): what everyone owes everyone without a contract: no force on whoever may argue, respect for holdings, defence only while an attack lasts, repair of the certain loss. Contracts add to it.

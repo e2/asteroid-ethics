@@ -16270,3 +16270,42 @@ theorem contract_needs_owner (own : G → Option R) (none_yet : ∀ g, own g = n
   | cons d l ih => exact ih (deal own d) (fun g => by simp [deal, none_yet])
 
 end AE.Truce
+
+/-! ## Proposals and capacity (#147)
+
+`holds x`: the thesis `x` puts forward. `judges x p`: `x` takes thesis `p` to undermine the rules. -/
+
+namespace AE.Forum
+
+variable {R P : Type}
+
+/-- Force is allowed on whoever proposes what one judges undermining. -/
+def Content (judges : R → P → Prop) (holds : R → P) (x y : R) : Prop := judges x (holds y)
+
+/-- `y` can put its thesis without anybody being allowed to stop it. -/
+def Secure (may : R → R → Prop) (y : R) : Prop := ∀ x, x ≠ y → ¬ may x y
+
+/-- **If proposing counts as an attack where the hearer finds it undermining, two opponents may each silence the other**, and neither is secure. -/
+theorem silence_both (judges : R → P → Prop) (holds : R → P) (x y : R) (ne : x ≠ y) (a : judges x (holds y)) (b : judges y (holds x)) :
+    ¬ Secure (Content judges holds) y ∧ ¬ Secure (Content judges holds) x :=
+  ⟨fun s => s x ne a, fun s => s y (Ne.symm ne) b⟩
+
+/-- **A test of capacity that asks for a thesis shuts out whoever denies it**, however well it argues. -/
+theorem creed_excludes (able : R → Prop) (holds : R → P) (creed : P) (y : R) (h : able y) (d : holds y ≠ creed) :
+    able y ∧ ¬ (fun x => able x ∧ holds x = creed) y := ⟨h, fun k => d k.2⟩
+
+/-- **A test of conduct doesn't look at the thesis**: two that do the same get the same verdict, whatever each holds. -/
+theorem conduct_alike {D : Type} (does : R → D) (passes : D → Prop) (x y : R) (h : does x = does y) : passes (does x) ↔ passes (does y) := by rw [h]
+
+/-- A contract is what it allows its signer to do. Two are contradictory if nothing one can do meets both. -/
+def Contradict {A : Type} (c d : A → Prop) : Prop := ∀ a, ¬ (c a ∧ d a)
+
+/-- **Whoever signs whatever it is given signs what it can't keep**, as soon as two contradictory contracts are put to it. -/
+theorem signs_all {A : Type} (signs : (A → Prop) → Prop) (all : ∀ c, signs c) (c d : A → Prop) (k : Contradict c d) :
+    signs c ∧ signs d ∧ ∀ a, ¬ (c a ∧ d a) := ⟨all c, all d, k⟩
+
+/-- **Signing both isn't proof**: one that signs only what it takes to be possible may sign two that contradict each other unseen. -/
+theorem slip : ∃ (c d : Bool → Prop) (seen : (Bool → Prop) → Prop), (∀ e, seen e → ∃ a, e a) ∧ seen c ∧ seen d ∧ Contradict c d :=
+  ⟨fun a => a = true, fun a => a = false, fun e => ∃ a, e a, fun _ h => h, ⟨true, rfl⟩, ⟨false, rfl⟩, fun a h => by cases a <;> simp at h⟩
+
+end AE.Forum
