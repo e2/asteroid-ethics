@@ -22,7 +22,8 @@ lapse give first possession and nothing else (Lean, at every horizon); one room,
 justified rule passes the test, follows from publicity, that a justified rule permits its own advocacy by
 everyone it applies to, together with two non-normative steps (Lean, for rules of the model's form), and, for exclusive claims, from security, that no one may stop such a proposal;
 both stay normative premises. (4) Proportionate defence is the only reading
-of the aggressor's exemption that is consistent and enforceable while the aggressor acts; force on a body
+of the aggressor's exemption that is consistent and enforceable while the aggressor acts, and the exemption itself
+follows from the test where force falls first on the act, which also selects its duration; force on a body
 beyond the act's degree is refuted however long the exemption lasts; and force after the act (Kinsella's
 estoppel) and compensation for a destroyed good each need a named reading of that duration, which the test
 does not select (Lean for degrees of force at any scale and any number of robots; compensation and the goods
@@ -139,6 +140,16 @@ justified rule, not some (`publicity_by_use`). That counts proposals as acts, no
 case is that a performative contradiction is with the act: where each act uses something of its own, under any coarser count some rule passes that an act of proposing it
 breaks (`coarse_self_violation`). Bodies don't depend on it (`common_protected`).
 
+**Rival first allocations.** The second route (section 9) takes as given that what nobody has used is open to all. Run
+against its conditions, a lottery before anyone uses the thing fails only that, and isn't impartial (`lottery_meets`,
+`lottery_partial`); greatest productive use fails security (`productive_insecure`); equal shares of what nobody has
+used can't be finished with pauses (`equal_shares_cut`). An impartial rule admits all or none to a thing nobody has used
+(`all_or_none`), so impartiality excludes every lottery but not "nobody may take it up", which meets every other condition
+(`none_rival`). What excludes that is a presumption of liberty, that an act which takes nothing a justified rule protects
+is permitted (R26); with impartiality it gives the open start (`open_start_derived`). R26 in turn is publicity read as
+yielding only to security (R27), for every good a robot could argue from (`liberty_of_public`); where nobody could argue
+from a thing, it gives nothing (`none_public`).
+
 ## 5. The normative step
 
 Every result above is a fact about a rule: that it passes or fails the test. None says what is justified.
@@ -223,6 +234,21 @@ gives exactly R7. Compensation for a destroyed good doesn't need the lasting exe
 it and still refutes a surcharge. And whose force an aggressor can't object to is settled while it acts:
 anyone's, since otherwise an aggression on a robot that can't answer can't be stopped.
 
+**A ground for the exemption.** R7 need not be read in. Suppose force against an act falls first on the act, and only what
+goes beyond it falls on the rest of the actor's body (F10). The act uses the victim's means, so no dialogue of the
+aggressor's presupposes it, and force that takes only the act takes nothing the test protects. A reading of defence then
+passes exactly when it spills nothing beyond the act (`clean_iff`); the exemption is the act's degree while it acts
+(`exemption_derived`); and the lasting and settlement readings fail, since after the act all their force falls on a body
+doing nothing wrong (`lasting_spills`, `restraint_spills`). So F10 also selects R7 among the four. Enforceability follows
+too: R26 permits force that takes nothing protected, to anyone, and with the test that is proportionate defence alone
+(`liberty_defence`). Proportion has moved from a normative reading into a claim about what force does, and that claim
+strains. Where force comes in steps, or a shove moves the whole body, nothing both stops the act and spills nothing
+(`lumpy_conflict`, `shove_conflict`); through an innocent shield no defence passes (`shield_bars`); and F7's line, that
+restraint only delays a dialogue, would pass any restraint while the act lasts (`restraint_any_degree`). For these cases
+we adopt a reading, least sufficient force (R28): beyond the act, only what nothing finer would do, and only while it lasts.
+With fine force it is proportionate defence (`least_exact`), and wherever anything stops the act it permits something
+(`least_enforces`).
+
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
 the refutation of excess force hold under every reading. The repository lists every result's verdict under
 each reading, and a test keeps that list complete.
@@ -264,8 +290,9 @@ Defenders' accounts, and neighbouring theories, fit the same map.
 ## 8. What is not shown
 
 Whether dialogues as modelled are argumentation is a matter of fit, which the model can't prove; it can
-show only that results don't depend on the details a critic targets. The readings it uses (enforceability,
-the exemption, openness, fresh start) are premises, and the model shows what follows from each, not which
+show only that results don't depend on the details a critic targets. The readings it uses (openness, fresh start, publicity's
+yielding only to security, least sufficient force) are premises, and enforceability and the exemption are derived only
+where force can be measured to the act (F10); and the model shows what follows from each, not which
 is the concept of arguing. A norm gives each resource one verdict per history, so a right split by kind of
 use can't be stated in the core; a richer layer states it, and directed duties, refuted only where
 performing them crowds out arguing. The model's refutation is a logical inconsistency with publicity
@@ -289,8 +316,13 @@ route doesn't: open access to what nobody has used, security of permitted use, t
 first possession too (`settled_unique`). R24 rests on how acts are counted. Each act of arguing must be finished unbroken (R17), which excludes a time limit (`term_cuts`).
 A thing may still be its user's only until an act is over; that fails where others can't tell when that is, if permissions turn only on what they can tell (R25,
 `unseen_title`), and where the end is plain it fails only if answering a criticism is part of the act of claiming (R13(b), `answers_belong`). So the microphone objection,
-that a claim can stay open while its microphone passes on, is a different way of counting acts, and that is where the dispute over lasting title now lies. A loan
-doesn't move title (`own_stays`), and co-owners hold a thing together against the world (`stranger_barred`). A silent robot's body is secure because seizing it stops its objection (`silent_body_protected`); for its goods, and for a
+that a claim can stay open while its microphone passes on, is a different way of counting acts, and that is where the dispute over lasting title now lies. Where the
+defence of a claim needs the thing itself, as evidence does, lasting title has a ground of its own (`evidence_lost`). A loan
+doesn't move title (`own_stays`), and co-owners hold a thing together against the world (`stranger_barred`). One rule
+handles title, gifts, loans and any number of co-owners, and is title where only use and giving up happen (`c_plain`);
+bodies, force and the open room keep their conditions whatever the rule for rooms, and both this rule and title to uses
+fit that frame (`f_chance`, `merged_frame`, `uses_fixed`). The open start this route assumes comes from R26 and impartiality
+(section 4). A silent robot's body is secure because seizing it stops its objection (`silent_body_protected`); for its goods, and for a
 sleeper, the premise needed is that arguing finds out what is permitted and doesn't change it, or only that a permission to take a thing holds up when its user contests it (R23, `blind_secures`, `withstands_secures`). The conditions of this route are consistent in one model,
 where none follows from the others (`independent`). Persistence follows from openness. Possession of the goods arguing doesn't
 need rests on a further premise, as critics said. Where libertarians disagree among themselves about force
