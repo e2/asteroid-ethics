@@ -76,7 +76,8 @@ limit title, which the model grants only for arguing (R18). The route through th
 **A pause or an end (#125).** The rival has to say when an act is over, and others have to be able to tell. If all they can see fits a use that is only paused, a rule that lets
 begun uses be finished can't open the thing, however long nothing is done (`lasts`). That needs neither R13(b) nor R23, only that no use shows its own end short of letting go
 (F11). The critic's answer is that a second visit is a new act and that everyone can tell. For a meal finished that is plausible, for a field or a workshop less so. So the weakest point
-moves from how acts are counted to a fact about what others can see, which can be argued case by case.
+moves from how acts are counted to a fact about what others can see. Argued case by case (#134), that fact holds just as far as the user could come back: not for one gone for good (`gone_opens`), nor for a use
+whose end was plain to all from the start. A plan only the user knows ends nothing (`plan_unseen`).
 
 **A second ground, and its limit (#109).** The open start also follows from impartiality and one premise that names neither security nor liberty: a
 justified rule has no idle prohibition, one whose lifting would break none of its other conditions (R30, `tight_start`). That is less close to the

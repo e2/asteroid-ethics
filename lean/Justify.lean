@@ -15260,3 +15260,45 @@ theorem told_cap (l c t : Nat) (h : c ≤ t) : owes true l c ≤ owes true l t :
 theorem no_way (l t : Nat) (h : l ≤ t) : owes true l t = l := by simp [owes]; omega
 
 end AE.Causes
+
+/-! ## When might a use be only paused? (#134)
+
+F11 says that any use might be. That is too much. Say in which rounds the user could still be at it, so far as others can tell (`can`).
+* Title lasts at a moment exactly if some use that fits what was seen has rounds to come (`lasts_iff`), and that is so exactly if the user could be at it again (`able_iff`). So F11 is needed only for a user that could come back, and only that is needed.
+* It fails for a user that is gone for good, or can do no more: the thing is open unless it was handed on before (`gone_opens`). The same holds for an attack: an attacker known to be unable to attack again may not be held.
+* It fails for a use whose end was fixed and known: a plan everyone knows is such a `can`. A plan nobody else can tell of doesn't count: a rule that can't look at it and never cuts a plan short never opens the thing (`plan_unseen`). -/
+
+namespace AE.Pause
+
+/-- **Title lasts exactly where a use with rounds to come can't be ruled out.** -/
+theorem lasts_iff (possible : Use → Prop) (u : Use) (t : Nat) :
+    (∀ O, Seen O → Finishes possible O → ¬ O u t) ↔ ∃ v, possible v ∧ Agree u v t ∧ ToCome v t := by
+  constructor
+  · intro h
+    refine Classical.byContradiction fun n => h (over possible) (pause_fixed possible).1 (pause_fixed possible).2.1 ?_
+    exact fun v p a c => n ⟨v, p, a, c⟩
+  · intro ⟨v, p, a, c⟩ O s f o
+    exact f v t p c ((s u v t a).1 o)
+
+/-- The uses of one that could be at it only in the rounds `can`. -/
+def Within (can : Nat → Prop) : Use → Prop := fun v => ∀ s, v s → can s
+
+/-- **That is so exactly if the user could be at it again.** -/
+theorem able_iff (can : Nat → Prop) (u : Use) (p : Within can u) (t : Nat) :
+    (∀ O, Seen O → Finishes (Within can) O → ¬ O u t) ↔ ∃ s, t ≤ s ∧ can s := by
+  rw [lasts_iff]
+  constructor
+  · exact fun ⟨v, q, _, s, l, h⟩ => ⟨s, l, q s h⟩
+  · intro ⟨s, l, c⟩
+    refine ⟨fun r => u r ∨ r = s, fun r h => h.elim (p r) fun e => e ▸ c, fun r m => ⟨Or.inl, fun h => h.elim id fun e => ?_⟩, s, l, Or.inr rfl⟩
+    omega
+
+/-- **Once the user is gone for good, the thing is open.** -/
+theorem gone_opens (can : Nat → Prop) (u : Use) (t : Nat) (gone : ∀ s, t ≤ s → ¬ can s) : ∃ O, Seen O ∧ Finishes (Within can) O ∧ O u t :=
+  ⟨over (Within can), (pause_fixed _).1, (pause_fixed _).2.1, fun _ q _ ⟨s, l, h⟩ => gone s l (q s h)⟩
+
+/-- **A plan nobody else can tell of ends nothing**: `O k` is the rule for one that means to stop at `k`. -/
+theorem plan_unseen (O : Nat → Rule) (hidden : ∀ k k' u t, O k u t ↔ O k' u t) (finishes : ∀ k u t, (∃ s, t ≤ s ∧ s < k) → ¬ O k u t) (k : Nat) (u : Use) (t : Nat) : ¬ O k u t :=
+  fun o => finishes (t + 1) u t ⟨t, Nat.le_refl _, Nat.lt_succ_self _⟩ ((hidden k (t + 1) u t).1 o)
+
+end AE.Pause
