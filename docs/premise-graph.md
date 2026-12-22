@@ -122,6 +122,7 @@ on its own line.
 | What spoils a use (#127) | R19, R25, R27 |
 | Holding a killer (#128) | R7‴, R15, R25, R28, R29, F11 |
 | Goods out of a creditor's reach (#129) | R5, R7″, R25, R30 |
+| Why only killers (#130) | R7″, R7‴, R25, F11 |
 <!-- roots:end -->
 
 ## The premises
@@ -271,6 +272,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #127 | result | What spoils a use |
 | #128 | result | Holding a killer |
 | #129 | result | Goods out of a creditor's reach |
+| #130 | result | Why only killers |
 
 ## The dependencies
 
@@ -374,6 +376,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #127 | used by | R19 + R25 + R27 | `fit_iff`, `fit_upto`, `claims_more`, `visits`, `wear_first` |
 | #128 | used by | R7‴ + R15 + R25 + R28 + R29 + F11 | `doubt_holds`, `proof_frees`, `holds_harmless` |
 | #129 | used by | R5 + R7″ + R25 + R30 | `passes_least`, `never_lost`, `receiver_keeps`, `free_loses`, `ban_idle` |
+| #130 | used by | R7‴ + R7″ + R25 + F11 | `all_or_none`, `unsettled_line`, `stakes_line`, `free_settles`, `held_never` |
 | R18 | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
 | R7 | rival | R7″ | `ae justify compensation` (#35) |

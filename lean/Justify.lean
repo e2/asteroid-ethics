@@ -14918,3 +14918,92 @@ theorem ban_idle : ∃ b a n, 0 < b ∧ 0 < n ∧ n ≤ a ∧ reach b (a - n) = 
 theorem untold (b a : Nat) : passes 0 a a = 0 ∧ reach b a - (reach 0 a + reach b (a - a)) = reach b a := by unfold passes reach; omega
 
 end AE.Follow
+
+/-! ## Why only killers? (#130)
+
+#128 holds a killer until a pardon and nobody else. Three grounds were given or suggest themselves, and each is tested by asking what else it reaches.
+* *The attack might be only paused.* That is so of every attack, whatever was seen (`always_doubt`), so a ground that looks at nothing else holds every aggressor or none (`all_or_none`), those who have paid included.
+* *The wrong is unsettled.* That holds an aggressor that can't pay as well; it draws the line at killers only if everyone else pays (`unsettled_line`). But holding a debtor doesn't settle anything: let go, one that earns settles in the end, held it never does (`free_settles`, `held_never`). So for a debt that can be paid, holding defeats what it waits for.
+* *What is at stake can't be made good.* If the attack goes on, someone dies. That spares debtors, but it reaches whoever attacks a life, whether or not anyone has died yet (`stakes_line`), and says nothing of who may lift it.
+So no one of these grounds gives the line the author drew; the third comes nearest. -/
+
+namespace AE.Limit
+
+/-- **Every attack might be only paused.** -/
+theorem always_doubt (u : AE.Pause.Use) (t : Nat) : ∃ v, AE.Pause.Agree u v t ∧ AE.Pause.ToCome v t :=
+  ⟨fun r => u r ∨ r = t, fun _ l => ⟨Or.inl, fun h => h.elim id fun e => absurd e (Nat.ne_of_lt l)⟩, t, Nat.le_refl _, Or.inr rfl⟩
+
+/-- **A ground that looks only at that doubt holds all or none.** -/
+theorem all_or_none (H : AE.Pause.Use → Nat → Prop)
+    (g : ∀ u t u' t', ((∃ v, AE.Pause.Agree u v t ∧ AE.Pause.ToCome v t) ↔ ∃ v, AE.Pause.Agree u' v t' ∧ AE.Pause.ToCome v t') → (H u t ↔ H u' t')) :
+    (∀ u t, H u t) ∨ ∀ u t, ¬ H u t :=
+  (Classical.em (H (fun _ => False) 0)).imp (fun h _ _ => (g _ _ _ _ ⟨fun _ => always_doubt _ _, fun _ => always_doubt _ _⟩).1 h)
+    fun h _ _ k => h ((g _ _ _ _ ⟨fun _ => always_doubt _ _, fun _ => always_doubt _ _⟩).1 k)
+
+/-- An aggressor whose attack is no longer seen to go on: whether someone died of it, whether someone would if it went on, what it still owes in goods and what it has, and whether it was pardoned. -/
+structure Case where
+  killed : Bool
+  lethal : Bool
+  owes : Nat
+  has : Nat
+  pardoned : Bool
+
+/-- #128. -/
+def killers (c : Case) : Prop := c.killed = true ∧ c.pardoned = false
+
+/-- R7‴ as it stands: a death or a debt it can't pay. -/
+def unsettled (c : Case) : Prop := (c.killed = true ∨ c.has < c.owes) ∧ c.pardoned = false
+
+/-- Held while a life is at stake. -/
+def stakes (c : Case) : Prop := c.lethal = true ∧ c.pardoned = false
+
+/-- **"Until it settles" draws the line at killers only where everyone else can pay.** -/
+theorem unsettled_line (among : Case → Prop) :
+    (∀ c, among c → (unsettled c ↔ killers c)) ↔ ∀ c, among c → c.killed = false → c.pardoned = false → c.owes ≤ c.has := by
+  constructor
+  · intro h c a k p
+    refine Nat.le_of_not_lt fun l => ?_
+    have := ((h c a).1 ⟨Or.inr l, p⟩).1
+    rw [k] at this; cases this
+  · intro h c a
+    refine ⟨fun ⟨u, p⟩ => ⟨?_, p⟩, fun ⟨k, p⟩ => ⟨Or.inl k, p⟩⟩
+    cases k : c.killed with
+    | true => rfl
+    | false => exact u.elim (fun e => by rw [k] at e; exact e) fun l => absurd (h c a k p) (Nat.not_le.2 l)
+
+/-- **"While a life is at stake" does so only where every attack on a life has killed**, and every killer's attack was one. -/
+theorem stakes_line (among : Case → Prop) (kl : ∀ c, among c → c.killed = true → c.lethal = true) :
+    (∀ c, among c → (stakes c ↔ killers c)) ↔ ∀ c, among c → c.lethal = true → c.pardoned = false → c.killed = true := by
+  constructor
+  · exact fun h c a l p => ((h c a).1 ⟨l, p⟩).1
+  · exact fun h c a => ⟨fun ⟨l, p⟩ => ⟨h c a l p, p⟩, fun ⟨k, p⟩ => ⟨kl c a k, p⟩⟩
+
+/-- **It spares every debtor that is no danger to a life.** -/
+theorem stakes_spares (c : Case) (n : c.lethal = false) : ¬ stakes c := fun h => by have := h.1; rw [n] at this; cases this
+
+/-! ### What holding does to a debt -/
+
+/-- What is owed after `t` rounds by one that earns `e` a round when it is free to work, all of it collected. -/
+def left (held : Bool) (e d : Nat) : Nat → Nat
+  | 0 => d
+  | t + 1 => left held e d t - if held then 0 else e
+
+/-- **Let go, one that earns anything settles.** -/
+theorem free_settles (e d : Nat) (h : 0 < e) : left false e d d = 0 := by
+  have : ∀ t, left false e d t = d - t * e := by
+    intro t; induction t with
+    | zero => simp [left]
+    | succ t ih => simp only [left, ih, Nat.succ_mul]; simp; omega
+  rw [this]; exact Nat.sub_eq_zero_of_le (Nat.le_mul_of_pos_right d h)
+
+/-- **Held, it never does.** -/
+theorem held_never (e d : Nat) : ∀ t, left true e d t = d
+  | 0 => rfl
+  | t + 1 => by simp [left, held_never e d t]
+
+/-- **Nor, held or not, does one that earns nothing**: there holding costs the victim nothing and brings it nothing. -/
+theorem idle_never (held : Bool) (d : Nat) : ∀ t, left held 0 d t = d
+  | 0 => rfl
+  | t + 1 => by simp [left, idle_never held d t]
+
+end AE.Limit

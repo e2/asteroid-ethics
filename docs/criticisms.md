@@ -299,6 +299,8 @@ premise asks less than before, and it is still a premise. It also told against t
 
 **Holding a killer (#128).** The kernel now holds a killer until the heir pardons it. That is force on a body after the act, which the test with F10 refutes, so it rests on a further premise adopted for this case (R7‴): that the doubt
 whether an attack is over falls on the attacker (`doubt_holds`). With the doubt on the others nobody could ever be held (`proof_frees`). A critic may say that here the argument bends to what a community needs.
+The limit to killers is open to attack as well (#130). The doubt reaches every aggressor (`all_or_none`). "Until the wrong is settled" would hold one that can't pay (`unsettled_line`), and holding it keeps it from ever paying (`held_never`).
+The nearest ground is that a life is at stake, and that reaches an attack that failed as well as one that killed (`stakes_line`).
 
 ### 7. "The only standard" means the only one of this form
 
