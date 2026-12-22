@@ -49,6 +49,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Follow** (#129): a claim follows a debtor's goods when whoever gets them answers for the part the debtor can no longer cover.
 - **In turn** (#136): claims on too few goods are met in the order they arose.
 - **Gone for good** (#134): of an owner that could, for all others can tell, never come back. Until then its use may be only paused, and title lasts (F11).
+- **Account of claims** (#142): with which rounds a claim begins and with which it ends. The test leaves one verdict for each account and chooses none.
 - **Idle prohibition** (R30, #109; of goods alone, #141): one whose lifting would leave a rule's other conditions met.
 - **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue.
 - **Necessity** (R29, #118): of what an act engages, only the least that stops it may be taken; in doubt, up to the least known to be enough, or else the least that might be.

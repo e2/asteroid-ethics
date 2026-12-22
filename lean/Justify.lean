@@ -15648,3 +15648,371 @@ theorem goods_same (needG : G → Prop) (shut shut' : Sum R G → Prop) (a : ∀
   ⟨fun h => a' g (t g h), fun h => a g (t' g h)⟩
 
 end AE.Scope
+
+/-! ## Uniqueness where histories record more than holding (#142)
+
+A round may record anything: who holds the thing, who is in need, who agrees to what. `b u` is the robot whose claim begins with round `u`, if one does;
+`e x v u` says that `x`'s claim ends with round `u`, coming after `v`. Together they are an *account* of claims. For each account the self-application test
+and fresh start leave one verdict (`one_each`), which some standard gives (`each_meets`). So the theorem picks no account. Lists are newest first. -/
+
+namespace AE.Records
+
+section
+variable {U R : Type} (b : U → Option R) (e : R → U → U → Prop)
+
+def EndsAt (x : R) (u : U) (h : List U) : Prop := ∃ v, h.head? = some v ∧ e x v u
+
+open Classical in
+/-- Whose the thing is: the claim that stands, or else the one that begins now. -/
+noncomputable def owner : List U → Option R
+  | [] => none
+  | u :: h => match owner h with
+    | none => b u
+    | some x => if EndsAt e x u h then b u else some x
+
+/-- `x`'s claim ended in one of the last `n` rounds. -/
+def gone (x : R) : List U → Nat → Prop
+  | _, 0 => False
+  | [], _ + 1 => False
+  | u :: h, n + 1 => EndsAt e x u h ∨ gone x h n
+
+def Begun (q : List U) (n : Nat) (y : R) : Prop := ∃ u, q[n]? = some u ∧ b u = some y
+
+/-- A counted dialogue of `y`, begun `n` rounds back, stands at the point `k` rounds back. -/
+def cov (q : List U) (C : Nat → Prop) (k : Nat) (y : R) : Prop :=
+  ∃ n, C n ∧ k ≤ n ∧ Begun b q n y ∧ ¬ gone e y (q.drop k) (n - k)
+
+/-- The self-application test: whoever's claim begins in the first round is covered, alone, until it ends. -/
+def Test (sel : List U → Nat → Prop) : Prop :=
+  ∀ l d x, b d = some x → ∀ k, k ≤ l.length → ¬ gone e x ((l ++ [d]).drop k) (l.length - k) →
+    ∀ y, cov b e (l ++ [d]) (sel (l ++ [d])) k y ↔ y = x
+
+/-- Fresh start: once every counted claim from before `c` has ended by `c`, all goes on as if the history began there. -/
+def Fresh (sel : List U → Nat → Prop) : Prop :=
+  ∀ a c h, h ≠ [] →
+    (∀ n y, a.length < n → sel (a ++ c :: h) n → Begun b (a ++ c :: h) n y → gone e y (c :: h) (n - a.length)) →
+    ∀ k, k ≤ a.length → ∀ y, cov b e (a ++ c :: h) (sel (a ++ c :: h)) k y ↔ cov b e (a ++ [c]) (sel (a ++ [c])) k y
+
+theorem owner_none (u : U) (h : List U) (o : owner b e h = none) : owner b e (u :: h) = b u := by
+  simp [owner, o]
+
+theorem owner_ends (u : U) (h : List U) (x : R) (o : owner b e h = some x) (n : EndsAt e x u h) : owner b e (u :: h) = b u := by
+  simp [owner, o, n]
+
+theorem owner_stays (u : U) (h : List U) (x : R) (o : owner b e h = some x) (n : ¬ EndsAt e x u h) : owner b e (u :: h) = some x := by
+  simp [owner, o, n]
+
+/-- What came before a fresh start doesn't matter after it. -/
+theorem owner_app (c : U) (h : List U) (f : owner b e (c :: h) = b c) : ∀ a : List U, owner b e (a ++ c :: h) = owner b e (a ++ [c]) := by
+  intro a
+  induction a with
+  | nil => rw [List.nil_append, List.nil_append, f]; rfl
+  | cons u a ih =>
+    have hd : ∀ x, EndsAt e x u (a ++ c :: h) ↔ EndsAt e x u (a ++ [c]) := by
+      intro x; cases a <;> simp [EndsAt]
+    simp only [List.cons_append, owner, ih]
+    cases owner b e (a ++ [c]) with
+    | none => rfl
+    | some x => by_cases z : EndsAt e x u (a ++ [c]) <;> simp [z, (hd x)]
+
+theorem owner_keep (x : R) : ∀ (n : Nat) (h : List U), owner b e (h.drop n) = some x → ¬ gone e x h n → owner b e h = some x := by
+  intro n
+  induction n with
+  | zero => intro h o _; simpa using o
+  | succ n ih =>
+    intro h o g
+    cases h with
+    | nil => simpa using o
+    | cons u h =>
+      simp only [gone, not_or] at g
+      exact owner_stays b e u h x (ih h (by simpa using o) g.2) g.1
+
+/-- Whoever owns the thing began a claim that hasn't ended. -/
+theorem owner_began (y : R) : ∀ h : List U, owner b e h = some y → ∃ n u, h[n]? = some u ∧ b u = some y ∧ owner b e (h.drop n) = some y ∧ ¬ gone e y h n := by
+  intro h
+  induction h with
+  | nil => intro o; cases o
+  | cons u h ih =>
+    intro o
+    cases p : owner b e h with
+    | none => exact ⟨0, u, rfl, by rw [← owner_none b e u h p]; exact o, o, by simp [gone]⟩
+    | some x =>
+      by_cases q : EndsAt e x u h
+      · exact ⟨0, u, rfl, by rw [← owner_ends b e u h x p q]; exact o, o, by simp [gone]⟩
+      · rw [owner_stays b e u h x p q] at o
+        cases o
+        obtain ⟨n, w, h1, h2, h3, h4⟩ := ih p
+        exact ⟨n + 1, w, by simpa using h1, h2, by simpa using h3, by simp only [gone, not_or]; exact ⟨q, h4⟩⟩
+
+/-- **One verdict for each account.** -/
+theorem one_each (sel : List U → Nat → Prop) (T : Test b e sel) (F : Fresh b e sel) :
+    ∀ (N : Nat) (q : List U), q.length ≤ N → ∀ k, k < q.length → ∀ y, cov b e q (sel q) k y ↔ owner b e (q.drop k) = some y := by
+  intro N
+  induction N with
+  | zero => intro q hq k hk; omega
+  | succ N ih =>
+    intro q hq k hk y
+    -- a fresh start at `c` settles every point from `c` on
+    have fresh : ∀ a c h, q = a ++ c :: h → h ≠ [] → k ≤ a.length → owner b e (c :: h) = b c →
+        (∀ n y, a.length < n → sel q n → Begun b q n y → gone e y (c :: h) (n - a.length)) →
+        (cov b e q (sel q) k y ↔ owner b e (q.drop k) = some y) := by
+      intro a c h hqe hne hka ho hl
+      subst hqe
+      have : 0 < h.length := List.length_pos_iff.2 hne
+      simp only [List.length_append, List.length_cons] at hq
+      rw [F a c h hne hl k hka y, ih (a ++ [c]) (by simp; omega) k (by simp; omega) y,
+        List.drop_append_of_le_length hka, List.drop_append_of_le_length hka, owner_app b e c h ho]
+    have hne : q ≠ [] := by intro z; subst z; simp at hk
+    obtain ⟨l, d, rfl⟩ : ∃ l d, q = l ++ [d] := ⟨q.dropLast, q.getLast hne, (List.dropLast_concat_getLast hne).symm⟩
+    simp only [List.length_append, List.length_cons, List.length_nil, Nat.zero_add] at hk
+    have last : (l ++ [d]).drop l.length = [d] := by simp
+    cases hb : b d with
+    | none =>
+      by_cases hkl : k = l.length
+      · subst hkl
+        rw [last]
+        constructor
+        · rintro ⟨n, _, hn, ⟨u, hu, hy⟩, _⟩
+          have : n < (l ++ [d]).length := (List.getElem?_eq_some_iff.1 hu).1
+          simp only [List.length_append, List.length_cons, List.length_nil, Nat.zero_add] at this
+          have : n = l.length := by omega
+          subst this
+          simp at hu
+          subst hu
+          rw [hb] at hy; cases hy
+        · intro o; simp [owner, hb] at o
+      · have lne : l ≠ [] := by intro z; subst z; simp at hkl hk; omega
+        obtain ⟨a, c, rfl⟩ : ∃ a c, l = a ++ [c] := ⟨l.dropLast, l.getLast lne, (List.dropLast_concat_getLast lne).symm⟩
+        simp only [List.length_append, List.length_cons, List.length_nil, Nat.zero_add] at hk hkl
+        refine fresh a c [d] (by simp) (by simp) (by omega) (owner_none b e c [d] (by simp [owner, hb])) ?_
+        rintro n z hn _ ⟨u, hu, hz⟩
+        have : n < ((a ++ [c]) ++ [d]).length := (List.getElem?_eq_some_iff.1 hu).1
+        simp only [List.length_append, List.length_cons, List.length_nil, Nat.zero_add] at this
+        have : n = (a ++ [c]).length := by simp; omega
+        subst this
+        simp at hu
+        subst hu
+        rw [hb] at hz; cases hz
+    | some x =>
+      have od : owner b e ((l ++ [d]).drop l.length) = some x := by rw [last]; simp [owner, hb]
+      let A := fun j => ¬ gone e x ((l ++ [d]).drop j) (l.length - j)
+      have own : ∀ j, j ≤ l.length → A j → owner b e ((l ++ [d]).drop j) = some x := by
+        intro j hj aj
+        refine owner_keep b e x (l.length - j) _ ?_ aj
+        rw [List.drop_drop]
+        have : j + (l.length - j) = l.length := by omega
+        rw [this]; exact od
+      have step : ∀ j, (hj : j < l.length) → ∃ c, (l ++ [d]).drop j = c :: (l ++ [d]).drop (j + 1) ∧
+          (gone e x ((l ++ [d]).drop j) (l.length - j) ↔ EndsAt e x c ((l ++ [d]).drop (j + 1)) ∨ gone e x ((l ++ [d]).drop (j + 1)) (l.length - (j + 1))) := by
+        intro j hj
+        have hd := List.drop_eq_getElem_cons (l := l ++ [d]) (i := j) (by simp; omega)
+        refine ⟨_, hd, ?_⟩
+        rw [hd]
+        have : l.length - j = (l.length - (j + 1)) + 1 := by omega
+        rw [this]; rfl
+      by_cases hA : A k
+      · rw [T l d x hb k (by omega) hA y, own k (by omega) hA]
+        exact ⟨fun z => by rw [z], fun z => (Option.some.inj z).symm⟩
+      · have search : ∀ m j, j + m = l.length → ¬ A j → ∃ i, j ≤ i ∧ i < l.length ∧ ¬ A i ∧ ∀ n, i < n → n ≤ l.length → A n := by
+          intro m
+          induction m with
+          | zero =>
+            intro j hj na
+            refine absurd ?_ na
+            show ¬ gone e x _ _
+            have : l.length - j = 0 := by omega
+            rw [this]; simp [gone]
+          | succ m ihm =>
+            intro j hj na
+            by_cases a1 : ∀ n, j < n → n ≤ l.length → A n
+            · exact ⟨j, Nat.le_refl _, by omega, na, a1⟩
+            · have na1 : ¬ A (j + 1) := by
+                intro a1'
+                apply a1
+                intro n hn hnl
+                have up : ∀ s, j + 1 + s ≤ l.length → A (j + 1 + s) := by
+                  intro s
+                  induction s with
+                  | zero => intro _; exact a1'
+                  | succ s ihs =>
+                    intro hs g
+                    obtain ⟨c, _, hc⟩ := step (j + 1 + s) (by omega)
+                    exact ihs (by omega) (hc.2 (Or.inr g))
+                have := up (n - (j + 1)) (by omega)
+                have z : j + 1 + (n - (j + 1)) = n := by omega
+                rwa [z] at this
+              obtain ⟨i, h1, h2, h3, h4⟩ := ihm (j + 1) (by omega) na1
+              exact ⟨i, by omega, h2, h3, h4⟩
+        obtain ⟨i, hki, hil, nAi, above⟩ := search (l.length - k) k (by omega) hA
+        obtain ⟨c, hc, hg⟩ := step i hil
+        have ends : EndsAt e x c ((l ++ [d]).drop (i + 1)) := by
+          rcases hg.1 (Classical.byContradiction nAi) with z | z
+          · exact z
+          · exact absurd z (above (i + 1) (by omega) (by omega))
+        have ta : ((l ++ [d]).take i).length = i := by rw [List.length_take]; simp; omega
+        refine fresh ((l ++ [d]).take i) c ((l ++ [d]).drop (i + 1)) (by rw [← hc, List.take_append_drop]) ?_ (by omega)
+          (owner_ends b e c _ x (own (i + 1) (by omega) (above _ (by omega) (by omega))) ends) ?_
+        · intro z
+          have := congrArg List.length z
+          simp at this; omega
+        · intro n z hn hs hz
+          rw [ta] at hn ⊢
+          have hnl : n < (l ++ [d]).length := by obtain ⟨u, hu, _⟩ := hz; exact (List.getElem?_eq_some_iff.1 hu).1
+          simp only [List.length_append, List.length_cons, List.length_nil, Nat.zero_add] at hnl
+          have zx : z = x := (T l d x hb n (by omega) (above n hn (by omega)) z).1 ⟨n, hs, Nat.le_refl _, hz, by simp [gone]⟩
+          subst zx
+          have : n - i = (n - i - 1) + 1 := by omega
+          rw [this]
+          exact Or.inl ends
+
+/-- The standard that counts the claims `owner` lets begin. -/
+def counted (q : List U) (n : Nat) : Prop := ∃ u y, q[n]? = some u ∧ b u = some y ∧ owner b e (q.drop n) = some y
+
+theorem counted_cov (q : List U) (k : Nat) (y : R) : cov b e q (counted b e q) k y ↔ owner b e (q.drop k) = some y := by
+  constructor
+  · rintro ⟨n, ⟨u, z, hu, hz, ho⟩, hk, ⟨u', hu', hy⟩, g⟩
+    rw [hu] at hu'
+    cases hu'
+    rw [hz] at hy
+    cases hy
+    refine owner_keep b e y (n - k) _ ?_ g
+    rw [List.drop_drop]
+    have : k + (n - k) = n := by omega
+    rw [this]; exact ho
+  · intro o
+    obtain ⟨n, u, h1, h2, h3, h4⟩ := owner_began b e y _ o
+    rw [List.getElem?_drop] at h1
+    rw [List.drop_drop] at h3
+    refine ⟨k + n, ⟨u, y, h1, h2, h3⟩, by omega, ⟨u, h1, h2⟩, ?_⟩
+    have : k + n - k = n := by omega
+    rw [this]; exact h4
+
+/-- **Every account has a standard that meets both conditions.** So they rule out none. -/
+theorem each_meets : Test b e (counted b e) ∧ Fresh b e (counted b e) := by
+  constructor
+  · intro l d x hb k hk g y
+    rw [counted_cov]
+    have : owner b e ((l ++ [d]).drop k) = some x := by
+      refine owner_keep b e x (l.length - k) _ ?_ g
+      rw [List.drop_drop]
+      have : k + (l.length - k) = l.length := by omega
+      rw [this]; simp [owner, hb]
+    rw [this]
+    exact ⟨fun z => (Option.some.inj z).symm, fun z => by rw [z]⟩
+  · intro a c h _ hl k hk y
+    rw [counted_cov, counted_cov, List.drop_append_of_le_length hk, List.drop_append_of_le_length hk]
+    rw [owner_app b e c h ?_]
+    cases p : owner b e h with
+    | none => exact owner_none b e c h p
+    | some x =>
+      obtain ⟨n, u, h1, h2, h3, h4⟩ := owner_began b e x h p
+      have at_ : (a ++ c :: h)[a.length + 1 + n]? = some u := by
+        rw [List.getElem?_append_right (by omega)]
+        have : a.length + 1 + n - a.length = n + 1 := by omega
+        rw [this]; simpa using h1
+      have dr : (a ++ c :: h).drop (a.length + 1 + n) = h.drop n := by
+        rw [List.drop_append, List.drop_eq_nil_of_le (by omega)]
+        have : a.length + 1 + n - a.length = n + 1 := by omega
+        rw [this]; simp
+      have g := hl (a.length + 1 + n) x (by omega) ⟨u, x, at_, h2, by rw [dr]; exact h3⟩ ⟨u, at_, h2⟩
+      have : a.length + 1 + n - a.length = n + 1 := by omega
+      rw [this] at g
+      rcases g with g | g
+      · exact owner_ends b e c h x p g
+      · exact absurd g h4
+
+end
+
+/-! ### Need and consent -/
+
+/-- Who holds the thing, who is in need, and who agrees to what happens to it. -/
+structure Round (R : Type) where
+  holds : Option R
+  need : R → Prop
+  agrees : R → Prop
+
+variable {R : Type}
+
+/-- `x` let the thing go: it held it, and now nobody does. -/
+def released (x : R) (v u : Round R) : Prop := v.holds = some x ∧ u.holds = none
+
+/-- **Recorded, need and consent change nothing by themselves**: where claims begin by holding and end by letting go, the owner is `r`'s. -/
+theorem record_idle [DecidableEq R] (q : List (Round R)) : owner Round.holds released q = AE.r (q.map Round.holds) := by
+  induction q with
+  | nil => rfl
+  | cons u h ih =>
+    cases p : owner Round.holds released h with
+    | none =>
+      rw [owner_none _ _ u h p]
+      rw [p] at ih
+      simp only [List.map_cons, AE.r, ← ih]
+      by_cases z : u.holds = none <;> simp [z]
+    | some x =>
+      rw [p] at ih
+      have hh : EndsAt released x u h ↔ AE.holder (h.map Round.holds) = some x ∧ u.holds = none := by
+        cases h <;> simp [EndsAt, released, AE.holder]
+      by_cases q : EndsAt released x u h
+      · rw [owner_ends _ _ u h x p q]
+        obtain ⟨q1, q2⟩ := hh.1 q
+        simp [AE.r, ← ih, q1, q2]
+      · rw [owner_stays _ _ u h x p q]
+        have nq : ¬ (AE.holder (h.map Round.holds) = some x ∧ u.holds = none) := fun z => q (hh.2 z)
+        simp only [List.map_cons, AE.r, ← ih]
+        by_cases z : u.holds = some x
+        · simp [z]
+        · simp [z, nq]
+
+/-- An account on which a claim yields to a taker in need, if its holder isn't. -/
+def yields (x : R) (v u : Round R) : Prop := released x v u ∨ ∃ y, u.holds = some y ∧ y ≠ x ∧ u.need y ∧ ¬ u.need x
+
+/-- **Such an account has its own verdict, and it isn't title**: whoever takes from need is the owner. -/
+theorem need_takes (x y : R) (ne : y ≠ x) (u v : Round R) (hv : v.holds = some x) (hu : u.holds = some y) (n : u.need y) (nx : ¬ u.need x) :
+    owner Round.holds yields [u, v] = some y ∧ owner Round.holds released [u, v] = some x := by
+  have o : ∀ e : R → Round R → Round R → Prop, owner Round.holds e [v] = some x := fun e => by simp [owner, hv]
+  constructor
+  · rw [owner_ends _ _ u [v] x (o _) ⟨v, rfl, Or.inr ⟨y, hu, ne, n, nx⟩⟩, hu]
+  · refine owner_stays _ _ u [v] x (o _) ?_
+    rintro ⟨w, _, _, z⟩
+    rw [hu] at z; cases z
+
+/-- **What rules them out is that a claim ends by its holder's own act** (R13 with R31): if it ends with letting go, doesn't end where the holder neither lets go nor
+agrees, and nothing else is looked at, two accounts are left. They differ in whether agreeing to another's taking passes the thing on. -/
+theorem two_left (F : Prop → Prop → Prop) (lets_go : ∀ p, F True p) (own : ¬ F False False) (e : R → Round R → Round R → Prop)
+    (acts : ∀ x v u, e x v u ↔ F (released x v u) (u.agrees x)) :
+    (∀ x v u, e x v u ↔ released x v u) ∨ (∀ x v u, e x v u ↔ released x v u ∨ u.agrees x) := by
+  by_cases f : F False True
+  · right
+    intro x v u
+    rw [acts]
+    by_cases p : released x v u <;> by_cases q : u.agrees x <;> simp [p, q, lets_go, own, f]
+  · left
+    intro x v u
+    rw [acts]
+    by_cases p : released x v u <;> by_cases q : u.agrees x <;> simp [p, q, lets_go, own, f]
+
+/-- They do differ, on a handing over agreed to. -/
+theorem agreed_passes (x y : R) (u v : Round R) (hv : v.holds = some x) (hu : u.holds = some y) (a : u.agrees x) :
+    owner Round.holds (fun x v u => released x v u ∨ u.agrees x) [u, v] = some y ∧ owner Round.holds released [u, v] = some x := by
+  have o : ∀ e : R → Round R → Round R → Prop, owner Round.holds e [v] = some x := fun e => by simp [owner, hv]
+  constructor
+  · rw [owner_ends _ _ u [v] x (o _) ⟨v, rfl, Or.inr a⟩, hu]
+  · refine owner_stays _ _ u [v] x (o _) ?_
+    rintro ⟨w, _, _, z⟩
+    rw [hu] at z; cases z
+
+open Classical in
+/-- An account on which only the needy may begin a claim while anyone is in need. -/
+noncomputable def needyFirst (u : Round R) : Option R :=
+  match u.holds with
+  | some x => if u.need x ∨ ∀ y, ¬ u.need y then some x else none
+  | none => none
+
+/-- **At the first taking need makes a verdict of its own too**; how claims end doesn't touch it. -/
+theorem needy_begin (e : R → Round R → Round R → Prop) (x y : R) (u : Round R) (hu : u.holds = some x) (nx : ¬ u.need x) (ny : u.need y) :
+    owner needyFirst e [u] = none ∧ owner Round.holds e [u] = some x := by
+  constructor
+  · have : ¬ (u.need x ∨ ∀ y, ¬ u.need y) := fun z => z.elim nx fun k => k y ny
+    simp [owner, needyFirst, hu, this]
+  · simp [owner, hu]
+
+end AE.Records

@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 1034 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 1048 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -99,7 +99,7 @@ use it are about some other theory:
    argues from). Do the robots' facts carry over to humans where the paper says they do? justification.md
    §11 lists every idealisation and the results that depend on it.
 5. **D3, the candidate space.** "Every norm" means every norm of the model's form: a verdict per resource
-   per history. What can't be said in that form (premises.md D3) is outside every uniqueness claim.
+   per history. What can't be said in that form (premises.md D3) is outside every uniqueness claim. Need and consent can be put on record (#142): then there is one verdict for each account of when claims begin and end, and the choice of account rests on R13 and R31.
 6. **F10 and R28**, what force takes. The test alone leaves open whether an aggressor's exemption ends with its act (R7) or lasts (R7′,
    Kinsella's estoppel). F10, that force falls first on the act it stops, excludes late force on a body (#94). Is F10 a fair claim about
    force? Is R29, that an act doesn't shield what must be taken to stop it, argumentation ethics' own (#116, #118)? Where it fails, is least sufficient force (R28) the right fallback?

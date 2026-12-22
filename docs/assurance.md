@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 354c625 (2026-12-22, Lean 4.36.0, rustc
-1.93.1), from a fresh clone in one run of 424 minutes: all the Lean theorems (1034 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone in one run of 424 minutes: all the Lean theorems (1048 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 95 reports identical to their golden files. One report it should have had, `justify --standard later`, was missing: a new report had overwritten its file, restored since. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -106,6 +106,7 @@ result needs of it.
 | a robot is protected for its own sake exactly if others can't rule out that it will argue; about one known never to argue the premises are silent, unless R30 is read of bodies (#139) | `protected_iff`, `doubt_covers`, `known_fewer`, `never_unprotected`, `silent_without` | `ae justify second` | none | R18, R25 |
 | where every room is taken, one taking shut the last open one, the latest; that room is open still, and no earlier holder gives anything up; where the order is lost, a rule that treats rooms alike can't choose (#140) | `open_none`, `one_shuts`, `last_shuts`, `undone`, `untold_order` | none | none | R18, R21, F3 |
 | with R27 and R30 said of goods alone, a rule may protect any body besides those it must, and its goods are the same; R27 said of bodies would open the body of one that never argues (#141) | `public_exposes`, `bodies_free`, `goods_same` | none | none | R18, R27, R30; which things are bodies is an input |
+| where histories record need, consent or anything else, the test and fresh start leave one verdict for each account of when a claim begins and ends, and rule out no account; title is the one whose claims end by their holder's own act (#142) | `record_idle`, `one_each`, `each_meets`, `need_takes`, `needy_begin`, `two_left`, `agreed_passes` | `ae justify second` | none | R2, R5, R12, R13, R31 |
 | if using anything takes everyone's agreement, agreeing included, nobody may ever act; with places to agree from the rival stands, and one that never agrees closes the rest; the needy first refuses what stops nobody and rewards waste (#126) | `strict_silent`, `exempt_speaks`, `one_missing`, `need_refuses`, `waste_pays` | `ae justify second` | none | R26, R27, R30, R31, F1, F2 |
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | `ae justify second` | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |

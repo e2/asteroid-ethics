@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#139). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#142). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -617,9 +617,70 @@ fn protection() -> Check {
     Ok(cases)
 }
 
+/// Two robots, one thing, and rounds that record who holds it, who is in need and who agrees. For four accounts of when a claim
+/// begins and ends, every set of dialogues a standard could count, history by history up to three rounds: the sets that meet
+/// the test and start afresh all give one verdict, and there is one. The accounts are title, title that passes by agreement, title that yields to need, and the needy first.
+fn accounts() -> Check {
+    type U = (u32, u32, u32); // holder (0 none, 1, 2), need, agreement (a bit for each robot)
+    let rounds: Vec<U> = (0..48).map(|c| (c % 3, c / 3 % 4, c / 12)).collect();
+    let bit = |m: u32, x: u32| m >> (x - 1) & 1 == 1;
+    let begins = |acc: u32, u: U| if acc == 3 && u.0 > 0 && !bit(u.1, u.0) && u.1 > 0 { 0 } else { u.0 };
+    let ends = |acc: u32, x: u32, before: U, u: U| {
+        before.0 == x && u.0 == 0 || acc == 1 && bit(u.2, x) || acc == 2 && u.0 > 0 && u.0 != x && bit(u.1, u.0) && !bit(u.1, x)
+    };
+    let mut cases = 0;
+    for acc in 0..4 {
+        // the verdicts of every history so far, oldest round first; filled in as they are found to be the only ones
+        let mut found: rustc_hash::FxHashMap<Vec<U>, u32> = Default::default();
+        let mut layer: Vec<Vec<U>> = vec![vec![]];
+        for len in 1..4usize {
+            let small = |u: &U| len < 3 || matches!(acc, 0 | 1) && u.1 < 2 || acc >= 2 && u.2 == 0;
+            layer = layer.iter().flat_map(|h| rounds.iter().filter(|u| small(u)).map(move |&u| [&h[..], &[u]].concat())).collect();
+            for h in &layer {
+                // a claim of x begun in round i stands at round j
+                let stands = |x: u32, i: usize, j: usize| begins(acc, h[i]) == x && (i + 1..=j).all(|m| !ends(acc, x, h[m - 1], h[m]));
+                let cover = |set: u32, j: usize, x: u32| (0..=j).any(|i| set >> i & 1 == 1 && stands(x, i, j));
+                let mut verdicts = FxHashSet::default();
+                for set in 0..1u32 << len {
+                    cases += 1;
+                    let first = begins(acc, h[0]);
+                    let test = first == 0 || (0..len).all(|j| !stands(first, 0, j) || cover(set, j, first) && !cover(set, j, 3 - first));
+                    // a fresh start at round c: no counted claim from before it stands there
+                    let fresh = (1..len).all(|c| {
+                        (0..c).any(|i| set >> i & 1 == 1 && begins(acc, h[i]) > 0 && stands(begins(acc, h[i]), i, c))
+                            || (c..len).all(|j| {
+                                let v = found[&h[c..=j]];
+                                (1..3).all(|x| cover(set, j, x) == (v == x))
+                            })
+                    });
+                    if test && fresh {
+                        let v: Vec<u32> = (0..len).map(|j| cover(set, j, 1) as u32 + 2 * cover(set, j, 2) as u32).collect();
+                        verdicts.insert(v);
+                    }
+                }
+                let v: Vec<_> = verdicts.into_iter().collect();
+                if v.len() != 1 || v[0].contains(&3) {
+                    return fail("not one verdict", (acc, h, v));
+                }
+                if (0..len - 1).any(|j| found[&h[..=j]] != v[0][j]) {
+                    return fail("a later round changed an earlier verdict", (acc, h));
+                }
+                found.insert(h.clone(), v[0][len - 1]);
+            }
+        }
+        // against title: need or agreement alone must make the difference
+        let title = |h: &[U]| h.iter().enumerate().fold(0, |t, (i, u)| if t == 0 || u.0 == 0 && h[i - 1].0 == t { u.0 } else { t });
+        let differs = found.iter().filter(|(h, &v)| title(h) != v).count();
+        if (acc == 0) != (differs == 0) {
+            return fail("against title", (acc, differs));
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 18] = [
+    let checks: [(&str, &str, fn() -> Check); 19] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -638,6 +699,7 @@ pub fn report() -> String {
         ("an owner gone without a will", "#137", estates),
         ("a reserve that keeps up with arrivals", "#138", arrivals),
         ("whom doubt protects", "#139", protection),
+        ("need and consent on record: one verdict each", "#142", accounts),
     ];
     for (what, result, check) in checks {
         out += &match check() {

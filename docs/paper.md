@@ -243,6 +243,12 @@ Items here are cited as §3.n. The premise ledger (premises.md §2) numbers resu
    for any number of goods, also for standards under which one good's verdict depends on the others'
    histories (`characteriseS`), and covers goods: for bodies, the counterfactual dialogue R1 counts is part of
    `self_ownership`'s definitions.
+
+   *Need and consent on record (#142).* These histories record only who holds a good. Let a round record anything, need and agreement included,
+   and let an *account* say with which rounds a claim begins and ends. Then the same two conditions leave one verdict for each account
+   (`one_each`) and rule out none (`each_meets`): an account on which a claim yields to a taker in need passes as title does, with another
+   verdict (`need_takes`). First possession is singled out by two premises and not by the test: a claim ends only by its holder's own act
+   (R13 with R5), and a rule looks at acts and not at circumstances (R31, `two_left`).
 7. **Persistence, from openness.** That a dialogue stays in force until its robot lets go (R4) is not
    settled by the test as it stands. With pauses in the model, all 256 local lapse rules pass it, among
    them lapse when the robot stops arguing (Murphy and Callahan's "only while arguing") and lapse when

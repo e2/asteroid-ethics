@@ -19,6 +19,7 @@ results proved in Lean, written a second time and tested over small cases
   an owner gone without a will                     #137        holds in all 4096 cases
   a reserve that keeps up with arrivals            #138        holds in all 8192 cases
   whom doubt protects                              #139        holds in all 4096 cases
+  need and consent on record: one verdict each     #142        holds in all 1364352 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

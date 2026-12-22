@@ -16,7 +16,7 @@ standard for which dialogues count must pass a self-application test: proposed i
 the proposer what proposing uses. (1) Under answerability, where an earlier dialogue, actual or prevented by
 force, binds every later one, each body is its robot's, and every rival standard we name fails the test. (2)
 Among all standards, those that pass the test and start afresh once their dialogues lapse give first
-possession and nothing else, except for one room and a reserve kept open so that everyone can argue. (3)
+possession and nothing else, given that claims begin by holding and end by letting go; one room and a reserve stay open so that everyone can argue. (3)
 That a justified rule passes the test follows from publicity, that it permits its own advocacy by everyone it
 applies to, with two non-normative steps; exclusive claims also need security, that no one may stop such a
 proposal. (4) Proportionate defence is the only reading of an aggressor's exemption that is consistent and
@@ -112,6 +112,12 @@ self-ownership follows directly.
 The hypothesis is not free: it states, for the first holder, what the proposer's dialogue presupposes. What
 the theorem shows is that nothing further is needed: no ordering of dialogues, no neutrality, no premise
 that earlier dialogues win. That earlier dialogues bind later ones (answerability, R1) is derived.
+
+**Need and consent.** Histories here record only who holds what. Let them record need, agreement or anything else, and let a claim begin and end
+as any account of claims says. Then the two conditions leave exactly one verdict for each account, and rule out no account
+(`one_each`, `each_meets`). First possession is the verdict of the account on which a claim begins by holding and ends by letting go. One on which a claim yields to a taker in need
+has its own, and passes too (`need_takes`). What excludes it isn't the test but two premises: a claim ends only by its holder's own act (openness, below), and a rule looks at
+acts and not at circumstances (R31, `two_left`).
 
 **Persistence.** That a dialogue stays in force until its robot lets go is not settled by the test as it
 stands: with pauses in the model, all 256 local lapse rules pass it, among them "lapse when the robot stops

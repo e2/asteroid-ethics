@@ -15,7 +15,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
-| 7 | "The only standard" means the only one of this form | every uniqueness claim | holds; stated, easily missed |
+| 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | narrowed: doubt protects whoever may yet argue (#139); about whoever never will the premises are silent (#141) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | narrowed: a newcomer's unit comes from its maker (#138); holds where no maker can pay |
@@ -316,7 +316,13 @@ what it adds (`duties_invisible`).
 **The best reply.** The limit is stated, and some rivals (need as title, forced sale, levies) are encoded one by one. That is a list of
 refuted rules, though, not a uniqueness theorem over the theories people hold.
 
-**What would settle it.** Repeat the characterisation with histories that also record need and consent. The result may well no longer be unique.
+**Tested (#142).** Histories may now record need, consent or anything else. While a claim begins by holding and ends by letting go, the record changes nothing (`record_idle`). But a rule may also let need or
+consent decide when a claim begins or ends. For each such account the test and fresh start leave exactly one verdict (`one_each`), and they rule out no account (`each_meets`). "A claim yields to a taker in need"
+passes as well as title does, each by its own lights. So the theorem is stronger than the criticism supposed, since it covers those rivals, and it proves less than its name suggests, since it doesn't choose between them.
+
+What chooses is that a claim ends only by its holder's own act (R13 with R5) and that a rule looks at acts and not at circumstances (R31). With those, title is left, and one open question about handing over (`two_left`). Both are premises. An egalitarian denies them, and the test is no argument against that.
+
+**What would settle it.** A ground for R31, and for R13 against need, that an egalitarian shares. Without one, say "the only verdict on this account of claims", and name the account.
 
 ### 8. The law runs out where disputes begin
 
