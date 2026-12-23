@@ -45,6 +45,7 @@ results proved in Lean, written a second time and tested over small cases
   the rules of force together                      #177        holds in all 576 cases
   pain, and a death                                #178        holds in all 7836 cases
   a ground for the aggressor's risk                #179        holds in all 1472 cases
+  by another's hand                                #180        holds in all 40003 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

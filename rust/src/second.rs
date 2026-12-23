@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#179). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#180). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1256,6 +1256,32 @@ fn ground() -> Check {
     Ok(cases)
 }
 
+/// By another's hand (#180): three robots, any of whom may have chosen a loss, and every rule for what each owes; and every amount up to six that two have.
+fn anothers_hand() -> Check {
+    let mut cases = 0;
+    for (x, l) in (0..3u32).flat_map(|x| (1..=2u32).map(move |l| (x, l))) {
+        let mut fits = vec![];
+        for rule in 0..3u32.pow(8) {
+            cases += 1;
+            let owe = |s: u32| rule / 3u32.pow(s) % 3;
+            let others = (0..8).all(|s| (0..8).all(|t| s >> x & 1 != t >> x & 1 || owe(s) == owe(t)));
+            if owe(1 << x) == l && owe(0) == 0 && others {
+                fits.push((0..8).map(owe).collect::<Vec<_>>());
+            }
+        }
+        if fits != [(0..8u32).map(|s| if s >> x & 1 == 1 { l } else { 0 }).collect::<Vec<_>>()] {
+            return fail("each the whole", (x, l));
+        }
+    }
+    for (m, n, l) in (0..7u32).flat_map(|m| (0..7).flat_map(move |n| (0..13).map(move |l| (m, n, l)))) {
+        cases += 1;
+        if (0..=m).any(|p| (0..=n).any(|q| p + q == l)) != (l <= m + n) {
+            return fail("covered once", (m, n, l));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1540,7 +1566,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 44] = [
+    let checks: [(&str, &str, fn() -> Check); 45] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1585,6 +1611,7 @@ pub fn report() -> String {
         ("the rules of force together", "#177", together_force),
         ("pain, and a death", "#178", pain),
         ("a ground for the aggressor's risk", "#179", ground),
+        ("by another's hand", "#180", anothers_hand),
     ];
     for (what, result, check) in checks {
         out += &match check() {

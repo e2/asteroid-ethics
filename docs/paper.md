@@ -463,7 +463,8 @@ at every length, `consent_test`, `consent_enf`).
   make taking pass title. An owner never answers for its robot's unordered act; the author of an order
   answers under the reading that an order carried out is its act. A partner in a common project answers
   for the other's unordered act under the like reading that the project's acts are each partner's, and
-  never once the project is over. A firm outlives its officers.
+  never once the project is over. A firm outlives its officers. Whoever orders, hires or incites needn't be left to a convention: if one that acts through an unknowing hand does
+  the act itself, everyone that chose a loss owes the whole, and the victim has it once (`each_whole`, `both_cover`, #180).
 - **Fiduciary robots.** A robot acting for an owner keeps its autonomy; the owner's link runs through
   delivery and estates only. Its instructions are proposals; gifts without its authority pass nothing,
   and extortion is a case of that.

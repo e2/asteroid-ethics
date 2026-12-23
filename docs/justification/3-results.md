@@ -223,7 +223,8 @@ Liability follows acts, not ownership: an owner never answers for what its robot
 an order makes its author answer is a reading, like the exemption itself: an order carried out is its
 author's act if an agent executing it is the author's means. That is the reading under which threats are
 force (§4), and with it a firm's officer, or an owner, who orders a taking answers as its author, and a
-shareholder who doesn't, doesn't (firms, above).
+shareholder who doesn't, doesn't (firms, above). The table's test can't choose between the two readings. #180 does,
+from the premise that carries liability and one more reading: everyone that chose the loss owes the whole, whoever's hand did it.
 
 In the projects world (2 rounds, bodies and defence) a round's changes may be made in a common project of
 two robots (`AB+`, `AC+`, `BC+`): the bank robbery, where one partner takes and the other didn't order it

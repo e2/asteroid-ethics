@@ -18312,3 +18312,53 @@ theorem two_blameless {R : Type} (doer x y : R) (nx : x ≠ doer) (ny : y ≠ do
   fun h => one.elim (h x nx) (h y ny)
 
 end AE.Ground
+
+/-! ## By another's hand (#180)
+
+One gives the word and another does the wrong: an order, a hired killing, a parcel carried by someone that can't tell what is in it. Who owes the loss? Say a robot *chose* it if its act helped
+bring it about and it could tell that. `owe S x`: what `x` owes when exactly those in `S` chose it.
+* Whoever chose it through a hand that couldn't tell is the only one that chose it, and owes it (`Alone.base`). That is a reading: the hand was its means.
+* The rest is #179's: a wrong changes nobody's entitlement but its doer's. So the wrong of one that also chose it neither relieves the first nor burdens anyone else (`Alone.others`). Then everyone that chose it
+owes the whole, however many they are, and nobody else anything (`each_whole`). Shares that come to the loss relieve each by the others' wrong (`no_shares`). The victim has it once, from whoever has it (`both_cover`).
+* A hand that couldn't tell is left as it was: what it owes the victim as a blunder comes back to it from whoever chose the loss (`falls_on_author`).
+* Words that somebody who chose nothing might have said are free (`advice_free`). -/
+
+namespace AE.Word
+
+variable {R W : Type}
+
+structure Alone (owe : (R → Prop) → R → Nat) (l : Nat) : Prop where
+  /-- who chose it alone, by its own hand or by one that couldn't tell, owes it -/
+  base : ∀ x, owe (fun y => y = x) x = l
+  /-- nobody chose it, nobody owes -/
+  none : ∀ x, owe (fun _ => False) x = 0
+  /-- what others chose changes nothing for `x` -/
+  others : ∀ S T x, (S x ↔ T x) → owe S x = owe T x
+
+/-- **Everyone that chose it owes the whole, and nobody else anything.** -/
+theorem each_whole (owe : (R → Prop) → R → Nat) (l : Nat) (a : Alone owe l) (S : R → Prop) (x : R) : (S x → owe S x = l) ∧ (¬ S x → owe S x = 0) :=
+  ⟨fun h => (a.others S (fun y => y = x) x ⟨fun _ => rfl, fun _ => h⟩).trans (a.base x),
+   fun n => (a.others S (fun _ => False) x ⟨n, False.elim⟩).trans (a.none x)⟩
+
+/-- **No shares that come to the loss**: each would owe less because another did wrong as well. -/
+theorem no_shares (owe : (R → Prop) → R → Nat) (l : Nat) (a : Alone owe l) (some_loss : 0 < l) (S : R → Prop) (x y : R) (hx : S x) (hy : S y) : owe S x + owe S y ≠ l := by
+  rw [(each_whole owe l a S x).1 hx, (each_whole owe l a S y).1 hy]; omega
+
+/-- **The victim is made whole, and once, exactly if they have enough between them**, and not only if the hand has. -/
+theorem both_cover (m n l : Nat) : (∃ p q, p ≤ m ∧ q ≤ n ∧ p + q = l) ↔ l ≤ m + n :=
+  ⟨fun ⟨p, q, a, b, e⟩ => by omega, fun h => ⟨min m l, l - min m l, by omega, by omega, by omega⟩⟩
+
+/-- **Where the hand couldn't tell**, neither it nor the victim ends with less exactly by the author's bearing it all (#124). -/
+theorem falls_on_author (author hand victim : R) (before after : R → Nat) (l : Nat)
+    (gone : AE.Bear.total [author, hand, victim] after + l = AE.Bear.total [author, hand, victim] before)
+    (h : after hand = before hand) (v : after victim = before victim) : after author + l = before author :=
+  AE.Bear.falls_on_doer author [hand, victim] before after l gone fun y m => by
+    rcases List.mem_cons.1 m with rfl | m
+    · exact h
+    · exact List.mem_singleton.1 m ▸ v
+
+/-- **Advice is free**: words that one who chose nothing might have said, as far as others can tell, give no ground against whoever said them (#156). -/
+theorem advice_free (could chose made : W → Prop) (P : Prop) (s : AE.Proof.Standard could chose made P) (w : W) (c : could w) (n : ¬ chose w) (m : ¬ made w) : ¬ P :=
+  s.shield w c n m
+
+end AE.Word

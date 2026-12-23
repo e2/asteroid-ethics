@@ -422,7 +422,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors, the same
 - *Why anything is owed.* If the wrongdoer doesn't bear the loss, someone who did no wrong does (`else_innocent`, #124). That is an argument for liability from what a robot is entitled to. Whoever holds that title is
   to things only, and ends with the thing, isn't refuted by it.
 - *The rich wrongdoer.* Whoever can pay may wrong others at the price of the certain loss. Kinsella lets the victim sell its right to punish (KF7), and here there is no such right to sell.
-- *Orders.* Whether whoever orders, hires or incites answers for what is then done is a convention here (C5; open question 024).
+- *Orders.* Whether whoever orders, hires or incites answers for what is then done was a convention here (C5). Now everyone that chose the loss owes the whole, if whoever acts through an unknowing hand does the act itself (`each_whole`, #180). That one step is a reading, and who chose what has to be sure, so a careful inciter goes free.
 - *Several wrongdoers.* Each answers for what its act added to the loss when it was done, and not for what others wrongly do later (`turns_unique`, #123). Whether a victim is owed for a loss it could
   have averted is a convention (C12), and only one reading gives it a reason to avert (`averts_iff`). The author adopted that one (#133): the lesser of the loss and the cost of averting it is owed.
 - *Injury and death.* A harm to a body is answered in goods, by the cost of what gives back or stands in for what was lost (#119). What nothing gives back has no price others can
