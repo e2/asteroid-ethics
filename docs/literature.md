@@ -246,6 +246,39 @@ reviews. Chapters 5 to 7 are covered by the rows above. Chapter 8 is written wit
 
 What it adds: no result had to be withdrawn. KF1 gives the reason for R15 that #179 found by another way. KF5 was the one real gap, and #180 fills it. KF7 and KF8 are the two objections a reader of Kinsella will raise first, against owing only what is certain and against holding.
 
+### Five pieces since the book (2024–2026)
+
+The page for *Legal Foundations* lists five later pieces. All five were read on 23 December 2026 on the author's sites, the notes only in part:
+["The Universal Principles of Liberty"](https://stephankinsella.com/principles/) (2025, written with Alessandro Fusillo, David Dürr and Patrick Tinsley, and Hoppe as adviser);
+["Defamation as a Type of Intellectual Property"](https://c4sif.org/2024/07/defamation-type-of-ip/) (2024);
+["The Title-Transfer Theory of Contract"](https://stephankinsella.com/2024/09/tttc-wp-1/) (a draft; to appear in 2027);
+["The Problem with Intellectual Property"](https://c4sif.org/2026/09/the-problem-with-intellectual-property-springer-2026/) (2026); and
+["Mises, Rothbard, Hoppe: An Indispensable Framework"](https://propertyandfreedom.org/books/rothbard-100/kinsella-mises-rothbard-hoppe-indispensable-framework) (2026).
+None of them argues anew for argumentation ethics itself. Rows are KG1–KG17.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| KG1 | The *Principles*: joint wrongdoers may answer for each other's acts, "depending on the relationship between the actors and their causal connection"; and speech that is "a causal part of an act of aggression" makes the speaker liable | A | **agreed, and more exact here** (#180): whoever chose the loss owes the whole, others nothing. The *Principles* name the relation and don't say which one it is |
+| KG2 | The *Principles*: what is owed weighs the wrongdoer's intent and motives, the victim's subjective loss, and what punishment the victim could have imposed | C | **differs on all three**: what was used counts and not what was meant (E5, #149); only the certain loss is owed (#115), since a word on worth has no ceiling (#178); and there is no late force to price (KF7) |
+| KG3 | The *Principles*: someone who takes over another's thing openly may come to own it, if the owner doesn't object in time | B | **differs.** A taker's use can't count as the owner's neglect, since a wrong would then change what is permitted (`neglect_moves`, #81, R21). An owner that knows, is free to speak and stays silent is a narrower case, partly open (question 017) |
+| KG4 | The *Principles*: consent may be presumed where someone looks after another's affairs in the reasonable belief that it would agree (*negotiorum gestio*) | B | **a gap** (open question 025). Using a body or a good takes leave (#82), and nothing here says what may be done for one that can't be asked |
+| KG5 | The *Principles*: to own a device that can't tell attacker from bystander and may kill many is presumed a standing threat, until its owner proves it safe | B | **a gap** (open question 026). Force against attackers may not harm bystanders (#174), a hazard that spreads is a burden (#40), and holding needs an attack begun (#176). None of these says when a danger that has hurt nobody yet may be stopped |
+| KG6 | The *Principles*: where someone was killed, forgiving is for those closest to the victim; severe remedies need more proof; the possessor is presumed the owner; negotiate, and avoid judging one's own case | A | **agreed on the first** (the heir, #135) **and the third** (#15); one standard of proof for all remedies here (#156, as at KF10). Going to an arbiter is by agreement (#120) and not owed |
+| KG7 | The *Principles*: a person is a being "whose inherent capacity for moral agency" grounds a presumption of self-ownership. Where that begins and ends is left open on purpose | A | **the model has to answer what they leave open**: the line is at arguing (#145), and doubt protects (#139, #168) |
+| KG8 | *Defamation*: nobody owns its reputation, which is what others think, nor the value of what it has; so a lie that costs someone its job or its friends wrongs nobody | A | **agreed, and it follows**: others may stop dealing with one for any reason (`void_only`, #176), so nothing one was entitled to is lost (#115). Whoever gave something because of the lie is another matter (C8, #50). Most readers will count this against the model, as Deist does in the post |
+| KG9 | *Defamation*, the note on incitement (from a talk with Hoppe): whoever orders, incites, or lies as a witness answers for the aggression it leads to; Rothbard and Block are wrong that incitement never counts | B | **agreed** (#180), and it marks the same line as the row above: the lie counts where what it brings about is a wrong. A false witness chooses the loss through a court that can't tell |
+| KG10 | *Contract*: contracts pass title and don't bind anyone to act, so none can be broken; damages are a second transfer, on condition | A | **agreed** (C2, #18), and it is why the model needs no duty to perform |
+| KG11 | *Contract*: a debtor that can't pay steals nothing, since what doesn't exist can't be stolen; Rothbard's "implicit theft" lets debtors' prison in, and with it slavery by contract | A | **agreed** (#130, KF6). The criticism of Rothbard doesn't touch this model, which holds nobody for a debt |
+| KG12 | *Contract*: fraud is theft because consent was on a condition that wasn't met, so title never passed | B | **a ground for one side of a convention.** C8 leaves open whether a gift got by a lie lets go. This is a reason for "it lets nothing go", if the condition was said or plainly understood; what was plainly understood is again a doubt, and it is the liar's making only once the lie is shown (#156) |
+| KG13 | *Contract*: a loan may be for one purpose only, and title goes back the moment it is used for another | A | **consistent**: a loan by leave (#82) does the same, and there title never moved (`own_stays`) |
+| KG14 | *IP*: only what can be in conflict can be owned; a patent is a servitude on others' goods that they never agreed to; a term between seller and buyer binds no third party | A | **agreed** (#7, F5). The model's proof is narrower: it refutes the claim when the copier argues from its copy (premises.md, the scope table). His servitude argument has no such limit, but starts from title already justified |
+| KG15 | *IP*: making a thing gives no title to it; whoever owned what it was made of owns it | A | **agreed**: title is by first use and letting go (R5), and by nothing else; whoever makes a newcomer owes it a place and doesn't own it (#138) |
+| KG16 | *IP* and *Framework*: property is a practical institution of people that value peace, so reasoning from consequences and from principle can agree | A | **another ground**: here the condition is arguing and not valuing peace. It is weaker, since whoever doesn't value peace isn't reached; the model doesn't reach whoever doesn't argue (R3 is the bridge) |
+| KG17 | *Framework*, note, after de Jasay: how a dispute is framed says what thing it is about, and so what counts as having taken it up | B | **close to #112**: a use bars exactly what would stop it (`bars_fixed`), so the extent of a claim comes from the use. *Differs:* there the use settles it, and not the latecomer's claim |
+
+What it adds: no result had to be withdrawn. The *Principles* matter most, since they are a list of verdicts with four authors: two of them have no counterpart here (KG4, KG5). Two verdicts differ for a reason (KG2, KG3). The rest agrees or
+is outside the model's subject, as the history of patents and what is owed to one's teachers are.
+
 ## Slenzok (2022)
 
 "The Libertarian Argumentation Ethics, the Transcendental Pragmatics of Language, and the Conflict-Freedom
