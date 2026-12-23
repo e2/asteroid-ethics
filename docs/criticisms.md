@@ -326,7 +326,7 @@ stops it, because nobody can see where it will end and the doubt is the attacker
 that is thrown, faulty or used as a shield the argument gives nothing (`no_choice`). Through a shield the model permits no force, a danger that has done no wrong may be disarmed or held and never killed (the author's decision, #163). Where that isn't enough its victims are lost (`price`), and its guardian may even
 resist them (`guardian`). Many will find that hard to accept; the only other choice is to kill someone blameless (`one_or_other`). And a critic may say that a permission lost for good wasn't kept, whoever lost it.
 
-**Holding a killer (#128).** The kernel now holds a killer until the heir pardons it. That is force on a body after the act, which the test with F10 refutes, so it rests on a further premise adopted for this case (R7‴): that the doubt
+**Holding a killer (#128).** The kernel now holds a killer until the heir pardons it or it is seen to be safe (#169). That is force on a body after the act, which the test with F10 refutes, so it rests on a further premise adopted for this case (R7‴): that the doubt
 whether an attack is over falls on the attacker (`doubt_holds`). With the doubt on the others nobody could ever be held (`proof_frees`). A critic may say that here the argument bends to what a community needs.
 The limit to killers is open to attack as well (#130). The doubt reaches every aggressor (`all_or_none`). "Until the wrong is settled" would hold one that can't pay (`unsettled_line`), and holding it keeps it from ever paying (`held_never`).
 The nearest ground is that a life is at stake, and that reaches an attack that failed as well as one that killed (`stakes_line`). The author has since drawn the line there (#131).

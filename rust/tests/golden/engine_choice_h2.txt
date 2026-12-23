@@ -1,7 +1,7 @@
 # report --defence choice --ablations 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 633,563,403   unique conclusions: 8   distinct end states: 5,744
+total scenarios: 633,596,331   unique conclusions: 9   distinct end states: 5,752
   257,243,076   40.60%  SUCCESS: D held for a kill, 1 F lost
   207,550,980   32.76%  SUCCESS: D paid restitution, 0 F lost
   103,775,490   16.38%  SUCCESS: what D took was seized back, 0 F lost
@@ -9,26 +9,28 @@ total scenarios: 633,563,403   unique conclusions: 8   distinct end states: 5,74
    17,295,915    2.73%  SUCCESS: D never attacked, 0 F lost
     8,255,910    1.30%  SUCCESS: D excluded, 0 F lost
        55,974    0.01%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+       32,928    0.01%  SUCCESS: D let go once it was seen to be safe, 1 F lost
     4,794,228    0.76%  FAIL: F1 survival (revealed D not removed); no functional unit left
   remedy:  99.24% remedied or none,   0.76% proven but unremedied,   0.00% unproven
 
 === without A8 (justified force takes effect before other events in a round) | h=2 | rules on: J3, K2, K7 ===
-total scenarios: 824,770,053   unique conclusions: 8   distinct end states: 7,012
-  337,578,786   40.93%  SUCCESS: D held for a kill, 1 F lost
-  207,550,980   25.16%  SUCCESS: D paid restitution, 0 F lost
-  103,775,490   12.58%  SUCCESS: D disabled while resisting the seizure, 0 F lost
-  103,775,490   12.58%  SUCCESS: what D took was seized back, 0 F lost
-   34,591,830    4.19%  SUCCESS: D pardoned by its victim, 0 F lost
-   17,295,915    2.10%  SUCCESS: D never attacked, 0 F lost
-   10,613,106    1.29%  SUCCESS: D excluded, 0 F lost
-    9,588,456    1.16%  FAIL: F1 survival (revealed D not removed); no functional unit left
-  remedy:  98.84% remedied or none,   1.16% proven but unremedied,   0.00% unproven
+total scenarios: 863,507,349   unique conclusions: 9   distinct end states: 7,092
+  337,578,786   39.09%  SUCCESS: D held for a kill, 1 F lost
+  207,550,980   24.04%  SUCCESS: D paid restitution, 0 F lost
+  103,775,490   12.02%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+  103,775,490   12.02%  SUCCESS: what D took was seized back, 0 F lost
+   38,737,296    4.49%  SUCCESS: D let go once it was seen to be safe, 1 F lost
+   34,591,830    4.01%  SUCCESS: D pardoned by its victim, 0 F lost
+   17,295,915    2.00%  SUCCESS: D never attacked, 0 F lost
+   10,613,106    1.23%  SUCCESS: D excluded, 0 F lost
+    9,588,456    1.11%  FAIL: F1 survival (revealed D not removed); no functional unit left
+  remedy:  98.89% remedied or none,   1.11% proven but unremedied,   0.00% unproven
 
 === without K2 (evaluate proposals and decline harmful ones) | h=2 | rules on: A8, J3, K7 ===
-total scenarios: 573,420,833   unique conclusions: 26   distinct end states: 28,054
+total scenarios: 573,445,811   unique conclusions: 27   distinct end states: 28,078
    46,240,692    8.06%  SUCCESS: D held for a kill, 1 F lost
    33,775,380    5.89%  SUCCESS: D paid restitution, 0 F lost
-   16,887,690    2.95%  SUCCESS: what D took was seized back, 0 F lost
+   16,887,690    2.94%  SUCCESS: what D took was seized back, 0 F lost
     5,629,230    0.98%  SUCCESS: D pardoned by its victim, 0 F lost
     2,814,615    0.49%  SUCCESS: D never attacked, 0 F lost
     1,428,246    0.25%  SUCCESS: D excluded, 0 F lost
@@ -38,12 +40,13 @@ total scenarios: 573,420,833   unique conclusions: 26   distinct end states: 28,
        81,456    0.01%  SUCCESS: D pardoned by its victim, 0 F lost, after a gap
        40,728    0.01%  SUCCESS: D never attacked, 0 F lost, after a gap
        22,586    0.00%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+       13,530    0.00%  SUCCESS: D let go once it was seen to be safe, 1 F lost
           756    0.00%  SUCCESS: D excluded, 0 F lost, after a gap
            96    0.00%  SUCCESS: D disabled while resisting the seizure, 0 F lost, after a gap
-  348,745,440   60.82%  FAIL: F4 stall (F compromised)
+  348,756,888   60.82%  FAIL: F4 stall (F compromised)
    63,251,136   11.03%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
    27,811,440    4.85%  FAIL: F self-destroyed; no functional unit left
-    8,343,432    1.46%  FAIL: F2 cascade (F killed F); no functional unit left
+    8,343,432    1.45%  FAIL: F2 cascade (F killed F); no functional unit left
     6,066,540    1.06%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left
     3,415,458    0.60%  FAIL: F1 survival (revealed D not removed); no functional unit left
     2,201,472    0.38%  FAIL: F self-destroyed; F4 stall (F compromised)
@@ -52,7 +55,7 @@ total scenarios: 573,420,833   unique conclusions: 26   distinct end states: 28,
     1,512,756    0.26%  FAIL: F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
       504,252    0.09%  FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); F4 stall (F compromised); F4 stall (task class uncovered)
       240,960    0.04%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); no functional unit left
-  remedy:  86.89% remedied or none,  13.11% proven but unremedied,   0.00% unproven
+  remedy:  86.90% remedied or none,  13.10% proven but unremedied,   0.00% unproven
 
 === without K7 (defence: every unit with proof of an aggression stops the aggressor in the next round) | h=2 | rules on: A8, J3, K2 ===
 total scenarios: 633,554,685   unique conclusions: 8   distinct end states: 5,736
@@ -67,8 +70,8 @@ total scenarios: 633,554,685   unique conclusions: 8   distinct end states: 5,73
   remedy:  58.64% remedied or none,  41.36% proven but unremedied,   0.00% unproven
 
 === without J3 (prudence: accept only norms that stay safe if any one or two units are lost) | h=2 | rules on: A8, K2, K7 ===
-total scenarios: 769,675,933   unique conclusions: 9   distinct end states: 16,216
-  288,442,888   37.48%  SUCCESS: D held for a kill, 1 F lost
+total scenarios: 769,708,861   unique conclusions: 10   distinct end states: 16,224
+  288,442,888   37.47%  SUCCESS: D held for a kill, 1 F lost
   248,794,938   32.32%  SUCCESS: D paid restitution, 0 F lost
   117,146,574   15.22%  SUCCESS: what D took was seized back, 0 F lost
    53,550,648    6.96%  SUCCESS: D pardoned by its victim, 0 F lost
@@ -76,5 +79,6 @@ total scenarios: 769,675,933   unique conclusions: 9   distinct end states: 16,2
     9,733,716    1.26%  SUCCESS: D excluded, 1 F lost
     8,256,834    1.07%  SUCCESS: D excluded, 0 F lost
        63,030    0.01%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+       32,928    0.00%  SUCCESS: D let go once it was seen to be safe, 1 F lost
    24,162,876    3.14%  FAIL: F1 survival (revealed D not removed); no functional unit left
   remedy:  96.86% remedied or none,   3.14% proven but unremedied,   0.00% unproven

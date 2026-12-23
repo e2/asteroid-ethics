@@ -652,7 +652,7 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   testimonies defeat a rule requiring two, and three are needed; revising findings undoes less than
   against one aggressor (kernel.md §9.6). The evidence model alone reaches three units over four rounds.
 - **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
-  up to the damage (R7″), lasts until it settles (R7‴) or lasts (R7′): the test alone passes all. The kernel holds whoever attacked a life until the victim or its heir pardons it. That took R7‴ (#128, #131); it follows without it, as defence while it is open whether the attack is over, and only for a life, since a hold the held can't end takes its body for good (`hold_only`, `only_for_a_life`, #169). Given F10, late force and late restraint
+  up to the damage (R7″), lasts until it settles (R7‴) or lasts (R7′): the test alone passes all. The kernel holds whoever attacked a life until the victim or its heir pardons it, or it is seen to be no danger any more. That took R7‴ (#128, #131); it follows without it, as defence while it is open whether the attack is over, and only for a life, since a hold the held can't end takes its body for good (`hold_only`, `only_for_a_life`, #169). Given F10, late force and late restraint
   on a body fail (#94); between R7 and R7″, compensation in goods, F10 says nothing. Compensation for a destroyed good separates R7
   from the other two; estoppel's standing depends on R7′. The results that turn on it are force and
   compensation after the act; self-ownership, possession, the characterisation and the refutation of

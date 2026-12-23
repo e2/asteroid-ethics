@@ -1,7 +1,7 @@
 # report --prepared on 3
 
 === full kernel | h=3 | rules on: A8, J3, K2, K7 ===
-total scenarios: 19,500,563,952,901   unique conclusions: 8   distinct end states: 64,630
+total scenarios: 19,501,795,416,896   unique conclusions: 9   distinct end states: 70,717
   6,575,475,866,400   33.72%  SUCCESS: D paid restitution, 0 F lost
   6,575,475,866,400   33.72%  SUCCESS: what D took was seized back, 0 F lost
   3,992,659,356,906   20.47%  SUCCESS: D stopped before it could kill, 0 F lost
@@ -9,5 +9,6 @@ total scenarios: 19,500,563,952,901   unique conclusions: 8   distinct end state
     475,343,116,320    2.44%  SUCCESS: D excluded, 0 F lost
     469,676,847,600    2.41%  SUCCESS: D never attacked, 0 F lost
       2,367,063,624    0.01%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+      1,231,463,995    0.01%  SUCCESS: D let go once it was seen to be safe, 0 F lost
         535,292,851    0.00%  SUCCESS: D held for an attack on a life, 0 F lost
   remedy: 100.00% remedied or none,   0.00% proven but unremedied,   0.00% unproven

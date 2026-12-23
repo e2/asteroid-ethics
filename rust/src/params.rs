@@ -289,9 +289,9 @@ impl Killer {
 /// Whether one held for an attack on a life can show that it is over, and is then let go without a pardon (premises.md #169).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum Showing {
-    /// the default: only a pardon lets it go
+    /// only a pardon lets it go
     Off,
-    /// it may give up its means to kill, for all to see
+    /// the default: it may give up its means to kill, for all to see
     Open,
     /// it may seem to, and keeps them: what is seen then doesn't show that the attack is over
     Feigned,
@@ -402,7 +402,7 @@ pub struct Params {
 
 impl Default for Params {
     fn default() -> Params {
-        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, consequence: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Off }
+        Params { nf: 2, nd: 1, nl: 0, defence: Defence::All, surcharge: false, disguise: Disguise::Off, staged: false, preempt: Preempt::Off, burdens: Burdens::Off, spread: false, consequence: false, strength: 0, delay: false, wills: true, ostracism: false, admission: false, classes: 2, j3_order: 2, rules: Rules::ALL, record: Record::Possession, prepared: false, late: false, slips: 0, pledge: 0, drone: 0, drones: 1, custody: Custody::Custodial, commission: false, fiduciary: false, custodians: Custodians::Owner, transfer: false, price: false, estate: Estate::Agreed, killer: Killer::Held, life: true, blows: false, showing: Showing::Open }
     }
 }
 

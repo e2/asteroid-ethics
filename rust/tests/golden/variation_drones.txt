@@ -3,13 +3,13 @@ drones: the last F is a drone until round 2 (round 1 at h=2); share of scenarios
   begun: destroying it is lawful       3    2.32%      0.00%     6.92%    2.32%     0.00%
   future: operation forbidden          3   33.79%    100.00%     0.00%   33.79%     0.00%
   custodial                            3    0.00%      0.00%     0.00%    0.00%     0.00%
-  custodial, never upgraded within h   3   20.18%      0.23%    19.95%    0.23%     0.00%
+  custodial, never upgraded within h   3   20.18%      0.23%    19.96%    0.23%     0.00%
   custodial, no defence (K7 off)       3   41.44%      0.00%     1.26%    0.80%     0.00%
   begun, no defence (K7 off)           3   40.20%      0.00%     6.84%    2.65%     0.00%
-  custodial, violence seen only        2   37.24%      0.00%     0.00%    0.00%     0.00%
+  custodial, violence seen only        2   37.23%      0.00%     0.01%    0.00%     0.00%
   custodial, nothing seen by others    2   73.49%      0.00%    11.60%    7.73%     0.00%
   custodial, 3F                        2    0.00%      0.00%     0.00%    0.00%     0.00%
-  begun, commissioned in play          3    2.86%      0.00%     2.84%    1.73%     3.42%
+  begun, commissioned in play          3    2.86%      0.00%     2.83%    1.73%     3.42%
   future, commissioned in play         3   33.67%     74.96%     0.00%   33.67%    25.04%
   custodial, commissioned in play      3    2.33%      0.00%     1.15%    1.18%     3.48%
 commissioned in play: a working F may commission the drone at the start of any round; it is upgraded a round later

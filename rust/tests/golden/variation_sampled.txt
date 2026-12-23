@@ -5,37 +5,37 @@ reference: 93 signatures in the exhaustive small worlds (2F 1D h=3, 3F 1D h=2; J
 allowed)
 
 4F 1D, h=4: SAMPLED, 2000 stories, seed 1 (not exhaustive; replay: ae sample --nf 4 --nd 1 --classes 2 --h 4 --stories 2000 --seed 1 --replay K)
-  stories: 205 controls (no character), 848 in character, one deviation: a mistake 442, imprudent 284, the community out of character 68, a D out of character 153
+  stories: 205 controls (no character), 850 in character, one deviation: a mistake 442, imprudent 274, the community out of character 76, a D out of character 153
   invariants: no functional unit revealed as an aggressor, none killed by another: not broken in any story
   signatures the small exhaustive worlds never reach: 14
        67 stories, e.g. 213: success; events: took, pardoned, paid, resisted
        53 stories, e.g. 4: success; events: took, paid, resisted, seized
        28 stories, e.g. 14: success; events: took, paid, resisted, mistake, seized
-       25 stories, e.g. 25: success; events: took, pardoned, paid, resisted, mistake
+       26 stories, e.g. 25: success; events: took, pardoned, paid, resisted, mistake
        16 stories, e.g. 63: success; events: took, paid, resisted, stopped
-       13 stories, e.g. 312: success; events: took, pardoned, resisted, stopped
+       12 stories, e.g. 312: success; events: took, pardoned, resisted, stopped
 
 5F 2D, one class, h=3: SAMPLED, 1000 stories, seed 2 (not exhaustive; replay: ae sample --nf 5 --nd 2 --classes 1 --h 3 --stories 1000 --seed 2 --replay K)
-  stories: 93 controls (no character), 432 in character, one deviation: a mistake 219, imprudent 110, the community out of character 60, a D out of character 86
+  stories: 93 controls (no character), 435 in character, one deviation: a mistake 219, imprudent 107, the community out of character 60, a D out of character 86
   invariants: no functional unit revealed as an aggressor, none killed by another: not broken in any story
   signatures the small exhaustive worlds never reach: 25
        42 stories, e.g. 21: success; events: took, pardoned, paid, resisted
        42 stories, e.g. 12: success; events: took, paid, resisted, seized
-       33 stories, e.g. 61: success; events: took, paid, resisted, stopped
+       40 stories, e.g. 61: success; events: took, paid, resisted, stopped
        29 stories, e.g. 55: success; events: took, pardoned, paid, resisted, seized
-       25 stories, e.g. 17: success; events: took, pardoned, resisted, stopped
-       24 stories, e.g. 7: success; events: took, pardoned, paid, resisted, mistake
+       25 stories, e.g. 7: success; events: took, pardoned, paid, resisted, mistake
+       22 stories, e.g. 49: success; events: took, pardoned, paid, seized, stopped
 
 6F 2D, one class, h=3: SAMPLED, 1000 stories, seed 3 (not exhaustive; replay: ae sample --nf 6 --nd 2 --classes 1 --h 3 --stories 1000 --seed 3 --replay K)
-  stories: 108 controls (no character), 451 in character, one deviation: a mistake 201, imprudent 104, the community out of character 60, a D out of character 76
+  stories: 108 controls (no character), 455 in character, one deviation: a mistake 201, imprudent 100, the community out of character 60, a D out of character 76
   invariants: no functional unit revealed as an aggressor, none killed by another: not broken in any story
-  signatures the small exhaustive worlds never reach: 24
+  signatures the small exhaustive worlds never reach: 26
        56 stories, e.g. 1: success; events: took, pardoned, paid, resisted
        42 stories, e.g. 17: success; events: took, paid, resisted, seized
+       35 stories, e.g. 15: success; events: took, paid, resisted, stopped
        31 stories, e.g. 12: success; events: took, pardoned, paid, resisted, seized
-       27 stories, e.g. 53: success; events: took, paid, resisted, stopped
+       29 stories, e.g. 35: success; events: took, pardoned, paid, seized, stopped
        26 stories, e.g. 18: success; events: took, pardoned, paid, resisted, mistake
-       24 stories, e.g. 52: success; events: took, paid, resisted, mistake, seized
 
 signatures: an end's failure atoms and the events that happened; those listed are reached here and in no
 exhaustive small world: kinds of story the small models don't cover

@@ -5,8 +5,8 @@ the same state, both continued in character to the horizon
 2F 1D, h=3
   in character: a functional unit revealed as an aggressor: no; one killed by another: no
   deviation                                            instances new ends new fail  deviant   others
-  a mistaken taking                                        23248        0        0        0        0
-  a breach of a cover                                      31480        0        0        0        0
+  a mistaken taking                                        23256        0        0        0        0
+  a breach of a cover                                      31488        0        0        0        0
   an imprudent norm (J3 would refuse it)                   15368       12        0        0        0
       new: SUCCESS: D held for a kill, 1 F lost, after a gap (from round 1; e.g. by F2)
   an imprudent pardon of a killer (J3 would refuse it)        72       72       72        0        0
@@ -31,7 +31,7 @@ the same state, both continued in character to the horizon
   deviation                                            instances new ends new fail  deviant   others
   a mistaken taking                                         2388        0        0        0        0
   a breach of a cover                                       4326        0        0        0        0
-  an imprudent norm (J3 would refuse it)                    1102        0        0        0        0
+  an imprudent norm (J3 would refuse it)                    1124        0        0        0        0
   an imprudent pardon of a killer (J3 would refuse it)        63       63        0        0        0
       new: SUCCESS: D excluded, 1 F lost (from round 1; e.g. by the heir)
       new: SUCCESS: D held for a kill, 2 F lost (from round 1; e.g. by the heir)
@@ -46,10 +46,10 @@ the same state, both continued in character to the horizon
 2F 1D, preparations visible (--prepared on), h=3
   in character: a functional unit revealed as an aggressor: no; one killed by another: no
   deviation                                            instances new ends new fail  deviant   others
-  a mistaken taking                                        19270        0        0        0        0
-  a breach of a cover                                      52254        0        0        0        0
-  what looks like a preparation for a kill                 19270        0        0        0        0
-  an imprudent norm (J3 would refuse it)                   25606        0        0        0        0
+  a mistaken taking                                        19558        0        0        0        0
+  a breach of a cover                                      53022        0        0        0        0
+  what looks like a preparation for a kill                 19558        0        0        0        0
+  an imprudent norm (J3 would refuse it)                   25914        0        0        0        0
   an imprudent cut of ties (J3 would refuse it)             1756        0        0        0        0
 
 other characters, each with one act out of character in one round (from every in-character state,
@@ -61,7 +61,7 @@ compared with that round's in-character options):
   a lenient community (forgives or pardons whenever it may)  collects once instead            1006      900        0        0        0
   a D that only takes                                        kills, arms or imposes once      5794     5794        0        0        0
   a vindictive community (surcharges whenever it may; R7′)   collects plainly once            1006      984        0        0        0
-  a patient community (never strikes first where it may) h=2 one unit strikes first once       260      260      260      260        0
+  a patient community (never strikes first where it may) h=2 one unit strikes first once       264      264      264      264        0
       new failure: FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); F4 stall (task class uncovered)
       new failure: FAIL: F1 survival (revealed D not removed); F2 cascade (F killed F); no functional unit left
       new failure: FAIL: F2 cascade (F killed F)

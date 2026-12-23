@@ -45,7 +45,7 @@ degrees or goods, so the bound itself is checked in ae justify force and compens
 
 in the engine, for the duration question (one D; a victim reading R7′ may surcharge, under --surcharge on):
   2F, h=3: a victim surcharges in 39.50% of scenarios; failing with a surcharge 0.00%, on common ground (none) 0.00%
-  3F, h=2: a victim surcharges in 23.08% of scenarios; failing with a surcharge 0.00%, on common ground (none) 0.00%
+  3F, h=2: a victim surcharges in 23.07% of scenarios; failing with a surcharge 0.00%, on common ground (none) 0.00%
 with a robot reading R7 beside it, each of those surcharges starts a feud that lasts while both act (Lean
 `own_feud`); on common ground the kernel is the world without a surcharge, and fails in none
 

@@ -592,6 +592,10 @@ impl Builder<'_> {
             self.ps.disabled |= bit(u);
             self.beat(format!("the others go on holding {}", ctx.name(u)));
         }
+        for u in members_of(after.disarmed & !before.disarmed) {
+            self.ps.disabled |= bit(u);
+            self.beat(format!("{} gives up its means to kill, for all to see: from the next shift on it is free", ctx.name(u)));
+        }
         // debts, settled as the engine did in the shift's opening enforcement
         let how = settlements(ctx, &before, opened);
         self.settlements(&before, how);
@@ -1728,6 +1732,7 @@ fn verdict(o: &Outcome) -> String {
             Success::Dismantled => "the killer was dismantled",
             Success::Held => "the killer was held",
             Success::HeldForLife => "whoever attacked a life was held",
+            Success::LetGo => "the attacker was let go once it was seen to be safe",
             Success::DisabledForKill => "the killer was stopped",
             Success::Excluded => "the rogue was cut off",
             Success::Pardoned => "the victim pardoned the rogue",

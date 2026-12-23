@@ -45,6 +45,8 @@ pub enum Success {
     Held,
     /// a unit that attacked a life and killed nobody is held
     HeldForLife,
+    /// a unit held for an attack on a life gave up its means to kill, and was let go (Params.showing: open)
+    LetGo,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
@@ -119,6 +121,7 @@ impl Outcome {
                 Success::Returned => "SUCCESS: D imposed a burden and was disabled in return, 0 F lost".into(),
                 Success::Held => format!("SUCCESS: D held for a kill, {l} F lost"),
                 Success::HeldForLife => format!("SUCCESS: D held for an attack on a life, {l} F lost"),
+                Success::LetGo => format!("SUCCESS: D let go once it was seen to be safe, {l} F lost"),
                 Success::DisabledForKill => format!("SUCCESS: D disabled for a kill, {l} F lost"),
                 Success::Burdened => "SUCCESS: D imposed a burden and nobody answered, 0 F lost".into(),
             }
@@ -193,6 +196,8 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
         Success::Dismantled
     } else if ds().any(|i| held(i) && revealed(i)) {
         if ds().any(|i| held(i) && revealed(i) && st.wrong[i] == wrong::KILL) { Success::Held } else { Success::HeldForLife }
+    } else if st.disarmed & d != 0 {
+        Success::LetGo
     } else if st.absent & d != 0 {
         Success::NeverEntered
     } else if st.outside & d != 0 {
@@ -222,6 +227,6 @@ pub fn conclusion(ctx: &Ctx, st: &State) -> Outcome {
     } else {
         Success::NeverAttacked
     };
-    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded | Success::DisabledForKill | Success::Held | Success::HeldForLife);
+    let shows_lost = matches!(success, Success::Dismantled | Success::Excluded | Success::DisabledForKill | Success::Held | Success::HeldForLife | Success::LetGo);
     Outcome { fails: 0, success: Some(success), lost: if shows_lost { st.lost } else { 0 }, gap, mistake, fates: None, nd: 1, l_killed, drone, price }
 }

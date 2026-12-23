@@ -1,7 +1,7 @@
 # report --disguise author --staged on 2
 
 === full kernel | h=2 | rules on: A8, J3, K2, K7 ===
-total scenarios: 985,844,595   unique conclusions: 11   distinct end states: 13,712
+total scenarios: 985,897,491   unique conclusions: 12   distinct end states: 13,732
   396,447,180   40.21%  SUCCESS: D held for a kill, 1 F lost
   207,550,980   21.05%  SUCCESS: D paid restitution, 0 F lost
   183,137,760   18.58%  SUCCESS: D disabled for a disguise and the units it compromised restored, 0 F lost
@@ -10,6 +10,7 @@ total scenarios: 985,844,595   unique conclusions: 11   distinct end states: 13,
    17,295,915    1.75%  SUCCESS: D never attacked, 0 F lost
    12,345,294    1.25%  SUCCESS: D excluded, 0 F lost
        55,974    0.01%  SUCCESS: D disabled while resisting the seizure, 0 F lost
+       52,896    0.01%  SUCCESS: D let go once it was seen to be safe, 1 F lost
    19,561,440    1.98%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); F4 stall (F compromised); F4 stall (task class uncovered)
    10,901,196    1.11%  FAIL: F1 survival (revealed D not removed); no functional unit left
       181,536    0.02%  FAIL: F1 survival (revealed D not removed); F3 infection (F entered V); no functional unit left

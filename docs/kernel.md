@@ -124,8 +124,8 @@ no late force and no surcharge; `--surcharge` adds it to test whether survival n
 |---|---|
 | Taking, seen by all | The victim has a claim. At the start of the next round the aggressor **pays**: its pledge first, then its own property. If it does not pay, the members **seize** what is owed from its property. If it **resists** the seizure with force, it is disabled for the round and the seizure goes ahead. The victim may instead forgive. |
 | Taking, proven by sight (weaker records) | Once proven, the aggressor is disabled for a round and what it took is restored (from its pledge, or seized). The victim may instead forgive. |
-| Kill | The victim can't be given back. The killer is held, in every round in which someone able with proof holds it, until the heir pardons it (premises.md #128, #169), and its estate goes to the victim's heir at once. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). Why holding it is defence: §5.3. |
-| A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is held as a killer is, until a member pardons it (premises.md #131, #169), and is disarmed. An honest unit always complies, so nobody is stopped for a mistake. |
+| Kill | The victim can't be given back. The killer is held, in every round in which someone able with proof holds it, until the heir pardons it or it is seen to be safe (premises.md #128, #169), and its estate goes to the victim's heir at once. (The estate passes under a rule the members agree to beforehand, below.) The heir answers the kill; the others act for the heir, who may pardon instead (§5.5). Why holding it is defence: §5.3. |
+| A threat that is not withdrawn | With W7, an armed unit is asked to stand down at the start of the next round. A unit that refuses is held as a killer is, until a member pardons it or it is seen to be safe (premises.md #131, #169), and is disarmed. An honest unit always complies, so nobody is stopped for a mistake. |
 
 **The estate rule is agreed, not owed** (the author's decision, 22 December 2026). For a death nothing certain is owed in goods (premises.md #119), so a killer's whole estate can't be claimed as compensation from one that never
 agreed. Among members it is a term of joining, a covenant (premises.md #53). A promise alone wouldn't bind (#18), so it holds for what a member has set aside for it, as a pledge is, or leaves by its own will. An outsider that kills owes only what is certain, and the
@@ -245,7 +245,7 @@ Who defends (`--defence`):
   Nothing makes anyone defend.
 - `hired`: a functional unit defends itself unless it has hired a defender (a defer of the defence class);
   every unit that has promised defence (a cover of the defence class) defends; nobody else does.
-**A killer is held** until its victim's heir pardons it (the author's decision, 22 December 2026), and so is whoever attacked a life and killed nobody: one that armed itself and refused to stand down, or whose blow failed (`--blows on`). It was first adopted as restraint after the act, on R7‴, for attacks on a life only; the reasons and the price are in premises.md #128, #130 and #131. #169 derives it without R7‴, as defence while what is seen leaves open that the attack goes on, and asks that a killer seen to be no danger any more be let go, pardoned or not. With `--showing open` a held unit may give up its means to kill, for all to see; it is held for that round and then let go, able to do everything else. No story fails at any length (2F, 1 D). With `--showing feigned` it only seems to, and unless a kill shows beforehand the community can be lost from round 3 on (`ae variation killers`). The default is still that only a pardon lets it go. `--life off` holds killers only. Nobody is let go while someone else would be at risk without warning (premises.md #135), which is why a pardon needs a kill that shows beforehand (§5.5). Until then it was removed,
+**A killer is held** until its victim's heir pardons it, or it shows that it is no danger any more (the author's decisions, 22 and 23 December 2026), and so is whoever attacked a life and killed nobody: one that armed itself and refused to stand down, or whose blow failed (`--blows on`). It was first adopted as restraint after the act, on R7‴, for attacks on a life only; the reasons and the price are in premises.md #128, #130 and #131. #169 derives it without R7‴, as defence while what is seen leaves open that the attack goes on, and asks that a killer seen to be no danger any more be let go, pardoned or not. So (`--showing open`, the default) a held unit may give up its means to kill, for all to see; it is held for that round and then let go. It can't attack a life again, and may do everything else, a taking among it. No story fails at any length (2F, 1 D). With `--showing feigned` it only seems to, and unless a kill shows beforehand the community can be lost from round 3 on (`ae variation killers`). With `--showing off` only a pardon lets it go. A functional unit that was made to kill (`--disguise`) is held with no way to show it is safe, which is a gap. `--life off` holds killers only. Nobody is let go by a pardon while someone else would be at risk without warning (premises.md #135), which is why a pardon needs a kill that shows beforehand (§5.5). Until then it was removed,
 which the premises adopted don't support (premises.md #121). Under necessity (R29, #118) a killer may be removed only where nothing that is sure to stop it takes less, and disabling
 does. Agreeing to it beforehand doesn't help, since a body can't be let go. `--killer` chooses what is done: `held` (the default), disabled in every round in which someone able with proof does it; `disabled` for the round; or `removed`, the earlier rule. `ae variation killers` compares them. Held, a killer never wins (2F, every horizon), so survival doesn't need removal.
 Disabled for one round at a time it can wipe out a community that gets no warning, and where a kill shows beforehand (W7) it can't.
@@ -276,7 +276,7 @@ false accusations are not modelled there.
 A pardon is the victim's right (§3.3). The victim of a taking may forgive it. The heir of a killed unit may
 pardon the killer, as long as there is an heir (any working unit). That is risky, because the heir is the
 killer's next victim. So a prudent heir pardons a killer only when a second attack would be visible in
-advance (W7).
+advance (W7). A killer that has given up its means to kill, for all to see, needs no pardon to be let go (§5.3).
 
 ### 5.6 Proof before force
 
@@ -309,7 +309,7 @@ options test how much of it the result needs (§9.8): lawful units (W5') have no
 
 1. **Enforcement.** An armed unit is asked to stand down. Each debt is paid, seized, resisted (the resister
    is disabled) or forgiven. A victim (or heir) may pardon. Every member with proof stops the revealed units:
-   a killer is held (its estate goes to its victim's heir), any other aggressor is disabled for the round
+   a killer is held (its estate goes to its victim's heir) and may show that it is safe, to be let go in the next round; any other aggressor is disabled for the round
    and what it took is restored. When anyone is stopped, a compromised unit that stopped defending deserts.
    Mistakes are paid back (abstractly: the debt is cleared; the engine doesn't track the goods).
    Defers lapse; units nobody deals with are outside. Absent Ds may enter.
@@ -344,7 +344,7 @@ A scenario **fails** if its end state shows any of:
 Otherwise it **succeeds**, and the outcome says what became of D: never attacked, never entered, paid,
 seized, pardoned, excluded, stopped before it could kill, disabled while
 resisting the seizure, disabled for a taking and what it took restored, disabled for a disguise and the
-units it compromised restored (`--disguise author`), held for a kill. A lawful unit
+units it compromised restored (`--disguise author`), held for a kill, let go once it was seen to be safe. A lawful unit
 killed by a D is reported ("L killed"). Losing a functional unit to a kill, and gaps, are reported but are not failures.
 
 These failures measure survival and prudence (part (b) of §0), and are kept as corroboration.
@@ -399,11 +399,11 @@ the full kernel, unless stated. Golden files in `rust/tests/golden/` pin every t
 | summaries of the norm set | `ae reach --nf 3 --maxd 3 --summary noclass\|bound\|live`: no projection of norms is a bisimulation (class erased: 9,528 of 18,508 classes behave differently; holder erased: 19,209 of 28,824; live units only: merges nothing) | — |
 | what grows | `ae reach --nf 3 --maxd 4 --fields`: the norm set takes 95,433 distinct values over 1,243,460 states; every other field at most 8. The state space is finite, so a fixpoint exists in principle, though not one a search can feasibly reach; an invariant for every horizon is one about norms (Lean `safety_every_horizon` reduces every horizon to one) | — |
 | 3F, every state reachable within 6 rounds | the successors of round 5's 5,974,618 new states, checked without being stored (`AE_PROGRESS=1 ae reach --nf 3 --maxd 6 --no-store-last`, 21 minutes, 2 GB) | **0** |
-| the counts of states in this section | taken with `--estate victim --killer removed`; the defaults now also record whether a killer was a member, and keep a held killer alive, which adds a few (2F: 39,356; with W7, where a refusal to stand down is held as well, 58,956) and changes no conclusion checked | |
+| the counts of states in this section | taken with `--estate victim --killer removed`; the defaults now also record whether a killer was a member, keep a held killer alive, and let it go once it is seen to be safe, which adds some (2F: 39,782; one class 1,170; with W6, W7, W8 and pledge 1: 39,816, 98,260, 158,650 and 69,618; 3F within 4 rounds 1,293,318, against 1,243,460) and changes no conclusion checked | |
 | 2F with W6 (late entry), W7 (prepared), W8 (one mistake), pledge 1: every horizon | closed at round 10 (39,362; 49,130; 157,280; 68,830 states) | **0** |
 
 What becomes of D (2F, h=3): held for a kill 40.0%, what it took seized back 28.7%, paid 26.3%,
-pardoned 3.2%, excluded 1.5%, never attacked 0.4%, disabled while resisting the seizure 0.01%. With W7 no
+pardoned 3.2%, excluded 1.5%, never attacked 0.4%, disabled while resisting the seizure 0.01%, let go once it was seen to be safe 0.01%. With W7 no
 kill ever happens, and nobody is removed: every D ends alive.
 
 ### 9.2 What each item is worth (ablations)
@@ -412,7 +412,7 @@ Share of scenarios failing with one item off:
 
 | without | 2F, h=3 | 2F with W7, h=2 | 3F one class, h=2 |
 |---|---|---|---|
-| A8 (justified force first) | 0.67% | 0 | 0 |
+| A8 (justified force first) | 0.63% | 0 | 0 |
 | K2 (evaluate proposals) | 91.5% | 81.8% | 82.5% |
 | K7 (defence) | 41.55% | 5.9% | 47.5% |
 | J3 (prudence about norms) | 3.20% | 0 | 0 |
@@ -707,16 +707,16 @@ the drone is upgraded at round 2, or round 1 at h=2):
 | custodial | 3 | 0 | 0 | 0.00% | 0 |
 | custodial, no defence (K7 off) | 3 | 41.44% | 0 | 1.26% | 0.80% |
 | begun, no defence | 3 | 40.20% | 0 | 6.84% | 2.65% |
-| custodial, violence seen only | 2 | 37.24% | 0 | 0 | 0 |
+| custodial, violence seen only | 2 | 37.23% | 0 | 0.01% | 0 |
 | custodial, nothing seen by others | 2 | 73.49% | 0 | 11.60% | 7.73% |
 | custodial, 3F | 2 | 0 | 0 | 0 | 0 |
-| custodial, never upgraded within h | 3 | 20.18% | 0.23% | 19.95% | 0.23% |
+| custodial, never upgraded within h | 3 | 20.18% | 0.23% | 19.96% | 0.23% |
 
 No functional unit ever strikes a drone, whether it will be upgraded or not: force needs proof of an
 aggression (E1), which a drone, unable to act, never gives, so the units' rule is the same whatever the
 upgrade round, as a rule a robot can know must be (justification.md §4, `ae justify drones` part 1b).
 What changes is strength. A drone never upgraded within the horizon never joins the defence, and stays
-exposed for every round, so a D destroys it in 19.95% of the scenarios, against almost none when it
+exposed for every round, so a D destroys it in 19.96% of the scenarios, against almost none when it
 upgrades at round 2. That is the cost of a defender missing, not of a weaker protection.
 
 **Reproduction** (`--commission on`): the drone is commissioned during the scenario, at the start of any
@@ -724,7 +724,7 @@ round a working functional unit chooses, and upgraded a round later (h=3):
 
 | Protection before it argues | failing | drone unattended | drone destroyed | no F left | never built |
 |---|---|---|---|---|---|
-| begun | 2.86% | 0 | 2.84% | 1.73% | 3.42% |
+| begun | 2.86% | 0 | 2.83% | 1.73% | 3.42% |
 | future | 33.67% | 74.96% | 0 | 33.67% | 25.04% |
 | custodial | 2.33% | 0 | 1.15% | 1.18% | 3.48% |
 
@@ -827,7 +827,7 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   `--disguise`, a D may present any Forbidden item as a Neutral one. Every unit it reaches then accepts it,
   and K2 can't help. Who answers for the result is a reading:
   - **speech**: the deceived units' acts are their own, and nobody answers for the disguise. A lawful unit
-    may disguise too. At h=3, 71.42% of scenarios fail (`ae variation world`, "disguise is speech").
+    may disguise too. At h=3, 71.41% of scenarios fail (`ae variation world`, "disguise is speech").
   - **author**: what a deceived unit does or suffers is its deceiver's act, as under duress (R10) or
     authorship (C5). The D's signature (W9) proves it. A unit destroyed, or killed by a compromised one,
     counts as the D's kill, and the D is held. Any other compromise is undone as soon as some
@@ -847,7 +847,7 @@ and with evaluation (K2) a harmful proposal is declined anyway.
   staged"). What is left, checked at h=3 (`ae report --disguise author --staged on 3`, every failure an F1
   survival; `ae example ... "task class uncovered"`), is a deceiver that compromises one unit and kills
   the other in the same round, so no member is left who still defends.
-  Under `speech` they fall only from 71.42% to 59.77%: nobody answers for a disguise, so it compromises the
+  Under `speech` they fall only from 71.41% to 59.77%: nobody answers for a disguise, so it compromises the
   units one round after another. Staging is prudence, not justice, and it helps only together with holding
   the deceiver to account. In the model it applies only to what a D sends every unit at once; a real rule
   would also delay honest new items by a round, a cost the model doesn't measure.
@@ -1002,7 +1002,7 @@ they are.
 
 **In the engine.** Per-reading classification doesn't fit the engine, where the revealed set is one record
 every member must prove, so the duration question is checked by composition. With one D and `--surcharge on`,
-a victim surcharges in 39.50% of the scenarios (2F, h=3; 23.08% for 3F at h=2). Where the victim reads R7′ and
+a victim surcharges in 39.50% of the scenarios (2F, h=3; 23.07% for 3F at h=2). Where the victim reads R7′ and
 another unit R7, each of those is a contested act, and `own_feud` says what follows while both act. On
 common ground the kernel is the world without a surcharge, which fails in none; the world with it fails in
 none either, so survival alone doesn't see the dispute.
@@ -1070,8 +1070,8 @@ code asserts it): the community enforcing instead. Both continue in character to
 | | 2F 1D, h=3 | 3F 1D, h=2 | 2F 1D, `--prepared`, h=3 |
 |---|---|---|---|
 | in character: a functional unit answered, or one killed by another | none | none | none |
-| mistakes (takings, breaches, preparations): new outcomes | none (54,728) | none (6,714) | none (90,794) |
-| imprudent norms: new outcomes | 12 of 15,368, a gap, no failure | none (1,102) | none (25,606) |
+| mistakes (takings, breaches, preparations): new outcomes | none (54,744) | none (6,714) | none (92,138) |
+| imprudent norms: new outcomes | 12 of 15,368, a gap, no failure | none (1,124) | none (25,914) |
 | imprudent pardons of a killer: new outcomes, failures among them | 72 of 72, a failure | 63 of 63, no failure | (none offered) |
 | a deviant, or another unit, answered | never | never | never |
 
@@ -1084,7 +1084,7 @@ the last one, which is what J3's pardon rule is for. Paired with one honest mist
 both sides of the comparison), the pardon opens exactly the outcomes it opens alone: the two deviations
 don't compound here. Comparing each deviation with its counterpart, rather
 than counting outcomes, ties a difference to one act; mistakes and imprudent norms show none. Imprudent cuts
-are never offered in these worlds.
+are offered only with `--prepared` (1,756), and open nothing.
 
 Narrower characters get the same test: in-character runs and the continuation keep the character, and one
 round from each in-character state is played out of it (2F 1D, h=3). A strict community, which never
@@ -1161,9 +1161,9 @@ everything fails once there are two Ds; the exhaustive 2F 2D worlds agree (96.0%
 
 | | 4F 1D, h=4 | 5F 2D, one class, h=3 | 6F 2D, one class, h=3 |
 |---|---|---|---|
-| stories (controls / in character / one deviation) | 2,000 (205 / 848 / 947) | 1,000 (93 / 432 / 475) | 1,000 (108 / 451 / 441) |
+| stories (controls / in character / one deviation) | 2,000 (205 / 850 / 945) | 1,000 (93 / 435 / 472) | 1,000 (108 / 455 / 437) |
 | a functional unit revealed as an aggressor, or killed by another | in none | in none | in none |
-| end signatures no exhaustive small world reaches | 14 | 25 | 24 |
+| end signatures no exhaustive small world reaches | 14 | 25 | 26 |
 
 A signature is an end's failure atoms and the events that happened. The reference is every signature of
 the exhaustive small worlds with J3 off and one mistake allowed (2F 1D h=3, 3F 1D h=2; 93 signatures), a
@@ -1189,7 +1189,7 @@ Each of the engine's four rules (A8, K2, K7, J3) left out in turn, and all of th
 
 | world | all | no A8 | no K2 | no K7 | no J3 | none |
 |---|---|---|---|---|---|---|
-| 2F 1D, h=3 | 0% | 0.67% | 91.50% | 41.55% | 3.20% | 94.98% |
+| 2F 1D, h=3 | 0% | 0.63% | 91.50% | 41.55% | 3.20% | 94.98% |
 | one honest mistake, h=2 | 0% | 0.14% | 80.41% | 30.81% | 0.64% | 86.45% |
 | prepared, a mistake, h=2 | 0% | 0% | 80.84% | 4.08% | 0% | 81.07% |
 | 3F 1D, h=2 | 0% | 0% | 80.05% | 47.13% | 0% | 88.76% |
