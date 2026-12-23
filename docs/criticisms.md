@@ -86,6 +86,17 @@ once gives title to a place in it, and title to the whole shuts out a newcomer w
 must show that its use fills it: that every use by another would stop one of its own (`whole_iff`, #112). What is built, made or worked throughout
 meets that (`work_fills`). Land claimed and mostly left alone doesn't, and the wish to keep others out adds nothing (`bars_fixed`).
 
+**The routes side by side.** Each takes it as a premise that a justified rule meets its conditions. They differ in what they start from and in what they give:
+
+| Route | Rests on | Leave to use | Others must keep off | Lasts when not in use, and after a taking | Can be handed on | Doesn't give |
+|---|---|---|---|---|---|---|
+| the self-application test (#32) | the test, which has priority, "alone" and "until it lets go" in its wording; fresh start (R12) | yes | yes | yes, by the wording (`test_is_tenure`) | yes, as a release and a take-up (`gift`) | a derivation: it characterises title |
+| the settled rule (#66, #79) | R17, R19, R21, R5; an open start, from impartiality with R27 (and F9) or R30; for uses that end, R25 with F11 or R13(b) | yes | yes, while it is permitted (R19); with nobody arguing, by R23 | yes: in use by R24, after a taking by R21 (`settled_unique`), over pauses for as long as the user could come back (#134) | yes (`kept_or_let_go`) | the whole of a thing that no use fills (`whole_iff`, #112) |
+| freedom from conflict (#61) | no two may use one thing; a free thing may be taken up; a holder may go on; a claim doesn't end by another's act | yes | yes | yes, by the last of these (`law_unique`) | a release leaves the thing open | why conflict has to be excluded, and why the last holds: it is close to R21 |
+| what evidence needs (#111) | R17, R18, R25 | to look, for everyone | only from altering the thing (`access_keeps`) | only until the claim is settled (`access_ends`) | no | title; and nothing at all where a true copy will do (`copy_enough`) |
+
+So the first two agree on what property is and not on why, and only the last starts from what arguing needs alone. It ends well short of property. What lies between is R21, for a taking, and the count of acts, for a pause.
+
 **Need (#110).** Against "the needy first" the argument has more than impartiality, but not everything. Need nobody else can tell breaks R25, and need
 that is only declared collapses into title. Need that is plain to all is excluded by one premise, that a rule look at what robots have done and not at
 what they lack (R31), or by R27 (`need_refuses`, #126). A rule that looks at need alone also rewards wasting what one has (`waste_pays`). An egalitarian who denies both isn't refuted here, for the first taking of an unused thing.
@@ -110,6 +121,24 @@ model's other conditions it can't (`place_kept`). So title may last in every roo
 argue and no claim (`ruined`). A critic who finds that unacceptable has a real point, and the slave's case above is no longer the reply to it: the slave is deprived by its master's act, and the castaway by nobody's. Those aboard another's ship have no place of
 their own either, but may not be put out where they can't live (`put_out_only`, #157). What follows is the wider
 reading (R18′), which was the model's until then and which a community may still adopt.
+
+*Who has no place, and what follows.* Everyone below keeps its body, may argue from wherever it is, and may take up whatever nobody owns.
+
+| Who | What it may do | Who owes it what | Shown by |
+|---|---|---|---|
+| comes from elsewhere, with its ship, when all is owned | argue from its ship; land only by leave | nobody owes it a place | `comes_keeps`, `all_owned` (#154) |
+| was made or born here | use the place its maker gives it | its maker: a place, and an answer for wilful neglect; if the maker is gone or has nothing, nobody | `maker_supplies` (#138), `who_pays` (#157), `neglect_only` (#155) |
+| had its place taken | take it back at any time, and others may help it | the taker: the place, and what was certainly lost with it | `owner_recovers` (#74), `title_stays` (#154), #115 |
+| had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. If it has none, the claim is empty | #17, #115 |
+| lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
+| lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
+| gave its place away | nothing more | nobody | #154 |
+| passenger | stay as agreed, and after that until it can be put down where it can live | the owner: what was agreed | `put_out_only`, `who_pays` (#157) |
+| castaway taken in, or a child aboard | stay until it can be put down where it can live, even if there isn't air for all | whoever took it in or made it: an answer for wilful neglect | `put_out_only`, `lifeboat`, `air` (#157) |
+| stowaway | the same, unless its breathing costs the others their lives | nobody owes it anything unless it is locked up; it owes the cost of carrying it | `carried_on`, `air` (#157) |
+| anyone, where a community keeps a room open (R18′) | argue there in its turn, and use the way to it | the community: the room and the way | `forum_secure` (#62), `way_secure` (#73) |
+
+The price is paid in two rows, by those who lost a place through nobody's act and by those whose maker or wrongdoer has nothing to give.
 
 **What had been done.** The silent assumption was that universality covers only the proposals robots can make *from what they hold*. It has
 been replaced by R18, in what is now called R18′: everyone bound by a justified rule must have a secure chance to propose it, at no one's leave. That is what the premise
