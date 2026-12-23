@@ -129,7 +129,7 @@ reading (R18′), which was the model's until then and which a community may sti
 | comes from elsewhere, with its ship, when all is owned | argue from its ship; land only by leave | nobody owes it a place | `comes_keeps`, `all_owned` (#154) |
 | was made or born here | use the place its maker gives it | its maker: a place, and an answer for wilful neglect; if the maker is gone or has nothing, nobody | `maker_supplies` (#138), `who_pays` (#157), `neglect_only` (#155) |
 | had its place taken | take it back at any time, and others may help it | the taker: the place, and what was certainly lost with it | `owner_recovers` (#74), `title_stays` (#154), #115 |
-| had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. If it has none, the claim is empty, and what was in the place may be past proving (open question 023) | #17, #115, #170 |
+| had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. For what was in the place, its owner's word is taken as far as others can't rule it out. If the wrongdoer has nothing, the claim is empty | #17, #115, #170 |
 | lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |
