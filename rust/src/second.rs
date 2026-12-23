@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#177). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#178). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1193,6 +1193,39 @@ fn together_force() -> Check {
     Ok(cases)
 }
 
+/// Pain, and a death (#178): every pain over five rounds against every price of relief up to two; and every set of ways things may have been, for a harm
+/// worth up to three, against every offer.
+fn pain() -> Check {
+    let mut cases = 0;
+    for (hurts, prices) in (0..32u32).flat_map(|h| (0..243u32).map(move |c| (h, c))) {
+        cases += 1;
+        let cost = |t: u32| prices / 3u32.pow(t) % 3;
+        let late = |h: u32, t: u32| if h >> t & 1 == 1 { cost(t) } else { 0 };
+        let rounds = |h: u32, end: u32| (0..end).map(|t| late(h, t)).sum::<u32>();
+        for t in 0..5 {
+            // waiting never lowers what is owed, and the victim's word on when it hurt has a ceiling
+            if rounds(hurts, t) > rounds(hurts, t + 1) || rounds(hurts, t + 1) > (0..=t).map(cost).sum() {
+                return fail("round by round", (hurts, prices, t));
+            }
+            // a death at t costs less exactly if a round that relief had a price for would have hurt after it
+            if (rounds(hurts, t) < rounds(hurts, 5)) != (t..5).any(|r| hurts >> r & 1 == 1 && cost(r) > 0) {
+                return fail("a death", (hurts, prices, t));
+            }
+        }
+    }
+    for (ways, offer) in (1..16u32).flat_map(|w| (0..4u32).map(move |o| (w, o))) {
+        cases += 1;
+        // once the offer is turned down, only the ways in which the harm was worth at least that much are left
+        let left: Vec<u32> = (0..4).filter(|w| ways >> w & 1 == 1 && *w >= offer).collect();
+        if let Some(certain) = left.iter().min() {
+            if *certain < offer || (left.contains(&offer) && *certain != offer) {
+                return fail("an offer turned down", (ways, offer));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1477,7 +1510,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 42] = [
+    let checks: [(&str, &str, fn() -> Check); 43] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1520,6 +1553,7 @@ pub fn report() -> String {
         ("stolen keys", "#175", keys),
         ("threats without a weapon in sight", "#176", threats),
         ("the rules of force together", "#177", together_force),
+        ("pain, and a death", "#178", pain),
     ];
     for (what, result, check) in checks {
         out += &match check() {

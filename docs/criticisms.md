@@ -424,7 +424,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors. Two more
 - *Several wrongdoers.* Each answers for what its act added to the loss when it was done, and not for what others wrongly do later (`turns_unique`, #123). Whether a victim is owed for a loss it could
   have averted is a convention (C12), and only one reading gives it a reason to avert (`averts_iff`). The author adopted that one (#133): the lesser of the loss and the cost of averting it is owed.
 - *Injury and death.* A harm to a body is answered in goods, by the cost of what gives back or stands in for what was lost (#119). What nothing gives back has no price others can
-  be sure of, so for pain, or a death, the certain loss may be nothing. Most readers will count that against owing only what is certain. The kernel gives a killer's estate to the heir, but
+  be sure of, so for pain nothing would have relieved, or a death, the certain loss may be nothing. For pain that something would have relieved, what that relief would have cost is owed for each round it hurt, on the victim's word (#178, a reading). A death ends the rounds, so killing can cost less than maiming (`killing_cheaper`). Most readers will count that against owing only what is certain. The kernel gives a killer's estate to the heir, but
   as a rule its members agree to beforehand; an outsider that kills would still owe only what is certain.
 - *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
   rule may condemn most existing titles without saying whose they are.
@@ -474,7 +474,7 @@ What people find wrong is our guess here; no survey was consulted.
 | A taker gains no right by holding on | it doesn't | for | in part. After a day, yes; after generations many would say otherwise, and then it is R21 said again | R21 |
 | **A conscious human who will never argue may be owned** (#145) | it may not | **against** | **yes, in full**, for whoever surely never will; far fewer than it seems, since silence doesn't show it (#168) | the line at arguing, R27, R30 |
 | **A castaway whose ship fails has no claim** to a place on an asteroid that is all owned (#154) | it has | **against** | **yes, in full** | R18 as against R18′, R31 |
-| **Pain that leaves no certain loss is owed nothing** (#115, #119) | something is | **against** | **yes, in full** | that only the certain loss is owed |
+| **Pain that nothing would have relieved is owed nothing, and so is a death** (#115, #119). Until #178 this held for all past pain | something is | **against** | **yes, in full**; killing outright can even cost less than maiming (`killing_cheaper`) | that only the certain loss is owed |
 | **A guardian may kill those who try to save their own lives** from a blameless danger (#163) | it may not | **against** | **yes, in full** | #162 and #163 together |
 | Nobody blameless may be killed; nobody may be left helpless (#163) | both | one for, one against | not both, since nothing meets the two (`not_both`). The author keeps the first, because a right is lost only by one's own wrong | #163 |
 | Quiet hours that rest on nobody's title are fine | they are | against | in part: most real cases rest on a title | R17 |

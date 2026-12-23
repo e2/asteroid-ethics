@@ -452,6 +452,8 @@ at every length, `consent_test`, `consent_enf`).
   (`key_only`, #175). What helps is to ask for more keys than one theft gets (`how_many`), and a notice that stops a key from then on and doesn't reach back (`after_notice`, `reaching_back`).
 - **Evidence in others' hands.** A claim outlasts whatever others do (`outlasts`), but nobody without a part in it has to show or keep evidence for it, or anyone could freeze another's things by a claim (`freeze`, #170). Where a wrong destroyed the evidence of what was lost,
   either destroying more pays or a liar gains (`destroying_pays`, `liar_gains`). We take the victim's word, as far as others can't rule it out, since the wrongdoer made the doubt.
+- **Pain.** The victim's word on what a harm was worth has no ceiling (`no_ceiling`, #178); its word on what hurt and when has one, the cost of relief (`word_bounded`). So we take the second, and count relief for each round it hurt, or waiting would pay (`waiting_pays`, `waiting_never`).
+  A death ends the rounds, and can cost less than maiming (`killing_cheaper`).
 - **Threats.** A robot threatened into a taking answers for it unless one reads a threatened act as its
   threatener's (duress); under that reading the threatener answers and the hand is excused. Either way the
   victim may take its good back from the hand. Exactly the threats to do what one may not do void a handing over, so "or I won't deal with you" voids nothing (`void_only`, #176). A ledger's entry doesn't show the threat (`same_entry`); a delay before it takes effect does if it
@@ -625,7 +627,7 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   can't, defence rests on enforceability again, and on R28 for what force may take beyond the act (#94–#105). The model shows what follows
   from each, not which is the concept of arguing.
 - **Verdicts many will find wrong.** An intuition about a case tells against the premises that give its verdict, taken together (`tells_against`, #165), and we hold those that help us and those that don't to one standard (criticisms.md §9). By it four verdicts count against the
-  model: that a conscious human who surely will never argue may be owned (silence doesn't show that: whoever looks like someone found to argue is protected, `precedent_only`, #168), that a castaway has no claim to a place, that pain leaving no certain loss is owed nothing, and that a guardian may kill those who would save themselves by killing a blameless danger.
+  model: that a conscious human who surely will never argue may be owned (silence doesn't show that: whoever looks like someone found to argue is protected, `precedent_only`, #168), that a castaway has no claim to a place, that a death, and pain nothing would have relieved, are owed nothing, and that a guardian may kill those who would save themselves by killing a blameless danger.
 - **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9):
   the model's (a rule forbids some proposer's means), the logical one (it can't be justified together with
   publicity), advocacy, the actual speaker's ("self") and all proposers' at once ("every"). The model's

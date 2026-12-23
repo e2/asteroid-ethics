@@ -18168,3 +18168,84 @@ theorem cause_matters (s : Sit) (f : Force) (c : Cause) (k : f ≠ .kill) (p : s
   cases c <;> cases c' <;> cases i <;> cases f <;> first | rfl | exact absurd rfl k | exact absurd rfl p
 
 end AE.Together
+
+/-! ## Pain, and a death (#178)
+
+#119 leaves pain and a life without a price, so for them nothing certain may be owed. #170 has a wrongdoer bear a doubt its own wrong made. Does it bear this one?
+* *What a harm is worth* hangs on a choice nobody made. If the victim's word on it is taken wherever others can't rule it out, there is no ceiling: whatever the wrongdoer has, some honest claimant would have to be given it (`no_ceiling`).
+* *Whether it hurts* is a fact the wrong made. The victim's word on that has a ceiling, what relief costs (`facts_bounded`, `word_bounded`).
+* *When.* If only pain still felt at settlement counts, waiting pays (`waiting_pays`). Counted for each round it hurt, as the use of a thing withheld is (#115), it never does (`waiting_never`). Where nothing relieves it nothing is owed (`no_relief`).
+* *A price that was shown.* An offer of the wrongdoer's own that the victim turned down makes that much certain (`own_offer`). One that could have been arranged shows nothing (`arranged`).
+* *A death* ends the rounds, so killing outright can cost less than maiming (`killing_cheaper`). -/
+
+namespace AE.Pain
+
+open AE.Injury (Remedy Owed)
+open AE.Damage (NoSurcharge)
+
+section Worth
+variable {W : Type}
+
+/-- **No ceiling**: make every honest claimant whole by its word on what the harm was worth, and there is no amount it can't come to. -/
+theorem no_ceiling (worth : W → Nat) (poss : W → Prop) (any : ∀ n, ∃ w, poss w ∧ n ≤ worth w) (f : Nat → Nat)
+    (whole : ∀ w, poss w → worth w ≤ f (worth w)) (n : Nat) : ∃ w, poss w ∧ n ≤ f (worth w) :=
+  let ⟨w, p, l⟩ := any n
+  ⟨w, p, Nat.le_trans l (whole w p)⟩
+
+/-- **An offer that was turned down** shows the harm was worth that much to its victim, so that much is certain, and no more. -/
+theorem own_offer (worth : W → Nat) (poss : W → Prop) (offer : Nat) (refused : ∀ w, poss w → offer ≤ worth w)
+    (w : W) (p : poss w) (e : worth w = offer) (x : Nat) : NoSurcharge worth poss x ↔ x ≤ offer :=
+  e ▸ AE.Damage.certain worth poss w p (fun v q => e ▸ refused v q) x
+
+/-- **What one to whom the harm was worth nothing could have shown as well** makes nothing certain. -/
+theorem arranged {S : Type} (see : W → S) (worth : W → Nat) (w v : W) (same : see v = see w) (z : worth v = 0) (x : Nat) :
+    NoSurcharge worth (fun u => see u = see w) x ↔ x = 0 := AE.Injury.no_price worth _ v same z x
+
+end Worth
+
+/-- **The word on what was lost has a ceiling**: whatever functions are claimed, no more is owed than if all were lost. -/
+theorem facts_bounded {F : Type} (claimed : F → Prop) (avail : List (Remedy F)) (n m : Nat)
+    (a : Owed claimed avail n) (b : Owed (fun _ => True) avail m) : n ≤ m :=
+  AE.Injury.worse_no_less claimed _ (fun _ _ => trivial) avail n m a b
+
+/-- Relief for pain still felt at round `t`, and for none before. -/
+def late (hurts : Nat → Bool) (cost : Nat → Nat) (t : Nat) : Nat := if hurts t = true then cost t else 0
+
+/-- What relief would have cost in each round before `t` in which it hurt; `cost` is 0 where nothing relieves it. -/
+def rounds (hurts : Nat → Bool) (cost : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | t + 1 => rounds hurts cost t + late hurts cost t
+
+/-- **Counted only at settlement, waiting pays**: once the pain is over nothing is owed. -/
+theorem waiting_pays (hurts : Nat → Bool) (cost : Nat → Nat) (t : Nat) (over : hurts t = false) : late hurts cost t = 0 := by
+  simp [late, over]
+
+/-- **Counted round by round it never does.** -/
+theorem waiting_never (hurts : Nat → Bool) (cost : Nat → Nat) (s k : Nat) : rounds hurts cost s ≤ rounds hurts cost (s + k) := by
+  induction k with
+  | zero => exact Nat.le_refl _
+  | succ k ih => exact Nat.le_trans ih (Nat.le_add_right _ _)
+
+/-- **The word on when it hurt has a ceiling**: relief for every round. -/
+theorem word_bounded (hurts : Nat → Bool) (cost : Nat → Nat) (t : Nat) : rounds hurts cost t ≤ rounds (fun _ => true) cost t := by
+  induction t with
+  | zero => exact Nat.le_refl _
+  | succ t ih =>
+    refine Nat.add_le_add ih ?_
+    cases h : hurts t <;> simp [late, h]
+
+/-- Where nothing relieves it, nothing is owed. -/
+theorem no_relief (hurts : Nat → Bool) (cost : Nat → Nat) (none : ∀ t, cost t = 0) (t : Nat) : rounds hurts cost t = 0 := by
+  induction t with
+  | zero => rfl
+  | succ t ih => simp [rounds, late, ih, none]
+
+/-- **Killing outright can cost less than maiming**: a death ends the rounds, and one that would have hurt after it isn't owed for. -/
+theorem killing_cheaper (hurts : Nat → Bool) (cost : Nat → Nat) (d k : Nat) (h : hurts (d + k) = true) (c : 0 < cost (d + k)) :
+    rounds hurts cost d < rounds hurts cost (d + k + 1) := by
+  have l := waiting_never hurts cost d k
+  have e : late hurts cost (d + k) = cost (d + k) := by simp [late, h]
+  show _ < rounds hurts cost (d + k) + late hurts cost (d + k)
+  omega
+
+end AE.Pain

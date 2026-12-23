@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1261 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1270 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but those marked. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -165,6 +165,8 @@ in a way the proofs can't show:
 | Force may be used only if it surely leaves nobody uninvolved worse off than the attack would | #174 | Is it right that an attacker in a crowd may often not be shot at? Is the attack the right measure? |
 | To threaten a life for what is another's begins an attack, so whoever does it may be held while it is open that it will do it | #176 | Do words alone begin an attack? Where does a boast end and a threat begin? |
 | A blameless danger to a life may be harmed where nothing milder stops it, and never killed | #177 | Why stop at killing, if it may be maimed? Or why maim one that did nothing wrong? |
+| For pain, relief is owed for each round it hurt, on the victim's word; its word on what that was worth isn't taken | #178 (*not yet confirmed*) | Is the cost of relief the right measure, or only one that has a ceiling? |
+| What the wrongdoer had itself offered for leave to do a harm, and was refused, is owed at least | #178 (*not yet confirmed*) | Should one that asked first owe more than one that never asked? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
