@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#172). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#173). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -966,6 +966,48 @@ fn sources() -> Check {
     Ok(cases)
 }
 
+/// Someone left tied up (#173): what is bound after up to eight steps, whoever comes and goes; the one rule for going away among all 256 on three facts;
+/// and bonds set to a time against every course.
+fn bound() -> Check {
+    let mut cases = 0;
+    for n in 0..=8u32 {
+        for code in 0..4u32.pow(n) {
+            // oldest first: 0 tie, 1 untie, 2 go, 3 come
+            let steps: Vec<u32> = (0..n).map(|i| code / 4u32.pow(i) % 4).collect();
+            let kept: Vec<&u32> = steps.iter().filter(|&&s| s < 2).collect();
+            let state = steps.iter().fold(false, |b, &s| if s < 2 { s == 0 } else { b });
+            cases += 1;
+            if state != (kept.last() == Some(&&0)) {
+                return fail("going away changed it", (code, n));
+            }
+        }
+    }
+    let mut found = 0;
+    for rule in 0..256u32 {
+        cases += 1;
+        let asked = (0..8u32).all(|f| {
+            let (life, cared, other, go) = (f & 1 == 1, f & 2 == 2, f & 4 == 4, rule >> f & 1 == 1);
+            (!cared || go) && (!go || cared || life) && (!(go && other) || cared) && (!life || other || go)
+        });
+        if asked {
+            found += 1;
+            if (0..8u32).any(|f| (rule >> f & 1 == 1) != (f & 2 == 2 || f & 5 == 1)) {
+                return fail("another rule for going away", (rule, 0));
+            }
+        }
+    }
+    if found != 1 {
+        return fail("not one rule for going away", (found, 0));
+    }
+    for (over, off) in (0..7u32).flat_map(|a| (0..7).map(move |b| (a, b))) {
+        cases += 1;
+        if (0..7).all(|t| t >= off || t < over) != (off <= over) {
+            return fail("held too long", (over, off));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1250,7 +1292,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 37] = [
+    let checks: [(&str, &str, fn() -> Check); 38] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1288,6 +1330,7 @@ pub fn report() -> String {
         ("evidence in another's hands", "#170", elsewhere),
         ("the defender's own risk", "#171", risk),
         ("witnesses that share a source", "#172", sources),
+        ("someone left tied up", "#173", bound),
     ];
     for (what, result, check) in checks {
         out += &match check() {

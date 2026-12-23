@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1226 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1232 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but those marked. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -161,6 +161,7 @@ in a way the proofs can't show:
 | Nobody has to show or keep evidence for a claim it has no part in (from the author's decision on duties, #155) | #170 | Is that a cost argumentation ethics can bear, when claims are settled by argument? |
 | Where a wrong destroyed the evidence of what was lost by it, the victim's word is taken as far as others can't rule it out | #170 | Is it right that a liar gains here, rather than that destroying evidence pays? |
 | A milder means of defence rules out a stronger one only if it works wherever the stronger would, and leaves the defender no worse off | #171 | Almost any doubt then opens the stronger one, up to the bound on kinds of loss. Is that bound enough? |
+| A doubt that looking would settle isn't the attacker's once nobody looks, so whoever ties someone up and goes away has to see that it is let go in time | #173 (*not yet confirmed*) | Whose doubt is it, when the attacker made it and the holders could end it? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

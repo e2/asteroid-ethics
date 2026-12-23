@@ -17833,3 +17833,64 @@ theorem recordings : Known [0, 1, 2, 3, 4] heard 1 ∧ ¬ Known [0, 1, 2, 3, 4] 
   ⟨(as_before [0, 1, 2, 3, 4] (by decide) 1).2 (by decide), shared _ _ 1 5 (fun _ _ => Or.inr rfl) (Nat.le_refl _)⟩
 
 end AE.Sources
+
+/-! ## Someone left tied up (#173)
+
+#169 says how long an attacker may be held. What if those that tied it up go away? The bonds hold it as before, so the hold goes on, and it is still theirs (#155). -/
+
+namespace AE.Bound
+
+inductive Step where
+  | tie | untie | goes | comes
+
+/-- Whether it is bound, newest step first. -/
+def bound : List Step → Bool
+  | [] => false
+  | .tie :: _ => true
+  | .untie :: _ => false
+  | .goes :: l => bound l
+  | .comes :: l => bound l
+
+/-- **Going away frees nobody.** -/
+theorem going_frees_nobody (l : List Step) : bound (.goes :: l) = bound l := rfl
+
+/-- **If nobody looks, the doubt whether it is over isn't the attacker's**: by #156 it may then be held only if it is sure that the attack goes on. `could`: the ways things may be; `on`: in which it goes on. -/
+theorem nobody_looks {W : Type} (could on : W → Prop) (P : Prop) (s : AE.Proof.Standard could on (fun _ => False) P) (p : P) : AE.Proof.Sure could on :=
+  fun w c => (((AE.Proof.one_standard could on _ P s).1 p).1 w c).resolve_right id
+
+/-! `C`: courses things may take; `over c`: the round from which it could be seen to be over; `off c`: the round in which the bonds come off. -/
+
+/-- **It is never held too long exactly if the bonds come off by then.** -/
+theorem in_time {C : Type} (over off : C → Nat) (c : C) : (∀ t, t < off c → t < over c) ↔ off c ≤ over c :=
+  ⟨fun h => Classical.byContradiction fun n => Nat.lt_irrefl _ (h (over c) (by omega)), fun h t l => Nat.lt_of_lt_of_le l h⟩
+
+/-- **No time set beforehand does it**, neither too long nor too short, unless it was known when it would be over. -/
+theorem set_time {C : Type} (over : C → Nat) (T : Nat) : ((∀ c, T ≤ over c) ∧ ∀ c, over c ≤ T) ↔ ∀ c, over c = T :=
+  ⟨fun h c => Nat.le_antisymm (h.2 c) (h.1 c), fun h => ⟨fun c => Nat.le_of_eq (h c).symm, fun c => Nat.le_of_eq (h c)⟩⟩
+
+/-- When may one go and leave it bound? `life`: it attacked a life. `cared`: it will live until it is let go, and it is let go once it can be seen to be over. `other`: something else keeps those it attacked as safe. -/
+structure Fair (life cared other go : Prop) : Prop where
+  /-- then it is the hold that #169 permits, and nobody has to stand by -/
+  free : cared → go
+  /-- otherwise it takes its life or its body for good: too much, except against a wrong that would do as much (#167) -/
+  bound : go → cared ∨ life
+  /-- and not where less would do (R28) -/
+  least : go → other → cared
+  /-- nobody has to stay at the cost of its life -/
+  defended : life → ¬ other → go
+
+/-- **One rule is left.** -/
+theorem go_only (life cared other go : Prop) (f : Fair life cared other go) : go ↔ cared ∨ (life ∧ ¬ other) := by
+  constructor
+  · intro g
+    by_cases c : cared
+    · exact Or.inl c
+    · exact Or.inr ⟨(f.bound g).resolve_left c, fun o => c (f.least g o)⟩
+  · rintro (c | ⟨l, o⟩)
+    · exact f.free c
+    · exact f.defended l o
+
+/-- **A thief is never left bound uncared for**, whatever that costs its victim in goods. -/
+theorem not_a_thief (cared other go : Prop) (f : Fair False cared other go) : go ↔ cared := by simp [go_only _ _ _ _ f]
+
+end AE.Bound
