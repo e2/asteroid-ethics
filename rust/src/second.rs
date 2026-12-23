@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#170). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#171). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -880,6 +880,53 @@ fn liars() -> Check {
     Ok(cases)
 }
 
+/// The defender's own risk (#171): two ways things may be, up to three options, each with where it works, what it takes from the attacker and what it
+/// leaves the defender to lose. Something is permitted wherever anything might work; what is sure and no worse rules out all that is stronger; and
+/// where a failed try costs nothing, the stronger one isn't used first.
+fn risk() -> Check {
+    type Opt = ([bool; 2], [u8; 2], [u8; 2]);
+    let mut all: Vec<Opt> = Vec::new();
+    for code in 0..144u32 {
+        let bit = |n: u32| code / 36 >> n & 1 == 1;
+        let (t, l) = (code % 9, code / 9 % 4);
+        all.push(([bit(0), bit(1)], [(t % 3) as u8, (t / 3) as u8], [(l % 2) as u8, (l / 2) as u8]));
+    }
+    let milder = |m: &Opt, o: &Opt| m.1[0] <= o.1[0] && m.1[1] <= o.1[1] && m.1 != o.1;
+    let as_good = |m: &Opt, o: &Opt| (0..2).all(|w| (m.0[w] || !o.0[w]) && m.2[w] <= o.2[w]);
+    let permitted = |have: &[&Opt], o: &Opt| o.0 != [false; 2] && !have.iter().any(|m| milder(m, o) && as_good(m, o));
+    let mut cases = 0;
+    for a in &all {
+        for b in &all {
+            for c in &all {
+                cases += 1;
+                let have = [a, b, c];
+                if have.iter().any(|o| o.0 != [false; 2]) && !have.iter().any(|o| permitted(&have, o)) {
+                    return fail("a victim left undefended", have);
+                }
+            }
+            if a.0 == [true; 2] && a.2[0] <= b.2[0] && a.2[1] <= b.2[1] && milder(a, b) && permitted(&[a, b], b) {
+                return fail("stronger than what is sure", (a, b));
+            }
+            // first `a`, then `b` if `a` fails
+            let less = a.1[0] < b.1[0] && a.1[1] < b.1[1] && (0..2).all(|w| !a.0[w] || a.2[w] <= b.2[w]);
+            if a.0 != [false; 2] && less {
+                for wait in 0..2 {
+                    let pick = |x: [u8; 2], y: [u8; 2], more: u8| [0, 1].map(|w| if a.0[w] { x[w] } else { y[w] + more });
+                    let turn = ([a.0[0] || b.0[0], a.0[1] || b.0[1]], pick(a.1, b.1, 0), pick(a.2, b.2, wait));
+                    let at_once = permitted(&[a, b, &turn], b);
+                    if wait == 0 && at_once {
+                        return fail("the stronger first, though there was time", (a, b));
+                    }
+                    if wait == 1 && a.0 != [true; 2] && as_good(&turn, b) {
+                        return fail("a costly failed try counted as no worse", (a, b));
+                    }
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1164,7 +1211,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 35] = [
+    let checks: [(&str, &str, fn() -> Check); 36] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1200,6 +1247,7 @@ pub fn report() -> String {
         ("someone who may be there", "#168", precedent),
         ("holding an attacker", "#169", paused),
         ("evidence in another's hands", "#170", elsewhere),
+        ("the defender's own risk", "#171", risk),
     ];
     for (what, result, check) in checks {
         out += &match check() {

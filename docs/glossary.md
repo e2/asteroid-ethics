@@ -73,7 +73,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Having a part** (#155): having caused something, agreed to answer for it, or keeping the thing it came from. Without a part nobody owes anything.
 - **Wilful neglect** (#155): to have a part in what is coming, to be able to tell and to avert it, and not to.
 - **A place of one's own** (#154): where a robot argues from, be it a ship, its land or what its maker gave it. Nobody may deprive it of that; nobody has to provide it.
-- **Necessity** (R29, #118): of what an act engages, only the least that stops it may be taken; in doubt, up to the least known to be enough, or else the least that might be.
+- **Necessity** (R29, #118): of what an act engages, only the least that stops it may be taken; in doubt, up to the least known to be enough, or else whatever nothing milder does as well as, for the defender too (#171).
 - **Spill** (F10, #94): what a force against an act takes beyond the act.
 - **Dialectically necessary** (Gewirth; Beyleveld 1991, pp. 15–16): what an agent must accept from within its own standpoint,
   not what is asserted about the world. The self-application test is such a method (justification.md §8).

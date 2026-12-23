@@ -17609,3 +17609,138 @@ theorem no_word (poss : W → Prop) (loss : W → Nat) (a : Nat) (whole : ∀ w,
 end Amount
 
 end AE.Elsewhere
+
+/-! ## The defender's own risk (#171)
+
+#105 permitted, where nothing is known to stop an act, only the least force that might. So a defender would have to rely on what works in few of the ways things may be, though something else works in more, and what the failure costs it wasn't
+counted. By #156 a victim needn't bear a doubt the attacker made. Put together (the author, 23 December 2026): **what is milder rules out what is stronger only if it does as well in every way things may be**: it stops the act wherever the other
+would, and leaves the defender no worse off.
+`takes w`: what the option costs the attacker, if things are as in `w`; `leaves w`: what the defender loses. Both are only compared. `K`: the ways things may be that others can't rule out. -/
+
+namespace AE.Risk
+
+variable {W : Type}
+
+structure Opt (W : Type) where
+  stops : W → Prop
+  takes : W → Nat
+  leaves : W → Nat
+
+def Milder (K : List W) (m o : Opt W) : Prop := (∀ w ∈ K, m.takes w ≤ o.takes w) ∧ ∃ w ∈ K, m.takes w < o.takes w
+/-- There `m` does worse than `o`: it fails where `o` works, or the defender loses more. -/
+def Worse (m o : Opt W) (w : W) : Prop := (o.stops w ∧ ¬ m.stops w) ∨ o.leaves w < m.leaves w
+def Might (K : List W) (o : Opt W) : Prop := ∃ w ∈ K, o.stops w
+
+def Permitted (avail : List (Opt W)) (K : List W) (o : Opt W) : Prop :=
+  o ∈ avail ∧ Might K o ∧ ∀ m ∈ avail, Milder K m o → ∃ w ∈ K, Worse m o w
+
+/-- **It is #156's standard**, asked whether the milder one may be passed over, where the doubt is the attacker's making. -/
+theorem by_proof (K : List W) (m o : Opt W) (P : Prop) (s : AE.Proof.Standard (fun w => w ∈ K) (Worse m o) (fun _ => True) P) : P ↔ ∃ w ∈ K, Worse m o w :=
+  (AE.Proof.one_standard _ _ _ P s).trans ⟨fun h => h.2, fun h => ⟨fun _ _ => Or.inr trivial, h⟩⟩
+
+/-- **A doubt the defender made itself** doesn't help it: then the milder one must surely do worse. -/
+theorem own_doubt (K : List W) (m o : Opt W) (P : Prop) (s : AE.Proof.Standard (fun w => w ∈ K) (Worse m o) (fun _ => False) P) (p : P) : ∀ w ∈ K, Worse m o w :=
+  fun w k => (((AE.Proof.one_standard _ _ _ P s).1 p).1 w k).resolve_right id
+
+/-- **What works where nothing milder does is permitted.** -/
+theorem works_where_less_fails (avail : List (Opt W)) (K : List W) (o : Opt W) (a : o ∈ avail) (w : W) (k : w ∈ K) (s : o.stops w)
+    (f : ∀ m ∈ avail, Milder K m o → ¬ m.stops w) : Permitted avail K o :=
+  ⟨a, ⟨w, k, s⟩, fun m b l => ⟨w, k, Or.inl ⟨s, f m b l⟩⟩⟩
+
+/-- **What is sure to stop it, and leaves the defender no worse off, rules out everything stronger**, as before. -/
+theorem sure_rules_out (avail : List (Opt W)) (K : List W) (m o : Opt W) (a : m ∈ avail) (s : ∀ w ∈ K, m.stops w) (n : ∀ w ∈ K, m.leaves w ≤ o.leaves w)
+    (l : Milder K m o) : ¬ Permitted avail K o := by
+  rintro ⟨_, _, p⟩
+  obtain ⟨w, k, h | h⟩ := p m a l
+  · exact h.2 (s w k)
+  · have := n w k; omega
+
+theorem sum_le (f g : W → Nat) : ∀ K : List W, (∀ w ∈ K, f w ≤ g w) → (K.map f).sum ≤ (K.map g).sum := by
+  intro K
+  induction K with
+  | nil => intro _; exact Nat.le_refl _
+  | cons a l ih =>
+    intro h
+    have h1 := h a (List.mem_cons_self ..)
+    have h2 := ih fun w m => h w (List.mem_cons_of_mem _ m)
+    simp only [List.map_cons, List.sum_cons]; omega
+
+theorem sum_lt (f g : W → Nat) : ∀ K : List W, (∀ w ∈ K, f w ≤ g w) → (∃ w ∈ K, f w < g w) → (K.map f).sum < (K.map g).sum := by
+  intro K
+  induction K with
+  | nil => rintro _ ⟨_, m, _⟩; cases m
+  | cons a l ih =>
+    rintro h ⟨w, m, s⟩
+    have h1 := h a (List.mem_cons_self ..)
+    have hl : ∀ w ∈ l, f w ≤ g w := fun w m => h w (List.mem_cons_of_mem _ m)
+    simp only [List.map_cons, List.sum_cons]
+    rcases List.mem_cons.1 m with e | m
+    · subst e; have := sum_le f g l hl; omega
+    · have := ih hl ⟨w, m, s⟩; omega
+
+/-- **No victim is left undefended**: if anything available might stop it, something is permitted. -/
+theorem never_undefended (avail : List (Opt W)) (K : List W) : ∀ (n : Nat) (o : Opt W), (K.map o.takes).sum ≤ n → o ∈ avail → Might K o → ∃ p, Permitted avail K p := by
+  classical
+  intro n
+  induction n with
+  | zero =>
+    intro o z a s
+    refine ⟨o, a, s, fun m _ l => ?_⟩
+    have := sum_lt _ _ K l.1 l.2; omega
+  | succ n ih =>
+    intro o z a s
+    by_cases h : ∀ m ∈ avail, Milder K m o → ∃ w ∈ K, Worse m o w
+    · exact ⟨o, a, s, h⟩
+    · obtain ⟨m, h⟩ := Classical.not_forall.1 h
+      obtain ⟨b, h⟩ := Classical.not_imp.1 h
+      obtain ⟨l, h⟩ := Classical.not_imp.1 h
+      have := sum_lt _ _ K l.1 l.2
+      obtain ⟨w, k, t⟩ := s
+      refine ih m (by omega) b ⟨w, k, ?_⟩
+      by_cases q : m.stops w
+      · exact q
+      · exact absurd ⟨w, k, Or.inl ⟨t, q⟩⟩ h
+
+/-- The milder first, and the stronger if it fails. What it takes is the worst that is done; `wait`: what the defender loses more if the first try fails. -/
+def inTurn (m o : Opt W) (wait : W → Nat) [DecidablePred m.stops] : Opt W where
+  stops w := m.stops w ∨ o.stops w
+  takes w := if m.stops w then m.takes w else max (m.takes w) (o.takes w)
+  leaves w := if m.stops w then m.leaves w else o.leaves w + wait w
+
+/-- **If there is time for a second try, the milder one goes first**: where a failed try costs the defender nothing, the stronger one at once isn't permitted. -/
+theorem second_try (avail : List (Opt W)) (K : List W) (m o : Opt W) [DecidablePred m.stops] (a : inTurn m o (fun _ => 0) ∈ avail) (l : ∀ w ∈ K, m.takes w < o.takes w)
+    (n : ∀ w ∈ K, m.stops w → m.leaves w ≤ o.leaves w) (s : Might K m) : ¬ Permitted avail K o := by
+  rintro ⟨_, _, p⟩
+  have x : Milder K (inTurn m o fun _ => 0) o := by
+    refine ⟨fun w k => ?_, ?_⟩
+    · have := l w k; simp only [inTurn]; split <;> omega
+    · obtain ⟨w, k, t⟩ := s
+      exact ⟨w, k, by simpa [inTurn, t] using l w k⟩
+  obtain ⟨w, k, h | h⟩ := p _ a x
+  · exact h.2 (Or.inr h.1)
+  · by_cases t : m.stops w
+    · have := n w k t; simp [inTurn, t] at h; omega
+    · simp [inTurn, t] at h
+
+/-- **Where a failed try may cost the defender more**, it needn't try the milder one first. -/
+theorem no_second_try (K : List W) (m o : Opt W) [DecidablePred m.stops] (wait : W → Nat) (w : W) (k : w ∈ K) (f : ¬ m.stops w) (c : 0 < wait w) :
+    ∃ w ∈ K, Worse (inTurn m o wait) o w := ⟨w, k, Or.inr (by simp [inTurn, f]; exact c)⟩
+
+/-! The example put to #105: the mild one works in one of three ways things may be, the strong one in two, nothing in the third. -/
+
+def mild : AE.Doubt.Opt Nat := ⟨fun w => w == 0, 1⟩
+def strong : AE.Doubt.Opt Nat := ⟨fun w => w < 2, 2⟩
+def asRisk (o : AE.Doubt.Opt Nat) : Opt Nat := ⟨fun w => o.stops w = true, fun _ => o.spill, fun _ => 0⟩
+
+/-- **#105 refused the strong one, and this permits it.** -/
+theorem the_change : ¬ AE.Doubt.Mixed [mild, strong] [0, 1, 2] strong ∧ Permitted [asRisk mild, asRisk strong] [0, 1, 2] (asRisk strong) := by
+  constructor
+  · rintro (⟨⟨o, m, k⟩, _⟩ | ⟨_, _, _, l⟩)
+    · have := k 2 (by simp); simp at m; rcases m with rfl | rfl <;> simp [mild, strong] at this
+    · have := l mild (by simp) ⟨0, by simp, rfl⟩; simp [mild, strong] at this
+  · refine works_where_less_fails _ _ _ (by simp) 1 (by simp) (by simp [asRisk, strong]) fun m b l => ?_
+    simp at b; rcases b with rfl | rfl
+    · simp [asRisk, mild]
+    · obtain ⟨_, w, _, h⟩ := l; exact absurd h (Nat.lt_irrefl _)
+
+end AE.Risk

@@ -324,7 +324,8 @@ fails F10 wherever the act is part of what the body does (#101). F7, that restra
 while the act lasts passes, so proportion would bind strikes only. The author chose a third reading (R28, #102): beyond the act only
 what nothing finer would do, and only while it lasts. With fine force it is proportionate defence. In doubt (#104) it needs a further reading
 of "would do": by belief it breaks R25; known to suffice, it can leave a victim undefended; might suffice, it never does. The author adopted the mix (#105): known to suffice where
-something is, otherwise might. No reading that turns on what can be told can always stop the act and also refuse a shove wherever prying
+something is, otherwise might. The second half has since changed (#171): the least that might suffice made a defender rely on what works in few of the ways things may be, and
+didn't count what a failure costs it. Now what is milder rules out what is stronger only if it does as well in all of them, for the defender too. No reading that turns on what can be told can always stop the act and also refuse a shove wherever prying
 would in fact do (`no_observer_rule`).
 
 **The criticism returns in part (#107).** #94 supposed that an act uses nothing the aggressor's dialogue needs. If a robot argues with its whole
@@ -338,7 +339,7 @@ A narrower reading, necessity, permits only the least of that which stops the ac
 refuses (`wide_spare`). So proportionate defence, up to the act's degree whether needed or not, isn't the only reading that passes.
 
 **Necessity adopted (#118).** The author took the narrower reading: an act doesn't shield what must be taken to stop it (R29 as it now stands). The act's degree is then a
-ceiling. In doubt a defender may take up to the least known to be enough, or else the least that might be, and is judged by what could be told at the time (`doubt_widens`). The
+ceiling. In doubt a defender may take up to the least known to be enough, or else whatever nothing milder does as well as (#171), and is judged by what could be told at the time (`doubt_widens`). The
 premise asks less than before, and it is still a premise. It also told against the model's own kernel, which removed a killer though disabling would stop it (`removal_excluded`, #121).
 
 **A ground that wasn't made for defence (#160).** R21 says that a forbidden act changes nothing the rule permits. It is what lets title outlast a taking. Read of uses, it also says that an attack can't take away the victim's use of its own.
