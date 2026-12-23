@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#175). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#176). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1090,6 +1090,36 @@ fn keys() -> Check {
     Ok(cases)
 }
 
+/// Threats without a weapon in sight (#176): every rule on which threats void a handing over; every delay against every length of threat; and whether a
+/// ledger can tell a secret sign from none, for every pair of ways of looking at four entries, where the one who threatens sees as much as it does.
+fn threats() -> Check {
+    let mut cases = 0;
+    for (may, void) in (0..16u32).flat_map(|m| (0..16u32).map(move |v| (m, v))) {
+        cases += 1;
+        if (0..4).all(|a| (may >> a & 1 == 1) != (void >> a & 1 == 1)) != (void == 15 - may) {
+            return fail("which threats void it", (may, void));
+        }
+    }
+    for (d, n) in (0..12u32).flat_map(|d| (0..12u32).map(move |n| (d, n))) {
+        cases += 1;
+        if (0..d).any(|t| t >= n) != (n < d) {
+            return fail("a delay", (d, n));
+        }
+    }
+    for (ledger, sees) in (0..81u32).flat_map(|l| (0..81u32).map(move |s| (l, s))) {
+        let at = |look: u32, e: u32| look / 3u32.pow(e) % 3;
+        let pairs = || (0..4).flat_map(|a| (0..4).map(move |b| (a, b)));
+        cases += 1;
+        // what the ledger sees can be worked out from what the one who threatens sees
+        let all = (0..27u32).any(|f| (0..4).all(|e| at(ledger, e) == at(f, at(sees, e))));
+        let sign = pairs().any(|(a, b)| at(sees, a) == at(sees, b) && at(ledger, a) != at(ledger, b));
+        if all == sign {
+            return fail("a secret sign", (ledger, sees));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1374,7 +1404,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 40] = [
+    let checks: [(&str, &str, fn() -> Check); 41] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1415,6 +1445,7 @@ pub fn report() -> String {
         ("someone left tied up", "#173", bound),
         ("harm to bystanders", "#174", aside),
         ("stolen keys", "#175", keys),
+        ("threats without a weapon in sight", "#176", threats),
     ];
     for (what, result, check) in checks {
         out += &match check() {

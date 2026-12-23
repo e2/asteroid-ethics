@@ -18013,3 +18013,44 @@ theorem reaching_back : ∃ l : List (Line Bool), reads (live l) = some true ∧
   ⟨[.stop false, .entry (.hands false true), .entry (.took false)], by simp [live, stopped, reads], by simp [back, stopped, reads]⟩
 
 end AE.Keys
+
+/-! ## Threats without a weapon in sight (#176)
+
+"Give me that, or I'll kill you later." What does a handing over under a threat pass, how can others tell, and what may be done about whoever threatens? -/
+
+namespace AE.Threats
+
+/-- Which threats make a handing over void? `may a`: whoever says "or else I do `a`" may do `a` anyway. -/
+structure Fair {A : Type} (may void : A → Prop) : Prop where
+  /-- to refuse costs nothing one had a claim to: the bargain stands -/
+  bargain : ∀ a, may a → ¬ void a
+  /-- to refuse costs what is one's own, so handing over isn't letting go (R10, R5) -/
+  duress : ∀ a, ¬ may a → void a
+
+/-- **Exactly the threats to do what one may not.** "Or I won't deal with you" voids nothing. -/
+theorem void_only {A : Type} (may void : A → Prop) (f : Fair may void) (a : A) : void a ↔ ¬ may a := ⟨fun v m => f.bargain a m v, f.duress a⟩
+
+/-- **The entry doesn't show it**: whatever reads only what was signed judges a free hand and a threatened one alike. -/
+theorem same_entry {H E : Type} (signs : H → E) (void : H → Prop) (free forced : H) (same : signs free = signs forced) (n : ¬ void free) (v : void forced) :
+    ¬ ∃ f : E → Prop, ∀ h, f (signs h) ↔ void h := fun ⟨_, a⟩ => n ((a free).1 (same ▸ (a forced).2 v))
+
+/-- **A secret sign works only if the one who threatens can't see all that the ledger sees.** -/
+theorem secret_sign {E S T : Type} (ledger : E → S) (sees : E → T) (all : T → S) (h : ∀ e, ledger e = all (sees e)) (plain signed : E) (hidden : sees plain = sees signed) :
+    ledger plain = ledger signed := by rw [h, h, hidden]
+
+/-- **A delay works exactly if it outlasts the threat.** An entry takes effect after `d` rounds, and may be called back till then; the signer is free from round `n` on. -/
+theorem outlasts (d n : Nat) : (∃ t, t < d ∧ n ≤ t) ↔ n < d := ⟨fun ⟨t, a, b⟩ => by omega, fun h => ⟨n, h, Nat.le_refl n⟩⟩
+
+/-- **A threat on a life is held by #169's rule**: as long as what is seen leaves it open that it will be carried out, and nothing less would do. `said`: it threatened so; `does w`: in `w` it carries it out. -/
+theorem held_while_open {W S : Type} (seen : W → S) (does : W → Prop) (said less hold : S → Prop) (f : AE.Holding.Fair seen does said less hold) (s : S) :
+    hold s ↔ said s ∧ AE.Seized.Open seen does s ∧ ¬ less s := AE.Holding.hold_only seen does said less hold f s
+
+/-- **Nobody is held for a threat that everyone can tell is empty.** -/
+theorem empty_threat {W S : Type} (seen : W → S) (does : W → Prop) (said less hold : S → Prop) (f : AE.Holding.Fair seen does said less hold) (s : S)
+    (e : ∀ w, seen w = s → ¬ does w) : ¬ hold s := f.sure s e
+
+/-- **Nor may it be struck for its words**: if a strike is only for one that is about to strike (#150), and a threat for later isn't that, none is permitted. -/
+theorem later_isnt_now {S : Type} (now later strike : S → Prop) (only : ∀ s, strike s → now s) (apart : ∀ s, later s → ¬ now s) (s : S) (l : later s) : ¬ strike s :=
+  fun k => apart s l (only s k)
+
+end AE.Threats
