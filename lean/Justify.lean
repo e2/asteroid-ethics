@@ -17051,3 +17051,75 @@ theorem all_may_lie (members n : Nat) (h : n ≤ members) : ¬ AE.Proof.Sure (co
   rw [witnesses_sure]; omega
 
 end AE.Ledger
+
+/-! ## Defence from "settled until changed" (#160)
+
+R21: a forbidden act changes nothing the rule permits. An attack is forbidden. So does the victim keep, during it, what it was permitted before, and with it a right to defend itself?
+A use can be had in several ways, `W`; permitting a use is permitting some way of it that is open. `calm` is before the attack and `now` during it. -/
+
+namespace AE.Regain
+
+variable {W : Type}
+
+/-- A use, given by the ways of it that are open, is permitted if one of them is. -/
+def May (ways perm : W → Prop) : Prop := ∃ w, ways w ∧ perm w
+
+/-- **Protecting all that the attacker has moves the permission.** If the use was permitted, R21 holds of uses, and every way left takes something of the attacker's, then a way that does is permitted. -/
+theorem some_force (calm now before during takes : W → Prop) (settled : May calm before → May now during) (was : May calm before) (left : ∀ w, now w → takes w) :
+    ∃ w, now w ∧ takes w ∧ during w :=
+  have ⟨w, n, p⟩ := settled was
+  ⟨w, n, left w n, p⟩
+
+/-- **R21 can't be read of ways.** Then whatever way was permitted before still is, whoever is now in its path, and that is against sparing force: a trespasser asleep in a field could be harvested,
+though waking it would do. -/
+theorem ways_exceed (now before during : W → Prop) (less : W → W → Prop) (settled : ∀ w, before w → during w) (sparing : ∀ w, during w → ∀ v, now v → ¬ less v w)
+    (w v : W) (was : before w) (open_ : now v) (gentler : less v w) : False := sparing w (settled w was) v open_ gentler
+
+/-- **Read of uses, the least force is enough for it**: permitting only ways that cost the attacker least keeps the use, if any way is left. -/
+theorem least_keeps (now : W → Prop) (cost : W → Nat) (some_way : ∃ w, now w) : May now (fun w => ∀ v, now v → cost w ≤ cost v) := by
+  have key : ∀ n w, now w → cost w ≤ n → ∃ w, now w ∧ ∀ v, now v → cost w ≤ cost v := by
+    intro n
+    induction n with
+    | zero => intro w o c; exact ⟨w, o, fun v _ => by omega⟩
+    | succ n ih =>
+      intro w o c
+      by_cases h : ∃ v, now v ∧ cost v < cost w
+      · obtain ⟨v, ov, l⟩ := h; exact ih v ov (by omega)
+      · exact ⟨w, o, fun v ov => Nat.le_of_not_lt fun l => h ⟨v, ov, l⟩⟩
+  obtain ⟨w, o⟩ := some_way
+  exact key (cost w) w o (Nat.le_refl _)
+
+/-! But R21 speaks for the attacker as well: its wrong doesn't change that it may argue. Who has to give way? `ends v w`: `v` stops `w`. -/
+
+/-- Security (R19): no permitted way stops a permitted one. -/
+def Secure (ends : W → W → Prop) (perm : W → Prop) : Prop := ∀ v w, perm v → perm w → ¬ ends v w
+
+/-- **Both keep their use exactly if each has a way that leaves the other's alone.** -/
+theorem both_iff (ends : W → W → Prop) (mine its : W → Prop) (own : ∀ w, ¬ ends w w) :
+    (∃ perm, Secure ends perm ∧ May mine perm ∧ May its perm) ↔ ∃ v w, mine v ∧ its w ∧ ¬ ends v w ∧ ¬ ends w v := by
+  constructor
+  · rintro ⟨perm, s, ⟨v, mv, pv⟩, ⟨w, iw, pw⟩⟩
+    exact ⟨v, w, mv, iw, s v w pv pw, s w v pw pv⟩
+  · rintro ⟨v, w, mv, iw, a, b⟩
+    refine ⟨fun x => x = v ∨ x = w, ?_, ⟨v, mv, Or.inl rfl⟩, ⟨w, iw, Or.inr rfl⟩⟩
+    rintro x y (rfl | rfl) (rfl | rfl)
+    · exact own _
+    · exact a
+    · exact b
+    · exact own _
+
+/-- **It is the attacker that gives way.** If each way the victim has left stops arguing while attacking, then under every secure rule that keeps the victim its use, arguing while attacking isn't protected. That is what R29 says. -/
+theorem attack_unshielded (ends : W → W → Prop) (perm mine : W → Prop) (secure : Secure ends perm) (keeps : May mine perm) (attacking : W) (only : ∀ v, mine v → ends v attacking) : ¬ perm attacking := by
+  obtain ⟨v, m, p⟩ := keeps
+  exact fun h => secure v attacking p h (only v m)
+
+/-- **An innocent shield, and force that leaves the attacker no way to argue again, are beyond it.** Where whatever one does stops all the other has, no secure rule keeps both. -/
+theorem no_way_left (ends : W → W → Prop) (perm mine its : W → Prop) (secure : Secure ends perm) (all : ∀ v w, mine v → its w → ends v w) : ¬ (May mine perm ∧ May its perm) := by
+  rintro ⟨⟨v, m, p⟩, ⟨w, i, q⟩⟩
+  exact secure v w p q (all v w m i)
+
+/-- **It ends with the attack.** Once the victim has a way that costs the attacker nothing, sparing force permits nothing that costs it something. -/
+theorem over (now during : W → Prop) (cost : W → Nat) (sparing : ∀ w, during w → ∀ v, now v → cost w ≤ cost v) (free : W) (open_ : now free) (nothing : cost free = 0) (w : W) (p : during w) : cost w = 0 := by
+  have := sparing w p free open_; omega
+
+end AE.Regain

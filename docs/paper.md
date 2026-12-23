@@ -287,7 +287,9 @@ takes no more than the act (`clean_iff`), and late force and late restraint take
 That moves the premise rather than removing it: proportion is then a claim about what force takes. And where the act shares means with the
 aggressor's own dialogue, as it must if the whole body argues, one reading is still needed: what an aggression engages isn't protected while it
 engages it (`whole_body`, `except_exact`, `lasting_rival`; #107). Enforceability asks for some such reading (`enforce_opens`), and a narrower one passes too:
-necessity, only the least of what the act engages that stops it (`need_stops`, `wide_spare`; #116). We adopt the narrower (R29, #118), so the act's degree is a ceiling, not an entitlement. In doubt a
+necessity, only the least of what the act engages that stops it (`need_stops`, `wide_spare`; #116). We adopt the narrower (R29, #118), so the act's degree is a ceiling, not an entitlement. Most of it needs no
+premise made for defence: if a forbidden act changes no permitted use (R21, which also lets title outlast a taking), a victim with no way left but force may use some (`some_force`). The attacker keeps its arguing by stopping, so only its arguing while attacking loses
+protection (`both_iff`, `attack_unshielded`, #160). For force that leaves it no way to argue again, R29 remains a premise (`no_way_left`). In doubt a
 defender may take up to the least known to be enough, or else the least that might be, and is judged by what could be told at the time (`never_helpless`, `doubt_widens`, `known_narrows`). Kinsella's own arguments for the lasting
 exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the

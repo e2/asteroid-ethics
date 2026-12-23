@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#159). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#160). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -880,9 +880,46 @@ fn liars() -> Check {
     Ok(cases)
 }
 
+/// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
+/// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
+/// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
+fn regain() -> Check {
+    let mut cases = 0;
+    for code in 0u32..1 << 12 {
+        // `ends[v]`: the ways that `v` stops, never itself
+        let mut ends = [0u32; 4];
+        let mut bit = 0;
+        for (v, stopped) in ends.iter_mut().enumerate() {
+            for w in (0..4).filter(|&w| w != v) {
+                *stopped |= (code >> bit & 1) << w;
+                bit += 1;
+            }
+        }
+        let secure = |perm: u32| (0..4).all(|v| perm >> v & 1 == 0 || ends[v] & perm == 0);
+        let mut both = false;
+        for perm in 0..16u32 {
+            cases += 1;
+            if !secure(perm) || perm & 0b0011 == 0 {
+                continue;
+            }
+            both |= perm & 0b1100 != 0;
+            for w in 2..4 {
+                if ends[0] & ends[1] >> w & 1 == 1 && perm >> w & 1 == 1 {
+                    return fail("the attack is shielded", (code, perm));
+                }
+            }
+        }
+        let apart = (0..2).any(|v| (2..4).any(|w| ends[v] >> w & 1 == 0 && ends[w] >> v & 1 == 0));
+        if both != apart {
+            return fail("both keep their use", code);
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 25] = [
+    let checks: [(&str, &str, fn() -> Check); 26] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -908,6 +945,7 @@ pub fn report() -> String {
         ("whom a ship's owner may put out", "#157", aboard),
         ("title read off a ledger of signed entries", "#158", ledger),
         ("liars and the ledger", "#159", liars),
+        ("defence: who has to give way", "#160", regain),
     ];
     for (what, result, check) in checks {
         out += &match check() {

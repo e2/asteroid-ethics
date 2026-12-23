@@ -14,7 +14,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
-| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | holds |
+| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: defence that leaves the attacker able to argue follows from the premise that gives title its persistence (R21, #160); lethal force and holding a killer still need premises of their own |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139) |
@@ -304,6 +304,13 @@ refuses (`wide_spare`). So proportionate defence, up to the act's degree whether
 **Necessity adopted (#118).** The author took the narrower reading: an act doesn't shield what must be taken to stop it (R29 as it now stands). The act's degree is then a
 ceiling. In doubt a defender may take up to the least known to be enough, or else the least that might be, and is judged by what could be told at the time (`doubt_widens`). The
 premise asks less than before, and it is still a premise. It also told against the model's own kernel, which removed a killer though disabling would stop it (`removal_excluded`, #121).
+
+**A ground that wasn't made for defence (#160).** R21 says that a forbidden act changes nothing the rule permits. It is what lets title outlast a taking. Read of uses, it also says that an attack can't take away the victim's use of its own.
+If nothing but force would restore that use, some force is permitted (`some_force`), and the least will do (`least_keeps`). R21 speaks for the attacker too, but the attacker can keep its arguing by stopping, and the victim has no such way (`both_iff`).
+So what isn't protected is arguing while attacking (`attack_unshielded`), and that is R29. The exemption is then no amendment for that part of defence.
+
+What this doesn't reach is force that leaves the attacker no way to argue again. There both can't be kept (`no_way_left`), and killing in defence, where nothing less would do, still rests on R29 as a premise. A critic may also deny that removing whoever is in the way
+is a way of using one's own. The reply is that recovering a stolen thing needs the same step. And R21 now carries title and defence both, so rejecting it costs more, and so does being wrong about it.
 
 **Holding a killer (#128).** The kernel now holds a killer until the heir pardons it. That is force on a body after the act, which the test with F10 refutes, so it rests on a further premise adopted for this case (R7‴): that the doubt
 whether an attack is over falls on the attacker (`doubt_holds`). With the doubt on the others nobody could ever be held (`proof_frees`). A critic may say that here the argument bends to what a community needs.

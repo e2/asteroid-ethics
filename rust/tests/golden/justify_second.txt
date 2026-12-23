@@ -26,6 +26,7 @@ results proved in Lean, written a second time and tested over small cases
   whom a ship's owner may put out                  #157        holds in all 256 cases
   title read off a ledger of signed entries        #158        holds in all 265237 cases
   liars and the ledger                             #159        holds in all 1133628 cases
+  defence: who has to give way                     #160        holds in all 65536 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
