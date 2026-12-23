@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#163). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#164). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -988,9 +988,35 @@ fn blameless() -> Check {
     if fair == [(0b1000_1000, 0b0100_0000, true)] { Ok(cases) } else { fail("which rules are left", fair) }
 }
 
+/// How much force (#164): an attack and the only force that stops it, each costing its target nothing, its arguing for a time, or for good; and a measure of
+/// which losses count. Who is deprived by striking and by suffering is listed, and the choice at fault is found by comparing the two lists.
+fn stakes() -> Check {
+    let mut cases = 0;
+    for measure in 1..=2 {
+        for force in 0..=2 {
+            for attack in 0..=2 {
+                cases += 1;
+                // bit 0: the attacker is deprived; bit 1: the victim is
+                let strike = u32::from(force >= measure);
+                let suffer = u32::from(attack >= measure) << 1;
+                let faulted = |this: u32, other: u32| other & !this == 0 && this & !other != 0;
+                let too_much = faulted(strike, suffer);
+                if too_much != (force >= measure && attack < measure) || faulted(suffer, strike) != (attack >= measure && force < measure) {
+                    return fail("which choice is at fault", (measure, force, attack));
+                }
+                // killing: over goods never; against a passing seizure, as the measure has it; against killing, not at fault
+                if force == 2 && too_much != [true, measure == 2, false][attack] {
+                    return fail("killing", (measure, attack));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 29] = [
+    let checks: [(&str, &str, fn() -> Check); 30] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1020,6 +1046,7 @@ pub fn report() -> String {
         ("the speaker's own contradiction", "#161", standing),
         ("killing in defence", "#162", lethal),
         ("a danger that has done no wrong", "#163", blameless),
+        ("how much force is too much", "#164", stakes),
     ];
     for (what, result, check) in checks {
         out += &match check() {

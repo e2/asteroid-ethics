@@ -17251,3 +17251,71 @@ theorem guardian (hold kill : Bool → Bool → Bool → Bool) (f : Fair hold ki
   ⟨fun d h => (exactly _).2 (f.clean d h), fun r => by have := (exactly _).1 r; rw [f.stop] at this; cases this⟩
 
 end AE.Blameless
+
+/-! ## How much force (#164)
+
+R18: a justified rule lets nobody be deprived of what it argues from, its body first of all. R20: a failure counts against a rule only if some other would do better in the same situation. -/
+
+namespace AE.Stakes
+
+/-- `lost c p`: under choice `c`, `p` is deprived of arguing. A choice is at fault if another deprives nobody it doesn't, and spares someone it deprives. -/
+def Faulted {C P : Type} (lost : C → P → Prop) (c : C) : Prop := ∃ c', (∀ p, lost c' p → lost c p) ∧ ∃ p, lost c p ∧ ¬ lost c' p
+
+/-- An attack that only this force would stop. Two choices: `true` to use it, `false` to suffer the attack; two robots: `true` the attacker, `false` the victim. `takes`: the force deprives the attacker of arguing; `ends`: the attack deprives the victim of it. -/
+def lost (takes ends : Prop) : Bool → Bool → Prop
+  | true, true => takes
+  | false, false => ends
+  | _, _ => False
+
+/-- **Force that deprives is at fault exactly if the attack doesn't.** -/
+theorem force_faulted (takes ends : Prop) : Faulted (lost takes ends) true ↔ takes ∧ ¬ ends := by
+  constructor
+  · rintro ⟨c, sub, p, l, n⟩
+    cases c
+    · cases p
+      · exact l.elim
+      · exact ⟨l, fun e => sub false e⟩
+    · exact absurd l n
+  · rintro ⟨t, e⟩
+    exact ⟨false, fun p l => by cases p; exact absurd l e; exact l.elim, true, t, id⟩
+
+/-- **Having the attack suffered is at fault exactly if it deprives and the force doesn't.** -/
+theorem suffering_faulted (takes ends : Prop) : Faulted (lost takes ends) false ↔ ends ∧ ¬ takes := by
+  constructor
+  · rintro ⟨c, sub, p, l, n⟩
+    cases c
+    · exact absurd l n
+    · cases p
+      · exact ⟨l, fun t => sub true t⟩
+      · exact l.elim
+  · rintro ⟨e, t⟩
+    exact ⟨true, fun p l => by cases p; exact l.elim; exact absurd l t, false, e, id⟩
+
+/-- **So killing has its ceiling without R7**: with #162's other conditions, it is permitted exactly for a wrong that would deprive someone of arguing and that nothing less stops. -/
+theorem lethal_ceiling {A : Type} (may ends less kill : A → Prop) (safe : ∀ a, may a → ¬ kill a) (spared : ∀ a, less a → ¬ kill a)
+    (defended : ∀ a, ¬ may a → ends a → ¬ less a → kill a) (unfaulted : ∀ a, kill a → ¬ Faulted (lost True (ends a)) true) (a : A) : kill a ↔ ¬ may a ∧ ends a ∧ ¬ less a := by
+  refine ⟨fun k => ⟨fun m => safe a m k, ?_, fun l => spared a l k⟩, fun ⟨m, e, l⟩ => defended a m e l⟩
+  by_cases e : ends a
+  · exact e
+  · exact absurd ((force_faulted _ _).2 ⟨trivial, e⟩) (unfaulted a k)
+
+/-! *What is it to be deprived?* Losses: 0 none, 1 for a time, 2 for good. A measure says from which loss on it counts, and it is the same for both. -/
+
+def counts (from_ loss : Nat) : Prop := from_ ≤ loss
+
+/-- **For good only**: killing is too much against a seizure that everyone can tell will pass, and holding is never too much. -/
+theorem for_good : Faulted (lost (counts 2 2) (counts 2 1)) true ∧ ∀ ends, ¬ Faulted (lost (counts 2 1) ends) true := by
+  simp [force_faulted, counts]
+
+/-- **For a time too**: killing isn't too much against such a seizure, and to hold someone so that it can't argue is too much against one that takes only goods. -/
+theorem for_a_time : ¬ Faulted (lost (counts 1 2) (counts 1 1)) true ∧ Faulted (lost (counts 1 1) (counts 1 0)) true := by
+  simp [force_faulted, counts]
+
+/-- **Nobody may be killed over goods, by either**, where their loss leaves the victim able to argue. -/
+theorem goods (from_ : Nat) (pos : 0 < from_) (le : from_ ≤ 2) : Faulted (lost (counts from_ 2) (counts from_ 0)) true := by
+  rw [force_faulted]; exact ⟨le, Nat.not_le.2 pos⟩
+
+/-- **Below that nothing is said**: force that leaves the attacker able to argue is never at fault, a broken arm for an apple included. -/
+theorem finer_open (ends : Prop) : ¬ Faulted (lost False ends) true := by simp [force_faulted]
+
+end AE.Stakes
