@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#162). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#163). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -963,9 +963,34 @@ fn lethal() -> Check {
     if slight { Ok(cases) } else { fail("the ceiling is needed", 0) }
 }
 
+/// A danger that has done no wrong (#163): every pair of rules, one on holding and one on killing, over whether the danger is its own wrong, whether there is
+/// one, and whether holding is enough. One pair meets the conditions; if no danger may be left to take a life, none does.
+fn blameless() -> Check {
+    let (mut cases, mut fair) = (0, vec![]);
+    for hold in 0..256u32 {
+        for kill in 0..256u32 {
+            cases += 1;
+            let (mut meets, mut helpless) = (true, false);
+            for s in 0..8 {
+                let (wrong, danger, enough) = (s & 4 != 0, s & 2 != 0, s & 1 != 0);
+                let (h, k) = (hold >> s & 1 == 1, kill >> s & 1 == 1);
+                meets &= !(k && (!wrong || !danger || enough)) && !(h && (!danger || !enough));
+                meets &= h || !(danger && enough);
+                meets &= k || !(wrong && danger && !enough);
+                helpless |= danger && !h && !k;
+            }
+            if meets {
+                fair.push((hold, kill, helpless));
+            }
+        }
+    }
+    // held in cases 3 and 7, killed in case 6, and somebody left helpless
+    if fair == [(0b1000_1000, 0b0100_0000, true)] { Ok(cases) } else { fail("which rules are left", fair) }
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 28] = [
+    let checks: [(&str, &str, fn() -> Check); 29] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -994,6 +1019,7 @@ pub fn report() -> String {
         ("defence: who has to give way", "#160", regain),
         ("the speaker's own contradiction", "#161", standing),
         ("killing in defence", "#162", lethal),
+        ("a danger that has done no wrong", "#163", blameless),
     ];
     for (what, result, check) in checks {
         out += &match check() {

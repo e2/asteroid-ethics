@@ -320,7 +320,8 @@ is a way of using one's own. The reply is that recovering a stolen thing needs t
 least force and a ceiling it is the only rule (`lethal_only`). The robber's "pay or die" isn't like it, since paying gives up what one may keep (`robber`).
 
 What remains is less than before and still real. *How much:* without a ceiling the same argument lets an apple thief be killed where nothing else would stop it (`no_ceiling`), so proportion rests on R7. *Afterwards:* holding a killer rests on R7‴. *No choice:* against a body
-that is thrown, faulty or used as a shield the argument gives nothing (`no_choice`). Through a shield the model permits no force, a danger that can't understand may be disarmed (#146), and whether it may be killed where nothing less would do is open. Many will find a helpless victim hard to accept. And a critic may say that a permission lost for good wasn't kept, whoever lost it.
+that is thrown, faulty or used as a shield the argument gives nothing (`no_choice`). Through a shield the model permits no force, a danger that has done no wrong may be disarmed or held and never killed (the author's decision, #163). Where that isn't enough its victims are lost (`price`), and its guardian may even
+resist them (`guardian`). Many will find that hard to accept; the only other choice is to kill someone blameless (`one_or_other`). And a critic may say that a permission lost for good wasn't kept, whoever lost it.
 
 **Holding a killer (#128).** The kernel now holds a killer until the heir pardons it. That is force on a body after the act, which the test with F10 refutes, so it rests on a further premise adopted for this case (R7‴): that the doubt
 whether an attack is over falls on the attacker (`doubt_holds`). With the doubt on the others nobody could ever be held (`proof_frees`). A critic may say that here the argument bends to what a community needs.

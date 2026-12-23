@@ -17215,3 +17215,39 @@ theorem no_choice (can grave less kill : A → Prop) (all : ∀ a, can a → gra
   exact ⟨a, c, (all a c).1, (all a c).2, k⟩
 
 end AE.Lethal
+
+/-! ## A danger that has done no wrong (#163)
+
+An infant with a detonator, a robot whose body a fault drives. `wrong`: the danger is its own wrong; `danger`: it will cost a life if nothing is done; `held`: restraining or disarming it is enough. `hold`, `kill`: what the rule permits against it. -/
+
+namespace AE.Blameless
+
+/-- What is asked. `clean`: nobody is killed for what isn't its own wrong. `idle`: nothing is done to one that is no danger. `spared`: no killing where holding is enough. `useless`: no holding that wouldn't help. `stop`: where holding is enough, a danger may be held, whoever it is. `defended`: a wrongful one that holding can't stop may be killed (#162). -/
+structure Fair (hold kill : Bool → Bool → Bool → Bool) : Prop where
+  clean : ∀ d h, kill false d h = false
+  idle : ∀ w h, hold w false h = false ∧ kill w false h = false
+  spared : ∀ w d, kill w d true = false
+  useless : ∀ w d, hold w d false = false
+  stop : ∀ w, hold w true true = true
+  defended : kill true true false = true
+
+/-- **One rule is left**: hold whoever is a danger, blameless or not, if that is enough; kill only a wrongful one, and only if it isn't. -/
+theorem blameless_only (hold kill : Bool → Bool → Bool → Bool) (f : Fair hold kill) (w d h : Bool) : hold w d h = (d && h) ∧ kill w d h = (w && d && !h) := by
+  cases w <;> cases d <;> cases h <;> simp [f.clean, f.idle, f.spared, f.useless, f.stop, f.defended]
+
+/-- **The price**: where holding a blameless danger isn't enough, nothing may be done, and a life is lost. -/
+theorem price (hold kill : Bool → Bool → Bool → Bool) (f : Fair hold kill) : hold false true false = false ∧ kill false true false = false := by
+  simp [blameless_only hold kill f]
+
+/-- **No rule avoids it that kills nobody blameless**: it is that or a helpless victim. -/
+theorem one_or_other (kill : Bool → Bool → Bool → Bool) : ¬ ((∀ d h, kill false d h = false) ∧ ∀ w, kill w true false = true) := by
+  rintro ⟨c, s⟩
+  have := c true false
+  rw [s false] at this; cases this
+
+/-- **Holding a blameless one is no wrong to be resisted, killing it is.** If one may be defended against exactly what the rule forbids, its guardian may stop whoever would kill it, and may not stop whoever holds it where that is enough. -/
+theorem guardian (hold kill : Bool → Bool → Bool → Bool) (f : Fair hold kill) (resist : Bool → Prop) (exactly : ∀ b, resist b ↔ b = false) :
+    (∀ d h, resist (kill false d h)) ∧ ¬ resist (hold false true true) :=
+  ⟨fun d h => (exactly _).2 (f.clean d h), fun r => by have := (exactly _).1 r; rw [f.stop] at this; cases this⟩
+
+end AE.Blameless

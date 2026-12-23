@@ -61,6 +61,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Idle prohibition** (R30, #109): one whose lifting would leave a rule's other conditions met.
 - **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue. Asked for by R18′, which a community may adopt; the model no longer does (#154).
 - **Equal standing in argument** (#161): everyone a rule binds may propose it, after any history. The model's test puts this in terms of means. It is a normative premise (the universality in publicity), and not something a speaker denies on pain of contradiction.
+- **Blameless danger** (#163): someone that will cost a life through no wrong of its own, as everybody can tell. It may be disarmed or held, and never killed.
 - **Shared ledger** (#158): a record of first uses and signed transfers, kept by those that joined it. It shows whose a thing is and doesn't make it so. Joining takes a deposit, which holds a member to the duties it took on.
 - **Banishment** (#158): leave to be on the members' land, withdrawn. It takes nothing that is the banished one's own.
 - **Sure** (#156): true in every way things may be, for all others can tell. A doubt counts if some finding could settle it. Whoever acts against another has to be sure, unless the other made the doubt by its own wrong.
