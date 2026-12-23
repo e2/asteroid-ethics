@@ -155,7 +155,7 @@ in a way the proofs can't show:
 | "A forbidden act changes nothing" speaks of uses, and removing whoever is in the way is a way of using one's own | #160 | Is this R29 under another name? |
 | Who does only what it may keeps its permission, though it is lost for good if it does otherwise | #162 | Is a permission kept if one can lose it for good? |
 | The losses that count are those no goods can answer: the ability to argue, lasting harm to the body, great pain (*confirmed*) | #164, #167 | Why these? A thief that is never found leaves only an empty claim |
-| A doubt whether one will ever argue counts if somebody that looked so turned out to argue (*confirmed*; how alike they must be isn't) | #168 | How alike must two cases be? The first of a new kind isn't protected |
+| A doubt whether one will ever argue counts if somebody that looked so turned out to argue (*confirmed*, and with it that a difference between two cases counts only if it is known to rule arguing out) | #168 | Is that the right measure of how alike two cases must be? The first of a new kind isn't protected |
 | A hold with no end in the held's own hands takes its body for good | #169 | Does "it could show that it is over" give a real way out? |
 | Impartiality is a premise, and with it the contradiction is each speaker's own | #161 | Is it Hoppe's first filter, or more than he grants? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
