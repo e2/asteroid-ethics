@@ -24,6 +24,7 @@ results proved in Lean, written a second time and tested over small cases
   strangers: ask to stand down first               #146        holds in all 1048576 cases
   one standard of proof, and no degree short of it #156        holds in all 1228 cases
   whom a ship's owner may put out                  #157        holds in all 256 cases
+  title read off a ledger of signed entries        #158        holds in all 265237 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

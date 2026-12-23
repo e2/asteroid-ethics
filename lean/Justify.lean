@@ -16850,3 +16850,19 @@ theorem lifeboat {R : Type} (f : R → Bool → Bool → Bool → Bool) (h : ∀
   (h x).no_strike _
 
 end AE.Aboard
+
+namespace AE.Aboard
+
+/-- **Whose breathing costs the others their lives** (#157). `wrong`: it is there by its own wrong; `costs`: its staying costs a life; `lesser`: less than putting it
+out would save them. If nobody is struck for what isn't its own wrong, nor needlessly, and the others may save themselves otherwise, one rule is left. -/
+theorem air (f : Bool → Bool → Bool → Bool) (own : ∀ c l, f false c l = false) (needed : ∀ w l, f w false l = false) (least : ∀ w c, f w c true = false)
+    (save : f true true false = true) (wrong costs lesser : Bool) : f wrong costs lesser = (wrong && costs && !lesser) := by
+  cases wrong
+  · simpa using own costs lesser
+  · cases costs
+    · simpa using needed true lesser
+    · cases lesser
+      · simpa using save
+      · simpa using least true true
+
+end AE.Aboard

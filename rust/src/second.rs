@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#157). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#158). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -778,9 +778,66 @@ fn aboard() -> Check {
     if kept == [true] { Ok(256) } else { fail("not one rule", kept) }
 }
 
+/// A ledger of signed entries. Every history of up to 6 steps by three robots with one thing: use it, let it go, hand it over. Its owner is
+/// followed directly, and read off a ledger that misses any of the uses that found it owned. If who let go or handed over isn't entered, and the
+/// owner is taken to have done it, the ledger is wrong somewhere.
+fn ledger() -> Check {
+    #[derive(Clone, Copy)]
+    enum E {
+        Took(u8),
+        Lets(u8),
+        Hands(u8, u8),
+    }
+    struct At {
+        hand: Option<u8>,
+        owner: Option<u8>,
+    }
+    fn read(log: &[E]) -> Option<u8> {
+        let mut owner = None;
+        for e in log {
+            owner = match *e {
+                E::Took(x) => owner.or(Some(x)),
+                E::Lets(x) => owner.filter(|&o| o != x),
+                E::Hands(x, z) => if owner.is_none_or(|o| o == x) { Some(z) } else { owner },
+            };
+        }
+        owner
+    }
+    fn go(at: &At, logs: &[Vec<E>], unsigned: Option<u8>, left: u32, cases: &mut u64, misled: &mut bool) -> bool {
+        *cases += logs.len() as u64;
+        *misled |= unsigned != at.owner;
+        if logs.iter().any(|l| read(l) != at.owner) {
+            return false;
+        }
+        if left == 0 {
+            return true;
+        }
+        let with = |e: E| -> Vec<Vec<E>> { logs.iter().map(|l| [&l[..], &[e]].concat()).collect() };
+        let mut ok = true;
+        for x in 0..3 {
+            let mut next = with(E::Took(x));
+            if at.owner.is_some() {
+                next.extend_from_slice(logs);
+            }
+            ok &= go(&At { hand: Some(x), owner: at.owner.or(Some(x)) }, &next, unsigned.or(Some(x)), left - 1, cases, misled);
+        }
+        if let Some(h) = at.hand {
+            let his = at.owner.is_none_or(|o| o == h);
+            ok &= go(&At { hand: None, owner: if his { None } else { at.owner } }, &with(E::Lets(h)), None, left - 1, cases, misled);
+            for z in 0..3 {
+                ok &= go(&At { hand: Some(z), owner: if his { Some(z) } else { at.owner } }, &with(E::Hands(h, z)), Some(z), left - 1, cases, misled);
+            }
+        }
+        ok
+    }
+    let (mut cases, mut misled) = (0, false);
+    let ok = go(&At { hand: None, owner: None }, &[vec![]], None, 6, &mut cases, &mut misled);
+    if ok && misled { Ok(cases) } else { fail("the ledger, or its unsigned rival", (ok, misled)) }
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 23] = [
+    let checks: [(&str, &str, fn() -> Check); 24] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -804,6 +861,7 @@ pub fn report() -> String {
         ("strangers: ask to stand down first", "#146", asking),
         ("one standard of proof, and no degree short of it", "#156", proof),
         ("whom a ship's owner may put out", "#157", aboard),
+        ("title read off a ledger of signed entries", "#158", ledger),
     ];
     for (what, result, check) in checks {
         out += &match check() {
