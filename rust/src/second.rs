@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#181). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#182). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1313,6 +1313,35 @@ fn unasked() -> Check {
     Ok(cases)
 }
 
+/// A danger that has hurt nobody yet (#182): leaving it, a milder and a stronger way to stop it; two ways things may be, two robots that may be hit and may have
+/// agreed, what a stop takes that can't be made good, and every permission.
+fn mere_danger() -> Check {
+    let mut cases = 0;
+    let settings = || (1..4u32).flat_map(|c| (0..4u32).flat_map(move |a| (0..16u32).map(move |t| (c, a, t))));
+    for (could, agreed, takes) in settings() {
+        for hits in 0..4096u32 {
+            let comes = |o: u32, w: u32| hits >> (4 * o + 2 * w) & 3 & !agreed != 0;
+            let ways = || (0..2u32).filter(|w| could >> w & 1 == 1);
+            let harms = |o: u32| ways().any(|w| takes >> (2 * (o - 1) + w) & 1 == 1);
+            let needed = |o: u32| (0..o).all(|m| ways().any(|w| comes(m, w) && !comes(o, w)));
+            let mut fits = vec![];
+            for may in 0..4u32 {
+                cases += 1;
+                if (1..3).all(|o| (may >> (o - 1) & 1 == 1) == (!harms(o) && needed(o))) {
+                    fits.push(may);
+                }
+            }
+            if fits.len() != 1 {
+                return fail("one rule", (could, agreed, takes, hits));
+            }
+            if fits[0] != 0 && ways().all(|w| !comes(0, w)) {
+                return fail("nobody threatened", (could, agreed, takes, hits));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1597,7 +1626,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 46] = [
+    let checks: [(&str, &str, fn() -> Check); 47] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1644,6 +1673,7 @@ pub fn report() -> String {
         ("a ground for the aggressor's risk", "#179", ground),
         ("by another's hand", "#180", anothers_hand),
         ("one that can't be asked", "#181", unasked),
+        ("a danger that has hurt nobody", "#182", mere_danger),
     ];
     for (what, result, check) in checks {
         out += &match check() {

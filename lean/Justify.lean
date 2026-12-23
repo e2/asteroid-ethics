@@ -18427,3 +18427,66 @@ theorem cant_tell (agrees : W → Prop) (may : W → Prop) (v w : W) (a : agrees
   fun h => h.2 w b (alike.1 (h.1 v a))
 
 end AE.Unasked
+
+/-! ## A danger that has hurt nobody yet (#182)
+
+Explosives kept next door. Nobody has done wrong, and for all others can tell they may go off. `hits o w r`: if `o` is done and things are as in `w`, `r` suffers what can't be made good (#167). `takes o w`: `o` costs the
+one that is stopped such a loss. `agreed r`: it took the danger on, by its word, by coming to it knowing, or by putting the like on others itself. `rest`: the thing is left as it is. `milder m o`: `m` interferes less.
+* To be sure first is to wait for the blast (`sure_waits`). To go by any doubt, whoever agreed to what, stops everything (`any_doubt_stops_all`).
+* Let the doubt fall where it can be undone. Then one rule is left (`stop_only`): never by what can't be made good, and only where nothing milder keeps those that didn't agree as safe.
+* So nothing is stopped that threatens nobody who didn't agree (`none_threatened`), nor where a look, a move or a wall would do (`milder_first`). What was stopped is no worse off exactly if its cost is made good (`made_good`). -/
+
+namespace AE.Undo
+
+variable {W O R : Type}
+
+/-- Somebody that didn't agree suffers what can't be made good. -/
+def Comes (hits : O → W → R → Prop) (agreed : R → Prop) (o : O) (w : W) : Prop := ∃ r, ¬ agreed r ∧ hits o w r
+
+/-- However things may be, `m` keeps them as safe as `o`. -/
+def AsSafe (could : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (m o : O) : Prop := ∀ w, could w → Comes hits agreed m w → Comes hits agreed o w
+
+structure Stop (could : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop) : Prop where
+  /-- one that has done no wrong isn't made to lose, on a doubt, what can't be made good -/
+  spare : ∀ o w, could w → takes o w → ¬ may o
+  /-- where something milder keeps them as safe, the stronger isn't needed -/
+  least : ∀ o m, milder m o → AsSafe could hits agreed m o → ¬ may o
+  /-- otherwise nobody has to bear what can't be made good so that another is spared what can -/
+  bear : ∀ o, (∀ w, could w → ¬ takes o w) → (∀ m, milder m o → ¬ AsSafe could hits agreed m o) → may o
+
+/-- **One rule is left.** -/
+theorem stop_only (could : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop) (s : Stop could hits agreed takes milder may) (o : O) :
+    may o ↔ (∀ w, could w → ¬ takes o w) ∧ ∀ m, milder m o → ¬ AsSafe could hits agreed m o :=
+  ⟨fun p => ⟨fun w c t => s.spare o w c t p, fun m a b => s.least o m a b p⟩, fun h => s.bear o h.1 h.2⟩
+
+/-- The rule meets its conditions. -/
+theorem stop_meets (could : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (takes : O → W → Prop) (milder : O → O → Prop) :
+    Stop could hits agreed takes milder (fun o => (∀ w, could w → ¬ takes o w) ∧ ∀ m, milder m o → ¬ AsSafe could hits agreed m o) :=
+  ⟨fun _ w c t p => p.1 w c t, fun _ m a b p => p.2 m a b, fun _ a b => ⟨a, b⟩⟩
+
+/-- **Where nobody that didn't agree is threatened, nothing may be stopped**: where all put the like on each other, for one. -/
+theorem none_threatened (could : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop) (s : Stop could hits agreed takes milder may) (rest o : O)
+    (more : milder rest o) (none : ∀ w, could w → ∀ r, hits rest w r → agreed r) : ¬ may o :=
+  s.least o rest more fun w c ⟨r, n, x⟩ => absurd (none w c r x) n
+
+/-- **A look, a move or a wall first**, wherever it keeps them as safe. -/
+theorem milder_first (could : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop) (s : Stop could hits agreed takes milder may) (look o : O)
+    (less : milder look o) (does : ∀ w, could w → ∀ r, ¬ agreed r → ¬ hits look w r) : ¬ may o :=
+  s.least o look less fun w c ⟨r, n, x⟩ => absurd x (does w c r n)
+
+/-- **To be sure first is to wait**: while it may be harmless, nothing may be done (#156). -/
+theorem sure_waits (could harmful : W → Prop) (P : Prop) (s : AE.Proof.Standard could harmful (fun _ => False) P) (w : W) (c : could w) (harmless : ¬ harmful w) : ¬ P := s.shield w c harmless id
+
+/-- **Any doubt stops everything**: if nothing counts as having agreed, whatever may ever hit anyone may be stopped, wherever that surely averts it, costs what can be made good, and only leaving it alone is milder. -/
+theorem any_doubt_stops_all {E : Type} (could : W → Prop) (hits : E → Bool → W → R → Prop) (may : E → Bool → Prop)
+    (s : ∀ e, Stop could (hits e) (fun _ => False) (fun _ _ => False) (fun m o => m = false ∧ o = true) (may e))
+    (doubt : ∀ e, ∃ w, could w ∧ ∃ r, hits e false w r) (averts : ∀ e w r, ¬ hits e true w r) (e : E) : may e true :=
+  (s e).bear true (fun _ _ => id) fun m a b => by
+    obtain ⟨w, c, r, x⟩ := doubt e
+    obtain ⟨q, _, y⟩ := b w c ⟨r, id, a.1 ▸ x⟩
+    exact averts e w q y
+
+/-- **Made good, it is no worse off**, and only then. -/
+theorem made_good (had cost paid : Nat) (l : cost ≤ had) : had ≤ had - cost + paid ↔ cost ≤ paid := by omega
+
+end AE.Undo

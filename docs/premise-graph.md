@@ -174,6 +174,7 @@ on its own line.
 | A ground for the aggressor's risk (#179) | R5, R15, R21, R25 |
 | By another's hand (#180) | R5, R7″, R15, R21, R25 |
 | One that can't be asked (#181) | R5, R18, R25, R28, R31 |
+| A danger that has hurt nobody yet (#182) | argumentative justification, universality, R17, R18, R19, R20, R21, R23, R25, R28, R31, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -377,6 +378,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #179 | result | A ground for the aggressor's risk |
 | #180 | result | By another's hand |
 | #181 | result | One that can't be asked |
+| #182 | result | A danger that has hurt nobody yet |
 
 ## The dependencies
 
@@ -532,6 +534,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #179 | used by | R5 + R15 + R21 + R25 | `kept_iff`, `same_as_risk`, `standard_iff`, `widest`, `both_ask` |
 | #180 | used by | R5 + R7″ + R15 + R21 + R25 | `each_whole`, `no_shares`, `both_cover`, `falls_on_author`, `advice_free` |
 | #181 | used by | R5 + R18 + R25 + R28 + R31 | `unasked_only`, `own_sake`, `ask_first`, `light_touch`, `grave_sure`, `cant_tell` |
+| #182 | used by | R18 + R20 + R24 + R25 + R28 + R31 | `stop_only`, `none_threatened`, `milder_first`, `sure_waits`, `any_doubt_stops_all`, `made_good` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
