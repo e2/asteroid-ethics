@@ -173,6 +173,7 @@ on its own line.
 | Pain, and a death (#178) | R7″, R25, R31 |
 | A ground for the aggressor's risk (#179) | R5, R15, R21, R25 |
 | By another's hand (#180) | R5, R7″, R15, R21, R25 |
+| One that can't be asked (#181) | R5, R18, R25, R28, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -375,6 +376,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #178 | result | Pain, and a death |
 | #179 | result | A ground for the aggressor's risk |
 | #180 | result | By another's hand |
+| #181 | result | One that can't be asked |
 
 ## The dependencies
 
@@ -529,6 +531,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #178 | used by | R7″ + R25 + R31 | `no_ceiling`, `word_bounded`, `waiting_never`, `own_offer` |
 | #179 | used by | R5 + R15 + R21 + R25 | `kept_iff`, `same_as_risk`, `standard_iff`, `widest`, `both_ask` |
 | #180 | used by | R5 + R7″ + R15 + R21 + R25 | `each_whole`, `no_shares`, `both_cover`, `falls_on_author`, `advice_free` |
+| #181 | used by | R5 + R18 + R25 + R28 + R31 | `unasked_only`, `own_sake`, `ask_first`, `light_touch`, `grave_sure`, `cant_tell` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

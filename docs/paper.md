@@ -459,6 +459,8 @@ at every length, `consent_test`, `consent_enf`).
   threatener's (duress); under that reading the threatener answers and the hand is excused. Either way the
   victim may take its good back from the hand. Exactly the threats to do what one may not do void a handing over, so "or I won't deal with you" voids nothing (`void_only`, #176). A ledger's entry doesn't show the threat (`same_entry`); a delay before it takes effect does if it
   outlasts the threat (`outlasts`).
+- **One that can't be asked.** By the rule of leave, pulling an unconscious person out of the water is a wrong, and to be sure that it would agree is too much to ask (`sure_saves_nobody`, #181). We read what leaves it no worse off than
+  being left alone, however things may be, as not done against it. Then it may be helped, by the least that does, for its own sake and not against its word (`unasked_only`, `own_sake`). Nobody has to help.
 - **Firms.** Limited liability is a credit term toward creditors and refuted toward victims, where it would
   make taking pass title. An owner never answers for its robot's unordered act; the author of an order
   answers under the reading that an order carried out is its act. A partner in a common project answers

@@ -18362,3 +18362,67 @@ theorem advice_free (could chose made : W → Prop) (P : Prop) (s : AE.Proof.Sta
   s.shield w c n m
 
 end AE.Word
+
+/-! ## One that can't be asked (#181)
+
+Someone unconscious in the water. To touch it takes its leave (#82), and it can't give any in time. `could w`: for all others can tell, things may be as in `w`. `loses o w l`: there, if `o` is done, it loses `l`, of the losses
+that count (#167): what it could still choose, its life and its body's parts first. `rest`: it is left alone. `milder m o`: `m` does less to it than `o`. `refused`: it said beforehand that it doesn't want this, and hasn't taken it back.
+* An act that, however things may be, leaves it no worse off than being left alone isn't done against it. That is a reading (`Unasked.free`), the measure of #174 applied to the one that is touched.
+* With it one rule is left (`unasked_only`): not against its word, never worse than leaving it, and nothing milder does as well. Asking is milder (`ask_first`).
+* What takes nothing that counts needs only a doubt to go on (`light_touch`); what takes something must surely take no more than it would lose anyway (`grave_sure`). It is for its own sake or not at all (`own_sake`).
+* To be sure that it would agree is too much to ask: nobody would be saved that others can't tell from one who would refuse (`sure_saves_nobody`, `cant_tell`). -/
+
+namespace AE.Unasked
+
+variable {W O L : Type}
+
+/-- However things may be, `o` costs it nothing that `m` wouldn't. -/
+def NoWorse (could : W → Prop) (loses : O → W → L → Prop) (o m : O) : Prop := ∀ w, could w → ∀ l, loses o w l → loses m w l
+
+structure Unasked (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused : O → Prop) (may : O → Prop) : Prop where
+  /-- its own word stands until it takes it back -/
+  word : ∀ o, refused o → ¬ may o
+  /-- what may leave it worse off than being left alone is done against it -/
+  spare : ∀ o, ¬ NoWorse could loses o rest → ¬ may o
+  /-- where something milder surely does as well, the stronger isn't needed -/
+  least : ∀ o m, milder m o → NoWorse could loses m o → ¬ may o
+  /-- anything else isn't done against it -/
+  free : ∀ o, ¬ refused o → NoWorse could loses o rest → (∀ m, milder m o → ¬ NoWorse could loses m o) → may o
+
+/-- **One rule is left.** -/
+theorem unasked_only (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop) (u : Unasked could loses milder rest refused may) (o : O) :
+    may o ↔ ¬ refused o ∧ NoWorse could loses o rest ∧ ∀ m, milder m o → ¬ NoWorse could loses m o :=
+  ⟨fun p => ⟨fun r => u.word o r p, Classical.byContradiction fun n => u.spare o n p, fun m a b => u.least o m a b p⟩, fun h => u.free o h.1 h.2.1 h.2.2⟩
+
+/-- The rule meets its conditions. -/
+theorem unasked_meets (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused : O → Prop) :
+    Unasked could loses milder rest refused (fun o => ¬ refused o ∧ NoWorse could loses o rest ∧ ∀ m, milder m o → ¬ NoWorse could loses m o) :=
+  ⟨fun _ r p => p.1 r, fun _ n p => n p.2.1, fun _ m a b p => p.2.2 m a b, fun _ r n h => ⟨r, n, h⟩⟩
+
+/-- **For its own sake or not at all**: whatever is more than leaving it alone may be done only if it may save it something. -/
+theorem own_sake (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop) (u : Unasked could loses milder rest refused may) (o : O) (more : milder rest o) (p : may o) :
+    ∃ w, could w ∧ ∃ l, loses rest w l ∧ ¬ loses o w l :=
+  Classical.byContradiction fun n => ((unasked_only could loses milder rest refused may u o).1 p).2.2 rest more
+    fun w c l a => Classical.byContradiction fun b => n ⟨w, c, l, a, b⟩
+
+/-- **Ask first**, or wait, wherever that surely does as well. -/
+theorem ask_first (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop) (u : Unasked could loses milder rest refused may) (ask o : O) (a : milder ask o)
+    (in_time : NoWorse could loses ask o) : ¬ may o := u.least o ask a in_time
+
+/-- **What takes nothing that counts needs only that something may be lost**: that whatever is milder may lose it something. -/
+theorem light_touch (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop) (u : Unasked could loses milder rest refused may) (o : O) (r : ¬ refused o)
+    (nothing : ∀ w l, ¬ loses o w l) (doubt : ∀ m, milder m o → ∃ w, could w ∧ ∃ l, loses m w l) : may o :=
+  u.free o r (fun w _ l a => absurd a (nothing w l)) fun m a b => let ⟨w, c, l, d⟩ := doubt m a; nothing w l (b w c l d)
+
+/-- **What takes something has to be sure**: that it would lose this anyway. -/
+theorem grave_sure (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop) (u : Unasked could loses milder rest refused may) (o : O) (p : may o) (l : L)
+    (w : W) (c : could w) (takes : loses o w l) : loses rest w l := ((unasked_only could loses milder rest refused may u o).1 p).2.1 w c l takes
+
+/-- **To ask that one be sure it would agree saves nobody** who, for all others can tell, might refuse (#156). -/
+theorem sure_saves_nobody (could agrees : W → Prop) (P : Prop) (s : AE.Proof.Standard could agrees (fun _ => False) P) (w : W) (c : could w) (n : ¬ agrees w) : ¬ P := s.shield w c n id
+
+/-- **The price**: where others can't tell the two apart, no rule both saves whoever would agree and leaves alone whoever would refuse. -/
+theorem cant_tell (agrees : W → Prop) (may : W → Prop) (v w : W) (a : agrees v) (b : ¬ agrees w) (alike : may v ↔ may w) : ¬ ((∀ x, agrees x → may x) ∧ ∀ x, ¬ agrees x → ¬ may x) :=
+  fun h => h.2 w b (alike.1 (h.1 v a))
+
+end AE.Unasked

@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#180). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#181). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1282,6 +1282,37 @@ fn anothers_hand() -> Check {
     Ok(cases)
 }
 
+/// One that can't be asked (#181): leaving it alone, a milder act and a stronger one; two ways things may be, two kinds of loss, what each costs in each way,
+/// what it has refused, and every permission.
+fn unasked() -> Check {
+    let mut cases = 0;
+    for (could, loses, refused) in (1..4u32).flat_map(|c| (0..4096u32).flat_map(move |l| (0..8u32).map(move |r| (c, l, r)))) {
+        let cost = |o: u32, w: u32| loses >> (4 * o + 2 * w) & 3;
+        let no_worse = |o: u32, m: u32| (0..2).filter(|w| could >> w & 1 == 1).all(|w| cost(o, w) & !cost(m, w) == 0);
+        let said_no = |o: u32| refused >> o & 1 == 1;
+        let needed = |o: u32| (0..o).all(|m| !no_worse(m, o));
+        let fits: Vec<u32> = (0..8u32)
+            .filter(|may| {
+                cases += 1;
+                (0..3).all(|o| {
+                    let p = may >> o & 1 == 1;
+                    !(p && (said_no(o) || !no_worse(o, 0) || !needed(o))) && (p || said_no(o) || !no_worse(o, 0) || !needed(o))
+                })
+            })
+            .collect();
+        let rule = (0..3).filter(|&o| !said_no(o) && no_worse(o, 0) && needed(o)).fold(0, |a, o| a | 1 << o);
+        if fits != [rule] {
+            return fail("one rule", (could, loses, refused));
+        }
+        for o in (1..3).filter(|o| rule >> o & 1 == 1) {
+            if !(0..2).any(|w| could >> w & 1 == 1 && cost(0, w) & !cost(o, w) != 0) {
+                return fail("for its own sake", (could, loses, o));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1566,7 +1597,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 45] = [
+    let checks: [(&str, &str, fn() -> Check); 46] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1612,6 +1643,7 @@ pub fn report() -> String {
         ("pain, and a death", "#178", pain),
         ("a ground for the aggressor's risk", "#179", ground),
         ("by another's hand", "#180", anothers_hand),
+        ("one that can't be asked", "#181", unasked),
     ];
     for (what, result, check) in checks {
         out += &match check() {
