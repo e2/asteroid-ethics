@@ -285,3 +285,38 @@ fn attacks_on_a_life() {
         assert!(again[0] == 0 && again[1] > 0, "{again:?}");
     }
 }
+
+/// Showing that an attack on a life is over (premises.md #169): one that gives up its means to kill, for all to see, is let go and never attacks
+/// a life again; one that only seems to does. Both ways every step stays just.
+#[test]
+fn let_go_when_shown() {
+    use ae::ctx::bit;
+    use ae::params::Showing;
+    use ae::state::wrong;
+    for (showing, again) in [(Showing::Open, false), (Showing::Feigned, true)] {
+        let p = Params { classes: 1, showing, ..Params::default() };
+        check(p, 3);
+        let ctx = Ctx::new(p);
+        let d = bit(ctx.d_unit(0));
+        let (mut free, mut lost_twice) = (0, false);
+        let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+        for rnd in 0..4 {
+            for s in &layer {
+                lost_twice |= s.lost == 2;
+                if s.disarmed & d != 0 {
+                    free += (s.revealed & d == 0) as usize;
+                    assert!(!matches!(s.wrong[0], wrong::KILL | wrong::LIFE), "{s:?}");
+                }
+            }
+            if rnd < 3 {
+                let mut next = FxHashMap::default();
+                for st in &layer {
+                    step(&ctx, st, rnd, &mut next);
+                }
+                layer = next.into_keys().collect();
+            }
+        }
+        assert_eq!(free > 0, !again);
+        assert_eq!(lost_twice, again);
+    }
+}

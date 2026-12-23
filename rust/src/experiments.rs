@@ -3,7 +3,7 @@
 use crate::ctx::{bit, Ctx, DEFER};
 use crate::engine::{f_options, step};
 use crate::outcome::Outcome;
-use crate::params::{Killer, Burdens, Custodians, Custody, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
+use crate::params::{Showing, Killer, Burdens, Custodians, Custody, Defence, Disguise, Params, Preempt, Record, Rule, Rules, RULES};
 use crate::search::{commas, key_of, period, reach, run, Counts, Key, Reach};
 use crate::state::{flag, FAct, State};
 use rayon::prelude::*;
@@ -434,6 +434,16 @@ pub fn killers() -> String {
             let r = crate::search::reach_with(&Ctx::new(Params { life, ..p }), None, false);
             let v = if let Some(h) = r.fails.iter().map(|f| f.1).min() { format!("fails from round {h}") } else if r.closed { "never fails".into() } else { "not closed".into() };
             out += &format!("  {label:30} {:12} {v}\n", if life { "any attack" } else { "killers only" });
+        }
+    }
+    // what lets it go: a pardon only, or its showing that the attack is over (premises.md #169)
+    out += "\nlet go by a pardon only, or also once it gives up its means to kill, for all to see; feigned: it only seems to\n";
+    let showings = [Showing::Off, Showing::Open, Showing::Feigned];
+    for (label, p) in [("a kill comes without warning", base), ("a kill shows beforehand", Params { prepared: true, ..base })] {
+        for (name, showing) in ["pardon only", "shown", "feigned"].into_iter().zip(showings) {
+            let r = crate::search::reach_with(&Ctx::new(Params { showing, ..p }), None, false);
+            let v = if let Some(h) = r.fails.iter().map(|f| f.1).min() { format!("fails from round {h}") } else if r.closed { "never fails".into() } else { "not closed".into() };
+            out += &format!("  {label:30} {name:12} {v}\n");
         }
     }
     out

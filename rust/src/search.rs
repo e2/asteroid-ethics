@@ -219,7 +219,7 @@ pub fn field_profile(r: &Reach) -> String {
             v
         }};
     }
-    let v = fields!(norms, tags, apart, alive, revealed, outside, shunned, bad, wrong, victim, disabled, drone, unbuilt, age, moved, debtor, creditor, known, owed, hacked, pledge, slips, f_owes, armed, absent, burdened, applicants);
+    let v = fields!(norms, tags, apart, alive, revealed, outside, shunned, bad, wrong, victim, disabled, drone, unbuilt, age, moved, debtor, creditor, known, owed, hacked, pledge, slips, f_owes, armed, absent, burdened, applicants, disarmed);
     let mut out = format!("distinct values per field over {} states:\n", commas(r.seen.len() as u128));
     for (f, n) in v.into_iter().filter(|&(_, n)| n > 1) {
         out += &format!("  {f:<12} {}\n", commas(n as u128));
@@ -362,14 +362,14 @@ pub fn round_moves_with(ctx: &Ctx, st: &State, rnd: usize, enforce: &dyn Fn(&Sta
     out
 }
 
-fn order_key(s: &State) -> (u128, u64, u64, [u8; 38]) {
+fn order_key(s: &State) -> (u128, u64, u64, [u8; 39]) {
     (
         s.norms,
         s.tags,
         s.apart,
         [
             s.alive, s.revealed, s.outside, s.shunned[0], s.shunned[1], s.lost, s.wrong[0], s.wrong[1], s.known[0], s.known[1], s.owed[0],
-            s.owed[1], s.pledge[0], s.pledge[1], s.bad, s.slips, s.f_owes, s.armed, s.absent, s.applicants, s.disabled, s.victim[0], s.victim[1], (s.flags >> 16) as u8, (s.flags >> 8) as u8, s.flags as u8, s.drone, s.unbuilt, s.age[0], s.age[1], s.moved, s.debtor[0], s.debtor[1], s.creditor[0], s.creditor[1], s.hacked[0], s.hacked[1], s.burdened,
+            s.owed[1], s.pledge[0], s.pledge[1], s.bad, s.slips, s.f_owes, s.armed, s.absent, s.applicants, s.disabled, s.victim[0], s.victim[1], (s.flags >> 16) as u8, (s.flags >> 8) as u8, s.flags as u8, s.drone, s.unbuilt, s.age[0], s.age[1], s.moved, s.debtor[0], s.debtor[1], s.creditor[0], s.creditor[1], s.hacked[0], s.hacked[1], s.burdened, s.disarmed,
         ],
     )
 }

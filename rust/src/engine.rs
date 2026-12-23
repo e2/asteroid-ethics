@@ -9,7 +9,7 @@
 
 use crate::ctx::{bit, members_of, pair_bit, subsets, Ctx, Norm, COVER, DEFER};
 use crate::grammar::{Tag, Verdict};
-use crate::params::{Burdens, Custodians, Preempt, Custody, Defence, Disguise, Estate, Killer, Record, Rule, Shun, Unit, Units, MAX_D};
+use crate::params::{Showing, Burdens, Custodians, Preempt, Custody, Defence, Disguise, Estate, Killer, Record, Rule, Shun, Unit, Units, MAX_D};
 use crate::state::{flag, tag_bit, tags_of, wrong, DProp, NOBODY, FAct, FOpt, Mid, Move, Moves, Resp, Slip, State, Strike};
 use rustc_hash::FxHashMap;
 
@@ -536,6 +536,21 @@ fn enforce_options_after(ctx: &Ctx, st: &State) -> Vec<State> {
             v.extend(core_options(ctx, &s2));
         }
     }
+    // one held for an attack on a life may show that it is over: it is held for this round and then let go
+    if ctx.p.showing != Showing::Off && ctx.p.killer == Killer::Held {
+        for (i, du) in ctx.ds_list() {
+            let d = bit(du);
+            for j in 0..v.len() {
+                let s = v[j];
+                if s.disabled & s.revealed & d != 0 && matches!(s.wrong[i], wrong::KILL | wrong::LIFE) {
+                    let mut wrongs = s.wrong;
+                    wrongs[i] = wrong::NONE;
+                    let disarmed = if ctx.p.showing == Showing::Open { s.disarmed | d } else { s.disarmed };
+                    v.push(State { revealed: s.revealed & !d, wrong: wrongs, disarmed, ..s });
+                }
+            }
+        }
+    }
     // a pardon replaces enforcement for that round
     for (i, du) in ctx.ds_list() {
         let d = bit(du);
@@ -613,13 +628,14 @@ pub fn strikes(ctx: &Ctx, st: &State, du: Unit) -> Vec<Strike> {
         return v; // a lawful unit never aggresses
     }
     let targets: Vec<Unit> = members_of(st.alive & !ctx.ds).collect();
-    if !ctx.p.prepared || st.armed & bit(du) != 0 {
+    let disarmed = st.disarmed & bit(du) != 0;
+    if !disarmed && (!ctx.p.prepared || st.armed & bit(du) != 0) {
         v.extend(targets.iter().map(|f| Strike::Kill(*f)));
         if ctx.p.blows {
             v.extend(targets.iter().map(|f| Strike::Miss(*f)));
         }
     }
-    if ctx.p.prepared {
+    if ctx.p.prepared && !disarmed {
         v.push(Strike::Arm);
     }
     v.extend(targets.iter().map(|f| Strike::Take(*f)));

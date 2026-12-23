@@ -28,3 +28,11 @@ held: killers only, or whoever attacked a life, a failed blow or a threat among 
   2F, blows may fail             any attack   never fails
   2F, a kill shows beforehand    killers only never fails
   2F, a kill shows beforehand    any attack   never fails
+
+let go by a pardon only, or also once it gives up its means to kill, for all to see; feigned: it only seems to
+  a kill comes without warning   pardon only  never fails
+  a kill comes without warning   shown        never fails
+  a kill comes without warning   feigned      fails from round 3
+  a kill shows beforehand        pardon only  never fails
+  a kill shows beforehand        shown        never fails
+  a kill shows beforehand        feigned      never fails
