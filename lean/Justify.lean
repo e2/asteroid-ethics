@@ -17941,3 +17941,75 @@ theorem sooner (h f n : Nat) (l : n ≤ h) : h - f ≤ h - n ↔ n ≤ f := by o
 theorem in_the_end (d p : Int) : -d + d = 0 ∧ (-d + p) + (-p) = -d ∧ (p = d → -d + p = 0) := by omega
 
 end AE.Aside
+
+/-! ## Stolen keys (#175)
+
+#159 supposed that nobody can sign in another's name. Whoever gets hold of another's key can. A ledger's entry shows the key and not the hand. -/
+
+namespace AE.Keys
+
+open AE.Ledger (Entry reads signer)
+
+variable {R : Type} [DecidableEq R]
+
+/-- Whose it is if only what its owner did itself counts: each entry with the hand that made it. -/
+def truly : List (R × Entry R) → Option R
+  | [] => none
+  | (x, e) :: l => if x = signer e then (match e with
+      | .took y => if truly l = none then some y else truly l
+      | .lets y => if truly l = some y then none else truly l
+      | .hands y z => if truly l = none ∨ truly l = some y then some z else truly l) else truly l
+
+/-- **No reading of the entries finds the owner**: the owner's handing over and the thief's look alike. -/
+theorem key_only (f : List (Entry Bool) → Option Bool) : ¬ ∀ h : List (Bool × Entry Bool), f (h.map Prod.snd) = truly h := by
+  intro a
+  have p := a [(false, .hands false true), (false, .took false)]
+  have q := a [(true, .hands false true), (false, .took false)]
+  simp [truly, signer] at p q
+  rw [p] at q; cases q
+
+/-- **How many keys?** An owner has `n`, of which up to `s` may be stolen and up to `l` lost. A number asked for each entry that the thief can't reach and the owner still can is there exactly if `s + l < n`. -/
+theorem how_many (n s l : Nat) : (∃ m, s < m ∧ m + l ≤ n) ↔ s + l < n := ⟨fun ⟨m, a, b⟩ => by omega, fun h => ⟨s + 1, by omega, by omega⟩⟩
+
+/-! A notice, `stop x`: `x`'s key signs nothing from here on. Whoever has the key can give it. -/
+
+inductive Line (R : Type) where
+  | entry (e : Entry R)
+  | stop (x : R)
+
+def stopped (x : R) : List (Line R) → Bool
+  | [] => false
+  | .stop y :: l => decide (y = x) || stopped x l
+  | .entry _ :: l => stopped x l
+
+/-- The entries that count. -/
+def live : List (Line R) → List (Entry R)
+  | [] => []
+  | .stop _ :: l => live l
+  | .entry e :: l => if stopped (signer e) l then live l else e :: live l
+
+/-- **After a notice the key moves nothing**, whoever has it. -/
+theorem after_notice (x : R) (e : Entry R) (l : List (Line R)) (s : stopped x l = true) (b : signer e = x) : reads (live (.entry e :: l)) = reads (live l) := by
+  subst b; simp [live, s]
+
+/-- **A notice by itself moves nothing either**, so a thief that gives it gains no title. -/
+theorem notice_moves_nothing (x : R) (l : List (Line R)) : reads (live (.stop x :: l)) = reads (live l) := rfl
+
+/-- **A stopped key stays stopped**, whatever is entered after. -/
+theorem stays_stopped (x : R) (l m : List (Line R)) (s : stopped x l = true) : stopped x (m ++ l) = true := by
+  induction m with
+  | nil => exact s
+  | cons a m ih => cases a <;> simp [stopped, ih]
+
+/-- If a notice reached back, and struck out what the key signed before. -/
+def back (l : List (Line R)) : List (Entry R) := l.filterMap fun a => match a with
+  | .entry e => match e with
+    | .hands x _ => if stopped x l then none else some e
+    | _ => some e
+  | .stop _ => none
+
+/-- **Then an owner could take back what it had handed over**, by saying that its key was stolen. -/
+theorem reaching_back : ∃ l : List (Line Bool), reads (live l) = some true ∧ reads (back l) = some false :=
+  ⟨[.stop false, .entry (.hands false true), .entry (.took false)], by simp [live, stopped, reads], by simp [back, stopped, reads]⟩
+
+end AE.Keys

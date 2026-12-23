@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#174). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#175). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1036,6 +1036,60 @@ fn aside() -> Check {
     Ok(cases)
 }
 
+/// Stolen keys (#175): how many keys to ask for, by counting; and every record of up to five lines by two robots, with notices. A notice moves nothing,
+/// a stopped key moves nothing after it, and what it signed before stands.
+fn keys() -> Check {
+    let mut cases = 0;
+    for (n, s, l) in (0..9u32).flat_map(|n| (0..=n).flat_map(move |s| (0..=n).map(move |l| (n, s, l)))) {
+        cases += 1;
+        // `m` keys are asked: the thief's `s` fall short, and the owner's rest suffices
+        if (0..=n).any(|m| s < m && n - l >= m) != (s + l < n) {
+            return fail("how many keys", (n, s, l));
+        }
+    }
+    // a line: whose key, and 0 took, 1 let go, 2 handed to the first, 3 to the second, 4 a notice
+    fn owner(lines: &[u32], heed: bool) -> Option<u32> {
+        let (mut own, mut dead) = (None, [false; 2]);
+        for &x in lines {
+            let (who, what) = (x % 2, x / 2);
+            match what {
+                4 => dead[who as usize] = true,
+                _ if heed && dead[who as usize] => {}
+                0 => own = own.or(Some(who)),
+                1 => own = own.filter(|&o| o != who),
+                _ if own.is_none() || own == Some(who) => own = Some(what - 2),
+                _ => {}
+            }
+        }
+        own
+    }
+    for n in 0..=5u32 {
+        for code in 0..10u32.pow(n) {
+            let lines: Vec<u32> = (0..n).map(|i| code / 10u32.pow(i) % 10).collect();
+            let now = owner(&lines, true);
+            for who in 0..2 {
+                cases += 1;
+                let mut then = lines.clone();
+                then.push(8 + who);
+                if owner(&then, true) != now {
+                    return fail("a notice moved it", (code, n, who));
+                }
+                if (0..4).any(|what| {
+                    let mut last = then.clone();
+                    last.push(2 * what + who);
+                    owner(&last, true) != now
+                }) {
+                    return fail("a stopped key moved it", (code, n, who));
+                }
+            }
+            if !lines.iter().any(|x| x / 2 == 4) && now != owner(&lines, false) {
+                return fail("without a notice", (code, n, 0));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1320,7 +1374,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 39] = [
+    let checks: [(&str, &str, fn() -> Check); 40] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1360,6 +1414,7 @@ pub fn report() -> String {
         ("witnesses that share a source", "#172", sources),
         ("someone left tied up", "#173", bound),
         ("harm to bystanders", "#174", aside),
+        ("stolen keys", "#175", keys),
     ];
     for (what, result, check) in checks {
         out += &match check() {
