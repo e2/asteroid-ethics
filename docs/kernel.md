@@ -245,7 +245,7 @@ Who defends (`--defence`):
   Nothing makes anyone defend.
 - `hired`: a functional unit defends itself unless it has hired a defender (a defer of the defence class);
   every unit that has promised defence (a cover of the defence class) defends; nobody else does.
-**A killer is held** until its victim's heir pardons it (the author's decision, 22 December 2026), and so is whoever attacked a life and killed nobody: one that armed itself and refused to stand down, or whose blow failed (`--blows on`). This is restraint after the act and needs R7‴, adopted for attacks on a life only; the reasons and the price are in premises.md #128, #130 and #131. `--life off` holds killers only. Nobody is let go while someone else would be at risk without warning (premises.md #135), which is why a pardon needs a kill that shows beforehand (§5.5). Until then it was removed,
+**A killer is held** until its victim's heir pardons it (the author's decision, 22 December 2026), and so is whoever attacked a life and killed nobody: one that armed itself and refused to stand down, or whose blow failed (`--blows on`). This is restraint after the act and needs R7‴, adopted for attacks on a life only; the reasons and the price are in premises.md #128, #130 and #131. #169 derives it without R7‴, and asks that a killer seen to be no danger any more be let go, pardoned or not; the engine has no such showing. `--life off` holds killers only. Nobody is let go while someone else would be at risk without warning (premises.md #135), which is why a pardon needs a kill that shows beforehand (§5.5). Until then it was removed,
 which the premises adopted don't support (premises.md #121). Under necessity (R29, #118) a killer may be removed only where nothing that is sure to stop it takes less, and disabling
 does. Agreeing to it beforehand doesn't help, since a body can't be let go. `--killer` chooses what is done: `held` (the default), disabled in every round in which someone able with proof does it; `disabled` for the round; or `removed`, the earlier rule. `ae variation killers` compares them. Held, a killer never wins (2F, every horizon), so survival doesn't need removal.
 Disabled for one round at a time it can wipe out a community that gets no warning, and where a kill shows beforehand (W7) it can't.
@@ -1226,7 +1226,7 @@ longer rests on restraint until settlement (R7‴, §5.3).
   parties choose;
 - claims passing by will, and a killer's estate to its victim's heir;
 - the victim's (or heir's) right to pardon, and holding a killer until then,
-  consistent under restraint until settlement (R7‴), adopted for attacks on a life and not derived (§5.3);
+  consistent under restraint until settlement (R7‴), and for attacks on a life derived as defence in doubt (premises.md #169, §5.3);
 - the burden of proof on whoever uses force, and with it the demand to stand down before force against a
   threat.
 

@@ -229,9 +229,9 @@ another's choice (`certain`, `hoped_sale`), and no more than averting the loss w
 of what gives back or stands in for what was lost; a life has no price others can be sure of (`no_price`), a hard consequence. A debtor can't put its goods out of reach by passing them on
 (`never_lost`), and claims on too few goods are met in the order they arose, the only full division in which a later claim takes nothing from an earlier (`turn_unique`).
 
-**An attack on a life.** Whether such an attack is over or only paused can't be told. We adopt R7‴ for this case alone: whoever attacked a life may be held, until its victim or heir agrees to let it go and nobody else
-is put at risk unwarned (`release_fixed`). This is restraint after the act, against F10's verdict, and rests on a premise adopted for what is at stake; the doubt by itself
-would hold every aggressor or none (`all_or_none`, in `AE.Limit`).
+**An attack on a life.** Whether such an attack is over or only paused can't be told. So whoever attacked a life may be held, until its victim or heir agrees to let it go and nobody else
+is put at risk unwarned (`release_fixed`). Read as restraint after the act this goes against F10's verdict, but while it is open whether the attack is over it is defence in a doubt the attacker made
+(`hold_only`). The doubt by itself would hold every aggressor or none (`all_or_none`, in `AE.Limit`); what limits it to a life is that a hold the held can't end takes its body for good (`only_for_a_life`).
 
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
 the refutation of excess force hold under every reading, and the repository lists every result's verdict under each.

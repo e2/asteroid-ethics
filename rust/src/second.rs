@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#168). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#169). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1088,9 +1088,33 @@ fn precedent() -> Check {
     Ok(cases)
 }
 
+/// Holding an attacker (#169): four ways things may be, each looking one of three ways, the attack to go on in some; for each look, whether it shows a wrong and
+/// whether less would do. Every rule on holding is tried and one is left. The looks are taken as sorted, since only which ways look alike matters.
+fn paused() -> Check {
+    let mut cases = 0;
+    for looks in 0..81u32 {
+        let look = |w: u32| looks / 3u32.pow(w) % 3;
+        if (1..4).any(|w| look(w - 1) > look(w)) {
+            continue;
+        }
+        for (goes, wrong, less) in (0..1024u32).map(|c| (c & 15, c >> 4 & 7, c >> 7)) {
+            let on = |set: u32, i: u32| set >> i & 1 == 1;
+            let meets = |hold: u32| {
+                (0..3).all(|s| !on(hold, s) || (on(wrong, s) && !on(less, s) && (0..4).any(|w| look(w) == s && on(goes, w))))
+                    && (0..4).all(|w| !on(goes, w) || !on(wrong, look(w)) || on(less, look(w)) || on(hold, look(w)))
+            };
+            cases += 8;
+            if (0..8).filter(|&hold| meets(hold)).count() != 1 {
+                return fail("which rules are left", (looks, goes, wrong, less));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 33] = [
+    let checks: [(&str, &str, fn() -> Check); 34] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1124,6 +1148,7 @@ pub fn report() -> String {
         ("seizing a body and taking a thing", "#166", seized),
         ("lesser force, kind by kind", "#167", kinds),
         ("someone who may be there", "#168", precedent),
+        ("holding an attacker", "#169", paused),
     ];
     for (what, result, check) in checks {
         out += &match check() {

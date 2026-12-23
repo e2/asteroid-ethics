@@ -185,6 +185,7 @@ digraph premises {
   "#166" [fillcolor="#dddddd", color="#555555", label=<<b>#166</b><br/>Seizing a body<br/>and taking a thing>];
   "#167" [fillcolor="#dddddd", color="#555555", label=<<b>#167</b><br/>Lesser force>];
   "#168" [fillcolor="#dddddd", color="#555555", label=<<b>#168</b><br/>Someone who<br/>may be there>];
+  "#169" [fillcolor="#dddddd", color="#555555", label=<<b>#169</b><br/>Holding an attacker>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -995,6 +996,13 @@ digraph premises {
   "R25" -> j134 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "C15" -> j134 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j134 -> "#168" [color="#2b62b5", penwidth=1.3];
+  j135 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R15" -> j135 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18" -> j135 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j135 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j135 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j135 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j135 -> "#169" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

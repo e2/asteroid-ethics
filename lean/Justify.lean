@@ -17461,3 +17461,56 @@ theorem finest (argued : C → Prop) (c : C) (silent : ¬ argued c) : ¬ Live id
 theorem coarsest (argued : C → Prop) (c : C) (a : argued c) (s : Unit) : Live (fun _ => ()) argued s := ⟨c, rfl, a⟩
 
 end AE.Precedent
+
+/-! ## Holding an attacker (#169)
+
+`W`: the ways things may be once an attacker has stopped. `goes w`: its attack was only paused, and somebody will die of it. A rule goes by what is seen. `wrong s`: what is seen shows an attack of its own on a life; `less s`: something less than holding would do, such as disarming it, keeping away or a warning. -/
+
+namespace AE.Holding
+
+open AE.Seized (Open)
+
+variable {W S : Type}
+
+/-- What is asked, each part already in use: nobody is held who did no wrong; nor where less would do (R28); nor once it is seen to be over; and nobody has to bear the doubt an attacker made (#156). -/
+structure Fair (seen : W → S) (goes : W → Prop) (wrong less hold : S → Prop) : Prop where
+  clean : ∀ s, ¬ wrong s → ¬ hold s
+  spared : ∀ s, less s → ¬ hold s
+  sure : ∀ s, (∀ w, seen w = s → ¬ goes w) → ¬ hold s
+  defended : ∀ w, goes w → wrong (seen w) → ¬ less (seen w) → hold (seen w)
+
+/-- **One rule is left**: hold an attacker as long as what is seen leaves it open that the attack goes on, and nothing less would do. -/
+theorem hold_only (seen : W → S) (goes : W → Prop) (wrong less hold : S → Prop) (f : Fair seen goes wrong less hold) (s : S) : hold s ↔ wrong s ∧ Open seen goes s ∧ ¬ less s := by
+  constructor
+  · intro h
+    refine ⟨Classical.byContradiction fun n => f.clean s n h, Classical.byContradiction fun n => f.sure s (fun w e g => n ⟨w, e, g⟩) h, fun l => f.spared s l h⟩
+  · rintro ⟨w, ⟨v, rfl, g⟩, l⟩; exact f.defended v g w l
+
+/-- **What shows that it is over ends it**, whoever would rather have it held. -/
+theorem shown_ends (seen : W → S) (goes : W → Prop) (wrong less hold : S → Prop) (f : Fair seen goes wrong less hold) (s : S) (over : ∀ w, seen w = s → ¬ goes w) : ¬ hold s := f.sure s over
+
+/-! *Why only an attack on a life?* `held a`: it is still held if it does `a`. -/
+
+/-- No end in its own hands. -/
+def Endless {A : Type} (held : A → Prop) : Prop := ∀ a, held a
+
+/-- What such a hold takes: `true`, its body for good. Of life, `false`, nothing. -/
+def takes {A : Type} (held : A → Prop) (k : Bool) : Prop := k = true ∧ Endless held
+
+/-- **A hold that the held can end is never too much; one it can't end is, except against a wrong that would take somebody's body for good.** -/
+theorem only_for_a_life {A : Type} (held : A → Prop) (act : Bool → Prop) : AE.Kinds.Within (fun _ => True) (takes held) act ↔ ((∃ a, ¬ held a) ∨ act true) := by
+  rw [AE.Kinds.proportion]
+  constructor
+  · intro i
+    by_cases e : Endless held
+    · exact Or.inr (i true trivial ⟨rfl, e⟩)
+    · exact Or.inl (Classical.byContradiction fun n => e fun a => Classical.byContradiction fun h => n ⟨a, h⟩)
+  · rintro (⟨a, h⟩ | t) k _ ⟨rfl, e⟩
+    · exact absurd (e a) h
+    · exact t
+
+/-- **So a thief can be held till the thing is back, and not for fear that it will steal again.** Its giving the thing back ends the first; nothing it does ends the second. -/
+theorem thief : AE.Kinds.Within (fun _ => True) (takes fun back : Bool => back = false) (fun _ => False) ∧ ¬ AE.Kinds.Within (fun _ => True) (takes fun _ : Bool => True) (fun _ => False) := by
+  simp [only_for_a_life]
+
+end AE.Holding
