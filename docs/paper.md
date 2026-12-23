@@ -349,7 +349,8 @@ common ground leaves the claim standing, and every resolution leaves a wrong und
 than restraint until settlement or liability up to the damage. Its grounds are that every reading agrees
 it aggressed and that it alone could have avoided the dispute. They show that the presumption protecting
 the possibly innocent has nothing to protect, not that the aggressor is liable to the disputed answer, so
-R15 stays a premise (premises.md #53; its cost in `ae variation mixed`). A weaker test over resolutions, that
+R15 stays a premise (premises.md #53; its cost in `ae variation mixed`). It needn't be a separate one: that a wrong changes nobody's entitlement but
+its doer's, which carries liability, gives R15 and its bound if it holds of doubts as well as losses (`kept_iff`, `widest`, #179). A weaker test over resolutions, that
 no robot innocent under every reading bears a wrong under any, forces R15's verdict exactly where an answer is
 owed, over every resolution, and leaves the rest open (`passes_iff`). Where the act itself is disputed
 there is no common aggressor, and contracts settle it for those who sign them (`covenant_never_grows`).

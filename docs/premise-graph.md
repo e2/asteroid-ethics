@@ -171,6 +171,7 @@ on its own line.
 | Threats without a weapon in sight (#176) | R5, R10, R15, R25, R28 |
 | The rules of force together (#177) | R15, R18, R20, R21, R25, R28, R31 |
 | Pain, and a death (#178) | R7″, R25, R31 |
+| A ground for the aggressor's risk (#179) | R5, R15, R21, R25 |
 <!-- roots:end -->
 
 ## The premises
@@ -371,6 +372,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #176 | result | Threats without a weapon in sight |
 | #177 | result | The rules of force together |
 | #178 | result | Pain, and a death |
+| #179 | result | A ground for the aggressor's risk |
 
 ## The dependencies
 
@@ -523,6 +525,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #176 | used by | R5 + R10 + R15 + R25 + R28 | `void_only`, `same_entry`, `outlasts`, `held_while_open` |
 | #177 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R31 | `is_lethal`, `is_blameless`, `is_holding`, `bounds` |
 | #178 | used by | R7″ + R25 + R31 | `no_ceiling`, `word_bounded`, `waiting_never`, `own_offer` |
+| #179 | used by | R5 + R15 + R21 + R25 | `kept_iff`, `same_as_risk`, `standard_iff`, `widest`, `both_ask` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

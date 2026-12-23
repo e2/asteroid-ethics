@@ -370,7 +370,7 @@ can't end takes its body for good, which is too much against anything less (`onl
 **The rules together (#177).** Each of these results fixes a rule by itself. Put on one situation, nine pairs of them clashed, in 17 of 576 cases, and nobody had seen it. Three repairs end that: bystanders come first (#174); whoever surely attacks a life is taken to do it itself until shown otherwise,
 an exception to #156; and a blameless danger may be held while it is surely there, though it did no wrong. What they say then fits into five questions. That they fit together doesn't show that they are right, and the second repair is one more premise that favours whoever defends itself.
 
-**What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from R15, that whoever did wrong bears the doubt it made. It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
+**What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), now has a ground made for something else: a wrong changes nobody's entitlement but its doer's, which is why anything is owed at all (#124, #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
 
 ### 7. "The only standard" means the only one of this form
 
@@ -407,7 +407,7 @@ verdict on this account of claims", and name the account.
 reports conventions (C1–C15) or rival readings (R7 and its variants).
 
 **Why it is valid.** Each convention passes "in its own job". Put on one history, in all 1024 combinations of ten of them, they showed three faults, which three small repairs end (#153); other faults weren't looked for. Force on common ground is a sound
-fallback, but it needs a further premise (R15) to deal with aggressors. Two more gaps matter in practice:
+fallback, but it needs a further premise (R15) to deal with aggressors, the same one that liability needs (#179). Two more gaps matter in practice:
 - *What was taken up?* Partly answered (#112): a use takes what others would stop it by using, no less (R19) and no more (R27), so a thing is owned
   whole when its owner's uses fill it. Between its acts the owner may refuse whatever others can't rule out would spoil its use or be in its way,
   and nothing else (#113). What spoils a use is leaving the thing in a state in which that use hasn't been seen to go on (`fit_iff`, #127), up to differences everyone can

@@ -195,6 +195,7 @@ digraph premises {
   "#176" [fillcolor="#dddddd", color="#555555", label=<<b>#176</b><br/>Threats without<br/>a weapon in sight>];
   "#177" [fillcolor="#dddddd", color="#555555", label=<<b>#177</b><br/>The rules of<br/>force together>];
   "#178" [fillcolor="#dddddd", color="#555555", label=<<b>#178</b><br/>Pain, and a death>];
+  "#179" [fillcolor="#dddddd", color="#555555", label=<<b>#179</b><br/>A ground for the<br/>aggressor's risk>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1068,6 +1069,12 @@ digraph premises {
   "R25" -> j144 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j144 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j144 -> "#178" [color="#2b62b5", penwidth=1.3];
+  j145 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j145 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R15" -> j145 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j145 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j145 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j145 -> "#179" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

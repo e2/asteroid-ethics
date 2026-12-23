@@ -18249,3 +18249,66 @@ theorem killing_cheaper (hurts : Nat → Bool) (cost : Nat → Nat) (d k : Nat) 
   omega
 
 end AE.Pain
+
+/-! ## A ground for "whoever did wrong bears the doubt" (#179)
+
+R15 is premised. #124 has a premise of the same shape: a wrong changes nobody's entitlement but its doer's (R5 and R21, read of what a robot is entitled to). Read it of a doubt that a wrong
+has made. `could w`, `g w`, `made w` as in #156. If all could tell which way things are, the victim might act exactly where the ground holds (`g w`). Then:
+* the wrong *takes nothing* from the victim: whatever it might do, could all tell, it still may (`Kept.keeps`);
+* and *gives it nothing*: it may do nothing now that it couldn't do in any way things may be (`Kept.gives_none`).
+Together they say R15 and its bound (`kept_iff`, `same_as_risk`, and by amounts `widest`). With the shield of whoever may have done no wrong they give #156's whole standard, and it gives them (`standard_iff`).
+* *What it doesn't reach.* Where the other may have done no wrong at all, both would lose without a wrong of theirs, and the principle asks for both (`both_ask`). So that an attacker is
+taken to do itself what a fault may be driving (#177) doesn't follow. And where a loss has to fall on one of two that did nothing, no rule keeps both (`two_blameless`). -/
+
+namespace AE.Ground
+
+variable {W : Type}
+
+/-- What the victim may do (`P`), a wrong having made it doubtful whether the ground `g` holds: as if the wrong had made no doubt. -/
+structure Kept (could g : W → Prop) (P : Prop) : Prop where
+  /-- nothing is taken from it: if it might act, could all tell, it may -/
+  keeps : ∀ w, could w → g w → P
+  /-- nothing is given to it: it may act only if in some way things may be it might -/
+  gives_none : P → ∃ w, could w ∧ g w
+
+/-- **One rule is left**: it may act exactly if the ground may hold. -/
+theorem kept_iff (could g : W → Prop) (P : Prop) : Kept could g P ↔ (P ↔ ∃ w, could w ∧ g w) :=
+  ⟨fun k => ⟨k.gives_none, fun ⟨w, c, h⟩ => k.keeps w c h⟩, fun e => ⟨fun w c h => e.2 ⟨w, c, h⟩, e.1⟩⟩
+
+/-- **That is R15**, as #156 has it, where the other surely made the doubt. -/
+theorem same_as_risk (could g made : W → Prop) (P Q : Prop) (s : AE.Proof.Standard could g made P) (it_made : ∀ w, could w → made w) (k : Kept could g Q) : P ↔ Q :=
+  (AE.Proof.doer_bears could g made P s it_made).trans ((kept_iff could g Q).1 k).symm
+
+/-- **#156's standard is the shield and this**, where in every way things may be the other did a wrong, by the act that gives the ground or by the one that made the doubt. -/
+theorem standard_iff (could g made : W → Prop) (P : Prop) :
+    AE.Proof.Standard could g made P ↔ (∀ w, could w → ¬ g w → ¬ made w → ¬ P) ∧ ((∀ w, could w → g w ∨ made w) → Kept could g P) := by
+  constructor
+  · intro s
+    refine ⟨s.shield, fun a => ⟨fun w c h => s.answer a ⟨w, c, h⟩, fun p => ((AE.Proof.one_standard could g made P s).1 p).2⟩⟩
+  · rintro ⟨sh, k⟩
+    refine ⟨sh, fun none p => ?_, fun a ⟨w, c, h⟩ => (k a).keeps w c h⟩
+    by_cases a : ∀ w, could w → g w ∨ made w
+    · obtain ⟨w, c, h⟩ := (k a).gives_none p
+      exact none w c h
+    · refine a fun w c => ?_
+      by_cases m : made w
+      · exact Or.inr m
+      · exact absurd p (sh w c (none w c) m)
+
+/-- **By amounts: the widest answer, and no further.** `n w` is what would be due, could all tell that things are so. Nothing taken: never less than that. Nothing given: no more than in some way. -/
+theorem widest (could : W → Prop) (n : W → Nat) (a : Nat) :
+    ((∀ w, could w → n w ≤ a) ∧ ∃ w, could w ∧ a ≤ n w) ↔ ∃ w, could w ∧ n w = a ∧ ∀ v, could v → n v ≤ n w :=
+  ⟨fun ⟨all, w, c, l⟩ => have e := Nat.le_antisymm (all w c) l
+      ⟨w, c, e, fun v q => e ▸ all v q⟩,
+   fun ⟨w, c, e, all⟩ => ⟨fun v q => e ▸ all v q, w, c, Nat.le_of_eq e.symm⟩⟩
+
+/-- **It doesn't reach one that may have done no wrong**: the shield forbids what keeping the victim whole asks for. -/
+theorem both_ask (could g made : W → Prop) (P : Prop) (shield : ∀ w, could w → ¬ g w → ¬ made w → ¬ P) (w v : W) (cw : could w) (cv : could v)
+    (attack : g w) (none : ¬ g v) (no_part : ¬ made v) : ¬ Kept could g P :=
+  fun k => shield v cv none no_part (k.keeps w cw attack)
+
+/-- **Nor two that did nothing**: if one of them has to lose, not everybody but the doer keeps what it had. -/
+theorem two_blameless {R : Type} (doer x y : R) (nx : x ≠ doer) (ny : y ≠ doer) (loses : R → Prop) (one : loses x ∨ loses y) : ¬ ∀ z, z ≠ doer → ¬ loses z :=
+  fun h => one.elim (h x nx) (h y ny)
+
+end AE.Ground
