@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -168,7 +168,7 @@ in a way the proofs can't show:
 | For pain, relief is owed for each round it hurt, on the victim's word; its word on what that was worth isn't taken | #178 | Is the cost of relief the right measure, or only one that has a ceiling? |
 | What the wrongdoer had itself offered for leave to do a harm, and was refused, is owed at least | #178 | Should one that asked first owe more than one that never asked? |
 | A wrong changes nobody's entitlement but its doer's, in doubts as in losses, so whoever did wrong bears the doubt it made | #179 | Is a doubt something a wrong can take from its victim, as a loss is? |
-| Whoever chooses a loss through a hand that can't tell does it itself | #180 (*not yet confirmed*) | Is a person ever another's means in the sense a tool is? Then why does the hand answer when it knew? |
+| Whoever chooses a loss through a hand that can't tell does it itself | #180 | Is a person ever another's means in the sense a tool is? Then why does the hand answer when it knew? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
