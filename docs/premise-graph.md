@@ -150,6 +150,7 @@ on its own line.
 | Duties come from acts (#155) | R5, R20, R25, R31 |
 | One standard of proof (#156) | R6, R15, R25 |
 | Aboard another's ship (#157) | argumentative justification, universality, R6, R7, R17, R19, R21, R23, R25, R31, F9 |
+| A shared ledger (#158) | R5, R21, R25, R31, F6 |
 <!-- roots:end -->
 
 ## The premises
@@ -329,6 +330,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #155 | result | Duties come from acts |
 | #156 | result | One standard of proof |
 | #157 | result | Aboard another's ship |
+| #158 | result | A shared ledger |
 
 ## The dependencies
 
@@ -460,6 +462,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #155 | used by | R5 + R20 + R25 + R31 | `everyone_fails`, `disaster`, `neglect_only`, `bystander` |
 | #156 | used by | R6 + R15 + R25 | `one_standard`, `degree_fails`, `bare_freezes` |
 | #157 | used by | R6 + R7 + R21 + R24 + R25 + R31 | `put_out_only`, `carried_on`, `who_pays`, `lifeboat` |
+| #158 | used by | R5 + R21 + R25 + R31 + F6 | `signed_enough`, `unsigned_short`, `fresh_name`, `by_body` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

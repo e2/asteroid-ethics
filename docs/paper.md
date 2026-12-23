@@ -435,6 +435,8 @@ at every length, `consent_test`, `consent_enf`).
   vote make no title, for held goods or unowned ones: the voters don't stand on the good, so their
   dialogues presuppose nothing about it. This answers the discourse-ethical route to democracy for
   property. Arbitration binds by escrow and delivery, and its rulings find facts.
+- **A shared ledger.** To show whose a thing is, a ledger needs first uses, and each letting go and handing over signed by whoever did it; it may miss every taking (`signed_enough`, `unsigned_short`, #158). It is evidence
+  and not title. A duty to come to others' help binds those that joined, as far as the deposit they handed over. Banishment by name can be dodged by a new one, and by body can't (`honest_name`, `by_body`).
 - **Threats.** A robot threatened into a taking answers for it unless one reads a threatened act as its
   threatener's (duress); under that reading the threatener answers and the hand is excused. Either way the
   victim may take its good back from the hand.

@@ -16866,3 +16866,115 @@ theorem air (f : Bool → Bool → Bool → Bool) (own : ∀ c l, f false c l = 
       · simpa using least true true
 
 end AE.Aboard
+
+/-! ## A shared ledger (#158) -/
+
+namespace AE.Ledger
+
+variable {R : Type}
+
+/-! What has to be on record for title to be read off it? -/
+
+/-- `took x`: `x` took up a thing; `lets x`: `x` let it go; `hands x z`: `x` handed it to `z`. Each names who did it. -/
+inductive Entry (R : Type) where
+  | took (x : R)
+  | lets (x : R)
+  | hands (x z : R)
+
+open AE.Whole (Step ctrl title)
+
+variable [DecidableEq R]
+
+/-- Whose the ledger says it is, newest entry first. -/
+def reads : List (Entry R) → Option R
+  | [] => none
+  | .took x :: l => if reads l = none then some x else reads l
+  | .lets x :: l => if reads l = some x then none else reads l
+  | .hands x z :: l => if reads l = none ∨ reads l = some x then some z else reads l
+
+/-- `Logs l h`: the ledger `l` was kept of what happened, `h`. The use of a thing that is open is entered, and so is every letting go and handing over, with who did
+it. A use of what is somebody's, a taking included, may be entered or not. -/
+inductive Logs : List (Entry R) → List (Step R) → Prop
+  | nil : Logs [] []
+  | first {l h} (x : R) : Logs l h → title h = none → Logs (.took x :: l) (.use x :: h)
+  | later {l h} (x : R) : Logs l h → title h ≠ none → Logs (.took x :: l) (.use x :: h)
+  | unseen {l h} (x : R) : Logs l h → title h ≠ none → Logs l (.use x :: h)
+  | lets {l h} (x : R) : Logs l h → ctrl h = some x → Logs (.lets x :: l) (.leave :: h)
+  | gives {l h} (x z : R) : Logs l h → ctrl h = some x → Logs (.hands x z :: l) (.give z :: h)
+
+/-- **Signed entries of letting go and handing over are enough**: the ledger is right about whose it is, whatever takings it missed. -/
+theorem signed_enough {l : List (Entry R)} {h : List (Step R)} (k : Logs l h) : reads l = title h := by
+  induction k with
+  | nil => rfl
+  | first x _ n ih => simp [reads, title, ih, n]
+  | later x _ n ih => simp [reads, title, ih, n]
+  | unseen x _ n ih => simp [title, ih, n]
+  | lets x _ c ih => simp only [reads, title, ih, c, eq_comm]
+  | gives x z _ c ih => simp only [reads, title, ih, c]
+
+/-- **A thief's signature moves nothing.** -/
+theorem thief_signs (l : List (Entry R)) (o b z : R) (e : reads l = some o) (ne : o ≠ b) :
+    reads (.hands b z :: l) = some o ∧ reads (.lets b :: l) = some o := by simp [reads, e, ne]
+
+/-- **An unsigned entry isn't enough**: from "it was handed to `z`" one can't tell whose it is, since a taker may have done it. -/
+theorem unsigned_short : ∃ h h' : List (Step Bool), h.map (fun s => match s with | .give z => some z | _ => none) = h'.map (fun s => match s with | .give z => some z | _ => none) ∧
+    title h ≠ title h' :=
+  ⟨[.give true, .use false, .use false], [.give true, .use true, .use false], rfl, by simp [title, ctrl]⟩
+
+/-- **A missing letting go misleads**: the ledger still names the old owner. -/
+theorem missing_entry : reads [.took false] = some false ∧ title [Step.leave, Step.use false] = none := by simp [reads, title, ctrl]
+
+/-! Who is called? Those that joined, in turn; `able`: can come. -/
+
+def called (joined : List R) (able : R → Bool) (k : Nat) : List R := (joined.filter able).take k
+
+omit [DecidableEq R] in
+/-- **Only those that joined are called**, and only if they can come. -/
+theorem called_joined (joined : List R) (able : R → Bool) (k : Nat) (x : R) (h : x ∈ called joined able k) : x ∈ joined ∧ able x = true := by
+  have := List.mem_of_mem_take h
+  simpa using this
+
+omit [DecidableEq R] in
+/-- **As many come as are needed, if there are that many.** -/
+theorem enough_called (joined : List R) (able : R → Bool) (k : Nat) (h : k ≤ (joined.filter able).length) : (called joined able k).length = k := by
+  simp [called, List.length_take, h]
+
+/-- What is kept of a deposit after failures, each forfeiting `f` as far as there is any left. -/
+def left (d f : Nat) : Nat → Nat
+  | 0 => d
+  | n + 1 => left d f n - f
+
+/-- **Coming is worth it exactly if what is forfeited covers its cost.** -/
+theorem comes_iff (d f n cost : Nat) : left d f n - cost ≥ left d f (n + 1) ↔ cost ≤ f ∨ left d f n ≤ f := by
+  simp only [left]; omega
+
+/-- **After enough failures nothing holds it any more**, so whoever has used up its deposit has to put in a new one or is out. -/
+theorem spent (d f : Nat) (pos : 0 < f) : left d f d = 0 := by
+  have : ∀ n, left d f n ≤ d - n := by
+    intro n
+    induction n with
+    | zero => simp [left]
+    | succ n ih => simp only [left]; omega
+  have := this d; omega
+
+/-! Can banishment be dodged? `N`: names, or whatever the ledger goes by. -/
+
+variable {N : Type}
+
+/-- A rule of admission goes by the record under the name one gives. -/
+def Admits (record : N → Nat) (rule : Nat → Prop) (n : N) : Prop := rule (record n)
+
+/-- **Under a fresh name one is let in as any newcomer is.** If the clean are admitted, so is whoever was banished, once it takes a name with nothing against it. -/
+theorem fresh_name (record : N → Nat) (rule : Nat → Prop) (clean : rule 0) (new : N) (nothing : record new = 0) : Admits record rule new := by
+  unfold Admits; rwa [nothing]
+
+/-- **So a rule by names punishes only those that keep theirs.** -/
+theorem honest_name (record : N → Nat) (rule : Nat → Prop) (strict : ∀ k, rule k ↔ k = 0) (old new : N) (bad : record old ≠ 0) (nothing : record new = 0) :
+    ¬ Admits record rule old ∧ Admits record rule new := by simp [Admits, strict, bad, nothing]
+
+omit [DecidableEq R] in
+/-- **If the ledger goes by the body, no name helps.** `body n`: the one that goes by `n`. -/
+theorem by_body (body : N → R) (record : R → Nat) (rule : Nat → Prop) (n m : N) (same : body n = body m) :
+    Admits (fun n => record (body n)) rule n ↔ Admits (fun n => record (body n)) rule m := by simp [Admits, same]
+
+end AE.Ledger

@@ -199,7 +199,7 @@ A D may propose anything, to anyone it deals with, and answer as it likes.
 - **Defence as a service** (`--defence hired`, §5.3). Nobody owes defence to anyone. Defence is then one
   more class: a unit that promises to defend another *covers* it, and a unit that relies on a defender
   *defers* it, so J3 checks a hired defence like any other promise. Closed-form costs in §9.7.
-- **Admission** (`--admission`, with W6). A newcomer stays outside until the proposer of a round admits it:
+- **Admission** (`--admission`, with W6; what a ledger must record, and why admission has to go by bodies or deposits and not by names, is premises.md #158). A newcomer stays outside until the proposer of a round admits it:
   the members' right to choose whom they deal with (Hoppe's covenant communities).
 - **Insurance.** Instead of prudence (§5.2), a unit may accept any norm and insure against the gap.
 
