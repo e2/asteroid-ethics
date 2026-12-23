@@ -17380,3 +17380,48 @@ theorem more_seen {T : Type} (seen : W → S) (finer : W → T) (coarse : T → 
   obtain ⟨w, rfl, e⟩ := o; exact ⟨w, (agrees w).symm, e⟩
 
 end AE.Seized
+
+/-! ## Lesser force (#167)
+
+#164 compared what two choices take of one kind, being able to argue. Here there are several kinds of loss, `K`, of which some count: those that can't be made good. `force k`: the force takes that kind from the attacker. `act k`: the wrong, if suffered, takes it from the victim. -/
+
+namespace AE.Kinds
+
+open AE.Stakes (Faulted force_faulted)
+
+variable {K : Type}
+
+/-- The force is at fault in no kind that counts. -/
+def Within (counts force act : K → Prop) : Prop := ∀ k, counts k → ¬ Faulted (AE.Stakes.lost (force k) (act k)) true
+
+/-- **Proportion is inclusion**: that holds exactly if the force takes no kind of loss that counts and that the wrong wouldn't cause. -/
+theorem proportion (counts force act : K → Prop) : Within counts force act ↔ ∀ k, counts k → force k → act k := by
+  constructor
+  · intro w k c f
+    exact Classical.byContradiction fun n => w k c ((force_faulted _ _).2 ⟨f, n⟩)
+  · intro i k c x
+    have ⟨f, n⟩ := (force_faulted _ _).1 x
+    exact n (i k c f)
+
+/-- **With kinds in one order it is R7's bound**: force of degree `f` takes every kind up to `f`, an act of degree `a` every kind up to `a`, and what passes is force up to the act's degree. -/
+theorem up_to_degree (f a : Nat) : Within (fun k => 0 < k) (fun k => k ≤ f) (fun k => k ≤ a) ↔ f ≤ a := by
+  rw [proportion]
+  constructor
+  · intro i
+    by_cases z : f = 0
+    · omega
+    · exact i f (Nat.pos_of_ne_zero z) (Nat.le_refl _)
+  · intro l k _ kf; exact Nat.le_trans kf l
+
+/-- **An arm for an apple is too much**, whatever the thief does with it: a harm that counts against a wrong that causes none. -/
+theorem arm_for_apple (counts force act : K → Prop) (k : K) (c : counts k) (harm : force k) (goods : ∀ k, counts k → ¬ act k) : ¬ Within counts force act :=
+  fun w => goods k c ((proportion _ _ _).1 w k c harm)
+
+/-- **What takes nothing that counts is never too much**: taking the thing back, barring the way, a hold that leaves no harm. Only that less would do speaks against it. -/
+theorem hold_passes (counts force act : K → Prop) (harmless : ∀ k, counts k → ¬ force k) : Within counts force act :=
+  (proportion _ _ _).2 fun k c f => absurd f (harmless k c)
+
+/-- **The premise is what counts**: the fewer kinds do, the more force passes. -/
+theorem fewer_count (more fewer force act : K → Prop) (sub : ∀ k, fewer k → more k) (w : Within more force act) : Within fewer force act := fun k c => w k (sub k c)
+
+end AE.Kinds

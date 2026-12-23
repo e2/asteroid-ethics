@@ -159,6 +159,7 @@ on its own line.
 | How much force (#164) | R18, R20, R21, R28 |
 | What an intuition can show (#165) | universality |
 | Seizing a body and taking a thing (#166) | R15, R21, R25, R28 |
+| Lesser force (#167) | R18, R20, R28 |
 <!-- roots:end -->
 
 ## The premises
@@ -347,6 +348,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #164 | result | How much force |
 | #165 | result | What an intuition can show |
 | #166 | result | Seizing a body and taking a thing |
+| #167 | result | Lesser force |
 
 ## The dependencies
 
@@ -487,6 +489,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #164 | used by | R18 + R20 + R21 + R28 | `force_faulted`, `lethal_ceiling`, `finer_open` |
 | #165 | used by | universality | `tells_against`, `not_which`, `swapped`, `not_both` |
 | #166 | used by | R15 + R21 + R25 + R28 | `alike`, `either_mistake`, `open_only`, `thing_and_body` |
+| #167 | used by | R18 + R20 + R28 | `proportion`, `up_to_degree`, `arm_for_apple`, `hold_passes` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

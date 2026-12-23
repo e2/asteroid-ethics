@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164, #166 and #167). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1041,9 +1041,26 @@ fn seized() -> Check {
     if mistaken { Ok(cases) } else { fail("the price", 0) }
 }
 
+/// Lesser force (#167): three kinds of loss, any of them counting, taken by the force and by the wrong. Kind by kind, the force is at fault if to suffer the wrong
+/// deprives nobody and the force somebody; that never happens just where the force takes no kind that counts beyond those the wrong would.
+fn kinds() -> Check {
+    let mut cases = 0;
+    for (counts, force, act) in (0..512u32).map(|c| (c & 7, c >> 3 & 7, c >> 6)) {
+        cases += 1;
+        let at_fault = (0..3).filter(|k| counts >> k & 1 == 1).any(|k| {
+            let (strike, suffer) = (force >> k & 1, (act >> k & 1) << 1);
+            suffer & !strike == 0 && strike & !suffer != 0
+        });
+        if at_fault == (counts & force & !act == 0) {
+            return fail("proportion", (counts, force, act));
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 31] = [
+    let checks: [(&str, &str, fn() -> Check); 32] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1075,6 +1092,7 @@ pub fn report() -> String {
         ("a danger that has done no wrong", "#163", blameless),
         ("how much force is too much", "#164", stakes),
         ("seizing a body and taking a thing", "#166", seized),
+        ("lesser force, kind by kind", "#167", kinds),
     ];
     for (what, result, check) in checks {
         out += &match check() {
