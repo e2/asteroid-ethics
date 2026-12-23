@@ -17744,3 +17744,92 @@ theorem the_change : ¬ AE.Doubt.Mixed [mild, strong] [0, 1, 2] strong ∧ Permi
     · obtain ⟨_, w, _, h⟩ := l; exact absurd h (Nat.lt_irrefl _)
 
 end AE.Risk
+
+/-! ## Witnesses that share a source (#172)
+
+#159 counts members that say so against members that may lie. But honest witnesses can be wrong together, if they all go by one camera. A word fails if anything it rests on fails: its speaker's honesty, the camera, whoever told it.
+`rests i`: what witness `i`'s word on this claim rests on. At most `k` of those things fail. -/
+
+namespace AE.Sources
+
+variable {I P : Type}
+
+/-- `bad`: what fails; `so`: whether the claim is true. If nothing a witness rests on fails, it is. -/
+def could (ws : List I) (rests : I → P → Prop) (k : Nat) (w : List P × Bool) : Prop :=
+  w.1.length ≤ k ∧ ∀ i ∈ ws, (∀ p ∈ w.1, ¬ rests i p) → w.2 = true
+
+def Known (ws : List I) (rests : I → P → Prop) (k : Nat) : Prop := AE.Proof.Sure (could ws rests k) fun w => w.2 = true
+
+/-- **It is sure exactly if no `k` failures reach every witness.** -/
+theorem known_iff (ws : List I) (rests : I → P → Prop) (k : Nat) : Known ws rests k ↔ ∀ bad : List P, bad.length ≤ k → ∃ i ∈ ws, ∀ p ∈ bad, ¬ rests i p := by
+  classical
+  constructor
+  · intro s bad l
+    by_cases h : ∃ i ∈ ws, ∀ p ∈ bad, ¬ rests i p
+    · exact h
+    · have := s (bad, false) ⟨l, fun i m q => absurd ⟨i, m, q⟩ h⟩; cases this
+  · intro h w c
+    obtain ⟨i, m, q⟩ := h w.1 c.1
+    exact c.2 i m q
+
+/-- **However many share a source, they are no surer than it is.** -/
+theorem shared (ws : List I) (rests : I → P → Prop) (k : Nat) (p : P) (s : ∀ i ∈ ws, rests i p) (one : 1 ≤ k) : ¬ Known ws rests k := by
+  intro h
+  obtain ⟨i, m, q⟩ := (known_iff ws rests k).1 h [p] (by simpa using one)
+  exact q p (by simp) (s i m)
+
+/-- **Witnesses that share nothing count one by one**: more of them than may fail are enough. -/
+theorem apart (ws : List I) (nd : ws.Nodup) (rests : I → P → Prop) (k : Nat) (d : ∀ i ∈ ws, ∀ j ∈ ws, ∀ p, rests i p → rests j p → i = j) (n : k < ws.length) : Known ws rests k := by
+  classical
+  refine (known_iff ws rests k).2 fun bad l => ?_
+  by_cases h : ∃ i ∈ ws, ∀ p ∈ bad, ¬ rests i p
+  · exact h
+  · exfalso
+    have hit : ∀ i ∈ ws, ∃ p ∈ bad, rests i p := fun i m => by
+      by_cases q : ∃ p ∈ bad, rests i p
+      · exact q
+      · exact absurd ⟨i, m, fun p b r => q ⟨p, b, r⟩⟩ h
+    have key : ∀ (vs : List I) (bs : List P), vs.Nodup → (∀ i ∈ vs, i ∈ ws) → (∀ i ∈ vs, ∃ p ∈ bs, rests i p) → vs.length ≤ bs.length := by
+      intro vs
+      induction vs with
+      | nil => intro _ _ _ _; exact Nat.zero_le _
+      | cons a t ih =>
+        intro bs nd' sub ex
+        obtain ⟨p, b, r⟩ := ex a (List.mem_cons_self ..)
+        have := ih (bs.erase p) (List.nodup_cons.1 nd').2 (fun i m => sub i (List.mem_cons_of_mem _ m)) fun i m => by
+          obtain ⟨q, c, r'⟩ := ex i (List.mem_cons_of_mem _ m)
+          refine ⟨q, (List.mem_erase_of_ne fun e => ?_).2 c, r'⟩
+          subst e
+          have := d i (sub i (List.mem_cons_of_mem _ m)) a (sub a (List.mem_cons_self ..)) q r' r
+          subst this
+          exact (List.nodup_cons.1 nd').1 m
+        rw [List.length_erase_of_mem b] at this
+        have := List.length_pos_of_mem b
+        simp only [List.length_cons]; omega
+    have := key ws bad nd (fun _ m => m) hit
+    omega
+
+/-- **#159 is the case where each word rests on its speaker's honesty alone.** -/
+theorem as_before (ws : List I) (nd : ws.Nodup) (k : Nat) : Known ws (fun i j => j = i) k ↔ k < ws.length := by
+  constructor
+  · intro h
+    by_cases l : k < ws.length
+    · exact l
+    · obtain ⟨i, m, q⟩ := (known_iff _ _ _).1 h ws (by omega)
+      exact absurd rfl (q i m)
+  · exact apart ws nd _ k fun i _ j _ p a b => a.symm.trans b
+
+/-- **A witness that rests on less is never worth less.** -/
+theorem rests_on_less (ws : List I) (r s : I → P → Prop) (k : Nat) (l : ∀ i ∈ ws, ∀ p, r i p → s i p) (h : Known ws s k) : Known ws r k :=
+  (known_iff ws r k).2 fun bad b => let ⟨i, m, q⟩ := (known_iff ws s k).1 h bad b; ⟨i, m, fun p c x => q p c (l i m p x)⟩
+
+/-! Five recordings of one caller. Points `0`–`4`: the recorders; `5`: the caller. -/
+
+def heard : Nat → Nat → Prop := fun i p => p = i
+def told : Nat → Nat → Prop := fun i p => p = i ∨ p = 5
+
+/-- **They show what was said, and not that it is true.** -/
+theorem recordings : Known [0, 1, 2, 3, 4] heard 1 ∧ ¬ Known [0, 1, 2, 3, 4] told 1 :=
+  ⟨(as_before [0, 1, 2, 3, 4] (by decide) 1).2 (by decide), shared _ _ 1 5 (fun _ _ => Or.inr rfl) (Nat.le_refl _)⟩
+
+end AE.Sources

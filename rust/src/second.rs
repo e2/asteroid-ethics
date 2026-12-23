@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#171). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#172). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -927,6 +927,45 @@ fn risk() -> Check {
     Ok(cases)
 }
 
+/// Witnesses that share a source (#172): four things a word may rest on, up to four witnesses, every choice of what each rests on, up to four failures.
+/// As many that share nothing as may fail, and one more, are enough; one thing under all of them is too little; and counting only those that share
+/// nothing may count too few, as with three of which each two share something.
+fn sources() -> Check {
+    let (mut cases, mut undercount) = (0, false);
+    for n in 0..=4u32 {
+        for code in 0..15u32.pow(n) {
+            let rests: Vec<u32> = (0..n).map(|i| code / 15u32.pow(i) % 15 + 1).collect();
+            let apart = (0..1u32 << n)
+                .filter(|s| {
+                    let of: Vec<u32> = (0..n).filter(|i| s >> i & 1 == 1).map(|i| rests[i as usize]).collect();
+                    of.iter().map(|r| r.count_ones()).sum::<u32>() == of.iter().fold(0, |a, r| a | r).count_ones()
+                })
+                .map(|s| s.count_ones())
+                .max()
+                .unwrap();
+            for k in 0..=4 {
+                cases += 1;
+                // it may be false if so few failures reach every witness
+                let known = !(0..16u32).any(|bad| bad.count_ones() <= k && rests.iter().all(|r| r & bad != 0));
+                if apart > k && !known {
+                    return fail("enough that share nothing", (&rests, k));
+                }
+                if k > 0 && rests.iter().fold(15, |a, r| a & r) != 0 && known {
+                    return fail("all by one source", (&rests, k));
+                }
+                if rests.iter().all(|r| r.count_ones() == 1) && known != (apart > k) {
+                    return fail("each on one thing", (&rests, k));
+                }
+                undercount |= known && apart <= k;
+            }
+        }
+    }
+    if !undercount {
+        return fail("counting those that share nothing is exact", 0);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1211,7 +1250,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 36] = [
+    let checks: [(&str, &str, fn() -> Check); 37] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1248,6 +1287,7 @@ pub fn report() -> String {
         ("holding an attacker", "#169", paused),
         ("evidence in another's hands", "#170", elsewhere),
         ("the defender's own risk", "#171", risk),
+        ("witnesses that share a source", "#172", sources),
     ];
     for (what, result, check) in checks {
         out += &match check() {

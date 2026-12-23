@@ -37,6 +37,7 @@ results proved in Lean, written a second time and tested over small cases
   holding an attacker                              #169        holds in all 122880 cases
   evidence in another's hands                      #170        holds in all 5978 cases
   the defender's own risk                          #171        holds in all 2985984 cases
+  witnesses that share a source                    #172        holds in all 271205 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
