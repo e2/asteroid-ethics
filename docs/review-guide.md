@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -158,7 +158,7 @@ in a way the proofs can't show:
 | A doubt whether one will ever argue counts if somebody that looked so turned out to argue, and a difference between two cases counts only if it is known to rule arguing out | #168 | Is that the right measure of how alike two cases must be? The first of a new kind isn't protected |
 | A hold with no end in the held's own hands takes its body for good | #169 | Does "it could show that it is over" give a real way out? |
 | Impartiality is a premise, and with it the contradiction is each speaker's own | #161 | Is it Hoppe's first filter, or more than he grants? |
-| Nobody has to show or keep evidence for a claim it has no part in | #170 | Is that a cost argumentation ethics can bear, when claims are settled by argument? |
+| Nobody has to show or keep evidence for a claim it has no part in (*not yet confirmed*; it follows from the author's decision on duties, #155) | #170 | Is that a cost argumentation ethics can bear, when claims are settled by argument? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
