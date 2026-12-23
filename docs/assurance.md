@@ -6,8 +6,8 @@ Result numbers (#n) and premise ids are those of premises.md, which has the full
 map for reviewers. The citation lint checks that every Lean theorem a row names is cited by the result the
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
-**Last full reproduction:** `./reproduce.sh --all` at commit 61b21eb (2026-12-23, Lean 4.36.0, rustc
-1.93.1), from a fresh clone in one run of 40 minutes: all the Lean theorems (1202 then; the file now has 1251 in all) checked with standard axioms only, every
+**Last full reproduction:** `./reproduce.sh --all` at commit f7e0ce1 (2026-12-23, Lean 4.36.0, rustc
+1.93.1), from a fresh clone in one run of 40 minutes: all the Lean theorems (1251, all there are now) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 97 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
