@@ -17514,3 +17514,98 @@ theorem thief : AE.Kinds.Within (fun _ => True) (takes fun back : Bool => back =
   simp [only_for_a_life]
 
 end AE.Holding
+
+/-! ## Evidence in another's hands (#170)
+
+Someone has lost its place, and what would prove its claim lies on another's land or is another's thing. #111 asks that evidence not be
+altered while a claim is open. That was for a thing nobody else owns. Of another's thing it would let whoever makes a claim freeze it
+(`freeze`). What the claimant does have:
+
+* its claim, which nothing others do can end (`outlasts`);
+* no inference from a refusal, as long as someone innocent might refuse as well (`refusal_counts_iff`);
+* against one whose wrong is shown and which destroyed the evidence of how much was lost, one of two rules, each with a price. If only
+  what is certain is owed, the more it destroys the less it owes (`destroying_pays`, `nothing_left`). If an honest claimant is to be
+  made whole, its word has to be taken wherever others can't rule it out (`word_only`), and then a liar gains (`liar_gains`). To
+  make every honest claimant whole without asking takes too much from the wrongdoer wherever less may have been lost (`no_word`). -/
+
+namespace AE.Elsewhere
+
+section Claims
+variable {R T : Type}
+
+inductive Step (R T : Type) where
+  | claim (x : R) (t : T)
+  | close (x : R) (t : T)
+  | other
+
+/-- `x` has a claim open for which `t` is evidence; newest step first. -/
+def Open (x : R) (t : T) : List (Step R T) → Prop
+  | [] => False
+  | .claim y s :: h => (y = x ∧ s = t) ∨ Open x t h
+  | .close y s :: h => ¬ (y = x ∧ s = t) ∧ Open x t h
+  | .other :: h => Open x t h
+
+/-- **A claim outlasts whatever others do**, the loss of its maker's place included: only its maker closes it. -/
+theorem outlasts (x : R) (t : T) (h : List (Step R T)) (o : Open x t h) :
+    ∀ later : List (Step R T), Step.close x t ∉ later → Open x t (later ++ h) := by
+  intro later
+  induction later with
+  | nil => intro _; exact o
+  | cons e l ih =>
+    intro n
+    have r := ih fun m => n (List.mem_cons_of_mem _ m)
+    cases e with
+    | claim y s => exact Or.inr r
+    | close y s => exact ⟨fun q => n (by rw [q.1, q.2]; exact List.mem_cons_self ..), r⟩
+    | other => exact r
+
+/-- #111 read of another's thing: its owner may alter it only while nobody else has a claim open for which it is evidence. -/
+def freezing (owner : T → R) (h : List (Step R T)) (t : T) : Prop := ∀ x, x ≠ owner t → ¬ Open x t h
+
+/-- **Then anyone can freeze anything**, by a claim and for as long as it likes. -/
+theorem freeze (owner : T → R) (x : R) (t : T) (ne : x ≠ owner t) (h later : List (Step R T)) (n : Step.close x t ∉ later) :
+    ¬ freezing owner (later ++ Step.claim x t :: h) t :=
+  fun f => f x ne (outlasts x t (Step.claim x t :: h) (Or.inl ⟨rfl, rfl⟩) later n)
+
+end Claims
+
+section Refusal
+variable {W S : Type}
+
+/-- **What is seen may count against the accused exactly if nobody innocent would be seen so.** -/
+theorem refusal_counts_iff (see : W → S) (guilty : W → Prop) (s : S) :
+    (∃ J : S → Prop, (∀ w, J (see w) → guilty w) ∧ J s) ↔ ∀ w, see w = s → guilty w :=
+  ⟨fun ⟨_, safe, j⟩ w e => safe w (e ▸ j), fun a => ⟨fun q => q = s, a, rfl⟩⟩
+
+end Refusal
+
+section Amount
+variable {W : Type}
+
+/-- `k` was lost in every way things may have been. -/
+def Certain (poss : W → Prop) (loss : W → Nat) (k : Nat) : Prop := ∀ w, poss w → k ≤ loss w
+
+/-- **Destroying evidence never raises what is certain**: whatever is certain with more ways left open was certain before. -/
+theorem destroying_pays (poss poss' : W → Prop) (loss : W → Nat) (more : ∀ w, poss w → poss' w) (k : Nat)
+    (c : Certain poss' loss k) : Certain poss loss k := fun w p => c w (more w p)
+
+/-- Once others can't rule out that nothing was lost, nothing is owed. -/
+theorem nothing_left (poss : W → Prop) (loss : W → Nat) (w : W) (p : poss w) (e : loss w = 0) (k : Nat)
+    (c : Certain poss loss k) : k = 0 := Nat.le_zero.1 (e ▸ c w p)
+
+/-- **Nobody getting more than it says, every honest claimant is made whole exactly if its word is taken** wherever it may be true. -/
+theorem word_only (poss : W → Prop) (loss : W → Nat) (f : Nat → Nat) (most : ∀ c, f c ≤ c) :
+    (∀ w, poss w → loss w ≤ f (loss w)) ↔ ∀ w, poss w → f (loss w) = loss w :=
+  ⟨fun a w p => Nat.le_antisymm (most _) (a w p), fun a w p => Nat.le_of_eq (a w p).symm⟩
+
+/-- **The price of that**: one that lost less and says more gets more than it lost. -/
+theorem liar_gains (poss : W → Prop) (loss : W → Nat) (f : Nat → Nat) (word : ∀ w, poss w → f (loss w) = loss w)
+    (w w' : W) (p : poss w') (l : loss w < loss w') : loss w < f (loss w') := (word w' p).symm ▸ l
+
+/-- One amount for all, enough for every honest claimant, is too much wherever less may have been lost. -/
+theorem no_word (poss : W → Prop) (loss : W → Nat) (a : Nat) (whole : ∀ w, poss w → loss w ≤ a) (w w' : W) (p : poss w')
+    (l : loss w < loss w') : loss w < a := Nat.lt_of_lt_of_le l (whole w' p)
+
+end Amount
+
+end AE.Elsewhere

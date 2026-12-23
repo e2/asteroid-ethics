@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#169). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#170). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1112,9 +1112,59 @@ fn paused() -> Check {
     Ok(cases)
 }
 
+/// Evidence in another's hands (#170). A claim, among up to five steps by its maker, another robot and nobody: open exactly if its maker's last word on it
+/// was to make it. Three ways things may be, each seen one of two ways: a look may count against the accused under some rule that never blames an
+/// innocent exactly if no innocent is seen so. And three ways with losses up to two: every rule on what a claim gets that gives nobody more than it
+/// says makes all honest claimants whole exactly if it takes the word of each that may be true, and no one amount does without overpaying another.
+fn elsewhere() -> Check {
+    let mut cases = 0;
+    for n in 0..=5u32 {
+        for code in 0..5u32.pow(n) {
+            // oldest first: 0 the claim, 1 its maker closes it, 2 and 3 the same by another, 4 anything else
+            let steps: Vec<u32> = (0..n).map(|i| code / 5u32.pow(i) % 5).collect();
+            let open = steps.iter().fold(false, |o, &s| (o || s == 0) && s != 1);
+            cases += 1;
+            if open != (steps.iter().rev().find(|&&s| s < 2) == Some(&0)) {
+                return fail("when a claim is open", (code, n, 0, 0));
+            }
+        }
+    }
+    for (see, guilty) in (0..64u32).map(|c| (c & 7, c >> 3)) {
+        for s in 0..2 {
+            let look = |w: u32| see >> w & 1;
+            let safe = |j: u32| (0..3).all(|w| j >> look(w) & 1 == 0 || guilty >> w & 1 == 1);
+            cases += 1;
+            if (0..4u32).any(|j| safe(j) && j >> s & 1 == 1) != (0..3).all(|w| look(w) != s || guilty >> w & 1 == 1) {
+                return fail("what a refusal shows", (see, guilty, s, 0));
+            }
+        }
+    }
+    for (poss, losses) in (0..8u32).flat_map(|p| (0..27u32).map(move |l| (p, l))) {
+        let loss = |w: u32| losses / 3u32.pow(w) % 3;
+        let may: Vec<u32> = (0..3).filter(|w| poss >> w & 1 == 1).map(loss).collect();
+        for f in 0..27u32 {
+            let gets = |c: u32| f / 3u32.pow(c) % 3;
+            if (0..3).any(|c| gets(c) > c) {
+                continue;
+            }
+            cases += 1;
+            if may.iter().all(|&l| gets(l) >= l) != may.iter().all(|&l| gets(l) == l) {
+                return fail("whose word is taken", (poss, losses, f, 0));
+            }
+        }
+        for a in 0..3 {
+            cases += 1;
+            if may.iter().all(|&l| a >= l) && may.iter().any(|&l| may.iter().any(|&m| m < l && a <= m)) {
+                return fail("one amount for all", (poss, losses, a, 0));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 34] = [
+    let checks: [(&str, &str, fn() -> Check); 35] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1149,6 +1199,7 @@ pub fn report() -> String {
         ("lesser force, kind by kind", "#167", kinds),
         ("someone who may be there", "#168", precedent),
         ("holding an attacker", "#169", paused),
+        ("evidence in another's hands", "#170", elsewhere),
     ];
     for (what, result, check) in checks {
         out += &match check() {

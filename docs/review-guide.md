@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1202 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1210 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -158,6 +158,7 @@ in a way the proofs can't show:
 | A doubt whether one will ever argue counts if somebody that looked so turned out to argue, and a difference between two cases counts only if it is known to rule arguing out | #168 | Is that the right measure of how alike two cases must be? The first of a new kind isn't protected |
 | A hold with no end in the held's own hands takes its body for good | #169 | Does "it could show that it is over" give a real way out? |
 | Impartiality is a premise, and with it the contradiction is each speaker's own | #161 | Is it Hoppe's first filter, or more than he grants? |
+| Nobody has to show or keep evidence for a claim it has no part in | #170 | Is that a cost argumentation ethics can bear, when claims are settled by argument? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

@@ -93,7 +93,7 @@ meets that (`work_fills`). Land claimed and mostly left alone doesn't, and the w
 | the self-application test (#32) | the test, which has priority, "alone" and "until it lets go" in its wording; fresh start (R12) | yes | yes | yes, by the wording (`test_is_tenure`) | yes, as a release and a take-up (`gift`) | a derivation: it characterises title |
 | the settled rule (#66, #79) | R17, R19, R21, R5; an open start, from impartiality with R27 (and F9) or R30; for uses that end, R25 with F11 or R13(b) | yes | yes, while it is permitted (R19); with nobody arguing, by R23 | yes: in use by R24, after a taking by R21 (`settled_unique`), over pauses for as long as the user could come back (#134) | yes (`kept_or_let_go`) | the whole of a thing that no use fills (`whole_iff`, #112) |
 | freedom from conflict (#61) | no two may use one thing; a free thing may be taken up; a holder may go on; a claim doesn't end by another's act | yes | yes | yes, by the last of these (`law_unique`) | a release leaves the thing open | why conflict has to be excluded, and why the last holds: it is close to R21 |
-| what evidence needs (#111) | R17, R18, R25 | to look, for everyone | only from altering the thing (`access_keeps`) | only until the claim is settled (`access_ends`) | no | title; and nothing at all where a true copy will do (`copy_enough`) |
+| what evidence needs (#111), of a thing nobody else owns (#170) | R17, R18, R25 | to look, for everyone | only from altering the thing (`access_keeps`) | only until the claim is settled (`access_ends`) | no | title; and nothing at all where a true copy will do (`copy_enough`) |
 
 So the first two agree on what property is and not on why, and only the last starts from what arguing needs alone. It ends well short of property. What lies between is R21, for a taking, and the count of acts, for a pause.
 
@@ -129,7 +129,7 @@ reading (R18′), which was the model's until then and which a community may sti
 | comes from elsewhere, with its ship, when all is owned | argue from its ship; land only by leave | nobody owes it a place | `comes_keeps`, `all_owned` (#154) |
 | was made or born here | use the place its maker gives it | its maker: a place, and an answer for wilful neglect; if the maker is gone or has nothing, nobody | `maker_supplies` (#138), `who_pays` (#157), `neglect_only` (#155) |
 | had its place taken | take it back at any time, and others may help it | the taker: the place, and what was certainly lost with it | `owner_recovers` (#74), `title_stays` (#154), #115 |
-| had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. If it has none, the claim is empty | #17, #115 |
+| had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. If it has none, the claim is empty, and what was in the place may be past proving (open question 023) | #17, #115, #170 |
 | lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |
@@ -137,6 +137,9 @@ reading (R18′), which was the model's until then and which a community may sti
 | castaway taken in, or a child aboard | stay until it can be put down where it can live, even if there isn't air for all | whoever took it in or made it: an answer for wilful neglect | `put_out_only`, `lifeboat`, `air` (#157) |
 | stowaway | the same, unless its breathing costs the others their lives | nobody owes it anything unless it is locked up; it owes the cost of carrying it | `carried_on`, `air` (#157) |
 | anyone, where a community keeps a room open (R18′) | argue there in its turn, and use the way to it | the community: the room and the way | `forum_secure` (#62), `way_secure` (#73) |
+
+*What a claim depends on.* A claim lasts through all of this (`outlasts`). Evidence for it may not: a stranger that has it needn't show it or keep it, since otherwise anyone could freeze another's things by making a claim (`freeze`, #170). Only what is the claimant's own comes back; the rest has to be
+arranged beforehand, by copies, witnesses or a ledger's terms.
 
 The price is paid in two rows, by those who lost a place through nobody's act and by those whose maker or wrongdoer has nothing to give.
 
