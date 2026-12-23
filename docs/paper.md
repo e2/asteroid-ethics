@@ -330,10 +330,13 @@ aggressor's other goods while it withholds what it took is consistent if the exe
 While it is open whether an attack on a life is over, holding its doer is still defence (`hold_only`, #169). The doubt has to be one that the holders can't settle: if they tie someone up and go away, nobody looks, and the doubt is no longer the attacker's (`nobody_looks`,
 #173). Going away doesn't end their part in the hold, so they have to see that it is let go in time (`in_time`), and may leave it otherwise only if it attacked a life and nothing else keeps them as safe (`go_only`).
 
+Together these rules come to five questions (#177). Is nobody uninvolved left worse off? Is there something to stop: surely now, or, for a hold, perhaps only paused, if that doubt is of the attacker's making? Does the force take no kind of loss the danger wouldn't?
+Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Written one by one, nine pairs of the rules clashed, in 17 of 576 cases, and three repairs end that (`clear_clash`, `own_clash`, `hold_clash`); none of the questions is idle (`none_idle`).
+
 Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
 (R7‴), and after the act covers restraint only. That cap is part of the reading, not a result: the test
-doesn't select it, and uncapped, late force up to the unsettled degree passes as well (`cap_not_selected`;
-docs/open.md, 012).
+doesn't select it, and uncapped, late force up to the unsettled degree passes as well (`cap_not_selected`). For attacks on a life the
+same cap has a ground without R7‴, as just said (docs/open.md, 012).
 It lies between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until it settles,
 and nothing more: incapacitation passes, a later strike is refuted, and so is late force for good once it
 settles. Defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A

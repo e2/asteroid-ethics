@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#176). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#177). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1120,6 +1120,79 @@ fn threats() -> Check {
     Ok(cases)
 }
 
+/// What each rule of force says of a situation: `Some(true)` permits, `Some(false)` forbids, `None` says nothing. The order: asking (#146, #150), one
+/// standard (#156), some force (#160), killing (#162), blameless dangers (#163), kinds of loss (#167), holding (#169), what milder means rule out (#171),
+/// bystanders (#174). `cause`: 0 its own doing, 1 surely not, 2 either; `is`: 0 a danger now, 1 perhaps paused, 2 perhaps never one, 3 seen to be over;
+/// `stake`: 0 goods, 2 a part of the body, 3 the body; `force`: 0 a hold it can end, 1 one it can't, 2 a lasting harm, 3 death.
+/// `mended`: with the three repairs of #177, otherwise as each was first written.
+fn force_rules(cause: u8, is: u8, stake: u8, milder: bool, clear: bool, force: u8, mended: bool) -> [Option<bool>; 9] {
+    let (kill, holds, takes) = (force == 3, force < 2, [0, 3, 2, 3][force as usize]);
+    let (now, life) = (is == 0, stake == 3);
+    // repair 1: what permits force does so only where nobody uninvolved is left worse off
+    let yes = |permits: bool| if permits && (clear || !mended) { Some(true) } else { None };
+    // repair 2: whether an attack is its own doing is asked only of what is surely not
+    let doubted = cause == 1 || (cause == 2 && !mended);
+    // repair 3: that nobody is held who did no wrong is said of a danger that may be over
+    let harmless = cause == 1 && !(now && mended);
+    [
+        if !kill || (cause == 1 && mended) { None } else if now && life && !milder { yes(true) } else { Some(false) },
+        if is == 2 || (kill && doubted) { Some(false) } else { None },
+        yes(cause == 0 && now && !milder && takes <= stake && !kill),
+        if !kill || cause != 0 { None } else if now && life && !milder { yes(true) } else { Some(false) },
+        match cause {
+            1 if kill => Some(false),
+            1 if holds && life => if now && !milder { yes(true) } else { Some(false) },
+            2 if kill => if now && life && !milder { yes(true) } else { Some(false) },
+            _ => None,
+        },
+        if takes > stake { Some(false) } else { None },
+        if holds && (harmless || milder || is == 3) { Some(false) } else { yes(holds && life && cause == 0 && is < 2) },
+        if milder { Some(false) } else { None },
+        if !clear { Some(false) } else { None },
+    ]
+}
+
+/// The rules of force together (#177), in all 576 cases of a situation and a force. As they were written, nine pairs clash, in 17 cases, which is pinned here. With
+/// three repairs none does, and the one rule of five questions is what they say together. In 28 cases none of them says anything: the one rule permits 16.
+fn together_force() -> Check {
+    const NAMES: [u32; 9] = [146, 156, 160, 162, 163, 167, 169, 171, 174];
+    let mut clashes: std::collections::BTreeMap<(u32, u32), u32> = Default::default();
+    let (mut cases, mut clashing) = (0, 0);
+    let mut silent = [0u32; 2];
+    for code in 0..3 * 4 * 3 * 4 * 2 * 2u32 {
+        let (cause, is) = ((code % 3) as u8, (code / 3 % 4) as u8);
+        let (stake, force) = ([0, 2, 3][(code / 12 % 3) as usize], (code / 36 % 4) as u8);
+        let (milder, clear) = (code / 144 % 2 == 1, code / 288 == 1);
+        cases += 1;
+        let says = force_rules(cause, is, stake, milder, clear, force, false);
+        for (a, x) in says.iter().enumerate() {
+            for (b, y) in says.iter().enumerate() {
+                if *x == Some(true) && *y == Some(false) {
+                    *clashes.entry((NAMES[a], NAMES[b])).or_default() += 1;
+                }
+            }
+        }
+        clashing += (says.contains(&Some(true)) && says.contains(&Some(false))) as u32;
+        // the five questions
+        let something = is == 0 || (is == 1 && cause != 1 && force < 2);
+        let one = clear && something && [0, 3, 2, 3][force as usize] <= stake && !milder && !(force == 3 && cause == 1);
+        let says = force_rules(cause, is, stake, milder, clear, force, true);
+        let (yes, no) = (says.contains(&Some(true)), says.contains(&Some(false)));
+        if (yes && !one) || (no && one) {
+            return fail("one rule against the rules it joins", (code, says, one));
+        }
+        if !yes && !no {
+            silent[one as usize] += 1;
+        }
+    }
+    let pairs: Vec<_> = clashes.keys().copied().collect();
+    let known = [(146, 156), (146, 163), (146, 174), (160, 174), (162, 174), (163, 156), (163, 169), (163, 174), (169, 174)];
+    if pairs != known || clashing != 17 || silent != [12, 16] {
+        return fail("which rules clash, or say nothing", (pairs, clashing, silent));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1404,7 +1477,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 41] = [
+    let checks: [(&str, &str, fn() -> Check); 42] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1446,6 +1519,7 @@ pub fn report() -> String {
         ("harm to bystanders", "#174", aside),
         ("stolen keys", "#175", keys),
         ("threats without a weapon in sight", "#176", threats),
+        ("the rules of force together", "#177", together_force),
     ];
     for (what, result, check) in checks {
         out += &match check() {

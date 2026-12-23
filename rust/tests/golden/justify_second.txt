@@ -42,6 +42,7 @@ results proved in Lean, written a second time and tested over small cases
   harm to bystanders                               #174        holds in all 11943936 cases
   stolen keys                                      #175        holds in all 222507 cases
   threats without a weapon in sight                #176        holds in all 6961 cases
+  the rules of force together                      #177        holds in all 576 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

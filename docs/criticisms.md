@@ -367,6 +367,9 @@ The nearest ground is that a life is at stake, and that reaches an attack that f
 **Holding derived (#169).** If it can't be told whether an attack is over or only paused, holding its doer isn't force after the act but defence in a doubt that its own wrong made (`hold_only`). The line at a life now has a ground too: a hold that the held
 can't end takes its body for good, which is too much against anything less (`only_for_a_life`). R7‴ isn't needed for it. The price is unchanged: some are held whose attack is over, and one that nothing could clear is held for good.
 
+**The rules together (#177).** Each of these results fixes a rule by itself. Put on one situation, nine pairs of them clashed, in 17 of 576 cases, and nobody had seen it. Three repairs end that: bystanders come first (#174); whoever surely attacks a life is taken to do it itself until shown otherwise,
+an exception to #156; and a blameless danger may be held while it is surely there, though it did no wrong. What they say then fits into five questions. That they fit together doesn't show that they are right, and the second repair is one more premise that favours whoever defends itself.
+
 **What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from R15, that whoever did wrong bears the doubt it made. It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
 
 ### 7. "The only standard" means the only one of this form

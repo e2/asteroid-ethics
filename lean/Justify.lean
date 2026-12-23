@@ -18054,3 +18054,117 @@ theorem later_isnt_now {S : Type} (now later strike : S → Prop) (only : ∀ s,
   fun k => apart s l (only s k)
 
 end AE.Threats
+
+/-! ## The rules of force together (#177)
+
+#146–#176 each fix a rule from conditions of their own, and each was proved apart. Put on one situation, some of those conditions can't be met together (`hold_clash`, `clear_clash`, `own_clash`). Here is one rule for all of them, and what each of the earlier ones says of
+the situations it was made for, met by it. -/
+
+namespace AE.Together
+
+/-- **#163 and #169 clash**: a blameless danger that holding would stop is to be held by the first, and by the second nobody is held who did no wrong. -/
+theorem hold_clash {W S : Type} (seen : W → S) (goes : W → Prop) (wrong less hold : S → Prop) (f : AE.Holding.Fair seen goes wrong less hold) (h k : Bool → Bool → Bool → Bool)
+    (g : AE.Blameless.Fair h k) (s : S) (blameless : ¬ wrong s) (same : h false true true = true → hold s) : False := f.clean s blameless (same (g.stop false))
+
+/-- **#162 and #174 clash**: no grave wrong has to be suffered, by the first; nobody uninvolved may be put at risk, by the second. -/
+theorem clear_clash {A : Type} (may grave less kill clear : A → Prop) (f : AE.Lethal.Fair may grave less kill) (a : A) (m : ¬ may a) (g : grave a) (l : ¬ less a) (n : ¬ clear a) :
+    ¬ ∀ b, kill b → clear b := fun c => n (c a (f.defended a m g l))
+
+/-- **#156 and #163 clash** on one that attacks a life and may, for all others can tell, not be doing it itself: by #156, asked whether the act is its own, it is left alone; by #163 it is taken for an attacker until shown otherwise. -/
+theorem own_clash {W : Type} (could own : W → Prop) (P : Prop) (s : AE.Proof.Standard could own own P) (w : W) (c : could w) (n : ¬ own w) : ¬ P := s.shield w c n n
+
+/-! One rule. -/
+
+/-- Whose doing the danger is, as far as others can tell: its own, surely not its own, or either. -/
+inductive Cause where
+  | own | fault | either
+  deriving DecidableEq
+
+/-- The danger is there now, surely; it may be only paused; it may never have been one; or it is seen to be over. -/
+inductive When where
+  | now | paused | unsure | over
+  deriving DecidableEq
+
+/-- A hold it can end itself, one it can't, a lasting harm, death. -/
+inductive Force where
+  | hold | keep | harm | kill
+  deriving DecidableEq
+
+/-- What a force takes, of what counts, in #167's one order: `0` nothing, `2` a part of the body, `3` the body for good. -/
+def takes : Force → Nat
+  | .hold => 0
+  | .harm => 2
+  | .keep => 3
+  | .kill => 3
+
+structure Sit where
+  cause : Cause
+  is : When
+  /-- what the danger would take, in the same order; `0` for goods -/
+  stake : Nat
+  /-- something milder does as well (#171), asking included where there is time -/
+  milder : Bool
+  /-- nobody uninvolved is left worse off (#174) -/
+  clear : Bool
+
+/-- **Five questions, in this order.** -/
+def allows (s : Sit) (f : Force) : Bool :=
+  -- 1. is nobody uninvolved left worse off?
+  s.clear &&
+  -- 2. is there something to stop? Surely now; or, for a hold, perhaps only paused, if that doubt is of its own making
+  (s.is == .now || (s.is == .paused && s.cause != .fault && (f == .hold || f == .keep))) &&
+  -- 3. does the force take no more than the danger would?
+  decide (takes f ≤ s.stake) &&
+  -- 4. does nothing milder do as well?
+  !s.milder &&
+  -- 5. and isn't it to be killed for what is surely not its own doing?
+  !(f == .kill && s.cause == .fault)
+
+/-- **On killing in defence it is #162's rule.** `m`: what it does it may; `g`: it would end someone; `l`: less would do. -/
+theorem is_lethal : AE.Lethal.Fair (fun a : Bool × Bool × Bool => a.1 = true) (fun a => a.2.1 = true) (fun a => a.2.2 = true)
+    (fun a => allows ⟨.own, if a.1 then .over else .now, if a.2.1 then 3 else 0, a.2.2, true⟩ .kill = true) := by
+  constructor <;> (rintro ⟨m, g, l⟩; cases m <;> cases g <;> cases l <;> decide)
+
+/-- **On a blameless danger to a life it is #163's**, for a hold with no end of its own too. -/
+theorem is_blameless : AE.Blameless.Fair (fun w d h => allows ⟨if w then .own else .fault, if d then .now else .over, 3, !h, true⟩ .keep)
+    (fun w d h => allows ⟨if w then .own else .fault, if d then .now else .over, 3, h, true⟩ .kill) := by
+  constructor <;> decide
+
+/-- **On one whose attack on a life may be over it is #169's.** A sight: whether it is open, whether the act was its own, whether less would do. A way: a sight, and whether the attack goes on. -/
+theorem is_holding : AE.Holding.Fair (fun w : (Bool × Bool × Bool) × Bool => w.1) (fun w => w.1.1 = true ∧ w.2 = true) (fun s => s.2.1 = true) (fun s => s.2.2 = true)
+    (fun s => allows ⟨if s.2.1 then .own else .fault, if s.1 then .paused else .over, 3, s.2.2, true⟩ .keep = true) := by
+  constructor
+  · rintro ⟨o, w, l⟩ n; cases w
+    · cases o <;> cases l <;> decide
+    · exact absurd rfl n
+  · rintro ⟨o, w, l⟩ h; cases l
+    · cases h
+    · cases o <;> cases w <;> decide
+  · rintro ⟨o, w, l⟩ h; cases o
+    · cases w <;> cases l <;> decide
+    · exact absurd ⟨rfl, rfl⟩ (h ((true, w, l), true) rfl)
+  · rintro ⟨⟨o, w, l⟩, g⟩ ⟨ho, _⟩ hw hl
+    simp only at ho hw hl
+    subst ho; subst hw
+    cases l
+    · cases g <;> decide
+    · exact absurd rfl hl
+
+/-- **It keeps #167's bound and #174's**, whoever it is used against. -/
+theorem bounds (s : Sit) (f : Force) (a : allows s f = true) : s.clear = true ∧ takes f ≤ s.stake ∧ s.milder = false ∧ s.is ≠ .over ∧ s.is ≠ .unsure := by
+  obtain ⟨c, i, k, m, l⟩ := s
+  cases l <;> cases m <;> cases i <;> simp_all [allows]
+
+/-- **No question is idle**: for each there is a case in which it alone says no. -/
+theorem none_idle : allows ⟨.own, .now, 3, false, true⟩ .kill = true ∧ allows ⟨.own, .now, 3, false, false⟩ .kill = false ∧ allows ⟨.own, .over, 3, false, true⟩ .kill = false ∧
+    allows ⟨.own, .now, 0, false, true⟩ .kill = false ∧ allows ⟨.own, .now, 3, true, true⟩ .kill = false ∧ allows ⟨.fault, .now, 3, false, true⟩ .kill = false := by decide
+
+/-- **What it says that none of them said**: a blameless danger to a life may be harmed where nothing milder stops it, and never killed; and one that is a danger only to goods may be neither. -/
+theorem harm_to_blameless : allows ⟨.fault, .now, 3, false, true⟩ .harm = true ∧ allows ⟨.fault, .now, 3, false, true⟩ .kill = false ∧ allows ⟨.fault, .now, 0, false, true⟩ .harm = false := by decide
+
+/-- **Whether an attack is its own doing matters for killing and for a hold in doubt, and for nothing else.** -/
+theorem cause_matters (s : Sit) (f : Force) (c : Cause) (k : f ≠ .kill) (p : s.is ≠ .paused) : allows { s with cause := c } f = allows s f := by
+  obtain ⟨c', i, n, m, l⟩ := s
+  cases c <;> cases c' <;> cases i <;> cases f <;> first | rfl | exact absurd rfl k | exact absurd rfl p
+
+end AE.Together

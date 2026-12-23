@@ -169,6 +169,7 @@ on its own line.
 | Harm to bystanders (#174) | R5, R18, R20, R21, R25, R28, R31 |
 | Stolen keys (#175) | R5, R25, F6 |
 | Threats without a weapon in sight (#176) | R5, R10, R15, R25, R28 |
+| The rules of force together (#177) | R15, R18, R20, R21, R25, R28, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -367,6 +368,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #174 | result | Harm to bystanders |
 | #175 | result | Stolen keys |
 | #176 | result | Threats without a weapon in sight |
+| #177 | result | The rules of force together |
 
 ## The dependencies
 
@@ -517,6 +519,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #174 | used by | R5 + R18 + R20 + R21 + R25 + R28 + R31 | `must_be_sure`, `defended_iff`, `sooner`, `in_the_end` |
 | #175 | used by | R5 + R25 + F6 | `key_only`, `how_many`, `after_notice`, `reaching_back` |
 | #176 | used by | R5 + R10 + R15 + R25 + R28 | `void_only`, `same_entry`, `outlasts`, `held_while_open` |
+| #177 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R31 | `is_lethal`, `is_blameless`, `is_holding`, `bounds` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
