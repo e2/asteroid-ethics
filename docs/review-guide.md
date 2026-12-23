@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 9,000 lines, 1202 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1202 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -19,18 +19,21 @@ sh axioms.sh         # the axioms of every theorem; fails on sorryAx or Lean.ofR
 `./reproduce.sh` at the top runs both, with the Rust tests. Expect only `propext`, `Classical.choice` and
 `Quot.sound`. The exhaustive checks use `decide`, so the kernel evaluates them; there is no `native_decide`.
 
-**The map.** The header comment (lines 1–47) lists the main theorems. The namespaces:
+**The map.** The header comment lists the main theorems. The namespaces:
 
 | Namespace | What it is | Start at |
 |---|---|---|
-| `AE` | The closed form: who would hold a good without force (`r`), which dialogues count, the self-application test over *all* standards | `r` (69), `counts` (91), `counts_iff` (182), `passes` (471), `self_ownership` (514), `SelfApplication` and `FreshStart` (791, 798), `characterise` (863), `answerability_unique` (1048) |
-| `AE.Exec` | The Rust algorithm transcribed, made executable: each named standard, and the exhaustive checks | `Std` (1615), `counted` (1688), `guaranteed` (1703), `exec_counts_iff` (2076), `rivals_every_length` (2493) |
-| `AE.Force` | Degrees of force: which reading of the aggressor's exemption passes the test and is enforceable | `window` (2655), `windowN` (3071), the section `Estoppel` (2706) |
+| `AE` | The closed form: who would hold a good without force (`r`), which dialogues count, the self-application test over *all* standards | `r`, `counts`, `counts_iff`, `passes`, `self_ownership`, `SelfApplication` and `FreshStart`, `characterise`, `answerability_unique` |
+| `AE.Exec` | The Rust algorithm transcribed, made executable: each named standard, and the exhaustive checks | `Std`, `counted`, `guaranteed`, `exec_counts_iff`, `rivals_every_length` |
+| `AE.Force` | Degrees of force: which reading of the aggressor's exemption passes the test and is enforceable | `window`, `windowN`, the section `Estoppel` |
 | `AE.Justice`, `AE.Burdens` | The engine's justice properties at every length | kernel.md §8.1 |
-| `AE.Form` | The normative step: the bridge as a premise, and a two-field analogue of Russell's barrier | `refuted` (3730), `bridge_needed` (3736) |
+| `AE.Form` | The normative step: the bridge as a premise, and a two-field analogue of Russell's barrier | `refuted`, `bridge_needed` |
 | `AE.Dominance`, `AE.Revision`, `AE.Mixed` | Smaller results cited in justification.md §4 | each section's comment |
+| `AE.Whole` | Title in one model with many rooms, loans and co-owners | `title`, `place_kept`, `all_owned` |
+| `AE.Regain`, `AE.Lethal`, `AE.Stakes`, `AE.Kinds`, `AE.Seized`, `AE.Holding` | Defence from premises that weren't made for it (#160–#169) | `both_iff`, `lethal_only`, `force_faulted`, `proportion`, `open_only`, `hold_only` |
+| `AE.Standing` | How far the model's test is the speaker's own contradiction (#161) | `own_iff` |
 
-(Line numbers are those of the commit this guide was written at; the names are stable.)
+(Names are stable and line numbers aren't: find one with `grep -n "theorem characterise " Justify.lean`.)
 
 **The definitions that carry the weight.** If one of these says something other than its comment and the
 prose, the results built on it say something else too:
@@ -61,13 +64,15 @@ prose, the results built on it say something else too:
   rounds, and `rust_and_lean_agree_on_the_test` compares Rust's verdict of the test with Lean's evaluation
   of `AE.Exec.passesAll`, every standard at 1–4 rounds. Does the transcription read faithfully against the
   Rust where these checks don't reach, such as which dialogues count history by history?
+- Many results since #100 have one shape: some conditions leave exactly one rule (`stand_down_only`, `one_standard`, `lethal_only`, `open_only`, `hold_only`). Such a theorem is short, and its weight lies in the conditions. Is any condition the conclusion
+  said again? Is any pair of them in conflict, so that no rule meets them (the brute-force twins in `rust/src/second.rs` check that one does)?
 - `AE.Form` is deliberately shallow (justification.md §9): its use is to make the shape of the normative
   step exact. Does it overclaim its relation to Russell (2022)?
 
 ## For a philosophy reviewer
 
 **Reading order.**
-1. [paper.md](paper.md): the argument, its premises and its results, in about 11,500 words.
+1. [paper.md](paper.md): the argument, its premises and its results, in about 13,600 words.
 2. [premises.md](premises.md): every premise, named. R1–R31 are readings of what arguing presupposes; C1–C15
    conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
@@ -102,7 +107,7 @@ use it are about some other theory:
    per history. What can't be said in that form (premises.md D3) is outside every uniqueness claim. Need and consent can be put on record (#142): then there is one verdict for each account of when claims begin and end, and the choice of account rests on R13 and R31.
 6. **F10 and R28**, what force takes. The test alone leaves open whether an aggressor's exemption ends with its act (R7) or lasts (R7′,
    Kinsella's estoppel). F10, that force falls first on the act it stops, excludes late force on a body (#94). Is F10 a fair claim about
-   force? Is R29, that an act doesn't shield what must be taken to stop it, argumentation ethics' own (#116, #118)? Where it fails, is least sufficient force (R28) the right fallback?
+   force? R29, that an act doesn't shield what must be taken to stop it, now follows from premises used elsewhere (#160, #162); are those steps sound? Where it fails, is least sufficient force (R28) the right fallback?
 
 **Four questions first.** Each is where a critic's objection would land, and where the project most needs
 an outside view:
@@ -141,6 +146,22 @@ an outside view:
    with a dialogue uses, so a good with substitutes is unprotected on its own. Is "one of several
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
+
+**Readings the tool chose.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has only been told of them. They have had no outside check, and each could be wrong
+in a way the proofs can't show:
+
+| Reading | Result | What to ask |
+|---|---|---|
+| "A forbidden act changes nothing" speaks of uses, and removing whoever is in the way is a way of using one's own | #160 | Is this R29 under another name? |
+| Who does only what it may keeps its permission, though it is lost for good if it does otherwise | #162 | Is a permission kept if one can lose it for good? |
+| The losses that count are those no goods can answer: the ability to argue, lasting harm to the body, great pain | #164, #167 | Why these? A thief that is never found leaves only an empty claim |
+| A doubt whether one will ever argue counts if somebody that looked so turned out to argue | #168 | How alike must two cases be? The first of a new kind isn't protected |
+| A hold with no end in the held's own hands takes its body for good | #169 | Does "it could show that it is over" give a real way out? |
+| Impartiality is a premise, and with it the contradiction is each speaker's own | #161 | Is it Hoppe's first filter, or more than he grants? |
+| An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
+
+**The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
+criticisms.md §9 lists the verdicts that tell against the model.
 
 **Questions most worth an answer.**
 - Is a result anywhere stated more strongly than its premises allow? The paper's abstract and conclusion

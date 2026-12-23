@@ -22,13 +22,13 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   - **late force:** force against an aggressor after its act, up to the act's degree (estoppel). It is
     consistent only under the lasting exemption (R7′, #24), which the test alone doesn't select and F10 excludes (#94); restraint until
     settlement is the one form R7‴ permits (incapacitation);
-  - **excess force:** force on a body beyond the act's degree, at any time. It is refuted under every reading
+  - **excess force:** force on a body beyond the act's degree, at any time. Kind by kind: force that takes a kind of loss that counts and that the wrong wouldn't cause (#167). It is refuted under every reading
     (#5, #24); in goods the counterpart is a surcharge, below;
   - **surcharge:** taking more from an aggressor's goods than the damage it did. It is refuted under R7 and
     R7″ and consistent only under R7′ (#17, #35);
   - **incapacitation:** restraint of an aggressor after its act until it **settles**: its victims are made
     whole, or they pardon it. It is consistent under R7‴ (the exemption until settlement, which after the
-    act covers restraint only) and R7′, refuted under R7 (#52). The kernel uses it for attacks on a life only, whether or not anyone died (#128, #131).
+    act covers restraint only) and R7′, refuted under R7 (#52). The kernel uses it for attacks on a life only, whether or not anyone died (#128, #131). There it is defence in doubt, and needs no R7‴ (#169).
   The model has no term for punishment and no use for one. Its norms say what force may be used against
   whom, never why: a purpose such as retribution or deterrence adds no permission the test doesn't give
   (literature KP2), and for a robot, damage beyond what stops or restores fixes nothing. Where a source
@@ -51,7 +51,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Hurry** (#150): that waiting for the answer would, for all others can tell, cost a life, by what the other is about to do of its own accord. Then one may strike without asking, where less won't do.
 - **Floor** (#146): what everyone owes everyone without a contract: no force on whoever may argue, respect for holdings, defence only while an attack lasts, repair of the certain loss. Contracts add to it.
 - **Attack on a life** (#131): a strike at a unit, or a refusal to stand down with one, whether or not anybody died. A life is the ability to argue (#148). It is the line at which the kernel holds an attacker.
-- **Hold** (#128): restrain an attacker after its act, until its victim, or the victim's heir, agrees to let it go and nobody else is put at risk without warning (#135).
+- **Hold** (#128): restrain an attacker while what is seen leaves it open that its attack goes on, and nothing less would do (#169). It ends when it is seen to be over, or before that if its victim, or the victim's heir, agrees and nobody else is put at risk without warning (#135).
 - **Loss, certain** (#115): what a victim would have had if the wrong were left out of the record, whatever anyone then chose. Only that is owed without consent, and no more than averting it would have cost (#133).
 - **Follow** (#129): a claim follows a debtor's goods when whoever gets them answers for the part the debtor can no longer cover.
 - **In turn** (#136): claims on too few goods are met in the order they arose.
@@ -62,6 +62,8 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Open room** and **reserve** (#62, #65): the room, and the units of what arguing uses up, that nobody may own, so that everyone has the means to argue. Asked for by R18′, which a community may adopt; the model no longer does (#154).
 - **Equal standing in argument** (#161): everyone a rule binds may propose it, after any history. The model's test puts this in terms of means. It is a normative premise (the universality in publicity), and not something a speaker denies on pain of contradiction.
 - **Precedent** (#168): somebody that looked so turned out to be able to argue. Only then does a doubt whether one will ever argue protect.
+- **Losses that count** (#167): those that no goods can answer, namely the ability to argue, a function of the body that nothing gives back, and great pain. No force may take one of them that the wrong wouldn't.
+- **Regain** (#160): to have back a use one was permitted, which a wrong has taken away. It is what defence does.
 - **Seizure** (#166): taking hold of another's body against its will with no limit in sight. The victim may treat it as an attack on its life.
 - **Intuition** (#165): a judgement on a case. It counts for or against the premises that give the verdict, taken together, if it passes the four conditions in criticisms.md §9. It never refutes a proof.
 - **Blameless danger** (#163): someone that will cost a life through no wrong of its own, as everybody can tell. It may be disarmed or held, and never killed.
