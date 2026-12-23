@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#158). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#159). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -835,9 +835,54 @@ fn ledger() -> Check {
     if ok && misled { Ok(cases) } else { fail("the ledger, or its unsigned rival", (ok, misled)) }
 }
 
+/// Liars and the ledger: robot 0 owns a thing on the books, the other two sign up to 6 entries, true or not, and it stays 0's; with 0 signing too it can
+/// end otherwise. Then testimony: `n` say so and at most `k` lie; each choice of who lies is a way things may be.
+fn liars() -> Check {
+    // an entry: who signed it, and what: took, let go, or handed to a robot
+    fn after(owner: Option<u8>, by: u8, what: u8) -> Option<u8> {
+        match what {
+            0 => owner.or(Some(by)),
+            1 if owner == Some(by) => None,
+            1 => owner,
+            to if owner.is_none() || owner == Some(by) => Some(to - 2),
+            _ => owner,
+        }
+    }
+    let mut cases = 0;
+    for len in 0..=6u32 {
+        for code in 0..10u32.pow(len) {
+            cases += 1;
+            let (mut c, mut owner) = (code, Some(0));
+            for _ in 0..len {
+                owner = after(owner, 1 + (c % 2) as u8, (c / 2 % 5) as u8);
+                c /= 10;
+            }
+            if owner != Some(0) {
+                return fail("others' entries moved it", (len, code));
+            }
+        }
+    }
+    if (0..5).all(|what| after(Some(0), 0, what) == Some(0)) {
+        return fail("the owner can't part with it", 0);
+    }
+    for n in 0..=10u32 {
+        for k in 0..=10 {
+            // it may be false if everyone that says so may be lying
+            let may_be_false = (0..1u32 << n).any(|liars| {
+                cases += 1;
+                liars.count_ones() <= k && (0..n).all(|w| liars >> w & 1 == 1)
+            });
+            if may_be_false == (k < n) {
+                return fail("testimony", (n, k));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 24] = [
+    let checks: [(&str, &str, fn() -> Check); 25] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -862,6 +907,7 @@ pub fn report() -> String {
         ("one standard of proof, and no degree short of it", "#156", proof),
         ("whom a ship's owner may put out", "#157", aboard),
         ("title read off a ledger of signed entries", "#158", ledger),
+        ("liars and the ledger", "#159", liars),
     ];
     for (what, result, check) in checks {
         out += &match check() {

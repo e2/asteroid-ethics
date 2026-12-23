@@ -16978,3 +16978,76 @@ theorem by_body (body : N → R) (record : R → Nat) (rule : Nat → Prop) (n m
     Admits (fun n => record (body n)) rule n ↔ Admits (fun n => record (body n)) rule m := by simp [Admits, same]
 
 end AE.Ledger
+
+/-! ## Liars and the ledger (#159)
+
+Entries are as in #158, and signatures can't be forged: an entry in `x`'s name was made by `x`. Anyone may sign anything, true or not. -/
+
+namespace AE.Ledger
+
+variable {R : Type}
+
+def signer : Entry R → R
+  | .took x => x
+  | .lets x => x
+  | .hands x _ => x
+
+variable [DecidableEq R]
+
+/-- **An entry counts only against whoever signed it**: however many others lie, and whatever they enter, an owner stays the owner on the books. -/
+theorem lies_move_nothing (o : R) (l : List (Entry R)) (e : reads l = some o) : ∀ m : List (Entry R), (∀ a ∈ m, signer a ≠ o) → reads (m ++ l) = some o := by
+  intro m
+  induction m with
+  | nil => intro _; exact e
+  | cons a m ih =>
+    intro n
+    have q := ih fun b h => n b (List.mem_cons_of_mem _ h)
+    have s := n a List.mem_cons_self
+    cases a with
+    | took x => simp [reads, q]
+    | lets x => simp only [signer] at s; simp [reads, q, Ne.symm s]
+    | hands x z => simp only [signer] at s; simp [reads, q, Ne.symm s]
+
+/-- **A split needs the owner.** If two copies go on from the same record and name different owners, the owner at the time signed an entry in one of them. -/
+theorem split_needs_owner (o : R) (l m n : List (Entry R)) (e : reads l = some o) (d : reads (m ++ l) ≠ reads (n ++ l)) :
+    ∃ a, (a ∈ m ∨ a ∈ n) ∧ signer a = o := by
+  by_cases h : ∃ a, (a ∈ m ∨ a ∈ n) ∧ signer a = o
+  · exact h
+  · have p := lies_move_nothing o l e m fun a i s => h ⟨a, Or.inl i, s⟩
+    have q := lies_move_nothing o l e n fun a i s => h ⟨a, Or.inr i, s⟩
+    exact absurd (p.trans q.symm) d
+
+/-- **An owner that hands one thing to two splits the ledger**, and nothing in the two copies says which came first. -/
+theorem handed_twice : ∃ l m n : List (Entry (Fin 3)), reads l = some 0 ∧ reads (m ++ l) = some 1 ∧ reads (n ++ l) = some 2 :=
+  ⟨[.took 0], [.hands 0 1], [.hands 0 2], by simp [reads], by simp [reads], by simp [reads]⟩
+
+omit [DecidableEq R] in
+/-- **But it convicts itself.** Let each entry say which entry it follows, `at_ e`. One that is honest signs one entry at most in each place, so two of its entries in one place
+show, to everyone, that it isn't. -/
+theorem caught (signed : R → Entry R → Prop) (at_ : Entry R → Nat) (honest : R → Prop) (one : ∀ x, honest x → ∀ a b, signed x a → signed x b → at_ a = at_ b → a = b)
+    (x : R) (a b : Entry R) (ha : signed x a) (hb : signed x b) (same : at_ a = at_ b) (ne : a ≠ b) : ¬ honest x :=
+  fun h => ne (one x h a b ha hb same)
+
+/-- **First use is where a lie pays**: on a thing nobody owns, whoever signs first that it took it is its owner on the books, though it never touched it. -/
+theorem false_claim (b : R) (l : List (Entry R)) (e : reads l = none) : reads (.took b :: l) = some b ∧ AE.Whole.title ([] : List (AE.Whole.Step R)) = none := by
+  simp [reads, e, AE.Whole.title]
+
+/-! What others say, of a first use or a wrong. `n` different members say it; at most `k` members lie. A way things may be: how many of the `n` lie, and whether it is so. If one
+that says so doesn't lie, it is so. -/
+
+def could (n k : Nat) (w : Nat × Bool) : Prop := w.1 ≤ n ∧ w.1 ≤ k ∧ (w.1 < n → w.2 = true)
+
+/-- **It is sure exactly if more say so than may be lying.** -/
+theorem witnesses_sure (n k : Nat) : AE.Proof.Sure (could n k) (fun w => w.2 = true) ↔ k < n := by
+  constructor
+  · intro s
+    by_cases h : k < n
+    · exact h
+    · exact absurd (s (n, false) ⟨Nat.le_refl _, by omega, fun h => absurd h (Nat.lt_irrefl _)⟩) (by simp)
+  · intro h w c; exact c.2.2 (by have := c.2.1; omega)
+
+/-- **If all may lie, no number of them is enough.** -/
+theorem all_may_lie (members n : Nat) (h : n ≤ members) : ¬ AE.Proof.Sure (could n members) (fun w => w.2 = true) := by
+  rw [witnesses_sure]; omega
+
+end AE.Ledger

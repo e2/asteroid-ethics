@@ -436,7 +436,8 @@ at every length, `consent_test`, `consent_enf`).
   dialogues presuppose nothing about it. This answers the discourse-ethical route to democracy for
   property. Arbitration binds by escrow and delivery, and its rulings find facts.
 - **A shared ledger.** To show whose a thing is, a ledger needs first uses, and each letting go and handing over signed by whoever did it; it may miss every taking (`signed_enough`, `unsigned_short`, #158). It is evidence
-  and not title. A duty to come to others' help binds those that joined, as far as the deposit they handed over. Banishment by name can be dodged by a new one, and by body can't (`honest_name`, `by_body`).
+  and not title. If nobody can sign in another's name, no number of liars moves what is somebody's (`lies_move_nothing`, #159). A first use and an accusation need the word of others, and more of them than may be lying (`false_claim`,
+  `witnesses_sure`). A duty to come to others' help binds those that joined, as far as the deposit they handed over. Banishment by name can be dodged by a new one, and by body can't (`honest_name`, `by_body`).
 - **Threats.** A robot threatened into a taking answers for it unless one reads a threatened act as its
   threatener's (duress); under that reading the threatener answers and the hand is excused. Either way the
   victim may take its good back from the hand.
