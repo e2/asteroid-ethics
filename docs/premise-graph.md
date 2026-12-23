@@ -166,6 +166,7 @@ on its own line.
 | The defender's own risk (#171) | R15, R25, R28, R29 |
 | Witnesses that share a source (#172) | R25 |
 | Someone left tied up (#173) | R15, R18, R25, R28, R31 |
+| Harm to bystanders (#174) | R5, R18, R20, R21, R25, R28, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -361,6 +362,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #171 | result | The defender's own risk |
 | #172 | result | Witnesses that share a source |
 | #173 | result | Someone left tied up |
+| #174 | result | Harm to bystanders |
 
 ## The dependencies
 
@@ -508,6 +510,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #171 | used by | R15 + R25 + R28 + R29 | `by_proof`, `sure_rules_out`, `never_undefended`, `second_try` |
 | #172 | used by | R25 | `known_iff`, `shared`, `apart`, `as_before` |
 | #173 | used by | R15 + R18 + R25 + R28 + R31 | `nobody_looks`, `in_time`, `go_only` |
+| #174 | used by | R5 + R18 + R20 + R21 + R25 + R28 + R31 | `must_be_sure`, `defended_iff`, `sooner`, `in_the_end` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

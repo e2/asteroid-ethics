@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1232 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1238 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -162,6 +162,7 @@ in a way the proofs can't show:
 | Where a wrong destroyed the evidence of what was lost by it, the victim's word is taken as far as others can't rule it out | #170 | Is it right that a liar gains here, rather than that destroying evidence pays? |
 | A milder means of defence rules out a stronger one only if it works wherever the stronger would, and leaves the defender no worse off | #171 | Almost any doubt then opens the stronger one, up to the bound on kinds of loss. Is that bound enough? |
 | A doubt that looking would settle isn't the attacker's once nobody looks, so whoever ties someone up and goes away has to see that it is let go in time | #173 (*not yet confirmed*) | Whose doubt is it, when the attacker made it and the holders could end it? |
+| Force may be used only if it surely leaves nobody uninvolved worse off than the attack would | #174 (*not yet confirmed*) | Is it right that an attacker in a crowd may often not be shot at? Is the attack the right measure? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

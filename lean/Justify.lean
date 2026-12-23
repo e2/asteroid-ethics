@@ -17894,3 +17894,50 @@ theorem go_only (life cared other go : Prop) (f : Fair life cared other go) : go
 theorem not_a_thief (cared other go : Prop) (f : Fair False cared other go) : go ↔ cared := by simp [go_only _ _ _ _ f]
 
 end AE.Bound
+
+/-! ## Harm to bystanders (#174)
+
+#171 compares what an option takes from the attacker with what it leaves the defender. Someone else may be hit. `hurts b w`: what `b`, who has no part in it, loses of what counts, if the option is used and things are as in `w`; `base b w`: what it loses if
+nothing is done against the attack. Options are as in #171. -/
+
+namespace AE.Aside
+
+open AE.Risk (Opt Permitted Might Milder Worse)
+
+variable {W B : Type}
+
+/-- It leaves nobody that has no part in it, and didn't agree, worse off than the attack would, in any way things may be. -/
+def Clear (K : List W) (agreed : B → Prop) (base hurts : B → W → Nat) : Prop := ∀ b, ¬ agreed b → ∀ w ∈ K, hurts b w ≤ base b w
+
+/-- **It is #156's standard for one that made no doubt**: whoever acts at its cost must be sure that it does it no harm. -/
+theorem must_be_sure (K : List W) (base hurts : W → Nat) (P : Prop) (s : AE.Proof.Standard (fun w => w ∈ K) (fun w => hurts w ≤ base w) (fun _ => False) P) (p : P) :
+    ∀ w ∈ K, hurts w ≤ base w := fun w k => (((AE.Proof.one_standard _ _ _ P s).1 p).1 w k).resolve_right id
+
+/-- What may be used: of the options that are clear, those that #171 permits. -/
+def May (avail : List (Opt W)) (clear : Opt W → Prop) [DecidablePred clear] (K : List W) (o : Opt W) : Prop := Permitted (avail.filter (fun o => decide (clear o))) K o
+
+/-- **The attacker's own claims don't change**: whatever may be used and is clear by itself was permitted before, or only options that aren't clear ruled it out. -/
+theorem ruled_out_only_by_clear (avail : List (Opt W)) (clear : Opt W → Prop) [DecidablePred clear] (K : List W) (o : Opt W) (a : o ∈ avail) (c : clear o) (m : Might K o)
+    (u : ∀ m ∈ avail, Milder K m o → ¬ clear m) : May avail clear K o :=
+  ⟨List.mem_filter.2 ⟨a, by simpa using c⟩, m, fun m b l => by
+    have := List.mem_filter.1 b
+    exact absurd (by simpa using this.2) (u m this.1 l)⟩
+
+theorem may_is_clear (avail : List (Opt W)) (clear : Opt W → Prop) [DecidablePred clear] (K : List W) (o : Opt W) (p : May avail clear K o) : clear o := by
+  simpa using (List.mem_filter.1 p.1).2
+
+/-- **A victim may defend itself wherever something clear might work, and nowhere else.** -/
+theorem defended_iff (avail : List (Opt W)) (clear : Opt W → Prop) [DecidablePred clear] (K : List W) : (∃ o, May avail clear K o) ↔ ∃ o ∈ avail, clear o ∧ Might K o := by
+  constructor
+  · rintro ⟨o, p⟩
+    exact ⟨o, (List.mem_filter.1 p.1).1, may_is_clear _ _ _ _ p, p.2.1⟩
+  · rintro ⟨o, a, c, m⟩
+    exact AE.Risk.never_undefended _ K _ o (Nat.le_refl _) (List.mem_filter.2 ⟨a, by simpa using c⟩) m
+
+/-- **To die sooner is a loss.** Count what one loses by the rounds up to `h` it doesn't live to see: force under which it lives till `f` is clear exactly if the attack would have left it no longer. -/
+theorem sooner (h f n : Nat) (l : n ≤ h) : h - f ≤ h - n ↔ n ≤ f := by omega
+
+/-- **Who bears it in the end.** The bystander lost `d`, and the one whose force hit it makes it good; the attacker makes good `p` of that. The bystander loses nothing, and what the attacker can't pay stays with the one whose act it was. -/
+theorem in_the_end (d p : Int) : -d + d = 0 ∧ (-d + p) + (-p) = -d ∧ (p = d → -d + p = 0) := by omega
+
+end AE.Aside
