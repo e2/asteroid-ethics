@@ -365,7 +365,7 @@ The limit to killers is open to attack as well (#130). The doubt reaches every a
 The nearest ground is that a life is at stake, and that reaches an attack that failed as well as one that killed (`stakes_line`). The author has since drawn the line there (#131).
 
 **Holding derived (#169).** If it can't be told whether an attack is over or only paused, holding its doer isn't force after the act but defence in a doubt that its own wrong made (`hold_only`). The line at a life now has a ground too: a hold that the held
-can't end takes its body for good, which is too much against anything less (`only_for_a_life`). R7‴ isn't needed for it. The price is unchanged: some are held whose attack is over, and one that nothing could clear is held for good.
+can't end takes its body for good, which is too much against anything less (`only_for_a_life`). R7‴ isn't needed for it. The price is unchanged: some are held whose attack is over, and one that nothing could clear is held for good. Kinsella, with Smith, warns that calling a prisoner a "standing threat" may bring punishment in by the back door (KF8). Against one that nothing could clear, that objection stands.
 
 **The rules together (#177).** Each of these results fixes a rule by itself. Put on one situation, nine pairs of them clashed, in 17 of 576 cases, and nobody had seen it. Three repairs end that: bystanders come first (#174); whoever surely attacks a life is taken to do it itself until shown otherwise,
 an exception to #156; and a blameless danger may be held while it is surely there, though it did no wrong. What they say then fits into five questions. That they fit together doesn't show that they are right, and the second repair is one more premise that favours whoever defends itself.
@@ -421,6 +421,8 @@ fallback, but it needs a further premise (R15) to deal with aggressors, the same
   insured. The wrongdoer has a reason to agree only as far as closing the matter is worth something to it, say because others won't deal with it meanwhile (`agrees_upto`, #120), and nothing here says what a use is worth in other goods.
 - *Why anything is owed.* If the wrongdoer doesn't bear the loss, someone who did no wrong does (`else_innocent`, #124). That is an argument for liability from what a robot is entitled to. Whoever holds that title is
   to things only, and ends with the thing, isn't refuted by it.
+- *The rich wrongdoer.* Whoever can pay may wrong others at the price of the certain loss. Kinsella lets the victim sell its right to punish (KF7), and here there is no such right to sell.
+- *Orders.* Whether whoever orders, hires or incites answers for what is then done is a convention here (C5; open question 024).
 - *Several wrongdoers.* Each answers for what its act added to the loss when it was done, and not for what others wrongly do later (`turns_unique`, #123). Whether a victim is owed for a loss it could
   have averted is a convention (C12), and only one reading gives it a reason to avert (`averts_iff`). The author adopted that one (#133): the lesser of the loss and the cost of averting it is owed.
 - *Injury and death.* A harm to a body is answered in goods, by the cost of what gives back or stands in for what was lost (#119). What nothing gives back has no price others can
