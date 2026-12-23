@@ -271,7 +271,7 @@ pub enum Killer {
     /// it is disabled for the round, like any other aggressor
     Disabled,
     /// the default: it is disabled in every round in which someone able with proof disables it, until its victim's heir
-    /// pardons it (restraint after the act, until settlement: R7‴)
+    /// pardons it, or it shows that the attack is over (Params.showing; premises.md #169)
     Held,
 }
 

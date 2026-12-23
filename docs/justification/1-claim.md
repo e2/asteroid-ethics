@@ -45,7 +45,8 @@ and every named rival rule is refuted by a concrete history.
    goods is refuted under R7 and R7″ and passes under R7′ (#17, #35). Force after the act
    up to its degree (Kinsella's estoppel) is consistent only if the exemption outlasts the act (R7′), which
    the test alone doesn't select and F10 excludes (§4, #94). The kernel's two clocks follow: holding a killer in the round after the kill is
-   defence; holding it longer rests on R7‴ (#128, kernel.md §5.3).
+   defence; holding it longer is defence in doubt, while what is seen leaves open that the attack goes on (#169; before that
+   it rested on R7‴, #128; kernel.md §5.3).
 4. **No intellectual property.** Where a good can be copied, an exclusive right to every copy is refuted:
    whoever argues from its own copy presupposes that it may use it (§3).
 5. **Transfers by delivery.** If a gift counts as letting go, a delivered gift passes title; title
