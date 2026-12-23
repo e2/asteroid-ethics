@@ -17344,3 +17344,39 @@ theorem not_both : ¬ ∃ kill : Bool → Bool → Bool → Bool, (∀ d h, kill
   fun ⟨kill, both⟩ => AE.Blameless.one_or_other kill both
 
 end AE.Intuition
+
+/-! ## Seizing a body and taking a thing (#166)
+
+`W`: the ways a wrong that is under way may go on. `seen w`: what others can tell so far. `ends w`: it ends somebody's arguing for good. A rule goes by what is seen. -/
+
+namespace AE.Seized
+
+variable {W S : Type}
+
+/-- What is seen leaves it open that it ends so. -/
+def Open (seen : W → S) (ends : W → Prop) (s : S) : Prop := ∃ w, seen w = s ∧ ends w
+
+/-- **What looks alike is treated alike**: if one that would stop short looks like one that would kill, and no victim of the second may be left helpless, the first may be killed too. -/
+theorem alike (seen : W → S) (kill : S → Prop) (short killer : W) (same : seen short = seen killer) (defended : kill (seen killer)) : kill (seen short) := same ▸ defended
+
+/-- **So one mistake or the other**: no rule both spares the one and stops the other. -/
+theorem either_mistake (seen : W → S) (kill : S → Prop) (short killer : W) (same : seen short = seen killer) : ¬ (¬ kill (seen short) ∧ kill (seen killer)) :=
+  fun ⟨n, k⟩ => n (alike seen kill short killer same k)
+
+/-- **One rule is left**, where nothing less would stop it: a wrong may be answered by killing exactly if what is seen leaves it open that it ends someone. `defended`: nobody has to wait and see at the cost of its life; `sure`: whoever can be seen to stop short isn't killed. -/
+theorem open_only (seen : W → S) (ends : W → Prop) (kill : S → Prop) (defended : ∀ w, ends w → kill (seen w)) (sure : ∀ s, (∀ w, seen w = s → ¬ ends w) → ¬ kill s) (s : S) :
+    kill s ↔ Open seen ends s := by
+  constructor
+  · intro k
+    exact Classical.byContradiction fun n => sure s (fun w e f => n ⟨w, e, f⟩) k
+  · rintro ⟨w, rfl, e⟩; exact defended w e
+
+/-- **Taking a thing isn't enough, and seizing a body with no limit in sight is.** `goods`: every way it may go on, as far as can be seen, ends nobody. -/
+theorem thing_and_body (seen : W → S) (ends : W → Prop) (goods body : S) (only : ∀ w, seen w = goods → ¬ ends w) (nolimit : ∃ w, seen w = body ∧ ends w) :
+    ¬ Open seen ends goods ∧ Open seen ends body := ⟨fun ⟨w, e, f⟩ => only w e f, nolimit⟩
+
+/-- **More seen may settle it either way**: it can only close what was open, never open what was closed. -/
+theorem more_seen {T : Type} (seen : W → S) (finer : W → T) (coarse : T → S) (agrees : ∀ w, coarse (finer w) = seen w) (ends : W → Prop) (t : T) (o : Open finer ends t) : Open seen ends (coarse t) := by
+  obtain ⟨w, rfl, e⟩ := o; exact ⟨w, (agrees w).symm, e⟩
+
+end AE.Seized

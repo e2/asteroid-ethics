@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#164). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1014,9 +1014,36 @@ fn stakes() -> Check {
     Ok(cases)
 }
 
+/// Seizing a body and taking a thing (#166): four ways a wrong may go on, each looking one of three ways and ending someone or not; every rule that goes by
+/// looks. The rule that defends whoever would be killed, and spares whoever surely wouldn't kill, is one, and it kills some that would have stopped short.
+fn seized() -> Check {
+    let (mut cases, mut mistaken) = (0, false);
+    for looks in 0..81u32 {
+        let look = |w: u32| looks / 3u32.pow(w) % 3;
+        for ends in 0..16u32 {
+            let deadly = |s: u32| (0..4).any(|w| look(w) == s && ends >> w & 1 == 1);
+            let mut left = vec![];
+            for kill in 0..8u32 {
+                cases += 1;
+                let defends = (0..4).all(|w| ends >> w & 1 == 0 || kill >> look(w) & 1 == 1);
+                let spares = (0..3).all(|s| kill >> s & 1 == 0 || deadly(s));
+                if defends && spares {
+                    left.push(kill);
+                    mistaken |= (0..4).any(|w| ends >> w & 1 == 0 && kill >> look(w) & 1 == 1);
+                }
+            }
+            let expected: u32 = (0..3).map(|s| u32::from(deadly(s)) << s).sum();
+            if left != [expected] {
+                return fail("which rules are left", (looks, ends));
+            }
+        }
+    }
+    if mistaken { Ok(cases) } else { fail("the price", 0) }
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 30] = [
+    let checks: [(&str, &str, fn() -> Check); 31] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1047,6 +1074,7 @@ pub fn report() -> String {
         ("killing in defence", "#162", lethal),
         ("a danger that has done no wrong", "#163", blameless),
         ("how much force is too much", "#164", stakes),
+        ("seizing a body and taking a thing", "#166", seized),
     ];
     for (what, result, check) in checks {
         out += &match check() {

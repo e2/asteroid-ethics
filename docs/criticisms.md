@@ -320,7 +320,8 @@ is a way of using one's own. The reply is that recovering a stolen thing needs t
 least force and a ceiling it is the only rule (`lethal_only`). The robber's "pay or die" isn't like it, since paying gives up what one may keep (`robber`).
 
 What remains is less than before and still real. *How much:* without a ceiling the same argument lets an apple thief be killed where nothing else would stop it (`no_ceiling`). For killing there is now a ground that wasn't made for defence (#164): nobody may be deprived of what it argues from (R18), unless every other choice deprives someone too (R20). So nobody
-may be killed over goods (`goods`). It doesn't reach lesser force, a broken arm for an apple (`finer_open`), where proportion still rests on R7, and whether a seizure that is sure to pass may be met by killing depends on whether being deprived for a time counts (`for_good`, `for_a_time`). *Afterwards:* holding a killer rests on R7‴. *No choice:* against a body
+may be killed over goods (`goods`). It doesn't reach lesser force, a broken arm for an apple (`finer_open`), where proportion still rests on R7, and a seizure of someone's body may be met by killing where nothing less
+stops it, because nobody can see where it will end and the doubt is the attacker's (`open_only`, #166). Some that would have stopped short are killed by that rule, and no rule that goes by what is seen avoids it without leaving a victim to a killer (`either_mistake`). *Afterwards:* holding a killer rests on R7‴. *No choice:* against a body
 that is thrown, faulty or used as a shield the argument gives nothing (`no_choice`). Through a shield the model permits no force, a danger that has done no wrong may be disarmed or held and never killed (the author's decision, #163). Where that isn't enough its victims are lost (`price`), and its guardian may even
 resist them (`guardian`). Many will find that hard to accept; the only other choice is to kill someone blameless (`one_or_other`). And a critic may say that a permission lost for good wasn't kept, whoever lost it.
 
@@ -423,6 +424,7 @@ What people find wrong is our guess here; no survey was consulted.
 | A sleeper's body may not be taken (#70) | it may not | for | yes | R23, R18 |
 | One may defend oneself at all (6) | one may | for | yes | R6, R21 |
 | An apple thief may not be killed (#164) | it may not | for | yes, and #162 without a ceiling failed it | R18, R7 |
+| One may kill to stop a rape if nothing less does (#166) | one may | for | yes | R15, R25 |
 | Organs nobody argues with may save a life (#145) | they may | for | only for a body with nobody conscious in it; it says nothing for the wider line it was used for | the line at arguing |
 | A taker gains no right by holding on | it doesn't | for | in part. After a day, yes; after generations many would say otherwise, and then it is R21 said again | R21 |
 | **A conscious human who will never argue may be owned** (#145) | it may not | **against** | **yes, in full** | the line at arguing, R27, R30 |
