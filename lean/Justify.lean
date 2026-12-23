@@ -17167,3 +17167,51 @@ theorem not_acts : ∃ may : Bool → Bool → Prop, (∀ p, ∃ act, may p act)
   ⟨fun _ act => act = true, fun _ => ⟨true, rfl⟩, fun _ _ _ => Iff.rfl, true, false, by simp⟩
 
 end AE.Standing
+
+/-! ## Killing in defence (#162)
+
+#160 left out force after which the attacker can never argue again. It looked at the strike alone. But what a rule permits the victim is conditional: to strike *if* the other does this or that. `A`: what the other may be about to do; `may`: the rule permitted it before;
+`grave`: it would end the victim, or whatever else such force may be used for; `less`: something less than killing stops it. `kill a`: the rule lets it be killed for `a`. -/
+
+namespace AE.Lethal
+
+variable {A : Type}
+
+/-- What the premises ask. `safe`: whoever does only what it may is never killed, so its own permission is in its own hands (R21, for it). `defended`: no wrong of that gravity has to be suffered (R21 and R19, for the victim). `spared`: not where less would do (R28). `ceiling`: nor for less than that (R7). -/
+structure Fair (may grave less kill : A → Prop) : Prop where
+  safe : ∀ a, may a → ¬ kill a
+  defended : ∀ a, ¬ may a → grave a → ¬ less a → kill a
+  spared : ∀ a, less a → ¬ kill a
+  ceiling : ∀ a, kill a → grave a
+
+/-- **They fix the rule**: it may be killed exactly for a wrong of that gravity that nothing less stops. -/
+theorem lethal_only (may grave less kill : A → Prop) (f : Fair may grave less kill) (a : A) : kill a ↔ ¬ may a ∧ grave a ∧ ¬ less a :=
+  ⟨fun k => ⟨fun m => f.safe a m k, f.ceiling a k, fun l => f.spared a l k⟩, fun ⟨m, g, l⟩ => f.defended a m g l⟩
+
+/-- **And they can be met together**, whatever is permitted, grave or stopped by less. -/
+theorem lethal_fair (may grave less : A → Prop) : Fair may grave less (fun a => ¬ may a ∧ grave a ∧ ¬ less a) :=
+  ⟨fun _ m k => k.1 m, fun _ m g l => ⟨m, g, l⟩, fun _ l k => k.2.2 l, fun _ k => k.2.1⟩
+
+/-- **So both keep what they were permitted**: the other is never killed as long as it does what it may, and what is grave either is stopped, by less or by killing, or was something it may do. -/
+theorem both_keep (may grave less kill : A → Prop) (f : Fair may grave less kill) : (∀ a, may a → ¬ kill a) ∧ ∀ a, grave a → may a ∨ less a ∨ kill a := by
+  refine ⟨f.safe, fun a g => ?_⟩
+  by_cases m : may a
+  · exact Or.inl m
+  · by_cases l : less a
+    · exact Or.inr (Or.inl l)
+    · exact Or.inr (Or.inr (f.defended a m g l))
+
+/-- **A robber leaves a way out too**, "pay or die", but it is one on which the other gives up what it may do. That a way is left isn't enough; it has to cost nothing that was permitted. -/
+theorem robber : ∃ may kill : Bool → Prop, (∃ a, ¬ kill a) ∧ ∃ a, may a ∧ kill a := ⟨fun _ => True, fun a => a = true, ⟨false, by simp⟩, true, trivial, rfl⟩
+
+/-- **Proportion doesn't come from here.** Without the ceiling, killing for any wrong that nothing less stops, an apple's theft too, meets the rest. -/
+theorem no_ceiling (may grave less : A → Prop) (a : A) (wrong : ¬ may a) (slight : ¬ grave a) (only : ¬ less a) :
+    ∃ kill : A → Prop, (∀ b, may b → ¬ kill b) ∧ (∀ b, ¬ may b → grave b → ¬ less b → kill b) ∧ (∀ b, less b → ¬ kill b) ∧ kill a ∧ ¬ grave a :=
+  ⟨fun b => ¬ may b ∧ ¬ less b, fun _ m k => k.1 m, fun _ m _ l => ⟨m, l⟩, fun _ l k => k.2 l, ⟨wrong, only⟩, slight⟩
+
+/-- **Nor does it reach one that has no choice.** If all it can do is grave and nothing less stops it, then to leave it a way that isn't answered by killing is to leave the victim undefended. -/
+theorem no_choice (can grave less kill : A → Prop) (all : ∀ a, can a → grave a ∧ ¬ less a) (way : ∃ a, can a ∧ ¬ kill a) : ∃ a, can a ∧ grave a ∧ ¬ less a ∧ ¬ kill a := by
+  obtain ⟨a, c, k⟩ := way
+  exact ⟨a, c, (all a c).1, (all a c).2, k⟩
+
+end AE.Lethal

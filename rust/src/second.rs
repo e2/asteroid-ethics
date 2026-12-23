@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#161). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#162). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -941,9 +941,31 @@ fn standing() -> Check {
     if impartial == 8 && spares { Ok(cases) } else { fail("impartial rules", (impartial, spares)) }
 }
 
+/// Killing in defence (#162): three things the other may be about to do, each permitted to it or not, grave or not, stopped by less or not, and every rule
+/// saying which are answered by killing. The four conditions leave one rule each time; without the ceiling some rule kills for what isn't grave.
+fn lethal() -> Check {
+    let (mut cases, mut slight) = (0, false);
+    for (may, grave, less) in (0..512u32).map(|c| (c & 7, c >> 3 & 7, c >> 6)) {
+        let meets = |kill: u32| {
+            (0..3).map(|a| 1 << a).all(|a: u32| {
+                let on = |set: u32| set & a != 0;
+                !(on(kill) && (on(may) || on(less))) && (on(kill) || on(may) || !on(grave) || on(less))
+            })
+        };
+        let free: Vec<u32> = (0..8).filter(|&kill| meets(kill)).collect();
+        cases += 8;
+        slight |= free.iter().any(|kill| kill & !grave != 0);
+        let left: Vec<u32> = free.into_iter().filter(|kill| kill & !grave == 0).collect();
+        if left != [grave & !may & !less] {
+            return fail("which rules are left", (may, grave, less));
+        }
+    }
+    if slight { Ok(cases) } else { fail("the ceiling is needed", 0) }
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 27] = [
+    let checks: [(&str, &str, fn() -> Check); 28] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -971,6 +993,7 @@ pub fn report() -> String {
         ("liars and the ledger", "#159", liars),
         ("defence: who has to give way", "#160", regain),
         ("the speaker's own contradiction", "#161", standing),
+        ("killing in defence", "#162", lethal),
     ];
     for (what, result, check) in checks {
         out += &match check() {

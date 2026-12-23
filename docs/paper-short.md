@@ -215,7 +215,7 @@ actor's body (F10). No dialogue of the aggressor's presupposes its act, so a rea
 beyond it (`clean_iff`). That gives R7 (`exemption_derived`) and excludes late force and late restraint on a body
 (`lasting_spills`, `restraint_spills`). Proportion has then moved from a normative reading into a claim about what force does. Where the act and the
 aggressor's own dialogue share means, as they must if the whole body argues, a premise is still needed: what must be taken to stop an act isn't
-protected while it goes on (R29). It follows from a premise title already needs, that a forbidden act changes no permitted use (R21), wherever the attacker could keep arguing by stopping (`attack_unshielded`); for lethal force it stays a premise. We read it narrowly, as necessity, so the act's degree is a ceiling. Where nothing both stops the act and spills nothing, as when a
+protected while it goes on (R29). It follows from a premise title already needs, that a forbidden act changes no permitted use (R21), wherever the attacker could keep arguing by stopping (`attack_unshielded`), and for lethal force too, against a grave wrong that nothing less stops (`lethal_only`). That force stay within the act's degree is still a premise (R7, `no_ceiling`). We read it narrowly, as necessity, so the act's degree is a ceiling. Where nothing both stops the act and spills nothing, as when a
 shove moves the whole body, we adopt least sufficient force (R28, `least_enforces`), judged by what the defender could tell (`doubt_widens`).
 
 **Striking first.** A threat may be met with a threat. If whoever stands down when asked is to be safe and nobody is to be left helpless, one may strike only at one that is armed, was asked, didn't stand down and

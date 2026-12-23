@@ -14,7 +14,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, and the papers now say so |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
-| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: defence that leaves the attacker able to argue follows from the premise that gives title its persistence (R21, #160); lethal force and holding a killer still need premises of their own |
+| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162); how much (R7) and holding a killer afterwards (R7‴) still rest on premises of their own |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139) |
@@ -313,8 +313,14 @@ premise asks less than before, and it is still a premise. It also told against t
 If nothing but force would restore that use, some force is permitted (`some_force`), and the least will do (`least_keeps`). R21 speaks for the attacker too, but the attacker can keep its arguing by stopping, and the victim has no such way (`both_iff`).
 So what isn't protected is arguing while attacking (`attack_unshielded`), and that is R29. The exemption is then no amendment for that part of defence.
 
-What this doesn't reach is force that leaves the attacker no way to argue again. There both can't be kept (`no_way_left`), and killing in defence, where nothing less would do, still rests on R29 as a premise. A critic may also deny that removing whoever is in the way
+What this doesn't reach is force that leaves the attacker no way to argue again. There both can't be kept (`no_way_left`), if the strike is looked at alone (killing is taken up below). A critic may also deny that removing whoever is in the way
 is a way of using one's own. The reply is that recovering a stolen thing needs the same step. And R21 now carries title and defence both, so rejecting it costs more, and so does being wrong about it.
+
+**Killing (#162).** What the victim is permitted is conditional: to kill *if* the other does a grave wrong that nothing less stops. Under that rule nobody is killed who does only what it may, so the attacker had its own arguing in its own hands (`both_keep`), and with
+least force and a ceiling it is the only rule (`lethal_only`). The robber's "pay or die" isn't like it, since paying gives up what one may keep (`robber`).
+
+What remains is less than before and still real. *How much:* without a ceiling the same argument lets an apple thief be killed where nothing else would stop it (`no_ceiling`), so proportion rests on R7. *Afterwards:* holding a killer rests on R7‴. *No choice:* against a body
+that is thrown, faulty or used as a shield the argument gives nothing (`no_choice`). Through a shield the model permits no force, a danger that can't understand may be disarmed (#146), and whether it may be killed where nothing less would do is open. Many will find a helpless victim hard to accept. And a critic may say that a permission lost for good wasn't kept, whoever lost it.
 
 **Holding a killer (#128).** The kernel now holds a killer until the heir pardons it. That is force on a body after the act, which the test with F10 refutes, so it rests on a further premise adopted for this case (R7‴): that the doubt
 whether an attack is over falls on the attacker (`doubt_holds`). With the doubt on the others nobody could ever be held (`proof_frees`). A critic may say that here the argument bends to what a community needs.
