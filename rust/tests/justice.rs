@@ -320,3 +320,53 @@ fn let_go_when_shown() {
         assert_eq!(lost_twice, again);
     }
 }
+
+/// A functional unit that was tricked into killing, or struck first, is held as a D is: it can't strike while held (it once could), and it
+/// may give up its means to kill and be let go (premises.md #169). One that only seems to strikes again.
+#[test]
+fn held_functional_units() {
+    use ae::ctx::bit;
+    use ae::params::Showing;
+    let b = Params { nf: 3, classes: 1, staged: true, ..Params::default() };
+    for (p, h) in [
+        (Params { disguise: Disguise::Speech, ..b }, 3),
+        (Params { rules: Rules::ALL.without(Rule::K2), ..b }, 3),
+        (Params { preempt: Preempt::May, ..b }, 2),
+    ] {
+        for showing in [Showing::Open, Showing::Feigned] {
+            let p = Params { showing, ..p };
+            check(p, h - 1);
+            let ctx = Ctx::new(p);
+            let strikers = |s: &ae::state::State| {
+                // the functional units that some continuation of the strike stage shows to have struck
+                let mid = ae::engine::f_strikes(&ctx, ae::state::Mid { s: *s, before: 0, arming: 0 });
+                let first = ae::engine::preempt_choices(&ctx, mid).into_iter().flat_map(|(w, _)| w).fold(0, |m, (f, _)| m | bit(f));
+                let p = ctx.p.preempt != Preempt::Off;
+                (mid.s.revealed & !s.revealed & ctx.fs) | if p { first } else { 0 }
+            };
+            let mut layer: FxHashSet<_> = initial_states(&ctx).into_iter().collect();
+            let (mut held, mut free, mut again) = (0, 0, 0);
+            for rnd in 0..h {
+                let mut next = FxHashMap::default();
+                for st in &layer {
+                    for s in enforce_options_at(&ctx, st, rnd) {
+                        let hf = s.disabled & s.revealed & ctx.fs;
+                        held += (hf != 0) as usize;
+                        assert_eq!(strikers(&s) & s.disabled, 0, "{s:?}");
+                        // let go: revealed before, not now, and still alive
+                        let go = st.revealed & !s.revealed & s.alive & ctx.fs;
+                        free += (go != 0) as usize;
+                        let later = ae::state::State { disabled: 0, ..s };
+                        again += (strikers(&later) & go != 0) as usize;
+                    }
+                    if rnd + 1 < h {
+                        step(&ctx, st, rnd, &mut next);
+                    }
+                }
+                layer = next.into_keys().collect();
+            }
+            assert!(held > 0 && free > 0, "held {held}, let go {free}");
+            assert_eq!(again > 0, showing == Showing::Feigned, "{again}");
+        }
+    }
+}

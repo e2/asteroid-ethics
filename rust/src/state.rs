@@ -133,7 +133,7 @@ pub struct State {
     pub burdened: Units,
     /// Ds that entered and wait to be admitted (Params.admission)
     pub applicants: Units,
-    /// Ds that gave up their means to attack a life, for all to see, and were let go (Params.showing)
+    /// units that gave up their means to attack a life, for all to see, and were let go (Params.showing)
     pub disarmed: Units,
 }
 

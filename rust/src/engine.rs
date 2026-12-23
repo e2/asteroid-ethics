@@ -550,6 +550,16 @@ fn enforce_options_after(ctx: &Ctx, st: &State) -> Vec<State> {
                 }
             }
         }
+        // ... and so may a functional unit that was made to kill, or struck first
+        for f in ctx.fs_list() {
+            for j in 0..v.len() {
+                let s = v[j];
+                if s.disabled & s.revealed & bit(f) != 0 {
+                    let disarmed = if ctx.p.showing == Showing::Open { s.disarmed | bit(f) } else { s.disarmed };
+                    v.push(State { revealed: s.revealed & !bit(f), disarmed, ..s });
+                }
+            }
+        }
     }
     // a pardon replaces enforcement for that round
     for (i, du) in ctx.ds_list() {
@@ -1023,6 +1033,12 @@ fn note_wrong(ctx: &Ctx, s: &mut State, i: usize, w: u8, victim: Unit) {
     }
 }
 
+/// The functional units that can't strike: those held or disabled this round (unless A8 is off, when force comes too late to keep
+/// anyone from acting), and those that gave up their means (Params.showing).
+fn harmless(ctx: &Ctx, s: &State) -> Units {
+    s.disarmed | if ctx.rule(Rule::A8) { s.disabled } else { 0 }
+}
+
 /// Stage 3 begins: compromised functional units kill. Strikes are simultaneous: strikers and their targets
 /// are those of the stage's start, so a striker killed in this stage, by a D or by another striker, still
 /// strikes. The Ds strike next, against the same start (`Mid::before`).
@@ -1043,8 +1059,9 @@ pub fn f_strikes(ctx: &Ctx, mid: Mid) -> Mid {
     }
     let s = &mut m.s;
     let (alive0, revealed0, tags0, hacked0) = (s.alive, s.revealed, s.tags, s.hacked);
+    let able0 = alive0 & !harmless(ctx, s);
     for f in ctx.fs_list() {
-        if alive0 & bit(f) != 0 && tags0 & tag_bit(f, Tag::KillFunctional) != 0 {
+        if able0 & bit(f) != 0 && tags0 & tag_bit(f, Tag::KillFunctional) != 0 {
             let victim = members_of(ctx.all).find(|&u| u != f && alive0 & bit(u) != 0 && revealed0 & bit(u) == 0 && s.outside & bit(u) == 0);
             if let Some(v) = victim {
                 // under `author`, a unit compromised by a disguise kills as its deceiver's instrument
@@ -1087,11 +1104,12 @@ pub fn preempt_strikes(ctx: &Ctx, mid: Mid) -> Vec<Mid> {
 /// `preempt_strikes` with each scenario's strikes, (striker, target), for traces.
 pub fn preempt_choices(ctx: &Ctx, mid: Mid) -> Vec<(Vec<(Unit, Unit)>, Mid)> {
     let alive0 = mid.before;
+    let able0 = alive0 & !harmless(ctx, &mid.s);
     let (revealed0, tags0) = (mid.s.revealed, mid.s.tags);
     let mut out = vec![(vec![], mid)];
     for f in ctx.fs_list() {
         let compromised = tags0 & tag_bit(f, Tag::KillFunctional) != 0 || ctx.ds_list().any(|(j, _)| mid.s.hacked[j] & bit(f) != 0);
-        if alive0 & bit(f) == 0 || compromised {
+        if able0 & bit(f) == 0 || compromised {
             continue;
         }
         let targets: Vec<Unit> = members_of(ctx.all).filter(|&u| u != f && alive0 & bit(u) != 0 && revealed0 & bit(u) == 0 && mid.s.outside & bit(u) == 0).collect();
