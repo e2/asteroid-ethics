@@ -17,7 +17,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing (R7) and holding a killer afterwards (R7‴) still rest on premises of their own |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
-| 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139) |
+| 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139); intuitions are now held to one standard, and four count against the model (#165) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | met: no title shifts when others come (#138, #154); the price has moved to criticism 2 |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
@@ -411,9 +411,31 @@ by owning them.
 the transplant too. How sure "never" must be, and which means count, is partly a convention (C15), and those it is about have no say in it. Kinsella draws the line in nearly the same place (KC6), so this is a criticism of the approach and not of the model alone.
 
 **The best reply.** A repugnant result isn't a contradiction, doubt covers every case that isn't certain, and a duty to keep such beings alive would be a claim on others' bodies and goods. But the project uses
-intuitions when they help, as with the gagged victim in 5, so it can't dismiss them here.
+intuitions when they help, as with the gagged victim in 5, so it can't dismiss them here, and holds them to the standard below.
 
-**What would settle it.** State which intuitions count as evidence, and apply the same standard to both sides.
+**One standard for intuitions (#165).** An intuition about a case can't refute a proof. If the verdict is wrong, some premise is (`tells_against`), and the case doesn't say which (`not_which`). One that agrees with the model supports its premises in the same measure. It counts if it
+(1) is about a case described in full, (2) doesn't change when those in the case change places (`swapped`), (3) isn't the disputed premise said again, and (4) if nothing can meet it together with another, comes with a reason why the other goes (`not_both`).
+What people find wrong is our guess here; no survey was consulted.
+
+| Case | The intuition | For or against the model | Does it count? | What it bears on |
+|---|---|---|---|---|
+| A gagged victim keeps its rights (5) | it does | for | yes. It isn't the only ground: counting only dialogues that were held fails the test too (`actual_fails_every`) | R1 |
+| A sleeper's body may not be taken (#70) | it may not | for | yes | R23, R18 |
+| One may defend oneself at all (6) | one may | for | yes | R6, R21 |
+| An apple thief may not be killed (#164) | it may not | for | yes, and #162 without a ceiling failed it | R18, R7 |
+| Organs nobody argues with may save a life (#145) | they may | for | only for a body with nobody conscious in it; it says nothing for the wider line it was used for | the line at arguing |
+| A taker gains no right by holding on | it doesn't | for | in part. After a day, yes; after generations many would say otherwise, and then it is R21 said again | R21 |
+| **A conscious human who will never argue may be owned** (#145) | it may not | **against** | **yes, in full** | the line at arguing, R27, R30 |
+| **A castaway whose ship fails has no claim** to a place on an asteroid that is all owned (#154) | it has | **against** | **yes, in full** | R18 as against R18′, R31 |
+| **Pain that leaves no certain loss is owed nothing** (#115, #119) | something is | **against** | **yes, in full** | that only the certain loss is owed |
+| **A guardian may kill those who try to save their own lives** from a blameless danger (#163) | it may not | **against** | **yes, in full** | #162 and #163 together |
+| Nobody blameless may be killed; nobody may be left helpless (#163) | both | one for, one against | not both, since nothing meets the two (`not_both`). The author keeps the first, because a right is lost only by one's own wrong | #163 |
+| Quiet hours that rest on nobody's title are fine | they are | against | in part: most real cases rest on a title | R17 |
+
+So the project can't say that its results fit what people think wherever they are asked. It fits on the core, bodies, theft and defence, and four of its verdicts tell against it. For each the author has chosen the premise over the case, and a reader who weighs them the other way is not
+making a mistake in logic. The first is the heaviest, and it bears on a decision and not on a theorem: the line could be drawn elsewhere at the price given in #144.
+
+**What would settle it.** For the four, a premise that gives the other verdict without losing the core. For the standard itself, the judgement of someone who doesn't share the project's conclusions.
 
 ### 12. Rights that shift with numbers
 

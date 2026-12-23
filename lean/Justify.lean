@@ -17319,3 +17319,28 @@ theorem goods (from_ : Nat) (pos : 0 < from_) (le : from_ ≤ 2) : Faulted (lost
 theorem finer_open (ends : Prop) : ¬ Faulted (lost False ends) true := by simp [force_faulted]
 
 end AE.Stakes
+
+/-! ## What an intuition can show (#165)
+
+Premises `P i` give a verdict `v`, and someone finds `v` plainly wrong. -/
+
+namespace AE.Intuition
+
+/-- **It tells against the premises, taken together.** -/
+theorem tells_against {I : Type} (P : I → Prop) (v : Prop) (gives : (∀ i, P i) → v) (wrong : ¬ v) : ∃ i, ¬ P i :=
+  Classical.byContradiction fun n => wrong (gives fun i => Classical.byContradiction fun p => n ⟨i, p⟩)
+
+/-- **And doesn't say which**: whichever of them one keeps, all but one can be kept. -/
+theorem not_which : ∃ gives : (Bool → Prop) → Prop, (∀ P, gives P ↔ P true ∧ P false) ∧ ∀ i, ∃ P, P i ∧ ¬ gives P :=
+  ⟨fun P => P true ∧ P false, fun _ => Iff.rfl, fun i => ⟨fun j => j = i, rfl, by cases i <;> simp⟩⟩
+
+/-- **One that changes when two robots change places is no evidence about impartial rules**: none agrees with it. -/
+theorem swapped {H R : Type} (swap : R → R → H → H) (feels : H → R → Prop) (h : H) (p q : R) (differs : ¬ (feels (swap p q h) q ↔ feels h p))
+    (ok : H → R → Prop) (fair : AE.Standing.Impartial swap ok) : ¬ ∀ h r, ok h r ↔ feels h r :=
+  fun same => differs ((same _ _).symm.trans ((fair p q h).trans (same _ _)))
+
+/-- **Two can't both count if nothing meets both.** That nobody blameless is killed, and that nobody is left helpless, are such a pair. -/
+theorem not_both : ¬ ∃ kill : Bool → Bool → Bool → Bool, (∀ d h, kill false d h = false) ∧ ∀ w, kill w true false = true :=
+  fun ⟨kill, both⟩ => AE.Blameless.one_or_other kill both
+
+end AE.Intuition

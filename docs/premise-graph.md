@@ -157,6 +157,7 @@ on its own line.
 | Killing in defence (#162) | R7, R19, R21, R28 |
 | A danger that has done no wrong (#163) | R21, R25, R28, F7 |
 | How much force (#164) | R18, R20, R21, R28 |
+| What an intuition can show (#165) | universality |
 <!-- roots:end -->
 
 ## The premises
@@ -343,6 +344,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #162 | result | Killing in defence |
 | #163 | result | A danger that has done no wrong |
 | #164 | result | How much force |
+| #165 | result | What an intuition can show |
 
 ## The dependencies
 
@@ -481,6 +483,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #162 | used by | R7 + R19 + R21 + R28 | `lethal_only`, `both_keep`, `no_ceiling`, `no_choice` |
 | #163 | used by | R21 + R25 + R28 + F7 | `blameless_only`, `price`, `guardian` |
 | #164 | used by | R18 + R20 + R21 + R28 | `force_faulted`, `lethal_ceiling`, `finer_open` |
+| #165 | used by | universality | `tells_against`, `not_which`, `swapped`, `not_both` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
