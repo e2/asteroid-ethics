@@ -83,7 +83,7 @@ one proposal (Lean `count_agree_iff`, for acts that each use something of their 
 - *Rules judge acts.* A rule here says who may use what after a history. A content uses nothing until someone puts it,
   somewhere; so what a rule permits or forbids is always an act.
 
-The first is an argument for whoever grounds the test in performative contradiction, as Hoppe, Apel and Slenzok do. Someone who takes
+Equal standing by itself asks only that each robot have some act of arguing (`not_acts`, #161). The first is an argument for whoever grounds the test in performative contradiction, as Hoppe, Apel and Slenzok do. Someone who takes
 publicity from elsewhere, as a demand that a rule can be known and discussed, isn't bound by it.
 
 *The cost.* Counted by acts, a rule that only limits when or where a holder may argue from what it holds is refuted: an hour of

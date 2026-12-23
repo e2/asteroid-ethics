@@ -17123,3 +17123,47 @@ theorem over (now during : W → Prop) (cost : W → Nat) (sparing : ∀ w, duri
   have := sparing w p free open_; omega
 
 end AE.Regain
+
+/-! ## Whose contradiction (#161)
+
+Criticism 4: the model refutes a rule because some robot's dialogue breaks it, not because the speaker contradicts itself. How far apart are the two? `ok h p`: after history `h` the rule leaves `p` what it argues with.
+If `p` argues for a rule that doesn't, `p` contradicts itself. `swap p q h`: the same history with `p` and `q` in each other's places. -/
+
+namespace AE.Standing
+
+variable {H P : Type}
+
+/-- Refuted for someone, somewhere: the model's test. -/
+def Fails (ok : H → P → Prop) : Prop := ∃ h p, ¬ ok h p
+
+/-- Refuted out of `q`'s own mouth, in some history. -/
+def Own (ok : H → P → Prop) (q : P) : Prop := ∃ h, ¬ ok h q
+
+/-- A rule is impartial if it treats whoever is in a place alike. -/
+def Impartial (swap : P → P → H → H) (ok : H → P → Prop) : Prop := ∀ p q h, ok (swap p q h) q ↔ ok h p
+
+/-- **For an impartial rule there is no gap**: if it fails anyone, every speaker's own argument for it contradicts it in some history, the one where the speaker is in that place. -/
+theorem own_iff (swap : P → P → H → H) (ok : H → P → Prop) (fair : Impartial swap ok) (q : P) : Own ok q ↔ Fails ok := by
+  constructor
+  · rintro ⟨h, n⟩; exact ⟨h, q, n⟩
+  · rintro ⟨h, p, n⟩; exact ⟨swap p q h, fun o => n ((fair p q h).1 o)⟩
+
+/-- **By name there is one**: a rule that spares `q` by name and fails another never makes `q` contradict itself, and it isn't impartial. -/
+theorem named (swap : P → P → H → H) (ok : H → P → Prop) (q : P) (spared : ∀ h, ok h q) (fails : Fails ok) : ¬ Own ok q ∧ ¬ Impartial swap ok := by
+  have no : ¬ Own ok q := fun ⟨h, n⟩ => n (spared h)
+  exact ⟨no, fun fair => no ((own_iff swap ok fair q).2 fails)⟩
+
+/-- **As things are, there is one too**: "the stronger may take the weaker's body" is impartial and fails, and the stronger, arguing for it here and now, contradicts nothing. Here a history says who is stronger. -/
+theorem stronger_now : ∃ (swap : Bool → Bool → Bool → Bool) (ok : Bool → Bool → Prop), Impartial swap ok ∧ Fails ok ∧ (∀ h, ok h h) :=
+  ⟨fun p q h => if p = q then h else !h, fun h p => h = p, by intro p q h; cases p <;> cases q <;> cases h <;> simp, ⟨true, false, by simp⟩, fun _ => rfl⟩
+
+/-- **So the model's test is the speaker's own contradiction with two things added**: that a rule is impartial, and that it is argued for as holding in every history. If justified rules are impartial, and none is justified that its
+speaker's own argument would break in some history, then none is justified that fails anyone. -/
+theorem two_steps {N : Type} (swap : P → P → H → H) (ok : N → H → P → Prop) (Justified : N → Prop) (q : P) (fair : ∀ n, Justified n → Impartial swap (ok n)) (own : ∀ n, Justified n → ¬ Own (ok n) q)
+    (n : N) (j : Justified n) : ¬ Fails (ok n) := fun f => own n j ((own_iff swap (ok n) (fair n j) q).2 f)
+
+/-- **What it doesn't give is the counting of acts** (R17). An impartial rule may leave every robot, in every history, some act of arguing and forbid others: standing is of robots, and is met by that. -/
+theorem not_acts : ∃ may : Bool → Bool → Prop, (∀ p, ∃ act, may p act) ∧ (∀ p q act, may p act ↔ may q act) ∧ ∃ p act, ¬ may p act :=
+  ⟨fun _ act => act = true, fun _ => ⟨true, rfl⟩, fun _ _ _ => Iff.rfl, true, false, by simp⟩
+
+end AE.Standing

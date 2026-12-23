@@ -12,7 +12,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79) |
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
-| 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | holds; the project says so itself |
+| 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, and the papers now say so |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: defence that leaves the attacker able to argue follows from the premise that gives title its persistence (R21, #160); lethal force and holding a killer still need premises of their own |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
@@ -210,8 +210,12 @@ it. An account that has given up the speaker's contradiction can't freely borrow
 content. But then what condemns the rule is the demand that everyone be able to propose it. That is universality, a moral premise of
 equal standing, and not the inescapability of argument.
 
-**What would settle it.** Present the theory as what follows from equal standing in argument, and drop any suggestion that its
-opponents refute themselves.
+**What has been done (#161).** The distance is exactly two steps. If a rule treats whoever is in a place alike, and fails anyone, then every speaker's own argument for it contradicts it in some history: the one where the speaker is in that place (`own_iff`). So
+the model's test is the speaker's own contradiction, once a rule has to be impartial and is argued for as holding whatever happens (`two_steps`). Hoppe asks for impartiality too, as a first filter. The README and both papers now present the theory
+as what follows from equal standing in argument, and no longer say that a defender of slavery refutes itself.
+
+**What remains.** Impartiality is a premise, and a moral one. Whoever openly claims a privilege, or argues for a verdict here and now and for no rule, contradicts nothing (`named`, `stronger_now`). Against them the theory has equal standing to offer and not
+inconsistency. The tension over R17 is eased and not gone: equal standing by itself doesn't ask that every act of arguing be permitted (`not_acts`). That takes the further thought that one act whose own speaker contradicts the rule is enough to refute it.
 
 ### 5. "Could have argued" carries the weight
 
@@ -488,4 +492,4 @@ the rule that remains without it, which meets all the others, and the theorem th
 R24 isn't in the table, since it follows from the others (#79). For bodies the table is shorter: under the rival to R23 a robot can be kept from ever arguing (`never_starts`).
 
 **Where to start.** The most pressing points are now the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5),
-whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether a claim open to criticism keeps the means it was made with (R13(b), open question 021; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 calls for more careful claims, and 12 for a rule about who bears the cost of numbers.
+whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether a claim open to criticism keeps the means it was made with (R13(b), open question 021; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 now rests on impartiality (#161), and 12 for a rule about who bears the cost of numbers.

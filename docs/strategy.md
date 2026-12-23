@@ -1,8 +1,8 @@
 # Testing argumentation ethics against its objections
 
 The project tests argumentation ethics (AE) by exhaustive enumeration and proof, with two models:
-- **M1, justification** (justification.md, `ae justify`, `lean/Justify.lean`): which norms can be proposed
-  without contradicting what proposing them presupposes.
+- **M1, justification** (justification.md, `ae justify`, `lean/Justify.lean`): which norms everyone they bind could propose
+  without the norm's forbidding what proposing uses (equal standing in argument).
 - **M2, viability** (kernel.md, the engine): whether a group of robots, some of them dysfunctional, stays
   safe under a kernel of rules AE can justify; it is judged by justice at every step (kernel.md §8.1).
 

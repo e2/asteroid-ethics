@@ -7,13 +7,14 @@
 ## The claim in 30 seconds
 
 > **To argue that someone may take your body or your things, you must use your own body and things to
-> argue, and ask to be answered with words rather than force. A rule that denies this contradicts the very
-> act of proposing it.**
+> argue, and ask to be answered with words rather than force. A rule that denies this to someone can't be
+> argued for by the one it is used against.**
 
-The contradiction the model proves is a little different from Hoppe's: not that the speaker's words clash
-with the speaker's own acts, but that the rule forbids what some dialogue it would bind uses. That needn't
-be the current speaker's (it is an argument from answerability: everyone a rule binds may answer it). Where
-the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
+So the theory rests on **equal standing in argument**: everyone a rule binds may argue for it or against it.
+That is a little different from Hoppe's charge that the speaker contradicts *itself*. A master who argues for
+slavery contradicts nothing just then; the rule fails the slave. But if a rule has to treat whoever is in a
+place alike, the master's own argument would contradict it with their places exchanged, and that is proved
+(`own_iff`, #161). Where the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
 
 From that, a computer-checked model derives, under premises it lists openly:
 
@@ -32,12 +33,12 @@ and it says exactly where the argument stops.
 
 **Sent here to settle an argument?** What you can fairly say: *under its stated premises, a
 machine-checked model shows that rules permitting slavery, taking by majority vote or forced sale
-contradict themselves when proposed;* and, in the model's terms, *a tax collected without the holder's
+can't be argued for by everyone they bind;* and, in the model's terms, *a tax collected without the holder's
 consent makes no title, whether the collector claims it, a majority votes for it, or it is paid back in
 services* (`ae justify parties`, `ae justify sale`).
 What you can't say: that it proves libertarianism to someone who
-rejects its one bridging premise (roughly, *a rule that can't be argued for without contradiction isn't
-justified*), or that it settles any particular tax law or policy. The premise is stated, not hidden;
+rejects its one bridging premise (roughly, *a rule that not everyone it binds could argue for, without
+breaking it, isn't justified*), or that whoever defends such a rule contradicts themselves, or that it settles any particular tax law or policy. The premise is stated, not hidden;
 anyone who rejects it can say which line they reject.
 
 ## Who this is for
@@ -132,10 +133,10 @@ and the model names it.
 
 | | |
 |---|---|
-| **Proofs** | 1157 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
+| **Proofs** | 1162 theorems in the [Lean](https://lean-lang.org) proof assistant, for every length of history and number of robots where the claim is general. There are no gaps (`sorry`), no axioms of its own and no trust in compiled code, only Lean's three standard axioms. |
 | **Brute force** | Every rule the model can state (one verdict per resource per history) and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
-| **Bookkeeping** | 160 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
+| **Bookkeeping** | 161 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
 | **The literature** | 408 published claims from 43 sources (defenders such as Kinsella, Van Dun and Slenzok; critics such as Murphy and Callahan, Long and Frederick; neighbours such as Gewirth and Habermas), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
 | **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate how many histories fail, with a standard error, and are checked against the exhaustive counts; resampling the stories each round keeps the estimates steady at long horizons. |
 
@@ -158,7 +159,7 @@ is B's while the argument goes on. The rule "the gift sticks" contradicts B's ow
   permitting an act permits its parts) it gives the bridge, and each of the three is shown to be needed
   (`bridge_of_publicity`, `publicity_needed`, `use_needed`, `closure_needed`). Claims against others need a second
   premise, *security*: no one may stop a proposal the rule permits (`liberty_without_claim`).
-- **Every premise has a price tag.** [`docs/premises.md`](docs/premises.md) lists 160 results, each with
+- **Every premise has a price tag.** [`docs/premises.md`](docs/premises.md) lists 161 results, each with
   the premises it uses; a countermodel for dropping each premise; and minimal premise sets for the headline
   claims.
 - **Readings, not verdicts by fiat.** Where the argument leaves a question open (how long an aggressor

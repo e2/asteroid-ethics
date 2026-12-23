@@ -25,7 +25,7 @@ counted dialogues' closed form (for any number of goods), the self-application t
 characterisation (for any number of goods) and its persistence from openness; that the executable
 model equals the closed form is proved for any number of robots; the extensions are checked exhaustively
 within stated bounds, mostly two or three robots over a few rounds. The contradiction is between a rule and a dialogue it binds, not necessarily the
-speaker's own, so this is an argument from answerability rather than the speaker's contradiction made exact. Every result is conditional on named
+speaker's own, so this is an argument from equal standing in argument. For a rule that treats whoever is in a place alike it is also each speaker's own, in some history (`own_iff`). Every result is conditional on named
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
 and the principles of control that define possession; on the second route to title, that publicity yields only to security (R27)
 and that any good can serve in arguing (F9), or that a justified rule has no idle prohibition (R30), and that a rule looks at what robots have done, not at what they lack (R31); and for defence, enforceability and the exemption, which follow from the test and R26 where force
@@ -68,8 +68,8 @@ norms the model's language can state: one verdict per resource and history, D3),
 we show the result doesn't depend on the details targeted). Questions of metaethics (is and ought; why
 justify at all) are outside it.
 
-**Validity.** Throughout, a norm is *valid* if it can be proposed without contradicting what proposing it
-presupposes. Every result is a fact of that kind about a rule. That a valid norm is justified is one
+**Validity.** Throughout, a norm is *valid* if everyone it binds could propose it, after any history, without its forbidding what
+that proposing uses. This is equal standing in argument, and it is a normative idea. We don't say that whoever defends an invalid norm contradicts themselves: a master who argues for slavery does nothing its rule forbids. Every result is a fact of that kind about a rule. That a valid norm is justified is one
 further premise, the bridge (§9).
 
 **Why argument, and not action.** Gewirth argues from action, which no agent can avoid, so he seems to need
@@ -619,7 +619,10 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   its witness names is the one arguing, which keeps every result in a debate where the one wronged can speak,
   and loses the results against privilege when only the privileged speak (`privileged_split`). Under
   "every" only rules forbidding all proposers' means are refuted, such as slavery for all
-  (`forbid_all_refuted_every_way`). A critic who reads the contradiction as the speaker's alone should say
+  (`forbid_all_refuted_every_way`).
+  The distance between "self" and the model's reading is impartiality and generality: if a rule treats whoever is in a place alike, and is argued for as holding in every history, then whatever fails anyone is contradicted by each speaker's own argument
+  in some history (`own_iff`, `two_steps`, #161). A privilege by name, or a verdict for the present only, escapes the speaker's contradiction (`named`, `stronger_now`) and is refuted by equal standing alone.
+  A critic who reads the contradiction as the speaker's alone should say
   which results that reading drops; premises.md lists them result by result.
 - **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as
   formalised (§3.6–3.7, ledger #32–33). What they rest on isn't: the self-application test, fresh start and

@@ -17,6 +17,7 @@ proposer what proposing uses (§4). Three features set it apart:
 - *The contradiction is between a norm and someone's counted dialogue, not between a speaker's words and
   its act.* "I may club you", argued, is a consistent act. The norm argued for is refuted by its victim's
   counted dialogue (MC4), so the test needs no claim about the proposer's own consistency.
+  For a rule that treats whoever is in a place alike the two meet: each speaker's own argument contradicts it in the history where the speaker is in the victim's place (`own_iff`, #161).
 - *It refutes by modus tollens, and only a description.* What a witness history falsifies is "this rule
   guarantees its proposer what proposing uses" (AV3). The step from failing that to being unjustified is the
   bridge, a premise (§9). The test is checked over every candidate of the model's form (D3), so it also

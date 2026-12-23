@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#160). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112 and #122–#161). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -917,9 +917,33 @@ fn regain() -> Check {
     Ok(cases)
 }
 
+/// Whose contradiction (#161): three robots in three places, all 6 ways to place them, and every rule saying whom it leaves its means, 2^18 of them.
+/// If a rule treats whoever is in a place alike and fails someone, it fails each robot somewhere; and some rule that isn't impartial spares one robot always.
+fn standing() -> Check {
+    let seats = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+    let ok = |rule: u32, h: usize, p: usize| rule >> (3 * h + p) & 1 == 1;
+    let (mut cases, mut impartial, mut spares) = (0, 0, false);
+    for rule in 0..1u32 << 18 {
+        cases += 1;
+        let fair = (0..6).all(|h| (0..6).all(|g| (0..3).all(|p| (0..3).all(|q| seats[h][p] != seats[g][q] || ok(rule, h, p) == ok(rule, g, q)))));
+        let own = |q: usize| (0..6).any(|h| !ok(rule, h, q));
+        let fails = (0..3).any(own);
+        if fair {
+            impartial += 1;
+            if (0..3).any(|q| own(q) != fails) {
+                return fail("an impartial rule spares a speaker", rule);
+            }
+        } else {
+            spares |= fails && !own(0);
+        }
+    }
+    // a rule for each set of places
+    if impartial == 8 && spares { Ok(cases) } else { fail("impartial rules", (impartial, spares)) }
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 26] = [
+    let checks: [(&str, &str, fn() -> Check); 27] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -946,6 +970,7 @@ pub fn report() -> String {
         ("title read off a ledger of signed entries", "#158", ledger),
         ("liars and the ledger", "#159", liars),
         ("defence: who has to give way", "#160", regain),
+        ("the speaker's own contradiction", "#161", standing),
     ];
     for (what, result, check) in checks {
         out += &match check() {

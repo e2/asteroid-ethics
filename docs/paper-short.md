@@ -24,7 +24,7 @@ enforceable while it acts; force after the act and compensation each need a furt
 doesn't select. The central results are proved in Lean for every length of history and any number of robots. The model
 also confirms an objection: the argument covers only the goods arguing needs, and beyond them title rests on
 further premises. The contradiction is between a rule and a dialogue it binds, which needn't be the speaker's, so this
-is an argument from answerability rather than Hoppe's own made exact; and every result is conditional on the
+is an argument from equal standing in argument; for an impartial rule it is also each speaker's own, in some history (`own_iff`), which is as near as it comes to Hoppe's; and every result is conditional on the
 step from failing the test to being unjustified, which is a premise, not a theorem.
 
 ## 1. The problem and the method

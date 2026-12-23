@@ -153,6 +153,7 @@ on its own line.
 | A shared ledger (#158) | R5, R21, R25, R31, F6 |
 | Liars and the ledger (#159) | R5, R25, R31, F6 |
 | Defence from "settled until changed" (#160) | R5, R19, R21, R28 |
+| Whose contradiction (#161) | argumentative justification, universality, closure, use, R3, R12, R19, F4 |
 <!-- roots:end -->
 
 ## The premises
@@ -335,6 +336,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #158 | result | A shared ledger |
 | #159 | result | Liars and the ledger |
 | #160 | result | Defence from "settled until changed" |
+| #161 | result | Whose contradiction |
 
 ## The dependencies
 
@@ -469,6 +471,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #158 | used by | R5 + R21 + R25 + R31 + F6 | `signed_enough`, `unsigned_short`, `fresh_name`, `by_body` |
 | #159 | used by | R5 + R25 + R31 + F6 | `lies_move_nothing`, `split_needs_owner`, `false_claim`, `witnesses_sure` |
 | #160 | used by | R5 + R19 + R21 + R28 | `some_force`, `both_iff`, `attack_unshielded`, `no_way_left` |
+| #161 | used by | R1 + R3 | `own_iff`, `named`, `stronger_now`, `two_steps` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
