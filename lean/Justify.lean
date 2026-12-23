@@ -18367,6 +18367,7 @@ end AE.Word
 
 Someone unconscious in the water. To touch it takes its leave (#82), and it can't give any in time. `could w`: for all others can tell, things may be as in `w`. `loses o w l`: there, if `o` is done, it loses `l`, of the losses
 that count (#167): what it could still choose, its life and its body's parts first. `rest`: it is left alone. `milder m o`: `m` does less to it than `o`. `refused`: it said beforehand that it doesn't want this, and hasn't taken it back.
+Only what is done to it can be refused, and not `rest`: to refuse being left alone would be to claim help, which nobody owes (#155).
 * An act that, however things may be, leaves it no worse off than being left alone isn't done against it. That is a reading (`Unasked.free`), the measure of #174 applied to the one that is touched.
 * With it one rule is left (`unasked_only`): not against its word, never worse than leaving it, and nothing milder does as well. Asking is milder (`ask_first`).
 * What takes nothing that counts needs only a doubt to go on (`light_touch`); what takes something must surely take no more than it would lose anyway (`grave_sure`). It is for its own sake or not at all (`own_sake`).
