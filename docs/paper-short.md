@@ -216,22 +216,25 @@ beyond it (`clean_iff`). That gives R7 (`exemption_derived`) and excludes late f
 (`lasting_spills`, `restraint_spills`). Proportion has then moved from a normative reading into a claim about what force does. Where the act and the
 aggressor's own dialogue share means, as they must if the whole body argues, a premise is still needed: what must be taken to stop an act isn't
 protected while it goes on (R29). It follows from a premise title already needs, that a forbidden act changes no permitted use (R21), wherever the attacker could keep arguing by stopping (`attack_unshielded`), and for lethal force too, against a grave wrong that nothing less stops (`lethal_only`). That nobody be killed over goods follows from R18 and R20 (`lethal_ceiling`, `goods`); that lesser force stay within the act's degree follows too, once it is said which kinds of loss count (`proportion`, `up_to_degree`). We read it narrowly, as necessity, so the act's degree is a ceiling. Where nothing both stops the act and spills nothing, as when a
-shove moves the whole body, we adopt least sufficient force (R28, `least_enforces`), judged by what the defender could tell (`doubt_widens`).
+shove moves the whole body, we adopt least sufficient force (R28, `least_enforces`), judged by what the defender could tell (`doubt_widens`). In doubt a milder means rules out a stronger one only if it does as well in every way
+things may be, for the defender too (`sure_rules_out`, `never_undefended`). First of all, whoever has no part in it must surely be left no worse off than the attack would leave it (`must_be_sure`), so an attacker in a crowd may often not be shot at.
 
 **Striking first.** A threat may be met with a threat. If whoever stands down when asked is to be safe and nobody is to be left helpless, one may strike only at one that is armed, was asked, didn't stand down and
 can't be stopped by less (`stand_down_only`). We except the case where waiting for the answer would clearly cost a life, by what the other is itself about to do (`hurry_only`). If its mere permission to strike
-counted, two that mean no harm might each strike (`fear_feeds`). Strangers need no contract for this: a contract hands over what is owned already (`contract_needs_owner`).
+counted, two that mean no harm might each strike (`fear_feeds`). For a threat in words, to take a life later unless something is handed over, one may be held while it is open that one will do it, and not struck (`held_while_open`, `later_isnt_now`). Strangers need no contract for this: a contract hands over what is owned already (`contract_needs_owner`).
 Throughout, whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`).
 
 **What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on
 someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the thing. Owed is what the victim lost however things would have gone, not a gain that hung on
 another's choice (`certain`, `hoped_sale`), and no more than averting the loss would have cost it (`cap_least`). Harm to a body is answered in goods, by the cost
 of what gives back or stands in for what was lost; a life has no price others can be sure of (`no_price`), a hard consequence. A debtor can't put its goods out of reach by passing them on
-(`never_lost`), and claims on too few goods are met in the order they arose, the only full division in which a later claim takes nothing from an earlier (`turn_unique`).
+(`never_lost`), and claims on too few goods are met in the order they arose, the only full division in which a later claim takes nothing from an earlier (`turn_unique`). Where the wrong destroyed the evidence of what was lost, we take the victim's word as far as others can't rule it out: otherwise
+to destroy more pays (`destroying_pays`), though so a liar gains (`liar_gains`).
 
 **An attack on a life.** Whether such an attack is over or only paused can't be told. So whoever attacked a life may be held, until it is seen to be over (`shown_ends`), or its victim or heir agrees to let it go and nobody else
 is put at risk unwarned (`release_fixed`). Read as restraint after the act this goes against F10's verdict, but while it is open whether the attack is over it is defence in a doubt the attacker made
 (`hold_only`). The doubt by itself would hold every aggressor or none (`all_or_none`, in `AE.Limit`); what limits it to a life is that a hold the held can't end takes its body for good (`only_for_a_life`).
+Whoever ties one up and goes away keeps its part in the hold, and has to see that it is let go in time (`going_frees_nobody`, `in_time`).
 
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
 the refutation of excess force hold under every reading, and the repository lists every result's verdict under each.

@@ -290,7 +290,9 @@ engages it (`whole_body`, `except_exact`, `lasting_rival`; #107). Enforceability
 necessity, only the least of what the act engages that stops it (`need_stops`, `wide_spare`; #116). We adopt the narrower (R29, #118), so the act's degree is a ceiling, not an entitlement. Most of it needs no
 premise made for defence: if a forbidden act changes no permitted use (R21, which also lets title outlast a taking), a victim with no way left but force may use some (`some_force`). The attacker keeps its arguing by stopping, so only its arguing while attacking loses
 protection (`both_iff`, `attack_unshielded`, #160). Killing follows as well, for a grave wrong that nothing less stops, since whoever does only what it may is never killed (`lethal_only`, `both_keep`, #162). How grave the wrong must be doesn't follow from this (`no_ceiling`), but from two premises already in use, that nobody is deprived of what it argues from (R18) unless every choice deprives someone (R20): killing is only for a wrong that would deprive someone of arguing, never for goods (`lethal_ceiling`, `goods`, #164). Whoever seizes another's body leaves it open where that will end, and the doubt is its own, so the victim may treat it as deadly; a thief of goods alone doesn't (`open_only`, `thing_and_body`, #166). Compared kind by kind, force may take no kind of loss that counts and that the wrong wouldn't cause, which is R7's bound where kinds come in one order (`proportion`, `up_to_degree`, #167); we count what no goods can answer, so a thief may be held and not maimed. Nor does killing one that has no choice (`no_choice`): a danger that has done no wrong may be held by the least that works and never killed, at the price of its victims where that isn't enough (`blameless_only`, `price`, #163). In doubt a
-defender may take up to the least known to be enough, and otherwise a milder option rules out a stronger one only if it does as well in every way things may be, for the defender too (`sure_rules_out`, `never_undefended`, #171). It is judged by what could be told at the time (`doubt_widens`, `known_narrows`). Kinsella's own arguments for the lasting
+defender may take up to the least known to be enough, and otherwise a milder option rules out a stronger one only if it does as well in every way things may be, for the defender too (`sure_rules_out`, `never_undefended`, #171). It is judged by what could be told at the time (`doubt_widens`, `known_narrows`).
+Before any of this comes whoever has no part in it. It made none of the doubt, so whoever acts at its cost must be sure to leave it no worse off than the attack would (`must_be_sure`, #174). A victim may then defend itself exactly where something that is clear
+of others in this way might work (`defended_iff`). The price is high: an attacker in a crowd may often not be shot at. People can agree beforehand to take such a risk for each other. Kinsella's own arguments for the lasting
 exemption (1992, 1996b) don't select it either: a change of mind admits the act was wrong, not that force
 after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
 exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
@@ -304,7 +306,7 @@ only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answere
 a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
 whatever it could do (`capability_refuted`). A threat lasts as a mere threat until its author refuses to stand down. If whoever stands down when asked is to be safe, and nobody is to be left
 helpless, one rule is left: strike only one that is armed, was asked, didn't stand down, and can't be stopped by less (`stand_down_only`, #146). We add an exception where waiting for the answer would clearly
-cost a life (`hurry_only`, `hurry_price`, #150). The danger must then be the other's own doing. If its being permitted to strike counted as danger, two that mean no harm might each strike (`fear_feeds`). Prudence agrees: in the engine, a society whose units strike
+cost a life (`hurry_only`, `hurry_price`, #150). A threat in words alone, to take a life later unless something is handed over, is no ground to strike (`later_isnt_now`), but we read it as an attack begun, so its author may be held while it is open that it will carry it out (`held_while_open`, #176). The danger must then be the other's own doing. If its being permitted to strike counted as danger, two that mean no harm might each strike (`fear_feeds`). Prudence agrees: in the engine, a society whose units strike
 first under uncertainty fails in every scenario (kernel.md §9.3). A wall that threatens no one is never
 an aggression. A counter-threat kept up after the threat ends is one under R7, so an armed peace that never
 stands down is just only under the lasting exemption (`ae justify force`, deterrence; `armed_peace_lasting`,
@@ -324,6 +326,9 @@ gains by it (`falls_on_doer`, `else_innocent`, `else_gain`, #124), though it tak
 body once the act is over (`no_body_answer`, #119). If liability is read to cover it, what is owed in goods is the cost of the cheapest remedy that gives back or stands in for what was lost (`owed_exists`); what nothing gives
 back has no certain price (`beyond_repair`, `no_price`), so for a death the certain loss may be nothing. With two goods, restitution in kind is required, and seizing an
 aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
+
+While it is open whether an attack on a life is over, holding its doer is still defence (`hold_only`, #169). The doubt has to be one that the holders can't settle: if they tie someone up and go away, nobody looks, and the doubt is no longer the attacker's (`nobody_looks`,
+#173). Going away doesn't end their part in the hold, so they have to see that it is let go in time (`in_time`), and may leave it otherwise only if it attacked a life and nothing else keeps them as safe (`go_only`).
 
 Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
 (R7‴), and after the act covers restraint only. That cap is part of the reading, not a result: the test
@@ -440,9 +445,14 @@ at every length, `consent_test`, `consent_enf`).
 - **A shared ledger.** To show whose a thing is, a ledger needs first uses, and each letting go and handing over signed by whoever did it; it may miss every taking (`signed_enough`, `unsigned_short`, #158). It is evidence
   and not title. If nobody can sign in another's name, no number of liars moves what is somebody's (`lies_move_nothing`, #159). A first use and an accusation need the word of others, and more of them than may be lying (`false_claim`,
   `witnesses_sure`). A duty to come to others' help binds those that joined, as far as the deposit they handed over. Banishment by name can be dodged by a new one, and by body can't (`honest_name`, `by_body`).
+  Witnesses that go by one source count as one: a claim is sure exactly if no choice of as many failures as may occur reaches every witness (`known_iff`, `shared`, #172). An entry shows the key and not the hand, so none tells an owner from a thief with its key
+  (`key_only`, #175). What helps is to ask for more keys than one theft gets (`how_many`), and a notice that stops a key from then on and doesn't reach back (`after_notice`, `reaching_back`).
+- **Evidence in others' hands.** A claim outlasts whatever others do (`outlasts`), but nobody without a part in it has to show or keep evidence for it, or anyone could freeze another's things by a claim (`freeze`, #170). Where a wrong destroyed the evidence of what was lost,
+  either destroying more pays or a liar gains (`destroying_pays`, `liar_gains`). We take the victim's word, as far as others can't rule it out, since the wrongdoer made the doubt.
 - **Threats.** A robot threatened into a taking answers for it unless one reads a threatened act as its
   threatener's (duress); under that reading the threatener answers and the hand is excused. Either way the
-  victim may take its good back from the hand.
+  victim may take its good back from the hand. Exactly the threats to do what one may not do void a handing over, so "or I won't deal with you" voids nothing (`void_only`, #176). A ledger's entry doesn't show the threat (`same_entry`); a delay before it takes effect does if it
+  outlasts the threat (`outlasts`).
 - **Firms.** Limited liability is a credit term toward creditors and refuted toward victims, where it would
   make taking pass title. An owner never answers for its robot's unordered act; the author of an order
   answers under the reading that an order carried out is its act. A partner in a common project answers
