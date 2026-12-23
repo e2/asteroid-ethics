@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164, #166 and #167). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#168). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1058,9 +1058,39 @@ fn kinds() -> Check {
     Ok(cases)
 }
 
+/// Someone who may be there (#168): four known cases, each looking one of three ways, some of which turned out to argue; every rule that goes by looks. The one
+/// that protects whoever looks like one that argued, and nobody else, only gains by further findings.
+fn precedent() -> Check {
+    let mut cases = 0;
+    for looks in 0..81u32 {
+        let look = |c: u32| looks / 3u32.pow(c) % 3;
+        let mut line = [0u32; 16];
+        for argued in 0..16u32 {
+            let meets = |rule: u32| {
+                (0..4).all(|c| argued >> c & 1 == 0 || rule >> look(c) & 1 == 1)
+                    && (0..3).all(|s| rule >> s & 1 == 0 || (0..4).any(|c| look(c) == s && argued >> c & 1 == 1))
+            };
+            let left: Vec<u32> = (0..8).filter(|&rule| meets(rule)).collect();
+            cases += 8;
+            if left.len() != 1 {
+                return fail("which rules are left", (looks, argued));
+            }
+            line[argued as usize] = left[0];
+        }
+        for argued in 0..16usize {
+            for c in 0..4 {
+                if line[argued] & !line[argued | 1 << c] != 0 {
+                    return fail("a finding took protection away", (looks, argued));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 32] = [
+    let checks: [(&str, &str, fn() -> Check); 33] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1093,6 +1123,7 @@ pub fn report() -> String {
         ("how much force is too much", "#164", stakes),
         ("seizing a body and taking a thing", "#166", seized),
         ("lesser force, kind by kind", "#167", kinds),
+        ("someone who may be there", "#168", precedent),
     ];
     for (what, result, check) in checks {
         out += &match check() {

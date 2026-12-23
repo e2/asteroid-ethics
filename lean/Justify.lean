@@ -17425,3 +17425,39 @@ theorem hold_passes (counts force act : K → Prop) (harmless : ∀ k, counts k 
 theorem fewer_count (more fewer force act : K → Prop) (sub : ∀ k, fewer k → more k) (w : Within more force act) : Within fewer force act := fun k c => w k (sub k c)
 
 end AE.Kinds
+
+/-! ## Someone who may be there (#168)
+
+Whom does doubt protect among those that show no sign of arguing? `C`: cases known so far; `looks c`: what others could tell of `c` then; `argued c`: it turned out that it could argue. -/
+
+namespace AE.Precedent
+
+variable {C S : Type}
+
+/-- Somebody that looked so turned out to be able to argue. -/
+def Live (looks : C → S) (argued : C → Prop) (s : S) : Prop := ∃ c, looks c = s ∧ argued c
+
+/-- **One line is left** if whoever looks like one that could argue is protected, and a doubt that no case ever bore out isn't enough. -/
+theorem precedent_only (looks : C → S) (argued : C → Prop) (protect : S → Prop) (found : ∀ c, argued c → protect (looks c)) (bare : ∀ s, (∀ c, looks c = s → ¬ argued c) → ¬ protect s) (s : S) :
+    protect s ↔ Live looks argued s := by
+  constructor
+  · intro p
+    exact Classical.byContradiction fun n => bare s (fun c e a => n ⟨c, e, a⟩) p
+  · rintro ⟨c, rfl, a⟩; exact found c a
+
+/-- **One finding protects all that look alike from then on**, and no finding takes protection away. -/
+theorem one_finding (looks : C → S) (argued later : C → Prop) (more : ∀ c, argued c → later c) (s : S) (l : Live looks argued s) : Live looks later s := by
+  obtain ⟨c, e, a⟩ := l; exact ⟨c, e, more c a⟩
+
+/-- **The finer one looks, the fewer are protected.** -/
+theorem finer_fewer {T : Type} (looks : C → S) (finer : C → T) (coarse : T → S) (agrees : ∀ c, coarse (finer c) = looks c) (argued : C → Prop) (t : T) (l : Live finer argued t) : Live looks argued (coarse t) := by
+  obtain ⟨c, rfl, a⟩ := l; exact ⟨c, (agrees c).symm, a⟩
+
+/-- **As fine as can be, nobody is protected who hasn't argued itself**, since no two are quite alike. -/
+theorem finest (argued : C → Prop) (c : C) (silent : ¬ argued c) : ¬ Live id argued c := by
+  rintro ⟨d, rfl, a⟩; exact silent a
+
+/-- **As coarse as can be, everything is**, once anyone has argued. -/
+theorem coarsest (argued : C → Prop) (c : C) (a : argued c) (s : Unit) : Live (fun _ => ()) argued s := ⟨c, rfl, a⟩
+
+end AE.Precedent

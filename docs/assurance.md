@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 24616c4 (2026-12-23, Lean 4.36.0, rustc
-1.93.1), from a fresh clone in one run of 38 minutes: all the Lean theorems (1150 then; the file now has 1193 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone in one run of 38 minutes: all the Lean theorems (1150 then; the file now has 1198 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 97 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -132,6 +132,7 @@ result needs of it.
 | a verdict taken to be wrong tells against the premises together and not which; an intuition that changes with places fits no impartial rule (#165) | `tells_against`, `not_which`, `swapped`, `not_both` | none | none | universality |
 | a wrong may be answered by killing exactly if what is seen leaves it open that it ends someone, so a seizure with no limit in sight may and a taking of goods alone may not; some that would have stopped short are killed (#166) | `alike`, `either_mistake`, `open_only`, `thing_and_body`, `more_seen` | `ae justify second`: 4 ways, 3 looks, all 10368 cases | none | R15, R21, R25, R28 |
 | compared kind by kind, force passes exactly if it takes no kind of loss that counts and that the wrong wouldn't cause; with kinds in one order that is force up to the act's degree; which kinds count is a reading (#167) | `proportion`, `up_to_degree`, `arm_for_apple`, `hold_passes`, `fewer_count` | `ae justify second`: 3 kinds, all 512 cases | none | R18, R20, R28 |
+| if doubt counts where a case that looked alike turned out to argue, and only there, one line is left; how alike is a reading (#168) | `precedent_only`, `one_finding`, `finer_fewer`, `finest`, `coarsest` | `ae justify second`: 4 cases, 3 looks, every finding | none | R18, R25, C15 |
 | if using anything takes everyone's agreement, agreeing included, nobody may ever act; with places to agree from the rival stands, and one that never agrees closes the rest; the needy first refuses what stops nobody and rewards waste (#126) | `strict_silent`, `exempt_speaks`, `one_missing`, `need_refuses`, `waste_pays` | `ae justify second` | none | R26, R27, R30, R31, F1, F2 |
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | `ae justify second` | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |

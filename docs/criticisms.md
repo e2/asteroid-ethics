@@ -17,7 +17,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding a killer afterwards (R7‴) still rests on a premise of its own |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
-| 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139); intuitions are now held to one standard, and four count against the model (#165) |
+| 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139); doubt covers whoever looks like someone found to argue (#168); intuitions are now held to one standard, and four count against the model (#165) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | met: no title shifts when others come (#138, #154); the price has moved to criticism 2 |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
@@ -412,6 +412,9 @@ by owning them.
 **What remains of it.** All of it, for these beings. Protection by others' care reaches only those somebody cares for. A conscious human who will never argue is not an organ, and the case of the organ doesn't settle that one: the line at acting would permit
 the transplant too. How sure "never" must be, and which means count, is partly a convention (C15), and those it is about have no say in it. Kinsella draws the line in nearly the same place (KC6), so this is a criticism of the approach and not of the model alone.
 
+**Narrowed (#168).** "Never" has to be sure, and silence doesn't make it so: patients who gave no sign have been found to follow commands. A doubt counts if somebody that looked so turned out to be able to argue (`precedent_only`), whatever its kind. That covers a conscious
+human who gives no sign, and not an organ. It leaves whoever is known to lack what arguing takes. A critic may press how alike two cases must be, since that decides whom it covers (`finest`, `coarsest`).
+
 **The best reply.** A repugnant result isn't a contradiction, doubt covers every case that isn't certain, and a duty to keep such beings alive would be a claim on others' bodies and goods. But the project uses
 intuitions when they help, as with the gagged victim in 5, so it can't dismiss them here, and holds them to the standard below.
 
@@ -428,7 +431,7 @@ What people find wrong is our guess here; no survey was consulted.
 | One may kill to stop a rape if nothing less does (#166) | one may | for | yes | R15, R25 |
 | Organs nobody argues with may save a life (#145) | they may | for | only for a body with nobody conscious in it; it says nothing for the wider line it was used for | the line at arguing |
 | A taker gains no right by holding on | it doesn't | for | in part. After a day, yes; after generations many would say otherwise, and then it is R21 said again | R21 |
-| **A conscious human who will never argue may be owned** (#145) | it may not | **against** | **yes, in full** | the line at arguing, R27, R30 |
+| **A conscious human who will never argue may be owned** (#145) | it may not | **against** | **yes, in full**, for whoever surely never will; far fewer than it seems, since silence doesn't show it (#168) | the line at arguing, R27, R30 |
 | **A castaway whose ship fails has no claim** to a place on an asteroid that is all owned (#154) | it has | **against** | **yes, in full** | R18 as against R18′, R31 |
 | **Pain that leaves no certain loss is owed nothing** (#115, #119) | something is | **against** | **yes, in full** | that only the certain loss is owed |
 | **A guardian may kill those who try to save their own lives** from a blameless danger (#163) | it may not | **against** | **yes, in full** | #162 and #163 together |
