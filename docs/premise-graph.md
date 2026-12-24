@@ -31,7 +31,7 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
   (arguing finds, it doesn't make), R24 (a permitted use may go on, which rests on publicity and R17), R21 (settled until changed), letting go, and that an unused good
   is open to all.
 - **A road from objections** (#192–#198) has five roots of its own, R32 to R36: whose objections count, what it is to be heard, that a prohibition needs an answer, which answer counts, and that a
-  pause doesn't end a use. It takes neither the test nor publicity. R35 carries title to goods, and is the one closest to what it gives.
+  pause doesn't end a use. It takes neither the test nor publicity. R33 and R36 follow in turn from openness, R13, with R25 and R23 (#201, #202), and R32 is needed only against whoever doesn't claim its rule to be right. R35 carries title to goods, and is the one closest to what it gives.
 - **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
   lasts, among which the test alone doesn't choose; given F10, late force on a body fails (#94).
 
