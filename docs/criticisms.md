@@ -437,6 +437,8 @@ the units that others need at that moment, and over nothing beyond them. Against
 (`all_without`, `untold_need`), and a newcomer closes what was open (`newcomer_closes`). What arguing uses up a newcomer brings with it or has from its maker (#138, #154). The author keeps R31, by choice and not by proof (R27 tells against the needy first as well, #126, but an egalitarian needn't share it): someone in plain need may see the last unit
 taken by one that has plenty.
 
+**Not in bodies (#206).** "You can object with one kidney" doesn't open the way to the other. To take it is to use the body it is in, and that is what every way of objecting uses (`no_part_alone`). Nor is it ever surely to spare (`surely_spare`), and a claim on it is either emptied by whatever its holder does or leaves the holder nothing to do (`guarding_silences`). A part that comes off without touching the rest is as a good, and is left to what follows.
+
 **Need against surplus (#200).** For what is already held, one form of need stands as well: whoever lacks what it needs takes from somebody that can do without. It is steady (`steady`) and contradicts nothing. Its price: it drains whoever saves (`drained`); nobody surely can do without unless what it may yet need has a bound
 (`no_bound`); and it can't say why one that can spare must give and not another (`why_me`), so it ends in a levy that somebody has to set. Against need that is plain, through no fault, and faces more than anybody could ever use, there is only R31.
 

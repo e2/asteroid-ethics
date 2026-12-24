@@ -72,6 +72,8 @@ Two clauses of P1 matter here. Without "whatever others may lawfully do" one is 
 (`some_day`, `not_later`). The ground for it is that the claim is made, and acted on, now (`whenever`). This is where Murphy and Callahan's reading parts from ours. A rule that gives somebody its body only while it is arguing lets it be seized before
 it speaks, and then it isn't heard.
 
+*A second kidney.* One could object without it, so is it safe? Whoever takes it has to use the body it is in, and that is in every way of objecting. So nobody may take any part, needed or not (`no_part_alone`). A part that comes off without touching the rest isn't covered by this (`comes_off`), and is to be treated as a thing.
+
 *One asleep* has no way to object now. That its body is still its own takes a premise besides, that a verdict doesn't turn on who is arguing at the moment (R23). Nor does this bar others from helping it: of one that can't object now we ask whether it loses something lasting by what is done, or has refused it.
 
 *An attacker.* Taken without exception, P1 would shield an attacker's body too, and forbid all defence (`defence_clash`). This is an old objection to argumentation ethics, and it is right about the unqualified claim. But an attacker can be

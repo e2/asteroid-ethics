@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#205). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#206). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2307,6 +2307,44 @@ fn openness_floor() -> Check {
     }
 }
 
+/// The second kidney (#206): two robots, a body, a part one could object without, and a room; every rule for the three things and every choice of ways to take the
+/// part. While the first robot is heard, whatever others lawfully do, no taking that uses the body is permitted; one that doesn't may be. And a claim on what
+/// another has to spare outlasts all it lawfully does exactly if each act that might end it is forbidden: four acts, each of which might or might not.
+fn second_kidney() -> Check {
+    let (mut cases, mut comes_off) = (0, false);
+    // Bit 0: the body; bit 1: the part; bit 2: the room. To object takes the body and the room.
+    for mine in 0..8u32 {
+        for others in 0..8u32 {
+            let object = 0b101u32;
+            let heard = (0..8u32).filter(|taken| taken & !others == 0).all(|taken| object & !mine == 0 && object & taken == 0);
+            for takings in 0..256u32 {
+                cases += 1;
+                for uses in (0..8u32).filter(|a| takings >> a & 1 == 1 && a & 2 != 0) {
+                    let permitted = uses & !others == 0;
+                    if heard && permitted && uses & 1 != 0 {
+                        return fail("no part alone", (mine, others, uses));
+                    }
+                    comes_off |= heard && permitted;
+                }
+            }
+        }
+    }
+    for forbidden in 0..16u32 {
+        for might_end in 0..16u32 {
+            cases += 1;
+            let lasts = (0..4).all(|a| forbidden >> a & 1 == 1 || might_end >> a & 1 == 0);
+            if lasts != (might_end & !forbidden == 0) || (lasts && might_end == 15 && forbidden != 15) {
+                return fail("lasts", (forbidden, might_end));
+            }
+        }
+    }
+    if comes_off {
+        Ok(cases)
+    } else {
+        fail("a part that comes off", ())
+    }
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2591,7 +2629,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 70] = [
+    let checks: [(&str, &str, fn() -> Check); 71] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2662,6 +2700,7 @@ pub fn report() -> String {
         ("when a held attacker is cleared", "#203", trials),
         ("does openness ask for an answer", "#204", answers_follow),
         ("what openness says of the answers", "#205", openness_floor),
+        ("the second kidney", "#206", second_kidney),
     ];
     for (what, result, check) in checks {
         out += &match check() {

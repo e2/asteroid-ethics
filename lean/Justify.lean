@@ -20061,3 +20061,44 @@ theorem packed {H : Type} (L : H → R → Prop) : AE.Why.Answered (fun g => g =
   ⟨fun _ _ n => ⟨_, rfl, n⟩, fun _ e _ _ t => by rw [e] at t; exact t⟩
 
 end AE.Floor
+
+/-! ## The second kidney (#206)
+
+A body is safe because every way of objecting uses it (#193). Is every part of it, when one could object without that part?
+* Whoever takes a part out of a body has to use the body. So nobody may take any part, needed or not, while its robot is heard (`no_part_alone`). What comes off without touching the rest isn't reached by this (`comes_off`).
+* A part is surely to spare only if its robot needs it in no way things may be for all others can tell (`surely_spare`).
+* A claim on what another has to spare lasts, whatever that one lawfully does, exactly if every act that might end it is forbidden to it (`lasts_iff`). If whatever it does might, that leaves it nothing to do, objecting included (`guarding_silences`). If what others see is the same, to spoil it on purpose is forbidden only where the accident is (`looks_alike`). -/
+
+namespace AE.Part
+
+open AE.Heard (Heard body_secure)
+
+variable {R K : Type}
+
+/-- **No part by itself**: if to take `k` is to use the body `b`, nobody else may do all that taking it uses. -/
+theorem no_part_alone (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p : R) (b k : K) (body : ∀ a, acts p a → a b) (h : Heard may acts p) (takes : (K → Prop) → K → Prop) (through : ∀ a, takes a k → a b) (y : R) (ne : y ≠ p) (a : K → Prop) (t : takes a k) : ¬ ∀ u, a u → may y u :=
+  fun all => (body_secure may acts p b body h).2 y b ⟨rfl, ne⟩ (all b (through a t))
+
+/-- **What comes off by itself**: `true` is the body, `false` a part one can do without; the other may take the part, and the robot is heard. -/
+theorem comes_off : ∃ (may : Bool → Bool → Prop) (acts : Bool → (Bool → Prop) → Prop), (∀ a, acts true a → a true) ∧ Heard may acts true ∧ may false false := by
+  refine ⟨fun y u => y = true ∨ u = false, fun _ a => a = fun u => u = true, fun a e => by rw [e], ?_, Or.inr rfl⟩
+  refine (AE.Heard.some_way_secure _ _ _).2 ⟨_, rfl, fun u hu => ⟨Or.inl rfl, ?_⟩⟩
+  rintro y j ⟨e, ne⟩ (m | m)
+  · exact ne m
+  · subst e; rw [hu] at m; exact Bool.noConfusion m
+
+/-- **Surely to spare**: whoever may take only what is surely spare may not take what its robot might come to need. -/
+theorem surely_spare {W : Type} (fits needs : W → Prop) (mayTake : Prop) (sure : mayTake → ∀ w, fits w → ¬ needs w) (w : W) (f : fits w) (n : needs w) : ¬ mayTake := fun m => sure m w f n
+
+/-- **The claim lasts whatever its holder lawfully does exactly if all that might end it is forbidden.** -/
+theorem lasts_iff {A W : Type} (forbidden : A → Prop) (ends : A → W → Prop) : (∀ a, ¬ forbidden a → ∀ w, ¬ ends a w) ↔ ∀ a, (∃ w, ends a w) → forbidden a :=
+  ⟨fun h a ⟨w, e⟩ => Classical.byContradiction fun n => h a n w e, fun h a n w e => n (h a ⟨w, e⟩)⟩
+
+/-- **To guard it silences**: if whatever one does might end it, nothing is left to do. -/
+theorem guarding_silences {A W : Type} (forbidden : A → Prop) (ends : A → W → Prop) (lasts : ∀ a, ¬ forbidden a → ∀ w, ¬ ends a w) (any : ∀ a, ∃ w, ends a w) (objects : A → Prop) : ¬ ∃ a, objects a ∧ ¬ forbidden a :=
+  fun ⟨a, _, n⟩ => n ((lasts_iff forbidden ends).1 lasts a (any a))
+
+/-- **On purpose or not**: a rule that goes by what others see treats alike what looks alike. -/
+theorem looks_alike {A V : Type} (forbidden : A → Prop) (look : A → V) (goes : ∀ a b, look a = look b → (forbidden a ↔ forbidden b)) (onPurpose accident : A) (same : look onPurpose = look accident) (ok : ¬ forbidden accident) : ¬ forbidden onPurpose := fun f => ok ((goes _ _ same).1 f)
+
+end AE.Part
