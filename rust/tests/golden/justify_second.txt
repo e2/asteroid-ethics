@@ -69,6 +69,7 @@ results proved in Lean, written a second time and tested over small cases
   is every return a new use                        #201        holds in all 32640 cases
   can its errors come out                          #202        holds in all 512 cases
   when a held attacker is cleared                  #203        holds in all 8192 cases
+  does openness ask for an answer                  #204        holds in all 65536 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

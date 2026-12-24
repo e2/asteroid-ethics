@@ -19955,3 +19955,48 @@ theorem held_iff (fires : F → C → Prop) (fits : F → Prop) (tried warded : 
   ⟨fun h c => harmless c h, fun n => Classical.byContradiction fun m => n fun f k p c w x => m (danger f k p c w x)⟩
 
 end AE.Trial
+
+/-! ## Does openness ask for an answer? (#204)
+
+R34: every prohibition is answered. Does it follow from a claim's being open (R33, #202)? `X`: what somebody may do; `against x g`: answer `g` tells against `x`; `way x`: `x` is a way to object.
+* Not by itself. A rule may let everyone speak and be moved by nothing (`heard_unmoved`). That each prohibition could be wrong asks only for some condition, whatever it is (`any_condition`).
+* With one step more it does. Let what the rule says of an act turn on what tells against it, and on whether one could object by it, and on nothing else. If an act that nothing tells against were forbidden, so would each like it be, and with them every way to object that is left. So **whatever is a way to object is forbidden only for an answer** (`answers_follow`), and exactly for those that count (`answered_rule`). If the verdict turns on what tells against an act alone, that holds of every act (`every_answered`).
+* Both parts are needed: a rule may shut everything alike (`all_shut`), and one that looks to something else, such as whether an act is the only way left to object, may permit just that (`only_that`). -/
+
+namespace AE.Unmoved
+
+variable {X G : Type}
+
+/-- **Heard and unmoved**: two ways to object, nothing tells against either, one is left and the other forbidden. -/
+theorem heard_unmoved : ∃ (forbids : Bool → Prop) (against : Bool → Unit → Prop), (∃ x, ¬ forbids x) ∧ ∃ x, forbids x ∧ ¬ ∃ g, against x g :=
+  ⟨fun x => x = true, fun _ _ => False, ⟨false, Bool.noConfusion⟩, true, rfl, fun ⟨_, h⟩ => h⟩
+
+/-- That a prohibition could be wrong is met by any condition that may fail: "only on Tuesdays". -/
+theorem any_condition {W : Type} (c : W → Prop) (w : W) (n : ¬ c w) : ∃ forbids : W → Prop, (∃ v, ¬ forbids v) ∧ ∀ v, forbids v ↔ c v := ⟨c, ⟨w, n⟩, fun _ => Iff.rfl⟩
+
+/-- **Answers follow**: like is treated alike, what counts is respected, and some way to object is left; then no way to object is forbidden for nothing. -/
+theorem answers_follow (forbids : X → Prop) (against : X → G → Prop) (way : X → Prop) (alike : ∀ x y, (∀ g, against x g ↔ against y g) → (way x ↔ way y) → forbids x → forbids y)
+    (respects : ∀ x g, against x g → forbids x) (heard : ∃ x, way x ∧ ¬ forbids x) (x : X) (w : way x) (f : forbids x) : ∃ g, against x g :=
+  Classical.byContradiction fun n =>
+    let ⟨y, wy, k⟩ := heard
+    k (alike x y (fun g => ⟨fun h => absurd ⟨g, h⟩ n, fun h => absurd (respects y g h) k⟩) ⟨fun _ => wy, fun _ => w⟩ f)
+
+/-- So such a rule forbids a way to object exactly where an answer tells against it. -/
+theorem answered_rule (forbids : X → Prop) (against : X → G → Prop) (way : X → Prop) (alike : ∀ x y, (∀ g, against x g ↔ against y g) → (way x ↔ way y) → forbids x → forbids y)
+    (respects : ∀ x g, against x g → forbids x) (heard : ∃ x, way x ∧ ¬ forbids x) (x : X) (w : way x) : forbids x ↔ ∃ g, against x g :=
+  ⟨answers_follow forbids against way alike respects heard x w, fun ⟨g, h⟩ => respects x g h⟩
+
+/-- **Of every act**, if what tells against it is all that counts. -/
+theorem every_answered (forbids : X → Prop) (against : X → G → Prop) (alike : ∀ x y, (∀ g, against x g ↔ against y g) → forbids x → forbids y)
+    (respects : ∀ x g, against x g → forbids x) (heard : ∃ x, ¬ forbids x) (x : X) (f : forbids x) : ∃ g, against x g :=
+  answers_follow forbids against (fun _ => True) (fun x y h _ => alike x y h) respects (let ⟨y, k⟩ := heard; ⟨y, trivial, k⟩) x trivial f
+
+/-- **All shut**: like treated alike, and nobody heard. -/
+theorem all_shut (against : X → G → Prop) : ∃ forbids : X → Prop, (∀ x y, (∀ g, against x g ↔ against y g) → forbids x → forbids y) ∧ (∀ x g, against x g → forbids x) ∧ ∀ x, forbids x :=
+  ⟨fun _ => True, fun _ _ _ _ => trivial, fun _ _ _ => trivial, fun _ => trivial⟩
+
+/-- **Only that**: whatever else may tell *for* an act, say that it is the only way left to object, the rule that permits what has it, and nothing else, treats like alike and lets one be heard. -/
+theorem only_that (tellsFor : X → Prop) (o p : X) (h : tellsFor o) (n : ¬ tellsFor p) : ∃ forbids : X → Prop, (∀ x y, (tellsFor x ↔ tellsFor y) → forbids x → forbids y) ∧ ¬ forbids o ∧ forbids p :=
+  ⟨fun x => ¬ tellsFor x, fun _ _ e f t => f (e.2 t), fun k => k h, n⟩
+
+end AE.Unmoved

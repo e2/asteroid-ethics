@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#203). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#204). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2242,6 +2242,35 @@ fn trials() -> Check {
     Ok(cases)
 }
 
+/// Does openness ask for an answer? (#204): four acts, two answers, every choice of what tells against which act, of which are ways to object, and of what is
+/// forbidden. Where like is treated alike, what counts is respected and some way to object is left, no way to object is forbidden for nothing.
+fn answers_follow() -> Check {
+    let (mut cases, mut unmoved, mut shut) = (0, false, false);
+    for against in 0..256u32 {
+        let tells = |x: u32| against >> (2 * x) & 3;
+        for way in 0..16u32 {
+            for forbids in 0..16u32 {
+                cases += 1;
+                let (is_way, no) = (|x: u32| way >> x & 1 == 1, |x: u32| forbids >> x & 1 == 1);
+                let alike = (0..4).all(|x| (0..4).all(|y| tells(x) != tells(y) || is_way(x) != is_way(y) || no(x) == no(y)));
+                let respects = (0..4).all(|x| tells(x) == 0 || no(x));
+                let heard = way & !forbids != 0;
+                let idle = (0..4).any(|x| is_way(x) && no(x) && tells(x) == 0);
+                if alike && respects && heard && idle {
+                    return fail("answers", (against, way, forbids));
+                }
+                unmoved |= respects && heard && idle;
+                shut |= alike && respects && idle;
+            }
+        }
+    }
+    if unmoved && shut {
+        Ok(cases)
+    } else {
+        fail("both parts needed", (unmoved, shut))
+    }
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2526,7 +2555,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 68] = [
+    let checks: [(&str, &str, fn() -> Check); 69] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2595,6 +2624,7 @@ pub fn report() -> String {
         ("is every return a new use", "#201", every_return),
         ("can its errors come out", "#202", errors_come_out),
         ("when a held attacker is cleared", "#203", trials),
+        ("does openness ask for an answer", "#204", answers_follow),
     ];
     for (what, result, check) in checks {
         out += &match check() {

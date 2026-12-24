@@ -198,6 +198,7 @@ on its own line.
 | Is every return a new use? (#201) | R13, R23, R36, F1, F6 |
 | Can its errors come out? (#202) | R13, R23, R25, R32, R33, F6 |
 | When a held attacker is cleared (#203) | R15, R25, R28 |
+| Does openness ask for an answer? (#204) | R13, R23, R33, R34, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -428,6 +429,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #201 | result | Is every return a new use? |
 | #202 | result | Can its errors come out? |
 | #203 | result | When a held attacker is cleared |
+| #204 | result | Does openness ask for an answer? |
 
 ## The dependencies
 
@@ -451,6 +453,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | R30 | gives in part | R34 | where a rule's conditions are the answers that count: `answered_iff_tight` |
 | R36 | gives in part | R13 + R23 | for the pauses that replies make, and so by R23 for every use: `from_replies` |
 | R33 | gives in part | R13 + R25 | if a claim is open only when its rule keeps nobody from objecting, and whenever it is made: `body_from_openness`, `whenever` |
+| R34 | gives in part | R33 + F9 | for whatever one could argue by, if what a rule says of an act turns only on what tells against it and on whether one could object by it: `answers_follow` |
 | R35 | supports | R27 + R31 | they leave out ownership in common and need, its likeliest rivals |
 | R10 | gives in part | F8 | for a robot that holds its goods for a principal |
 | #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
@@ -609,6 +612,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #201 | used by | R13 + R23 + R36 + F1 + F6 | `reply_ends`, `from_replies`, `no_elsewhere` |
 | #202 | used by | R13 + R23 + R25 + R32 + R33 + F6 | `everyone_needed`, `body_from_openness`, `whenever` |
 | #203 | used by | R15 + R25 + R28 | `held_iff`, `one_each`, `holds_still` |
+| #204 | used by | R13 + R23 + R33 + R34 + F9 | `answers_follow`, `answered_rule`, `every_answered` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
