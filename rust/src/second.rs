@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#194). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#195). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1859,6 +1859,33 @@ fn why_not() -> Check {
     Ok(cases)
 }
 
+/// When is a use over? (#195): four histories, what others see of each (one of two sights), after which the use is over, after which its user has said so, and
+/// every sign to go by.
+fn when_over() -> Check {
+    let mut cases = 0;
+    for (look, over) in (0..16u32).flat_map(|l| (0..16u32).map(move |o| (l, o))) {
+        let sees = |h: u32| look >> h & 1;
+        let is = |set: u32, h: u32| set >> h & 1 == 1;
+        for said in (0..16u32).filter(|s| s & !over == 0) {
+            // the word can be seen, and whatever else is seen may be a pause
+            let seen = (0..4).all(|h| (0..4).all(|k| sees(h) != sees(k) || is(said, h) == is(said, k)));
+            let doubt = (0..4).all(|h| is(said, h) || (0..4).any(|k| sees(k) == sees(h) && !is(over, k)));
+            if !seen || !doubt {
+                continue;
+            }
+            for sign in 0..4u32 {
+                cases += 1;
+                let shows = |h: u32| sign >> sees(h) & 1 == 1;
+                let safe = (0..4).all(|h| !shows(h) || is(over, h));
+                if safe != (0..4).all(|h| !shows(h) || is(said, h)) {
+                    return fail("a safe sign is the word", (look, over, said, sign));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2143,7 +2170,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 59] = [
+    let checks: [(&str, &str, fn() -> Check); 60] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2203,6 +2230,7 @@ pub fn report() -> String {
         ("an objection counts the same whoever raises it", "#192", raised_for_another),
         ("what an objection needs", "#193", heard_whatever),
         ("why may I not use this?", "#194", why_not),
+        ("when is a use over?", "#195", when_over),
     ];
     for (what, result, check) in checks {
         out += &match check() {

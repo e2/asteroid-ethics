@@ -19380,3 +19380,53 @@ theorem force_answers (a b : R) (ne : a ≠ b) (L : List (Ev R) → R → Prop) 
   exact n (Option.some.inj h).symm
 
 end AE.Why
+
+/-! ## When is a use over? (#195)
+
+The rival left by #194: a claim ends when the act of using does. Others go by what they can see (R25). `look h`: what they see after `h`; `over h`: the use is over, for good; `said h`: its user has said so, or shown it, by letting go. A *sign* is what the rule goes by; it is safe if it never calls a use over that isn't (`Safe`).
+* If whatever is seen, short of the word, might be a pause, then a safe sign never shows without the word (`only_word`), the word itself is safe and shows (`word_safe`), and any other sign cuts off somebody's use that isn't over (`some_cut`). Title is the most open of the safe rules.
+* Shorter than the word nothing is safe, and there is no first sign that is less unsafe: whatever pause is allowed, a longer one is cut (`any_pause`), and if none is, nothing lasts from one round to the next (`no_pause`).
+* Let others use a thing while its user is away, and give way when it is back (#113). Then the rival permits more only at a time when both would use the thing at once (`only_on_return`). -/
+
+namespace AE.Over
+
+variable {H V : Type}
+
+/-- The sign never calls a use over that isn't. -/
+def Safe (look : H → V) (over : H → Prop) (sign : V → Prop) : Prop := ∀ h, sign (look h) → over h
+
+/-- **A safe sign shows only with the word.** -/
+theorem only_word (look : H → V) (over said : H → Prop) (doubt : ∀ h, ¬ said h → ∃ h', look h' = look h ∧ ¬ over h') (sign : V → Prop) (safe : Safe look over sign) (h : H) (s : sign (look h)) : said h :=
+  Classical.byContradiction fun n => let ⟨h', e, o⟩ := doubt h n; o (safe h' (by rw [e]; exact s))
+
+/-- The word is safe, and can be gone by if it can be seen. -/
+theorem word_safe (look : H → V) (over said : H → Prop) (meant : ∀ h, said h → over h) (seen : ∀ h h', look h = look h' → said h → said h') : ∃ sign : V → Prop, Safe look over sign ∧ ∀ h, sign (look h) ↔ said h :=
+  ⟨fun v => ∃ h, look h = v ∧ said h, fun h ⟨h', e, s⟩ => meant h (seen h' h e s), fun h => ⟨fun ⟨h', e, s⟩ => seen h' h e s, fun s => ⟨h, rfl, s⟩⟩⟩
+
+/-- **Any other sign cuts somebody off.** -/
+theorem some_cut (look : H → V) (over said : H → Prop) (doubt : ∀ h, ¬ said h → ∃ h', look h' = look h ∧ ¬ over h') (sign : V → Prop) (h : H) (s : sign (look h)) (n : ¬ said h) : ∃ h', sign (look h') ∧ ¬ over h' :=
+  let ⟨h', e, o⟩ := doubt h n
+  ⟨h', by rw [e]; exact s, o⟩
+
+/-- A use with a pause of `k` rounds in it: in round 0, and again after the pause. -/
+def paused (k t : Nat) : Prop := t = 0 ∨ t = k + 1
+
+/-- Open once the thing lay unused for more than `n` rounds: a use with a longer pause is cut before it is over. -/
+theorem any_pause (n : Nat) : ∃ k t, 0 < t ∧ t < k + 1 ∧ paused k 0 ∧ paused k (k + 1) ∧ n < t ∧ ∀ s, 0 < s → s ≤ t → ¬ paused k s := by
+  refine ⟨n + 1, n + 1, by omega, by omega, Or.inl rfl, Or.inr rfl, by omega, ?_⟩
+  intro s h0 h1 p
+  rcases p with p | p <;> omega
+
+/-- If each round is an act of its own, others may step in after any of them, and no use of two rounds is sure of its second. -/
+theorem no_pause (mayStepIn : Nat → Prop) (each : ∀ t, mayStepIn (t + 1)) (len : Nat) (two : 1 < len) : ∃ t, 0 < t ∧ t < len ∧ mayStepIn t := ⟨1, by omega, two, each 0⟩
+
+/-- `back t`: the first user uses the thing, or would, in round `t`. Another stepped in at `s`, while it was away. -/
+def giveWay (back : Nat → Prop) (t : Nat) : Prop := ¬ back t
+
+def keeps (back : Nat → Prop) (s t : Nat) : Prop := ¬ back t ∨ (s ≤ t ∧ ¬ back s)
+
+/-- **All that the rival adds**: rounds when both would use the thing. -/
+theorem only_on_return (back : Nat → Prop) (s t : Nat) : (giveWay back t → keeps back s t) ∧ (keeps back s t → ¬ giveWay back t → back t) :=
+  ⟨Or.inl, fun _ n => Classical.byContradiction n⟩
+
+end AE.Over
