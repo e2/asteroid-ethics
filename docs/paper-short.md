@@ -24,7 +24,7 @@ enforceable while it acts; force after the act and compensation each need a furt
 doesn't select. The central results are proved in Lean for every length of history and any number of robots. The model
 also confirms an objection: the argument covers only the goods arguing needs, and beyond them title rests on
 further premises. The contradiction is between a rule and a dialogue it binds, which needn't be the speaker's, so this
-is an argument from equal standing in argument; for an impartial rule it is also each speaker's own, in some history (`own_iff`), which is as near as it comes to Hoppe's; and every result is conditional on the
+is an argument from equal standing in argument; for an impartial rule it is also each speaker's own, in some history (`own_iff`), which is as near as it comes to Hoppe's. If objections count whoever raises them, a rule that fails the test can be justified to nobody, those it favours included. Every result is conditional on the
 step from failing the test to being unjustified, which is a premise, not a theorem.
 
 ## 1. The problem and the method
@@ -186,8 +186,13 @@ a cost of the approach, and Kinsella's comes close to it (2006). It changes when
 The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
 bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts
 argumentative justification for what it challenges; then the bridge holds of every challenged rule (`bridge_on_challenged`). That premise isn't
-derived either (`challenge_premise_needed`). Nor does a reason against arguing stand, since it would be given by arguing (`no_standing_reason`); that is all that inescapability shows, and one may still stop. More can be had without supposing equal standing. A rule justified *to somebody* has to leave that one the
-means to ask and object, so a rule that fails the test has somebody it can't be justified to: its victim (`someone_left`). The step that is left is that what is used against somebody be justified to it (`binds_passes`).
+derived either (`challenge_premise_needed`). No reason against arguing stands, since it would be given by arguing (`no_standing_reason`); but one may still stop, and that is all that inescapability shows.
+
+*A second road, from objections.* Publicity gives every robot equal standing. One can start instead from what it is to justify a rule *to somebody*: to answer whatever that one can object. An objection that may not be made hasn't been answered, so
+a rule that fails the test can't be justified to its victim (`someone_left`). May it be justified to those it favours? Not if an objection counts for what it says, and not for who raises it. The slave's objection, that it may not even object, can be put by anyone, the master
+too, and it hasn't been answered for the master either. So a rule justified to anybody passes the test (`one_then_all`), and one that fails is justified to nobody (`justified_to_nobody`). The premise is suggested by Korsgaard's argument that reasons, like meanings, are public (1992: 94–99), and isn't
+proved by it: that a reason can be told to everyone doesn't make it count for everyone. An egoist who owes an answer only to what silences itself is consistent (`only_told`). It is a kind of impartiality, asked of objections and not of robots. And whoever uses a rule without claiming that it is justified contradicts nothing (`still_used`); it
+has no justification to offer, to itself or to anyone.
 
 ## 6. Force, and how long an aggressor's exemption lasts
 
@@ -318,6 +323,7 @@ the rule permits.
 - Kinsella, N. S. (2006). "How We Come to Own Ourselves." Mises Daily, 7 September; revised as ch. 4 of *Legal Foundations of a Free Society* (2023).
 - Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
   30: 607–45.
+- Korsgaard, C. M. (1992). "The Sources of Normativity." *The Tanner Lectures on Human Values* 12: 19–112.
 - Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of
   Libertarian Studies* 20(2): 53–64.
 - Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.*
