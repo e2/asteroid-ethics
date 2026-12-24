@@ -7,47 +7,31 @@ paper-short.md.*
 ## Abstract
 
 Hoppe's argumentation ethics claims that whoever argues presupposes self-ownership and the property of
-first users, so that any norm denying them is refuted by the act of proposing it. The debate about the
-claim has stalled on whether such "performative contradictions" are real contradictions, which dialogues
-they bind, and whether they reach beyond the body. We make the claim exact. A model of robots, their bodies and
-goods over rounds represents dialogues as uses of means, norms as
-assignments of who may use each resource after each history, and refutation as a norm forbidding what a
-counted dialogue presupposes. Seven standards for which dialogues count are put to a self-application
-test: proposed in a dialogue, a standard must guarantee the proposer what proposing presupposes. Only
-answerability, under which an earlier dialogue, actual or prevented by force, binds every later one,
-passes, and under it self-ownership and first possession are the only surviving norms. The seven are
-illustrations, not the space: among all standards, any function from a history to the dialogues that
-count, those that pass the test and start afresh once their counted dialogues have lapsed have
-answerability's verdict. That a dialogue stays in force until its robot lets go, which the test as it
-stands leaves open, follows from openness: a claim stays open to criticism until it is withdrawn. The
-central results are proved in Lean for every horizon and any number of robots: self-ownership, the
-counted dialogues' closed form (for any number of goods), the self-application test for answerability, its
-characterisation (for any number of goods) and its persistence from openness; that the executable
-model equals the closed form is proved for any number of robots; the extensions are checked exhaustively
-within stated bounds, mostly two or three robots over a few rounds. The contradiction is between a rule and a dialogue it binds, not necessarily the
-speaker's own, so this is an argument from equal standing in argument. For a rule that treats whoever is in a place alike it is also each speaker's own, in some history (`own_iff`). A second road doesn't start from equal standing: if an objection counts for what it says and not for who raises it, a rule that lets somebody be silenced can be justified to nobody (§9, #192, #193). Every result is conditional on named
-premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
-and the principles of control that define possession; on the second route to title, that publicity yields only to security (R27)
-and that any good can serve in arguing (F9), or that a justified rule has no idle prohibition (R30), and that a rule looks at what robots have done, not at what they lack (R31); and for defence, enforceability and the exemption, which follow from the test and R26 where force
-can be measured to the act (F10) and an act doesn't shield what must be taken to stop it (R29), and elsewhere a reading of our own, least sufficient force (R28). The model confirms one classic objection precisely: possession
-of goods that arguing doesn't need rests on a premise (uniformity, or that a dialogue
-presupposes the means it uses rather than something that would serve), unless every good is held for a principal, as in an economy of fiduciary robots, where it follows from that duty at every length. It settles several disputes inside
-libertarian theory, some against their authors: proportionate defence is the unique reading that is both
-consistent and enforceable while the aggressor acts; force on a body beyond the act's degree is refuted
-however long the exemption lasts, while a surcharge in goods is refuted under R7 and R7″ and passes under
-R7′; and force after the act, up to its degree (Kinsella's estoppel), holds only if the
-exemption outlasts the act, a reading that the test alone doesn't select and that fails if force falls first on the act it stops (F10); compensation for a destroyed good needs a weaker reading (liability)
-that still refutes a surcharge after the act; anyone may stop an aggression, but force adds up, so only one at a time; a
-forced sale is refuted whatever the price; a promise, even read as a title transfer, abandons
-the good rather than passing it; limited liability is a credit term toward creditors and refuted toward
-victims; an arbiter's ruling and a majority's vote make no title; need gives no title against a holder, and reading
-withholding as prevention fails the test (a positive duty, as a directed duty unenforced, is refuted only where performing it crowds out the bearer's
-arguing, and is otherwise left open: `crowding_out_refuted`, `compatible_duty_passes`). Every norm that agrees with the counted dialogues is impartial, since renaming
-robots renames the verdict, and a norm that treats robots differently by name disagrees with them somewhere. Every result is a fact about a rule; the normative premises, above all that a justified rule
-passes the test, are stated, and their role is proved. Read as a constraint on admissible norms, it plays the part "ought implies can" plays for the
-unless clause of Russell's barrier; Lean checks a two-field analogue of that barrier (facts about rules,
-and an assignment of which are justified), not her theorem. So Hume's law is met rather than escaped. We give a premise ledger mapping every result to what it rests on, and a catalogue
-mapping published objections and replies, with page numbers, to the results.
+first users, so that any norm denying them is refuted by the act of proposing it. The debate has stalled on
+whether such "performative contradictions" are contradictions, whom they bind, and whether they reach beyond
+the body. We make the claim exact in a model of robots, their bodies and goods, and give two arguments for it.
+
+The first starts from what it is to claim that a rule is right: the claim is open to criticism. If anyone may
+have an objection that nobody else has, it is open only if everyone is heard, so nobody can claim a rule to be
+right that lets somebody be silenced, those it favours included. This gives each its body, as a whole, and lets
+an attack be resisted until it stops. If what a rule says of an act turns only on what tells against it, whatever one could argue by is
+forbidden only for an answer. Openness doesn't choose the answer. If the one that counts is that a use rightly begun would
+be stopped, first possession is the only rule for goods; need, surplus and tenure by the act remain as named
+rivals. The second argument asks which standards for argument survive being proposed. Among all functions from a
+history to the dialogues that count, those that leave their proposer what proposing uses, and start afresh once
+their dialogues lapse, give self-ownership and first possession and nothing else; that title lasts follows from
+openness.
+
+On force, proportionate defence is the only reading that is both consistent and enforceable while an aggressor
+acts; force beyond the act's degree is refuted, and force after the act holds only on a reading the test doesn't
+select. Further results settle disputes inside libertarian theory, some against their authors: a forced sale is
+refuted at any price, a promise abandons the good and doesn't pass it, limited liability binds creditors and not
+victims, a ruling or a majority makes no title. A coordination kernel for robots is proved just in these terms.
+
+The central results are proved in Lean, for any number of robots and, where histories matter, every length; the
+extensions are checked exhaustively within stated bounds. Every result is a fact about a rule. The normative
+premises are named, with the rival that is left if each goes, in a ledger that maps every result to what it rests
+on, and a catalogue maps published objections and replies to the results. Hume's law is met and not escaped.
 
 ## 1. Introduction
 
@@ -106,6 +90,29 @@ operated before they are autonomous (infants), and owned by others while acting 
 And an economy in which robots do most of the work needs norms its agents can check, which motivates the
 second half of the project: a coordination kernel whose acts are proved just.
 
+### 1.1 The argument from openness
+
+This is the first of two arguments, and the one that asks least. paper-short.md gives it at more length. The second, the self-application test, is the subject of sections 2 and 3, and what the two share is said at the end.
+
+1. **A claim is open to criticism.** Whoever says that a rule is *right*, and not only that it suits it, makes a claim, and relies on its errors coming to light. We take that to mean that the rule claimed keeps nobody who may have an objection from putting it, whenever it is claimed (R13(a), #202). Somebody may have
+   an objection that nobody else has: what was done to it, what it saw, whether it agrees. All of them come out, whatever they are, exactly if everyone is heard (`everyone_needed`). So the master, who may speak, still can't claim that slavery is right. *Who may refuse:* whoever holds that it is enough to answer what
+   reaches it, and whoever claims only that the rule suits it (`suits_me`). Neither contradicts itself.
+2. **Each has its body.** To be heard is to have some way to object left, whatever others may lawfully do, and the body is in every way (`body_from_openness`, #193). One asleep has no way now, and takes R23 besides. *All of it:* one could object without a second kidney, but nobody can take it without using the body it is in
+   (`no_part_alone`, #206). Losing one's voice changes nothing in what one is (`faculty_only`, #208).
+3. **An attack may be resisted, until it stops.** Taken without exception, step 2 would shield an attacker too (`defence_clash`, #196). But an attacker can be heard by stopping. What must be left to somebody is some lawful conduct of its own, from now on, under which it is heard: force that ends when the attack does leaves that (`defence_open`), and force that
+   goes on whatever its target does doesn't (`late_unheard`). Where every rule leaves somebody without, it yields (`somebody_left`, #198). How much force is a question apart (section 4).
+4. **A prohibition needs an answer.** One may be heard and nothing come of it (`heard_unmoved`). But let what a rule says of an act turn only on what tells against the act, and on whether one could object by it (R37). Then a rule that forbade one thing for nothing would forbid every way of objecting (`answers_follow`, #204). So the burden is on whoever forbids. The same is asked of what is done
+   to a body (`stopped_iff`, #197). *Who may refuse:* whoever lets something tell for an act as well, and permits just what is needed to object (`only_that`).
+5. **The answer that counts** is that one would stop a use begun when nothing told against it, and not let go (R35). Then first possession is the only rule (`title_only`, #194), and nobody may be seized for keeping its own or not serving (`no_tribute`). *This is where the argument for goods is exposed.* Openness doesn't choose the answer (#205). It shuts out a mere wish and "not everyone has agreed", which leave nobody
+   a way to object; it stops need at the body, and title at the castaway, who may not be put out where it can't live; and above that floor any answer passes (`floor`). The answer is close to its conclusion, and can be traded for four conditions that name neither an answer nor a first user (`four_conditions`, #199). *The rivals:* need that overrides it, which only R31 leaves out; ownership in common with places left
+   free, left out by R27; and a claim on what others have to spare, which is a cap on what anyone may use, or falls on whoever saved (`bound_iff`, `saver_pays`, #207).
+6. **Title lasts,** if a pause doesn't end a use (R36). Whoever ends another's claim has to be sure that the use is over (#156), and short of its user's word whatever is seen might be a pause (`only_word`, #195). If any pause ended a use, the other's first reply would end the one an argument is made from (`reply_ends`), and if replies are let pass, and other uses are treated as arguing is (R23), none does (`from_replies`, #201). *Who may refuse:*
+   whoever holds that an argument can be finished elsewhere, which denies R13(b). Others may use a thing meanwhile, if they spoil nothing and give way (#113).
+
+What nobody claims to be right isn't reached by this: whoever uses a rule and claims nothing for it contradicts nothing (`still_used`), and may be judged by the rules that others can claim. That arguing can't be argued away (`no_standing_reason`) gives nobody a duty to argue. Put on 1260 situations with the rules of force, steps 3 to 6 as first written clashed in 58, and with four repairs in none (#196); the repairs were chosen so that the rules fit.
+
+**The two arguments** agree on the body and on first possession. They aren't independent, since both start from what arguing needs and both use openness. But they are exposed in different places: the first, for goods, in which answer counts, and the second in what a proposal is said to presuppose (R2, R17) and in the bridge from failing the test to being unjustified (section 9).
+
 ## 2. The model
 
 **World.** Robots with bodies and goods, over discrete rounds. A history records who controls each body
@@ -138,7 +145,7 @@ answerability, the same surviving norms (justification.md §4).
 
 ## 3. Core results
 
-Items here are cited as §3.n. The premise ledger (premises.md §2) numbers results separately, as #n; its
+These results use the self-application test, the second of the two arguments (§1.1). Items here are cited as §3.n. The premise ledger (premises.md §2) numbers results separately, as #n; its
 §2.1 maps one onto the other.
 
 1. **Self-ownership.** Under answerability, each body is its robot's, and no other verdict survives, for
@@ -656,21 +663,9 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   in some history (`own_iff`, `two_steps`, #161). A privilege by name, or a verdict for the present only, escapes the speaker's contradiction (`named`, `stronger_now`) and is refuted by equal standing alone.
   A critic who reads the contradiction as the speaker's alone should say
   which results that reading drops; premises.md lists them result by result.
-- **A second road, from objections (#191, #192).** The bridge rests on publicity, which gives every robot equal standing in argument. One can start instead from what it is to justify a rule *to somebody*: to answer whatever that one can object. An objection that may not be made hasn't been answered, so a rule that
-  fails the test has somebody it can't be justified to, its victim (`someone_left`). A privilege might still be justified to those it favours (`favoured`). It can't be, if an objection counts for what it says and not for who raises it: that the slave may not even object can be put by anyone, the master too, and hasn't been answered for the master
-  either. Then a rule justified to anybody passes the test (`one_then_all`), and one that fails is justified to nobody (`justified_to_nobody`). The premise is a reading. Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests it and doesn't prove it: that a reason can be told to everyone doesn't make it count for everyone, and an
-  egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). It is impartiality, asked of objections and not of robots. What never argues is silenced by no rule, so speaking for others doesn't widen who is covered (`nothing_to_silence`). And whoever uses a rule and claims no justification contradicts nothing (`still_used`). No
-  *reason* against arguing stands, since it would be given by arguing (`no_standing_reason`); but one may stop, so the necessity of argument gives no duty to go on.
-  For whoever claims that a rule is right, and not only that it suits it, openness (R13(a)) does the same without that premise (#202). Somebody may have an objection nobody else has, and all of them come out, whatever they are, exactly if everyone is heard (`everyone_needed`); so a claim is open, whenever it is made, only if the rule
-  claimed keeps nobody from objecting, and each body is its robot's (`body_from_openness`). A critic may hold that it is enough to answer whatever reaches it. That a prohibition needs an answer (R34) then follows too, if what a rule says of an act turns only on what tells against it and on whether one could object by it (R37): were something forbidden for nothing, every way to object would be (`answers_follow`, #204).
-  This road reaches the body and not goods (#193): an objection is heard only if some way to make it is left whatever others may lawfully do, and the body is in every way (`body_secure`; one asleep has no way now, and takes R23 besides), while whoever is put out of one room can object from another (`from_elsewhere`).
-  Taken without exception, that would shield an attacker's body too and forbid all defence (`defence_clash`, #196). But an attacker can be heard by stopping. So what must be left to somebody is some lawful conduct of its own, from now on, under which it is heard: force that ends when the attack does leaves that (`defence_open`), and force that goes on whatever its target does doesn't (`late_unheard`). "From now on" matters, or whoever once did wrong might be used for ever (`from_the_start`).
-  One that has no choice gains nothing by this (`no_choice`), and how much force is allowed is a question apart (#167). So is which conduct may be asked for: "pay tribute or be seized" leaves a way as well, by paying (`tribute_open`). It is excluded if "why may I not do this?" (#194, below) is asked of what is done to a body as it is of the use of things: then somebody may be stopped in just the conduct that some answer tells against (`stopped_iff`, #197), so not for keeping its own or not serving (`no_tribute`), as long as need is no answer (R31, `need_returns`). Put on 1260 situations with the rules of force, #193–#195 as first written clash in 58, and with four repairs in none; the repairs were chosen so that the rules fit. That each thing one could argue from is protected still takes the count by acts (R17).
-  Goods come in by another question (#194). A rule answers to whoever it binds, and it binds whoever it forbids something, so "why may I not use this?" needs an answer too. A rule that has one for each of its prohibitions forbids nothing idly, which grounds R30 (`answered_iff_tight`). "Your use keeps me from it" is true of everybody's use, and would shut the thing to all
-  (`shut_out`). If the one answer that counts is that one would stop a use begun when nothing told against it, and not let go, first possession is the only rule (`title_only`); if any use going on counts, force answers objections (`force_answers`). The answer is close to its conclusion. It can be traded for four conditions that name neither an answer nor a first user, those of the second route (`four_conditions`, #199). Three rivals contradict nothing: need, if it overrides the answer and isn't just added to it (`both_shut`; left out by R31 only), ownership by all in common
-  (by R27), and a claim that ends when the act of using does, which gives tenure by the act (#83). That last one can be narrowed (#195). Whoever ends another's claim has to be sure (#156) that the use is over, and short of its
-  user's word whatever is seen might be a pause. So a sign that never calls a use over too soon shows only with that word (`only_word`), which is title, and any other sign cuts off somebody who wasn't finished (`some_cut`). Others may use a thing meanwhile if they spoil nothing and give way (#113), and then the rival permits more only when both would use it at once (`only_on_return`).
-  This supposes that a pause doesn't end a use, a reading; whoever says that coming back begins a new use, and that an argument can be finished elsewhere, contradicts nothing. So lasting title rests on that reading with the standard of proof, or, as before, on R17 or both parts of R13 (#85).
+- **The argument from openness** (§1.1). Its premises are R13, R23, R35 and R37, with the standard of proof (#156). None is proved, and §1.1 says who may refuse each. It can also be started from what it is to justify a rule *to somebody* (#191, #192): to answer whatever that one can object. A rule that silences somebody can't be justified to its victim (`someone_left`), but may be to those it favours (`favoured`), unless an objection
+  counts for what it says and not for who raises it (`justified_to_nobody`). Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests that premise and doesn't prove it: that a reason can be told to everyone doesn't make it count for everyone, and an egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). For whoever claims a rule
+  to be right it isn't needed. What never argues is silenced by no rule, so speaking for others doesn't widen who is covered (`nothing_to_silence`). Being heard protects no single thing one could argue from, since whoever is put out of one room can object from another (`from_elsewhere`): that takes the count by acts (R17) or step 5.
 - **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as
   formalised (§3.6–3.7, ledger #32–33). What they rest on isn't: the self-application test, fresh start and
   openness. The test is one of a family, indexed by whose means a proposal must leave permitted; its
@@ -730,7 +725,9 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
 
 ## 10. Conclusion
 
-Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its core, self-ownership and
+Argumentation ethics, made exact, is neither refuted nor proved wholesale. That a claim is open to criticism gives each its
+body, for whoever claims a rule to be right, and with R37 puts the burden on whoever forbids; which answer meets it, and so property, is a
+premise with named rivals (§1.1). By the second argument its core, self-ownership and
 first possession of what arguing uses, follows from one standard of rational criticism, the only one of
 the seven tried that survives its own test (and, for a good, the verdict of every standard that does and
 starts afresh), and the facts of arguing, given that the test
