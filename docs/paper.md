@@ -23,7 +23,7 @@ their dialogues lapse, give self-ownership and first possession and nothing else
 openness.
 
 On force, proportionate defence is the only reading that is both consistent and enforceable while an aggressor
-acts; force beyond the act's degree is refuted, and force after the act holds only on a reading the test doesn't
+acts; force on a body beyond the act's degree is refuted, and force after the act holds only on a reading the test doesn't
 select. Further results settle disputes inside libertarian theory, some against their authors: a forced sale is
 refuted at any price, a promise abandons the good and doesn't pass it, limited liability binds creditors and not
 victims, a ruling or a majority makes no title. A coordination kernel for robots is proved just in these terms.
@@ -698,7 +698,9 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   compensation after the act; self-ownership, possession, the characterisation and the refutation of
   excess force hold under every reading. premises.md ("The exemption's duration, result by result") lists
   each result's verdict under each reading, and a test keeps that list complete.
-- **Metaethics.** The model makes no one argue, and derives no "ought" from facts. What it settles is which
+- **Positive duties.** A duty owed to somebody and not enforced is refuted only where to perform it crowds out its bearer's arguing (`crowding_out_refuted`), and is otherwise left open (`compatible_duty_passes`). What may be enforced is another matter (§1.1, step 5).
+- **Metaethics.** The model makes no one argue, and derives no "ought" from facts. Read as a constraint on which norms are admissible, the test plays the part that "ought implies can" plays for the
+  unless clause of Russell's (2022) barrier to deriving normative conclusions from descriptive ones; Lean checks a two-field analogue of that barrier, not her theorem. What it settles is which
   norms can be proposed without contradicting what proposing them presupposes, and every defence of coercion
   is such a proposal, whoever makes it. The silent coercer, who proposes nothing, is not thereby outside the
   norms. Its act is an aggression because of its victim's dialogue, which counts even where force
