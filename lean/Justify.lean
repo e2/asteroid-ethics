@@ -19243,3 +19243,140 @@ theorem all_or_silenced (puts : R → R → Prop) (q : R) : (∀ allows : R → 
   ⟨fun h => h (puts q) fun _ m => m, fun all _ a p => a p (all p)⟩
 
 end AE.Heard
+
+/-! ## "Why may I not use this?" (#194)
+
+On the road from objections a rule has to answer whoever it binds, and it binds whoever it forbids something. So a prohibition needs an answer as well as a permission. `G`: the answers that count; `g h x`: after `h`, `g` tells against `x`'s using the thing. An answer is given by what it says, not by who gives it (#192).
+* Then a rule is what its answers make it (`grounds_fix`), and to have an answer for every prohibition and respect every answer is to forbid nothing idly, R30 (`answered_iff_tight`).
+* "Your use keeps somebody else from it" is true of everybody's use of whatever one at a time can use. If it counts, nobody may use anything (`tells_against_all`, `shut_out`). So a mere wish to use a thing is no answer.
+* "You would stop a use that was begun when nothing told against it, and wasn't let go" tells apart. Let it be the one answer that counts, and the rule is title, and no other (`title_only`). If any use going on counts, force answers objections (`force_answers`). -/
+
+namespace AE.Why
+
+variable {H R : Type}
+
+/-- Every prohibition has an answer that counts, and every answer that counts is respected. -/
+def Answered (G : (H → R → Prop) → Prop) (L : H → R → Prop) : Prop := (∀ h x, ¬ L h x → ∃ g, G g ∧ g h x) ∧ ∀ g, G g → ∀ h x, g h x → ¬ L h x
+
+/-- Which answers count fixes the rule. -/
+theorem grounds_fix (G : (H → R → Prop) → Prop) (L : H → R → Prop) : Answered G L ↔ ∀ h x, L h x ↔ ∀ g, G g → ¬ g h x := by
+  constructor
+  · rintro ⟨a, b⟩ h x
+    refine ⟨fun l g hg t => b g hg h x t l, fun n => Classical.byContradiction fun c => ?_⟩
+    obtain ⟨g, hg, t⟩ := a h x c
+    exact n g hg t
+  · intro e
+    refine ⟨fun h x c => Classical.byContradiction fun n => c ((e h x).2 fun g hg t => n ⟨g, hg, t⟩), fun g hg h x t l => (e h x).1 l g hg t⟩
+
+/-- **To answer for every prohibition is R30**: of the rules that respect the answers, the one that forbids nothing more. -/
+theorem answered_iff_tight (G : (H → R → Prop) → Prop) (L : H → R → Prop) :
+    Answered G L ↔ (∀ g, G g → ∀ h x, g h x → ¬ L h x) ∧ ∀ L' : H → R → Prop, (∀ g, G g → ∀ h x, g h x → ¬ L' h x) → ∀ h x, L' h x → L h x := by
+  constructor
+  · intro a
+    exact ⟨a.2, fun L' r h x l => ((grounds_fix G L).1 a h x).2 fun g hg t => r g hg h x t l⟩
+  · rintro ⟨r, m⟩
+    refine ⟨fun h x c => Classical.byContradiction fun n => c (m (fun h x => ∀ g, G g → ¬ g h x) (fun g hg h x t l => l g hg t) h x fun g hg t => n ⟨g, hg, t⟩), r⟩
+
+/-- An answer that tells against whoever uses the thing shuts it to everybody, those that give it included. -/
+theorem tells_against_all (G : (H → R → Prop) → Prop) (L : H → R → Prop) (a : Answered G L) (g : H → R → Prop) (counts : G g) (h : H) (all : ∀ x, g h x) : ∀ x, ¬ L h x := fun x => a.2 g counts h x (all x)
+
+/-- **A mere wish**: "another is kept from it" tells against everyone, as soon as there are two. -/
+theorem shut_out (G : (H → R → Prop) → Prop) (L : H → R → Prop) (a : Answered G L) (counts : G fun _ x => ∃ y, y ≠ x) (two : ∀ x : R, ∃ y, y ≠ x) (h : H) (x : R) : ¬ L h x := tells_against_all G L a _ counts h two x
+
+inductive Ev (R : Type) where
+  | use (x : R)
+  | quit (x : R)
+
+/-- `y` began a use when nothing told against it, and hasn't let go. The latest event comes first. -/
+def Began (L : List (Ev R) → R → Prop) : List (Ev R) → R → Prop
+  | [], _ => False
+  | .use z :: h, y => (z = y ∧ L h y) ∨ Began L h y
+  | .quit z :: h, y => z ≠ y ∧ Began L h y
+
+variable [DecidableEq R]
+
+/-- First possession: the first to use it when it is free has it until it lets go. -/
+def own : List (Ev R) → Option R
+  | [] => none
+  | .use z :: h => match own h with
+    | none => some z
+    | some o => some o
+  | .quit z :: h => if own h = some z then none else own h
+
+/-- The one answer that counts: you would stop a use begun when nothing told against it, and not let go. -/
+def Stops (L : List (Ev R) → R → Prop) (h : List (Ev R)) (x : R) : Prop := ∃ y, y ≠ x ∧ Began L h y
+
+omit [DecidableEq R] in
+private theorem step (o : Option R) (y : R) : (¬ ∃ w, w ≠ y ∧ o = some w) ↔ o = none ∨ o = some y := by
+  cases o with
+  | none => simp
+  | some v =>
+    constructor
+    · intro n
+      exact Or.inr (Classical.byContradiction fun c => n ⟨v, fun e => c (by rw [e]), rfl⟩)
+    · rintro (e | e) ⟨w, ne, e'⟩
+      · exact nomatch e
+      · exact ne (Option.some.inj (e'.symm.trans e))
+
+private theorem began_own (L : List (Ev R) → R → Prop) (ok : ∀ h, (∀ y, Began L h y ↔ own h = some y) → ∀ x, L h x ↔ own h = none ∨ own h = some x) : ∀ h y, Began L h y ↔ own h = some y := by
+  intro h
+  induction h with
+  | nil => intro y; simp [Began, own]
+  | cons e h ih =>
+    intro y
+    cases e with
+    | use z =>
+      simp only [Began, own, ih y, ok h ih y]
+      cases o : own h with
+      | none => simp
+      | some v =>
+        constructor
+        · rintro (⟨_, e | e⟩ | e)
+          · exact nomatch e
+          · exact e
+          · exact e
+        · exact Or.inr
+    | quit z =>
+      simp only [Began, own, ih y]
+      by_cases q : own h = some z
+      · simp only [q, ite_true]
+        exact ⟨fun ⟨ne, e⟩ => absurd (Option.some.inj e) ne, fun e => nomatch e⟩
+      · simp only [q, ite_false]
+        exact ⟨fun e => e.2, fun e => ⟨fun c => q (by rw [c]; exact e), e⟩⟩
+
+/-- **Title, and no other rule**: exactly first possession answers for all it forbids, and respects the answers, if what counts is that one would stop a use begun when nothing told against it and not let go. -/
+theorem title_only (L : List (Ev R) → R → Prop) : Answered (fun g => g = Stops L) L ↔ ∀ h x, L h x ↔ own h = none ∨ own h = some x := by
+  rw [grounds_fix]
+  constructor
+  · intro a
+    have a' : ∀ h x, L h x ↔ ¬ Stops L h x := fun h x => ⟨fun l => (a h x).1 l _ rfl, fun n => (a h x).2 fun g e t => n (by rw [← e]; exact t)⟩
+    have ok : ∀ h, (∀ y, Began L h y ↔ own h = some y) → ∀ x, L h x ↔ own h = none ∨ own h = some x := fun h b x => by
+      rw [a' h x, ← step (own h) x]
+      exact ⟨fun n ⟨w, ne, e⟩ => n ⟨w, ne, (b w).2 e⟩, fun n ⟨w, ne, e⟩ => n ⟨w, ne, (b w).1 e⟩⟩
+    exact fun h x => ok h (began_own L ok h) x
+  · intro t h x
+    have b := began_own L (fun h _ x => t h x) h
+    rw [t h x, ← step (own h) x]
+    constructor
+    · rintro n g e t'
+      rw [e] at t'
+      obtain ⟨w, ne, s⟩ := t'
+      exact n ⟨w, ne, (b w).1 s⟩
+    · rintro n ⟨w, ne, e⟩
+      exact n _ rfl ⟨w, ne, (b w).2 e⟩
+
+/-- Who uses it now, however it came to. -/
+def now : List (Ev R) → Option R
+  | [] => none
+  | .use z :: _ => some z
+  | .quit z :: h => if now h = some z then none else now h
+
+/-- **If any use going on counts, force answers objections**: `b` may not take what `a` uses, and once it has, `a` may not take it back. -/
+theorem force_answers (a b : R) (ne : a ≠ b) (L : List (Ev R) → R → Prop) (all : Answered (fun g => g = fun h x => ∃ y, y ≠ x ∧ now h = some y) L) : ¬ L [.use a] b ∧ ¬ L [.use b, .use a] a ∧ L [.use b, .use a] b := by
+  refine ⟨all.2 _ rfl _ _ ⟨a, ne, rfl⟩, all.2 _ rfl _ _ ⟨b, Ne.symm ne, rfl⟩, ((grounds_fix _ L).1 all _ _).2 ?_⟩
+  rintro g e t
+  rw [e] at t
+  obtain ⟨y, n, h⟩ := t
+  exact n (Option.some.inj h).symm
+
+end AE.Why

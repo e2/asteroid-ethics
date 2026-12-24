@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1381 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1389 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -181,6 +181,7 @@ in a way the proofs can't show:
 | To justify a rule to somebody has to leave that one what asking and objecting use | #191 | Is an objection that may not be made unanswered? Is this R23 under another name? |
 | An objection is judged by what it says, and not by who raises it | #192 | Is that R23, or impartiality again? Is the egoist's refusal more than a refusal to argue? |
 | An objection is heard only if some way to make it, now, is left whatever others lawfully do | #193 | Is "later" really no answer, where "elsewhere" is one? Does this put security in by another name? |
+| A prohibition has to be answered to whoever it forbids something | #194 (*not yet confirmed*) | It grounds R30. Which answers count is a further question: is "you would stop a use begun when nothing told against it" the only good one? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

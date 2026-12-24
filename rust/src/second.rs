@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#193). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#194). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1827,6 +1827,38 @@ fn heard_whatever() -> Check {
     Ok(cases)
 }
 
+/// "Why may I not use this?" (#194): three robots, every history of up to six uses and lettings go. The rule is computed from its one answer, that a use begun
+/// when nothing told against it, and not let go, would be stopped; and compared with first possession.
+fn why_not() -> Check {
+    let mut cases = 0;
+    for len in 0..=6u32 {
+        for code in 0..6usize.pow(len) {
+            // began[y]: y began a use when nobody's told against it, and hasn't let go
+            let (mut began, mut owner, mut rest) = ([false; 3], None, code);
+            for step in 0..=len {
+                let may = |x: usize| !(0..3).any(|y| y != x && began[y]);
+                if (0..3).any(|x| may(x) != (owner.is_none() || owner == Some(x))) {
+                    return fail("title from the one answer", (len, code, step));
+                }
+                if step == len {
+                    break;
+                }
+                let (x, quits) = (rest % 3, rest / 3 % 2 == 1);
+                rest /= 6;
+                if quits {
+                    began[x] = false;
+                    owner = owner.filter(|&o| o != x);
+                } else {
+                    began[x] |= may(x);
+                    owner = owner.or(Some(x));
+                }
+            }
+            cases += 1;
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2111,7 +2143,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 58] = [
+    let checks: [(&str, &str, fn() -> Check); 59] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2170,6 +2202,7 @@ pub fn report() -> String {
         ("whoever asks", "#191", whoever_asks),
         ("an objection counts the same whoever raises it", "#192", raised_for_another),
         ("what an objection needs", "#193", heard_whatever),
+        ("why may I not use this?", "#194", why_not),
     ];
     for (what, result, check) in checks {
         out += &match check() {

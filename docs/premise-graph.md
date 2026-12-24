@@ -186,6 +186,7 @@ on its own line.
 | Whoever asks (#191) | closure, use, R23, F1 |
 | An objection counts the same whoever raises it (#192) | closure, use, R23, F1 |
 | What an objection needs (#193) | closure, use, R23, F1, F4, F6 |
+| "Why may I not use this?" (#194) | R5, R21, R30, R31, F4 |
 <!-- roots:end -->
 
 ## The premises
@@ -401,6 +402,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #191 | result | Whoever asks |
 | #192 | result | An objection counts the same whoever raises it |
 | #193 | result | What an objection needs |
+| #194 | result | "Why may I not use this?" |
 
 ## The dependencies
 
@@ -568,6 +570,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #191 | used by | F1 + R23 + closure + use | `someone_left`, `to_each`, `binds_passes` |
 | #192 | used by | F1 + R23 + closure + use | `one_then_all`, `justified_to_nobody` |
 | #193 | used by | F1 + F4 + F6 + R23 + closure + use | `body_secure`, `every_body` |
+| #194 | used by | R5 + R21 + R30 + R31 + F4 | `answered_iff_tight`, `title_only` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
