@@ -693,6 +693,8 @@ community survives only where defence is permitted (justification.md §4).
 
 ### 9.10 Drones (`ae variation drones`)
 
+The drone here can't act without an operator. That is a narrower case than the drone of #188, which acts, may be a danger, and whose guardian answers for it.
+
 `--drone M --custody begun|future|custodial`: the last functional unit is a drone until round M. Until then
 it is outside (it can't act, defend or propose), and needs an operator, a restraint, from a working functional
 unit in every round; without one, it is lost. Operation is given only where the law permits it. A D may destroy it;

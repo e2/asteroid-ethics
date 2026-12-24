@@ -179,7 +179,8 @@ on its own line.
 | Doing the like oneself (#184) | universality, R3, R25, R31 |
 | Help and mere dangers among the rules of force (#185) | R15, R18, R20, R21, R25, R28, R31 |
 | A "no" cried out in panic (#186) | R5, R18, R25, R28, R31 |
-| A child that is still growing (#187) | R5, R18, R25, R28, R31, F1 |
+| What a guardian may do (#187) | R5, R8, R9, R18, R25, R28, R31, F1, F7 |
+| Robot, drone or good (#188) | R5, R8, R9, R15, R18, R25, R28, R31, F1, F7 |
 <!-- roots:end -->
 
 ## The premises
@@ -388,7 +389,8 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #184 | result | Doing the like oneself |
 | #185 | result | Help and mere dangers among the rules of force |
 | #186 | result | A "no" cried out in panic |
-| #187 | result | A child that is still growing |
+| #187 | result | What a guardian may do |
+| #188 | result | Robot, drone or good |
 
 ## The dependencies
 
@@ -549,7 +551,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #184 | used by | universality + R3 + R25 + R31 | `conduct_iff`, `give_up`, `all_alike`, `each_alone`, `excess`, `wrong_says_nothing` |
 | #185 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R31 | `free_iff`, `as_before`, `doubt_only_undoes`, `never_for_its_good`, `always` |
 | #186 | used by | R5 + R18 + R25 + R28 + R31 | `content_empties`, `cry_iff`, `saves_nothing`, `answer_ends`, `unclear_changes_nothing` |
-| #187 | used by | R5 + R18 + R25 + R28 + R31 + F1 | `too_young`, `keeper_only`, `never_stuck`, `step_in_iff` |
+| #187 | used by | R5 + R8 + R9 + R18 + R25 + R28 + R31 + F1 + F7 | `keeper_only`, `never_stuck`, `harmless_open`, `idle_harm`, `step_in_iff` |
+| #188 | used by | R5 + R8 + R9 + R15 + R18 + R25 + R28 + R31 + F1 + F7 | `only_three`, `two_fail`, `falls_on_guardian`, `willing`, `rescuer`, `drone_on_doubt`, `drone_never_killed` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

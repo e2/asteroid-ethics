@@ -256,6 +256,30 @@ The page for *Legal Foundations* lists five later pieces. All five were read on 
 ["Mises, Rothbard, Hoppe: An Indispensable Framework"](https://propertyandfreedom.org/books/rothbard-100/kinsella-mises-rothbard-hoppe-indispensable-framework) (2026).
 None of them argues anew for argumentation ethics itself. Rows are KG1–KG17.
 
+## Block, Smith and Reel, "The natural rights of children" (2014)
+
+*International Journal of Health Policy and Management* 2(2), 85–89, doi:10.15171/ijhpm.2014.20. The text of the published PDF, read for guardianship and not in full. Rothbard's trustee view, revised. Rows are BN1–BN6.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| BN1 | Children "occupy a middle ground" between persons and what may be owned; parents "may not own their progeny", and have guardianship because they "homesteaded them" (88) | A | **agreed**: a drone is neither robot nor good, and that there is a third kind is proved (#188, `two_fail`). Guardianship is taken on, by making, taking in or accepting |
+| BN2 | They keep it "provided they live up to the requirements of guardianship": guard, feed, educate; from parents who beat a child nearly to death it "may be removed immediately" (88) | A | **agreed** (#187, #188): a breach ends it. What counts as one is narrower here, a lasting loss risked for nothing |
+| BN3 | There are no positive obligations, so a parent may give the child up; but to let it starve without notifying anyone is "illicit precluding or forestalling", as keeping others from land one encircles (88) | A | **the same verdict by another ground**: here a duty comes from having made or accepted it (R31, #155), and handing it over takes somebody who accepts |
+| BN4 | Every baby owns itself "by virtue of his potential to become an adult" (86) | B | **R8**: what is protected is the dialogue it will have (#11) |
+| BN5 | A child able to say so may choose its guardian, or live on its own (abstract; 87) | A | **not followed**: a drone's word decides nothing until it can argue, and then it is a robot (#188, the author's decision) |
+| BN6 | "Physical or emotional violence" alike violates its rights (86) | B | **in part**: only what can't be made good counts (#187) |
+
+## Desyllas, "What Is the Libertarian Theory of Parental Obligations?" (2025)
+
+*Journal of Libertarian Studies* 29(1), the journal's HTML. Read in part, through a reading tool that gave the first part word for word; only that part is used, without pages. Rows are DP1–DP4.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| DP1 | Parents owe their child care, enforceably, because they put it in peril and it neither made that peril nor agreed to it; not by contract | A | **agreed** (#138, #155), as Kinsella (KF3) |
+| DP2 | Adoption delegates that obligation and doesn't end it | A | **differs**: a guardianship handed to somebody who accepts it is that one's (`willing`, #188); what the maker did before stays its own |
+| DP3 | That parents own their children can't be reconciled with libertarianism | A | **agreed** (#11, #12) |
+| DP4 | It doesn't matter whether babies can argue yet | B | **in part**: it doesn't for whether they are protected (R8), and it does for who decides and who answers (#188) |
+
 | | Claim | Kind | Where it stands |
 |---|---|---|---|
 | KG1 | The *Principles*: joint wrongdoers may answer for each other's acts, "depending on the relationship between the actors and their causal connection"; and speech that is "a causal part of an act of aggression" makes the speaker liable | A | **agreed, and more exact here** (#180): whoever chose the loss owes the whole, others nothing. The *Principles* name the relation and don't say which one it is |

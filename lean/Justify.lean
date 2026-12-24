@@ -18765,14 +18765,14 @@ theorem clear_word (first : Option Bool) (l : List Said) (y : Bool) : stands fir
 
 end AE.Cry
 
-/-! ## A child that is still growing (#187)
+/-! ## What a guardian may do (#187)
 
-It has a body of its own (#11, #139), may never have said anything clearly (#186), and somebody has a part in it: whoever made it or took it in (#138, #155). `loses o w l`: if `o` is done and things are as in `w`, it loses `l`.
-* No age tells whether it knows what it says (`age_misses`). #186 does it question by question: a "no" that plainly isn't yet its word is as if nothing were said (`too_young`); one that may be makes whoever acts be sure
-  (`AE.Cry.cry_iff`); a clear one binds (`AE.Cry.answer_ends`).
-* #181's measure isn't enough for its keeper: left alone it would lose everything, so whatever is done to it is no worse (`neglect_excuses`).
-* Its keeper may choose whatever isn't surely worse for it than something else that could be done. That is one rule (`keeper_only`), and always leaves something to choose (`never_stuck`).
-* Anybody else may step in exactly where the keeper's choice isn't one of those (`step_in_iff`): both rules draw the same line. -/
+A drone, a child among them: it acts, can't argue yet, and has a guardian (#11). `loses o w l`: if `o` is done and things are as in `w`, it loses `l`, of what can't be made good: a part of its body that nothing gives back, its life, or some of
+its ability to argue one day. What it says decides nothing, and what can be made good isn't counted.
+* To measure by its being left alone won't do: it would lose everything so, and whatever is done to it is no worse (`neglect_excuses`).
+* Its guardian may choose whatever doesn't risk such a loss for nothing. That is one rule (`keeper_only`), and always leaves something to choose (`never_stuck`). What costs nothing lasting is always open (`harmless_open`); a lasting loss
+  that something else would surely have spared it never is (`idle_harm`).
+* Anybody else may step in exactly where the guardian's choice isn't one of those (`step_in_iff`): both rules draw the same line. -/
 
 namespace AE.Keeper
 
@@ -18780,25 +18780,16 @@ open AE.Unasked (NoWorse Unasked unasked_only)
 
 variable {W O L : Type}
 
-/-- **No line by age**: where two of an age differ, one of them is misjudged. `knows`: it knows what it says. -/
-theorem age_misses {C : Type} (age : C → Nat) (knows : C → Prop) (counts : Nat → Prop) (a b : C) (same : age a = age b) (k : knows a) (n : ¬ knows b) : ¬ ∀ c, counts (age c) ↔ knows c :=
-  fun h => n ((h b).1 (same ▸ (h a).2 k))
-
-/-- **A "no" that plainly isn't yet its word is as if nothing were said**: a doubt that it may lose something otherwise is enough. -/
-theorem too_young (could own : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest o : O) (may : O → Prop) (against : L) (u : Unasked could loses milder rest (fun _ => False) may)
-    (takes : ∀ w l, loses o w l ↔ l = against ∧ own w) (plain : ∀ w, could w → ¬ own w) : may o ↔ ∀ m, milder m o → ¬ NoWorse could loses m o :=
-  (AE.Cry.cry_iff could own loses milder rest o may against u takes).trans ⟨fun h => h.2, fun h => ⟨fun w c x => absurd x (plain w c), h⟩⟩
-
 /-- **Measured by being left alone, anything goes**, for one that would lose everything so. -/
 theorem neglect_excuses (could : W → Prop) (loses : O → W → L → Prop) (rest : O) (all : ∀ w l, loses rest w l) (o : O) : NoWorse could loses o rest := fun w _ l _ => all w l
 
-/-- `m` is surely better for it than `o`: never worse, and perhaps better. -/
+/-- `m` is better for it than `o`: never worse, and perhaps better. -/
 def Better (could : W → Prop) (loses : O → W → L → Prop) (m o : O) : Prop := NoWorse could loses m o ∧ ¬ NoWorse could loses o m
 
-/-- `can o`: `o` is open to its keeper. -/
+/-- `can o`: its guardian could do `o`. -/
 structure Keep (could : W → Prop) (loses : O → W → L → Prop) (can may : O → Prop) : Prop where
   only : ∀ o, may o → can o
-  /-- what is surely worse for it than something else that could be done is done against it -/
+  /-- what risks a lasting loss for nothing is done against it -/
   spare : ∀ o m, can m → Better could loses m o → ¬ may o
   /-- among the rest somebody has to choose, and that is whoever has the part -/
   choose : ∀ o, can o → (∀ m, can m → ¬ Better could loses m o) → may o
@@ -18830,7 +18821,7 @@ theorem never_stuck (could : W → Prop) (loses : O → W → L → Prop) (a : O
       · exact x
       · exact h m j
 
-/-- **Others may step in exactly where its keeper chooses what it may not.** They go by #181, with what the keeper does (`k`) in place of being left alone. -/
+/-- **Others may step in exactly where its guardian chooses what it may not.** They go by #181, with what the guardian does (`k`) in place of being left alone. -/
 theorem step_in_iff (could : W → Prop) (loses : O → W → L → Prop) (can may others : O → Prop) (k : O) (c : can k) (r : Keep could loses can may) (u : Unasked could loses (fun m o => m = k ∧ o ≠ k) k (fun _ => False) others) :
     (∃ o, can o ∧ o ≠ k ∧ others o) ↔ ¬ may k := by
   constructor
@@ -18842,4 +18833,114 @@ theorem step_in_iff (could : W → Prop) (loses : O → W → L → Prop) (can m
     · subst e; exact b.2 b.1
     · exact u.free m id b.1 fun x y => y.1 ▸ b.2
 
+/-- **What costs it nothing lasting, however things may be, is the guardian's to choose.** -/
+theorem harmless_open (could : W → Prop) (loses : O → W → L → Prop) (can may : O → Prop) (k : Keep could loses can may) (o : O) (c : can o) (none : ∀ w, could w → ∀ l, ¬ loses o w l) : may o :=
+  k.choose o c fun _ _ b => b.2 fun w p l x => absurd x (none w p l)
+
+/-- **A lasting loss for nothing never is**: if it may lose something by `o` that it wouldn't by `m`, and nothing by `m` that it wouldn't by `o`. -/
+theorem idle_harm (could : W → Prop) (loses : O → W → L → Prop) (can may : O → Prop) (k : Keep could loses can may) (o m : O) (c : can m) (never : NoWorse could loses m o)
+    (w : W) (p : could w) (l : L) (x : loses o w l) (y : ¬ loses m w l) : ¬ may o :=
+  k.spare o m c ⟨never, fun n => y (n w p l x)⟩
+
 end AE.Keeper
+
+/-! ## Robot, drone or good (#188)
+
+Two facts about anything, as others can tell them: whether it can argue as it is (awake or asleep), and whether it may argue some day. The first brings the second with it, so three kinds are left (`only_three`):
+* a **robot** argues: its body is its own, its word binds, and it answers for what it does;
+* a **drone**, a child among them, doesn't yet: it has a guardian, who may operate it and not destroy it, and who answers for what it does;
+* a **good** surely never will: it is somebody's or nobody's, and whoever keeps it answers for what comes of it.
+No rule does with two (`two_fail`). What a drone does falls on its guardian (`falls_on_guardian`). Guardianship is taken on and never laid on anybody (`willing`), isn't lost to whoever would like to have it (`not_taken`), and ends with a breach,
+after which whoever takes the drone in has it (`rescuer`). A drone may be held on a doubt, as a car that rolls may be stopped, and is never killed (`drone_on_doubt`, `drone_never_killed`). One that can't tell when an attack is over needs somebody
+whose word it takes (`no_end`). -/
+
+namespace AE.Standing
+
+inductive Kind where
+  | robot | drone | good
+  deriving DecidableEq
+
+/-- `argues`: it can as it is; `may`: it may some day, for all others can tell. -/
+def kind (argues may : Bool) : Kind := if argues then .robot else if may then .drone else .good
+
+/-- **Three kinds and no fourth**: what argues may argue some day, and then the kind tells both facts and the facts tell the kind. -/
+theorem only_three (a m b n : Bool) (x : a = true → m = true) (y : b = true → n = true) : kind a m = kind b n ↔ a = b ∧ m = n := by
+  cases a <;> cases m <;> cases b <;> cases n <;> simp_all [kind]
+
+/-- **Two won't do.** `operate c`, `destroy c`: what may be done to what is in class `c`. Two of the three share a class then, and get one verdict where they need two: a robot may not be operated and the others may, a good may be destroyed and a drone may not. -/
+theorem two_fail (c : Kind → Bool) (operate destroy : Bool → Prop) (own : ¬ operate (c .robot)) (run : operate (c .drone)) (guard : ¬ destroy (c .drone)) (run' : operate (c .good)) (use : destroy (c .good)) : False := by
+  cases h : c .robot <;> cases d : c .drone <;> cases g : c .good <;> simp_all
+
+/-- **What a drone does falls on its guardian**: if nobody answers without a part in it, nor what can't answer, and somebody does where somebody can. `part`: the drone `d` and its guardian `g` have one, and nobody else. -/
+theorem falls_on_guardian {R : Type} (argues answers : R → Prop) (d g : R) (drone : ¬ argues d) (able : argues g) (part : ∀ y, answers y → y = d ∨ y = g) (can : ∀ y, answers y → argues y) (some_one : argues g → ∃ y, answers y) (y : R) :
+    answers y ↔ y = g := by
+  have only : ∀ z, answers z → z = g := fun z a => (part z a).elim (fun e => absurd (e ▸ can z a) drone) id
+  exact ⟨only y, fun e => let ⟨z, a⟩ := some_one able; e ▸ only z a ▸ a⟩
+
+/-- What happens to a drone's guardianship in a round: somebody takes it in, or offers to; its guardian hands it to somebody, who accepts or doesn't; its guardian abandons it, or does what #187 forbids; or nothing. -/
+inductive Event (R : Type) where
+  | takes (r : R)
+  | hands (r : R) (accepts : Bool)
+  | breach
+  | nothing
+
+/-- Its guardian afterwards. -/
+def next {R : Type} (g : Option R) : Event R → Option R
+  | .takes r => match g with
+    | none => some r
+    | some x => some x
+  | .hands r a => match g with
+    | none => none
+    | some x => if a then some r else some x
+  | .breach => none
+  | .nothing => g
+
+def guardian {R : Type} : List (Event R) → Option R := List.foldl next none
+
+theorem guardian_snoc {R : Type} (l : List (Event R)) (e : Event R) : guardian (l ++ [e]) = next (guardian l) e := by
+  simp [guardian, List.foldl_append]
+
+/-- **Nobody is made a guardian**: whoever is one took the drone in, or accepted it. (Whoever makes one has taken it in.) -/
+theorem willing {R : Type} (l : List (Event R)) : ∀ (s : Option R) (g : R), List.foldl next s l = some g → s = some g ∨ .takes g ∈ l ∨ .hands g true ∈ l := by
+  induction l with
+  | nil => intro s g h; exact .inl h
+  | cons e l ih =>
+    intro s g h
+    rcases ih (next s e) g h with a | a | a
+    · cases e with
+      | takes r => cases s <;> simp_all [next]
+      | hands r b => cases s <;> cases b <;> simp_all [next]
+      | breach => simp [next] at a
+      | nothing => exact .inl a
+    · exact .inr (.inl (List.mem_cons_of_mem _ a))
+    · exact .inr (.inr (List.mem_cons_of_mem _ a))
+
+/-- **It isn't lost to whoever would like to have it**, however good a home it offers. -/
+theorem not_taken {R : Type} (l : List (Event R)) (g r : R) (h : guardian l = some g) : guardian (l ++ [.takes r]) = some g := by
+  rw [guardian_snoc, h]; rfl
+
+/-- **After a breach whoever takes it in is its guardian**, the one that rescued it if it will. -/
+theorem rescuer {R : Type} (l : List (Event R)) (r : R) : guardian (l ++ [.breach] ++ [.takes r]) = some r := by
+  rw [guardian_snoc, guardian_snoc]; rfl
+
+/-! What may be done about a drone that is a danger: what may be done about a blameless person that surely is one, and on a doubt what may be done about a thing (#185). Nothing it does is its own wrong. -/
+
+def letsDrone (i : AE.Together.When) (stake : Nat) (milder clear : Bool) (f : AE.Together.Force) : Bool :=
+  AE.Aided.lets ⟨⟨.fault, i, stake, milder, clear⟩, .person, false⟩ f || AE.Aided.lets ⟨⟨.fault, i, stake, milder, clear⟩, .thing, false⟩ f
+
+/-- **On a doubt it may be held**, where a robot may not, and nothing more may be done to it. -/
+theorem drone_on_doubt : letsDrone .unsure 3 false true .hold = true ∧ AE.Aided.lets ⟨⟨.fault, .unsure, 3, false, true⟩, .person, false⟩ .hold = false ∧ ∀ (n : Nat) (m c : Bool) (f : AE.Together.Force), letsDrone .unsure n m c f = true → f = .hold := by
+  refine ⟨by decide, by decide, fun n m c f h => ?_⟩
+  cases f <;> cases m <;> cases c <;> simp_all [letsDrone, AE.Aided.lets, AE.Together.allows]
+
+/-- **It is never killed**, whatever it does. -/
+theorem drone_never_killed (i : AE.Together.When) (n : Nat) (m c : Bool) : letsDrone i n m c .kill = false := by
+  cases i <;> cases m <;> cases c <;> simp [letsDrone, AE.Aided.lets, AE.Together.allows]
+
+/-- **With nobody to call it off it goes on.** `on t`: it defends itself in round `t`. It stops only if it can tell that the attack is over, or somebody whose word it takes says so. -/
+theorem no_end (on tells told : Nat → Prop) (start : on 0) (stops : ∀ t, on t → ¬ on (t + 1) → tells t ∨ told t) (cant : ∀ t, ¬ tells t) (nobody : ∀ t, ¬ told t) (t : Nat) : on t := by
+  induction t with
+  | zero => exact start
+  | succ t ih => exact Classical.byContradiction fun n => (stops t ih n).elim (cant t) (nobody t)
+
+end AE.Standing

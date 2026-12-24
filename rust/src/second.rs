@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#187). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#188). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1562,8 +1562,8 @@ fn cried_no() -> Check {
     Ok(cases)
 }
 
-/// A child that is still growing (#187): three things its keeper could do, two ways things may be, two kinds of loss, and every rule for what the keeper
-/// may choose. One rule meets the conditions, it leaves something to choose, and others may step in exactly where the keeper chooses what it may not.
+/// What a guardian may do (#187): three things it could do, two ways things may be, two kinds of lasting loss, and every rule for what the guardian
+/// may choose. One rule meets the conditions, it leaves something to choose, and others may step in exactly where the guardian chooses what it may not.
 fn keeper() -> Check {
     let mut cases = 0;
     for (code, could) in (0..4096u32).flat_map(|c| (1..4u32).map(move |w| (c, w))) {
@@ -1586,6 +1586,52 @@ fn keeper() -> Check {
             if others == (rules[0] >> k & 1 == 1) {
                 return fail("who may step in", (code, could, k));
             }
+        }
+    }
+    Ok(cases)
+}
+
+/// Robot, drone or good (#188): every way of putting the three in two classes with every rule by class; every run of five events in a guardianship between
+/// two robots; and every danger a drone may be.
+fn three_kinds() -> Check {
+    let mut cases = 0;
+    for (class, operate, destroy) in (0..8u32).flat_map(|c| (0..4u32).flat_map(move |o| (0..4u32).map(move |d| (c, o, d)))) {
+        cases += 1;
+        let by = |rule: u32, kind: u32| rule >> (class >> kind & 1) & 1 == 1; // kinds: 0 robot, 1 drone, 2 good
+        if !by(operate, 0) && by(operate, 1) && by(operate, 2) && !by(destroy, 1) && by(destroy, 2) {
+            return fail("two classes", (class, operate, destroy));
+        }
+    }
+    // events: 0 nothing, 1 a breach, 2 and 3 A or B takes it in, 4 and 5 it is handed to A or B, who accepts, 6 and 7 who doesn't
+    for code in 0..8u32.pow(5) {
+        cases += 1;
+        let events: Vec<u32> = (0..5).map(|t| code / 8u32.pow(t) % 8).collect();
+        let mut guardian: Option<u32> = None;
+        for e in &events {
+            guardian = match (e, guardian) {
+                (1, _) => None,
+                (2 | 3, None) => Some(e - 2),
+                (4 | 5, Some(_)) => Some(e - 4),
+                (_, g) => g,
+            };
+        }
+        // whoever it is took it in or accepted it since the last breach, and somebody is if anybody took it in since then
+        let since = events.iter().rposition(|e| *e == 1).map_or(0, |t| t + 1);
+        let took = events[since..].iter().any(|e| *e == 2 || *e == 3);
+        if guardian.is_some() != took || guardian.is_some_and(|g| !events[since..].iter().any(|e| *e == g + 2 || *e == g + 4)) {
+            return fail("who is its guardian", events);
+        }
+    }
+    for code in 0..4 * 3 * 2 * 2 * 4u32 {
+        cases += 1;
+        let (is, stake) = (code % 4, [0, 2, 3][(code / 4 % 3) as usize]);
+        let (milder, clear, force) = (code / 12 % 2 == 1, code / 24 % 2 == 1, code / 48);
+        let takes = [0, 3, 2, 3][force as usize];
+        // what may be done about a blameless person that surely is a danger, and on a doubt about a thing
+        let person = clear && !milder && is == 0 && takes <= stake && force != 3;
+        let thing = clear && !milder && force == 0 && (is == 0 || (is < 3 && stake > 0));
+        if (person || thing) && (force == 3 || (is != 0 && force != 0) || !clear || milder) {
+            return fail("a drone that is a danger", (is, stake, milder, clear, force));
         }
     }
     Ok(cases)
@@ -1875,7 +1921,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 52] = [
+    let checks: [(&str, &str, fn() -> Check); 53] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1927,7 +1973,8 @@ pub fn report() -> String {
         ("doing the like oneself", "#184", doing_the_like),
         ("help among the rules of force", "#185", aided),
         ("a no cried out in panic", "#186", cried_no),
-        ("a growing child and its keeper", "#187", keeper),
+        ("what a guardian may do", "#187", keeper),
+        ("robot, drone or good", "#188", three_kinds),
     ];
     for (what, result, check) in checks {
         out += &match check() {

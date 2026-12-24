@@ -52,7 +52,8 @@ results proved in Lean, written a second time and tested over small cases
   doing the like oneself                           #184        holds in all 1696 cases
   help among the rules of force                    #185        holds in all 1248 cases
   a no cried out in panic                          #186        holds in all 6709 cases
-  a growing child and its keeper                   #187        holds in all 12288 cases
+  what a guardian may do                           #187        holds in all 12288 cases
+  robot, drone or good                             #188        holds in all 33088 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

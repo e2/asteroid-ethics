@@ -45,6 +45,19 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Fill** (#112): a robot's uses fill a thing when any use by another would stop one of them; then it owns the whole.
 - **Able to argue** (#147): able to make a claim, to take an objection as one to that claim, and to keep or withdraw it in answer. A threshold and not a scale. It is told by conduct, never by what is claimed.
 - **Agent** (#148): one that may argue, for all others can tell. An agent can end, and one can wake.
+- **Robot, drone, good** (#188): what everything is one of. A robot can argue as it is, awake or asleep: an adult. A drone can't, and may some day: a child, or somebody that has lost the faculty and may regain it. A good surely never will. (The engine's drone is narrower: it can't act without an operator.)
+
+  | | robot | drone | good |
+  |---|---|---|---|
+  | can argue | yes | not as it is | never |
+  | who decides about its body | itself | its guardian, but for lasting harm (#187) | its owner |
+  | its word, contracts, testimony | bind and count | don't; at most a sign | none |
+  | who answers for what it does | itself | its guardian | its keeper |
+  | may be destroyed | never, but in defence (#162) | never (#163) | by its owner |
+  | held on a mere doubt | no (#185) | yes | yes |
+- **Guardian** (#188): whoever made a drone, took it in or accepted it. A duty taken on, and no title.
+- **Breach** (#187, #188): a guardian's leaving its drone, or doing to it what risks a lasting loss for nothing.
+- **Lasting loss** (#187): one that can't be made good: life, a part of the body that nothing gives back, or some of the ability to argue one day.
 - **Title**, **custody**, **trust** (#148): an agent's right to a good; the care of one that may argue some day (#11); goods an agent holds for such a one.
 - **Body** and **good** (#145): a thing is somebody's body if somebody who may argue never argues without it. Every other thing is a good. Who may argue is whoever others can't rule out will, in doubt for it (#139, C15).
 - **Stand down** (#146; kernel W7): give up a readied strike when asked. Only one that was asked and doesn't may be struck, and only where less won't do.

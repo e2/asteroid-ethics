@@ -175,6 +175,7 @@ Which proposals does this cover? If only those robots can make from what they ho
 title in every room bars it from arguing anywhere (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). So we read it as asking that nobody be
 deprived of a place to argue (R18), which the conditions for title already give (`place_kept`, `all_owned`). *The price:* one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no
 part in (R31, `disaster`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
+One that can't yet has a guardian, who may operate it, may not cost it anything lasting for nothing, and answers for what it does (`only_three`, `idle_harm`, `falls_on_guardian`).
 One known never to argue isn't, a human no more than an animal: its body is a good, which others may own or protect by agreement (`never_good`). That verdict is
 a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`).
 
