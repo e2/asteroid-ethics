@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -171,7 +171,7 @@ in a way the proofs can't show:
 | Whoever chooses a loss through a hand that can't tell does it itself | #180 | Is a person ever another's means in the sense a tool is? Then why does the hand answer when it knew? |
 | What is done to one that can't be asked isn't done against it if, however things may be, it ends no worse off than if left alone | #181 | Is that care, or a way round consent? Is having been touched against one's will no loss that counts? |
 | Where one of two that did no wrong must bear a doubt, it falls on the one whose loss can be made good, and whoever puts it there makes it good | #182 | Is that fairness, or a leave to interfere for whoever can pay? Has one that does the like itself really agreed? |
-| A danger is no more than another only if it is no more in any respect that counts for the one it is put on: what it may cost, how many it may hit, how often its like has, how hard it is to keep out of its way | #184 (*not yet confirmed*) | Are these the respects? Should something rare and vast count as unlike something frequent and small? |
+| A danger is no more than another only if it is no more in any respect that counts for the one it is put on: what it may cost, how many it may hit, how often its like has, how hard it is to keep out of its way | #184 | Are these the respects? Should something rare and vast count as unlike something frequent and small? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
