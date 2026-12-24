@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1441 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1448 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -187,6 +187,7 @@ in a way the proofs can't show:
 | "Why may I not do this?" is asked of what is done to a body as it is of the use of things | #197 | With #194's one answer it excludes tribute and forced service without R31. Is that answer chosen because it does? |
 | Being heard yields where every rule leaves somebody without | #198 | It lets one be held for good whom nothing could clear. Is whoever its attack would kill left without by the rule, or only by the attacker? |
 | A claim is open only if the rule claimed keeps nobody who may have an objection from putting it, whenever it is claimed (*not yet confirmed*) | #202 | With it being heard (R33) follows from openness, and needs no premise about whose objections count. Is it what openness means, or R33 put into it? May one be open who only answers what reaches it? |
+| A held attacker is cleared when no fault that has a precedent, and that its trials would have missed, can show where nothing wards it | #203 | It says what ends a hold, and that trials are for faults and wards for ill will. Is it fair that an attack is taken for ill will until shown to be a fault? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

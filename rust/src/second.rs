@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#202). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#203). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2211,6 +2211,37 @@ fn errors_come_out() -> Check {
     Ok(cases)
 }
 
+/// When a held attacker is cleared (#203): three conditions, every set of faults that may fit (a fault is the conditions it shows under), every choice of
+/// conditions tried and warded. Cleared exactly if no attacker with a fault that fits and passed the trials could attack; all faults fitting, exactly if every
+/// condition is tried or warded; one more fault that fits never clears anybody.
+fn trials() -> Check {
+    let clear = |fits: u32, tried: u32, warded: u32| (1..8u32).all(|f| fits >> f & 1 == 0 || f & tried != 0 || f & !warded == 0);
+    let mut cases = 0;
+    for fits in (0..256u32).step_by(2) {
+        for tried in 0..8u32 {
+            for warded in 0..8u32 {
+                cases += 1;
+                let cleared = clear(fits, tried, warded);
+                // Each fault that fits, put through the trials, and then let go.
+                let attack = (1..8u32).any(|f| {
+                    let caught = (0..3).any(|c| tried >> c & 1 == 1 && f >> c & 1 == 1);
+                    fits >> f & 1 == 1 && !caught && (0..3).any(|c| warded >> c & 1 == 0 && f >> c & 1 == 1)
+                });
+                if cleared == attack || (fits == 254 && cleared != (tried | warded == 7)) {
+                    return fail("cleared", (fits, tried, warded));
+                }
+                if (1..8).any(|f| clear(fits | 1 << f, tried, warded) && !cleared) {
+                    return fail("one more fault", (fits, tried, warded));
+                }
+                if (0..3).any(|c| fits >> (1 << c) & 1 == 1 && cleared && (tried | warded) >> c & 1 == 0) {
+                    return fail("its own condition", (fits, tried, warded));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2495,7 +2526,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 67] = [
+    let checks: [(&str, &str, fn() -> Check); 68] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2563,6 +2594,7 @@ pub fn report() -> String {
         ("need against surplus", "#200", need_against_surplus),
         ("is every return a new use", "#201", every_return),
         ("can its errors come out", "#202", errors_come_out),
+        ("when a held attacker is cleared", "#203", trials),
     ];
     for (what, result, check) in checks {
         out += &match check() {

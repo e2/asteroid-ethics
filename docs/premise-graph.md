@@ -197,6 +197,7 @@ on its own line.
 | Need against surplus (#200) | R25, R31, R34, R35 |
 | Is every return a new use? (#201) | R13, R23, R36, F1, F6 |
 | Can its errors come out? (#202) | R13, R23, R25, R32, R33, F6 |
+| When a held attacker is cleared (#203) | R15, R25, R28 |
 <!-- roots:end -->
 
 ## The premises
@@ -426,6 +427,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #200 | result | Need against surplus |
 | #201 | result | Is every return a new use? |
 | #202 | result | Can its errors come out? |
+| #203 | result | When a held attacker is cleared |
 
 ## The dependencies
 
@@ -606,6 +608,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #200 | used by | R25 + R31 + R34 + R35 | `steady`, `drained`, `no_bound`, `why_me` |
 | #201 | used by | R13 + R23 + R36 + F1 + F6 | `reply_ends`, `from_replies`, `no_elsewhere` |
 | #202 | used by | R13 + R23 + R25 + R32 + R33 + F6 | `everyone_needed`, `body_from_openness`, `whenever` |
+| #203 | used by | R15 + R25 + R28 | `held_iff`, `one_each`, `holds_still` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

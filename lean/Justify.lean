@@ -19904,3 +19904,54 @@ theorem fear_fits (a b : R) (ne : a ≠ b) (all : Prop) (x : R) : all ↔ ∀ y,
   ⟨fun h _ _ => h, fun h => (Classical.em (a = x)).elim (fun e => h b (e ▸ ne.symm)) (fun n => h a n)⟩
 
 end AE.Correct
+
+/-! ## When a held attacker is cleared (#203)
+
+#169 holds whoever attacked a life while it is open whether the attack is over, and says that it must be let show that it is. What shows it? A fault is what would make it attack again: `fires f c`, fault `f` does under condition `c`. `fits f`: others can't rule it out, given the attack and what has been found in cases like it (#168). A condition is `tried` when it was met and no attack came, and `warded` when it is kept away, or less than holding is enough under it.
+* It is cleared if no fault that fits and was not found by the trials can fire where nothing wards it (`Cleared`). If any fault might fit, that takes every condition (`every_condition`). If only some do, a trial for each is enough (`one_each`).
+* Without the condition it attacked under, tried or warded, nobody is cleared (`its_own_condition`).
+* Quiet rounds aren't trials (`quiet_rounds`), and where one might hold still for a trial it knows of, trials clear nobody and only a ward does (`holds_still`).
+* Who attacks again after it was cleared shows a fault that hadn't been counted, and the more that fit the more it takes (`more_to_clear`).
+* If nobody is let go while a fault that fits may fire, nor held once none may, one rule is left (`held_iff`). -/
+
+namespace AE.Trial
+
+variable {F C : Type}
+
+def Cleared (fires : F → C → Prop) (fits : F → Prop) (tried warded : C → Prop) : Prop :=
+  ∀ f, fits f → (∀ c, tried c → ¬ fires f c) → ∀ c, ¬ warded c → ¬ fires f c
+
+/-- **If anything might be the fault, every condition has to be tried or warded.** -/
+theorem every_condition (tried warded : C → Prop) : Cleared (fun (f : C → Prop) c => f c) (fun _ => True) tried warded ↔ ∀ c, tried c ∨ warded c := by
+  constructor
+  · intro h c
+    refine Classical.byContradiction fun n => ?_
+    exact h (fun d => d = c) trivial (fun d t e => n (Or.inl (e ▸ t))) c (fun w => n (Or.inr w)) rfl
+  · intro h f _ pass c w x
+    exact (h c).elim (fun t => pass c t x) w
+
+/-- **A trial for each fault that fits is enough.** -/
+theorem one_each (fires : F → C → Prop) (fits : F → Prop) (tried warded : C → Prop) (each : ∀ f, fits f → ∃ c, tried c ∧ fires f c) : Cleared fires fits tried warded :=
+  fun f k pass _ _ _ => let ⟨c, t, x⟩ := each f k; pass c t x
+
+/-- **Its own condition**: while a fault that shows only where it attacked fits, that condition must be tried or warded. -/
+theorem its_own_condition (fires : F → C → Prop) (fits : F → Prop) (tried warded : C → Prop) (f : F) (k : fits f) (here : C) (only : ∀ c, fires f c ↔ c = here) (h : Cleared fires fits tried warded) : tried here ∨ warded here :=
+  Classical.byContradiction fun n => h f k (fun c t x => n (Or.inl ((only c).1 x ▸ t))) here (fun w => n (Or.inr w)) ((only here).2 rfl)
+
+/-- **Quiet rounds aren't trials**: whatever their number, an attack may follow. -/
+theorem quiet_rounds (n : Nat) : ∃ attacks : Nat → Prop, attacks 0 ∧ (∀ t, 0 < t → t ≤ n → ¬ attacks t) ∧ attacks (n + 1) :=
+  ⟨fun t => t = 0 ∨ t = n + 1, Or.inl rfl, fun t a b h => by rcases h with h | h <;> omega, Or.inr rfl⟩
+
+/-- **Holding still for the trial**: a condition comes with whether it is known to be a trial. If one that attacks only where it isn't may fit, and all trials are known, it is cleared only by wards. -/
+theorem holds_still (fires : F → C × Bool → Prop) (fits : F → Prop) (tried warded : C × Bool → Prop) (known : ∀ c, tried c → c.2 = true) (f : F) (k : fits f) (still : ∀ c, fires f c ↔ c.2 = false) (h : Cleared fires fits tried warded) (c : C) : warded (c, false) :=
+  Classical.byContradiction fun n => h f k (fun d t x => Bool.noConfusion ((known d t).symm.trans ((still d).1 x))) (c, false) n ((still _).2 rfl)
+
+/-- **The more that fit, the more it takes.** -/
+theorem more_to_clear (fires : F → C → Prop) (fits more : F → Prop) (sub : ∀ f, fits f → more f) (tried warded : C → Prop) (h : Cleared fires more tried warded) : Cleared fires fits tried warded := fun f k => h f (sub f k)
+
+/-- **One rule is left**: held exactly while not cleared. -/
+theorem held_iff (fires : F → C → Prop) (fits : F → Prop) (tried warded : C → Prop) (held : Prop)
+    (danger : ∀ f, fits f → (∀ c, tried c → ¬ fires f c) → ∀ c, ¬ warded c → fires f c → held) (harmless : Cleared fires fits tried warded → ¬ held) : held ↔ ¬ Cleared fires fits tried warded :=
+  ⟨fun h c => harmless c h, fun n => Classical.byContradiction fun m => n fun f k p c w x => m (danger f k p c w x)⟩
+
+end AE.Trial
