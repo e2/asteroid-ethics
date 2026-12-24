@@ -222,12 +222,23 @@ things may be, for the defender too (`sure_rules_out`, `never_undefended`). Firs
 **Striking first.** A threat may be met with a threat. If whoever stands down when asked is to be safe and nobody is to be left helpless, one may strike only at one that is armed, was asked, didn't stand down and
 can't be stopped by less (`stand_down_only`). We except the case where waiting for the answer would clearly cost a life, by what the other is itself about to do (`hurry_only`). If its mere permission to strike
 counted, two that mean no harm might each strike (`fear_feeds`). For a threat in words, to take a life later unless something is handed over, one may be held while it is open that one will do it, and not struck (`held_while_open`, `later_isnt_now`). Strangers need no contract for this: a contract hands over what is owned already (`contract_needs_owner`).
-Throughout, whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`).
+Throughout, whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`). The exception has the ground liability has: a wrong changes
+nobody's entitlement but its doer's (`kept_iff`).
+
+**Together.** Each of these rules was proved by itself, and put on one situation some of them clashed. Repaired, they come to five questions. Is nobody uninvolved left worse off? Is there surely something to stop, or, for a hold, may it be only
+paused, by the attacker's own doing? Does the force take no kind of loss the danger wouldn't? Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Five yeses permit it, and none of the five is idle
+(`bounds`, `none_idle`). The price of the last: whoever surely attacks a life is taken to do it itself, so one that a fault drives may be killed by mistake.
+
+**Where nobody did wrong.** Some dangers have hurt nobody yet, such as explosives next door. To wait until the harm is sure is to wait for the harm (`sure_waits`), and to act on any doubt stops everything (`any_doubt_stops_all`). We let the doubt
+fall where the loss can be made good: a thing may be stopped if it may cost what can't be made good, in a way that can be, at the cost of whoever stops it (`stop_only`). Whoever keeps a danger that is no less can't object to it, since "mine may
+stay and yours must go" fits no impartial rule (`conduct_iff`). One that can't be asked may be helped if it hasn't refused and can't come out worse than if left alone. With the five questions these rules clashed too, and six repairs were
+needed. Then, on a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). So whoever may carry a deadly illness without knowing it can't be held for that. The repairs were
+chosen so that the rules fit: they can stand together, which doesn't show that they are right.
 
 **What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on
 someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the thing. Owed is what the victim lost however things would have gone, not a gain that hung on
 another's choice (`certain`, `hoped_sale`), and no more than averting the loss would have cost it (`cap_least`). Harm to a body is answered in goods, by the cost
-of what gives back or stands in for what was lost; a life has no price others can be sure of (`no_price`), a hard consequence. A debtor can't put its goods out of reach by passing them on
+of what gives back or stands in for what was lost; a life has no price others can be sure of (`no_price`), a hard consequence. For pain, relief is owed for each round it hurt, or waiting would pay (`waiting_pays`, `waiting_never`). Everyone that chose a loss owes the whole of it, whoever gave the order as well as whoever obeyed, and the victim has it once (`each_whole`, `both_cover`). A debtor can't put its goods out of reach by passing them on
 (`never_lost`), and claims on too few goods are met in the order they arose, the only full division in which a later claim takes nothing from an earlier (`turn_unique`). Where the wrong destroyed the evidence of what was lost, we take the victim's word as far as others can't rule it out: otherwise
 to destroy more pays (`destroying_pays`), though so a liar gains (`liar_gains`).
 
@@ -277,7 +288,7 @@ Defenders' accounts, and neighbouring theories, fit the same map.
 
 Whether dialogues as modelled are argumentation is a matter of fit, which the model can't prove; it can show only that results
 don't depend on the details a critic targets. Its readings (openness, fresh start, security, no idle prohibition, acts and not
-needs, necessity, least sufficient force, liability) are premises, and the model shows what follows from each, not which is the concept of
+needs, necessity, least sufficient force, liability, what makes two dangers alike) are premises, and the model shows what follows from each, not which is the concept of
 arguing. The refutation is a logical inconsistency with publicity (`some_iff_logical`); read as the actual
 speaker's only, it keeps slavery for all refuted and loses the results against privilege when only the privileged speak
 (`privileged_split`). For goods arguing doesn't need, that title begins with control rests on the premise that a dialogue
