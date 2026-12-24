@@ -1141,6 +1141,7 @@ What it adds: the clearest statement by Hoppe that first use can give less than 
 
 *The Sources of Normativity* (1996), *Self-Constitution* (2009) and Enoch's "Agency, Shmagency" (2006) are **not read**: the copies found refused a reading tool on 24 December 2026. Known here through two entries of the *Stanford Encyclopedia of Philosophy*, "Constructivism in Metaethics" (revised 2025) and
 "Transcendental Arguments" (Stern and Cheng, revised 2023), and two papers in *Manuscrito* 41(4), 2018: Ferrero, "Inescapability Revisited", and Paakkunainen, "Doing Away with the 'Shmagency' Objection to Constitutivism". All four read in part, through a tool that gave the first part of each word for word; without pages. Rows are KO1–KO6, FE1–FE3 and PK1.
+Korsgaard's Dewey Lecture, "Thinking in Good Company" (2022), is read in full, from the author's typescript. It is a memoir and has no argument about agency or about public reasons; two remarks bear on the model (KD1, KD2).
 
 | | Claim | Kind | Where it stands |
 |---|---|---|---|
@@ -1154,6 +1155,8 @@ What it adds: the clearest statement by Hoppe that first use can give less than 
 | FE2 | How does one get "from the 'must' of constitution to the 'should' of unconditional authority"? | B | **agreed that it is open**: here it is `binds_passes`, a premise |
 | FE3 | Inescapable inside an enterprise isn't indispensable: one may leave it | A | **agreed** (`may_stop`): asking is inescapable to whoever asks, and going on isn't. So no duty to stay alive or to argue follows (#186) |
 | PK1 | Paakkunainen: the demand for a reason to be an agent may make sense and still be misplaced | A | **consistent**: whoever gives no reason has raised no objection (#191) |
+| KD1 | Is "adult" an ideal, so that everyone of an age is to be respected "whether they fully exhibit all the properties of an adult or not", or does it go by what somebody actually is "if you decide" it has the properties? (Dewey Lecture, p. 21) | A | **answered**: the kinds go by facts, whether one can argue, now or some day, and not by age (#188). The worry in "if you decide" is who decides: it is for whoever acts to show (#156), by a test of conduct that no thesis can fail (#147) |
+| KD2 | Rejects accounts that ground ethics in values or reasons "supposed to exist independently of us"; grounds it in practical reason (Dewey Lecture, p. 15) | A | **consistent**: the model supposes no such values. It doesn't claim to ground ethics in reason alone, since the bridge is a premise (§9) |
 
 ## Not yet read
 
