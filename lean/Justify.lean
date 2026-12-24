@@ -19606,3 +19606,98 @@ theorem harmless_held : ∃ (seen : Bool → Bool → Unit) (goes : Bool → Boo
     exact ⟨fun _ n => absurd trivial n, fun _ l => l.elim, fun _ o => absurd rfl (o true rfl), fun _ _ _ _ => trivial⟩
 
 end AE.Cleared
+
+/-! ## Which answers can count (#199)
+
+R35 lets one answer count: that a rightful use would be stopped. Put its rivals to work.
+* Let need count *as well*. Once somebody has the thing rightly and another needs it, the first answer tells against everybody else and the second against the one that has it: nobody may use it (`both_shut`). The needy one gets nothing.
+* Let need count *alone*. If two need the thing, whoever uses it keeps it from the other: nobody may use it (`need_shuts`). It gives the thing to somebody only if no other needs it (`one_in_need`).
+* Let the first answer *yield* to need, where each needs the thing whenever it is without it. Then everybody may take it from everybody, always, and no use is secure (`always_yields`).
+* What R35 says can be said without it: four conditions on what acts change, none of which names an answer or a first user, leave the same rule (`four_conditions`). -/
+
+namespace AE.Counts
+
+open AE.Why (Answered grounds_fix tells_against_all own Stops title_only now)
+
+variable {H R : Type}
+
+/-- **Need as a second answer helps nobody**: `s` tells against everyone but `x`, and `n` against `x`. -/
+theorem both_shut (G : (H → R → Prop) → Prop) (L : H → R → Prop) (a : Answered G L) (s n : H → R → Prop) (cs : G s) (cn : G n) (h : H) (x : R) (rest : ∀ z, z ≠ x → s h z) (it : n h x) (z : R) : ¬ L h z := by
+  by_cases e : z = x
+  · subst e; exact a.2 n cn h z it
+  · exact a.2 s cs h z (rest z e)
+
+/-- "You keep it from one that needs it." -/
+def Keeps (needs : H → R → Prop) (h : H) (z : R) : Prop := ∃ y, y ≠ z ∧ needs h y
+
+/-- **Where two need it, need shuts it to all**, as a mere wish does. -/
+theorem need_shuts (G : (H → R → Prop) → Prop) (L : H → R → Prop) (ans : Answered G L) (needs : H → R → Prop) (counts : G (Keeps needs)) (h : H) (a b : R) (ne : a ≠ b) (na : needs h a) (nb : needs h b) (z : R) : ¬ L h z := by
+  refine tells_against_all G L ans _ counts h (fun z => ?_) z
+  by_cases e : a = z
+  · exact ⟨b, fun k => ne (e.trans k.symm), nb⟩
+  · exact ⟨a, e, na⟩
+
+/-- **Need leaves the thing to somebody exactly if no other needs it.** -/
+theorem one_in_need (L : H → R → Prop) (needs : H → R → Prop) (ans : Answered (fun g => g = Keeps needs) L) (h : H) (z : R) : L h z ↔ ∀ y, needs h y → y = z :=
+  ((grounds_fix _ L).1 ans h z).trans ⟨fun k y n => Classical.byContradiction fun ne => k _ rfl ⟨y, ne, n⟩, fun k g e t => by
+    rw [e] at t
+    obtain ⟨y, ne, n⟩ := t
+    exact ne (k y n)⟩
+
+variable [DecidableEq R]
+
+/-- **If a use yields to need, and each needs the thing whenever another has it, nothing is secure**: everybody may take it, at any time. -/
+theorem always_yields (L : List (AE.Why.Ev R) → R → Prop) (needs : List (AE.Why.Ev R) → R → Prop) (without : ∀ h y z, y ≠ z → now h = some y → needs h z)
+    (ans : Answered (fun g => g = fun h z => (∃ y, y ≠ z ∧ now h = some y) ∧ ¬ needs h z) L) (h : List (AE.Why.Ev R)) (z : R) : L h z :=
+  ((grounds_fix _ L).1 ans h z).2 fun g e t => by
+    rw [e] at t
+    obtain ⟨⟨y, ne, n⟩, k⟩ := t
+    exact k (without h y z ne n)
+
+/-- What acts change: a thing nobody has used is open; a permitted use makes it its user's alone; whoever may use it and lets go leaves it open; and a forbidden act changes nothing. -/
+structure Plain (L : List (AE.Why.Ev R) → R → Prop) : Prop where
+  start : ∀ y, L [] y
+  use : ∀ h x, L h x → ∀ y, L (.use x :: h) y ↔ y = x
+  quit : ∀ h x, L h x → ∀ y, L (.quit x :: h) y
+  force : ∀ h x, ¬ L h x → ∀ y, (L (.use x :: h) y ↔ L h y) ∧ (L (.quit x :: h) y ↔ L h y)
+
+/-- **The answer that counts, said without it.** -/
+theorem four_conditions (L : List (AE.Why.Ev R) → R → Prop) : Plain L ↔ Answered (fun g => g = Stops L) L := by
+  rw [title_only]
+  constructor
+  · intro p h
+    induction h with
+    | nil => intro x; simp [own, p.start x]
+    | cons e h ih =>
+      intro y
+      cases e with
+      | use z =>
+        by_cases l : L h z
+        · rw [p.use h z l y]
+          rcases (ih z).1 l with o | o <;> simp [own, o, eq_comm]
+        · rw [(p.force h z l y).1, ih y]
+          have n := fun k => l ((ih z).2 k)
+          cases o : own h with
+          | none => exact absurd (Or.inl o) n
+          | some v => simp [own, o]
+      | quit z =>
+        by_cases l : L h z
+        · have q := p.quit h z l y
+          rcases (ih z).1 l with o | o <;> simp [own, o, q]
+        · rw [(p.force h z l y).2, ih y]
+          have n : own h ≠ some z := fun k => l ((ih z).2 (Or.inr k))
+          simp [own, n]
+  · intro t
+    refine ⟨fun y => (t _ y).2 (Or.inl rfl), fun h x l y => ?_, fun h x l y => ?_, fun h x l y => ?_⟩
+    · rw [t]; rcases (t h x).1 l with o | o <;> simp [own, o, eq_comm]
+    · rw [t]; rcases (t h x).1 l with o | o <;> simp [own, o]
+    · have n := fun k => l ((t h x).2 k)
+      have q : own h ≠ some x := fun k => n (Or.inr k)
+      refine ⟨?_, ?_⟩
+      · rw [t, t]
+        cases o : own h with
+        | none => exact absurd (Or.inl o) n
+        | some v => simp [own, o]
+      · rw [t, t]; simp [own, q]
+
+end AE.Counts

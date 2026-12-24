@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#198). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#199). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2046,6 +2046,57 @@ fn way_out() -> Check {
     Ok(cases)
 }
 
+/// Which answers can count (#199): three robots, histories of up to four uses and lettings go, and need that arises at some step in any set of them. Need counts
+/// besides the answer of #194: the thing is then shut to all while somebody else needs what one has, and before it is taken it is open to nobody but the one in need.
+/// And every rule on one robot's permissions that meets the four plain conditions step by step is title.
+fn which_answers() -> Check {
+    let mut cases = 0;
+    for (needy, from) in (0..8u32).flat_map(|n| (0..5u32).map(move |f| (n, f))) {
+        for len in 0..=4u32 {
+            for code in 0..6usize.pow(len) {
+                let (mut began, mut rest) = ([false; 3], code);
+                // the four conditions, as they change what is permitted
+                let mut plain = [true; 3];
+                let mut owner = None;
+                for step in 0..=len {
+                    let needs = |y: usize| step >= from && needy >> y & 1 == 1;
+                    let may = |x: usize| !(0..3).any(|y| y != x && (began[y] || needs(y)));
+                    let has = (0..3).find(|&y| began[y]);
+                    for z in 0..3 {
+                        let want = (0..3).all(|y| y == z || !needs(y)) && has.is_none_or(|o| o == z);
+                        if may(z) != want {
+                            return fail("need besides", (needy, from, len, code, step));
+                        }
+                    }
+                    if has.is_some_and(|o| (0..3).any(|y| y != o && needs(y))) && (0..3).any(may) {
+                        return fail("shut to all", (needy, from, len, code, step));
+                    }
+                    if (0..3).any(|x| plain[x] != (owner.is_none() || owner == Some(x))) {
+                        return fail("four conditions", (len, code, step));
+                    }
+                    if step == len {
+                        break;
+                    }
+                    let (x, quits) = (rest % 3, rest / 3 % 2 == 1);
+                    rest /= 6;
+                    if quits {
+                        began[x] = false;
+                        owner = owner.filter(|&o| o != x);
+                    } else {
+                        began[x] |= may(x);
+                        owner = owner.or(Some(x));
+                    }
+                    if plain[x] {
+                        plain = if quits { [true; 3] } else { [0, 1, 2].map(|y| y == x) };
+                    }
+                }
+                cases += 1;
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2330,7 +2381,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 63] = [
+    let checks: [(&str, &str, fn() -> Check); 64] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2394,6 +2445,7 @@ pub fn report() -> String {
         ("the road from objections and the rules of force", "#196", road_together),
         ("pay or be seized", "#197", pay_or_be_seized),
         ("a hold that nothing could end", "#198", way_out),
+        ("which answers can count", "#199", which_answers),
     ];
     for (what, result, check) in checks {
         out += &match check() {

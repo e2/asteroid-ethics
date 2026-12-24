@@ -94,8 +94,8 @@ One answer drops out. "Your use keeps me from it" is true of everybody's use of 
 Take every use by another to stop the first, as where one at a time can use a thing. Then first possession is the only rule: what nobody has used is open to all, and its first user has it (`title_only`). A taking changes nothing, because something told against the taker's use when it began. Were any
 use that is going on to count, a taking would turn the answers round, and force would answer an objection (`force_answers`). Where another's use stops nothing, because the user is away and it gives way on return, nothing tells against it (`meanwhile_open`).
 
-P4 is close to its conclusion, and we don't call this a derivation of property from nothing. What it does is to say exactly what a rival must count. Three contradict nothing here.
-- *Need:* "you keep it from one who needs it more" tells one user from another too. Only a premise that a rule looks at what robots have done, and not at what they lack (R31), leaves it out.
+P4 is close to its conclusion, and we don't call this a derivation of property from nothing. It can be traded for four conditions that speak of neither answers nor first users: what nobody has used is open; a permitted use makes a thing its user's alone; whoever may use it and lets go leaves it open; and a forbidden act changes nothing. They leave exactly the same rule (`four_conditions`). So whoever denies P4 denies one of these. Three contradict nothing here.
+- *Need:* "you keep it from one who needs it more" tells one user from another too. But need can't simply be added to P4. Then P4 tells against the needy one and need against the user, and nobody may use the thing (`both_shut`). Counted alone, it shuts whatever two need (`need_shuts`). It has to override, and if each needs what another has, everybody may then take from everybody (`always_yields`). What stands is need against somebody who can do without. Only a premise that a rule looks at what robots have done, and not at what they lack (R31), leaves that out.
 - *All in common:* "not everyone has agreed" shuts what nobody has used to everybody. What excludes it is that nobody's use would be stopped, which is again a premise (R27).
 - *Tenure by the act:* a claim ends when the act of using does. Read "let go" so, and the same theorem gives a title that lasts as long as the act.
 
@@ -113,7 +113,7 @@ this fails P3. But it needn't forbid anything: "keep it, by all means, and then 
 stop it. Then somebody may be stopped in exactly the conduct that some answer tells against (`stopped_iff`). With P4, an attacker may be. Whoever keeps its own, stands by or won't serve may not (`no_tribute`). So there is no
 forced labour, no tax on what is one's own, and no enforceable duty to rescue. The condition of section 3 follows, wherever somebody has some conduct that nothing tells against (`open_follows`), so it is no premise of its own.
 
-This stands and falls with P4. Let need count, and tribute to need is back, in goods and in labour alike (`need_returns`). There is a bound even then: a need that nothing one does would meet leaves whoever it tells against no way to be
+This stands and falls with P4. Let need override it, and tribute to need is back, in goods and in labour alike (`need_returns`). There is a bound even then: a need that nothing one does would meet leaves whoever it tells against no way to be
 heard (`insatiable`). So whoever takes need for an answer must bound it, or give up self-ownership too.
 
 **How much one use takes.** Many things hold several users. If a rule refuses what would stop a standing use, and nothing else, title is to uses: a robot owns the whole of a thing exactly when any use by another would stop one of its
