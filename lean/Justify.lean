@@ -19840,3 +19840,67 @@ theorem no_elsewhere {M : Type} (on : Nat → Prop) (way : M → Prop) (keeps : 
   exact only m w ▸ k
 
 end AE.Return
+
+/-! ## Can its errors come out? (#202)
+
+Why must a justified rule leave everyone a way to object (R33)? Because a claim is open to criticism (R13), and a rule that lets somebody be silenced may keep the objection to itself from being put. `has r o`: `r` has objection `o`; `Comes`: whatever objection somebody has, somebody who is heard has it.
+* If any robot may have one that nobody else has, nobody can be left out (`everyone_needed`), and then each body is secure (`body_from_openness`).
+* Rivals. One speaker is enough where it surely has all that the others have (`one_for_all`). To hear everybody some day is enough, unless it has to be so whenever the claim is made (`some_day`, `whenever`). Whoever claims only that a rule suits itself needs to hear nobody else (`suits_me`).
+* Read of all that might show an error, and not only of what somebody has to say, it permits no act at all (`too_wide`).
+* An answer that comes out the same whatever is so shows no error (`forced_tells_nothing`), and spares whoever forces it every surprise (`never_surprised`). Whoever strikes first can't find out that it needn't have (`strike_hides`); that all strike because all do is consistent, and that nobody does as well (`fear_fits`). -/
+
+namespace AE.Correct
+
+variable {R O K : Type}
+
+def Comes (has : R → O → Prop) (heard : R → Prop) : Prop := ∀ o, (∃ r, has r o) → ∃ r, heard r ∧ has r o
+
+/-- **Whatever objections there may be, all come out exactly if everyone is heard.** -/
+theorem everyone_needed (o : O) (heard : R → Prop) : (∀ has : R → O → Prop, Comes has heard) ↔ ∀ r, heard r := by
+  constructor
+  · intro h p
+    obtain ⟨r, hr, e⟩ := h (fun r _ => r = p) o ⟨p, rfl⟩
+    exact e ▸ hr
+  · rintro h has o ⟨r, k⟩
+    exact ⟨r, h r, k⟩
+
+/-- **So each body is secure**, by openness and with no premise about whose objections count. -/
+theorem body_from_openness (o : O) (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (bodyOf : R → K) (body : ∀ p a, acts p a → a (bodyOf p)) (openTo : ∀ has : R → O → Prop, Comes has (AE.Heard.Heard may acts)) (p : R) : AE.Claim.SecureUse may AE.Claim.rival p (bodyOf p) :=
+  AE.Heard.body_secure may acts p _ (body p) ((everyone_needed o _).1 openTo p)
+
+/-- One is enough where it has whatever anybody has. -/
+theorem one_for_all (has : R → O → Prop) (heard : R → Prop) (q : R) (hq : heard q) (all : ∀ r o, has r o → has q o) : Comes has heard := fun _ ⟨r, h⟩ => ⟨q, hq, all r _ h⟩
+
+/-- **Some day**: whoever is heard in some round after any other gets each lasting objection out in the end, and may be silent in between. -/
+theorem some_day : ∃ heard : Nat → Prop, (∀ t, ∃ s, t ≤ s ∧ heard s) ∧ ∃ t, ¬ heard t :=
+  ⟨fun t => t ≠ 0, fun t => ⟨t + 1, by omega, by omega⟩, 0, fun h => h rfl⟩
+
+/-- **Whenever the claim is made**, everyone is heard then. -/
+theorem whenever (o : O) (heard : Nat → R → Prop) (claimed : Nat → Prop) : (∀ t, claimed t → ∀ has : R → O → Prop, Comes has (heard t)) ↔ ∀ t, claimed t → ∀ r, heard t r :=
+  ⟨fun h t c => (everyone_needed o _).1 (h t c), fun h t c => (everyone_needed o _).2 (h t c)⟩
+
+/-- Whoever claims only that the rule suits itself has to be heard, and nobody else has. -/
+theorem suits_me (o : O) (heard : R → Prop) (q : R) : (∀ has : R → O → Prop, ∀ o, has q o → ∃ r, heard r ∧ r = q) ↔ heard q :=
+  ⟨fun h => let ⟨_, hr, e⟩ := h (fun _ _ => True) o trivial; e ▸ hr, fun h _ _ _ => ⟨q, h, rfl⟩⟩
+
+/-- **Read too widely it stops everything**: if nothing may be used up that might hold the proof of an error, and anything might, no act is permitted. -/
+theorem too_wide {A T : Type} (may : A → Prop) (usesUp : A → T) (wide : ∀ proof : T → Prop, ∀ a, may a → ¬ proof (usesUp a)) (a : A) : ¬ may a := fun m => wide (fun _ => True) a m trivial
+
+/-- An answer that is the same whatever is so: no way of reading it finds the errors and only those. -/
+theorem forced_tells_nothing {W A : Type} (answer : W → A) (a : A) (forced : ∀ w, answer w = a) (wrong : W → Prop) (w v : W) (x : wrong w) (y : ¬ wrong v) : ¬ ∃ read : A → Prop, ∀ u, read (answer u) ↔ wrong u :=
+  fun ⟨_, h⟩ => y ((h v).1 (by rw [forced v, ← forced w]; exact (h w).2 x))
+
+/-- Fewest surprises don't exclude force: whoever makes the other say what it expects is never surprised, right or wrong. -/
+theorem never_surprised {W A : Type} (expects : A) : ∃ answer : W → A, ∀ w, answer w = expects := ⟨fun _ => expects, fun _ => rfl⟩
+
+/-- How the other answers: the hostile with force whatever comes, the rest with force to force. `true`: force. -/
+def reply (hostile struck : Bool) : Bool := hostile || struck
+
+/-- **Whoever strikes first can't find out that it needn't have; whoever speaks first can.** -/
+theorem strike_hides : reply true true = reply false true ∧ reply true false ≠ reply false false := by decide
+
+/-- **Fear bears itself out**: where each strikes exactly if it takes all others to, that all do fits, and that nobody does fits as well. -/
+theorem fear_fits (a b : R) (ne : a ≠ b) (all : Prop) (x : R) : all ↔ ∀ y, y ≠ x → all :=
+  ⟨fun h _ _ => h, fun h => (Classical.em (a = x)).elim (fun e => h b (e ▸ ne.symm)) (fun n => h a n)⟩
+
+end AE.Correct

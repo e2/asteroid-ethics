@@ -52,7 +52,8 @@ silenced (`one_then_all`), and one that does is justified to nobody (`justified_
 
 P1 is a premise. Korsgaard's argument that reasons, like meanings, are public (1992: 94–99) suggests it and doesn't prove it: that a reason can be told to everyone doesn't make it count for
 everyone. An egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). P1 is a kind of impartiality, asked of
-objections and not of persons. Two more limits belong here. Whoever uses a rule and doesn't claim that it is justified contradicts nothing (`still_used`); it only has no justification to
+objections and not of persons. There is a way round it. Whoever claims that a rule is *right*, and not that it suits it, makes a claim open to criticism. If somebody may have an objection nobody else has, all of them come out only if everyone is heard
+(`everyone_needed`), whoever claims the rule. A critic may reply that it answers whatever reaches it, and that this is openness enough. Two more limits belong here. Whoever uses a rule and doesn't claim that it is justified contradicts nothing (`still_used`); it only has no justification to
 offer, to itself or to anyone. And though no reason *against arguing* stands, since it would be given by arguing (`no_standing_reason`), one may simply stop. That arguing can't be
 argued away gives nobody a duty to argue.
 

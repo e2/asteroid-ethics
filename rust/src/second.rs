@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#201). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#202). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2184,6 +2184,33 @@ fn every_return() -> Check {
     Ok(cases)
 }
 
+/// Can its errors come out? (#202): three robots, two objections, every way they may be spread and every choice of who is heard. All come out however they are
+/// spread exactly if everyone is heard; for a given spread, exactly if nobody unheard has one that nobody heard has.
+fn errors_come_out() -> Check {
+    let mut cases = 0;
+    for heard in 0..8u32 {
+        let mut always = true;
+        for has in 0..64u32 {
+            cases += 1;
+            let whose = |o: u32| (0..3).filter(|r| has >> (2 * r + o) & 1 == 1).fold(0u32, |m, r| m | 1 << r);
+            let comes = (0..2).all(|o| whose(o) == 0 || whose(o) & heard != 0);
+            let lost = (0..3).any(|r| heard >> r & 1 == 0 && (0..2).any(|o| whose(o) >> r & 1 == 1 && whose(o) & heard == 0));
+            if comes == lost {
+                return fail("lost", (heard, has));
+            }
+            let one = (0..3).any(|q| heard >> q & 1 == 1 && (0..2).all(|o| whose(o) == 0 || whose(o) >> q & 1 == 1));
+            if one && !comes {
+                return fail("one for all", (heard, has));
+            }
+            always &= comes;
+        }
+        if always != (heard == 7) {
+            return fail("everyone", heard);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2468,7 +2495,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 66] = [
+    let checks: [(&str, &str, fn() -> Check); 67] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2535,6 +2562,7 @@ pub fn report() -> String {
         ("which answers can count", "#199", which_answers),
         ("need against surplus", "#200", need_against_surplus),
         ("is every return a new use", "#201", every_return),
+        ("can its errors come out", "#202", errors_come_out),
     ];
     for (what, result, check) in checks {
         out += &match check() {

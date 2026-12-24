@@ -196,6 +196,7 @@ on its own line.
 | Which answers can count (#199) | R5, R19, R21, R31, R34, R35, F4 |
 | Need against surplus (#200) | R25, R31, R34, R35 |
 | Is every return a new use? (#201) | R13, R23, R36, F1, F6 |
+| Can its errors come out? (#202) | R13, R23, R25, R32, R33, F6 |
 <!-- roots:end -->
 
 ## The premises
@@ -424,6 +425,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #199 | result | Which answers can count |
 | #200 | result | Need against surplus |
 | #201 | result | Is every return a new use? |
+| #202 | result | Can its errors come out? |
 
 ## The dependencies
 
@@ -446,6 +448,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | R11 | gives in part | R16 + F9 | for goods that can serve in arguing: `argued_from`, `not_argued_from` |
 | R30 | gives in part | R34 | where a rule's conditions are the answers that count: `answered_iff_tight` |
 | R36 | gives in part | R13 + R23 | for the pauses that replies make, and so by R23 for every use: `from_replies` |
+| R33 | gives in part | R13 + R25 | if a claim is open only when its rule keeps nobody from objecting, and whenever it is made: `body_from_openness`, `whenever` |
 | R35 | supports | R27 + R31 | they leave out ownership in common and need, its likeliest rivals |
 | R10 | gives in part | F8 | for a robot that holds its goods for a principal |
 | #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
@@ -602,6 +605,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #199 | used by | R5 + R19 + R21 + R31 + R34 + R35 + F4 | `both_shut`, `four_conditions` |
 | #200 | used by | R25 + R31 + R34 + R35 | `steady`, `drained`, `no_bound`, `why_me` |
 | #201 | used by | R13 + R23 + R36 + F1 + F6 | `reply_ends`, `from_replies`, `no_elsewhere` |
+| #202 | used by | R13 + R23 + R25 + R32 + R33 + F6 | `everyone_needed`, `body_from_openness`, `whenever` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
