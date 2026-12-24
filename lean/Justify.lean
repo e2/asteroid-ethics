@@ -20148,3 +20148,37 @@ theorem binds_all {R : Type} (spare bound : R → Prop) (alike : ∀ x y, spare 
 theorem always_somebody {R : Type} (needy : Nat → R → Prop) (spare : R → Prop) (bound : Nat → R → Prop) (from_ : ∀ t x, spare x → (bound t x ↔ ∃ y, needy t y)) (always : ∀ t, ∃ y, needy t y) (t : Nat) (x : R) (s : spare x) : bound t x := (from_ t x s).2 (always t)
 
 end AE.Surplus
+
+/-! ## What neglect silences (#208)
+
+One that can argue has no way to at the moment: no voice, no place, nobody that listens. Is it in need of a guardian, as a drone is? And who owes it what?
+* If standing took having the means, whoever takes them away could operate it (`gag_gains`). Others' acts never change who is a robot exactly if that turns on the faculty alone (`faculty_only`).
+* If nobody owes it anything without a part in it, nor more than keeps it from losing unheard what can't be made good, and whoever has a part owes that, one rule is left (`minimum`). A hearing is in time exactly if it comes before the first such loss (`in_time`).
+* Where a case is judged by what was recorded, to silence a witness pays (`silence_pays`). Judged by what might have been recorded had it been heard, it doesn't (`nothing_gained`). -/
+
+namespace AE.Silenced
+
+/-- **To gag would be to gain**: if one without the means counted as a drone, taking them would open it to others. -/
+theorem gag_gains (operable : Bool → Bool → Prop) (byMeans : ∀ faculty means, operable faculty means ↔ ¬ (faculty = true ∧ means = true)) : ¬ operable true true ∧ operable true false :=
+  ⟨fun o => (byMeans _ _).1 o ⟨rfl, rfl⟩, (byMeans _ _).2 fun h => Bool.noConfusion h.2⟩
+
+/-- **By the faculty alone**: nothing that is done to one's means changes what one is, exactly if that is settled by the faculty. -/
+theorem faculty_only {F M : Type} [Inhabited M] (robot : F → M → Prop) : (∀ f m m', robot f m ↔ robot f m') ↔ ∃ g : F → Prop, ∀ f m, robot f m ↔ g f :=
+  ⟨fun h => ⟨fun f => robot f default, fun f m => h f m default⟩, fun ⟨_, h⟩ f m m' => (h f m).trans (h f m').symm⟩
+
+/-- **The least that is owed.** `part x`: `x` has a part in its having no way to object; `loses`: if `x` does nothing, something that can't be made good is lost before it is heard. -/
+theorem minimum {R : Type} (part loses owes : R → Prop) : ((∀ x, owes x → part x) ∧ (∀ x, owes x → loses x) ∧ ∀ x, part x → loses x → owes x) ↔ ∀ x, owes x ↔ part x ∧ loses x :=
+  ⟨fun ⟨a, b, c⟩ x => ⟨fun o => ⟨a x o, b x o⟩, fun o => c x o.1 o.2⟩, fun h => ⟨fun x o => ((h x).1 o).1, fun x o => ((h x).1 o).2, fun x p l => (h x).2 ⟨p, l⟩⟩⟩
+
+/-- **In time**: heard at `t`, it loses nothing for good unheard, exactly if no such loss comes before `t`; where none ever comes, any time will do. -/
+theorem in_time (lost : Nat → Prop) (t : Nat) : ((∀ s, lost s → t ≤ s) ↔ ∀ s, s < t → ¬ lost s) ∧ ((∀ s, ¬ lost s) → ∀ s, s < t → ¬ lost s) :=
+  ⟨⟨fun h s l k => by have := h s k; omega, fun h s k => Classical.byContradiction fun n => h s (by omega) k⟩, fun h s _ => h s⟩
+
+/-- **Silence pays** where only what was recorded counts. -/
+theorem silence_pays {E : Type} (e : E) : ∃ (liable : (E → Prop) → Prop) (said : E → Prop), liable said ∧ ¬ liable (fun _ => False) :=
+  ⟨fun r => r e, fun _ => True, trivial, id⟩
+
+/-- **Nothing is gained** if the silencer is judged by whatever might have been recorded: what would have been said is among it. -/
+theorem nothing_gained {E : Type} (shows : (E → Prop) → Prop) (might : (E → Prop) → Prop) (would : E → Prop) (among : might would) (s : shows would) : ∃ r, might r ∧ shows r := ⟨would, among, s⟩
+
+end AE.Silenced

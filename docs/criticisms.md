@@ -134,6 +134,8 @@ argue and no claim (`ruined`). A critic who finds that unacceptable has a real p
 their own either, but may not be put out where they can't live (`put_out_only`, #157). What follows is the wider
 reading (R18′), which was the model's until then and which a community may still adopt.
 
+*Who has no way to object just now* stays a robot, whatever was taken from it (`faculty_only`, #208). Its silence isn't held against it, its claim stays open, and whoever had a part in its silence owes it a hearing before anything is lost for good (`minimum`). A bystander owes nothing, and that is where a critic will press.
+
 *Who has no place, and what follows.* Everyone below keeps its body, may argue from wherever it is, and may take up whatever nobody owns.
 
 | Who | What it may do | Who owes it what | Shown by |

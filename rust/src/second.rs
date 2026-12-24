@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#207). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#208). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2384,6 +2384,33 @@ fn surplus_claims() -> Check {
     Ok(cases)
 }
 
+/// What neglect silences (#208): every rule for who owes one that has no way to object a hearing, by whether they have a part in that and whether it would lose
+/// something for good unheard: one meets the three conditions. And over eight rounds, every set of rounds with such a loss: a hearing is in time exactly if it
+/// comes no later than the first.
+fn silencing() -> Check {
+    let (mut cases, mut meet) = (0, 0);
+    for owes in 0..16u32 {
+        cases += 1;
+        let o = |part: u32, loses: u32| owes >> (2 * part + loses) & 1 == 1;
+        if !o(0, 0) && !o(0, 1) && !o(1, 0) && o(1, 1) {
+            meet += 1;
+        }
+    }
+    if meet != 1 {
+        return fail("one rule", meet);
+    }
+    for lost in 0..256u32 {
+        for heard in 0..=8u32 {
+            cases += 1;
+            let unheard = (0..heard.min(8)).any(|s| lost >> s & 1 == 1);
+            if unheard == (lost == 0 || heard <= lost.trailing_zeros()) {
+                return fail("in time", (lost, heard));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2668,7 +2695,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 72] = [
+    let checks: [(&str, &str, fn() -> Check); 73] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2741,6 +2768,7 @@ pub fn report() -> String {
         ("what openness says of the answers", "#205", openness_floor),
         ("the second kidney", "#206", second_kidney),
         ("claims on what others have to spare", "#207", surplus_claims),
+        ("what neglect silences", "#208", silencing),
     ];
     for (what, result, check) in checks {
         out += &match check() {

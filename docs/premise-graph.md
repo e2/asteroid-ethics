@@ -202,6 +202,7 @@ on its own line.
 | What openness says of the answers (#205) | R18, R31, R33, R35, R37, F3, F6 |
 | The second kidney (#206) | R15, R23, R25, R31, R33, R34, R35, F6 |
 | Claims on what others have to spare (#207) | R25, R27, R31, R34, R35 |
+| What neglect silences (#208) | R13, R15, R21, R25, R31, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -437,6 +438,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #205 | result | What openness says of the answers |
 | #206 | result | The second kidney |
 | #207 | result | Claims on what others have to spare |
+| #208 | result | What neglect silences |
 
 ## The dependencies
 
@@ -623,6 +625,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #205 | used by | R18 + R31 + R33 + R35 + R37 + F3 + F6 | `title_left`, `need_silences`, `floor` |
 | #206 | used by | R15 + R23 + R25 + R31 + R33 + R34 + R35 + F6 | `no_part_alone`, `surely_spare`, `guarding_silences` |
 | #207 | used by | R25 + R27 + R31 + R34 + R35 | `bound_iff`, `saver_pays`, `always_somebody` |
+| #208 | used by | R13 + R15 + R21 + R25 + R31 + R33 | `faculty_only`, `minimum`, `nothing_gained` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
