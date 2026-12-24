@@ -19112,3 +19112,44 @@ theorem favoured : ∃ (allows : Unit → Bool → Prop) (means : Bool → Bool 
   ⟨fun _ u => u = true, fun p u => u = p, fun _ p => p = true, fun _ _ => True, fun _ _ h _ hu => hu.trans h, rfl, fun h => Bool.noConfusion (h false false rfl), fun _ => trivial, fun h => Bool.noConfusion (h false trivial)⟩
 
 end AE.Asked
+
+/-! ## An objection counts the same whoever raises it (#192)
+
+Korsgaard: reasons are public, as meanings are. What does that give? `raises q o`: `q` can put objection `o`; `answered q o`: it has been answered, in what is said to `q`; a rule is justified to `q` if whatever `q` can put is answered (`JustTo`). `ob p`: "`p` may not even object".
+* If `q` can put `p`'s objection and it counts, a rule justified to `q` leaves `p` its means (`raised_for_another`). So what is justified to one passes the test (`one_then_all`), and what fails it is justified to nobody, those it favours included (`justified_to_nobody`).
+* That it can be *said* to all isn't enough: if each needs an answer only to what silences itself, the favoured are content and the test fails (`only_told`). That is the egoist, and it contradicts nothing.
+* Nothing is silenced in what never argues (`nothing_to_silence`), so speaking for others doesn't widen who is covered. And a rule justified to nobody can still be used (`still_used`). -/
+
+namespace AE.Raised
+
+open AE.Form (permitsAct passesT)
+
+variable {N P U O : Type}
+
+/-- Justified to `q`: whatever `q` can put is answered. -/
+def JustTo (raises answered : P → O → Prop) (q : P) : Prop := ∀ o, raises q o → answered q o
+
+/-- **An objection put for another.** -/
+theorem raised_for_another (allows : N → U → Prop) (means : P → U → Prop) (n : N) (raises answered : P → O → Prop) (ob : P → O) (counts : ∀ q p, answered q (ob p) → permitsAct allows n (means p)) (q p : P) (can : raises q (ob p)) (j : JustTo raises answered q) :
+    permitsAct allows n (means p) := counts q p (j _ can)
+
+/-- **Justified to one, it passes the test.** -/
+theorem one_then_all (allows : N → U → Prop) (means : P → U → Prop) (n : N) (raises answered : P → O → Prop) (ob : P → O) (counts : ∀ q p, answered q (ob p) → permitsAct allows n (means p)) (pub : ∀ q p, raises q (ob p)) (q : P) (j : JustTo raises answered q) :
+    passesT allows means n := fun p => raised_for_another allows means n raises answered ob counts q p (pub q p) j
+
+/-- **What fails the test is justified to nobody**, those it favours included. -/
+theorem justified_to_nobody (allows : N → U → Prop) (means : P → U → Prop) (n : N) (raises answered : P → O → Prop) (ob : P → O) (counts : ∀ q p, answered q (ob p) → permitsAct allows n (means p)) (pub : ∀ q p, raises q (ob p)) (fails : ¬ passesT allows means n) (q : P) :
+    ¬ JustTo raises answered q := fun j => fails (one_then_all allows means n raises answered ob counts pub q j)
+
+/-- **Being told isn't enough** (the egoist): all may put every objection, each is owed an answer to its own only, and a privilege is justified to the one it favours. -/
+theorem only_told : ∃ (allows : Unit → Bool → Prop) (means raises answered : Bool → Bool → Prop), (∀ q p, raises q p) ∧ (∀ p, answered p p → permitsAct allows () (means p)) ∧ JustTo raises answered true ∧ ¬ passesT allows means () :=
+  ⟨fun _ u => u = true, fun p u => u = p, fun _ _ => True, fun q _ => q = true, fun _ _ => trivial, fun _ h _ hu => hu.trans h, fun _ _ => rfl, fun h => Bool.noConfusion (h false false rfl)⟩
+
+/-- What uses nothing to object, because it never will, isn't silenced by any rule. -/
+theorem nothing_to_silence (allows : N → U → Prop) (means : P → U → Prop) (n : N) (p : P) (never : ∀ u, ¬ means p u) : permitsAct allows n (means p) := fun u h => absurd h (never u)
+
+/-- **What is left**: objections count whoever puts them, the rule is justified to nobody, and it is used on all the same. -/
+theorem still_used : ∃ (allows : Unit → Bool → Prop) (means raises answered : Bool → Bool → Prop) (usedOn : Bool → Prop), (∀ q p, raises q p) ∧ (∀ q p, answered q p → permitsAct allows () (means p)) ∧ (∀ q, ¬ JustTo raises answered q) ∧ ∀ p, usedOn p :=
+  ⟨fun _ u => u = true, fun p u => u = p, fun _ _ => True, fun _ p => p = true, fun _ => True, fun _ _ => trivial, fun _ _ h _ hu => hu.trans h, fun _ j => Bool.noConfusion (j false trivial), fun _ => trivial⟩
+
+end AE.Raised

@@ -1137,10 +1137,10 @@ What it adds: a clean separation of access from title, which is the one the mode
 
 What it adds: the clearest statement by Hoppe that first use can give less than the whole thing. It corrects a conclusion the project had drawn too quickly (#77).
 
-## Korsgaard, constitutivism and "shmagency", through others (1996–2018)
+## Korsgaard, constitutivism and "shmagency" (1992–2022)
 
-*The Sources of Normativity* (1996), *Self-Constitution* (2009) and Enoch's "Agency, Shmagency" (2006) are **not read**: the copies found refused a reading tool on 24 December 2026. Known here through two entries of the *Stanford Encyclopedia of Philosophy*, "Constructivism in Metaethics" (revised 2025) and
-"Transcendental Arguments" (Stern and Cheng, revised 2023), and two papers in *Manuscrito* 41(4), 2018: Ferrero, "Inescapability Revisited", and Paakkunainen, "Doing Away with the 'Shmagency' Objection to Constitutivism". All four read in part, through a tool that gave the first part of each word for word; without pages. Rows are KO1–KO6, FE1–FE3 and PK1.
+*The Sources of Normativity* is read in its first form, the Tanner Lectures of 1992 (12: 19–112): lecture IV, pp. 77–108, in full, the rest not. The longer book (1996), *Self-Constitution* (2009) and Enoch's "Agency, Shmagency" (2006) are **not read**: the copies found refused a reading tool on 24 December 2026. The rest is known here through two entries of the *Stanford Encyclopedia of Philosophy*, "Constructivism in Metaethics" (revised 2025) and
+"Transcendental Arguments" (Stern and Cheng, revised 2023), and two papers in *Manuscrito* 41(4), 2018: Ferrero, "Inescapability Revisited", and Paakkunainen, "Doing Away with the 'Shmagency' Objection to Constitutivism". All four read in part, through a tool that gave the first part of each word for word; without pages. Rows are KO1–KO6, FE1–FE3 and PK1, and KS1–KS7 for the lecture.
 Korsgaard's Dewey Lecture, "Thinking in Good Company" (2022), is read in full, from the author's typescript. It is a memoir and has no argument about agency or about public reasons; two remarks bear on the model (KD1, KD2).
 
 | | Claim | Kind | Where it stands |
@@ -1155,12 +1155,19 @@ Korsgaard's Dewey Lecture, "Thinking in Good Company" (2022), is read in full, f
 | FE2 | How does one get "from the 'must' of constitution to the 'should' of unconditional authority"? | B | **agreed that it is open**: here it is `binds_passes`, a premise |
 | FE3 | Inescapable inside an enterprise isn't indispensable: one may leave it | A | **agreed** (`may_stop`): asking is inescapable to whoever asks, and going on isn't. So no duty to stay alive or to argue follows (#186) |
 | PK1 | Paakkunainen: the demand for a reason to be an agent may make sense and still be misplaced | A | **consistent**: whoever gives no reason has raised no objection (#191) |
+| KS1 | The mind is reflective: it "cannot settle for perception and desire", it "needs a reason" (p. 79) | A | **consistent, not used**. It is a fact about what acts on reasons; the model starts later, with those that argue |
+| KS2 | That a free will must have a law doesn't settle "the domain over which the law of the free will must range": the moment, one's own life, or every rational being (pp. 81–82) | A | **agrees**: whose means a rule must leave is a choice of test (`passesQ`, `smaller_passes_more`), and the widest is a premise |
+| KS3 | Consistency "does not force me to share in your reasons or make your humanity normative for me"; said against Nagel and Gewirth (p. 93) | B | **agrees** with justification.md §8 on Gewirth, and is why #161 needs impartiality |
+| KS4 | Reasons are relational, as meanings are: "it takes two to make a reason"; no reason is in principle private (pp. 94–96) | A | **used in part** (#192): what justifies can be told to anyone, and objected to by anyone. By itself it isn't enough (`only_told`) |
+| KS5 | "By calling out your name, I have obligated you": one may walk on, but not as before (p. 97) | A | **not taken over**: a hearing may be asked for and refused (#147), and nobody owes help (R31). That reasons are met with reasons is all #191 needs |
+| KS6 | "How would you like it if someone did that to you?" fails only for one who says "But then I am me, after all", and "the argument never really fails in that way" (pp. 98–99) | A | **counter-model** (`only_told`): it can fail so without contradiction. Hearing the words shows that they are understood, and not that they count. That they count whoever says them is a reading (#192) |
+| KS7 | An animal's cries "are no more mere noise than the words of a person"; it obligates "in exactly the same way" (p. 106) | B | **doesn't follow here** (`nothing_to_silence`): a cry can't be answered or withdrawn, and what never argues isn't silenced (#145, #147). It bears on criticism 9, which stands |
 | KD1 | Is "adult" an ideal, so that everyone of an age is to be respected "whether they fully exhibit all the properties of an adult or not", or does it go by what somebody actually is "if you decide" it has the properties? (Dewey Lecture, p. 21) | A | **answered**: the kinds go by facts, whether one can argue, now or some day, and not by age (#188). The worry in "if you decide" is who decides: it is for whoever acts to show (#156), by a test of conduct that no thesis can fail (#147) |
 | KD2 | Rejects accounts that ground ethics in values or reasons "supposed to exist independently of us"; grounds it in practical reason (Dewey Lecture, p. 15) | A | **consistent**: the model supposes no such values. It doesn't claim to ground ethics in reason alone, since the bridge is a premise (§9) |
 
 ## Not yet read
 
-Korsgaard herself: *The Sources of Normativity* (the Tanner Lectures are said to be free at Harvard's DASH), above all the argument that reasons are public, which bears on `hear` in #191; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
+Korsgaard: lectures I–III of *The Sources of Normativity* and the book's replies to Cohen, Geuss, Nagel and Williams, which may take up the egoist of #192; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
 and "Shmagency Revisited" (2011); Ferrero, "Constitutivism and the Inescapability of Agency" (2009); Silverstein, "The Shmagency Question" (2015).
 
 Next to read and encode:

@@ -208,6 +208,7 @@ digraph premises {
   "#189" [fillcolor="#dddddd", color="#555555", label=<<b>#189</b><br/>A drone that<br/>nobody wants>];
   "#190" [fillcolor="#dddddd", color="#555555", label=<<b>#190</b><br/>Guardians among<br/>the rules of force>];
   "#191" [fillcolor="#dddddd", color="#555555", label=<<b>#191</b><br/>Whoever asks>];
+  "#192" [fillcolor="#dddddd", color="#555555", label=<<b>#192</b><br/>An objection counts the<br/>same whoever raises it>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1183,6 +1184,12 @@ digraph premises {
   "closure" -> j157 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "use" -> j157 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j157 -> "#191" [color="#2b62b5", penwidth=1.3];
+  j158 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "F1" -> j158 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R23" -> j158 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "closure" -> j158 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "use" -> j158 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j158 -> "#192" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

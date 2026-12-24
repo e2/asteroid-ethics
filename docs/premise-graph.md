@@ -184,6 +184,7 @@ on its own line.
 | A drone that nobody wants (#189) | R5, R7″, R18, R31 |
 | Guardians among the rules of force (#190) | R5, R15, R18, R19, R21, R25, R28, R31 |
 | Whoever asks (#191) | closure, use, R23, F1 |
+| An objection counts the same whoever raises it (#192) | closure, use, R23, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -397,6 +398,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #189 | result | A drone that nobody wants |
 | #190 | result | Guardians among the rules of force |
 | #191 | result | Whoever asks |
+| #192 | result | An objection counts the same whoever raises it |
 
 ## The dependencies
 
@@ -562,6 +564,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #189 | used by | R5 + R7″ + R18 + R31 | `least_ask`, `too_little`, `harm_costs`, `by_the_round`, `none_left` |
 | #190 | used by | R5 + R15 + R18 + R19 + R21 + R25 + R28 + R31 | `as_anyone`, `out_or_for_good`, `order_only` |
 | #191 | used by | F1 + R23 + closure + use | `someone_left`, `to_each`, `binds_passes` |
+| #192 | used by | F1 + R23 + closure + use | `one_then_all`, `justified_to_nobody` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
