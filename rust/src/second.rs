@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#185). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#186). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1513,6 +1513,55 @@ fn aided() -> Check {
     Ok(cases)
 }
 
+/// A "no" cried out in panic (#186): three ways things may be, in which it may be in danger, the "no" may be its word, and asking again may do; a grip
+/// that takes nothing but its say, and an operation that takes a part of its body too. And every run of five words, clear or not.
+fn cried_no() -> Check {
+    let mut cases = 0;
+    let bits = || 0..8u32;
+    for (could, danger, own, answers) in bits().skip(1).flat_map(|c| bits().flat_map(move |d| bits().flat_map(move |o| bits().map(move |a| (c, d, o, a))))) {
+        cases += 1;
+        let ways = || (0..3).filter(|w| could >> w & 1 == 1);
+        let is = |set: u32, w: u32| set >> w & 1 == 1;
+        // losses: 1 its say, 2 a part of the body, 4 its life; acts: 0 left alone, 1 asked again, 2 a grip, 3 an operation
+        let loses = |act: u32, w: u32| match act {
+            0 => 7 * is(danger, w) as u32,
+            1 => 7 * (is(danger, w) && !is(answers, w)) as u32,
+            2 => is(own, w) as u32,
+            _ => is(own, w) as u32 | 2,
+        };
+        let no_worse = |a: u32, b: u32| ways().all(|w| loses(a, w) & !loses(b, w) == 0);
+        let may = |act: u32| no_worse(act, 0) && (0..act).all(|m| !no_worse(m, act));
+        let asking_does = ways().all(|w| !is(danger, w) || is(answers, w));
+        let at_all = ways().any(|w| is(danger, w));
+        // the grip: in danger wherever the "no" may be its word, perhaps in danger at all, and no time to ask
+        if may(2) != (ways().all(|w| !is(own, w) || is(danger, w)) && at_all && !asking_does) {
+            return fail("an unclear no", (could, danger, own, answers));
+        }
+        // an operation isn't done where a grip does as well, and here it always does
+        if may(3) {
+            return fail("more than is needed", (could, danger, own, answers));
+        }
+        // with no cry a doubt about the danger is enough
+        if own == 0 && may(2) != (at_all && !asking_does) {
+            return fail("nothing said", (could, danger, answers));
+        }
+    }
+    for code in 0..5u32.pow(5) {
+        cases += 1;
+        let said: Vec<u32> = (0..5).map(|t| code / 5u32.pow(t) % 5).collect(); // 0 nothing, 1 and 2 a clear no and yes, 3 and 4 unclear ones
+        let mut word = 0;
+        for s in &said {
+            if (1..3).contains(s) {
+                word = *s;
+            }
+        }
+        if word != said.iter().rev().copied().find(|s| *s == 1 || *s == 2).unwrap_or(0) {
+            return fail("its word", said);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1797,7 +1846,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 50] = [
+    let checks: [(&str, &str, fn() -> Check); 51] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1848,6 +1897,7 @@ pub fn report() -> String {
         ("who bears a doubt", "#183", who_bears_doubt),
         ("doing the like oneself", "#184", doing_the_like),
         ("help among the rules of force", "#185", aided),
+        ("a no cried out in panic", "#186", cried_no),
     ];
     for (what, result, check) in checks {
         out += &match check() {

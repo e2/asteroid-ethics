@@ -18689,3 +18689,78 @@ theorem word_against : lets ⟨⟨.fault, .unsure, 3, false, true⟩, .thing, tr
     lets ⟨⟨.fault, .now, 3, false, true⟩, .helped, true⟩ .hold = false ∧ lets ⟨⟨.fault, .now, 3, false, true⟩, .helped, false⟩ .harm = true := by decide
 
 end AE.Aided
+
+/-! ## A "no" cried out in panic (#186)
+
+#181 leaves alone whoever refused. Somebody drowning cries "leave me", and others can't tell whether that is its word or the water's. `own w`: in `w` it is its word.
+* If only a word that is surely its own counts, nobody can refuse (`sure_word_empties`); if it doesn't count where it would be the worse for it, no refusal of help does (`content_empties`).
+* So a clear word is a bar (`answer_ends`), and an unclear one a doubt: to be touched against its word is a loss, `against`, and #181 then asks that it would surely lose as much if left alone, wherever that may be its word (`cry_iff`).
+  With no such cry a doubt about the danger is enough (`light_touch`).
+* An unclear cry never opens the way to anything that can't save it something (`saves_nothing`), and neither gives leave nor takes back what was said clearly (`unclear_changes_nothing`). -/
+
+namespace AE.Cry
+
+open AE.Unasked (NoWorse Unasked unasked_only)
+
+variable {W O L : Type}
+
+/-- **If only what is surely its word counts, nobody can refuse**, where of every "no" others can't rule out that it isn't. -/
+theorem sure_word_empties {N : Type} (could own : N → W → Prop) (doubt : ∀ n, ∃ w, could n w ∧ ¬ own n w) (n : N) : ¬ ∀ w, could n w → own n w :=
+  fun h => let ⟨w, c, x⟩ := doubt n; x (h w c)
+
+/-- **If a "no" doesn't count where it would be the worse for being left alone, none does**: the rule is the one for somebody that said nothing. `said o`: it said no to `o`. -/
+theorem content_empties (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (said may : O → Prop)
+    (u : Unasked could loses milder rest (fun o => said o ∧ ¬ (NoWorse could loses o rest ∧ ∀ m, milder m o → ¬ NoWorse could loses m o)) may) : Unasked could loses milder rest (fun _ => False) may :=
+  ⟨fun _ f => f.elim, u.spare, u.least, fun o _ n h => u.free o (fun r => r.2 ⟨n, h⟩) n h⟩
+
+/-- **What an unclear "no" does.** An act that takes nothing but its say, where the "no" is its word: it may be done exactly if, wherever that may be its word, it would lose as much when left alone, and nothing milder does as well. -/
+theorem cry_iff (could own : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest o : O) (may : O → Prop) (against : L) (u : Unasked could loses milder rest (fun _ => False) may)
+    (takes : ∀ w l, loses o w l ↔ l = against ∧ own w) : may o ↔ (∀ w, could w → own w → loses rest w against) ∧ ∀ m, milder m o → ¬ NoWorse could loses m o := by
+  rw [unasked_only could loses milder rest _ may u o]
+  constructor
+  · rintro ⟨_, n, h⟩; exact ⟨fun w c x => n w c against ((takes w against).2 ⟨rfl, x⟩), h⟩
+  · rintro ⟨n, h⟩
+    refine ⟨id, fun w c l t => ?_, h⟩
+    obtain ⟨rfl, x⟩ := (takes w l).1 t
+    exact n w c x
+
+/-- **It opens the way to nothing that can't save it something**, whatever is thought of the "no". -/
+theorem saves_nothing (could : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest : O) (refused may : O → Prop) (u : Unasked could loses milder rest refused may) (o : O) (more : milder rest o)
+    (idle : ∀ w, could w → ∀ l, loses rest w l → loses o w l) : ¬ may o := fun p =>
+  let ⟨w, c, l, a, b⟩ := AE.Unasked.own_sake could loses milder rest refused may u o more p
+  b (idle w c l a)
+
+/-- **Once it has answered, that is that**: when what others can tell leaves only ways in which the "no" is its word, it is left alone, whatever it loses. -/
+theorem answer_ends (could own : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest o : O) (may : O → Prop) (u : Unasked could loses milder rest (fun _ => ∀ w, could w → own w) may)
+    (answered : ∀ w, could w → own w) : ¬ may o := u.word o answered
+
+/-- What it has said in a round: nothing, or yes (`true`) or no, clearly or not. -/
+inductive Said where
+  | nothing
+  | clear (yes : Bool)
+  | unclear (yes : Bool)
+
+/-- Its word: what it last said clearly. -/
+def stands (first : Option Bool) : List Said → Option Bool
+  | [] => first
+  | .clear y :: l => stands (some y) l
+  | _ :: l => stands first l
+
+/-- **What is said unclearly neither gives leave nor takes back a word**, however often. -/
+theorem unclear_changes_nothing (l : List Said) (h : ∀ s, s ∈ l → ∀ y, s ≠ .clear y) (first : Option Bool) : stands first l = first := by
+  induction l with
+  | nil => rfl
+  | cons s l ih =>
+    have t := ih fun x m => h x (List.mem_cons_of_mem _ m)
+    cases s with
+    | nothing => exact t
+    | clear y => exact absurd rfl (h _ (List.mem_cons_self ..) y)
+    | unclear y => exact t
+
+/-- **A clear word takes the place of whatever was said before**. -/
+theorem clear_word (first : Option Bool) (l : List Said) (y : Bool) : stands first (l ++ [.clear y]) = some y := by
+  induction l generalizing first with
+  | nil => rfl
+  | cons s l ih => cases s <;> exact ih _
+
+end AE.Cry
