@@ -30,6 +30,8 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
 - **Title has a second route** (#66), which takes neither the test nor openness: security, extended from proposals to every permitted use by R23
   (arguing finds, it doesn't make), R24 (a permitted use may go on, which rests on publicity and R17), R21 (settled until changed), letting go, and that an unused good
   is open to all.
+- **A road from objections** (#192–#198) has five roots of its own, R32 to R36: whose objections count, what it is to be heard, that a prohibition needs an answer, which answer counts, and that a
+  pause doesn't end a use. It takes neither the test nor publicity. R35 carries title to goods, and is the one closest to what it gives.
 - **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
   lasts, among which the test alone doesn't choose; given F10, late force on a body fails (#94).
 
@@ -184,13 +186,13 @@ on its own line.
 | A drone that nobody wants (#189) | R5, R7″, R18, R31 |
 | Guardians among the rules of force (#190) | R5, R15, R18, R19, R21, R25, R28, R31 |
 | Whoever asks (#191) | closure, use, R23, F1 |
-| An objection counts the same whoever raises it (#192) | closure, use, R23, F1 |
-| What an objection needs (#193) | closure, use, R23, F1, F4, F6 |
-| "Why may I not use this?" (#194) | R5, R21, R30, R31, F4 |
-| When is a use over? (#195) | R5, R6, R15, R18, R25 |
-| The road from objections among the rules of force (#196) | R5, R15, R18, R20, R21, R23, R25, R28, R31, F1, F4, F6 |
-| "Pay or be seized" (#197) | R5, R21, R30, R31, F4, F6 |
-| A hold that nothing could end (#198) | R15, R18, R20, R25, R28 |
+| An objection counts the same whoever raises it (#192) | closure, use, R23, R32, F1 |
+| What an objection needs (#193) | closure, use, R23, R32, R33, F1, F4, F6 |
+| "Why may I not use this?" (#194) | R5, R34, R35, F4 |
+| When is a use over? (#195) | R5, R6, R15, R18, R25, R36 |
+| The road from objections among the rules of force (#196) | R5, R15, R18, R20, R21, R23, R25, R28, R31, R33, R34, R35, R36, F1, F4, F6 |
+| "Pay or be seized" (#197) | R5, R33, R34, R35, F4, F6 |
+| A hold that nothing could end (#198) | R15, R18, R20, R25, R28, R33 |
 <!-- roots:end -->
 
 ## The premises
@@ -244,6 +246,11 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R29 | reading | An act doesn't shield what must be taken to stop it |
 | R30 | normative | No idle prohibition |
 | R31 | normative | Acts, not circumstances, for permissions and duties |
+| R32 | normative | An objection counts for what it says |
+| R33 | normative | Being heard, whatever others may do |
+| R34 | normative | Every prohibition is answered |
+| R35 | normative | The answer that counts |
+| R36 | reading | A pause doesn't end a use |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -431,6 +438,8 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | R16 | gives | publicity + R17 | `publicity_by_use`, `count_agree_iff` |
 | R17 | supports | R3 | the contradiction is with the act of proposing: `coarse_self_violation` |
 | R11 | gives in part | R16 + F9 | for goods that can serve in arguing: `argued_from`, `not_argued_from` |
+| R30 | gives in part | R34 | where a rule's conditions are the answers that count: `answered_iff_tight` |
+| R35 | supports | R27 + R31 | they leave out ownership in common and need, its likeliest rivals |
 | R10 | gives in part | F8 | for a robot that holds its goods for a principal |
 | #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
 | #3 | used by | title + F3 + R16 | `counts_iff`, `verdict`; with a room kept open (R18′) title to the others rests on use (`forum_frees`) |
@@ -576,13 +585,13 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #189 | used by | R5 + R7″ + R18 + R31 | `least_ask`, `too_little`, `harm_costs`, `by_the_round`, `none_left` |
 | #190 | used by | R5 + R15 + R18 + R19 + R21 + R25 + R28 + R31 | `as_anyone`, `out_or_for_good`, `order_only` |
 | #191 | used by | F1 + R23 + closure + use | `someone_left`, `to_each`, `binds_passes` |
-| #192 | used by | F1 + R23 + closure + use | `one_then_all`, `justified_to_nobody` |
-| #193 | used by | F1 + F4 + F6 + R23 + closure + use | `body_secure`, `every_body` |
-| #194 | used by | R5 + R21 + R30 + R31 + F4 | `answered_iff_tight`, `title_only` |
-| #195 | used by | R5 + R6 + R15 + R18 + R25 | `only_word`, `some_cut` |
-| #196 | used by | F1 + F4 + F6 + R5 + R15 + R18 + R20 + R21 + R23 + R25 + R28 + R31 | `defence_open`, `late_unheard`, `meanwhile_open` |
-| #197 | used by | R5 + R21 + R30 + R31 + F4 + F6 | `stopped_iff`, `no_tribute`, `need_returns` |
-| #198 | used by | R15 + R18 + R20 + R25 + R28 | `way_out`, `somebody_left` |
+| #192 | used by | F1 + R23 + R32 + closure + use | `one_then_all`, `justified_to_nobody` |
+| #193 | used by | F1 + F4 + F6 + R23 + R32 + R33 + closure + use | `body_secure`, `every_body` |
+| #194 | used by | R5 + R34 + R35 + F4 | `answered_iff_tight`, `title_only` |
+| #195 | used by | R5 + R6 + R15 + R18 + R25 + R36 | `only_word`, `some_cut` |
+| #196 | used by | F1 + F4 + F6 + R5 + R15 + R18 + R20 + R21 + R23 + R25 + R28 + R31 + R33 + R34 + R35 + R36 | `defence_open`, `late_unheard`, `meanwhile_open` |
+| #197 | used by | R5 + R33 + R34 + R35 + F4 + F6 | `stopped_iff`, `no_tribute`, `need_returns` |
+| #198 | used by | R15 + R18 + R20 + R25 + R28 + R33 | `way_out`, `somebody_left` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
@@ -600,7 +609,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R31.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R36.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

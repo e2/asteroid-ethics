@@ -2,7 +2,7 @@
 
 *Short version, for submission. The full draft is paper.md; it leads with the self-application test (section 6 here) and gives the details left out. Every formal result here is
 proved in `lean/Justify.lean` or checked by the code in this repository, and premises.md maps each result to what it rests on. Readings of the literature, and which premise a
-published claim targets, are the project's editing (literature.md), not checked results. Names in code type are Lean theorems; codes such as R31 name premises in the ledger.*
+published claim targets, are the project's editing (literature.md), not checked results. Names in code type are Lean theorems; codes such as R31 name premises in the ledger, where P1 to P5 are R32 to R36.*
 
 ## Abstract
 
@@ -71,7 +71,7 @@ it speaks, and then it isn't heard.
 *One asleep* has no way to object now. That its body is still its own takes a premise besides, that a verdict doesn't turn on who is arguing at the moment (R23). Nor does this bar others from helping it: of one that can't object now we ask whether it loses something lasting by what is done, or has refused it.
 
 *An attacker.* Taken without exception, P2 would shield an attacker's body too, and forbid all defence (`defence_clash`). This is an old objection to argumentation ethics, and it is right about the unqualified claim. But an attacker can be
-heard: by stopping. What has to be left to somebody is some lawful conduct of its own, *from now on*, under which it is heard; so P2 is to be read. Force that ends when the attack does leaves that (`defence_open`).
+heard: by stopping. What has to be left to somebody is some lawful conduct of its own, *from now on*, under which it is heard; so P2 is to be read, and as yielding where every rule leaves somebody without. Force that ends when the attack does leaves that (`defence_open`).
 Force that goes on whatever its target does leaves nothing (`late_unheard`). "From now on" matters: counted from the start, whoever once did wrong might be used for ever (`from_the_start`). So the same
 question gives the limit of defence in time. What it doesn't say is which conduct may be asked for; section 4 takes that up.
 
@@ -133,7 +133,7 @@ take no kind of loss that counts and that the wrong wouldn't cause (`proportion`
 stopping, and its victim has no such way (`attack_unshielded`).
 
 **Doubt.** Whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`). So whoever attacked a life may be held while it is open whether the
-attack is over or only paused, and no longer (`hold_only`, `shown_ends`). This fits section 3 only if it can show that it has stopped; one that nothing could clear would be held whatever it did, and that is a hard case we leave open. One may strike first only at one that is armed, was asked, didn't stand down and can't be stopped by less (`stand_down_only`), except where waiting for the answer would clearly cost a life (`hurry_only`).
+attack is over or only paused, and no longer (`hold_only`, `shown_ends`). Nearly always it can end the hold itself, by giving up, for others to see, what the attack needs (`gives_up`). Where nothing would show that it has stopped, every rule that goes by what is seen holds it whatever it does or lets go somebody whose attack goes on (`somebody_left`). There P2 yields, and the doubt is its own making. A critic may prefer to let it go. One may strike first only at one that is armed, was asked, didn't stand down and can't be stopped by less (`stand_down_only`), except where waiting for the answer would clearly cost a life (`hurry_only`).
 
 **The rules together.** Each of these was proved by itself, and put on one situation some of them clashed. Repaired, they come to five questions. Is nobody uninvolved left worse off? Is there surely something to stop, or, for a hold, may it be only paused, by the
 attacker's own doing? Does the force take no kind of loss the danger wouldn't? Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Five yeses permit it, and none of the five is idle (`bounds`, `none_idle`). Two hard consequences: an attacker in a

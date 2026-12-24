@@ -73,7 +73,7 @@ prose, the results built on it say something else too:
 
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 13,600 words.
-2. [premises.md](premises.md): every premise, named. R1–R31 are readings of what arguing presupposes; C1–C15
+2. [premises.md](premises.md): every premise, named. R1–R36 are readings of what arguing presupposes; C1–C15
    conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
