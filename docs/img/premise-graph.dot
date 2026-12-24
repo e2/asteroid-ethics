@@ -53,6 +53,7 @@ digraph premises {
   "R34" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R34</b><br/>Every prohibition<br/>is answered<br/><font point-size="10">normative</font>>];
   "R35" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R35</b><br/>The answer that counts<br/><font point-size="10">normative</font>>];
   "R36" [fillcolor="#fbe6a2", penwidth=2.4, label=<<b>R36</b><br/>A pause doesn't<br/>end a use<br/><font point-size="10">reading</font>>];
+  "R37" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R37</b><br/>Only what tells<br/>against an act counts<br/><font point-size="10">normative</font>>];
   "the parties' choice" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>the parties' choice</b><br/>Every reading leaves prior<br/>agreement to the parties<br/><font point-size="10">normative</font>>];
   "holders only" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>holders only</b><br/>Universality covers only<br/>proposals from what one holds<br/><font point-size="10">normative</font>>];
   "F1" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F1</b><br/>One argues with<br/>one's own body<br/><font point-size="10">fact</font>>];
@@ -281,6 +282,7 @@ digraph premises {
   j15 -> "R33" [color="#c8680a", style=dashed, penwidth=1.5];
   j16 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#c8680a", color="#c8680a"];
   "R33" -> j16 [color="#c8680a", style=dashed, penwidth=1.5, arrowhead=none];
+  "R37" -> j16 [color="#c8680a", style=dashed, penwidth=1.5, arrowhead=none];
   "F9" -> j16 [color="#c8680a", style=dashed, penwidth=1.5, arrowhead=none];
   j16 -> "R34" [color="#c8680a", style=dashed, penwidth=1.5];
   j17 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#23803c", color="#23803c"];
@@ -1323,6 +1325,7 @@ digraph premises {
   "R23" -> j175 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R33" -> j175 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R34" -> j175 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R37" -> j175 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F9" -> j175 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j175 -> "#204" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

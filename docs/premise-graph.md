@@ -31,7 +31,7 @@ A dot joins premises that are needed *together*; two dots into one box are *alte
   (arguing finds, it doesn't make), R24 (a permitted use may go on, which rests on publicity and R17), R21 (settled until changed), letting go, and that an unused good
   is open to all.
 - **A road from objections** (#192–#198) has five roots of its own, R32 to R36: whose objections count, what it is to be heard, that a prohibition needs an answer, which answer counts, and that a
-  pause doesn't end a use. It takes neither the test nor publicity. R33 and R36 follow in turn from openness, R13, with R25 and R23 (#201, #202), and R32 is needed only against whoever doesn't claim its rule to be right. R35 carries title to goods, and is the one closest to what it gives.
+  pause doesn't end a use. It takes neither the test nor publicity. R33 and R36 follow in turn from openness, R13, with R25 and R23 (#201, #202), R34 from R33 with R37 (#204), and R32 is needed only against whoever doesn't claim its rule to be right. R35 carries title to goods, and is the one closest to what it gives.
 - **Force brings roots of its own.** Proportionate defence adds R6 and R7, and R7 is one of four readings of how long the exemption
   lasts, among which the test alone doesn't choose; given F10, late force on a body fails (#94).
 
@@ -198,7 +198,7 @@ on its own line.
 | Is every return a new use? (#201) | R13, R23, R36, F1, F6 |
 | Can its errors come out? (#202) | R13, R23, R25, R32, R33, F6 |
 | When a held attacker is cleared (#203) | R15, R25, R28 |
-| Does openness ask for an answer? (#204) | R13, R23, R33, R34, F9 |
+| Does openness ask for an answer? (#204) | R13, R23, R33, R34, R37, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -257,6 +257,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R34 | normative | Every prohibition is answered |
 | R35 | normative | The answer that counts |
 | R36 | reading | A pause doesn't end a use |
+| R37 | normative | Only what tells against an act counts |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -453,7 +454,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | R30 | gives in part | R34 | where a rule's conditions are the answers that count: `answered_iff_tight` |
 | R36 | gives in part | R13 + R23 | for the pauses that replies make, and so by R23 for every use: `from_replies` |
 | R33 | gives in part | R13 + R25 | if a claim is open only when its rule keeps nobody from objecting, and whenever it is made: `body_from_openness`, `whenever` |
-| R34 | gives in part | R33 + F9 | for whatever one could argue by, if what a rule says of an act turns only on what tells against it and on whether one could object by it: `answers_follow` |
+| R34 | gives in part | R33 + R37 + F9 | for whatever one could argue by: `answers_follow` |
 | R35 | supports | R27 + R31 | they leave out ownership in common and need, its likeliest rivals |
 | R10 | gives in part | F8 | for a robot that holds its goods for a principal |
 | #1 | used by | the test + R1 for bodies + F1 + F2 | `self_ownership`, `passes` |
@@ -612,7 +613,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #201 | used by | R13 + R23 + R36 + F1 + F6 | `reply_ends`, `from_replies`, `no_elsewhere` |
 | #202 | used by | R13 + R23 + R25 + R32 + R33 + F6 | `everyone_needed`, `body_from_openness`, `whenever` |
 | #203 | used by | R15 + R25 + R28 | `held_iff`, `one_each`, `holds_still` |
-| #204 | used by | R13 + R23 + R33 + R34 + F9 | `answers_follow`, `answered_rule`, `every_answered` |
+| #204 | used by | R13 + R23 + R33 + R34 + R37 + F9 | `answers_follow`, `answered_rule`, `every_answered` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
@@ -630,7 +631,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R36.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R37.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of

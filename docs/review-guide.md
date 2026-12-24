@@ -73,7 +73,7 @@ prose, the results built on it say something else too:
 
 **Reading order.**
 1. [paper.md](paper.md): the argument, its premises and its results, in about 13,600 words.
-2. [premises.md](premises.md): every premise, named. R1–R36 are readings of what arguing presupposes; C1–C15
+2. [premises.md](premises.md): every premise, named. R1–R37 are readings of what arguing presupposes; C1–C15
    conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -188,7 +188,7 @@ in a way the proofs can't show:
 | Being heard yields where every rule leaves somebody without | #198 | It lets one be held for good whom nothing could clear. Is whoever its attack would kill left without by the rule, or only by the attacker? |
 | A claim is open only if the rule claimed keeps nobody who may have an objection from putting it, whenever it is claimed | #202 | With it being heard (R33) follows from openness, and needs no premise about whose objections count. Is it what openness means, or R33 put into it? May one be open who only answers what reaches it? |
 | A held attacker is cleared when no fault that has a precedent, and that its trials would have missed, can show where nothing wards it | #203 | It says what ends a hold, and that trials are for faults and wards for ill will. Is it fair that an attack is taken for ill will until shown to be a fault? |
-| What a rule says of an act turns only on what tells against it, and on whether one could object by it (*not yet confirmed*) | #204 | With being heard it gives that every prohibition needs an answer. May something tell *for* an act too, such as that it is the only way left to object? |
+| What a rule says of an act turns only on what tells against it, and on whether one could object by it | #204 | With being heard it gives that every prohibition needs an answer. May something tell *for* an act too, such as that it is the only way left to object? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

@@ -2,7 +2,7 @@
 
 *Short version, for submission. The full draft is paper.md; it leads with the self-application test (section 6 here) and gives the details left out. Every formal result here is
 proved in `lean/Justify.lean` or checked by the code in this repository, and premises.md maps each result to what it rests on. Readings of the literature, and which premise a
-published claim targets, are the project's editing (literature.md), not checked results. Names in code type are Lean theorems; codes such as R31 name premises in the ledger, where P1 to P4 are R33 to R36, and the ground of P1 is R13.*
+published claim targets, are the project's editing (literature.md), not checked results. Names in code type are Lean theorems; codes such as R31 name premises in the ledger, where P1 is R33, on the ground of R13, P2 is R37, and P3 and P4 are R35 and R36.*
 
 ## Abstract
 
@@ -83,9 +83,13 @@ question gives the limit of defence in time. What it doesn't say is which conduc
 
 ## 4. Goods: why may I not do this?
 
-A rule answers to whoever it binds, and it binds whoever it forbids something. So
+Being heard isn't enough here. A rule may let everyone speak and be moved by nothing: "you have been heard, and it stays forbidden" (`heard_unmoved`). Suppose therefore
 
-> (P2) every prohibition needs an answer, to whoever it binds.
+> (P2) what a rule says of an act turns only on what tells against the act, and on whether one could object by it.
+
+This is impartiality asked of acts: the same grounds, the same verdict. By itself it lets a rule forbid everything (`all_shut`). With P1 it doesn't. If something one could argue by were forbidden though nothing tells against it, then so would be all that is like it,
+and with that every way to object that is left. So **every prohibition needs an answer** (`answers_follow`), and the burden is on whoever forbids, with no presumption of liberty supposed. A critic may let something tell *for* an act as well, that it is the only way left to object, and
+permit just that (`only_that`). That is consistent, and gives everybody a place to speak from and nothing more. Our reply is that whoever uses a thing claims nothing by it, and whoever forbids it does.
 
 A rule that has an answer for each of its prohibitions, and respects every answer that counts, is exactly one that forbids nothing idly (`answered_iff_tight`), and which answers count settles which rule it
 is (`grounds_fix`). So the dispute over property is a dispute over answers.
@@ -113,7 +117,7 @@ A critic may say that whoever comes back begins a new use. But then the other's 
 of section 6.
 
 **Pay or be seized.** One gap is left by section 3. If it is enough to have some conduct that ends the force, a tribute is in order: whoever is seized unless it pays can end it by paying (`tribute_open`). As a prohibition, "you may not keep it",
-this fails P2. But it needn't forbid anything: "keep it, by all means, and then I may seize you". So P2 has to be asked of what is done to a body as it is of the use of things. Going about one's business with one's own body is itself a use, and seizing would
+this has no answer. But it needn't forbid anything: "keep it, by all means, and then I may seize you". So P2 has to be read of what may be done to somebody in an act as well as of whether the act is forbidden. Going about one's business with one's own body is itself a use, and seizing would
 stop it. Then somebody may be stopped in exactly the conduct that some answer tells against (`stopped_iff`). With P3, an attacker may be. Whoever keeps its own, stands by or won't serve may not (`no_tribute`). So there is no
 forced labour, no tax on what is one's own, and no enforceable duty to rescue. The condition of section 3 follows, wherever somebody has some conduct that nothing tells against (`open_follows`), so it is no premise of its own.
 
@@ -193,9 +197,9 @@ That premise follows from *publicity*, that a justified rule permits its own adv
 |---|---|---|
 | nobody can claim that a rule is right which silences somebody | P1 | the egoist, who says only that it suits it; whoever holds that answering what reaches it is enough |
 | each body is its robot's, while it does nothing that may be forbidden | P1; asleep, R23 | whoever says that being heard later is enough |
-| defence, and its end with the attack | P1, or P2 and P3 | whoever would punish; whoever would forbid all force |
-| first possession | P2, P3, so R31 and R27 | need; ownership in common |
-| no tribute, no forced service | P2 of bodies, P3, so R31 | need, within bounds |
+| defence, and its end with the attack | P1, with P2 and P3 for which conduct ends it | whoever would punish; whoever would forbid all force |
+| first possession | P1, P2, P3, so R31 and R27 | need; ownership in common |
+| no tribute, no forced service | P1, P2 of bodies, P3, so R31 | need, within bounds |
 | title that lasts | P4, or openness, or R24 with one more | tenure by the act |
 | compensation | liability | whoever lets losses lie |
 
