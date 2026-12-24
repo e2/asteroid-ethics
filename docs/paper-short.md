@@ -105,7 +105,7 @@ want the thing at once (`only_on_return`). What this supposes is
 
 > (P5) a pause doesn't end a use.
 
-A critic may say that whoever comes back begins a new use, and that an argument can be finished elsewhere. That is consistent. Lasting title rests on P5 with the standard of proof, or on one of the grounds
+A critic may say that whoever comes back begins a new use. But then the other's first reply ends the use an argument is made from (`reply_ends`), and if replies are let pass, and other uses are treated as arguing is, no pause ends any (`from_replies`). What the critic has left is that an argument can be finished elsewhere. That is consistent for things, and not for bodies (`no_elsewhere`). Lasting title rests on P5 with the standard of proof, or on one of the grounds
 of section 6.
 
 **Pay or be seized.** One gap is left by section 3. If it is enough to have some conduct that ends the force, a tribute is in order: whoever is seized unless it pays can end it by paying (`tribute_open`). As a prohibition, "you may not keep it",

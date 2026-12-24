@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#200). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#201). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2155,6 +2155,35 @@ fn need_against_surplus() -> Check {
     Ok(cases)
 }
 
+/// Is every return a new use? (#201): every rule on which pauses of up to six rounds end a use, over every exchange of up to eight rounds in which the first
+/// speaker acts or the other replies. If a pause of one round ends it, the first reply does; if none of the replies' lengths does, it lasts; and a rule that keeps
+/// short pauses and not some longer one has a length at which one round more decides.
+fn every_return() -> Check {
+    let mut cases = 0;
+    for rule in 0..64u32 {
+        let ends = |n: u32| n > 0 && rule >> (n.min(6) - 1) & 1 == 1;
+        if !ends(1) && (2..=6).any(ends) && !(1..6).any(|g| !ends(g) && ends(g + 1)) {
+            return fail("one round more", rule);
+        }
+        for len in 1..=8u32 {
+            for turns in 0..1u32 << len {
+                cases += 1;
+                let (mut idle, mut ended, mut lengths) = (0, false, 0u32);
+                for t in 0..len {
+                    idle = if turns >> t & 1 == 1 { 0 } else { idle + 1 };
+                    ended |= ends(idle);
+                    lengths |= (idle > 0) as u32 * (1 << idle);
+                }
+                let replied = turns != (1 << len) - 1;
+                if (ends(1) && replied && !ended) || ended != (1..=8).any(|n| lengths >> n & 1 == 1 && ends(n)) {
+                    return fail("a reply", (rule, len, turns));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2439,7 +2468,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 65] = [
+    let checks: [(&str, &str, fn() -> Check); 66] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2505,6 +2534,7 @@ pub fn report() -> String {
         ("a hold that nothing could end", "#198", way_out),
         ("which answers can count", "#199", which_answers),
         ("need against surplus", "#200", need_against_surplus),
+        ("is every return a new use", "#201", every_return),
     ];
     for (what, result, check) in checks {
         out += &match check() {

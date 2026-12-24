@@ -65,6 +65,7 @@ the acts that don't fit into it, whatever it is (`term_cuts`).
 - *How long does a claim last?* The rival is that it ends when the act of using does. But whoever ends another's claim has to be sure (#156), and short of the user's word whatever is seen might be a pause. A sign that is never too soon shows only with that word, and that is title (`only_word`); any other cuts off somebody who wasn't finished (`some_cut`).
 - *Idle things* may be used by others meanwhile, if they give way (#113). So the rival adds one case only: the user comes back while another is using the thing (`only_on_return`).
 - *What it rests on* is a reading: **a pause doesn't end a use**. Whoever says that coming back begins a new use contradicts nothing.
+- *Tested (#201).* If any pause ends a use, the other's first reply ends the one an argument is made from (`reply_ends`). If replies are let pass and arguing is treated like other uses (R23), no pause ends any (`from_replies`). So the reading comes to R13(b), and the rival's one way out is the second route's: the argument goes on, and its place doesn't (`elsewhere`).
 
 **What remains.** On the third route, that reading and the choice of what counts as an answer. On the second, that derivation counts proposals as acts (R17). Whoever counts them by content can say that a speaker who is cut off here may go on elsewhere, and then a set
 time stands, with no denial of priority, exclusivity or openness to criticism. Nor is R17 enough. Let a thing be its user's until the act it is used for is over, and then open to all.

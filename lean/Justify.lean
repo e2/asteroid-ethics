@@ -19760,3 +19760,83 @@ theorem why_me (bears : Bool → Prop) (alike : ∀ a, bears a ↔ bears (!a)) :
   · exact Or.inr fun a => by cases a; exact fun k => h ((alike false).1 k); exact h
 
 end AE.Spare
+
+/-! ## Is every return a new use? (#201)
+
+R36 says that a pause doesn't end a use. Its rival counts each return as a new one. Here an exchange is a list of rounds, latest first: `true`, the first speaker acts, `false`, it doesn't, because the other replies or it is away. `ends n`: a pause of `n` rounds ends its use.
+* If any pause does, the first reply ends the use the argument is made from (`reply_ends`).
+* If a reply doesn't and some longer pause does, there is a length at which one round more decides (`one_round_more`).
+* If no pause for a reply ends it, however long the reply takes, and what holds of arguing holds of other uses (R23), no pause ends any use (`from_replies`).
+* The rival may say that the argument goes on and its place doesn't (`elsewhere`). Where there is only one thing to go on with, as with a body, it can't (`no_elsewhere`). -/
+
+namespace AE.Return
+
+/-- How long the first speaker has paused by now. -/
+def idle : List Bool → Nat
+  | [] => 0
+  | true :: _ => 0
+  | false :: h => idle h + 1
+
+/-- At some point so far a pause was long enough to end the use. -/
+def Ended (ends : Nat → Prop) : List Bool → Prop
+  | [] => False
+  | e :: h => Ended ends h ∨ ends (idle (e :: h))
+
+/-- **If any pause ends a use, a reply does.** -/
+theorem reply_ends (ends : Nat → Prop) (any : ends 1) (h : List Bool) (reply : false ∈ h) : Ended ends h := by
+  induction h with
+  | nil => cases reply
+  | cons e h ih =>
+    by_cases m : false ∈ h
+    · exact Or.inl (ih m)
+    · have e0 : e = false := by
+        rcases List.mem_cons.1 reply with r | r
+        · exact r.symm
+        · exact absurd r m
+      subst e0
+      have z : idle h = 0 := by
+        cases h with
+        | nil => rfl
+        | cons a t => cases a with
+          | true => rfl
+          | false => exact absurd (List.mem_cons_self ..) m
+      right
+      simp only [idle, z]
+      exact any
+
+/-- **Otherwise one round more decides**, and nothing else has changed. -/
+theorem one_round_more (ends : Nat → Prop) (r n : Nat) (kept : ¬ ends r) (over : ends n) (longer : r ≤ n) : ∃ g, r ≤ g ∧ g < n ∧ ¬ ends g ∧ ends (g + 1) := by
+  induction n with
+  | zero => have : r = 0 := by omega
+            subst this; exact absurd over kept
+  | succ n ih =>
+    by_cases k : ends n
+    · by_cases l : r ≤ n
+      · obtain ⟨g, a, b, c⟩ := ih k l
+        exact ⟨g, a, by omega, c⟩
+      · have : r = n + 1 := by omega
+        subst this; exact absurd over kept
+    · by_cases l : r ≤ n
+      · exact ⟨n, l, by omega, k, over⟩
+      · have : r = n + 1 := by omega
+        subst this; exact absurd over kept
+
+/-- **From replies to every use.** `ends k n`: a pause of `n` ends a use of kind `k`; `true`, arguing. -/
+theorem from_replies (ends : Bool → Nat → Prop) (replies : ∀ n, ¬ ends true n) (blind : ∀ n, ends true n ↔ ends false n) (k : Bool) (n : Nat) : ¬ ends k n := by
+  cases k
+  · exact fun e => replies n ((blind n).2 e)
+  · exact replies n
+
+/-- **The rival stands** where there is another place: the argument goes on in every round, always from some place, and no place is kept over a pause. -/
+theorem elsewhere : ∃ (keeps : Bool → Nat → Prop), (∀ t, ∃ m, keeps m t) ∧ ∀ m, ∃ t, keeps m t ∧ ¬ keeps m (t + 1) :=
+  ⟨fun m t => t % 2 = if m then 0 else 1, fun t => by
+    rcases Nat.mod_two_eq_zero_or_one t with h | h
+    · exact ⟨true, by simp [h]⟩
+    · exact ⟨false, by simp [h]⟩, fun m => by cases m; exact ⟨1, by simp⟩; exact ⟨0, by simp⟩⟩
+
+/-- **There is no other body**: if the argument goes on it goes on with some means, and if one thing is among them all whatever they are, that thing is kept, asleep or awake. -/
+theorem no_elsewhere {M : Type} (on : Nat → Prop) (way : M → Prop) (keeps : M → Nat → Prop) (some : ∀ t, on t → ∃ m, way m ∧ keeps m t) (b : M) (only : ∀ m, way m → m = b) (t : Nat) (o : on t) : keeps b t := by
+  obtain ⟨m, w, k⟩ := some t o
+  exact only m w ▸ k
+
+end AE.Return
