@@ -462,7 +462,7 @@ at every length, `consent_test`, `consent_enf`).
 - **One that can't be asked.** By the rule of leave, pulling an unconscious person out of the water is a wrong, and to be sure that it would agree is too much to ask (`sure_saves_nobody`, #181). We read what leaves it no worse off than
   being left alone, however things may be, as not done against it. Then it may be helped, by the least that does, for its own sake and not against its word (`unasked_only`, `own_sake`). Nobody has to help.
 - **Mere danger.** To stop what may harm only once that is sure is to wait for the harm (`sure_waits`); to go by any doubt stops everything (`any_doubt_stops_all`, #182). We let the doubt fall where it can be made good: a danger may be stopped by what
-  can be undone, at the cost of the one who stops it, for those that didn't agree to it (`stop_only`). Where all put the like on each other, nobody may be stopped for it (`none_threatened`). Nobody is held for being thought dangerous.
+  can be undone, at the cost of the one who stops it, for those that didn't agree to it (`stop_only`). It is the comparison that bounds force, with what may come counted (`falls_there`, #183); to count only what is sure would also excuse a stop that may kill (`sure_both_ways`). Where all put the like on each other, nobody may be stopped for it (`none_threatened`). Nobody is held for being thought dangerous.
 - **Firms.** Limited liability is a credit term toward creditors and refuted toward victims, where it would
   make taking pass title. An owner never answers for its robot's unordered act; the author of an order
   answers under the reading that an order carried out is its act. A partner in a common project answers

@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#182). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#183). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1342,6 +1342,43 @@ fn mere_danger() -> Check {
     Ok(cases)
 }
 
+/// Who bears a doubt (#183): three ways things may be, every danger and every stop, with what may come counted and with only what is sure; dangers up to
+/// twelve; and every cost and pay up to nine.
+fn who_bears_doubt() -> Check {
+    let mut cases = 0;
+    // a choice (0 leave, 1 stop) is at fault if the other deprives nobody it doesn't and spares someone it deprives; the stop deprives only the keeper
+    let faulted = |c: usize, takes: bool, hits: bool| {
+        let lost = [[hits, false], [false, takes]];
+        let (a, b) = (lost[c], lost[1 - c]);
+        (0..2).all(|p| !b[p] || a[p]) && (0..2).any(|p| a[p] && !b[p])
+    };
+    for (could, takes, hits) in (1..8u32).flat_map(|c| (0..8u32).flat_map(move |t| (0..8u32).map(move |h| (c, t, h)))) {
+        cases += 1;
+        let (may, sure) = (|p: u32| could & p != 0, |p: u32| could & !p == 0);
+        if faulted(0, may(takes), may(hits)) != (may(hits) && !may(takes)) || (may(takes) && may(hits) && (0..2).any(|c| faulted(c, true, true))) {
+            return fail("what may come", (could, takes, hits));
+        }
+        if !sure(hits) && !sure(takes) && (0..2).any(|c| faulted(c, sure(takes), sure(hits))) {
+            return fail("only what is sure", (could, takes, hits));
+        }
+    }
+    for n in 1..=12u32 {
+        cases += 1;
+        let hits = |i: u32, w: u32| i == w;
+        if (0..n).any(|i| (0..n).filter(|&w| hits(i, w)).count() != 1) || (0..n).any(|w| !(0..n).any(|i| hits(i, w))) {
+            return fail("small chances", n);
+        }
+    }
+    for (cost, paid) in (0..10u32).flat_map(|c| (0..10u32).map(move |p| (c, p))) {
+        cases += 1;
+        let vain = (0..20u32).any(|worth| worth > paid && worth <= cost);
+        if vain == (cost <= paid) || (9 - cost + paid == 9) != (paid == cost) {
+            return fail("pay", (cost, paid));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1626,7 +1663,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 47] = [
+    let checks: [(&str, &str, fn() -> Check); 48] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1674,6 +1711,7 @@ pub fn report() -> String {
         ("by another's hand", "#180", anothers_hand),
         ("one that can't be asked", "#181", unasked),
         ("a danger that has hurt nobody", "#182", mere_danger),
+        ("who bears a doubt", "#183", who_bears_doubt),
     ];
     for (what, result, check) in checks {
         out += &match check() {

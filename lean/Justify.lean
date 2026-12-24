@@ -18490,3 +18490,62 @@ theorem any_doubt_stops_all {E : Type} (could : W → Prop) (hits : E → Bool �
 theorem made_good (had cost paid : Nat) (l : cost ≤ had) : had ≤ had - cost + paid ↔ cost ≤ paid := by omega
 
 end AE.Undo
+
+/-! ## Who bears a doubt, against its rivals (#183)
+
+#182 lets a doubt between two that did no wrong fall on the one whose loss can be made good. `hits w`: left alone, the danger costs one of them what can't be; `takes w`: stopping it costs the other such a loss.
+A measure `m` says when a loss that may or may not come counts. #164 compares what each choice takes, by one measure for both sides (`AE.Stakes.Faulted`); `false` is to leave the danger, `true` to stop it.
+* Count what may come, and #182 follows: to leave it is at fault exactly where it may cost what the stop surely doesn't (`falls_there`). No premise is needed that #164 hasn't used.
+* Count only what is sure, and leaving it is never at fault while it may be harmless; but then neither is a stop that may kill (`sure_both_ways`). Whoever forbids such a stop on a doubt has to count the danger's doubt as well (`one_measure`).
+* Where both may lose so, neither choice is at fault (`both_sides`).
+* Chances: however small a share is asked for, enough dangers each stay below it, and surely somebody is hit (`small_chances`).
+* Pay: only what it cost leaves the keeper neither worse nor better off (`exact_pay`), and only with as much is nothing stopped for less than it costs (`vain_stop`). -/
+
+namespace AE.Fall
+
+variable {W : Type}
+
+open AE.Stakes (Faulted force_faulted suffering_faulted)
+
+def May (could p : W → Prop) : Prop := ∃ w, could w ∧ p w
+
+/-- **The doubt falls where it can be made good**, by #164's comparison. -/
+theorem falls_there (could takes hits : W → Prop) : Faulted (AE.Stakes.lost (May could takes) (May could hits)) false ↔ May could hits ∧ ∀ w, could w → ¬ takes w := by
+  rw [suffering_faulted]
+  exact and_congr_right fun _ => ⟨fun n w c t => n ⟨w, c, t⟩, fun h ⟨w, c, t⟩ => h w c t⟩
+
+/-- **To count only what is sure excuses both**: leaving the danger, and a stop that may cost its keeper what can't be made good. -/
+theorem sure_both_ways (could takes hits : W → Prop) (v w : W) (cv : could v) (cw : could w) (harmless : ¬ hits v) (spares : ¬ takes w) :
+    ¬ Faulted (AE.Stakes.lost (AE.Proof.Sure could takes) (AE.Proof.Sure could hits)) false ∧ ¬ Faulted (AE.Stakes.lost (AE.Proof.Sure could takes) (AE.Proof.Sure could hits)) true := by
+  rw [suffering_faulted, force_faulted]
+  exact ⟨fun h => harmless (h.1 v cv), fun h => spares (h.1 w cw)⟩
+
+/-- **One measure for both**: if whatever may come counts on the keeper's side, it counts on the other. -/
+theorem one_measure (could : W → Prop) (m : (W → Prop) → Prop) (doubt : ∀ p, May could p → m p) (takes hits : W → Prop) (may : May could hits) (safe : ¬ m takes) : Faulted (AE.Stakes.lost (m takes) (m hits)) false :=
+  (suffering_faulted _ _).2 ⟨doubt hits may, safe⟩
+
+/-- **Where both may lose what can't be made good, the comparison is silent.** -/
+theorem both_sides (could takes hits : W → Prop) (a : May could takes) (b : May could hits) (c : Bool) : ¬ Faulted (AE.Stakes.lost (May could takes) (May could hits)) c := by
+  cases c
+  · rw [suffering_faulted]; exact fun h => h.2 a
+  · rw [force_faulted]; exact fun h => h.2 b
+
+theorem count_one (i n : Nat) : AE.Proof.count (fun w => w == i) n = if i < n then 1 else 0 := by
+  induction n with
+  | zero => simp [AE.Proof.count]
+  | succ n h =>
+    simp only [AE.Proof.count, h, beq_iff_eq]
+    split <;> split <;> split <;> omega
+
+/-- **No share of chances is a line**: of `n` dangers each does harm in one way of `n`, and in every way one of them does. -/
+theorem small_chances (n : Nat) : (∀ i, AE.Proof.count (fun w => w == i) n ≤ 1) ∧ ∀ w, w < n → ∃ i, i < n ∧ (w == i) = true :=
+  ⟨fun i => by rw [count_one]; split <;> omega, fun w h => ⟨w, h, by simp⟩⟩
+
+/-- **Only what the stop cost leaves the keeper as it was**: less leaves it worse off, more pays it for keeping dangers. -/
+theorem exact_pay (had cost paid : Nat) (l : cost ≤ had) : had - cost + paid = had ↔ paid = cost := by omega
+
+/-- **Nothing is stopped for less than it costs its keeper** exactly if whoever stops it pays at least that. `v`: what the stop is worth to it. -/
+theorem vain_stop (cost paid : Nat) : (∀ v, paid < v → cost < v) ↔ cost ≤ paid :=
+  ⟨fun h => Nat.le_of_lt_succ (h (paid + 1) (Nat.lt_succ_self _)), fun h _ k => Nat.lt_of_le_of_lt h k⟩
+
+end AE.Fall
