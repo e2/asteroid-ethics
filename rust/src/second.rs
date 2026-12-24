@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#204). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#205). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2271,6 +2271,42 @@ fn answers_follow() -> Check {
     }
 }
 
+/// What openness says of the answers (#205): three robots, three things, every choice of which things each can object by. Under title one is left a way exactly
+/// if some way is nobody's or its own, for every distribution of the things; and whatever an answer tells against, made to spare one way for each it leaves all one.
+fn openness_floor() -> Check {
+    let mut cases = 0;
+    let mut silenced = false;
+    for ways in 0..512u32 {
+        let way = |p: u32, t: u32| ways >> (3 * p + t) & 1 == 1;
+        for owners in 0..64u32 {
+            cases += 1;
+            let own = |t: u32| owners >> (2 * t) & 3;
+            for p in 0..3 {
+                let tells = |t: u32| (0..3).any(|y| y != p && own(t) == y + 1);
+                let left = (0..3).any(|t| way(p, t) && !tells(t));
+                if left != (0..3).any(|t| way(p, t) && (own(t) == 0 || own(t) == p + 1)) {
+                    return fail("title", (ways, owners, p));
+                }
+                silenced |= !left && (0..3).any(|t| way(p, t));
+            }
+        }
+        if (0..3).all(|p| (0..3).any(|t| way(p, t))) {
+            for answer in 0..512u32 {
+                cases += 1;
+                let spared = |p: u32| (0..3).find(|&t| way(p, t));
+                if !(0..3).all(|p| (0..3).any(|t| way(p, t) && !(answer >> (3 * p + t) & 1 == 1 && spared(p) != Some(t)))) {
+                    return fail("floor", (ways, answer));
+                }
+            }
+        }
+    }
+    if silenced {
+        Ok(cases)
+    } else {
+        fail("title silences somebody", ())
+    }
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2555,7 +2591,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 69] = [
+    let checks: [(&str, &str, fn() -> Check); 70] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2625,6 +2661,7 @@ pub fn report() -> String {
         ("can its errors come out", "#202", errors_come_out),
         ("when a held attacker is cleared", "#203", trials),
         ("does openness ask for an answer", "#204", answers_follow),
+        ("what openness says of the answers", "#205", openness_floor),
     ];
     for (what, result, check) in checks {
         out += &match check() {

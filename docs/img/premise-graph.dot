@@ -227,6 +227,7 @@ digraph premises {
   "#202" [fillcolor="#dddddd", color="#555555", label=<<b>#202</b><br/>Can its errors<br/>come out?>];
   "#203" [fillcolor="#dddddd", color="#555555", label=<<b>#203</b><br/>When a held<br/>attacker is cleared>];
   "#204" [fillcolor="#dddddd", color="#555555", label=<<b>#204</b><br/>Does openness ask<br/>for an answer?>];
+  "#205" [fillcolor="#dddddd", color="#555555", label=<<b>#205</b><br/>What openness says<br/>of the answers>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1328,6 +1329,15 @@ digraph premises {
   "R37" -> j175 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F9" -> j175 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j175 -> "#204" [color="#2b62b5", penwidth=1.3];
+  j176 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R18" -> j176 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j176 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j176 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R35" -> j176 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R37" -> j176 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F3" -> j176 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F6" -> j176 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j176 -> "#205" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

@@ -102,9 +102,11 @@ One answer drops out. "Your use keeps me from it" is true of everybody's use of 
 Take every use by another to stop the first, as where one at a time can use a thing. Then first possession is the only rule: what nobody has used is open to all, and its first user has it (`title_only`). A taking changes nothing, because something told against the taker's use when it began. Were any
 use that is going on to count, a taking would turn the answers round, and force would answer an objection (`force_answers`). Where another's use stops nothing, because the user is away and it gives way on return, nothing tells against it (`meanwhile_open`).
 
+Nor does openness choose P3. It sets a floor. Need, if it says of a body what it says of bread, silences whoever's body another needs more (`need_silences`); but title would silence a castaway where others have every place (`title_silences`). Both have to stop there, and above that floor any answer passes (`floor`), "you have one to spare" among them (`spare_leaves`).
+
 P3 is close to its conclusion, and we don't call this a derivation of property from nothing. It can be traded for four conditions that speak of neither answers nor first users: what nobody has used is open; a permitted use makes a thing its user's alone; whoever may use it and lets go leaves it open; and a forbidden act changes nothing. They leave exactly the same rule (`four_conditions`). So whoever denies P3 denies one of these. Three contradict nothing here.
 - *Need:* "you keep it from one who needs it more" tells one user from another too. But need can't simply be added to P3. Then P3 tells against the needy one and need against the user, and nobody may use the thing (`both_shut`). Counted alone, it shuts whatever two need (`need_shuts`). It has to override, and if each needs what another has, everybody may then take from everybody (`always_yields`). What stands is need against somebody who can do without. Such a rule is steady (`steady`), but it drains whoever saves (`drained`), can't be sure of a surplus unless what one may yet need has a bound (`no_bound`), and has no answer to "why me, and not another who can spare it?" (`why_me`). None of this refutes it. Only a premise that a rule looks at what robots have done, and not at what they lack (R31), leaves that out.
-- *All in common:* "not everyone has agreed" shuts what nobody has used to everybody. What excludes it is that nobody's use would be stopped, which is again a premise (R27).
+- *All in common:* "not everyone has agreed" shuts what nobody has used to everybody. Without exception it shuts the places people would agree from, and P1 excludes it (`unagreed_silences`). With those left free, what excludes it is that nobody's use would be stopped, which is again a premise (R27).
 - *Tenure by the act:* a claim ends when the act of using does. Read "let go" so, and the same theorem gives a title that lasts as long as the act.
 
 **Title that lasts.** The third is the serious one, and it can be narrowed. Whoever ends another's claim has to be sure that the use is over (`one_standard`), and short of its user's word whatever is seen might be a
@@ -128,7 +130,7 @@ heard (`insatiable`). So whoever takes need for an answer must bound it, or give
 own (`whole_iff`). Whoever has worked all of it meets that (`work_fills`); whoever uses a corner owns the corner (`corner`). This is less than ownership of land is often taken to mean.
 
 **A place to stand.** Lasting title in every place might leave a newcomer none. But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). Nobody may be deprived of a place to argue that it has and doesn't part with (R18), which title already gives (`place_kept`). *The price:*
-one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no part in (`disaster`).
+one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no part in (`disaster`). But whoever finds itself on another's land may not be put out where it can't live (`put_out_only`), and so is still heard.
 
 ## 5. When force may be used
 

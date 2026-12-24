@@ -20000,3 +20000,64 @@ theorem only_that (tellsFor : X → Prop) (o p : X) (h : tellsFor o) (n : ¬ tel
   ⟨fun x => ¬ tellsFor x, fun _ _ e f t => f (e.2 t), fun k => k h, n⟩
 
 end AE.Unmoved
+
+/-! ## What openness says of the answers (#205)
+
+R35 lets one answer count. Does openness choose it? `tells g p t`: answer `g` tells against `p`'s using `t`. `way p t`: `p` can object by means of `t`. One is `Left` a way if some such thing has no counted answer against it.
+* A mere wish leaves nobody a way (`wish_silences`), and "not everyone has agreed" nobody before the first agreement, so there is none (`unagreed_silences`).
+* Need tells against using one's own body as well, where another needs it more, and then that one is silenced (`need_silences`).
+* **So does title**: whoever has no place, where others have them all, is left none; and one is left a way under it exactly if some way is nobody's or its own (`title_left`, `title_silences`).
+* "You have one to spare" never silences anybody (`spare_leaves`).
+* Any answer at all leaves everyone a way once it is made to spare one (`floor`). So openness gives a floor, and chooses nothing above it.
+* Every rule can be given answers after the fact, by calling what it forbids the answer (`packed`). -/
+
+namespace AE.Floor
+
+variable {R T : Type}
+
+def Left (counts : (R → T → Prop) → Prop) (way : R → T → Prop) (p : R) : Prop := ∃ t, way p t ∧ ∀ g, counts g → ¬ g p t
+
+/-- **A mere wish**: "another would have it" leaves nobody a way, as soon as there are two. -/
+theorem wish_silences (counts : (R → T → Prop) → Prop) (way : R → T → Prop) (c : counts fun p _ => ∃ y, y ≠ p) (two : ∀ p : R, ∃ y, y ≠ p) (p : R) : ¬ Left counts way p :=
+  fun ⟨_, _, n⟩ => n _ c (two p)
+
+/-- **"Not everyone has agreed"** leaves nobody a way while nothing has been agreed on. -/
+theorem unagreed_silences (counts : (R → T → Prop) → Prop) (way : R → T → Prop) (agreed : R → T → Prop) (c : counts fun _ t => ¬ ∀ y, agreed y t) (none : ∀ t, ∃ y, ¬ agreed y t) (p : R) : ¬ Left counts way p :=
+  fun ⟨t, _, n⟩ => n _ c fun all => let ⟨y, k⟩ := none t; k (all y)
+
+/-- **Need**, if it says of a body what it says of bread: whoever's body another needs more is left no way. -/
+theorem need_silences (counts : (R → T → Prop) → Prop) (way : R → T → Prop) (more : R → R → T → Prop) (c : counts fun p t => ∃ y, y ≠ p ∧ more y p t) (p y : R) (b : T) (ne : y ≠ p) (body : ∀ t, way p t → t = b) (m : more y p b) : ¬ Left counts way p :=
+  fun ⟨t, w, n⟩ => n _ c ⟨y, ne, by rw [body t w]; exact m⟩
+
+/-- **Title**: left a way exactly if some way is nobody's or one's own. -/
+theorem title_left (own : T → Option R) (way : R → T → Prop) (p : R) : Left (fun g => g = fun p t => ∃ y, y ≠ p ∧ own t = some y) way p ↔ ∃ t, way p t ∧ (own t = none ∨ own t = some p) := by
+  constructor
+  · rintro ⟨t, w, n⟩
+    refine ⟨t, w, ?_⟩
+    cases e : own t with
+    | none => exact Or.inl rfl
+    | some y => exact Or.inr (congrArg some (Classical.byContradiction fun k => n _ rfl ⟨y, k, e⟩))
+  · rintro ⟨t, w, h⟩
+    refine ⟨t, w, ?_⟩
+    rintro g rfl ⟨y, ne, e⟩
+    rcases h with h | h
+    · exact nomatch h.symm.trans e
+    · exact ne (Option.some.inj (e.symm.trans h))
+
+/-- **So title silences** whoever has no place where others have them all. -/
+theorem title_silences (own : T → Option R) (way : R → T → Prop) (p : R) (all : ∀ t, way p t → ∃ y, y ≠ p ∧ own t = some y) : ¬ Left (fun g => g = fun p t => ∃ y, y ≠ p ∧ own t = some y) way p :=
+  fun ⟨t, w, n⟩ => n _ rfl (all t w)
+
+/-- **Any answer, made to spare one way for each, leaves everyone one.** -/
+theorem floor (counts : (R → T → Prop) → Prop) (way : R → T → Prop) (keep : R → T) (w : ∀ p, way p (keep p)) (p : R) : Left (fun g => ∃ g', counts g' ∧ g = fun p t => g' p t ∧ t ≠ keep p) way p :=
+  ⟨keep p, w p, fun _ ⟨_, _, e⟩ h => by rw [e] at h; exact h.2 rfl⟩
+
+/-- **"You have one to spare"** never tells against the one that is kept. -/
+theorem spare_leaves (has lacks way : R → T → Prop) (keep : R → T) (w : ∀ p, way p (keep p)) (p : R) : Left (fun g => g = fun p t => has p t ∧ t ≠ keep p ∧ ∃ y, lacks y t) way p :=
+  ⟨keep p, w p, fun _ e h => by rw [e] at h; exact h.2.1 rfl⟩
+
+/-- **After the fact** every rule has an answer for all it forbids. -/
+theorem packed {H : Type} (L : H → R → Prop) : AE.Why.Answered (fun g => g = fun h x => ¬ L h x) L :=
+  ⟨fun _ _ n => ⟨_, rfl, n⟩, fun _ e _ _ t => by rw [e] at t; exact t⟩
+
+end AE.Floor

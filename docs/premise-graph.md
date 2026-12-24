@@ -199,6 +199,7 @@ on its own line.
 | Can its errors come out? (#202) | R13, R23, R25, R32, R33, F6 |
 | When a held attacker is cleared (#203) | R15, R25, R28 |
 | Does openness ask for an answer? (#204) | R13, R23, R33, R34, R37, F9 |
+| What openness says of the answers (#205) | R18, R31, R33, R35, R37, F3, F6 |
 <!-- roots:end -->
 
 ## The premises
@@ -431,6 +432,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #202 | result | Can its errors come out? |
 | #203 | result | When a held attacker is cleared |
 | #204 | result | Does openness ask for an answer? |
+| #205 | result | What openness says of the answers |
 
 ## The dependencies
 
@@ -614,6 +616,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #202 | used by | R13 + R23 + R25 + R32 + R33 + F6 | `everyone_needed`, `body_from_openness`, `whenever` |
 | #203 | used by | R15 + R25 + R28 | `held_iff`, `one_each`, `holds_still` |
 | #204 | used by | R13 + R23 + R33 + R34 + R37 + F9 | `answers_follow`, `answered_rule`, `every_answered` |
+| #205 | used by | R18 + R31 + R33 + R35 + R37 + F3 + F6 | `title_left`, `need_silences`, `floor` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
