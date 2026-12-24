@@ -14,7 +14,9 @@ So the theory rests on **equal standing in argument**: everyone a rule binds may
 That is a little different from Hoppe's charge that the speaker contradicts *itself*. A master who argues for
 slavery contradicts nothing just then; the rule fails the slave. But if a rule has to treat whoever is in a
 place alike, the master's own argument would contradict it with their places exchanged, and that is proved
-(`own_iff`, #161). Where the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
+(`own_iff`, #161). There is a second road that doesn't start from equal standing. The slave's objection, that it may not even
+object, can be raised by anyone, the master too. If an objection counts for what it says and not for who raises it, then slavery can't be
+justified to the master either: a rule that fails is justified to nobody (`justified_to_nobody`, #192). Where the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
 
 From that, a computer-checked model derives, under premises it lists openly:
 

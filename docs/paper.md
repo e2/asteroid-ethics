@@ -25,7 +25,7 @@ counted dialogues' closed form (for any number of goods), the self-application t
 characterisation (for any number of goods) and its persistence from openness; that the executable
 model equals the closed form is proved for any number of robots; the extensions are checked exhaustively
 within stated bounds, mostly two or three robots over a few rounds. The contradiction is between a rule and a dialogue it binds, not necessarily the
-speaker's own, so this is an argument from equal standing in argument. For a rule that treats whoever is in a place alike it is also each speaker's own, in some history (`own_iff`). Every result is conditional on named
+speaker's own, so this is an argument from equal standing in argument. For a rule that treats whoever is in a place alike it is also each speaker's own, in some history (`own_iff`). A second road doesn't start from equal standing: if an objection counts for what it says and not for who raises it, a rule that fails the test can be justified to nobody (§9, #192). Every result is conditional on named
 premises: the bridge from failing the test to being unjustified, the test itself, fresh start, openness,
 and the principles of control that define possession; on the second route to title, that publicity yields only to security (R27)
 and that any good can serve in arguing (F9), or that a justified rule has no idle prohibition (R30), and that a rule looks at what robots have done, not at what they lack (R31); and for defence, enforceability and the exemption, which follow from the test and R26 where force
@@ -656,6 +656,11 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
   in some history (`own_iff`, `two_steps`, #161). A privilege by name, or a verdict for the present only, escapes the speaker's contradiction (`named`, `stronger_now`) and is refuted by equal standing alone.
   A critic who reads the contradiction as the speaker's alone should say
   which results that reading drops; premises.md lists them result by result.
+- **A second road, from objections (#191, #192).** The bridge rests on publicity, which gives every robot equal standing in argument. One can start instead from what it is to justify a rule *to somebody*: to answer whatever that one can object. An objection that may not be made hasn't been answered, so a rule that
+  fails the test has somebody it can't be justified to, its victim (`someone_left`). A privilege might still be justified to those it favours (`favoured`). It can't be, if an objection counts for what it says and not for who raises it: that the slave may not even object can be put by anyone, the master too, and hasn't been answered for the master
+  either. Then a rule justified to anybody passes the test (`one_then_all`), and one that fails is justified to nobody (`justified_to_nobody`). The premise is a reading. Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests it and doesn't prove it: that a reason can be told to everyone doesn't make it count for everyone, and an
+  egoist who owes an answer only to what silences itself is consistent (`only_told`). It is impartiality, asked of objections and not of robots. What never argues is silenced by no rule, so speaking for others doesn't widen who is covered (`nothing_to_silence`). And whoever uses a rule and claims no justification contradicts nothing (`still_used`). No
+  *reason* against arguing stands, since it would be given by arguing (`no_standing_reason`); but one may stop, so the necessity of argument gives no duty to go on.
 - **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as
   formalised (§3.6–3.7, ledger #32–33). What they rest on isn't: the self-application test, fresh start and
   openness. The test is one of a family, indexed by whose means a proposal must leave permitted; its
@@ -792,6 +797,7 @@ Each entry's details, how it was read and whether they were checked against a pr
   *Libertarian Papers* 1, art. 20. (read)
 - Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale."
   *Le Banquet* 21 (October). (via Eabrasu)
+- Korsgaard, C. M. (1992). "The Sources of Normativity." *The Tanner Lectures on Human Values* 12: 19–112. (lecture IV read)
 - Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
   30: 607–45; rev. as ch. 5 of *Legal Foundations of a Free Society* (2023). (read)
 - Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74.
