@@ -370,6 +370,9 @@ can't end takes its body for good, which is too much against anything less (`onl
 **The rules together (#177).** Each of these results fixes a rule by itself. Put on one situation, nine pairs of them clashed, in 17 of 576 cases, and nobody had seen it. Three repairs end that: bystanders come first (#174); whoever surely attacks a life is taken to do it itself until shown otherwise,
 an exception to #156; and a blameless danger may be held while it is surely there, though it did no wrong. What they say then fits into five questions. That they fit together doesn't show that they are right, and the second repair is one more premise that favours whoever defends itself.
 
+**And with help and mere dangers (#185).** The rules on helping one that can't be asked and on dangers that have hurt nobody yet clashed with these in 17 pairs, one of them by a plain mistake: a danger might have been moved from one neighbour to another. With six repairs
+none clashes. On a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). The repairs were chosen so that the rules fit, which shows that they can stand together and no more.
+
 **What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), now has a ground made for something else: a wrong changes nobody's entitlement but its doer's, which is why anything is owed at all (#124, #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
 
 ### 7. "The only standard" means the only one of this form

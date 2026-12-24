@@ -18605,3 +18605,87 @@ theorem wrong_says_nothing (justified : (D → Prop) → Prop) (k b : D) (wrong 
   ⟨fun ⟨r, j, a, _⟩ => wrong r j a, fun ⟨r, j, a, _⟩ => wrong r j a⟩
 
 end AE.Like
+
+/-! ## Help and mere dangers among the rules of force (#185)
+
+#181 (one that can't be asked), #182–#184 (a danger that has hurt nobody yet) put on one situation with #177's rules. As written some can't be met together (`detain_clash`, `shift_clash`, `help_clash`, `time_clash`).
+What is acted on is now one of three: somebody whose body is the danger, a thing that is, or somebody that is helped. One rule covers all (`lets`): on a person that is the danger it is #177's (`as_before`); on a doubt nobody made by a
+wrong it touches no such person and takes nothing that can't be made good (`doubt_only_undoes`). -/
+
+namespace AE.Aided
+
+open AE.Together (Cause When Force allows takes)
+open AE.Stakes (Faulted suffering_faulted)
+
+/-- **#183 and #169 clash** on one that has done nothing and may be dangerous: if a hold takes nothing that counts, to leave it alone is at fault; and nobody is held who did no wrong. -/
+theorem detain_clash {W S : Type} (seen : W → S) (goes : W → Prop) (wrong less hold : S → Prop) (f : AE.Holding.Fair seen goes wrong less hold) (s : S) (clean : ¬ wrong s) (could hits : W → Prop) (may : AE.Fall.May could hits)
+    (do_it : Faulted (AE.Stakes.lost (AE.Fall.May could fun _ => False) (AE.Fall.May could hits)) false → hold s) : False :=
+  f.clean s clean (do_it ((AE.Fall.falls_there _ _ _).2 ⟨may, fun _ _ => id⟩))
+
+/-- **#182 and #174 clash**: it asks only that nothing milder keeps those in danger as safe, so it lets a stop put somebody else in danger. Two ways things may be; left alone the danger may hit `true`, moved it may hit `false`. -/
+theorem shift_clash (may : Bool → Prop) (s : AE.Undo.Stop (fun _ : Bool => True) (fun o w r => o = w ∧ r = !o) (fun _ => False) (fun _ _ => False) (fun m o => m = false ∧ o = true) may) :
+    may true ∧ ∃ w, (fun o w r => o = w ∧ r = !o) true w false ∧ ¬ (fun o w r => o = w ∧ r = !o) false w false := by
+  refine ⟨s.bear true (fun _ _ => id) fun m a b => ?_, true, by simp, by simp⟩
+  obtain ⟨r, _, e, _⟩ := b false trivial ⟨true, id, by simp [a.1]⟩
+  cases e
+
+/-- **#163 and #181 clash** on whoever is helped: nothing is done to one that is no danger. -/
+theorem help_clash (h k : Bool → Bool → Bool → Bool) (g : AE.Blameless.Fair h k) (help : ∀ w n, h w false n = true) : False := by
+  have := g.idle true true
+  simp_all
+
+/-- **#167 with time counted, and holding a thief, clash**: a theft takes nobody's time. -/
+theorem time_clash {K : Type} (counts force act : K → Prop) (time : K) (c : counts time) (holds : force time) (goods : ∀ k, counts k → ¬ act k) : ¬ AE.Kinds.Within counts force act :=
+  AE.Kinds.arm_for_apple counts force act time c holds goods
+
+/-- **What a hold takes.** `ends a`: doing `a` ends it; `way a`: doing `a` it goes on as it was; `may`: it was permitted to. A hold it can end only by leaving its way takes nothing it may keep exactly if its way wasn't permitted. -/
+theorem free_iff {A : Type} (ends way : A → Prop) (may : Prop) (can : ∃ a, ends a) (leaves : ∀ a, ends a → ¬ way a) : (∃ a, ends a ∧ ¬ (may ∧ ¬ way a)) ↔ ¬ may :=
+  ⟨fun ⟨a, e, n⟩ m => n ⟨m, leaves a e⟩, fun n => let ⟨a, e⟩ := can; ⟨a, e, fun x => n x.1⟩⟩
+
+/-! One rule. -/
+
+/-- What is acted on: somebody whose body is the danger; a thing that is, by taking it away or making it safe; somebody that is helped and can't be asked. -/
+inductive On where
+  | person | thing | helped
+  deriving DecidableEq
+
+/-- `barred`: for a thing, that everyone it may hit has agreed to it or keeps as much (#184); for somebody helped, that it refused (#181). For somebody helped `stake` is what it would lose if left alone, surely (`now`) or perhaps. -/
+structure Case extends AE.Together.Sit where
+  on : On
+  barred : Bool
+
+def doubt : When → Bool
+  | .paused | .unsure => true
+  | _ => false
+
+def lets (s : Case) (f : Force) : Bool :=
+  match s.on with
+  | .person => allows s.toSit f
+  | .thing => s.clear && !s.milder && f == .hold && (s.is == .now || (doubt s.is && decide (0 < s.stake) && !s.barred))
+  | .helped => s.clear && !s.milder && !s.barred && decide (takes f < s.stake) && (s.is == .now || (doubt s.is && takes f == 0))
+
+/-- **On a person that is the danger nothing has changed.** -/
+theorem as_before (s : Case) (f : Force) (p : s.on = .person) : lets s f = allows s.toSit f := by simp [lets, p]
+
+/-- **On a doubt that nobody made by a wrong**, nobody is touched for being the danger; what is done can be made good; it has to be for what can't, with nobody else put in danger, nothing milder, and no word against it. -/
+theorem doubt_only_undoes (s : Case) (f : Force) (d : s.is = .unsure) (a : lets s f = true) : s.on ≠ .person ∧ takes f = 0 ∧ 0 < s.stake ∧ s.clear = true ∧ s.milder = false ∧ s.barred = false := by
+  obtain ⟨⟨c, i, n, m, l⟩, o, b⟩ := s
+  subst d
+  cases o <;> cases l <;> cases m <;> cases b <;> cases f <;> simp_all [lets, allows, doubt, takes] <;> exact of_decide_eq_true ‹_›
+
+/-- **Nobody is killed, or held with no end, for its own good.** -/
+theorem never_for_its_good (s : Case) (f : Force) (h : s.on = .helped) (three : s.stake ≤ 3) (a : lets s f = true) : f ≠ .kill ∧ f ≠ .keep := by
+  simp only [lets, h, Bool.and_eq_true, decide_eq_true_eq] at a
+  have q := a.1.2
+  constructor <;> (rintro rfl; simp only [takes] at q; omega)
+
+/-- **Bystanders first, and the milder first, whatever is acted on.** -/
+theorem always (s : Case) (f : Force) (a : lets s f = true) : s.clear = true ∧ s.milder = false := by
+  obtain ⟨⟨c, i, n, m, l⟩, o, b⟩ := s
+  cases o <;> cases l <;> cases m <;> simp_all [lets, allows]
+
+/-- **A word against it counts on a doubt, and for one that is helped always**; it doesn't keep a thing that is surely about to do harm. -/
+theorem word_against : lets ⟨⟨.fault, .unsure, 3, false, true⟩, .thing, true⟩ .hold = false ∧ lets ⟨⟨.fault, .unsure, 3, false, true⟩, .thing, false⟩ .hold = true ∧ lets ⟨⟨.fault, .now, 3, false, true⟩, .thing, true⟩ .hold = true ∧
+    lets ⟨⟨.fault, .now, 3, false, true⟩, .helped, true⟩ .hold = false ∧ lets ⟨⟨.fault, .now, 3, false, true⟩, .helped, false⟩ .harm = true := by decide
+
+end AE.Aided

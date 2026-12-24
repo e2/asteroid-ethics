@@ -177,6 +177,7 @@ on its own line.
 | A danger that has hurt nobody yet (#182) | argumentative justification, universality, R17, R18, R19, R20, R21, R23, R25, R28, R31, F9 |
 | Who bears a doubt, against its rivals (#183) | R5, R18, R20, R25, R31 |
 | Doing the like oneself (#184) | universality, R3, R25, R31 |
+| Help and mere dangers among the rules of force (#185) | R15, R18, R20, R21, R25, R28, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -383,6 +384,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #182 | result | A danger that has hurt nobody yet |
 | #183 | result | Who bears a doubt, against its rivals |
 | #184 | result | Doing the like oneself |
+| #185 | result | Help and mere dangers among the rules of force |
 
 ## The dependencies
 
@@ -541,6 +543,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #182 | used by | R18 + R20 + R24 + R25 + R28 + R31 | `stop_only`, `none_threatened`, `milder_first`, `sure_waits`, `any_doubt_stops_all`, `made_good` |
 | #183 | used by | R5 + R18 + R20 + R25 + R31 | `falls_there`, `sure_both_ways`, `one_measure`, `both_sides`, `small_chances`, `exact_pay`, `vain_stop` |
 | #184 | used by | universality + R3 + R25 + R31 | `conduct_iff`, `give_up`, `all_alike`, `each_alone`, `excess`, `wrong_says_nothing` |
+| #185 | used by | R15 + R18 + R20 + R21 + R25 + R28 + R31 | `free_iff`, `as_before`, `doubt_only_undoes`, `never_for_its_good`, `always` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

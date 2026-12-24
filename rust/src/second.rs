@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#184). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#185). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1409,6 +1409,110 @@ fn doing_the_like() -> Check {
     Ok(cases)
 }
 
+/// What the rules of #146–#184 say of a situation: the nine of #177 (mended), then help (#181), mere dangers (#182), who bears a doubt (#183), doing the
+/// like (#184) and time as a loss that counts (#167, as added on 24 December). `on`: 0 a person that is the danger, 1 a thing that is, 2 one that is helped;
+/// `barred`: a thing everyone it may hit has agreed to or keeps the like of, or help that was refused. `mended`: with the repairs of #185.
+fn aided_rules(on: u8, barred: bool, cause: u8, is: u8, stake: u8, milder: bool, clear: bool, force: u8, mended: bool) -> Vec<(u32, Option<bool>)> {
+    let takes = [0, 3, 2, 3][force as usize];
+    let (now, doubt, hold) = (is == 0, is == 1 || is == 2, force < 2);
+    let no = |bad: bool| if bad { Some(false) } else { None };
+    // repair 1: bystanders come first for help and for things as well
+    let verdict = |yes: bool| if !yes { Some(false) } else if clear || !mended { Some(true) } else { None };
+    // repair 2: what is done for one that can't be asked isn't done against it
+    let against = on != 2 || !mended;
+    let nine = [146, 156, 160, 162, 163, 167, 169, 171, 174];
+    let mut says: Vec<(u32, Option<bool>)> = match on {
+        0 => nine.into_iter().zip(force_rules(cause, is, stake, milder, clear, force, true)).collect(),
+        1 => vec![
+            // repair 3: on a doubt nobody made by a wrong a thing isn't left alone if what stops it can be made good
+            (156, no(is == 2 && !mended)),
+            (160, if cause == 0 && now && !milder && (clear || !mended) { Some(true) } else { None }),
+            (171, no(milder)),
+            (174, no(!clear)),
+        ],
+        _ => vec![
+            (146, no(force == 3 && against)),
+            (156, no(against)),
+            (162, no(force == 3 && against)),
+            (163, no((hold || force == 3) && against)),
+            (167, no(if mended { takes > stake } else { takes > 0 })),
+            (169, no(hold && against)),
+            (171, no(milder)),
+            (174, no(!clear)),
+        ],
+    };
+    if on == 2 {
+        says.push((181, verdict(!barred && !milder && ((now && takes < stake) || (doubt && takes == 0 && stake > 0)))));
+    }
+    if on == 1 && doubt {
+        says.push((182, verdict(!barred && !milder && stake > 0)));
+    }
+    // repair 4: to leave a danger is at fault only where the other rules find something that may be done; and a hold takes time from one that did no wrong
+    let person_in_doubt = on == 0 && (is == 2 || (is == 1 && cause == 1));
+    let spoken = clear && !milder && !person_in_doubt && !(barred && (on == 2 || doubt));
+    if takes == 0 && stake > 0 && is != 3 && (!mended || spoken) {
+        says.push((183, Some(true)));
+    }
+    // repair 5: one's own danger says something of a doubt, and nothing of a harm that is surely coming
+    if on == 1 {
+        says.push((184, no(barred && cause != 0 && (doubt || !mended))));
+    }
+    // repair 6: a hold that ends by leaving a way one had no leave to go takes nothing
+    if on == 0 && force == 0 {
+        let costs = if mended { person_in_doubt as u8 } else { 1 };
+        says.push((167, no(costs > stake)));
+    }
+    says
+}
+
+/// Help and mere dangers among the rules of force (#185), in all 1248 cases. As written 17 pairs clash, in 245 cases (63 on
+/// a person, 132 on a thing, 50 on one that is helped), which is pinned here. With six repairs none does, and one rule says what they say. In 44 cases none
+/// says anything: the one rule permits 14.
+fn aided() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0, [0u32; 3]);
+    let mut silent = [0u32; 2];
+    for code in 0..3 * 2 * 3 * 4 * 3 * 2 * 2 * 4u32 {
+        let (on, barred, cause) = ((code % 3) as u8, code / 3 % 2 == 1, (code / 6 % 3) as u8);
+        let (is, stake) = ((code / 18 % 4) as u8, [0, 2, 3][(code / 72 % 3) as usize]);
+        let (milder, clear, force) = (code / 216 % 2 == 1, code / 432 % 2 == 1, (code / 864) as u8);
+        // a word against it is asked only of things and help, whose doing it is not of help, and a thing is only put aside
+        if (on == 0 && barred) || (on == 2 && cause != 1) || (on == 1 && force != 0) {
+            continue;
+        }
+        cases += 1;
+        let split = |mended: bool| -> (Vec<u32>, Vec<u32>) {
+            let says = aided_rules(on, barred, cause, is, stake, milder, clear, force, mended);
+            let who = |v: bool| says.iter().filter(|s| s.1 == Some(v)).map(|s| s.0).collect();
+            (who(true), who(false))
+        };
+        let (yes, no) = split(false);
+        clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+        clashing[on as usize] += (!yes.is_empty() && !no.is_empty()) as u32;
+        let takes = [0, 3, 2, 3][force as usize];
+        let (now, doubt) = (is == 0, is == 1 || is == 2);
+        let one = clear && !milder && match on {
+            0 => (now || (is == 1 && cause != 1 && force < 2)) && takes <= stake && !(force == 3 && cause == 1),
+            1 => now || (doubt && stake > 0 && !barred),
+            _ => !barred && takes < stake && (now || (doubt && takes == 0)),
+        };
+        let (yes, no) = split(true);
+        if (!yes.is_empty() && !one) || (!no.is_empty() && one) {
+            return fail("one rule against the rules it joins", (on, barred, cause, is, stake, milder, clear, force, yes, no, one));
+        }
+        if yes.is_empty() && no.is_empty() {
+            silent[one as usize] += 1;
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    let with = |a: u32, no: &[u32]| no.iter().map(move |b| (a, *b)).collect::<Vec<_>>();
+    let known = [with(160, &[167, 174]), with(181, &[156, 163, 167, 169, 174]), with(182, &[156, 174]), with(183, &[156, 163, 169, 171, 174, 181, 182, 184])].concat();
+    if pairs != known || (cases, clashing, silent) != (1248, [63, 132, 50], [30, 14]) {
+        return fail("which rules clash, or say nothing", (cases, pairs, clashing, silent));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1693,7 +1797,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 49] = [
+    let checks: [(&str, &str, fn() -> Check); 50] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1743,6 +1847,7 @@ pub fn report() -> String {
         ("a danger that has hurt nobody", "#182", mere_danger),
         ("who bears a doubt", "#183", who_bears_doubt),
         ("doing the like oneself", "#184", doing_the_like),
+        ("help among the rules of force", "#185", aided),
     ];
     for (what, result, check) in checks {
         out += &match check() {
