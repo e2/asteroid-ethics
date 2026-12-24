@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#196). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#197). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1977,6 +1977,39 @@ fn road_together() -> Check {
     Ok(cases)
 }
 
+/// "Pay or be seized" (#197): three ways to conduct oneself, two answers that may tell against each, which of them count, and every rule on what one may do
+/// and may be stopped in. #194's question, asked of both, leaves one rule: stopped exactly where an answer that counts tells against it. #196's condition alone
+/// leaves others, which seize whoever stops nobody's use; how many is pinned here.
+fn pay_or_be_seized() -> Check {
+    let (mut cases, mut tribute) = (0, 0);
+    for (stops, need, counts) in (0..8u32).flat_map(|s| (0..8u32).flat_map(move |n| (0..4u32).map(move |c| (s, n, c)))) {
+        let tells = |c: u32| (counts & 1 == 1 && stops >> c & 1 == 1) || (counts & 2 == 2 && need >> c & 1 == 1);
+        let mut left = 0;
+        for (may, stopped) in (0..8u32).flat_map(|m| (0..8u32).map(move |s| (m, s))) {
+            cases += 1;
+            let is = |set: u32, c: u32| set >> c & 1 == 1;
+            // a prohibition has an answer, and an answer is respected: of what one may do, and of what may be done to one
+            let conduct = (0..3).all(|c| if is(may, c) { !tells(c) } else { tells(c) });
+            let body = (0..3).all(|c| if is(stopped, c) { !is(may, c) } else { is(may, c) });
+            let open = (0..3).any(|c| is(may, c) && !is(stopped, c));
+            if conduct && body {
+                left += 1;
+                if (0..3).any(|c| is(stopped, c) != tells(c)) || open != (0..3).any(|c| !tells(c)) {
+                    return fail("what one may be stopped in", (stops, need, counts, may, stopped));
+                }
+            }
+            tribute += (counts == 1 && open && (0..3).any(|c| is(stopped, c) && !is(stops, c))) as u32;
+        }
+        if left != 1 {
+            return fail("one rule left", (stops, need, counts, left));
+        }
+    }
+    if tribute != 1152 {
+        return fail("rules that #196 alone lets through", tribute);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2261,7 +2294,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 61] = [
+    let checks: [(&str, &str, fn() -> Check); 62] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2323,6 +2356,7 @@ pub fn report() -> String {
         ("why may I not use this?", "#194", why_not),
         ("when is a use over?", "#195", when_over),
         ("the road from objections and the rules of force", "#196", road_together),
+        ("pay or be seized", "#197", pay_or_be_seized),
     ];
     for (what, result, check) in checks {
         out += &match check() {

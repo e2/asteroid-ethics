@@ -19495,3 +19495,65 @@ theorem meanwhile_open (begun stops : H → R → Prop) (L : H → R → Prop) (
   ⟨fun n => ((AE.Why.grounds_fix _ L).1 a h x).2 fun g e t => by rw [e] at t; exact n t.2, fun b s => a.2 _ rfl h x ⟨b, s⟩⟩
 
 end AE.Road
+
+/-! ## "Pay or be seized" (#197)
+
+#196 asks that some lawful conduct leave a robot heard. A tribute leaves one, paying (`tribute_open`). Does #194 exclude it? `C`: the ways a robot `p` may conduct itself, each taken whole. `G`: the answers that count; `g c`: `g` tells against `c`. Ask #194's question twice, of what `p` may do and of what may be done to it: to stop conduct against which nothing tells is itself to stop a rightful use, and that is the answer to whoever would (`Both`).
+* Then `p` may be stopped in exactly the conduct some answer tells against (`stopped_iff`): not for keeping what is its own, nor for not serving (`no_tribute`), and in an attack.
+* #196's condition follows, wherever `p` has some conduct that nothing tells against (`open_follows`). It doesn't give this back (`tribute_open`).
+* It turns on which answers count: let need be one, and what need tells against may be stopped (`need_returns`); if it tells against all one can do, one isn't heard (`insatiable`). -/
+
+namespace AE.Tribute
+
+open AE.Why (Answered grounds_fix)
+open AE.Heard (Heard some_way_secure)
+open AE.Road (Open)
+
+variable {C : Type}
+
+/-- One question, asked of what `p` may do and of what may be done to it. -/
+structure Both (G : (C → Prop) → Prop) (may stopped : C → Prop) : Prop where
+  conduct : Answered (fun g : C → Unit → Prop => ∃ k, G k ∧ g = fun c _ => k c) (fun c _ => may c)
+  body : Answered (fun g : C → Unit → Prop => g = fun c _ => may c) (fun c _ => stopped c)
+
+theorem may_iff (G : (C → Prop) → Prop) (may stopped : C → Prop) (b : Both G may stopped) (c : C) : may c ↔ ∀ k, G k → ¬ k c :=
+  ((grounds_fix _ _).1 b.conduct c ()).trans ⟨fun h k g => h _ ⟨k, g, rfl⟩, fun h g ⟨k, gk, e⟩ t => by rw [e] at t; exact h k gk t⟩
+
+/-- **It may be stopped in exactly the conduct that some answer tells against.** -/
+theorem stopped_iff (G : (C → Prop) → Prop) (may stopped : C → Prop) (b : Both G may stopped) (c : C) : stopped c ↔ ∃ k, G k ∧ k c := by
+  have s : stopped c ↔ ¬ may c := ((grounds_fix _ _).1 b.body c ()).trans ⟨fun h => h _ rfl, fun h g e t => by rw [e] at t; exact h t⟩
+  rw [s, may_iff G may stopped b c]
+  exact ⟨fun h => Classical.byContradiction fun n => h fun k g t => n ⟨k, g, t⟩, fun ⟨k, g, t⟩ h => h k g t⟩
+
+/-- **No tribute**: if the one answer is that a rightful use would be stopped, whoever stops none, keeping its own or not serving, may go on and may not be seized for it. -/
+theorem no_tribute (stops may stopped : C → Prop) (b : Both (fun k => k = stops) may stopped) (keep : C) (none : ¬ stops keep) : may keep ∧ ¬ stopped keep :=
+  ⟨(may_iff _ may stopped b keep).2 fun k e t => none (by rw [e] at t; exact t), fun s => by
+    obtain ⟨k, e, t⟩ := (stopped_iff _ may stopped b keep).1 s
+    exact none (by rw [e] at t; exact t)⟩
+
+/-- **#196 alone lets tribute through**: `false`, it pays, `true`, it keeps what is its own, stops nobody's use and may be seized. Paying it is heard. -/
+theorem tribute_open {R K : Type} (p y : R) (ne : y ≠ p) (b : K) (stops : Bool → Prop) (none : ∀ c, ¬ stops c) :
+    ∃ may : Bool → R → K → Prop, Open may (fun c => c = false) (fun _ a => a = fun u => u = b) p ∧ ∃ keep, ¬ stops keep ∧ may keep y b :=
+  ⟨_, (AE.Road.defence_open p y ne b).2.2, true, none true, Or.inr rfl⟩
+
+/-- **#196 follows**, if others may use `p`'s body only to stop it, and some conduct of its own has nothing against it. -/
+theorem open_follows {R K : Type} (G : (C → Prop) → Prop) (may stopped : C → Prop) (b : Both G may stopped) (p : R) (body : K) (L : C → R → K → Prop)
+    (its : ∀ c, L c p body) (others : ∀ c y, y ≠ p → L c y body → stopped c) (c : C) (clean : ∀ k, G k → ¬ k c) : Open L may (fun _ a => a = fun u => u = body) p := by
+  refine ⟨c, (may_iff G may stopped b c).2 clean, (some_way_secure _ _ _).2 ⟨_, rfl, fun u e => ?_⟩⟩
+  have e : u = body := e
+  subst e
+  refine ⟨its c, ?_⟩
+  rintro z j ⟨e, n⟩ l
+  subst e
+  obtain ⟨k, g, t⟩ := (stopped_iff G may stopped b c).1 (others c z n l)
+  exact clean k g t
+
+/-- **Let need count, and tribute to need is back**, though keeping stops nobody's use. -/
+theorem need_returns (G : (C → Prop) → Prop) (may stopped need : C → Prop) (b : Both G may stopped) (counts : G need) (keep : C) (n : need keep) : ¬ may keep ∧ stopped keep :=
+  ⟨fun m => (may_iff G may stopped b keep).1 m need counts n, (stopped_iff G may stopped b keep).2 ⟨need, counts, n⟩⟩
+
+/-- **A need that nothing one does would meet** leaves nobody it tells against a way to be heard. -/
+theorem insatiable {R K : Type} (G : (C → Prop) → Prop) (may stopped need : C → Prop) (b : Both G may stopped) (counts : G need) (always : ∀ c, need c) (L : C → R → K → Prop) (acts : R → (K → Prop) → Prop) (p : R) : ¬ Open L may acts p :=
+  fun ⟨c, m, _⟩ => (need_returns G may stopped need b counts c (always c)).1 m
+
+end AE.Tribute

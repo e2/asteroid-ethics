@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1403 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1410 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -184,6 +184,7 @@ in a way the proofs can't show:
 | A prohibition has to be answered to whoever it forbids something | #194 | It grounds R30. Which answers count is a further question: is "you would stop a use begun when nothing told against it" the only good one? |
 | A pause doesn't end a use | #195 | Is meaning to come back more than a wish? Is this R17 under another name? |
 | Whoever can end the force against it by lawful conduct of its own, from now on, can be heard | #196 | It lets #193 stand with defence, and limits defence to the attack. Is it an exemption for defence after all? And what keeps "pay or be seized" from passing by it? |
+| "Why may I not do this?" is asked of what is done to a body as it is of the use of things | #197 (*not yet confirmed*) | With #194's one answer it excludes tribute and forced service without R31. Is that answer chosen because it does? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
