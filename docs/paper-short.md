@@ -194,8 +194,12 @@ too, and it hasn't been answered for the master either. So a rule justified to a
 proved by it: that a reason can be told to everyone doesn't make it count for everyone. An egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). It is a kind of impartiality, asked of objections and not of robots. And whoever uses a rule without claiming that it is justified contradicts nothing (`still_used`); it
 has no justification to offer, to itself or to anyone.
 
-This road reaches the body and not goods. An objection is heard only if, whatever others may lawfully do, some way to make it is left. The body is in every way, so each body is its robot's alone (`body_secure`), and neither publicity nor security is supposed. (One asleep has no way to object now; that its body is still its own takes the premise that the verdict doesn't turn on who is arguing, R23.) But whoever is put out of one room can object from another
-(`from_elsewhere`). That *each* thing one could argue from is protected takes the count of proposals as acts, and title to goods rests on it here as before.
+For the body, what an objection needs is enough. An objection is heard only if, whatever others may lawfully do, some way to make it is left. The body is in every way, so each body is its robot's alone (`body_secure`), and neither publicity nor security is supposed. (One asleep has no way to object now; that its body is still its own takes the premise that the verdict doesn't turn on who is arguing, R23.) But whoever is put out of one room can object from another
+(`from_elsewhere`). So the need to be heard gives no title to things.
+
+*Goods* come in by another question. A rule answers to whoever it binds, and it binds whoever it forbids something, so "why may I not use this?" needs an answer too. A rule that has one for each of its prohibitions forbids nothing idly (`answered_iff_tight`). Which answers count? "Your use keeps me from it" is true of everybody's use, and would
+shut the thing to all (`shut_out`). Suppose the one that counts is *you would stop a use that was begun when nothing told against it, and wasn't let go*. Then first possession is the only rule (`title_only`), and a taking changes nothing, where counting any use that is going on would let force answer an objection (`force_answers`). This is close to its conclusion, and we
+don't call it a derivation of title. Three rivals contradict nothing: need, which only R31 leaves out; ownership by all in common, which R27 does; and a claim that ends when the act of using does, which gives tenure for the act by the same theorem. So how long a claim lasts rests, here as before, on the count of proposals as acts or on openness (R13).
 
 ## 6. Force, and how long an aggressor's exemption lasts
 
