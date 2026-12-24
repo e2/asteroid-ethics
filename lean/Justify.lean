@@ -18944,3 +18944,54 @@ theorem no_end (on tells told : Nat → Prop) (start : on 0) (stops : ∀ t, on 
   | succ t ih => exact Classical.byContradiction fun n => (stops t ih n).elim (cant t) (nobody t)
 
 end AE.Standing
+
+/-! ## A drone that nobody wants (#189)
+
+A guardian has left its drone, or was a danger to it (#188), and nobody has to take it in. `asks r`: for how much `r` would do so, if `willing r`; care, and the risk of answering for the drone, are in it.
+* What the breach took from the drone is a guardian. What gives that back is the least at which somebody accepts (`least_ask`), and nothing less does (`too_little`). So that is owed, as with any harm (#119), and no surcharge is needed.
+* So a breach never costs less than handing the drone over would have, and more if it left the drone harder to keep (`harm_costs`).
+* Paid at once, it pays to take the drone in and leave it (`up_front_pays`); paid round by round it doesn't (`by_the_round`).
+* What is left is a drone that nobody takes for all its old guardian has (`none_left`). -/
+
+namespace AE.Unwanted
+
+variable {R : Type}
+
+/-- For `p` somebody takes it in. -/
+def Taken (willing : R → Prop) (asks : R → Nat) (p : Nat) : Prop := ∃ r, willing r ∧ asks r ≤ p
+
+/-- **Some least amount finds it a guardian**, if anybody would take it at any price. -/
+theorem least_ask (willing : R → Prop) (asks : R → Nat) (r : R) (w : willing r) : ∃ p, Taken willing asks p ∧ ∀ q, Taken willing asks q → p ≤ q := by
+  have : ∀ n, ∀ r, willing r → asks r ≤ n → ∃ p, Taken willing asks p ∧ ∀ q, Taken willing asks q → p ≤ q := by
+    intro n
+    induction n with
+    | zero => exact fun r w l => ⟨0, ⟨r, w, l⟩, fun q _ => Nat.zero_le q⟩
+    | succ n ih =>
+      intro r w l
+      by_cases h : ∃ s, willing s ∧ asks s ≤ n
+      · exact ih h.choose h.choose_spec.1 h.choose_spec.2
+      · exact ⟨n + 1, ⟨r, w, l⟩, fun q ⟨s, a, b⟩ => Classical.byContradiction fun x => h ⟨s, a, by omega⟩⟩
+  exact this _ r w (Nat.le_refl _)
+
+/-- **Nothing less does**: for less than everybody asks nobody comes, so for nothing nobody does where all ask something. -/
+theorem too_little (willing : R → Prop) (asks : R → Nat) (p : Nat) (more : ∀ r, willing r → p < asks r) : ¬ Taken willing asks p :=
+  fun ⟨r, w, l⟩ => Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (more r w) l)
+
+/-- **To leave it in a worse state costs more, never less**: `after`, what they ask then, is at least what they asked before. -/
+theorem harm_costs (willing : R → Prop) (asks after : R → Nat) (worse : ∀ r, asks r ≤ after r) (p q : Nat) (least : ∀ x, Taken willing asks x → p ≤ x) (t : Taken willing after q) : p ≤ q :=
+  let ⟨r, w, l⟩ := t
+  least q ⟨r, w, Nat.le_trans (worse r) l⟩
+
+/-- **Paid all at once, one gains by leaving early**: `pay` for `n` rounds of care at `cost` each. -/
+theorem up_front_pays (pay cost t n : Nat) (early : t < n) (c : 0 < cost) (enough : n * cost ≤ pay) : pay - n * cost < pay - t * cost := by
+  have : t * cost < n * cost := Nat.mul_lt_mul_of_pos_right early c
+  omega
+
+/-- **Paid by the round one doesn't**: who stays longer never has less. -/
+theorem by_the_round (pay cost t n : Nat) (early : t ≤ n) : t * (pay - cost) ≤ n * (pay - cost) := Nat.mul_le_mul_right _ early
+
+/-- **What is left**: where its old guardian has less than anybody asks, and nobody adds to it, nobody comes; with `gift` from others somebody may. -/
+theorem none_left (willing : R → Prop) (asks : R → Nat) (has gift : Nat) (r : R) (w : willing r) (short : ∀ s, willing s → has < asks s) (enough : asks r ≤ has + gift) :
+    ¬ Taken willing asks has ∧ Taken willing asks (has + gift) := ⟨too_little willing asks has short, r, w, enough⟩
+
+end AE.Unwanted

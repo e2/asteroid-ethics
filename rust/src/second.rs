@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#188). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#189). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1637,6 +1637,36 @@ fn three_kinds() -> Check {
     Ok(cases)
 }
 
+/// A drone that nobody wants (#189): three robots, what each asks for taking it in or that it won't, what they ask once it was harmed, and what its old
+/// guardian has; and pay for its care, at once or by the round, for whoever leaves early.
+fn unwanted() -> Check {
+    let mut cases = 0;
+    let asks = |code: u32| (0..3).map(|r| code / 5u32.pow(r) % 5).collect::<Vec<_>>(); // 4: at no price
+    let least = |asks: &[u32]| (0..4).find(|p| asks.iter().any(|a| *a < 4 && a <= p));
+    for (before, harm, has) in (0..125u32).flat_map(|b| (0..8u32).flat_map(move |h| (0..4u32).map(move |m| (b, h, m)))) {
+        cases += 1;
+        let first = asks(before);
+        let after: Vec<u32> = first.iter().enumerate().map(|(r, a)| (a + (harm >> r & 1)).min(4)).collect();
+        // somebody comes exactly if the old guardian has the least anybody asks
+        let comes = after.iter().any(|a| *a < 4 && *a <= has);
+        if comes != least(&after).is_some_and(|p| p <= has) {
+            return fail("who comes", (before, harm, has));
+        }
+        if let (Some(p), Some(q)) = (least(&first), least(&after)) {
+            if q < p {
+                return fail("harm makes it cheaper", (before, harm));
+            }
+        }
+    }
+    for (pay, cost, rounds, left) in (1..4u32).flat_map(|c| (c..6).flat_map(move |p| (1..6u32).flat_map(move |n| (0..n).map(move |t| (p, c, n, t))))) {
+        cases += 1;
+        if left * (pay - cost) > rounds * (pay - cost) || rounds * pay - left * cost <= rounds * pay - rounds * cost {
+            return fail("leaving early", (pay, cost, rounds, left));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1921,7 +1951,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 53] = [
+    let checks: [(&str, &str, fn() -> Check); 54] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1975,6 +2005,7 @@ pub fn report() -> String {
         ("a no cried out in panic", "#186", cried_no),
         ("what a guardian may do", "#187", keeper),
         ("robot, drone or good", "#188", three_kinds),
+        ("a drone that nobody wants", "#189", unwanted),
     ];
     for (what, result, check) in checks {
         out += &match check() {
