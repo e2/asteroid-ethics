@@ -391,6 +391,9 @@ an exception to #156; and a blameless danger may be held while it is surely ther
 **And with help and mere dangers (#185).** The rules on helping one that can't be asked and on dangers that have hurt nobody yet clashed with these in 17 pairs, one of them by a plain mistake: a danger might have been moved from one neighbour to another. With six repairs
 none clashes. On a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). The repairs were chosen so that the rules fit, which shows that they can stand together and no more.
 
+**On the road from objections (#196).** There the criticism returns: an attacker's body too is in every way it could object, so as first written that road forbids all defence (`defence_clash`). But an attacker can be heard by stopping. If what must be left is some lawful conduct of one's own, from now on, under which one is heard, then force during the attack leaves its
+doer that, and later force doesn't (`defence_open`, `late_unheard`). One question then gives the body and the limits of defence in time. How much force is a further question (#167).
+
 **What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), now has a ground made for something else: a wrong changes nobody's entitlement but its doer's, which is why anything is owed at all (#124, #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
 
 ### 7. "The only standard" means the only one of this form

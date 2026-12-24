@@ -61,6 +61,7 @@ results proved in Lean, written a second time and tested over small cases
   what an objection needs                          #193        holds in all 3136 cases
   why may I not use this?                          #194        holds in all 55987 cases
   when is a use over?                              #195        holds in all 1024 cases
+  the road from objections and the rules of force  #196        holds in all 1260 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

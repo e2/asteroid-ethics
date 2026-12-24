@@ -19430,3 +19430,68 @@ theorem only_on_return (back : Nat → Prop) (s t : Nat) : (giveWay back t → k
   ⟨Or.inl, fun _ n => Classical.byContradiction n⟩
 
 end AE.Over
+
+/-! ## The road from objections among the rules of force (#196)
+
+#193 as written lets nobody use another's body, so it forbids all defence (`defence_clash`). Whoever attacks can end it, though. Let `may c` be what the rule permits from now on, if `p` conducts itself so (`c`), and `lawful c` that it may. `p` can be heard if *some lawful conduct of its own, from now on*, leaves it a way to object whatever others lawfully do (`Open`).
+* Force while an attack lasts, and no longer, leaves the attacker that (`defence_open`). Force that goes on whatever it does from now on doesn't (`late_unheard`).
+* One that has no choice is heard only as it was before (`no_choice`): so of a blameless danger the road says nothing more than it did.
+* "From now on" is needed: counted from the start, whoever once did wrong may be used for ever (`from_the_start`).
+* #194's answer has to be that a use *would be* stopped: as written it shuts the thing while its user is away (`meanwhile_clash`), and so read it doesn't (`meanwhile_open`). -/
+
+namespace AE.Road
+
+open AE.Claim (SecureUse rival)
+open AE.Heard (Heard body_secure some_way_secure)
+
+variable {R K C : Type}
+
+/-- **As written, no defence**: whoever is heard may be used by nobody else, whatever it is doing. -/
+theorem defence_clash (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p y : R) (ne : y ≠ p) (b : K) (body : ∀ a, acts p a → a b) (defend : may y b) : ¬ Heard may acts p :=
+  fun h => (body_secure may acts p b body h).2 y b ⟨rfl, ne⟩ defend
+
+/-- Some lawful conduct of its own, from now on, leaves it a way to object. -/
+def Open (may : C → R → K → Prop) (lawful : C → Prop) (acts : R → (K → Prop) → Prop) (p : R) : Prop := ∃ c, lawful c ∧ Heard (may c) acts p
+
+/-- Whoever is heard whatever it does can be heard. -/
+theorem heard_open (may : C → R → K → Prop) (lawful : C → Prop) (acts : R → (K → Prop) → Prop) (p : R) (c : C) (l : lawful c) (h : Heard (may c) acts p) : Open may lawful acts p := ⟨c, l, h⟩
+
+/-- **Force that ends when the attack does** leaves the attacker its way: `true`, it goes on, `false`, it stands down. While it goes on it isn't heard, and it can be. -/
+theorem defence_open (p y : R) (ne : y ≠ p) (b : K) :
+    let may : Bool → R → K → Prop := fun goesOn z _ => z = p ∨ goesOn = true
+    let acts : R → (K → Prop) → Prop := fun _ a => a = fun u => u = b
+    may true y b ∧ ¬ Heard (may true) acts p ∧ Open may (fun c => c = false) acts p := by
+  refine ⟨Or.inr rfl, ?_, false, rfl, ?_⟩
+  · exact defence_clash _ _ p y ne b (fun a e => by rw [e]) (Or.inr rfl)
+  · refine (some_way_secure _ _ _).2 ⟨_, rfl, fun u _ => ⟨Or.inl rfl, ?_⟩⟩
+    rintro z j ⟨_, n⟩ (m | m)
+    · exact n m
+    · exact Bool.noConfusion m
+
+/-- **Force that goes on whatever it does** leaves it none: late force, for ever or for good. -/
+theorem late_unheard (may : C → R → K → Prop) (lawful : C → Prop) (acts : R → (K → Prop) → Prop) (p : R) (b : K) (body : ∀ a, acts p a → a b) (late : ∀ c, lawful c → ∃ y, y ≠ p ∧ may c y b) : ¬ Open may lawful acts p := by
+  rintro ⟨c, l, h⟩
+  obtain ⟨y, ne, m⟩ := late c l
+  exact defence_clash (may c) acts p y ne b body m h
+
+/-- **One that has no choice**, a blameless danger, is heard only as it was before. -/
+theorem no_choice (may : C → R → K → Prop) (lawful : C → Prop) (acts : R → (K → Prop) → Prop) (p : R) (c : C) (l : lawful c) (only : ∀ d, d = c) : Open may lawful acts p ↔ Heard (may c) acts p :=
+  ⟨fun ⟨d, _, h⟩ => by rw [only d] at h; exact h, fun h => ⟨c, l, h⟩⟩
+
+/-- **From now on, not from the start.** An outlaw's body is anybody's: had it done no wrong it would be heard, and nothing it does now helps it. -/
+theorem from_the_start (p y : R) (ne : y ≠ p) (b : K) :
+    let may : Bool → R → K → Prop := fun didWrong z _ => z = p ∨ didWrong = true
+    let acts : R → (K → Prop) → Prop := fun _ a => a = fun u => u = b
+    Open may (fun didWrong => didWrong = false) acts p ∧ ¬ Open (fun _ : C => may true) (fun _ => True) acts p :=
+  ⟨(defence_open p y ne b).2.2, fun ⟨_, _, h⟩ => (defence_open p y ne b).2.1 h⟩
+
+variable {H : Type}
+
+/-- **As written, #194 shuts a thing while its user is away**, against #113: `begun h x`, that somebody else began to use it, rightly, and hasn't let go. -/
+theorem meanwhile_clash (begun : H → R → Prop) (L : H → R → Prop) (a : AE.Why.Answered (fun g => g = begun) L) (h : H) (x : R) (b : begun h x) : ¬ L h x := a.2 begun rfl h x b
+
+/-- If the answer is that such a use *would be stopped*, a use that stops none is permitted, and one that does isn't. -/
+theorem meanwhile_open (begun stops : H → R → Prop) (L : H → R → Prop) (a : AE.Why.Answered (fun g => g = fun h x => begun h x ∧ stops h x) L) (h : H) (x : R) : (¬ stops h x → L h x) ∧ (begun h x → stops h x → ¬ L h x) :=
+  ⟨fun n => ((AE.Why.grounds_fix _ L).1 a h x).2 fun g e t => by rw [e] at t; exact n t.2, fun b s => a.2 _ rfl h x ⟨b, s⟩⟩
+
+end AE.Road

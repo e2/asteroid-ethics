@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#195). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#196). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1886,6 +1886,97 @@ fn when_over() -> Check {
     Ok(cases)
 }
 
+/// What the road from objections says of the situations of #185: that one can be heard (#193), who would be stopped (#194), and that a pause ends nothing
+/// (#195). As written, and `mended` with the repairs of #196.
+fn road_rules(on: u8, barred: bool, cause: u8, is: u8, stake: u8, milder: bool, clear: bool, force: u8, mended: bool) -> Vec<(u32, bool)> {
+    let takes = [0, 3, 2, 3][force as usize];
+    let mut says = vec![];
+    match on {
+        0 => {
+            // repair 1: it is heard if standing down, from now on, ends the force; or if the danger would take as much from one that isn't heard either
+            let ends = cause != 1 && (is == 0 || (is == 1 && force < 2));
+            if !mended || !(ends || (is == 0 && takes <= stake)) {
+                says.push((193, false));
+            }
+            // repair 2: that a pause ends no use is said of claims; an attack that is paused stops nobody now
+            if !mended && is == 1 && clear && !milder && takes <= stake && !(force == 3 && cause == 1) {
+                says.push((195, true));
+            }
+        }
+        // repair 3: a use that was begun rightly answers for itself only against what would stop it in vain
+        1 if cause != 0 && (!mended || is == 3 || (is != 0 && stake == 0)) => says.push((194, false)),
+        // repair 4: for one that can't object now, what counts is what it would lose
+        2 if !mended || barred || takes >= stake => says.push((193, false)),
+        _ => {}
+    }
+    says
+}
+
+/// The road from objections among the rules of force (#196): the 1248 cases of #185, eight of using a thing meanwhile (#113) and four of custody (#187, #188). As
+/// written it clashes with them, which is pinned here; mended it doesn't, and the one rule stays as it was.
+fn road_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0, [0u32; 5]);
+    for code in 0..3 * 2 * 3 * 4 * 3 * 2 * 2 * 4u32 {
+        let (on, barred, cause) = ((code % 3) as u8, code / 3 % 2 == 1, (code / 6 % 3) as u8);
+        let (is, stake) = ((code / 18 % 4) as u8, [0, 2, 3][(code / 72 % 3) as usize]);
+        let (milder, clear, force) = (code / 216 % 2 == 1, code / 432 % 2 == 1, (code / 864) as u8);
+        if (on == 0 && barred) || (on == 2 && cause != 1) || (on == 1 && force != 0) {
+            continue;
+        }
+        cases += 1;
+        let split = |mended: bool| -> (Vec<u32>, Vec<u32>) {
+            let old = aided_rules(on, barred, cause, is, stake, milder, clear, force, true).into_iter().filter_map(|s| s.1.map(|v| (s.0, v)));
+            let says: Vec<_> = old.chain(road_rules(on, barred, cause, is, stake, milder, clear, force, mended)).collect();
+            let who = |v: bool| says.iter().filter(|s| s.1 == v).map(|s| s.0).collect();
+            (who(true), who(false))
+        };
+        let (yes, no) = split(false);
+        clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+        clashing[on as usize] += (!yes.is_empty() && !no.is_empty()) as u32;
+        let takes = [0, 3, 2, 3][force as usize];
+        let (now, doubt) = (is == 0, is == 1 || is == 2);
+        let one = clear && !milder && match on {
+            0 => (now || (is == 1 && cause != 1 && force < 2)) && takes <= stake && !(force == 3 && cause == 1),
+            1 => now || (doubt && stake > 0 && !barred),
+            _ => !barred && takes < stake && (now || (doubt && takes == 0)),
+        };
+        let (yes, no) = split(true);
+        if (!yes.is_empty() && !one) || (!no.is_empty() && one) {
+            return fail("the one rule and the road", (on, barred, cause, is, stake, milder, clear, force, yes, no, one));
+        }
+    }
+    // a thing whose user is here or away, would be hindered or not, and has let go or not
+    for code in 0..8u32 {
+        let (here, spoils, let_go) = (code & 1 == 1, code & 2 == 2, code & 4 == 4);
+        let meanwhile = let_go || (!here && !spoils);
+        cases += 1;
+        if meanwhile && !let_go {
+            clashes.insert((113, 194));
+            clashing[3] += 1;
+        }
+        if meanwhile == (!let_go && (here || spoils)) {
+            return fail("use meanwhile", (here, spoils, let_go));
+        }
+    }
+    // what is done to a drone: by its guardian or by another, at the risk of a lasting loss for nothing or not
+    for (guardian, lasting) in [(false, false), (false, true), (true, false), (true, true)] {
+        cases += 1;
+        if guardian && !lasting {
+            clashes.insert((188, 193));
+            clashing[4] += 1;
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    let with = |a: u32, no: &[u32]| no.iter().map(move |b| (a, *b)).collect::<Vec<_>>();
+    let known = [with(113, &[194]), with(146, &[193]), with(160, &[193]), with(162, &[193]), with(163, &[193]), with(169, &[193]), with(181, &[193]), with(182, &[194])];
+    let known = [known.concat(), with(183, &[193, 194]), with(188, &[193]), with(195, &[146, 162, 163, 167, 169, 193])].concat();
+    if pairs != known || (cases, clashing) != (1260, [33, 16, 7, 1, 1]) {
+        return fail("which rules clash", (cases, pairs, clashing));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2170,7 +2261,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 60] = [
+    let checks: [(&str, &str, fn() -> Check); 61] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2231,6 +2322,7 @@ pub fn report() -> String {
         ("what an objection needs", "#193", heard_whatever),
         ("why may I not use this?", "#194", why_not),
         ("when is a use over?", "#195", when_over),
+        ("the road from objections and the rules of force", "#196", road_together),
     ];
     for (what, result, check) in checks {
         out += &match check() {
