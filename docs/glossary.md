@@ -44,7 +44,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
 - **Answer** (#114): an act that takes from a wrongdoer on account of an earlier wrong. Which wrong it answers may have to be named.
 - **Fill** (#112): a robot's uses fill a thing when any use by another would stop one of them; then it owns the whole.
 - **Able to argue** (#147): able to make a claim, to take an objection as one to that claim, and to keep or withdraw it in answer. A threshold and not a scale. It is told by conduct, never by what is claimed.
-- **Agent** (#148): one that may argue, for all others can tell. An agent can end, and one can wake.
+- **Agent** (#148): one that may argue, now or some day, for all others can tell: a robot or a drone (#188). An agent can end, and one can wake.
 - **Robot, drone, good** (#188): what everything is one of. A robot can argue as it is, awake or asleep: an adult. A drone can't, and may some day: a child, or somebody that has lost the faculty and may regain it. A good surely never will. (The engine's drone is narrower: it can't act without an operator.)
 
   | | robot | drone | good |
