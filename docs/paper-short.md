@@ -14,7 +14,7 @@ stopping, may be resisted until it does. *Why may I not do this?* If the answer 
 goods, and nobody may be seized for keeping its own or for refusing to serve. That title outlasts the act of using takes one more reading, that a pause doesn't end a
 use. A second argument supports the first from another side: among all standards for which dialogues count, those that leave their own proposer what proposing uses, and
 start afresh when their dialogues lapse, give first possession and nothing else. The central results are proved in Lean, for any number of robots and, where histories matter, every
-length. We name each premise and the rival that is left if it goes: an egoist who answers only for itself, need, and ownership in common are consistent, and nothing here refutes them.
+length. We name each premise and the rival that is left if it goes: an egoist who answers only for itself, need, ownership in common and a claim that ends with the act are consistent, and nothing here refutes them.
 
 ## 1. The problem and the method
 
@@ -39,7 +39,7 @@ takes it in (`rescuer`). Children are thus a case of the argument and no excepti
 
 ## 2. Whom a rule has to answer
 
-To justify a rule *to somebody* is to answer whatever that one can object to it. This is close to Forst's right to justification (2020), in which whoever a norm bears on has a veto; but we use only one
+To justify a rule *to somebody* is to answer whatever that one can object to it. This is close to Forst's right to justification (2020), in which whoever a norm bears on has a qualified veto; but we use only one
 objection, that somebody can't object. It needs no theory of which reasons are good.
 
 An objection that may not be made hasn't been answered. So a rule that lets somebody be silenced can't be justified to its victim (`someone_left`). May it be justified to those it favours?
@@ -64,16 +64,16 @@ approach, and Kinsella's comes close to it (2006). It changes when new means let
 
 > (P2) To be able to object is to have some way of doing it left, whatever others may lawfully do.
 
-Without the last clause one is heard by luck: the master happens to let the slave speak (`by_luck`). Nor is "later" an answer to one that would object now (`not_later`). The body is in every way of objecting there is. So each
-body is its robot's alone (`body_secure`, `every_body`). This is where Murphy and Callahan's reading parts from ours. A rule that gives somebody its body only while it is arguing lets it be seized before
+Without the last clause one is heard by luck: the master happens to let the slave speak (`by_luck`). And "now" is meant: if being heard later would do, a body might be taken for a while (`not_later`). The body is in every way of objecting there is. So each
+body is its robot's alone (`body_secure`, `every_body`), with one amendment to P2 that we come to. This is where Murphy and Callahan's reading parts from ours. A rule that gives somebody its body only while it is arguing lets it be seized before
 it speaks, and then it isn't heard.
 
-*One asleep* has no way to object now. That its body is still its own takes a premise besides, that a verdict doesn't turn on who is arguing at the moment (R23).
+*One asleep* has no way to object now. That its body is still its own takes a premise besides, that a verdict doesn't turn on who is arguing at the moment (R23). Nor does this bar others from helping it: of one that can't object now we ask whether it loses something lasting by what is done, or has refused it.
 
 *An attacker.* Taken without exception, P2 would shield an attacker's body too, and forbid all defence (`defence_clash`). This is an old objection to argumentation ethics, and it is right about the unqualified claim. But an attacker can be
-heard: by stopping. What has to be left to somebody is some lawful conduct of its own, *from now on*, under which it is heard. Force that ends when the attack does leaves that (`defence_open`).
+heard: by stopping. What has to be left to somebody is some lawful conduct of its own, *from now on*, under which it is heard; so P2 is to be read. Force that ends when the attack does leaves that (`defence_open`).
 Force that goes on whatever its target does leaves nothing (`late_unheard`). "From now on" matters: counted from the start, whoever once did wrong might be used for ever (`from_the_start`). So the same
-question gives the body and the limit of defence in time.
+question gives the limit of defence in time. What it doesn't say is which conduct may be asked for; section 4 takes that up.
 
 *Things.* Whoever is put out of one room can object from another (`from_elsewhere`). So the need to be heard gives no title to things. The critics are right that this part of the argument stops at the body.
 
@@ -91,16 +91,16 @@ One answer drops out. "Your use keeps me from it" is true of everybody's use of 
 
 > (P4) the answer that counts is: *you would stop a use that was begun when nothing told against it, and wasn't let go.*
 
-Then first possession is the only rule: what nobody has used is open to all, and its first user has it (`title_only`). A taking changes nothing, because something told against the taker's use when it began. Were any
-use that is going on to count, a taking would turn the answers round, and force would answer an objection (`force_answers`). And while the user is away others may use the thing, if they stop nothing by it (`meanwhile_open`).
+Take every use by another to stop the first, as where one at a time can use a thing. Then first possession is the only rule: what nobody has used is open to all, and its first user has it (`title_only`). A taking changes nothing, because something told against the taker's use when it began. Were any
+use that is going on to count, a taking would turn the answers round, and force would answer an objection (`force_answers`). Where another's use stops nothing, because the user is away and it gives way on return, nothing tells against it (`meanwhile_open`).
 
 P4 is close to its conclusion, and we don't call this a derivation of property from nothing. What it does is to say exactly what a rival must count. Three contradict nothing here.
 - *Need:* "you keep it from one who needs it more" tells one user from another too. Only a premise that a rule looks at what robots have done, and not at what they lack (R31), leaves it out.
 - *All in common:* "not everyone has agreed" shuts what nobody has used to everybody. What excludes it is that nobody's use would be stopped, which is again a premise (R27).
-- *Tenure by the act:* a claim ends when the act of using does. The same theorem then gives a title that lasts as long as the act.
+- *Tenure by the act:* a claim ends when the act of using does. Read "let go" so, and the same theorem gives a title that lasts as long as the act.
 
 **Title that lasts.** The third is the serious one, and it can be narrowed. Whoever ends another's claim has to be sure that the use is over (`one_standard`), and short of its user's word whatever is seen might be a
-pause. So a sign that never calls a use over too soon shows only with that word (`only_word`), and that is title; any other sign cuts off somebody who wasn't finished (`some_cut`). Nor need a thing lie idle: with use meanwhile, the rival permits more only when both
+pause. So a sign that never calls a use over too soon shows only with that word (`only_word`), and that is title; any other sign would, in some case, cut off somebody who wasn't finished (`some_cut`). Nor need a thing lie idle: with use meanwhile, the rival permits more only when both
 want the thing at once (`only_on_return`). What this supposes is
 
 > (P5) a pause doesn't end a use.
@@ -119,7 +119,7 @@ heard (`insatiable`). So whoever takes need for an answer must bound it, or give
 **How much one use takes.** Many things hold several users. If a rule refuses what would stop a standing use, and nothing else, title is to uses: a robot owns the whole of a thing exactly when any use by another would stop one of its
 own (`whole_iff`). Whoever has worked all of it meets that (`work_fills`); whoever uses a corner owns the corner (`corner`). This is less than ownership of land is often taken to mean.
 
-**A place to stand.** Lasting title in every place might leave a newcomer none. But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). Nobody may be deprived of a place to argue (R18, `place_kept`). *The price:*
+**A place to stand.** Lasting title in every place might leave a newcomer none. But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). Nobody may be deprived of a place to argue that it has and doesn't part with (R18), which title already gives (`place_kept`). *The price:*
 one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no part in (`disaster`).
 
 ## 5. When force may be used
@@ -129,17 +129,17 @@ Sections 3 and 4 say whom force may be used against and when it has to end. How 
 **How much.** Nobody may be deprived of what it argues from (R18), unless every choice would deprive somebody (R20). So killing answers only a wrong that would itself deprive someone of arguing, and never one against goods (`lethal_ceiling`). Compared kind by kind, force may
 take no kind of loss that counts and that the wrong wouldn't cause (`proportion`); we count what no goods can make up for, so a thief may be held and not maimed. Within that, something milder rules out what is stronger if it does as well in every way things may be, for the defender too (`sure_rules_out`).
 
-**An argument carried on during an attack** uses the same body. That it isn't protected as a use of its own follows from a premise title needs as well, that a forbidden act changes no permitted use (R21): the attacker can keep its arguing by
+**An argument carried on during an attack** uses the same body. That it isn't protected as a use of its own follows, for a secure rule, from a premise title needs as well, that a forbidden act changes no permitted use (R21): the attacker can keep its arguing by
 stopping, and its victim has no such way (`attack_unshielded`).
 
 **Doubt.** Whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`). So whoever attacked a life may be held while it is open whether the
-attack is over or only paused, and no longer (`hold_only`, `shown_ends`). One may strike first only at one that is armed, was asked, didn't stand down and can't be stopped by less (`stand_down_only`), except where waiting for the answer would clearly cost a life (`hurry_only`).
+attack is over or only paused, and no longer (`hold_only`, `shown_ends`). This fits section 3 only if it can show that it has stopped; one that nothing could clear would be held whatever it did, and that is a hard case we leave open. One may strike first only at one that is armed, was asked, didn't stand down and can't be stopped by less (`stand_down_only`), except where waiting for the answer would clearly cost a life (`hurry_only`).
 
 **The rules together.** Each of these was proved by itself, and put on one situation some of them clashed. Repaired, they come to five questions. Is nobody uninvolved left worse off? Is there surely something to stop, or, for a hold, may it be only paused, by the
 attacker's own doing? Does the force take no kind of loss the danger wouldn't? Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Five yeses permit it, and none of the five is idle (`bounds`, `none_idle`). Two hard consequences: an attacker in a
 crowd may often not be shot at, and one that a fault drives may be killed by mistake.
 
-The questions of sections 3 and 4 were put to the same situations, 1260 with a few added. As first stated they clashed with these rules in 58, all defence among them; as stated here they don't. The repairs were chosen so that the rules fit. They can
+The questions of sections 3 and 4 were put to these situations and to others, 1260 in all. As first stated they clashed with the rules in 58, defence itself among them; as stated here they don't. The repairs were chosen so that the rules fit. They can
 stand together, which doesn't show that they are right.
 
 **Where nobody did wrong.** To wait until a danger is sure is to wait for the harm (`sure_waits`), and to act on any doubt stops everything (`any_doubt_stops_all`). We let the doubt fall where the loss can be made good: a thing may be stopped if it may cost what can't be, in a way that can be, at the cost of whoever
@@ -159,7 +159,7 @@ later, both, neither, a privileged robot's, only those actually under way, or al
 **The test.** A standard is itself proposed in a dialogue. It passes if, whoever proposes it, after any history, the norms that survive under it leave the proposer its body and the goods it argues from until it lets them go, and leave them to it alone.
 
 **Rivals.** Answerability passes, and under it each body is its robot's, at every horizon (`self_ownership`, `passes`). Each of the six others fails on a concrete history and on extensions of it of every length (`rivals_every_length`). "Only dialogues actually under way" is Murphy and
-Callahan's reading made a standard, and its proposer isn't guaranteed its own body once its dialogue ends (`actual_fails_every`). Every norm that agrees with the counted dialogues is impartial (`impartial`), so universalisability needs no premise of its own here.
+Callahan's reading made a standard, and its proposer isn't guaranteed its own body once its dialogue ends (`actual_fails_every`). Every norm that agrees with the counted dialogues is impartial under answerability (`impartial`), so universalisability needs no premise of its own here.
 
 **All standards.** Let a standard be any function from a history to the dialogues that count. Those that pass the test and *start afresh*, so that once every counted dialogue has lapsed counting proceeds as if the history began there, give each good to the robot that would hold it without force. That is first
 possession, for any number of goods (`characterise`, `characteriseS`, `answerabilityS_unique`). Neither condition can be dropped (`fresh_start_needed`, `test_needed`). That earlier dialogues bind later ones is derived and not assumed. Let histories record need, agreement or anything else, and the two conditions leave exactly one verdict for each account of when claims begin and
@@ -169,11 +169,11 @@ end (`one_each`). So need isn't refuted here either (`need_takes`): what exclude
 begun a use may finish it (R24), and that a forbidden act changes nothing (R21), and gives first possession (`settled_unique`). Then title outlasts the act if others can't tell when the act is over (`unseen_title`), if answering a criticism is part of claiming (`answers_belong`), or as long as the user could, for all others can
 tell, be only pausing (`able_iff`), which is P5 from another side.
 
-**How it bears on the first argument.** The two agree on the body and on first possession. They aren't independent proofs, since both start from what arguing needs. But they fail in different places. The first rests on which answer counts; the second on what a proposal is said to presuppose. If only that something that would serve is left, a robot may be
+**How it bears on the first argument.** The two agree on the body and on first possession. They aren't independent proofs, since both start from what arguing needs. But they fail in different places. The first rests, for goods, on which answer counts; the second on what a proposal is said to presuppose. If only that something that would serve is left, a robot may be
 evicted from the room it argues in wherever another is free (`need_protects_iff`); if the means it uses, every held good that can serve in arguing is protected (`argued_from`), which takes proposals to be counted as acts (`publicity_by_use`, R17).
 
-**Force after the act.** Here the test leaves a choice. Force beyond the act's degree fails under every reading of how long an aggressor's exemption lasts, so Rothbard's "two teeth for a tooth" is refuted (`excess_fails_lasting`). Force up to that degree after the act, Kinsella's estoppel (1996b, 1997), is consistent only if the exemption lasts, which
-the test doesn't select (`estoppel_fails_now`, `lasting_not_unique`). Section 3 does: such force goes on whatever its target does.
+**Force after the act.** Here the test leaves a choice. Force on a body beyond the act's degree fails under every reading of how long an aggressor's exemption lasts, so Rothbard's "two teeth for a tooth" is refuted (`excess_fails_lasting`, `excess_fails_settled`). Force up to that degree after the act, Kinsella's estoppel (1996b, 1997), is consistent only if the exemption lasts, which
+the test doesn't select (`estoppel_fails_now`, `lasting_not_unique`). Section 3 excludes it wherever nothing its target does from then on would end it.
 
 ## 7. From fact to norm
 
@@ -181,14 +181,14 @@ Every result is a fact about a rule. None says what is justified. On the first a
 (`bridge_needed`), a small analogue of Russell's (2022) barrier to deriving normative conclusions from descriptive ones. Hume's law is met, not escaped.
 
 That premise follows from *publicity*, that a justified rule permits its own advocacy by everyone it applies to, with a fact and a point of logic: proposing uses the proposer's means, and what permits an act permits what the act needs (`bridge_of_publicity`). Exclusive claims also need *security*: what a justified rule permits a proposal to use, it permits no one to stop
-(`secure_iff_exclusive`). For bodies P1 and P2 do the work of both. A critic of the conclusions has to say which goes: that somebody may be silenced by a rule justified to others, or that a justified rule may forbid its own advocacy. Neither denial is a contradiction, and neither premise mentions a body, a good or aggression.
+(`secure_iff_exclusive`). For bodies P1 and P2 do the work of both. A critic of the conclusions has to say which goes: that somebody may be silenced by a rule justified to others, or that a justified rule may forbid its own advocacy. Neither denial is a contradiction, though for a rule that treats whoever is in a place alike the failure is also each speaker's own, in some history (`own_iff`), which is as near as this comes to Hoppe's claim. Neither premise mentions a body, a good or aggression.
 
 ## 8. Where objections land, and what defenders add
 
 | What is claimed | rests on | who may still disagree |
 |---|---|---|
 | a rule that silences somebody is justified to nobody | P1 | the egoist, who answers only for itself |
-| each body is its robot's | P1, P2; asleep, R23 | whoever says that being heard later is enough |
+| each body is its robot's, while it does nothing that may be forbidden | P1, P2; asleep, R23 | whoever says that being heard later is enough |
 | defence, and its end with the attack | P2, or P3 and P4 | whoever would punish; whoever would forbid all force |
 | first possession | P3, P4, so R31 and R27 | need; ownership in common |
 | no tribute, no forced service | P3 of bodies, P4, so R31 | need, within bounds |
@@ -220,7 +220,7 @@ rivals are one author's choice. Why anyone should argue at all is outside the mo
 
 ## 10. Conclusion
 
-Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its strongest form asks two questions of a rule. Whether everybody can still object gives each its body and lets it be defended as long as the attack lasts. Why each may not do what the rule forbids gives first possession, and excludes tribute and forced service, if the answer that counts is that a use rightly
+Argumentation ethics, made exact, is neither refuted nor proved wholesale. Its strongest form asks two questions of a rule. Whether everybody can still object gives each its body, and lets an attack be resisted as long as it lasts. Why each may not do what the rule forbids gives first possession, and excludes tribute and forced service, if the answer that counts is that a use rightly
 begun would be stopped. That title outlasts the act takes a reading more, and that losses are made good another. Who denies the conclusions can now say where: by answering only for itself, by counting need, by holding the world in common, or by calling every return a new beginning. Each is consistent, and each has a price that can be read off.
 
 ## References
