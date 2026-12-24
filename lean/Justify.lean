@@ -20102,3 +20102,49 @@ theorem guarding_silences {A W : Type} (forbidden : A → Prop) (ends : A → W 
 theorem looks_alike {A V : Type} (forbidden : A → Prop) (look : A → V) (goes : ∀ a b, look a = look b → (forbidden a ↔ forbidden b)) (onPurpose accident : A) (same : look onPurpose = look accident) (ok : ¬ forbidden accident) : ¬ forbidden onPurpose := fun f => ok ((goes _ _ same).1 f)
 
 end AE.Part
+
+/-! ## Claims on what others have to spare (#207)
+
+#206: a claim on what another has lasts exactly if every act that might end it is forbidden to the holder. In a body that silences. In goods?
+* *A claim that lasts, on whatever might be needed*, tells against everybody's using anything up, the needy one's too (`nobody_uses_up`). *On what is above a bound*, it is that bound: the holder may use the rest and never more, whether anybody is in need or not (`bound_iff`).
+* *A claim on what is left when need comes*: whoever has used up all loses nothing, and whoever saved pays (`saver_pays`). Among enough friends nobody has more than the bound (`spread`).
+* *A claim that binds from when somebody is in need*: treating alike all that have to spare, one in need binds them all (`binds_all`), and where somebody always is it is the lasting claim again (`always_somebody`). -/
+
+namespace AE.Surplus
+
+/-- **Whatever might be needed**: if that somebody else might need it tells against using a thing up, nobody may, in need or not. -/
+theorem nobody_uses_up {R T W : Type} (may : R → T → Prop) (needs : W → R → T → Prop) (counts : ∀ x t, (∃ w y, y ≠ x ∧ needs w y t) → ¬ may x t) (any : ∀ x t, ∃ w y, y ≠ x ∧ needs w y t) (x : R) (t : T) : ¬ may x t := counts x t (any x t)
+
+/-- **Above a bound**: with `h` in hand, a claim on `r` of it outlasts all the holder may do exactly if it may never use more than the rest. -/
+theorem bound_iff (may : Nat → Prop) (h r : Nat) (le : r ≤ h) (upTo : ∀ u, may u → u ≤ h) : (∀ u, may u → r ≤ h - u) ↔ ∀ u, may u → u ≤ h - r :=
+  ⟨fun a u m => by have := a u m; have := upTo u m; omega, fun a u m => by have := a u m; omega⟩
+
+/-- What is taken for one in need of `d` from somebody that had `h` and used `u` of it. -/
+def taken (h u d : Nat) : Nat := min d (h - u)
+
+/-- **Whoever saved pays**: the one that used up all it had loses nothing, and one that kept some loses. -/
+theorem saver_pays (h d : Nat) (need : 0 < d) : taken h h d = 0 ∧ ∀ u, u < h → 0 < taken h u d := by
+  refine ⟨by simp [taken], fun u l => ?_⟩
+  unfold taken; omega
+
+def total : Nat → (Nat → Nat) → Nat
+  | 0, _ => 0
+  | n + 1, f => total n f + f n
+
+/-- **Spread among friends**: what `n` can hold with none above the bound `k`, they can hold so. -/
+theorem spread (k n h : Nat) (room : h ≤ n * k) : ∃ f, (∀ i, f i ≤ k) ∧ total n f = h := by
+  refine ⟨fun i => min k (h - i * k), fun i => Nat.min_le_left .., ?_⟩
+  have g : ∀ m, total m (fun i => min k (h - i * k)) = min h (m * k) := by
+    intro m
+    induction m with
+    | zero => simp [total]
+    | succ m ih => simp only [total, ih, Nat.succ_mul]; omega
+  rw [g n]; omega
+
+/-- **One in need binds them all**, if all that have to spare are treated alike. -/
+theorem binds_all {R : Type} (spare bound : R → Prop) (alike : ∀ x y, spare x → spare y → (bound x ↔ bound y)) (x : R) (sx : spare x) (b : bound x) (y : R) (sy : spare y) : bound y := (alike x y sx sy).1 b
+
+/-- **Where somebody is always in need** it binds at all times, as the claim that lasts does. -/
+theorem always_somebody {R : Type} (needy : Nat → R → Prop) (spare : R → Prop) (bound : Nat → R → Prop) (from_ : ∀ t x, spare x → (bound t x ↔ ∃ y, needy t y)) (always : ∀ t, ∃ y, needy t y) (t : Nat) (x : R) (s : spare x) : bound t x := (from_ t x s).2 (always t)
+
+end AE.Surplus

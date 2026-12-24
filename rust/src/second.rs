@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#206). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#207). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2345,6 +2345,45 @@ fn second_kidney() -> Check {
     }
 }
 
+/// Claims on what others have to spare (#207): up to eight units, every set of amounts the holder may use, every bound: the claim on what is above the bound lasts
+/// exactly if the holder may never use more than the rest. Up to six friends, bounds up to four: what they can hold with none above the bound they can hold so.
+fn surplus_claims() -> Check {
+    let mut cases = 0;
+    for have in 0..=8u32 {
+        for may in 0..1u32 << (have + 1) {
+            for claim in 0..=have {
+                cases += 1;
+                let uses = || (0..=have).filter(|u| may >> u & 1 == 1);
+                if uses().all(|u| have - u >= claim) != (uses().max().unwrap_or(0) <= have - claim) {
+                    return fail("bound", (have, may, claim));
+                }
+            }
+        }
+        for need in 1..=4u32 {
+            cases += 1;
+            let taken = |used: u32| need.min(have - used);
+            if taken(have) != 0 || (0..have).any(|u| taken(u) == 0) {
+                return fail("saver pays", (have, need));
+            }
+        }
+    }
+    for friends in 1..=6u32 {
+        for bound in 0..=4u32 {
+            for have in 0..=friends * bound {
+                cases += 1;
+                let mut rest = have;
+                for _ in 0..friends {
+                    rest -= rest.min(bound);
+                }
+                if rest != 0 {
+                    return fail("spread", (friends, bound, have));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2629,7 +2668,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 71] = [
+    let checks: [(&str, &str, fn() -> Check); 72] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2701,6 +2740,7 @@ pub fn report() -> String {
         ("does openness ask for an answer", "#204", answers_follow),
         ("what openness says of the answers", "#205", openness_floor),
         ("the second kidney", "#206", second_kidney),
+        ("claims on what others have to spare", "#207", surplus_claims),
     ];
     for (what, result, check) in checks {
         out += &match check() {
