@@ -19701,3 +19701,62 @@ theorem four_conditions (L : List (AE.Why.Ev R) → R → Prop) : Plain L ↔ An
       · rw [t, t]; simp [own, q]
 
 end AE.Counts
+
+/-! ## Need against surplus (#200)
+
+#199 leaves one form of need: whoever lacks what it needs may take it from somebody that can do without. `has x`: how many units `x` holds; each needs one. `y` may take from `x` if it has none and `x` has two or more.
+* The rule is steady: a taking leaves nobody in need that wasn't (`steady`). So it isn't open to #199's `always_yields`.
+* With things that are used up it drains whoever saves: one that uses up what it has every round takes again, until the saver has one left (`drained`).
+* To be sure that somebody can do without takes a bound on what it may yet need (`sure_iff`). Without one nobody ever surely can (`no_bound`).
+* "You can do without" is as true of everyone else that can. A rule that treats two such alike takes from both or from neither (`why_me`). -/
+
+namespace AE.Spare
+
+variable {R W : Type} [DecidableEq R]
+
+/-- `y` takes a unit from `x`. -/
+def take (has : R → Nat) (x y : R) : R → Nat := fun z => if z = y then has y + 1 else if z = x then has x - 1 else has z
+
+/-- **A taking from surplus is steady**: the taker has what it needs, and nobody else comes to be in need. -/
+theorem steady (has : R → Nat) (x y : R) (spare : 2 ≤ has x) : take has x y y ≠ 0 ∧ ∀ z, take has x y z = 0 → has z = 0 := by
+  refine ⟨by simp [take], fun z e => ?_⟩
+  unfold take at e
+  split at e
+  · omega
+  · split at e
+    · omega
+    · exact e
+
+/-- What a saver has after `n` rounds in which another uses up its one unit and takes again. -/
+def after : Nat → Nat → Nat
+  | 0, s => s
+  | n + 1, s => after n (if 2 ≤ s then s - 1 else s)
+
+/-- **The saver is drained** to a single unit, one each round. -/
+theorem drained (n s : Nat) (some : 1 ≤ s) : after n s = max 1 (s - n) := by
+  induction n generalizing s with
+  | zero => simp [after]; omega
+  | succ n ih =>
+    unfold after
+    split
+    · rw [ih _ (by omega)]; omega
+    · rw [ih _ some]; omega
+
+/-- **Sure that it can do without**: exactly if it has more than it could need, whatever may come. `could`: what others can't rule out; `need w`: what it will need if things are so. -/
+theorem sure_iff (could : W → Prop) (need : W → Nat) (b s : Nat) (most : ∃ w, could w ∧ need w = b) (bound : ∀ w, could w → need w ≤ b) : (∀ w, could w → need w < s) ↔ b < s := by
+  obtain ⟨w, c, e⟩ := most
+  exact ⟨fun h => e ▸ h w c, fun h v k => Nat.lt_of_le_of_lt (bound v k) h⟩
+
+/-- **Without a bound nobody surely can**, however much it has. -/
+theorem no_bound (could : W → Prop) (need : W → Nat) (open_ : ∀ n, ∃ w, could w ∧ n ≤ need w) (s : Nat) : ¬ ∀ w, could w → need w < s := by
+  intro h
+  obtain ⟨w, c, l⟩ := open_ s
+  exact absurd (h w c) (Nat.not_lt.2 l)
+
+/-- **"Why me, and not the other?"** Two that can do without alike: a rule that makes no difference between them takes from both or from neither. -/
+theorem why_me (bears : Bool → Prop) (alike : ∀ a, bears a ↔ bears (!a)) : (∀ a, bears a) ∨ ∀ a, ¬ bears a := by
+  by_cases h : bears true
+  · exact Or.inl fun a => by cases a; exact (alike true).1 h; exact h
+  · exact Or.inr fun a => by cases a; exact fun k => h ((alike false).1 k); exact h
+
+end AE.Spare

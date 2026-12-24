@@ -221,6 +221,7 @@ digraph premises {
   "#197" [fillcolor="#dddddd", color="#555555", label=<<b>#197</b><br/>"Pay or be seized">];
   "#198" [fillcolor="#dddddd", color="#555555", label=<<b>#198</b><br/>A hold that<br/>nothing could end>];
   "#199" [fillcolor="#dddddd", color="#555555", label=<<b>#199</b><br/>Which answers<br/>can count>];
+  "#200" [fillcolor="#dddddd", color="#555555", label=<<b>#200</b><br/>Need against surplus>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1275,6 +1276,12 @@ digraph premises {
   "R35" -> j167 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F4" -> j167 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j167 -> "#199" [color="#2b62b5", penwidth=1.3];
+  j168 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R25" -> j168 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j168 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R34" -> j168 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R35" -> j168 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j168 -> "#200" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

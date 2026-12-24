@@ -194,6 +194,7 @@ on its own line.
 | "Pay or be seized" (#197) | R5, R33, R34, R35, F4, F6 |
 | A hold that nothing could end (#198) | R15, R18, R20, R25, R28, R33 |
 | Which answers can count (#199) | R5, R19, R21, R31, R34, R35, F4 |
+| Need against surplus (#200) | R25, R31, R34, R35 |
 <!-- roots:end -->
 
 ## The premises
@@ -420,6 +421,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #197 | result | "Pay or be seized" |
 | #198 | result | A hold that nothing could end |
 | #199 | result | Which answers can count |
+| #200 | result | Need against surplus |
 
 ## The dependencies
 
@@ -595,6 +597,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #197 | used by | R5 + R33 + R34 + R35 + F4 + F6 | `stopped_iff`, `no_tribute`, `need_returns` |
 | #198 | used by | R15 + R18 + R20 + R25 + R28 + R33 | `way_out`, `somebody_left` |
 | #199 | used by | R5 + R19 + R21 + R31 + R34 + R35 + F4 | `both_shut`, `four_conditions` |
+| #200 | used by | R25 + R31 + R34 + R35 | `steady`, `drained`, `no_bound`, `why_me` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

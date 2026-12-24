@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#199). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#200). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2097,6 +2097,64 @@ fn which_answers() -> Check {
     Ok(cases)
 }
 
+/// Need against surplus (#200): three robots with up to four units each, every order of takings by whoever has none from whoever has two or more. A taking leaves
+/// nobody else in need, and takings end after as many as there are in need or units to spare. Then one that uses its unit up every round, for up to eight rounds,
+/// against a saver of up to nine; and every rule on which of two that can do without alike is taken from.
+fn need_against_surplus() -> Check {
+    fn run(has: [u32; 3], steps: u32) -> Option<u32> {
+        let mut most = steps;
+        for (x, y) in (0..3).flat_map(|x| (0..3).map(move |y| (x, y))) {
+            if x == y || has[y] != 0 || has[x] < 2 {
+                continue;
+            }
+            let mut next = has;
+            next[x] -= 1;
+            next[y] += 1;
+            if (0..3).any(|z| next[z] == 0 && has[z] != 0) {
+                return None;
+            }
+            most = most.max(run(next, steps + 1)?);
+        }
+        Some(most)
+    }
+    let mut cases = 0;
+    for code in 0..125u32 {
+        let has = [code % 5, code / 5 % 5, code / 25];
+        cases += 1;
+        let needy = has.iter().filter(|&&h| h == 0).count() as u32;
+        let spare: u32 = has.iter().map(|&h| h.saturating_sub(1)).sum();
+        if run(has, 0) != Some(needy.min(spare)) {
+            return fail("takings from surplus", has);
+        }
+    }
+    for (rounds, saved) in (0..=8u32).flat_map(|r| (1..=9u32).map(move |s| (r, s))) {
+        cases += 1;
+        let (mut saver, mut other) = (saved, 1);
+        for _ in 0..rounds {
+            other -= 1;
+            if saver >= 2 {
+                saver -= 1;
+                other += 1;
+            }
+            if other == 0 {
+                // nothing left to take: it goes without, and is given its unit back only to be counted next round
+                other = 1;
+            }
+        }
+        if saver != saved.saturating_sub(rounds).max(1) {
+            return fail("the saver", (rounds, saved, saver));
+        }
+    }
+    for bears in 0..4u32 {
+        cases += 1;
+        let alike = (bears & 1 == 1) == (bears & 2 == 2);
+        if alike && bears != 0 && bears != 3 {
+            return fail("why me", bears);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2381,7 +2439,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 64] = [
+    let checks: [(&str, &str, fn() -> Check); 65] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2446,6 +2504,7 @@ pub fn report() -> String {
         ("pay or be seized", "#197", pay_or_be_seized),
         ("a hold that nothing could end", "#198", way_out),
         ("which answers can count", "#199", which_answers),
+        ("need against surplus", "#200", need_against_surplus),
     ];
     for (what, result, check) in checks {
         out += &match check() {

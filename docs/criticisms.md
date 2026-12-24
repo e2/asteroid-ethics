@@ -432,6 +432,9 @@ the units that others need at that moment, and over nothing beyond them. Against
 (`all_without`, `untold_need`), and a newcomer closes what was open (`newcomer_closes`). What arguing uses up a newcomer brings with it or has from its maker (#138, #154). The author keeps R31, by choice and not by proof (R27 tells against the needy first as well, #126, but an egalitarian needn't share it): someone in plain need may see the last unit
 taken by one that has plenty.
 
+**Need against surplus (#200).** For what is already held, one form of need stands as well: whoever lacks what it needs takes from somebody that can do without. It is steady (`steady`) and contradicts nothing. Its price: it drains whoever saves (`drained`); nobody surely can do without unless what it may yet need has a bound
+(`no_bound`); and it can't say why one that can spare must give and not another (`why_me`), so it ends in a levy that somebody has to set. Against need that is plain, through no fault, and faces more than anybody could ever use, there is only R31.
+
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.
 
