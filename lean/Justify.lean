@@ -19070,3 +19070,45 @@ theorem order_only (does may : Means → Prop) (o : Order does may) (a : Means) 
   exact this ▸ p
 
 end AE.Guarded
+
+/-! ## Whoever asks (#191)
+
+"Why argue?", and "why be an agent?" (Korsgaard, Enoch). What does nobody escape, and what follows from it? `allows n u`, `means p`: as in `AE.Form`. `to n p`: rule `n` is justified to `p`.
+* A reason against arguing is given by arguing. If it holds nobody may argue, so nobody may give it: no such reason stands (`no_standing_reason`). That reaches asking and answering, and not going on: one may stop (`may_stop`).
+* Justify a rule *to somebody*, and it has to leave that one what asking and objecting use (`hear`): an objection that may not be made hasn't been answered. Then a rule that fails the test always has somebody it can't be justified to, its victim
+  (`someone_left`), and one that is justified to each passes (`to_each`). No premise that all have equal standing is used.
+* It doesn't make a rule bind whoever asks nothing. A privilege may be justified to those it favours, and used on the rest without a word (`favoured`). That what is used against somebody be justified to it is one step more (`binds_passes`). -/
+
+namespace AE.Asked
+
+open AE.Form (permitsAct passesT)
+
+/-- **No reason against arguing stands**: `holds c`, that nobody may argue; `stands c`, that `c` is a reason somebody may give, by arguing, and that holds. -/
+theorem no_standing_reason {C P : Type} (holds stands : C → Prop) (mayArgue : P → Prop) (c : C) (against : holds c → ∀ p, ¬ mayArgue p) (true_ : stands c → holds c) (given : stands c → ∃ p, mayArgue p) : ¬ stands c :=
+  fun s => let ⟨p, m⟩ := given s; against (true_ s) p m
+
+/-- **One may stop**: a reason to argue no more after round `n` can be given until then, and nothing in it goes against its being given. -/
+theorem may_stop (n : Nat) : ∃ mayArgue : Nat → Prop, (∀ t, t ≤ n → mayArgue t) ∧ ∀ t, n < t → ¬ mayArgue t :=
+  ⟨fun t => t ≤ n, fun _ h => h, fun _ h => Nat.not_le_of_lt h⟩
+
+variable {N P U : Type}
+
+/-- **Justified to each, it passes the test.** -/
+theorem to_each (allows : N → U → Prop) (means : P → U → Prop) (to : N → P → Prop) (hear : ∀ n p, to n p → permitsAct allows n (means p)) (n : N) (each : ∀ p, to n p) : passesT allows means n :=
+  fun p => hear n p (each p)
+
+/-- **A rule that fails has somebody it can't be justified to**, the one whose means it forbids. -/
+theorem someone_left (allows : N → U → Prop) (means : P → U → Prop) (to : N → P → Prop) (hear : ∀ n p, to n p → permitsAct allows n (means p)) (n : N) (fails : ¬ passesT allows means n) :
+    ∃ p, ¬ permitsAct allows n (means p) ∧ ¬ to n p :=
+  let ⟨p, h⟩ := Classical.not_forall.1 fails
+  ⟨p, h, fun j => h (hear n p j)⟩
+
+/-- **What binds, justified to whom it binds, passes.** -/
+theorem binds_passes (allows : N → U → Prop) (means : P → U → Prop) (to binds : N → P → Prop) (hear : ∀ n p, to n p → permitsAct allows n (means p)) (owed : ∀ n p, binds n p → to n p) (n : N) (all : ∀ p, binds n p) :
+    passesT allows means n := to_each allows means to hear n fun p => owed n p (all p)
+
+/-- **What is left**: a rule for the favoured alone may be justified to them, fail the test, and be used on everybody; nothing above says that it may not. -/
+theorem favoured : ∃ (allows : Unit → Bool → Prop) (means : Bool → Bool → Prop) (to binds : Unit → Bool → Prop), (∀ n p, to n p → permitsAct allows n (means p)) ∧ to () true ∧ ¬ passesT allows means () ∧ (∀ p, binds () p) ∧ ¬ ∀ p, binds () p → to () p :=
+  ⟨fun _ u => u = true, fun p u => u = p, fun _ p => p = true, fun _ _ => True, fun _ _ h _ hu => hu.trans h, rfl, fun h => Bool.noConfusion (h false false rfl), fun _ => trivial, fun h => Bool.noConfusion (h false trivial)⟩
+
+end AE.Asked

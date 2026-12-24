@@ -1137,7 +1137,28 @@ What it adds: a clean separation of access from title, which is the one the mode
 
 What it adds: the clearest statement by Hoppe that first use can give less than the whole thing. It corrects a conclusion the project had drawn too quickly (#77).
 
+## Korsgaard, constitutivism and "shmagency", through others (1996–2018)
+
+*The Sources of Normativity* (1996), *Self-Constitution* (2009) and Enoch's "Agency, Shmagency" (2006) are **not read**: the copies found refused a reading tool on 24 December 2026. Known here through two entries of the *Stanford Encyclopedia of Philosophy*, "Constructivism in Metaethics" (revised 2025) and
+"Transcendental Arguments" (Stern and Cheng, revised 2023), and two papers in *Manuscrito* 41(4), 2018: Ferrero, "Inescapability Revisited", and Paakkunainen, "Doing Away with the 'Shmagency' Objection to Constitutivism". All four read in part, through a tool that gave the first part of each word for word; without pages. Rows are KO1–KO6, FE1–FE3 and PK1.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| KO1 | What binds us are the norms constitutive of rational agency (SEP) | A | **the same form** as argumentation ethics, with agency for argument. The model uses the narrower one: what arguing uses, and no norms of agency |
+| KO2 | Enoch: a shmagent, as like an agent as can be without what is constitutive of one, may ask why it should be an agent; constitutive standards borrow their authority from a reason to heed them (through Paakkunainen) | B | **answered in part** (#191): the question is asked by arguing (`no_standing_reason`). What it leaves is the bridge, which the model names as a premise. What acts and can't argue is a drone or a good (#188) |
+| KO3 | The value of humanity "is the condition of the possibility of all valuing"; the critics: the condition of a value needn't be valuable (SEP) | A, B | **not used**: the model counts uses and not values. The like objection here, that what arguing uses needn't be rightly one's own, is KH3 and MC4 |
+| KO4 | We must value humanity "in ourselves and others on pain of incoherence"; that my own binds me to yours is disputed (SEP) | A, B | **not used**. From one to all goes by impartiality (#161), or by there being a victim for each rule that fails (`someone_left`) |
+| KO5 | Stroud: that we must think something doesn't show that it is so; the bridge from one to the other would be "a truly remarkable feat" (SEP) | B | **agreed**: the model claims what can be maintained in argument, and takes the step to what binds as a premise (`bridge_needed`, `favoured`) |
+| KO6 | Constitutive norms can't be broken, so there could be no wrongdoers (SEP, from a summary) | B | **doesn't reach the model**: the test is of rules; an act may break a justified rule and its doer go on arguing |
+| FE1 | Ferrero: whether there is reason to engage in anything is a question only raised by "subjects who are exercising their capacity for rational agency"; agency is closed under its own operation | A | **proved for arguing** (`no_standing_reason`, #191) |
+| FE2 | How does one get "from the 'must' of constitution to the 'should' of unconditional authority"? | B | **agreed that it is open**: here it is `binds_passes`, a premise |
+| FE3 | Inescapable inside an enterprise isn't indispensable: one may leave it | A | **agreed** (`may_stop`): asking is inescapable to whoever asks, and going on isn't. So no duty to stay alive or to argue follows (#186) |
+| PK1 | Paakkunainen: the demand for a reason to be an agent may make sense and still be misplaced | A | **consistent**: whoever gives no reason has raised no objection (#191) |
+
 ## Not yet read
+
+Korsgaard herself: *The Sources of Normativity* (the Tanner Lectures are said to be free at Harvard's DASH), above all the argument that reasons are public, which bears on `hear` in #191; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
+and "Shmagency Revisited" (2011); Ferrero, "Constitutivism and the Inescapability of Agency" (2009); Silverstein, "The Shmagency Question" (2015).
 
 Next to read and encode:
 - Friedman, Yeager, Steele, Rasmussen and Rothbard in *Liberty* (November 1988), with Hoppe's replies;

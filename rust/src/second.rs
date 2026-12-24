@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#190). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#191). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1759,6 +1759,28 @@ fn guardians_together() -> Check {
     Ok(cases)
 }
 
+/// Whoever asks (#191): two robots, three uses, every rule, every robot's means, and every way of being justified to one or both that leaves whoever it is
+/// justified to its means.
+fn whoever_asks() -> Check {
+    let mut cases = 0;
+    for (allows, a, b) in (0..8u32).flat_map(|r| (0..8u32).flat_map(move |a| (0..8u32).map(move |b| (r, a, b)))) {
+        let left = [a & !allows == 0, b & !allows == 0];
+        let passes = left[0] && left[1];
+        for to in 0..4u32 {
+            let justified = |p: usize| to >> p & 1 == 1;
+            if (0..2).any(|p| justified(p) && !left[p]) {
+                continue;
+            }
+            cases += 1;
+            // justified to each it passes; and if it fails there is a victim, whom it can't be justified to
+            if (justified(0) && justified(1) && !passes) || (!passes && !(0..2).any(|p| !left[p] && !justified(p))) {
+                return fail("whom it is justified to", (allows, a, b, to));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2043,7 +2065,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 55] = [
+    let checks: [(&str, &str, fn() -> Check); 56] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2099,6 +2121,7 @@ pub fn report() -> String {
         ("robot, drone or good", "#188", three_kinds),
         ("a drone that nobody wants", "#189", unwanted),
         ("guardians among the rules of force", "#190", guardians_together),
+        ("whoever asks", "#191", whoever_asks),
     ];
     for (what, result, check) in checks {
         out += &match check() {

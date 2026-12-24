@@ -246,7 +246,10 @@ equal standing, and not the inescapability of argument.
 the model's test is the speaker's own contradiction, once a rule has to be impartial and is argued for as holding whatever happens (`two_steps`). Hoppe asks for impartiality too, as a first filter. The README and both papers now present the theory
 as what follows from equal standing in argument, and no longer say that a defender of slavery refutes itself.
 
-**What remains.** Impartiality is a premise, and a moral one. Whoever openly claims a privilege, or argues for a verdict here and now and for no rule, contradicts nothing (`named`, `stronger_now`). Against them the theory has equal standing to offer and not
+**A ground that needs no equal standing (#191).** To justify a rule *to somebody* has to leave that one what asking and objecting use. Then every rule that fails the test has somebody it can't be justified to: its victim (`someone_left`). Whoever argues for slavery needn't contradict itself, and still can't justify it to the slave. Nor does a reasoned
+"why argue?" stand outside: a reason against arguing is given by arguing (`no_standing_reason`).
+
+**What remains.** Impartiality is a premise, and a moral one. Without it the premise is that what is used against somebody be justified to it (`binds_passes`), which asks less: a privilege used without a word contradicts nothing (`favoured`). Whoever openly claims a privilege, or argues for a verdict here and now and for no rule, contradicts nothing (`named`, `stronger_now`). Against them the theory has equal standing to offer and not
 inconsistency. The tension over R17 is eased and not gone: equal standing by itself doesn't ask that every act of arguing be permitted (`not_acts`). That takes the further thought that one act whose own speaker contradicts the rule is enough to refute it.
 
 ### 5. "Could have argued" carries the weight

@@ -186,7 +186,8 @@ a cost of the approach, and Kinsella's comes close to it (2006). It changes when
 The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
 bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts
 argumentative justification for what it challenges; then the bridge holds of every challenged rule (`bridge_on_challenged`). That premise isn't
-derived either (`challenge_premise_needed`).
+derived either (`challenge_premise_needed`). Nor does a reason against arguing stand, since it would be given by arguing (`no_standing_reason`); that is all that inescapability shows, and one may still stop. More can be had without supposing equal standing. A rule justified *to somebody* has to leave that one the
+means to ask and object, so a rule that fails the test has somebody it can't be justified to: its victim (`someone_left`). The step that is left is that what is used against somebody be justified to it (`binds_passes`).
 
 ## 6. Force, and how long an aggressor's exemption lasts
 

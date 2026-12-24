@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1360 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1366 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -78,7 +78,7 @@ prose, the results built on it say something else too:
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
-4. [literature.md](literature.md): 447 claims from 45 sources, each with its page and where the model
+4. [literature.md](literature.md): 457 claims from 46 sources, each with its page and where the model
    stands on it: answered, conceded, a reading, a convention, or outside the model (kind E).
 5. [criticisms.md](criticisms.md): the strongest criticisms that still stand.
 6. [open.md](open.md): what is unresolved, by the project's own account.
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -178,6 +178,7 @@ in a way the proofs can't show:
 | A guardian's breach ends its guardianship at once, and whoever then takes the drone in is its guardian | #188 | Should one breach be enough? Who says that there was one? |
 | A breach of guardianship owes the least for which somebody accepts the drone | #189 | What if the only taker asks for all there is? |
 | Where a guardian may be about to cost its drone something lasting, the drone may be taken out and given back; it is kept only where the breach is sure | #190 (*adopted for now*) | Does that let too many take drones on a suspicion? Who judges when it goes back? |
+| To justify a rule to somebody has to leave that one what asking and objecting use | #191 (*not yet confirmed*) | Is an objection that may not be made unanswered? Is this R23 under another name? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

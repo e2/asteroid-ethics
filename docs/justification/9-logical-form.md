@@ -124,7 +124,8 @@ fails the test (`unchallenged_not_enough`). So Stayton's objection (ST7) is answ
 raises it, since raising it is a challenge, and not for an agent that never asks. The step from a challenge
 to that acceptance is a premise, stated here, and the theorem fixes its scope. It can't be derived from
 the facts: a rule that is challenged, counted justified and permits no proposal of itself is consistent
-with all of them (`challenge_premise_needed`). The global sceptic's "why argue at all?" challenges every
+with all of them (`challenge_premise_needed`). (#191 starts from the one that asks, and does without universality: what is justified to it leaves it
+its means, so a rule that fails has a victim it can't be justified to, `someone_left`.) The global sceptic's "why argue at all?" challenges every
 rule, and so accepts argumentative justification, all of P1 (`global_challenge_iff`).
 
 **"Every proposal" decides use against need.** A robot can argue from any of several things it holds, and each gives a
