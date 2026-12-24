@@ -49,6 +49,7 @@ results proved in Lean, written a second time and tested over small cases
   one that can't be asked                          #181        holds in all 786432 cases
   a danger that has hurt nobody                    #182        holds in all 3145728 cases
   who bears a doubt                                #183        holds in all 560 cases
+  doing the like oneself                           #184        holds in all 1696 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

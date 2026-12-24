@@ -18549,3 +18549,59 @@ theorem vain_stop (cost paid : Nat) : (∀ v, paid < v → cost < v) ↔ cost �
   ⟨fun h => Nat.le_of_lt_succ (h (paid + 1) (Nat.lt_succ_self _)), fun h _ k => Nat.lt_of_le_of_lt h k⟩
 
 end AE.Fall
+
+/-! ## Doing the like oneself (#184)
+
+#182 counts one that puts the like on others as having agreed to a danger. When is a danger the like of one's own? `le b k`: `b` puts no more on others than `k`, in any respect that counts. A rule says which dangers may stay though
+somebody didn't agree (`stays`); a danger that puts no more on others than one that may stay may stay too (`Fair`).
+* Whoever keeps such a danger claims a rule under which it stays. That claim goes together with "this one of yours must go" exactly if yours is no less than nothing it keeps (`conduct_iff`): whoever keeps as much or more contradicts itself.
+  So it isn't agreement but what one can claim, and it lasts as long as one keeps it: whoever gives its own up may ask again (`give_up`).
+* So where all keep the like, nothing may be stopped (`all_alike`, with #182).
+* If nothing is like but the very same, whoever keeps one thing may still object to every other (`finest`); if everything is, whoever keeps anything may object to nothing (`coarsest`).
+* Dangers have to be taken together: each may be no more than one's own and all of them more (`each_alone`). What is over one's own is what may be objected to (`excess`).
+* To have done wrong is to claim nothing: no justified rule lets it stay (`wrong_says_nothing`). -/
+
+namespace AE.Like
+
+variable {D R W O : Type}
+
+def Fair (le : D → D → Prop) (stays : D → Prop) : Prop := ∀ b k, le b k → stays k → stays b
+
+/-- **Who can object**: some fair rule lets all it keeps stay and not this one, exactly if this one is no less than nothing it keeps. -/
+theorem conduct_iff (le : D → D → Prop) (trans : ∀ a b c, le a b → le b c → le a c) (refl : ∀ a, le a a) (keeps : D → Prop) (b : D) :
+    (∃ stays, Fair le stays ∧ (∀ k, keeps k → stays k) ∧ ¬ stays b) ↔ ∀ k, keeps k → ¬ le b k :=
+  ⟨fun ⟨_, f, a, n⟩ k h l => n (f b k l (a k h)),
+   fun h => ⟨fun d => ∃ k, keeps k ∧ le d k, fun _ _ l ⟨j, m, u⟩ => ⟨j, m, trans _ _ _ l u⟩, fun k m => ⟨k, m, refl k⟩, fun ⟨k, m, l⟩ => h k m l⟩⟩
+
+/-- **Whoever gives its own up may object again**, to anything. -/
+theorem give_up (le : D → D → Prop) (trans : ∀ a b c, le a b → le b c → le a c) (refl : ∀ a, le a a) (keeps : D → Prop) (none : ∀ k, ¬ keeps k) (b : D) :
+    ∃ stays, Fair le stays ∧ (∀ k, keeps k → stays k) ∧ ¬ stays b :=
+  (conduct_iff le trans refl keeps b).2 fun k h => absurd h (none k)
+
+/-- **Where everyone it may hit keeps as much, a danger may not be stopped** (#182). -/
+theorem all_alike (could : W → Prop) (hits : O → W → R → Prop) (le : D → D → Prop) (keeps : R → D → Prop) (b : D) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop)
+    (s : AE.Undo.Stop could hits (fun r => ∃ k, keeps r k ∧ le b k) takes milder may) (rest o : O) (more : milder rest o) (like : ∀ r, ∃ k, keeps r k ∧ le b k) : ¬ may o :=
+  AE.Undo.none_threatened could hits _ takes milder may s rest o more fun _ _ r _ => like r
+
+/-- **As fine as can be**, whoever keeps one thing may object to all others. -/
+theorem finest (k b : D) (other : b ≠ k) : ∃ stays, Fair (fun x y : D => x = y) stays ∧ (∀ j, j = k → stays j) ∧ ¬ stays b :=
+  (conduct_iff _ (fun _ _ _ a b => a.trans b) (fun _ => rfl) (fun j => j = k) b).2 fun _ e l => other (l.trans e)
+
+/-- **As coarse as can be**, whoever keeps anything may object to nothing. -/
+theorem coarsest (keeps : D → Prop) (k b : D) (one : keeps k) : ¬ ∃ stays, Fair (fun _ _ : D => True) stays ∧ (∀ j, keeps j → stays j) ∧ ¬ stays b :=
+  fun h => (conduct_iff _ (fun _ _ _ _ _ => trivial) (fun _ => trivial) keeps b).1 h k one trivial
+
+/-- **Taken one by one, any amount passes**: two or more dangers, each no more than one's own, come to more. -/
+theorem each_alone (own n : Nat) (some_ : 0 < own) (many : 1 < n) : own < n * own :=
+  calc own = 1 * own := (Nat.one_mul own).symm
+    _ < n * own := Nat.mul_lt_mul_of_pos_right many some_
+
+/-- **What may be objected to is what is over one's own**: no less brings it down to that, and that does. -/
+theorem excess (its own cut : Nat) : its - cut ≤ own ↔ its - own ≤ cut := by omega
+
+/-- **A wrong claims nothing**: if no justified rule lets it stay, having done it says neither that the like may be done to one nor that it may not. -/
+theorem wrong_says_nothing (justified : (D → Prop) → Prop) (k b : D) (wrong : ∀ stays, justified stays → ¬ stays k) :
+    (¬ ∃ stays, justified stays ∧ stays k ∧ stays b) ∧ ¬ ∃ stays, justified stays ∧ stays k ∧ ¬ stays b :=
+  ⟨fun ⟨r, j, a, _⟩ => wrong r j a, fun ⟨r, j, a, _⟩ => wrong r j a⟩
+
+end AE.Like

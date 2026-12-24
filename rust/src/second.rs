@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#183). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#184). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1379,6 +1379,36 @@ fn who_bears_doubt() -> Check {
     Ok(cases)
 }
 
+/// Doing the like oneself (#184): three dangers, every way of comparing them, every set one keeps, and every rule for which may stay; and amounts up to nine.
+fn doing_the_like() -> Check {
+    let mut cases = 0;
+    for links in 0..512u32 {
+        let le = |a: u32, b: u32| links >> (3 * a + b) & 1 == 1;
+        let ordered = (0..3).all(|a| le(a, a)) && (0..3).all(|a| (0..3).all(|b| (0..3).all(|c| !le(a, b) || !le(b, c) || le(a, c))));
+        if !ordered {
+            continue;
+        }
+        for (keeps, b) in (0..8u32).flat_map(|k| (0..3u32).map(move |b| (k, b))) {
+            cases += 1;
+            let kept = |d: u32| keeps >> d & 1 == 1;
+            let claim = (0..8u32).any(|stays| {
+                let stay = |d: u32| stays >> d & 1 == 1;
+                (0..3).all(|x| (0..3).all(|y| !le(x, y) || !stay(y) || stay(x))) && (0..3).all(|d| !kept(d) || stay(d)) && !stay(b)
+            });
+            if claim != (0..3).all(|k| !kept(k) || !le(b, k)) {
+                return fail("who can object", (links, keeps, b));
+            }
+        }
+    }
+    for (its, own, cut) in (0..10u32).flat_map(|i| (0..10u32).flat_map(move |o| (0..10u32).map(move |c| (i, o, c)))) {
+        cases += 1;
+        if (its.saturating_sub(cut) <= own) != (its.saturating_sub(own) <= cut) {
+            return fail("the excess", (its, own, cut));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1663,7 +1693,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 48] = [
+    let checks: [(&str, &str, fn() -> Check); 49] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -1712,6 +1742,7 @@ pub fn report() -> String {
         ("one that can't be asked", "#181", unasked),
         ("a danger that has hurt nobody", "#182", mere_danger),
         ("who bears a doubt", "#183", who_bears_doubt),
+        ("doing the like oneself", "#184", doing_the_like),
     ];
     for (what, result, check) in checks {
         out += &match check() {
