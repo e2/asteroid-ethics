@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#197). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#198). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2010,6 +2010,42 @@ fn pay_or_be_seized() -> Check {
     Ok(cases)
 }
 
+/// A hold that nothing the held one does could end (#198): three ways things may be, two ways to conduct itself, every way each looks, whether the attack goes
+/// on, and where less would do. How often no conduct ends the hold is pinned here, and there every rule by what is seen leaves somebody out.
+fn way_out() -> Check {
+    let (mut cases, mut shut) = (0, 0);
+    for (looks, goes, less) in (0..64u32).flat_map(|k| (0..64u32).flat_map(move |g| (0..4u32).map(move |l| (k, g, l)))) {
+        let sees = |c: u32, w: u32| looks >> (3 * c + w) & 1;
+        let on = |c: u32, w: u32| goes >> (3 * c + w) & 1 == 1;
+        let open = |c: u32, w: u32| (0..3).any(|v| sees(c, v) == sees(c, w) && on(c, v));
+        let spare = |s: u32| less >> s & 1 == 1;
+        for w in 0..3u32 {
+            cases += 1;
+            // #169's rule, and its way out
+            let held = |c: u32| open(c, w) && !spare(sees(c, w));
+            let out = (0..2).any(|c| !held(c));
+            if out != (0..2).any(|c| (0..3).all(|v| sees(c, v) != sees(c, w) || !on(c, v)) || spare(sees(c, w))) {
+                return fail("a way out", (looks, goes, less, w));
+            }
+            shut += !out as u32;
+            // if it stays open whatever it does, no rule by what is seen spares both it and those that an attack threatens
+            if (0..2).all(|c| open(c, w)) {
+                let both = (0..4u32).any(|hold| {
+                    let holds = |s: u32| hold >> s & 1 == 1;
+                    (0..2).any(|c| !holds(sees(c, w))) && (0..2).all(|c| (0..3).all(|v| !on(c, v) || holds(sees(c, v))))
+                });
+                if both {
+                    return fail("nobody left out", (looks, goes, w));
+                }
+            }
+        }
+    }
+    if shut != 9522 {
+        return fail("no conduct ends it", shut);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2294,7 +2330,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 62] = [
+    let checks: [(&str, &str, fn() -> Check); 63] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2357,6 +2393,7 @@ pub fn report() -> String {
         ("when is a use over?", "#195", when_over),
         ("the road from objections and the rules of force", "#196", road_together),
         ("pay or be seized", "#197", pay_or_be_seized),
+        ("a hold that nothing could end", "#198", way_out),
     ];
     for (what, result, check) in checks {
         out += &match check() {

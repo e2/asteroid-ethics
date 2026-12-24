@@ -19557,3 +19557,52 @@ theorem insatiable {R K : Type} (G : (C → Prop) → Prop) (may stopped need : 
   fun ⟨c, m, _⟩ => (need_returns G may stopped need b counts c (always c)).1 m
 
 end AE.Tribute
+
+/-! ## A hold that nothing could end (#198)
+
+#169 holds whoever attacked a life while what is seen leaves it open that the attack goes on, and #196 asks that some lawful conduct of one's own end the force. What is seen depends on what the held one does. `seen c w`: what others see in `w` if it conducts itself so (`c`); `goes c w`: the attack goes on; `less s`: something less than holding would do.
+* It can end the hold exactly if by some lawful conduct it would be seen to be over, or something less would then do (`way_out`). If the attack needs something that it can be seen to give up, it can (`gives_up`); and then, if it is still held, it is by its own choice (`own_choice`).
+* If nothing it could do would show it, every rule that goes by what is seen either holds it whatever it does or lets go somebody whose attack goes on (`somebody_left`). -/
+
+namespace AE.Cleared
+
+open AE.Seized (Open)
+open AE.Holding (Fair hold_only)
+
+variable {W C S : Type}
+
+/-- **It can end the hold exactly if** by some lawful conduct it would be seen to be over, or something less would then do. -/
+theorem way_out (seen : C → W → S) (goes : C → W → Prop) (lawful : C → Prop) (wrong less hold : S → Prop) (f : ∀ c, Fair (seen c) (goes c) wrong less hold) (w : W) (did : ∀ c, wrong (seen c w)) :
+    (∃ c, lawful c ∧ ¬ hold (seen c w)) ↔ ∃ c, lawful c ∧ ((∀ v, seen c v = seen c w → ¬ goes c v) ∨ less (seen c w)) := by
+  constructor
+  · rintro ⟨c, l, n⟩
+    refine ⟨c, l, Classical.byContradiction fun k => n ((hold_only _ _ _ _ _ (f c) _).2 ⟨did c, ?_, fun m => k (Or.inr m)⟩)⟩
+    exact Classical.byContradiction fun o => k (Or.inl fun v e g => o ⟨v, e, g⟩)
+  · rintro ⟨c, l, o | m⟩
+    · exact ⟨c, l, (f c).sure _ o⟩
+    · exact ⟨c, l, (f c).spared _ m⟩
+
+/-- **Giving up what the attack needs, for others to see, is enough**: `has c v`, that it still has it. -/
+theorem gives_up (seen : C → W → S) (goes has : C → W → Prop) (lawful : C → Prop) (wrong less hold : S → Prop) (f : ∀ c, Fair (seen c) (goes c) wrong less hold) (needs : ∀ c v, goes c v → has c v)
+    (w : W) (c : C) (l : lawful c) (plain : ∀ v, seen c v = seen c w → ¬ has c v) : ∃ c, lawful c ∧ ¬ hold (seen c w) :=
+  ⟨c, l, (f c).sure _ fun v e g => plain v e (needs c v g)⟩
+
+/-- **Then whoever is still held chose it**: it conducts itself otherwise than it might. -/
+theorem own_choice (seen : C → W → S) (lawful : C → Prop) (hold : S → Prop) (w : W) (now : C) (held : hold (seen now w)) (out : ∃ c, lawful c ∧ ¬ hold (seen c w)) : ∃ c, lawful c ∧ c ≠ now ∧ ¬ hold (seen c w) := by
+  obtain ⟨c, l, n⟩ := out
+  exact ⟨c, l, fun e => n (e ▸ held), n⟩
+
+/-- **If nothing it could do would show it, somebody is left**: under every rule that goes by what is seen, it is held whatever it does, or one whose attack goes on is let go. -/
+theorem somebody_left (seen : C → W → S) (goes : C → W → Prop) (w : W) (never : ∀ c, Open (seen c) (goes c) (seen c w)) (hold : S → Prop) : (∀ c, hold (seen c w)) ∨ ∃ c v, goes c v ∧ ¬ hold (seen c v) := by
+  by_cases h : ∀ c, hold (seen c w)
+  · exact Or.inl h
+  · obtain ⟨c, n⟩ := Classical.not_forall.1 h
+    obtain ⟨v, e, g⟩ := never c
+    exact Or.inr ⟨c, v, g, fun k => n (e ▸ k)⟩
+
+/-- Such a one there may be: it has stopped, whatever it does it looks like one that hasn't, and it is held. -/
+theorem harmless_held : ∃ (seen : Bool → Bool → Unit) (goes : Bool → Bool → Prop) (hold : Unit → Prop), Fair (seen true) (goes true) (fun _ => True) (fun _ => False) hold ∧ Fair (seen false) (goes false) (fun _ => True) (fun _ => False) hold ∧ (∀ c, ¬ goes c false) ∧ ∀ c, hold (seen c false) := by
+  refine ⟨fun _ _ => (), fun _ w => w = true, fun _ => True, ?_, ?_, fun _ => by simp, fun _ => trivial⟩ <;>
+    exact ⟨fun _ n => absurd trivial n, fun _ l => l.elim, fun _ o => absurd rfl (o true rfl), fun _ _ _ _ => trivial⟩
+
+end AE.Cleared

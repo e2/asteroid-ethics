@@ -190,6 +190,7 @@ on its own line.
 | When is a use over? (#195) | R5, R6, R15, R18, R25 |
 | The road from objections among the rules of force (#196) | R5, R15, R18, R20, R21, R23, R25, R28, R31, F1, F4, F6 |
 | "Pay or be seized" (#197) | R5, R21, R30, R31, F4, F6 |
+| A hold that nothing could end (#198) | R15, R18, R20, R25, R28 |
 <!-- roots:end -->
 
 ## The premises
@@ -409,6 +410,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #195 | result | When is a use over? |
 | #196 | result | The road from objections among the rules of force |
 | #197 | result | "Pay or be seized" |
+| #198 | result | A hold that nothing could end |
 
 ## The dependencies
 
@@ -580,6 +582,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #195 | used by | R5 + R6 + R15 + R18 + R25 | `only_word`, `some_cut` |
 | #196 | used by | F1 + F4 + F6 + R5 + R15 + R18 + R20 + R21 + R23 + R25 + R28 + R31 | `defence_open`, `late_unheard`, `meanwhile_open` |
 | #197 | used by | R5 + R21 + R30 + R31 + F4 + F6 | `stopped_iff`, `no_tribute`, `need_returns` |
+| #198 | used by | R15 + R18 + R20 + R25 + R28 | `way_out`, `somebody_left` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
