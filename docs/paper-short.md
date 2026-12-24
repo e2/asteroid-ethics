@@ -53,6 +53,11 @@ repository's premise ledger lists, for each result, every premise it uses.
 and holds each good in each round. A norm says, after every history, who may use each resource: one robot,
 anyone, or no one. Every such function is a candidate (at three rounds, 4^5652 of them).
 
+**Robot, drone or good.** Everything in the world is one of three, by two facts others can tell: whether it can argue as it is, and whether it may some day (`only_three`). A *robot* can, awake or asleep: an adult. A *drone* can't yet: a child, or one that has
+lost the faculty and may regain it. A *good* surely never will. Two kinds won't do: a drone may not be left without an operator, as a robot must be, nor be destroyed, as a good may (`two_fail`). So a drone has a guardian, who took that on, decides for
+it, and answers for what it does. The guardian may not risk a lasting loss to it for nothing (`idle_harm`); a breach ends the guardianship, and whoever then takes the drone in has it (`rescuer`). Children aren't an exception to the argument, but a
+case of it. Unless a drone is named, what follows is about robots and goods.
+
 **Dialogues.** A robot argues from some round, using its body and the goods it holds then (`reliance`).
 Proposing presupposes that no one else may use these means while the dialogue goes on, which for a good is
 until the robot lets it go, by dropping or delivering it (R5). A robot whose body another controls can't
@@ -175,7 +180,6 @@ Which proposals does this cover? If only those robots can make from what they ho
 title in every room bars it from arguing anywhere (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). So we read it as asking that nobody be
 deprived of a place to argue (R18), which the conditions for title already give (`place_kept`, `all_owned`). *The price:* one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no
 part in (R31, `disaster`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
-One that can't yet has a guardian, who may operate it, may not cost it anything lasting for nothing, and answers for what it does (`only_three`, `idle_harm`, `falls_on_guardian`).
 One known never to argue isn't, a human no more than an animal: its body is a good, which others may own or protect by agreement (`never_good`). That verdict is
 a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`).
 
@@ -225,7 +229,7 @@ idle (`bounds`, `none_idle`). Two hard consequences: an attacker in a crowd may 
 
 **Where nobody did wrong.** To wait until a danger is sure is to wait for the harm (`sure_waits`), and to act on any doubt stops everything (`any_doubt_stops_all`). We let the doubt fall where the loss can be made good: a thing may be stopped if
 it may cost what can't be, in a way that can be, at the cost of whoever stops it (`stop_only`). Whoever keeps a danger that is no less can't object to it, since "mine may stay and yours must go" fits no impartial rule (`conduct_iff`). With the
-five questions these rules clashed too. Once repaired, on a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). The repairs were chosen so that the rules fit: they can
+five questions these rules clashed too. Once repaired, on a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). A drone nobody operates may be held, as a car that rolls may be stopped, and is never killed (`drone_on_doubt`, `drone_never_killed`). The repairs were chosen so that the rules fit: they can
 stand together, which doesn't show that they are right.
 
 **What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the
