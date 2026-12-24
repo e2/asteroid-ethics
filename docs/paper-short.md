@@ -191,7 +191,7 @@ derived either (`challenge_premise_needed`). No reason against arguing stands, s
 *A second road, from objections.* Publicity gives every robot equal standing. One can start instead from what it is to justify a rule *to somebody*: to answer whatever that one can object. An objection that may not be made hasn't been answered, so
 a rule that fails the test can't be justified to its victim (`someone_left`). May it be justified to those it favours? Not if an objection counts for what it says, and not for who raises it. The slave's objection, that it may not even object, can be put by anyone, the master
 too, and it hasn't been answered for the master either. So a rule justified to anybody passes the test (`one_then_all`), and one that fails is justified to nobody (`justified_to_nobody`). The premise is suggested by Korsgaard's argument that reasons, like meanings, are public (1992: 94–99), and isn't
-proved by it: that a reason can be told to everyone doesn't make it count for everyone. An egoist who owes an answer only to what silences itself is consistent (`only_told`). It is a kind of impartiality, asked of objections and not of robots. And whoever uses a rule without claiming that it is justified contradicts nothing (`still_used`); it
+proved by it: that a reason can be told to everyone doesn't make it count for everyone. An egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). It is a kind of impartiality, asked of objections and not of robots. And whoever uses a rule without claiming that it is justified contradicts nothing (`still_used`); it
 has no justification to offer, to itself or to anyone.
 
 ## 6. Force, and how long an aggressor's exemption lasts
@@ -324,6 +324,7 @@ the rule permits.
 - Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
   30: 607–45.
 - Korsgaard, C. M. (1992). "The Sources of Normativity." *The Tanner Lectures on Human Values* 12: 19–112.
+- Korsgaard, C. M. (1996). *The Sources of Normativity.* With G. A. Cohen, R. Geuss, T. Nagel and B. Williams, ed. O. O'Neill. Cambridge: Cambridge University Press.
 - Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of
   Libertarian Studies* 20(2): 53–64.
 - Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.*

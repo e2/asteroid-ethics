@@ -659,7 +659,7 @@ once it can never argue again may the other alter the heart alone (`AE.SharesTim
 - **A second road, from objections (#191, #192).** The bridge rests on publicity, which gives every robot equal standing in argument. One can start instead from what it is to justify a rule *to somebody*: to answer whatever that one can object. An objection that may not be made hasn't been answered, so a rule that
   fails the test has somebody it can't be justified to, its victim (`someone_left`). A privilege might still be justified to those it favours (`favoured`). It can't be, if an objection counts for what it says and not for who raises it: that the slave may not even object can be put by anyone, the master too, and hasn't been answered for the master
   either. Then a rule justified to anybody passes the test (`one_then_all`), and one that fails is justified to nobody (`justified_to_nobody`). The premise is a reading. Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests it and doesn't prove it: that a reason can be told to everyone doesn't make it count for everyone, and an
-  egoist who owes an answer only to what silences itself is consistent (`only_told`). It is impartiality, asked of objections and not of robots. What never argues is silenced by no rule, so speaking for others doesn't widen who is covered (`nothing_to_silence`). And whoever uses a rule and claims no justification contradicts nothing (`still_used`). No
+  egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). It is impartiality, asked of objections and not of robots. What never argues is silenced by no rule, so speaking for others doesn't widen who is covered (`nothing_to_silence`). And whoever uses a rule and claims no justification contradicts nothing (`still_used`). No
   *reason* against arguing stands, since it would be given by arguing (`no_standing_reason`); but one may stop, so the necessity of argument gives no duty to go on.
 - **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as
   formalised (§3.6–3.7, ledger #32–33). What they rest on isn't: the self-application test, fresh start and
@@ -798,6 +798,7 @@ Each entry's details, how it was read and whether they were checked against a pr
 - Godefridi, D. (2004). "Faut-il supprimer l'Etat? Vertiges anarchistes d'une certaine pensée libérale."
   *Le Banquet* 21 (October). (via Eabrasu)
 - Korsgaard, C. M. (1992). "The Sources of Normativity." *The Tanner Lectures on Human Values* 12: 19–112. (lecture IV read)
+- Korsgaard, C. M. (1996). *The Sources of Normativity.* With G. A. Cohen, R. Geuss, T. Nagel and B. Williams, ed. O. O'Neill. Cambridge: Cambridge University Press. (read in part)
 - Kinsella, N. S. (1997). "A Libertarian Theory of Punishment and Rights." *Loyola of Los Angeles Law Review*
   30: 607–45; rev. as ch. 5 of *Legal Foundations of a Free Society* (2023). (read)
 - Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74.
