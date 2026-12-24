@@ -1210,6 +1210,7 @@ digraph premises {
   j160 -> "#194" [color="#2b62b5", penwidth=1.3];
   j161 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
   "R5" -> j161 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R6" -> j161 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R15" -> j161 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R18" -> j161 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R25" -> j161 [color="#2b62b5", penwidth=1.3, arrowhead=none];
