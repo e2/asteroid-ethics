@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1329 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 17,500 lines, 1337 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -174,6 +174,7 @@ in a way the proofs can't show:
 | A danger is no more than another only if it is no more in any respect that counts for the one it is put on: what it may cost, how many it may hit, how often its like has, how hard it is to keep out of its way | #184 | Are these the respects? Should something rare and vast count as unlike something frequent and small? |
 | A hold takes nothing that counts if the one held can end it without giving up anything it may keep | #185 | Is a thief's time worth less than a suspect's? Who says what one may keep? |
 | A "no" is unclear only if something plainly at work on the one that says it could make anybody cry out so, or its words plainly don't answer to what is before it; never for what it refuses | #186 | Who says what is plain? Is despair at work on one as a fever is? |
+| Whoever keeps a child may choose for it whatever isn't surely worse for it than something else that could be done | #187 (*not yet confirmed*) | Is "surely" too kind to bad keepers? Does being kept from learning count as a loss? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

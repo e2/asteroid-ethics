@@ -18764,3 +18764,82 @@ theorem clear_word (first : Option Bool) (l : List Said) (y : Bool) : stands fir
   | cons s l ih => cases s <;> exact ih _
 
 end AE.Cry
+
+/-! ## A child that is still growing (#187)
+
+It has a body of its own (#11, #139), may never have said anything clearly (#186), and somebody has a part in it: whoever made it or took it in (#138, #155). `loses o w l`: if `o` is done and things are as in `w`, it loses `l`.
+* No age tells whether it knows what it says (`age_misses`). #186 does it question by question: a "no" that plainly isn't yet its word is as if nothing were said (`too_young`); one that may be makes whoever acts be sure
+  (`AE.Cry.cry_iff`); a clear one binds (`AE.Cry.answer_ends`).
+* #181's measure isn't enough for its keeper: left alone it would lose everything, so whatever is done to it is no worse (`neglect_excuses`).
+* Its keeper may choose whatever isn't surely worse for it than something else that could be done. That is one rule (`keeper_only`), and always leaves something to choose (`never_stuck`).
+* Anybody else may step in exactly where the keeper's choice isn't one of those (`step_in_iff`): both rules draw the same line. -/
+
+namespace AE.Keeper
+
+open AE.Unasked (NoWorse Unasked unasked_only)
+
+variable {W O L : Type}
+
+/-- **No line by age**: where two of an age differ, one of them is misjudged. `knows`: it knows what it says. -/
+theorem age_misses {C : Type} (age : C → Nat) (knows : C → Prop) (counts : Nat → Prop) (a b : C) (same : age a = age b) (k : knows a) (n : ¬ knows b) : ¬ ∀ c, counts (age c) ↔ knows c :=
+  fun h => n ((h b).1 (same ▸ (h a).2 k))
+
+/-- **A "no" that plainly isn't yet its word is as if nothing were said**: a doubt that it may lose something otherwise is enough. -/
+theorem too_young (could own : W → Prop) (loses : O → W → L → Prop) (milder : O → O → Prop) (rest o : O) (may : O → Prop) (against : L) (u : Unasked could loses milder rest (fun _ => False) may)
+    (takes : ∀ w l, loses o w l ↔ l = against ∧ own w) (plain : ∀ w, could w → ¬ own w) : may o ↔ ∀ m, milder m o → ¬ NoWorse could loses m o :=
+  (AE.Cry.cry_iff could own loses milder rest o may against u takes).trans ⟨fun h => h.2, fun h => ⟨fun w c x => absurd x (plain w c), h⟩⟩
+
+/-- **Measured by being left alone, anything goes**, for one that would lose everything so. -/
+theorem neglect_excuses (could : W → Prop) (loses : O → W → L → Prop) (rest : O) (all : ∀ w l, loses rest w l) (o : O) : NoWorse could loses o rest := fun w _ l _ => all w l
+
+/-- `m` is surely better for it than `o`: never worse, and perhaps better. -/
+def Better (could : W → Prop) (loses : O → W → L → Prop) (m o : O) : Prop := NoWorse could loses m o ∧ ¬ NoWorse could loses o m
+
+/-- `can o`: `o` is open to its keeper. -/
+structure Keep (could : W → Prop) (loses : O → W → L → Prop) (can may : O → Prop) : Prop where
+  only : ∀ o, may o → can o
+  /-- what is surely worse for it than something else that could be done is done against it -/
+  spare : ∀ o m, can m → Better could loses m o → ¬ may o
+  /-- among the rest somebody has to choose, and that is whoever has the part -/
+  choose : ∀ o, can o → (∀ m, can m → ¬ Better could loses m o) → may o
+
+/-- **One rule is left.** -/
+theorem keeper_only (could : W → Prop) (loses : O → W → L → Prop) (can may : O → Prop) (k : Keep could loses can may) (o : O) : may o ↔ can o ∧ ∀ m, can m → ¬ Better could loses m o :=
+  ⟨fun p => ⟨k.only o p, fun m c b => k.spare o m c b p⟩, fun h => k.choose o h.1 h.2⟩
+
+/-- The rule meets its conditions. -/
+theorem keeper_meets (could : W → Prop) (loses : O → W → L → Prop) (can : O → Prop) : Keep could loses can (fun o => can o ∧ ∀ m, can m → ¬ Better could loses m o) :=
+  ⟨fun _ p => p.1, fun _ m c b p => p.2 m c b, fun _ c h => ⟨c, h⟩⟩
+
+theorem better_trans (could : W → Prop) (loses : O → W → L → Prop) (a b c : O) (x : Better could loses a b) (y : Better could loses b c) : Better could loses a c :=
+  ⟨fun w p l q => y.1 w p l (x.1 w p l q), fun n => y.2 fun w p l q => x.1 w p l (n w p l q)⟩
+
+/-- **Something is always left to choose**, however bad things are. -/
+theorem never_stuck (could : W → Prop) (loses : O → W → L → Prop) (a : O) (l : List O) : ∃ o, o ∈ a :: l ∧ ∀ m, m ∈ a :: l → ¬ Better could loses m o := by
+  induction l generalizing a with
+  | nil => exact ⟨a, by simp, fun m h b => by simp at h; subst h; exact b.2 b.1⟩
+  | cons b l ih =>
+    obtain ⟨o, i, h⟩ := ih b
+    by_cases x : Better could loses a o
+    · refine ⟨a, by simp, fun m j y => ?_⟩
+      rcases List.mem_cons.1 j with rfl | j
+      · exact y.2 y.1
+      · exact h m j (better_trans could loses m a o y x)
+    · refine ⟨o, List.mem_cons_of_mem _ i, fun m j => ?_⟩
+      rcases List.mem_cons.1 j with rfl | j
+      · exact x
+      · exact h m j
+
+/-- **Others may step in exactly where its keeper chooses what it may not.** They go by #181, with what the keeper does (`k`) in place of being left alone. -/
+theorem step_in_iff (could : W → Prop) (loses : O → W → L → Prop) (can may others : O → Prop) (k : O) (c : can k) (r : Keep could loses can may) (u : Unasked could loses (fun m o => m = k ∧ o ≠ k) k (fun _ => False) others) :
+    (∃ o, can o ∧ o ≠ k ∧ others o) ↔ ¬ may k := by
+  constructor
+  · rintro ⟨o, i, n, p⟩
+    have q := (unasked_only _ _ _ _ _ _ u o).1 p
+    exact r.spare k o i ⟨q.2.1, q.2.2 k ⟨rfl, n⟩⟩
+  · intro n
+    refine Classical.byContradiction fun h => n (r.choose k c fun m i b => h ⟨m, i, fun e => ?_, ?_⟩)
+    · subst e; exact b.2 b.1
+    · exact u.free m id b.1 fun x y => y.1 ▸ b.2
+
+end AE.Keeper
