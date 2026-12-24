@@ -453,6 +453,9 @@ at every length, `consent_test`, `consent_enf`).
   (`key_only`, #175). What helps is to ask for more keys than one theft gets (`how_many`), and a notice that stops a key from then on and doesn't reach back (`after_notice`, `reaching_back`).
 - **Evidence in others' hands.** A claim outlasts whatever others do (`outlasts`), but nobody without a part in it has to show or keep evidence for it, or anyone could freeze another's things by a claim (`freeze`, #170). Where a wrong destroyed the evidence of what was lost,
   either destroying more pays or a liar gains (`destroying_pays`, `liar_gains`). We take the victim's word, as far as others can't rule it out, since the wrongdoer made the doubt.
+- **Too little to pay with.** A debtor can't put its goods out of reach by passing them on: the claim goes along, so far as what it keeps doesn't cover it (`passes_least`, `never_lost`, #129). Claims on too few goods are met in the order they arose, the only full
+  division in which a later claim takes nothing from an earlier (`turn_unique`, #136).
+- **Letting go.** While it is open whether an attack on a life is over, its author is let go only if the victim or its heir agrees and nobody else is put at risk without warning (`release_fixed`, #135).
 - **Pain.** The victim's word on what a harm was worth has no ceiling (`no_ceiling`, #178); its word on what hurt and when has one, the cost of relief (`word_bounded`). So we take the second, and count relief for each round it hurt, or waiting would pay (`waiting_pays`, `waiting_never`).
   A death ends the rounds, and can cost less than maiming (`killing_cheaper`).
 - **Threats.** A robot threatened into a taking answers for it unless one reads a threatened act as its
