@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -179,7 +179,7 @@ in a way the proofs can't show:
 | A breach of guardianship owes the least for which somebody accepts the drone | #189 | What if the only taker asks for all there is? |
 | Where a guardian may be about to cost its drone something lasting, the drone may be taken out and given back; it is kept only where the breach is sure | #190 (*adopted for now*) | Does that let too many take drones on a suspicion? Who judges when it goes back? |
 | To justify a rule to somebody has to leave that one what asking and objecting use | #191 | Is an objection that may not be made unanswered? Is this R23 under another name? |
-| An objection is judged by what it says, and not by who raises it | #192 (*not yet confirmed*) | Is that R23, or impartiality again? Is the egoist's refusal more than a refusal to argue? |
+| An objection is judged by what it says, and not by who raises it | #192 | Is that R23, or impartiality again? Is the egoist's refusal more than a refusal to argue? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
