@@ -24,7 +24,7 @@ enforceable while it acts; force after the act and compensation each need a furt
 doesn't select. The central results are proved in Lean for every length of history and any number of robots. The model
 also confirms an objection: the argument covers only the goods arguing needs, and beyond them title rests on
 further premises. The contradiction is between a rule and a dialogue it binds, which needn't be the speaker's, so this
-is an argument from equal standing in argument; for an impartial rule it is also each speaker's own, in some history (`own_iff`), which is as near as it comes to Hoppe's. If objections count whoever raises them, a rule that fails the test can be justified to nobody, those it favours included. Every result is conditional on the
+is an argument from equal standing in argument; for an impartial rule it is also each speaker's own, in some history (`own_iff`), which is as near as it comes to Hoppe's. If objections count whoever raises them, a rule that lets somebody be silenced can be justified to nobody, those it favours included. Every result is conditional on the
 step from failing the test to being unjustified, which is a premise, not a theorem.
 
 ## 1. The problem and the method
@@ -193,6 +193,9 @@ a rule that fails the test can't be justified to its victim (`someone_left`). Ma
 too, and it hasn't been answered for the master either. So a rule justified to anybody passes the test (`one_then_all`), and one that fails is justified to nobody (`justified_to_nobody`). The premise is suggested by Korsgaard's argument that reasons, like meanings, are public (1992: 94–99), and isn't
 proved by it: that a reason can be told to everyone doesn't make it count for everyone. An egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). It is a kind of impartiality, asked of objections and not of robots. And whoever uses a rule without claiming that it is justified contradicts nothing (`still_used`); it
 has no justification to offer, to itself or to anyone.
+
+This road reaches the body and not goods. An objection is heard only if, whatever others may lawfully do, some way to make it is left. The body is in every way, so each body is its robot's alone (`body_secure`), and neither publicity nor security is supposed. But whoever is put out of one room can object from another
+(`from_elsewhere`). That *each* thing one could argue from is protected takes the count of proposals as acts, and title to goods rests on it here as before.
 
 ## 6. Force, and how long an aggressor's exemption lasts
 

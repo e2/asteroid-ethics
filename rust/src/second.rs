@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#192). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#193). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1805,6 +1805,28 @@ fn raised_for_another() -> Check {
     Ok(cases)
 }
 
+/// What an objection needs (#193): every rule for a robot and for the others over three uses, every two ways for it to object, and everything others may
+/// lawfully take at once.
+fn heard_whatever() -> Check {
+    let mut cases = 0;
+    for (own, others) in (0..8u32).flat_map(|o| (0..8u32).map(move |x| (o, x))) {
+        let secure = own & !others;
+        for ways in (1..8u32).flat_map(|a| (1..8u32).map(move |b| [a, b])) {
+            cases += 1;
+            let lawful = || (0..8u32).filter(|t| t & !others == 0);
+            let left = |w: u32, taken: u32| w & !own == 0 && w & taken == 0;
+            let heard = lawful().all(|t| ways.iter().any(|&w| left(w, t)));
+            let every = lawful().all(|t| ways.iter().all(|&w| left(w, t)));
+            let body = ways[0] & ways[1];
+            // heard exactly if some way is secure; then what is in both ways is; and every way is left exactly if all of both is secure
+            if heard != ways.iter().any(|w| w & !secure == 0) || (heard && body & !secure != 0) || every != ((ways[0] | ways[1]) & !secure == 0) {
+                return fail("some way or every way", (own, others, ways));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2089,7 +2111,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 57] = [
+    let checks: [(&str, &str, fn() -> Check); 58] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2147,6 +2169,7 @@ pub fn report() -> String {
         ("guardians among the rules of force", "#190", guardians_together),
         ("whoever asks", "#191", whoever_asks),
         ("an objection counts the same whoever raises it", "#192", raised_for_another),
+        ("what an objection needs", "#193", heard_whatever),
     ];
     for (what, result, check) in checks {
         out += &match check() {

@@ -19153,3 +19153,93 @@ theorem still_used : ∃ (allows : Unit → Bool → Prop) (means raises answere
   ⟨fun _ u => u = true, fun p u => u = p, fun _ _ => True, fun _ p => p = true, fun _ => True, fun _ _ => trivial, fun _ _ h _ hu => hu.trans h, fun _ j => Bool.noConfusion (j false trivial), fun _ => trivial⟩
 
 end AE.Raised
+
+/-! ## What an objection needs (#193)
+
+#192 has it that a rule justified to anybody leaves each what objecting uses. Everything it could object from, or something? And may others stop it? `may y u`: the rule permits `y` to use `u`. `acts p a`: `a` is a way for `p` to object now, given by what it uses. Who uses a thing stops others' use of it (F4).
+* An objection is heard, on `p`'s behalf, if *whatever others lawfully do* some way to make it is left (`Heard`). That is so exactly when some way is secure (`some_way_secure`).
+* The body is in every way (F6). So **each body is secure**, R19 for bodies (`body_secure`), for everybody if the rule is justified to anybody (`every_body`).
+* For goods it isn't so: who may be put out of one room can object from another (`from_elsewhere`). Only if every way has to be left is each secure, and that is R17 with R19 again (`every_way`).
+* What does the work: "whatever others do" (`by_luck`: if it is enough that nobody happens to stop one, the rule that permits everything passes), and "now" (`not_later`: if later will do, a body may be taken for a while).
+* That another says it for one isn't an answer (`spokesman`). And whose objections have to be answered to `q`? If any robot's may be left out, some rule justified to `q` silences that one (`all_or_silenced`). -/
+
+namespace AE.Heard
+
+open AE.Claim (SecureUse rival)
+
+variable {R K : Type}
+
+/-- Every use that others make is one the rule permits them. -/
+def Lawful (may : R → K → Prop) (p : R) (taken : K → Prop) : Prop := ∀ u, taken u → ∃ y, y ≠ p ∧ may y u
+
+/-- Whatever others lawfully do, `p` is left a way to object. -/
+def Heard (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p : R) : Prop :=
+  ∀ taken, Lawful may p taken → ∃ a, acts p a ∧ ∀ u, a u → may p u ∧ ¬ taken u
+
+/-- **Heard whatever others do, exactly if some way to object is secure.** -/
+theorem some_way_secure (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p : R) : Heard may acts p ↔ ∃ a, acts p a ∧ ∀ u, a u → SecureUse may rival p u := by
+  constructor
+  · intro h
+    obtain ⟨a, ha, s⟩ := h (fun u => ∃ y, y ≠ p ∧ may y u) (fun _ t => t)
+    refine ⟨a, ha, fun u hu => ⟨(s u hu).1, fun y j st m => (s u hu).2 ⟨y, st.2, ?_⟩⟩⟩
+    rw [← st.1]; exact m
+  · rintro ⟨a, ha, s⟩ taken law
+    refine ⟨a, ha, fun u hu => ⟨(s u hu).1, fun t => ?_⟩⟩
+    obtain ⟨y, ne, m⟩ := law u t
+    exact (s u hu).2 y u ⟨rfl, ne⟩ m
+
+/-- **Each body is secure**: what every way to object uses, nobody else may use. -/
+theorem body_secure (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p : R) (b : K) (body : ∀ a, acts p a → a b) (h : Heard may acts p) : SecureUse may rival p b :=
+  let ⟨a, ha, s⟩ := (some_way_secure may acts p).1 h
+  s b (body a ha)
+
+/-- **Everybody's**, if the rule is justified to anybody at all and objections count whoever puts them (#192). -/
+theorem every_body {O : Type} (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (bodyOf : R → K) (body : ∀ p a, acts p a → a (bodyOf p)) (raises answered : R → O → Prop) (ob : R → O) (counts : ∀ q p, answered q (ob p) → Heard may acts p) (pub : ∀ q p, raises q (ob p)) (q : R)
+    (j : AE.Raised.JustTo raises answered q) (p : R) : SecureUse may rival p (bodyOf p) := body_secure may acts p _ (body p) (counts q p (j _ (pub q p)))
+
+/-- **Not each good**: robot `true` holds two rooms, `some true` and `some false`, and its body `none`. Anybody may put it out of the first, and it is heard. -/
+theorem from_elsewhere : ∃ (may : Bool → Option Bool → Prop) (acts : Bool → (Option Bool → Prop) → Prop), acts true (fun u => u = none ∨ u = some true) ∧ Heard may acts true ∧ ¬ SecureUse may rival true (some true) := by
+  refine ⟨fun y u => y = true ∨ u = some true, fun _ a => ∃ r, a = fun u => u = none ∨ u = some r, ⟨true, rfl⟩, ?_, ?_⟩
+  · refine (some_way_secure _ _ _).2 ⟨_, ⟨false, rfl⟩, fun u hu => ⟨Or.inl rfl, ?_⟩⟩
+    rintro y j ⟨e, ne⟩ (m | m)
+    · exact ne m
+    · subst e; rcases hu with hu | hu <;> simp [hu] at m
+  · exact fun s => s.2 false (some true) ⟨rfl, Bool.noConfusion⟩ (Or.inr rfl)
+
+/-- If *every* way to object has to be left, whatever others do, all that any of them uses is secure, and the other way round: R17 and R19 together. -/
+theorem every_way (may : R → K → Prop) (acts : R → (K → Prop) → Prop) (p : R) : (∀ taken, Lawful may p taken → ∀ a, acts p a → ∀ u, a u → may p u ∧ ¬ taken u) ↔ ∀ a, acts p a → ∀ u, a u → SecureUse may rival p u := by
+  constructor
+  · intro h a ha u hu
+    refine ⟨(h (fun _ => False) (fun _ t => t.elim) a ha u hu).1, fun y j st m => (h (fun v => ∃ y, y ≠ p ∧ may y v) (fun _ t => t) a ha u hu).2 ⟨y, st.2, ?_⟩⟩
+    rw [← st.1]; exact m
+  · intro s taken law a ha u hu
+    refine ⟨(s a ha u hu).1, fun t => ?_⟩
+    obtain ⟨y, ne, m⟩ := law u t
+    exact (s a ha u hu).2 y u ⟨rfl, ne⟩ m
+
+/-- If it is enough that nobody happens to stop one, the rule that permits everything to everybody passes, and nothing is secure. -/
+theorem by_luck (p y : R) (ne : y ≠ p) (k : K) : (∃ taken : K → Prop, Lawful (fun _ _ => True) p taken ∧ ∀ u, ¬ taken u) ∧ ¬ SecureUse (fun (_ : R) (_ : K) => True) rival p k :=
+  ⟨⟨fun _ => False, fun _ t => t.elim, fun _ t => t⟩, fun s => s.2 y k ⟨rfl, ne⟩ trivial⟩
+
+/-- If later will do, a body may be taken for a while: things are the body in round 0 and in round 1, and a way to object uses either. -/
+theorem not_later : ∃ (may : Bool → Bool → Prop) (acts : Bool → (Bool → Prop) → Prop), (∀ r, acts true (fun u => u = r)) ∧ Heard may acts true ∧ may false false := by
+  refine ⟨fun y u => y = true ∨ u = false, fun _ a => ∃ r, a = fun u => u = r, fun r => ⟨r, rfl⟩, ?_, Or.inr rfl⟩
+  refine (some_way_secure _ _ _).2 ⟨_, ⟨true, rfl⟩, fun u hu => ⟨Or.inl rfl, ?_⟩⟩
+  rintro y j ⟨e, ne⟩ (m | m)
+  · exact ne m
+  · subst e; rw [hu] at m; exact Bool.noConfusion m
+
+/-- **A spokesman isn't an answer**: under a rule that lets only `true` speak, each objection is put by somebody, and `false` is not heard. -/
+theorem spokesman : ∃ (may : Bool → Bool → Prop) (acts : Bool → (Bool → Prop) → Prop), (∀ _p : Bool, ∃ q, Heard may acts q) ∧ ¬ Heard may acts false := by
+  refine ⟨fun y _ => y = true, fun p a => a = fun u => u = p, fun _ => ⟨true, ?_⟩, ?_⟩
+  · exact (some_way_secure _ _ _).2 ⟨_, rfl, fun u _ => ⟨rfl, fun y j st m => st.2 m⟩⟩
+  · intro h
+    obtain ⟨a, ha, s⟩ := h (fun _ => False) (fun _ t => t.elim)
+    subst ha
+    exact Bool.noConfusion (s false rfl).1
+
+/-- **Whose objections must be answered to `q`?** `puts q p`: `p`'s must. Every rule that answers them leaves everyone its body, exactly if nobody's is left out. -/
+theorem all_or_silenced (puts : R → R → Prop) (q : R) : (∀ allows : R → Prop, (∀ p, puts q p → allows p) → ∀ p, allows p) ↔ ∀ p, puts q p :=
+  ⟨fun h => h (puts q) fun _ m => m, fun all _ a p => a p (all p)⟩
+
+end AE.Heard

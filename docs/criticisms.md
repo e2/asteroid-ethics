@@ -64,7 +64,7 @@ Every act can be finished, however long, and there is no lasting title (`per_act
 (`per_act_blind`, #84). What excludes it is that others often can't tell whether an act is over, and a rule can't turn on what nobody can find out (R25, `unseen_title`). Where the end is
 plain to see, the rule stands (`seen_end_passes`) unless an open claim keeps its means: with both parts of R13 and with R23, title is the only rule (`open_claims_title`, #85).
 So the microphone objection, that a claim can stay open while its microphone passes on, now bears on one premise, R13(b). And R13(b) follows from R17 if answering a
-criticism is part of the act of claiming, as dialogue logic has it (`answers_belong`, #86). **How acts are counted is the weakest point of lasting title.** An independent ground exists only where the defence needs the thing itself, a proof on this board or
+criticism is part of the act of claiming, as dialogue logic has it (`answers_belong`, #86). **How acts are counted is the weakest point of lasting title.** (The road from objections, #191–#193, doesn't help here: "object elsewhere" is an answer to it, `from_elsewhere`.) An independent ground exists only where the defence needs the thing itself, a proof on this board or
 an object shown (`evidence_lost`, #90), and even there it calls for access and that the thing not be altered while the claim is open, not for title (`access_keeps`, #111). Elsewhere the open room, which answers criticism 2, is just what lets a critic say "answer elsewhere". If a user may
 mark a thing as still wanted, the rival is title with an unmarked end read as dropping (`marks_are_title`), so the rest is C7's question. R17, R21, R25 and R13(b) do the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
 ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
@@ -221,7 +221,10 @@ one else *may*.
 **The case for security.** A justification that anyone may lawfully cut short can be begun but not given, and a justified rule is one that can be
 argued for. This doesn't appeal to avoiding conflict: it speaks of proposals only.
 
-**What remains.** Security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
+**A ground for bodies (#193).** An objection is heard only if, whatever others lawfully do, some way to make it is left. The body is in every way, so nobody else may use it (`body_secure`), without security or publicity among the premises. For goods this gives nothing beyond a place to argue: whoever is put out of one room can
+object from another (`from_elsewhere`).
+
+**What remains.** For goods, security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
 refutation of rules that forbid their own proposal, and loses every claim against others, self-ownership included. And the step to title
 isn't helped at all. It rests on R1 and R4, so the rest of this criticism moves to 1 (persistence is in the test) and 5 (prevented
 dialogues).
@@ -249,7 +252,7 @@ as what follows from equal standing in argument, and no longer say that a defend
 **A ground that needs no equal standing (#191).** To justify a rule *to somebody* has to leave that one what asking and objecting use. Then every rule that fails the test has somebody it can't be justified to: its victim (`someone_left`). Whoever argues for slavery needn't contradict itself, and still can't justify it to the slave. Nor does a reasoned
 "why argue?" stand outside: a reason against arguing is given by arguing (`no_standing_reason`).
 
-**What remains.** Impartiality is a premise, and a moral one. Without it the premise is that what is used against somebody be justified to it (`binds_passes`), which asks less: a privilege used without a word contradicts nothing (`favoured`). Or, instead of either, that an objection counts the same whoever raises it (#192, a reading, adopted): then a rule that fails the test is justified to nobody, the favoured included (`justified_to_nobody`). The egoist who owes an answer only to what silences itself is still consistent (`only_told`). Whoever openly claims a privilege, or argues for a verdict here and now and for no rule, contradicts nothing (`named`, `stronger_now`). Against them the theory has equal standing to offer and not
+**What remains.** Impartiality is a premise, and a moral one. Without it the premise is that what is used against somebody be justified to it (`binds_passes`), which asks less: a privilege used without a word contradicts nothing (`favoured`). Or, instead of either, that an objection counts the same whoever raises it (#192, a reading, adopted): then a rule that fails the test is justified to nobody, the favoured included (`justified_to_nobody`; for goods this takes R17 besides, #193). The egoist who owes an answer only to what silences itself is still consistent (`only_told`). Whoever openly claims a privilege, or argues for a verdict here and now and for no rule, contradicts nothing (`named`, `stronger_now`). Against them the theory has equal standing to offer and not
 inconsistency. The tension over R17 is eased and not gone: equal standing by itself doesn't ask that every act of arguing be permitted (`not_acts`). That takes the further thought that one act whose own speaker contradicts the rule is enough to refute it.
 
 ### 5. "Could have argued" carries the weight
