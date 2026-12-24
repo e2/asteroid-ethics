@@ -16,7 +16,7 @@ slavery contradicts nothing just then; the rule fails the slave. But if a rule h
 place alike, the master's own argument would contradict it with their places exchanged, and that is proved
 (`own_iff`, #161). There is a second road that doesn't start from equal standing. The slave's objection, that it may not even
 object, can be raised by anyone, the master too. If an objection counts for what it says and not for who raises it, then slavery can't be
-justified to the master either: a rule that lets somebody be silenced is justified to nobody (`justified_to_nobody`, #192). This gives each its body (#193). Asked of a prohibition, "why may I not use this?" leads on to first possession of goods, but not to how long a claim lasts (#194): that takes one reading more, that a pause doesn't end a use (#195). Where the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
+justified to the master either: a rule that lets somebody be silenced is justified to nobody (`justified_to_nobody`, #192). This gives each its body (#193), an attacker too once it stops: until then it may be resisted, since stopping is a way to be heard (#196). Asked of a prohibition, "why may I not use this?" leads on to first possession of goods, but not to how long a claim lasts (#194): that takes one reading more, that a pause doesn't end a use (#195). Where the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
 
 From that, a computer-checked model derives, under premises it lists openly:
 
@@ -291,7 +291,7 @@ tool is `ae`.
 | Where | What |
 |---|---|
 | [`docs/paper.md`](docs/paper.md) | the paper draft: start here for the argument |
-| [`docs/paper-short.md`](docs/paper-short.md) | the short version for submission (about 5,700 words with its references): self-ownership, uniqueness among all standards, the normative step, and when force may be used |
+| [`docs/paper-short.md`](docs/paper-short.md) | the short version for submission (about 5,900 words with its references): self-ownership, uniqueness among all standards, the normative step, and when force may be used |
 | [`docs/explainer/index.html`](docs/explainer/index.html) | an interactive page on the self-application test: write a history of two robots and a good, and see which standards keep the proposer its good; it checks every history up to five rounds. Illustration only, not evidence |
 | [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, the criticisms it answers |
 | [`docs/premise-graph.md`](docs/premise-graph.md) | the premises as a graph: which are roots, and what rests on what |
