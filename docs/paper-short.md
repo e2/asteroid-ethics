@@ -1,6 +1,6 @@
 # Which Rules Survive Their Own Proposal? Argumentation Ethics, Machine-Checked
 
-*Short version, for submission. The full draft is paper.md; every formal result here is proved in
+*Short version, for submission. The full draft is paper.md, which also gives the details on force left out here; every formal result here is proved in
 `lean/Justify.lean` or checked by the code in this repository, and premises.md maps each result to what it
 rests on. Readings of the literature, and which premise a published claim targets, are the project's
 editing (literature.md), not checked results. Names in code type are Lean theorems.*
@@ -138,9 +138,7 @@ excludes a lottery nobody agreed to, but not "nobody may take it up" (`all_or_no
 premises excludes that: an act that takes nothing a justified rule protects is permitted (R26, `open_start_derived`), or a justified rule has no idle
 prohibition on goods, one whose lifting would leave its other conditions met (R30, `tight_unique`). "The needy first" is excluded, where need is plain to all,
 only by a premise that a rule look at what robots have done and not at what they lack (R31). An egalitarian who denies that isn't refuted here, but
-is left with less than it seems: if a taking has to leave enough for those in need, and nothing is forbidden idly, the rule is "take what you like as long as
-enough is left" (`enough_only`). First possession holds beyond that proviso on either view, and the proviso guards only against need present at the taking: made safe
-against need that comes later or can't be told, it keeps back a unit for everyone without one (`all_without`, `untold_need`).
+is left with a proviso: take what you like as long as enough is left for those in need at the taking (`enough_only`).
 
 **How much one use takes.** Many things hold several users. If a rule refuses what would stop a standing use, and nothing
 else, a use bars exactly what would stop it (`bars_fixed`), and the wish that others stay out bars nothing. Title is
@@ -176,9 +174,9 @@ normative premise, security: what a justified rule permits a proposal to use, it
 Which proposals does this cover? If only those robots can make from what they hold, a robot that comes when every room is taken makes none, and lasting
 title in every room bars it from arguing anywhere (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). So we read it as asking that nobody be
 deprived of a place to argue (R18), which the conditions for title already give (`place_kept`, `all_owned`). *The price:* one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no
-part in (R31, `disaster`). One aboard another's ship, stowaway or passenger, may not be put out where it can't live (`put_out_only`). The wider reading, that everyone be given a secure chance, costs title in one room, used by turns, and a reserve of what arguing uses up (`forum_secure`, `forum_elsewhere`); a community may adopt it. Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
+part in (R31, `disaster`). Who is covered at all? Whoever others can't rule out will argue, asleep, ill or still growing.
 One known never to argue isn't, a human no more than an animal: its body is a good, which others may own or protect by agreement (`never_good`). That verdict is
-a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`). To end that ability for good is to kill, and nothing the victim leaves goes to its killer, by any route (`follow_only`).
+a cost of the approach, and Kinsella's comes close to it (2006). It changes when new means let such a being argue (`category_changes`).
 
 The refutations need only the weakest form of publicity: that a justified rule permits each proposer's means, which is the
 bridge itself (`means_refutes`). To a critic who asks "why argue?" the model offers one more premise, that a challenge accepts
@@ -210,42 +208,28 @@ any later time). The readings nest, R7 within R7‴ within R7′. The results di
 (`excess_fails_lasting`, `excess_fails_settled`), and Kinsella's estoppel (1996b, 1997) is consistent only
 under the lasting exemption, which the test alone doesn't select (`estoppel_fails_now`, `lasting_not_unique`).
 
-**A ground for the exemption.** Suppose force against an act falls first on the act, and only what goes beyond it on the rest of the
-actor's body (F10). No dialogue of the aggressor's presupposes its act, so a reading of defence passes exactly when it spills nothing
-beyond it (`clean_iff`). That gives R7 (`exemption_derived`) and excludes late force and late restraint on a body
-(`lasting_spills`, `restraint_spills`). Proportion has then moved from a normative reading into a claim about what force does. Where the act and the
-aggressor's own dialogue share means, as they must if the whole body argues, a premise is still needed: what must be taken to stop an act isn't
-protected while it goes on (R29). It follows from a premise title already needs, that a forbidden act changes no permitted use (R21), wherever the attacker could keep arguing by stopping (`attack_unshielded`), and for lethal force too, against a grave wrong that nothing less stops (`lethal_only`). That nobody be killed over goods follows from R18 and R20 (`lethal_ceiling`, `goods`); that lesser force stay within the act's degree follows too, once it is said which kinds of loss count (`proportion`, `up_to_degree`). We read it narrowly, as necessity, so the act's degree is a ceiling. Where nothing both stops the act and spills nothing, as when a
-shove moves the whole body, we adopt least sufficient force (R28, `least_enforces`), judged by what the defender could tell (`doubt_widens`). In doubt a milder means rules out a stronger one only if it does as well in every way
-things may be, for the defender too (`sure_rules_out`, `never_undefended`). First of all, whoever has no part in it must surely be left no worse off than the attack would leave it (`must_be_sure`), so an attacker in a crowd may often not be shot at.
+**A ground for the exemption.** Suppose force against an act falls first on the act, and only what goes beyond it on the rest of the actor's body (F10). No dialogue of the aggressor's presupposes its act, so a reading of defence passes exactly
+when it spills nothing beyond it (`clean_iff`). That gives R7 (`exemption_derived`) and excludes late force and late restraint on a body (`lasting_spills`, `restraint_spills`). Where the act and the aggressor's own dialogue share means, a
+further ground is needed: what must be taken to stop an act isn't protected while it goes on (R29). It follows from a premise title already needs, that a forbidden act changes no permitted use (R21), wherever the attacker could keep arguing by
+stopping (`attack_unshielded`), and for lethal force against a grave wrong that nothing less stops (`lethal_only`). That nobody be killed over goods follows from R18 and R20 (`lethal_ceiling`). Where nothing both stops the act and spills
+nothing, we adopt least sufficient force (R28, `least_enforces`).
 
-**Striking first.** A threat may be met with a threat. If whoever stands down when asked is to be safe and nobody is to be left helpless, one may strike only at one that is armed, was asked, didn't stand down and
-can't be stopped by less (`stand_down_only`). We except the case where waiting for the answer would clearly cost a life, by what the other is itself about to do (`hurry_only`). If its mere permission to strike
-counted, two that mean no harm might each strike (`fear_feeds`). For a threat in words, to take a life later unless something is handed over, one may be held while it is open that one will do it, and not struck (`held_while_open`, `later_isnt_now`). Strangers need no contract for this: a contract hands over what is owned already (`contract_needs_owner`).
-Throughout, whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`). The exception has the ground liability has: a wrong changes
-nobody's entitlement but its doer's (`kept_iff`).
+**Doubt.** Whoever acts against another has to be sure, unless the other made the doubt by its own wrong (`one_standard`), and no degree short of sure will do (`degree_fails`). The exception has the ground liability has: a wrong changes nobody's
+entitlement but its doer's (`kept_iff`). So whoever attacked a life may be held while it is open whether the attack is over or only paused, and no longer (`hold_only`, `shown_ends`); and one may strike first only at one that is armed, was asked,
+didn't stand down and can't be stopped by less (`stand_down_only`), except where waiting for the answer would clearly cost a life (`hurry_only`).
 
-**Together.** Each of these rules was proved by itself, and put on one situation some of them clashed. Repaired, they come to five questions. Is nobody uninvolved left worse off? Is there surely something to stop, or, for a hold, may it be only
-paused, by the attacker's own doing? Does the force take no kind of loss the danger wouldn't? Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Five yeses permit it, and none of the five is idle
-(`bounds`, `none_idle`). The price of the last: whoever surely attacks a life is taken to do it itself, so one that a fault drives may be killed by mistake.
+**The rules together.** Each of these rules was proved by itself, and put on one situation some of them clashed. Repaired, they come to five questions. Is nobody uninvolved left worse off? Is there surely something to stop, or, for a hold, may it
+be only paused, by the attacker's own doing? Does the force take no kind of loss the danger wouldn't? Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Five yeses permit it, and none of the five is
+idle (`bounds`, `none_idle`). Two hard consequences: an attacker in a crowd may often not be shot at, and one that a fault drives may be killed by mistake.
 
-**Where nobody did wrong.** Some dangers have hurt nobody yet, such as explosives next door. To wait until the harm is sure is to wait for the harm (`sure_waits`), and to act on any doubt stops everything (`any_doubt_stops_all`). We let the doubt
-fall where the loss can be made good: a thing may be stopped if it may cost what can't be made good, in a way that can be, at the cost of whoever stops it (`stop_only`). Whoever keeps a danger that is no less can't object to it, since "mine may
-stay and yours must go" fits no impartial rule (`conduct_iff`). One that can't be asked may be helped if it hasn't refused and can't come out worse than if left alone. With the five questions these rules clashed too, and six repairs were
-needed. Then, on a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). So whoever may carry a deadly illness without knowing it can't be held for that. The repairs were
-chosen so that the rules fit: they can stand together, which doesn't show that they are right.
+**Where nobody did wrong.** To wait until a danger is sure is to wait for the harm (`sure_waits`), and to act on any doubt stops everything (`any_doubt_stops_all`). We let the doubt fall where the loss can be made good: a thing may be stopped if
+it may cost what can't be, in a way that can be, at the cost of whoever stops it (`stop_only`). Whoever keeps a danger that is no less can't object to it, since "mine may stay and yours must go" fits no impartial rule (`conduct_iff`). With the
+five questions these rules clashed too. Once repaired, on a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). The repairs were chosen so that the rules fit: they can
+stand together, which doesn't show that they are right.
 
-**What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on
-someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the thing. Owed is what the victim lost however things would have gone, not a gain that hung on
-another's choice (`certain`, `hoped_sale`), and no more than averting the loss would have cost it (`cap_least`). Harm to a body is answered in goods, by the cost
-of what gives back or stands in for what was lost; a life has no price others can be sure of (`no_price`), a hard consequence. For pain, relief is owed for each round it hurt, or waiting would pay (`waiting_pays`, `waiting_never`). Everyone that chose a loss owes the whole of it, whoever gave the order as well as whoever obeyed, and the victim has it once (`each_whole`, `both_cover`). A debtor can't put its goods out of reach by passing them on
-(`never_lost`), and claims on too few goods are met in the order they arose, the only full division in which a later claim takes nothing from an earlier (`turn_unique`). Where the wrong destroyed the evidence of what was lost, we take the victim's word as far as others can't rule it out: otherwise
-to destroy more pays (`destroying_pays`), though so a liar gains (`liar_gains`).
-
-**An attack on a life.** Whether such an attack is over or only paused can't be told. So whoever attacked a life may be held, until it is seen to be over (`shown_ends`), or its victim or heir agrees to let it go and nobody else
-is put at risk unwarned (`release_fixed`). Read as restraint after the act this goes against F10's verdict, but while it is open whether the attack is over it is defence in a doubt the attacker made
-(`hold_only`). The doubt by itself would hold every aggressor or none (`all_or_none`, in `AE.Limit`); what limits it to a life is that a hold the held can't end takes its body for good (`only_for_a_life`).
-Whoever ties one up and goes away keeps its part in the hold, and has to see that it is let go in time (`going_frees_nobody`, `in_time`).
+**What is owed.** Compensation needs liability (R7″). Its ground is that a loss falls on somebody, and on any other rule it falls on someone who did no wrong (`else_innocent`), if what is one's own includes what one is entitled to and not only the
+thing. Owed is what the victim lost however things would have gone (`certain`), and no more than averting the loss would have cost it (`cap_least`), by everyone that chose the loss, once (`each_whole`, `both_cover`). Harm to a body is answered by
+the cost of what gives back or stands in for what was lost; a life has no price others can be sure of (`no_price`), a hard consequence. The full draft treats threats in words, bystanders, lost evidence, pain, insolvency and helping one that can't be asked.
 
 The headline results don't depend on the duration: self-ownership, possession, the characterisation and
 the refutation of excess force hold under every reading, and the repository lists every result's verdict under each.
