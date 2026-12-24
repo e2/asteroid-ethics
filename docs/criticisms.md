@@ -14,7 +14,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19), which for bodies has a ground (#193); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, or that an objection counts whoever raises it (#192), and the papers now say so |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, by what it is to be heard (#193) and, for a sleeper, R18 or R23; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
-| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); what is left rests on R21, R28 and on who bears a doubt (R15) |
+| 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); an attacker can be heard by stopping, so defence and its end need no exemption on the road from objections (#196), but a hold that nothing the held one does could end doesn't fit there; what is left rests on R21, R28 and on who bears a doubt (R15) |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
 | 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139); doubt covers whoever looks like someone found to argue (#168); intuitions are now held to one standard, and four count against the model (#165) |
@@ -96,12 +96,13 @@ meets that (`work_fills`). Land claimed and mostly left alone doesn't, and the w
 
 | Route | Rests on | Leave to use | Others must keep off | Lasts when not in use, and after a taking | Can be handed on | Doesn't give |
 |---|---|---|---|---|---|---|
+| objections (#192–#197) | that objections count whoever raises them; that a prohibition needs an answer, and the one that counts (which leaves out need, R31, and ownership in common, R27); that a pause doesn't end a use, with #156 | yes | yes, since they would stop a rightful use | yes, by the last reading (`only_word`); after a taking by the answer that counts (`force_answers`) | yes, as a release and a take-up | why that answer is the one that counts |
 | the self-application test (#32) | the test, which has priority, "alone" and "until it lets go" in its wording; fresh start (R12) | yes | yes | yes, by the wording (`test_is_tenure`) | yes, as a release and a take-up (`gift`) | a derivation: it characterises title |
 | the settled rule (#66, #79) | R17, R19, R21, R5; an open start, from impartiality with R27 (and F9) or R30; for uses that end, R25 with F11 or R13(b) | yes | yes, while it is permitted (R19); with nobody arguing, by R23 | yes: in use by R24, after a taking by R21 (`settled_unique`), over pauses for as long as the user could come back (#134) | yes (`kept_or_let_go`) | the whole of a thing that no use fills (`whole_iff`, #112) |
 | freedom from conflict (#61) | no two may use one thing; a free thing may be taken up; a holder may go on; a claim doesn't end by another's act | yes | yes | yes, by the last of these (`law_unique`) | a release leaves the thing open | why conflict has to be excluded, and why the last holds: it is close to R21 |
 | what evidence needs (#111), of a thing nobody else owns (#170) | R17, R18, R25 | to look, for everyone | only from altering the thing (`access_keeps`) | only until the claim is settled (`access_ends`) | no | title; and nothing at all where a true copy will do (`copy_enough`) |
 
-So the first two agree on what property is and not on why, and only the last starts from what arguing needs alone. It ends well short of property. What lies between is R21, for a taking, and the count of acts, for a pause.
+So all but the last agree on what property is and not on why, and only the last starts from what arguing needs alone. It ends well short of property. What lies between is R21, for a taking, and the count of acts, for a pause.
 
 **Need (#110).** Against "the needy first" the argument has more than impartiality, but not everything. Need nobody else can tell breaks R25, and need
 that is only declared collapses into title. Need that is plain to all is excluded by one premise, that a rule look at what robots have done and not at
@@ -230,9 +231,11 @@ argued for. This doesn't appeal to avoiding conflict: it speaks of proposals onl
 **A ground for bodies (#193).** An objection is heard only if, whatever others lawfully do, some way to make it is left. The body is in every way, so nobody else may use it (`body_secure`), without security or publicity among the premises. For goods this gives nothing beyond a place to argue: whoever is put out of one room can
 object from another (`from_elsewhere`).
 
-**What remains.** For goods, security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
+**For goods, on the road from objections (#194, #197),** a claim comes with the answer that counts: if "you would stop a use rightly begun" tells against whoever would, others must keep off. Then security isn't a premise of its own, and what is disputed is that answer (criticism 1).
+
+**What remains.** Elsewhere, for goods, security is still a premise, and one may reply that permission to argue is all a rule owes. Whoever says so keeps the
 refutation of rules that forbid their own proposal, and loses every claim against others, self-ownership included. And the step to title
-isn't helped at all. It rests on R1 and R4, so the rest of this criticism moves to 1 (persistence is in the test) and 5 (prevented
+isn't helped by it. On the route by the test it rests on R1 and R4, so the rest of this criticism moves to 1 (persistence is in the test) and 5 (prevented
 dialogues).
 
 ### 4. It isn't the speaker's contradiction
@@ -252,8 +255,8 @@ content. But then what condemns the rule is the demand that everyone be able to 
 equal standing, and not the inescapability of argument.
 
 **What has been done (#161).** The distance is exactly two steps. If a rule treats whoever is in a place alike, and fails anyone, then every speaker's own argument for it contradicts it in some history: the one where the speaker is in that place (`own_iff`). So
-the model's test is the speaker's own contradiction, once a rule has to be impartial and is argued for as holding whatever happens (`two_steps`). Hoppe asks for impartiality too, as a first filter. The README and both papers now present the theory
-as what follows from equal standing in argument, and no longer say that a defender of slavery refutes itself.
+the model's test is the speaker's own contradiction, once a rule has to be impartial and is argued for as holding whatever happens (`two_steps`). Hoppe asks for impartiality too, as a first filter. The README and the full paper present the theory
+as what follows from equal standing in argument, the short paper as what follows if objections count whoever raises them (below). None says any longer that a defender of slavery refutes itself.
 
 **A ground that needs no equal standing (#191).** To justify a rule *to somebody* has to leave that one what asking and objecting use. Then every rule that fails the test has somebody it can't be justified to: its victim (`someone_left`). Whoever argues for slavery needn't contradict itself, and still can't justify it to the slave. Nor does a reasoned
 "why argue?" stand outside: a reason against arguing is given by arguing (`no_standing_reason`).
@@ -392,9 +395,12 @@ an exception to #156; and a blameless danger may be held while it is surely ther
 none clashes. On a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). The repairs were chosen so that the rules fit, which shows that they can stand together and no more.
 
 **On the road from objections (#196).** There the criticism returns: an attacker's body too is in every way it could object, so as first written that road forbids all defence (`defence_clash`). But an attacker can be heard by stopping. If what must be left is some lawful conduct of one's own, from now on, under which one is heard, then force during the attack leaves its
-doer that, and later force doesn't (`defence_open`, `late_unheard`). One question then gives the body and the limits of defence in time. How much force is a further question (#167).
+doer that, and later force doesn't (`defence_open`, `late_unheard`). One question then gives the limit of defence in time. How much force is a further question (#167).
 So is what conduct may be asked for: "pay tribute or be seized" leaves a way to be heard as well, by paying. What excludes it is that one may keep what is one's own, and that comes from other premises (#155, #162, #194).
 Asked of seizing as well as of using, #194's question excludes it: whoever stops nobody's rightful use may not be stopped (`no_tribute`, #197). That holds only as long as need isn't taken for an answer, which is R31.
+
+**A hold that nothing could end.** #169 holds whoever attacked a life while it is open whether the attack is over, and one that nothing could clear is held for good. Then no conduct of its own ends the force, and by #196 it can't be heard (`late_unheard`). The two agree only where the held one can show that it has stopped. Which gives way where it can't isn't settled. One may say that it had
+its way to be heard before it attacked, but that counts from the start and not from now on, and so would let whoever once did wrong be used for ever (`from_the_start`).
 
 **What remains of the criticism.** Defence no longer rests on premises made for it alone, apart from two. One is that whoever surely attacks a life is taken to do it itself (#177). The other, that whoever did wrong bears the doubt it made (R15), now has a ground made for something else: a wrong changes nobody's entitlement but its doer's, which is why anything is owed at all (#124, #179). It does rest on several: R21, R18 with R20, R28, and a reading of which losses count. The test by itself still forbids it.
 
@@ -556,7 +562,7 @@ move from robots to people is an inventory of differences, not a proof ([§11](j
 **The best reply.** Formalising forces every premise into the open, and it has exposed errors, this page's among them. That is a real
 gain in clarity, not in support.
 
-**What would settle it.** Lead with the handful of premises, and mention the number of theorems last.
+**What would settle it.** Lead with the handful of premises, and mention the number of theorems last. The short paper now does: five premises carry it, each with the rival left if it goes.
 
 ### 11. One author chose the premises, the rivals and the labels
 
@@ -602,5 +608,5 @@ the rule that remains without it, which meets all the others, and the theorem th
 
 R24 isn't in the table, since it follows from the others (#79). For bodies the table is shorter: under the rival to R23 a robot can be kept from ever arguing (`never_starts`).
 
-**Where to start.** The most pressing points are now the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5),
-whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether a claim open to criticism keeps the means it was made with (R13(b), open question 021; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 now rests on impartiality (#161), and 12 for a rule about who bears the cost of numbers.
+**Where to start.** On the road from objections, two: whether an objection counts for whoever raises it (#192; 4), and whether "you would stop a use rightly begun" is the one answer that counts (#194, #197; 1). On the other routes, the premises the answers have added: whether a permission has to hold up when contested (R23; 3 and 5),
+whether proposals count as acts, so that no rule may cut one off (R17, R24; 1), whether a claim open to criticism keeps the means it was made with (R13(b), open question 021; 1), and whether a forbidden act can ever settle a matter (R21; 1). Criticism 4 otherwise rests on impartiality (#161). Criticism 12 is met (#154), and its price has moved to 2.
