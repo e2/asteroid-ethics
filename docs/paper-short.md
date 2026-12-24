@@ -194,7 +194,7 @@ too, and it hasn't been answered for the master either. So a rule justified to a
 proved by it: that a reason can be told to everyone doesn't make it count for everyone. An egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). It is a kind of impartiality, asked of objections and not of robots. And whoever uses a rule without claiming that it is justified contradicts nothing (`still_used`); it
 has no justification to offer, to itself or to anyone.
 
-This road reaches the body and not goods. An objection is heard only if, whatever others may lawfully do, some way to make it is left. The body is in every way, so each body is its robot's alone (`body_secure`), and neither publicity nor security is supposed. But whoever is put out of one room can object from another
+This road reaches the body and not goods. An objection is heard only if, whatever others may lawfully do, some way to make it is left. The body is in every way, so each body is its robot's alone (`body_secure`), and neither publicity nor security is supposed. (One asleep has no way to object now; that its body is still its own takes the premise that the verdict doesn't turn on who is arguing, R23.) But whoever is put out of one room can object from another
 (`from_elsewhere`). That *each* thing one could argue from is protected takes the count of proposals as acts, and title to goods rests on it here as before.
 
 ## 6. Force, and how long an aggressor's exemption lasts
