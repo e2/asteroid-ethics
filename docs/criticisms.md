@@ -11,9 +11,9 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79) |
 | 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away |
-| 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19); title is left to 1 and 5 (#63) |
-| 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, and the papers now say so |
-| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, given R18; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
+| 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19), which for bodies has a ground (#193); title is left to 1 and 5 (#63) |
+| 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, or that an objection counts whoever raises it (#192), and the papers now say so |
+| 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, by what it is to be heard (#193) and, for a sleeper, R18 or R23; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); what is left rests on R21, R28 and on who bears a doubt (R15) |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
@@ -296,9 +296,15 @@ objection can be read that way (the reading is ours). The rival is consistent, b
 - *For bodies it fails R18.* A robot that isn't arguing may be taken hold of, and one that is held never starts (`never_starts`). Each step is permitted, and the robot
   never argues.
 
+**For bodies, no dialogue that wasn't held (#193).** The criticism says that the counterfactual is written into self-ownership. There is now a road without it. A rule is justified to somebody only if that one can be heard: some way to object, now, is left it whatever others may lawfully do. That asks what the rule *permits*, and not what would have been said in a
+dialogue that never took place. Every way uses the body, so nobody else may use it (`body_secure`).
+- *Awake and silent* is covered. A rule that gives a body to its robot only while it argues lets others take hold of it before it has said a word, and then it isn't heard. So Murphy and Callahan's reading fails here without counting a possible dialogue, and without R18.
+- *Asleep* isn't covered by this alone: a sleeper has no way to object now, whatever the rule. It takes R23, that the verdict doesn't turn on who happens to be arguing (`sleeper_body`), or R18 (`never_starts`).
+- *Goods* aren't covered. Whoever is put out of one room can object from another (`from_elsewhere`). Here the road agrees with Murphy and Callahan, that the need to argue gives no title to things.
+
 **What remains.** For goods the rival stands: a robot whose goods are taken while it is silent can still argue, as long as it is left the place it argues from, which R18 sees to (#154). Its defender has to accept permissions
-that vanish when questioned, and may say that this is no fault, since the facts have changed: the robot is now arguing. So for bodies the criticism is met as far as
-R18 is accepted, and for goods the dispute is over one sentence. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost
+that vanish when questioned, and may say that this is no fault, since the facts have changed: the robot is now arguing. So for the body of whoever is awake the criticism is met by what it is to be heard (#193), and for a
+sleeper's as far as R18 or R23 is accepted. For goods the dispute is over one sentence. The route by the test still counts earlier dialogues, and for far goods F9 is still broad: almost
 anything held could be argued from.
 
 ## The theory's reach

@@ -35,6 +35,8 @@ proposer what proposing uses (§4). Three features set it apart:
 | Murphy and Callahan (2006), critics | A rule and the possibility of debating it now | **Yes**: the clubbing norm is refuted all the same, by its victim's dialogue (MC4) | At R1: they read the presupposition as lasting only while debate goes on (MC2), which is the standard `actual`, refuted by its own test (`actual_fails_every`) | in full |
 | Avalos (2026), a critic | Only an act and a description: a performative contradiction falsifies by modus tollens, and no norm is a precondition of an act (AV3) | **Yes**: that is how the test works. It falsifies a description of a rule, and the norm follows only with the bridge | At the bridge (AV1, AV9), and at illocutionary commitments, which the model doesn't use (AV8) | in full |
 | Stayton (2025), a critic | A norm and argument's own norms, conditioned on arguing and on interlocutors (ST2) | **Yes on the strong side**: his strong principle (SPAU, ST5) is R1 with the test | At P1, the bridge (ST6–ST8), and at the test as a stipulation (ST9). The model concedes both are premises, and derives R1 for goods (#32), so the strong side isn't chosen to reach the conclusion | in full |
+| Korsgaard's public reasons (1992, 1996) | Treating another's reason as mere noise, and hearing it as words (KS4–KS6) | **In part**: the test isn't hers, but the second road below starts from a premise she suggests, that an objection counts whoever raises it (#192) | On how much is shown. That reasons can be shared doesn't make them count (`only_told`), as Geuss and Nagel object (KB1, KB2); the model takes the step as a premise. She extends it to animals (KS7); the model doesn't (`nothing_to_silence`) | the lecture on obligation, and the book in part |
+| Forst's right to justification (2020) | A norm and the veto of whoever it bears on (FT1) | **Yes in shape**: a rule that fails has somebody it can't be justified to (`someone_left`, #191) | On which objections count. He admits any that is reciprocal and general; the model looks only at the objection that one is silenced, so it settles less and needs less | *Toleration, Power and the Right to Justification*, in part |
 
 **The accounts as one family.** Several accounts differ only in whose means a proposal must leave
 permitted, and Lean states the test with that set as a parameter (`passesQ`):
@@ -52,6 +54,17 @@ the largest set: a smaller set can pass what the model's test refutes (`smaller_
 protect is not a set of robots' means: Kinsella's, which counts the view an act manifests (R7′), and
 Avalos's illocutionary commitments (AV8).
 
+**A second road (#191–#193).** The accounts above ask what a *proposer* must be left. One can ask instead what it takes to justify a rule *to somebody*: that whatever that one can object is answered, and so that it can be heard, now, whatever others may lawfully do. If an objection counts for what it says and not for who raises it, a rule that lets anybody be silenced
+is justified to nobody (`justified_to_nobody`, `every_body`). This changes where several accounts part from the model:
+- *Murphy and Callahan* hold that the body is presupposed only while debate goes on (MC2). A rule that gives a body to its robot only then lets it be seized before it speaks, so it isn't heard (`body_secure`). No dialogue that wasn't held is counted, so R1 isn't needed for whoever is awake. That arguing needs no title to things they have right, on this road (`from_elsewhere`).
+- *Frederick's* noble grants serfs a liberty to speak and may revoke it (FR2). Then they are heard only as long as the noble doesn't stop them, which is luck and not the rule's doing (`by_luck`). That nothing follows from "if someone argues" (FR4) isn't in dispute: the premise is about what justifying to somebody takes, and is one he can deny.
+- *Stayton's* double bind (ST8) is between a weak principle that yields too little and a strong one without support. The road goes between: its premise speaks of whoever a rule is to be justified to, and not of every actor in every context, and it yields self-ownership and not homesteading. The bind returns for goods, where the count by acts (R17) is needed, and there it is
+  conceded. Whoever justifies in private (ST7) can still put the objection that somebody is silenced, and by #192 has to answer it.
+- *Avalos* asks for a norm that isn't smuggled in (AV1, AV9). There are two here, both named: what it is to be heard, and that objections count whoever raises them.
+- *The egoist* of Geuss and Nagel is where the road ends: whoever answers only for itself, or claims no justification at all, contradicts nothing (`only_told`, `still_used`).
+
+The family above has its likeness here: whose objections have to be answered. If anyone's may be left out, some justified rule silences that one (`all_or_silenced`).
+
 **How the replies were found.** Each account's claim was read from the source (the last column says how
 much), written as a row of literature.md with its page, and then reconstructed in the model: as a standard
 of `ae justify` and the Lean standards, a reading of a premise, or a lapse or exemption rule. The
@@ -66,5 +79,5 @@ Slenzok, Theodoro: kind E; Habermas grounds it no more than the model does, and 
 Each critic accepts the inference and denies the bridge (kind E), or R1 (MC2, FR4), or the idea that a
 norm can be a precondition of an act (AV3), which the model grants. No account found among the sources read (literature.md, "How sources are found") denies that the test
 is well defined, or that its verdicts are what the proofs and searches say. The disputes are over the two
-named premises the test rests on, R1 and the bridge, and over the one reading where the test leaves a
+named premises the test rests on, R1 and the bridge (or, on the second road and for bodies, the two readings of #192 and #193), and over the one reading where the test leaves a
 choice: how long the exemption lasts, unless F10 is granted, which excludes late force on a body (#94).
