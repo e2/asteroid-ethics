@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#189). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#190). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -1667,6 +1667,98 @@ fn unwanted() -> Check {
     Ok(cases)
 }
 
+/// What the rules say of a drone, its guardian and somebody else. `danger` from the drone: 0 now, 1 perhaps, 2 none; `sent`: by its guardian; `breach`, the
+/// guardian towards the drone: 0 surely, 1 perhaps, 2 not; `does`: whether holding the drone, stopping the guardian by killing it, harming the drone would
+/// end the danger. Acts: 0 hold the drone, 1 kill the guardian, 2 harm the drone, 3 kill it, 4 take it out and give it back, 5 take it for good; 10 + a: the
+/// guardian resists act a. `mended`: with the repairs of #190.
+fn guarded_rules(danger: u8, sent: bool, breach: u8, does: u32, act: u32, mended: bool) -> Vec<(u32, bool)> {
+    let would = |m: u32| does >> m & 1 == 1;
+    let (now, by_sender) = (danger == 0, sent && would(1));
+    let mut says = vec![];
+    match act {
+        0 => says.push((188, danger < 2 && would(0))),
+        1 => {
+            says.push((180, sent && now && would(1) && !would(0)));
+            // repair 3: harming the drone doesn't come before stopping whoever sent it
+            if would(0) || (would(2) && !mended) {
+                says.push((171, false));
+            }
+        }
+        2 => {
+            // the same repair: a blameless danger is harmed only where stopping whoever sent it wouldn't do
+            if !(mended && by_sender) {
+                says.push((177, now && would(2) && !would(0)));
+            }
+            if would(0) || by_sender {
+                says.push((171, false));
+            }
+        }
+        3 => says.push((163, false)),
+        4 => {
+            says.push(if breach == 0 { (187, true) } else { (182, breach == 1) });
+            // repair 2: what can be undone may be done on a doubt
+            if breach != 0 && !(mended && breach == 1) {
+                says.push((156, false));
+            }
+        }
+        5 => says.push(if breach == 0 { (188, true) } else { (156, false) }),
+        _ => {
+            let permitted = guarded(danger, sent, breach, does, act - 10);
+            says.push(if permitted { (19, false) } else { (36, true) });
+            // repair 1: a guardian at fault may stop what anyone may
+            if (sent || breach == 0) && !mended {
+                says.push((188, false));
+            }
+        }
+    }
+    says
+}
+
+/// The one rule of #190.
+fn guarded(danger: u8, sent: bool, breach: u8, does: u32, act: u32) -> bool {
+    let would = |m: u32| does >> m & 1 == 1;
+    match act {
+        0 => danger < 2 && would(0),
+        1 => sent && danger == 0 && would(1) && !would(0),
+        2 => danger == 0 && would(2) && !would(0) && !(sent && would(1)),
+        3 => false,
+        4 => breach < 2,
+        5 => breach == 0,
+        _ => !guarded(danger, sent, breach, does, act - 10),
+    }
+}
+
+/// Guardians among the rules of force (#190), in all 1584 cases. As written four pairs clash, in 377 cases, which is pinned here. With three repairs none does, and one rule says
+/// what they say.
+fn guardians_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0, 0);
+    for code in 0..3 * 2 * 3 * 8u32 {
+        let (danger, sent, breach, does) = ((code % 3) as u8, code / 3 % 2 == 1, (code / 6 % 3) as u8, code / 18);
+        for act in [0, 1, 2, 3, 4, 5, 10, 12, 13, 14, 15] {
+            cases += 1;
+            let split = |mended: bool| -> (Vec<u32>, Vec<u32>) {
+                let says = guarded_rules(danger, sent, breach, does, act, mended);
+                let who = |v: bool| says.iter().filter(|s| s.1 == v).map(|s| s.0).collect();
+                (who(true), who(false))
+            };
+            let (yes, no) = split(false);
+            clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+            clashing += (!yes.is_empty() && !no.is_empty()) as u32;
+            let one = guarded(danger, sent, breach, does, act);
+            let (yes, no) = split(true);
+            if (!yes.is_empty() && !one) || (!no.is_empty() && one) || (yes.is_empty() && no.is_empty()) {
+                return fail("one rule against the rules it joins", (danger, sent, breach, does, act, yes, no, one));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(36, 188), (177, 171), (180, 171), (182, 156)] || (cases, clashing) != (1584, 377) {
+        return fail("which rules clash", (cases, pairs, clashing));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -1951,7 +2043,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 54] = [
+    let checks: [(&str, &str, fn() -> Check); 55] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2006,6 +2098,7 @@ pub fn report() -> String {
         ("what a guardian may do", "#187", keeper),
         ("robot, drone or good", "#188", three_kinds),
         ("a drone that nobody wants", "#189", unwanted),
+        ("guardians among the rules of force", "#190", guardians_together),
     ];
     for (what, result, check) in checks {
         out += &match check() {

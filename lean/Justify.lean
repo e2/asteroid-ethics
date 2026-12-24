@@ -18995,3 +18995,78 @@ theorem none_left (willing : R → Prop) (asks : R → Nat) (has gift : Nat) (r 
     ¬ Taken willing asks has ∧ Taken willing asks (has + gift) := ⟨too_little willing asks has short, r, w, enough⟩
 
 end AE.Unwanted
+
+/-! ## Guardians among the rules of force (#190)
+
+#187–#189 on one situation with the rules of force. A drone may be a danger to others, its guardian may be one to it, and the guardian may have sent it.
+* *Resisting.* A guardian at fault was to resist nothing; but anyone may stop a wrong (`fault_clash`). Nobody's leave turns on who it is: whatever isn't permitted anyone may stop, the guardian too, and whatever is nobody may (`as_anyone`).
+* *Rescue on a doubt.* #156 leaves alone a guardian that may be doing nothing wrong, and #182 lets the doubt fall where it can be made good (`rescue_clash`). So the drone may be taken out and given back, and for good only where the breach is sure
+  (`out_or_for_good`); while it is out it has the guardian it had (`out_keeps`).
+* *A drone that was sent.* "Nothing milder does as well" says of each of the two that the other comes first, and then nothing may be done (`deadlock`). In one order one rule is left (`order_only`): hold the drone, then stop whoever sent it, then harm the drone. -/
+
+namespace AE.Guarded
+
+/-- **Two rules clash** on a guardian at fault, when somebody does its drone a wrong: anyone may stop a wrong, and it may resist nothing. -/
+theorem fault_clash {R : Type} (stops : R → Prop) (wrong fault : Prop) (g : R) (anyone : wrong → ∀ r, stops r) (barred : fault → ¬ stops g) (w : wrong) (f : fault) : False := barred f (anyone w g)
+
+/-- **Who resists doesn't matter**: if whatever isn't permitted may be stopped by anyone, and whatever is by nobody, the guardian may stop just what anybody else may, at fault or not. -/
+theorem as_anyone {R A : Type} (permitted : A → Prop) (stops : R → A → Prop) (anyone : ∀ a, ¬ permitted a → ∀ r, stops r a) (secure : ∀ a, permitted a → ∀ r, ¬ stops r a) (g r : R) (a : A) :
+    (stops g a ↔ ¬ permitted a) ∧ (stops g a ↔ stops r a) :=
+  have h : ∀ x, stops x a ↔ ¬ permitted a := fun x => ⟨fun s p => secure a p x s, fun n => anyone a n x⟩
+  ⟨h g, (h g).trans (h r).symm⟩
+
+/-- **Two rules clash** on taking a drone out where its guardian may be doing it no wrong: it has to be sure (#156), and what can be undone may be done on a doubt (#182). -/
+theorem rescue_clash {W O R : Type} (could breach : W → Prop) (hits : O → W → R → Prop) (agreed : R → Prop) (takes : O → W → Prop) (milder : O → O → Prop) (may : O → Prop) (out : O)
+    (s : AE.Proof.Standard could breach (fun _ => False) (may out)) (u : AE.Undo.Stop could hits agreed takes milder may) (w : W) (c : could w) (n : ¬ breach w)
+    (undone : ∀ w, could w → ¬ takes out w) (needed : ∀ m, milder m out → ¬ AE.Undo.AsSafe could hits agreed m out) : False := s.shield w c n id (u.bear out undone needed)
+
+/-- What somebody else may do about a guardian: `out`, take the drone out and give it back if nothing was wrong; `good`, keep it. -/
+structure Rescue {W : Type} (could breach : W → Prop) (out good : Prop) : Prop where
+  /-- nothing to fear, nothing to do -/
+  idle : (∀ w, could w → ¬ breach w) → ¬ out
+  /-- the doubt falls where it can be made good -/
+  bear : (∃ w, could w ∧ breach w) → out
+  /-- a guardianship isn't ended on a doubt -/
+  sure : ∀ w, could w → ¬ breach w → ¬ good
+  /-- a breach ends it (#188) -/
+  ends : (∃ w, could w) → (∀ w, could w → breach w) → good
+
+/-- **On a doubt out, and for good only when it is sure.** -/
+theorem out_or_for_good {W : Type} (could breach : W → Prop) (out good : Prop) (x : ∃ w, could w) (r : Rescue could breach out good) :
+    (out ↔ ∃ w, could w ∧ breach w) ∧ (good ↔ ∀ w, could w → breach w) :=
+  ⟨⟨fun o => Classical.byContradiction fun n => r.idle (fun w c b => n ⟨w, c, b⟩) o, r.bear⟩, ⟨fun g w c => Classical.byContradiction fun n => r.sure w c n g, r.ends x⟩⟩
+
+/-- **While it is out its guardian stays its guardian.** -/
+theorem out_keeps {R : Type} (l : List (AE.Standing.Event R)) : AE.Standing.guardian (l ++ [.nothing]) = AE.Standing.guardian l := by
+  rw [AE.Standing.guardian_snoc]; rfl
+
+/-- What would stop a drone that was sent to do harm. -/
+inductive Means where
+  | hold | sender | harm
+  deriving DecidableEq
+
+/-- **Each of the two says "the other first"**, and nothing may be done though either would do. -/
+theorem deadlock (does may : Means → Prop) (a : does .sender) (b : does .harm) (one : may .sender → ¬ does .harm) (two : may .harm → ¬ does .sender) : ¬ may .sender ∧ ¬ may .harm := ⟨fun p => one p b, fun p => two p a⟩
+
+def rank : Means → Nat
+  | .hold => 0
+  | .sender => 1
+  | .harm => 2
+
+structure Order (does may : Means → Prop) : Prop where
+  works : ∀ a, may a → does a
+  /-- what takes nothing lasting first; and one that did no wrong loses nothing lasting where stopping the one that did would do -/
+  first : ∀ a b, may a → rank b < rank a → ¬ does b
+  /-- and nobody has to suffer it where something would do -/
+  defended : (∃ a, does a) → ∃ a, may a
+
+/-- **One rule is left**: the first of the three that would do. -/
+theorem order_only (does may : Means → Prop) (o : Order does may) (a : Means) : may a ↔ does a ∧ ∀ b, rank b < rank a → ¬ does b := by
+  refine ⟨fun p => ⟨o.works a p, fun b l => o.first a b p l⟩, fun ⟨d, n⟩ => ?_⟩
+  obtain ⟨b, p⟩ := o.defended ⟨a, d⟩
+  have x : ¬ rank a < rank b := fun l => o.first b a p l d
+  have y : ¬ rank b < rank a := fun l => n b l (o.works b p)
+  have : a = b := by cases a <;> cases b <;> simp_all [rank]
+  exact this ▸ p
+
+end AE.Guarded

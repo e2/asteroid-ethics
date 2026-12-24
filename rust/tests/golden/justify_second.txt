@@ -55,6 +55,7 @@ results proved in Lean, written a second time and tested over small cases
   what a guardian may do                           #187        holds in all 12288 cases
   robot, drone or good                             #188        holds in all 33088 cases
   a drone that nobody wants                        #189        holds in all 4180 cases
+  guardians among the rules of force               #190        holds in all 1584 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
