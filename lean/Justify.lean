@@ -20256,3 +20256,64 @@ theorem before_use (lost used : Nat → Prop) (each : ∀ t, used t → lost t) 
   fun t l u => (AE.Silenced.in_time lost h).1.1 inTime t l (each t u)
 
 end AE.SomeDay
+
+/-! ## Can a cap be enforced? (#211)
+
+A cap: nobody may have the use of more than so much. `T` units, `n` robots, `k` for each.
+* It needs no force on a body: what is above it is simply not protected, everybody keeps its body, and whoever has less may take it (`unprotected`).
+* A cap that stays leaves some without, though nobody is above it (`fixed_short`). One that leaves everybody its share falls as others come (`arrival_lowers`), to nothing once they are more than there are units (`none_left`).
+* Shares by the head reward whoever makes more heads (`heads_pay`). -/
+
+namespace AE.Cap
+
+open AE.Heard (Heard)
+
+/-- **Without a hand on anybody**: `none` is one's body for `true`, `some b` a thing or the other's body; the one above the cap keeps its body and is heard, and the other may take the thing. -/
+theorem unprotected : ∃ (may : Bool → Option Bool → Prop) (acts : Bool → (Option Bool → Prop) → Prop), Heard may acts true ∧ Heard may acts false ∧ may false (some true) ∧ ¬ may true (some true) := by
+  -- `none`: the body of `true`; `some false`: the body of `false`; `some true`: the unit above the cap.
+  refine ⟨fun y u => (y = true ∧ u = none) ∨ (y = false ∧ u ≠ none), fun p a => a = fun u => u = if p then none else some false, ?_, ?_, Or.inr ⟨rfl, nofun⟩, by simp⟩
+  · refine (AE.Heard.some_way_secure _ _ _).2 ⟨_, rfl, fun u hu => ⟨Or.inl ⟨rfl, hu⟩, ?_⟩⟩
+    rintro y j ⟨e, ne⟩ (m | m)
+    · exact ne m.1
+    · subst e; exact m.2 hu
+  · refine (AE.Heard.some_way_secure _ _ _).2 ⟨_, rfl, fun u hu => ⟨Or.inr ⟨rfl, by rw [hu]; simp⟩, ?_⟩⟩
+    rintro y j ⟨e, ne⟩ (m | m)
+    · subst e; rw [m.2] at hu; simp at hu
+    · exact ne m.1
+
+open AE.Surplus (total)
+
+/-- **A cap that stays**: `j` robots at the cap have everything, nobody is above it, and the next has nothing. -/
+theorem fixed_short (j k : Nat) : ∃ f : Nat → Nat, (∀ i, f i ≤ k) ∧ total j f = j * k ∧ f j = 0 := by
+  refine ⟨fun i => if i < j then k else 0, fun i => ?_, ?_, by simp⟩
+  · simp only []; split <;> omega
+  · have g : ∀ m, m ≤ j → total m (fun i => if i < j then k else 0) = m * k := by
+      intro m
+      induction m with
+      | zero => intro _; simp [total]
+      | succ m ih =>
+        intro l
+        have l' : m < j := by omega
+        simp only [total, ih (by omega), l', ite_true, Nat.succ_mul]
+    exact g j (Nat.le_refl j)
+
+/-- **A share for everybody falls as others come.** -/
+theorem arrival_lowers (T n k k' : Nat) (short : T < n * k) (fits : n * k' ≤ T) : k' < k :=
+  Classical.byContradiction fun c => by have := Nat.mul_le_mul_left n (Nat.le_of_not_lt c); omega
+
+/-- **More robots than units**: no share is left. -/
+theorem none_left (T n k : Nat) (many : T < n) (fits : n * k ≤ T) : k = 0 := by
+  cases k with
+  | zero => rfl
+  | succ k =>
+    have a : n ≤ n * (k + 1) := Nat.le_mul_of_pos_right n (Nat.succ_pos k)
+    omega
+
+/-- **More heads, more shares**: of `n` equal shares of `T`, one is `T / n`; whoever makes `m` more has `m + 1` of `n + m`, which is more (compared without dividing). -/
+theorem heads_pay (T n m : Nat) (some : 0 < T) (others : 1 < n) (made : 0 < m) : T * (n + m) < (m + 1) * T * n := by
+  have e : (m + 1) * T * n = T * (n + m * n) := by rw [Nat.mul_comm (m + 1) T, Nat.mul_assoc, Nat.succ_mul, Nat.add_comm]
+  rw [e]
+  have a : m < m * n := by have := Nat.mul_lt_mul_of_pos_left others made; omega
+  exact Nat.mul_lt_mul_of_pos_left (by omega) some
+
+end AE.Cap

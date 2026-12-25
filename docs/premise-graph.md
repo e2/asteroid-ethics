@@ -205,6 +205,7 @@ on its own line.
 | What neglect silences (#208) | R13, R15, R21, R25, R31, R33 |
 | "I answer whatever reaches me" (#209) | R13, R25, R33 |
 | Being heard some day (#210) | R13, R25, R33, F1 |
+| Can a cap be enforced? (#211) | argumentative justification, universality, R17, R19, R21, R23, R25, R31, R33, R35, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -443,6 +444,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #208 | result | What neglect silences |
 | #209 | result | "I answer whatever reaches me" |
 | #210 | result | Being heard some day |
+| #211 | result | Can a cap be enforced? |
 
 ## The dependencies
 
@@ -632,6 +634,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #208 | used by | R13 + R15 + R21 + R25 + R31 + R33 | `faculty_only`, `minimum`, `nothing_gained` |
 | #209 | used by | R13 + R25 + R33 | `anything_ready`, `sure_iff_heard` |
 | #210 | used by | R13 + R25 + R33 + F1 | `sure_only_now`, `before_use` |
+| #211 | used by | R24 + R31 + R33 + R35 | `unprotected`, `arrival_lowers`, `heads_pay` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

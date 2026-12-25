@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#210). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#211). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2462,6 +2462,47 @@ fn heard_some_day() -> Check {
     Ok(cases)
 }
 
+/// Can a cap be enforced? (#211): two robots, their bodies and one unit above the cap: some rule leaves each its body to itself and only the one below the cap the
+/// unit. And up to twelve units, eight robots, four more: a cap that leaves everybody its share falls as others come, one that stays leaves somebody without
+/// though nobody is above it, and whoever makes more heads gets more of equal shares.
+fn a_cap() -> Check {
+    let mut cases = 0;
+    // Bits 0 to 2: what the first may use, its body, the other's, the unit; bits 3 to 5: the second.
+    let fits = (0..64u32).filter(|may| {
+        cases += 1;
+        let (first, second) = (may & 7, may >> 3);
+        first & 1 != 0 && second & 1 == 0 && second & 2 != 0 && first & 2 == 0 && second & 4 != 0 && first & 4 == 0
+    });
+    if fits.count() != 1 {
+        return fail("without a hand on anybody", ());
+    }
+    for units in 1..=12u32 {
+        for robots in 2..=8u32 {
+            let share = units / robots;
+            for more in 1..=4u32 {
+                cases += 1;
+                let all = robots + more;
+                if share > 0 && units < all * share && units / all >= share {
+                    return fail("arrival", (units, robots, more));
+                }
+                // The maker's shares and its made ones', against the one it had, over a common denominator.
+                if (more + 1) * units * robots <= units * all {
+                    return fail("heads", (units, robots, more));
+                }
+            }
+            for cap in 1..=units {
+                cases += 1;
+                let mut rest = units;
+                let held: Vec<u32> = (0..robots).map(|_| { let h = rest.min(cap); rest -= h; h }).collect();
+                if units < robots * cap && !held.iter().any(|&h| h < cap) || held.iter().any(|&h| h > cap) {
+                    return fail("a cap that stays", (units, robots, cap));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2746,7 +2787,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 75] = [
+    let checks: [(&str, &str, fn() -> Check); 76] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2822,6 +2863,7 @@ pub fn report() -> String {
         ("what neglect silences", "#208", silencing),
         ("I answer whatever reaches me", "#209", what_reaches),
         ("being heard some day", "#210", heard_some_day),
+        ("can a cap be enforced", "#211", a_cap),
     ];
     for (what, result, check) in checks {
         out += &match check() {

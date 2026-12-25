@@ -76,6 +76,7 @@ results proved in Lean, written a second time and tested over small cases
   what neglect silences                            #208        holds in all 2320 cases
   I answer whatever reaches me                     #209        holds in all 2048 cases
   being heard some day                             #210        holds in all 480 cases
+  can a cap be enforced                            #211        holds in all 946 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
