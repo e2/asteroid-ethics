@@ -20683,3 +20683,56 @@ theorem resist_only (may : Bool → Bool → Bool → Prop) (rightful : ∀ o k,
 theorem unstopped {A : Type} (wrong stop : A → Prop) (bread : A) (w : wrong bread) (n : ¬ stop bread) : ¬ ∀ a, wrong a → stop a := fun h => n (h bread w)
 
 end AE.Since
+
+/-! ## Forfeiture and estoppel at their strongest (#220)
+
+May force be used on a body for a wrong that is over? What each argument for it gives, and what is left when they are set aside.
+* That its target can't object gives nothing by itself: the ground is one that whoever strikes holds to be false (`false_ground`), others can object (`another_says`), and it would clear anybody that strikes (`whoever_strikes`).
+* Consent can be taken back (`leave_back`), and a hearing beforehand is as good against whoever did nothing (`hearing_alike`).
+* What is left is an exception to being heard, for wrongdoers. If a rule may say itself who they are, it seals itself (`sealed`); if it is used on a doubt, it reaches an innocent one (`innocent_too`); used where the wrong is sure, it is consistent (`exception_stands`).
+* The two sides differ in one case only (`one_case`), and ours lets the quick go unstopped (`quick_unstopped`). -/
+
+namespace AE.Forfeit
+
+/-- **A false ground.** `M`: what the wrongdoer's act says, that such force is right. Whoever strikes it holds `M` false; that `M` would make the blow right then leaves it open that it is wrong. -/
+theorem false_ground : ∃ M blow : Prop, (M → blow) ∧ ¬ M ∧ ¬ blow := ⟨False, False, id, id, id⟩
+
+/-- **Another says it.** If force is right only when nobody that is free to object does, a wrongdoer's being estopped settles nothing as long as somebody else objects. -/
+theorem another_says {R : Type} (objects estopped : R → Prop) (right : Prop) (needs : right → ∀ r, objects r → estopped r) (q : R) (o : objects q) (free : ¬ estopped q) : ¬ right := fun h => free (needs h q o)
+
+/-- **Whoever strikes, and why**: if only the target's record counts, what clears its victim clears anybody. -/
+theorem whoever_strikes {R W : Type} (right : R → W → R → Prop) (record : R → Prop) (only : ∀ y w p, right y w p ↔ record p) (victim thug p : R) (w v : W) : right victim w p ↔ right thug v p := (only _ _ _).trans (only _ _ _).symm
+
+/-- **Leave taken back**: if the force rests on leave, and leave for a body ends when its robot takes it back, none is right from then on. -/
+theorem leave_back (leave right back : Nat → Prop) (rests : ∀ t, right t → leave t) (ends : ∀ s t, back s → s ≤ t → ¬ leave t) (s : Nat) (b : back s) : ∀ t, s ≤ t → ¬ right t := fun t le r => ends s t b le (rests t r)
+
+/-- **A hearing is alike for both**: if to have been heard, before or meanwhile, is what makes the force right, it is right against whoever did nothing and was heard too. -/
+theorem hearing_alike {R : Type} (heard right : R → Prop) (enough : ∀ r, heard r → right r) (innocent : R) (h : heard innocent) : right innocent := enough innocent h
+
+/-- **Sealed**: let a rule leave everybody heard but those it calls wrongdoers. Then any rule passes, whomever it silences, if it calls them so. -/
+theorem sealed {R : Type} (silenced : R → Prop) : ∃ wrong : R → Prop, (∀ r, ¬ wrong r → ¬ silenced r) ∧ ∀ r, silenced r → wrong r := ⟨silenced, fun _ n => n, fun _ s => s⟩
+
+/-- **An innocent one too**: what is done on what is seen is done in every case that looks the same. -/
+theorem innocent_too {W O : Type} (sees : W → O) (did struck : W → Prop) (bySight : ∀ v w, sees v = sees w → struck v → struck w) (w v : W) (same : sees w = sees v) (s : struck w) (n : ¬ did v) : ∃ u, struck u ∧ ¬ did u := ⟨v, bySight w v same s, n⟩
+
+/-- Rules on force against a body: `on`, an attack goes on; `did`, one was made. An attack may be stopped, and whoever made none isn't touched. -/
+def Fair (right : Bool → Bool → Prop) : Prop := right true true ∧ ¬ right false false ∧ ¬ right true false
+
+/-- **One case**: two such rules that agree on whoever attacked and has stopped agree on everything. -/
+theorem one_case (f g : Bool → Bool → Prop) (hf : Fair f) (hg : Fair g) (late : f false true ↔ g false true) : ∀ on did, f on did ↔ g on did := by
+  intro on did
+  cases on <;> cases did
+  · exact ⟨fun h => absurd h hf.2.1, fun h => absurd h hg.2.1⟩
+  · exact late
+  · exact ⟨fun h => absurd h hf.2.2, fun h => absurd h hg.2.2⟩
+  · exact ⟨fun _ => hg.1, fun _ => hf.1⟩
+
+/-- **The exception stands**: both answers to that case are consistent, so neither side refutes the other by these conditions. -/
+theorem exception_stands : (∃ f, Fair f ∧ f false true) ∧ ∃ f, Fair f ∧ ¬ f false true :=
+  ⟨⟨fun _ did => did = true, ⟨rfl, by simp, by simp⟩, rfl⟩, ⟨fun on did => on = true ∧ did = true, ⟨⟨rfl, rfl⟩, by simp, by simp⟩, by simp⟩⟩
+
+/-- **The quick go unstopped**: an attack that takes `n` rounds, against force that comes `d` rounds after it began and only while it goes on. -/
+theorem quick_unstopped (n d : Nat) : (∀ t, d ≤ t → ¬ t < n) ↔ n ≤ d :=
+  ⟨fun h => Nat.le_of_not_lt (h d (Nat.le_refl d)), fun h _ le lt => absurd lt (Nat.not_lt.2 (Nat.le_trans h le))⟩
+
+end AE.Forfeit

@@ -62,7 +62,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 
 **Five disagreements in the tables, besides who bears the proof on dangerous devices.** Three of them have one root. The Principles let a wrong change what somebody *is* entitled to: its body is forfeited, it may be struck later, its motives raise the bill. In
 the model a wrong changes what its doer *owes* and nobody's title to a body. The premises that do this are named: being heard (R33), and that a wrong moves nobody's entitlement but its doer's in goods (R7″, R21).
-Whoever wants forfeiture has to drop the first for bodies, and #218 shows what that takes. The fourth, open possession, turns on whether a wrong can ever ripen into title, and the fifth on whether one has to feel in order to count.
+Whoever wants forfeiture has to make an exception to the first, for whoever surely did wrong. That is consistent, and neither estoppel nor consent nor a trial gives it (#220). The fourth, open possession, turns on whether a wrong can ever ripen into title, and the fifth on whether one has to feel in order to count.
 
 **A gap in the Principles that the model fills.** Adoption is voluntary, and yet "any law contrary to these Principles is unjust", for everybody. So something holds for those who never signed, and the
 text doesn't say why. By #213 and #217 it can't be the signature.

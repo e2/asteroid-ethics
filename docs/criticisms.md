@@ -359,6 +359,9 @@ uniqueness is what one hopes for, not evidence that the reading is true.
 **What would settle it.** An independent ground for the exemption. Until then, the non-aggression principle *with* a right of defence
 isn't a result of the test alone.
 
+**The same amendment, asked for once more (#220).** If an attacker may be stopped, why may it not be punished? The strongest case for that (estoppel, consent by deed, a trial first) comes down to one exception: everybody has to be left able to object, *but
+whoever did wrong*. That is consistent if the wrong is sure and isn't defined by the rule itself (`exception_stands`, `sealed`). The two sides differ on one case only, whoever attacked and has stopped (`one_case`). So this isn't settled by a contradiction. It rests on "everybody" in R33.
+
 **Partly met (#94).** With one claim about action, F10 (force against an act falls first on the act, and only what goes beyond it falls on the
 rest of the body), the exemption follows from the test: the act uses the victim's means, so no dialogue of the aggressor's presupposes it, and
 force that takes only the act takes nothing the test protects. F10 also selects R7's duration, since after the act every rival puts its

@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#219). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#220). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2882,6 +2882,56 @@ fn later_together() -> Check {
     Ok(cases)
 }
 
+/// Forfeiture and estoppel (#220): every rule on force against a body, by its target's record (nothing done, attacked and stopped, attacking), whether it was
+/// heard beforehand, and whether its victim or a passer-by strikes. If attacks may be stopped by anyone and whoever did nothing isn't touched, 16 rules are left,
+/// which differ only on whoever has stopped. Openness leaves one; so does estoppel alone, and it clears the passer-by; so does a hearing alone, and it is openness'.
+/// Then every way four cases may look alike and be guilty or not, and every attack against every delay.
+fn forfeiture() -> Check {
+    let mut cases = 0;
+    let (mut fair, mut open, mut estopped, mut hearing, mut trial) = (0, Vec::new(), Vec::new(), Vec::new(), 0);
+    for rule in 0..4096u32 {
+        cases += 1;
+        let right = |record: u32, heard: u32, by: u32| rule >> (record * 4 + heard * 2 + by) & 1 == 1;
+        let all = |f: &dyn Fn(u32, u32) -> bool| (0..4).all(|i| f(i & 1, i >> 1));
+        if !all(&|h, y| right(2, h, y) && !right(0, h, y)) {
+            continue;
+        }
+        fair += 1;
+        if all(&|h, y| !right(1, h, y)) {
+            open.push(rule);
+        }
+        // only what its target did counts
+        if all(&|h, y| right(1, h, y) == right(2, h, y)) {
+            estopped.push(rule);
+        }
+        // whoever has stopped is as whoever did nothing, but for having been heard
+        if all(&|h, y| right(1, h, y) == right(0, h, y)) {
+            hearing.push(rule);
+        }
+        // tried first, and by its victim only
+        trial += u32::from(all(&|h, y| right(1, h, y) == (h == 1 && y == 0)));
+    }
+    if fair != 16 || open != [0xf00] || estopped != [0xff0] || hearing != open || trial != 1 {
+        return fail("who may strike", (fair, open, estopped, hearing, trial));
+    }
+    for (did, sees, strikes) in (0..16u32).flat_map(|d| (0..16u32).flat_map(move |s| (0..4u32).map(move |r| (d, s, r)))) {
+        cases += 1;
+        let struck = |w: u32| strikes >> (sees >> w & 1) & 1 == 1;
+        let innocent = (0..4).any(|w| struck(w) && did >> w & 1 == 0);
+        let doubted = (0..4).any(|w| struck(w) && (0..4).any(|v| sees >> v & 1 == sees >> w & 1 && did >> v & 1 == 0));
+        if innocent != doubted {
+            return fail("an innocent one", (did, sees, strikes));
+        }
+    }
+    for (n, d) in (0..12u32).flat_map(|n| (0..12u32).map(move |d| (n, d))) {
+        cases += 1;
+        if (d..24).any(|t| t < n) != (n > d) {
+            return fail("a quick attack", (n, d));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3166,7 +3216,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 84] = [
+    let checks: [(&str, &str, fn() -> Check); 85] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3251,6 +3301,7 @@ pub fn report() -> String {
         ("forced joining", "#217", forced_joining),
         ("punishment for its own sake", "#218", punishing),
         ("the later results and the rules of force", "#219", later_together),
+        ("forfeiture and estoppel", "#220", forfeiture),
     ];
     for (what, result, check) in checks {
         out += &match check() {
