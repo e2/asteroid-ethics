@@ -216,6 +216,7 @@ on its own line.
 | The later results among the rules of force (#219) | R15, R18, R20, R25, R28, R31, R33, R38 |
 | Forfeiture and estoppel at their strongest (#220) | R7, R7′, R25, R33 |
 | Refusing to deal (#221) | R5, R26, R31 |
+| Silence is not letting go (#222) | R5, R21, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -466,6 +467,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #219 | result | The later results among the rules of force |
 | #220 | result | Forfeiture and estoppel at their strongest |
 | #221 | result | Refusing to deal |
+| #222 | result | Silence is not letting go |
 
 ## The dependencies
 
@@ -666,6 +668,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #219 | used by | R15 + R18 + R20 + R25 + R28 + R31 + R33 + R38 | `found_late`, `part_only`, `resist_only` |
 | #220 | used by | R7 + R7′ + R25 + R33 | `one_case`, `innocent_too`, `exception_stands` |
 | #221 | used by | R5 + R26 + R31 | `no_ground`, `any_outcast`, `terms_pay` |
+| #222 | used by | R5 + R21 + R25 + R31 | `only_word`, `unknowing_too`, `word_saves` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

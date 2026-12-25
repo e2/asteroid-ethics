@@ -510,7 +510,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors, the same
   be sure of, so for pain nothing would have relieved, or a death, the certain loss may be nothing. For pain that something would have relieved, what that relief would have cost is owed for each round it hurt, on the victim's word (#178, the author's decision). A death ends the rounds, so killing can cost less than maiming (`killing_cheaper`). Most readers will count that against owing only what is certain. The kernel gives a killer's estate to the heir, but
   as a rule its members agree to beforehand; an outsider that kills would still owe only what is certain.
 - *History.* Title never lapses without release, and a later buyer gets none from a thief (#20). Most land has been seized at some point, so the
-  rule may condemn most existing titles without saying whose they are.
+  rule may condemn most existing titles without saying whose they are. An owner's silence doesn't mend them (#222). What does in practice is proof: whoever holds a thing is taken for its owner until another title is shown (#15), and for most old seizures none can be (`stays_unshown`). So few holders have to leave, and nobody can say that they are in the right.
 
 **The best reply.** A minimal law that leaves the rest to agreement may be a virtue, and it is an honest report. But then the model
 supports a *framework*, and doesn't show that the detailed libertarian code is justified.

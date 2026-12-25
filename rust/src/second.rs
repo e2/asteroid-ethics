@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#221). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#222). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2975,6 +2975,57 @@ fn refusing() -> Check {
     Ok(cases)
 }
 
+/// Silence (#222): every rule on whether title passes, by whether a thing was taken, its owner kept silent, and it gave the thing up. If what a wrong did may settle
+/// nothing, one rule is left, and silence isn't in it; if force alone may not, two are. Then every history of up to seven rounds of taking, silence, objection and
+/// giving up: title by giving up is the same with the takings left out, and title by silence over a taking isn't.
+fn silent_owner() -> Check {
+    let mut cases = 0;
+    let (mut settled, mut force_only) = (Vec::new(), Vec::new());
+    for rule in 0..256u32 {
+        cases += 1;
+        let moves = |taken: u32, silent: u32, gave: u32| rule >> (taken * 4 + silent * 2 + gave) & 1 == 1;
+        // silence over nothing passes nothing, and to give up passes, whatever else was done
+        if !(0..2).all(|s| !moves(0, s, 0) && moves(0, s, 1) && moves(1, s, 1)) {
+            continue;
+        }
+        if (0..2).all(|s| (0..2).all(|g| moves(1, s, g) == moves(0, s, g))) {
+            settled.push(rule);
+        }
+        if !moves(1, 0, 0) {
+            force_only.push(rule);
+        }
+    }
+    if settled.len() != 1 || force_only.len() != 2 || !force_only.contains(&settled[0]) {
+        return fail("which acts pass title", (settled, force_only));
+    }
+    let mut differs = 0;
+    for n in 0..=7u32 {
+        for code in 0..4u32.pow(n) {
+            cases += 1;
+            // 0 taken, 1 silent, 2 objects, 3 gives it up
+            let acts: Vec<u32> = (0..n).map(|i| code / 4u32.pow(i) % 4).collect();
+            let without: Vec<u32> = acts.iter().copied().filter(|a| *a != 0).collect();
+            let by_word = |h: &[u32]| h.contains(&3);
+            let by_silence = |h: &[u32]| {
+                let mut taken = false;
+                h.iter().any(|a| {
+                    let gone = *a == 3 || (taken && *a == 1);
+                    taken = *a == 0 || (taken && *a != 2);
+                    gone
+                })
+            };
+            if by_word(&acts) != by_word(&without) {
+                return fail("takings left out", acts);
+            }
+            differs += u32::from(by_silence(&acts) != by_silence(&without));
+        }
+    }
+    if differs == 0 {
+        return fail("silence over a taking", differs);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3259,7 +3310,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 86] = [
+    let checks: [(&str, &str, fn() -> Check); 87] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3346,6 +3397,7 @@ pub fn report() -> String {
         ("the later results and the rules of force", "#219", later_together),
         ("forfeiture and estoppel", "#220", forfeiture),
         ("refusing to deal", "#221", refusing),
+        ("silence is not letting go", "#222", silent_owner),
     ];
     for (what, result, check) in checks {
         out += &match check() {

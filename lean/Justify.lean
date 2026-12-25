@@ -20774,3 +20774,35 @@ theorem terms_pay (debt w : Nat) (earns : 0 < w) : debt ≤ w * debt := Nat.le_m
 theorem never_paid (debt : Nat) (owes : 0 < debt) : ∀ n, ¬ debt ≤ 0 * n := by intro n h; rw [Nat.zero_mul] at h; omega
 
 end AE.Refuse
+
+/-! ## Silence is not letting go (#222)
+
+Somebody takes a thing; its owner knows, is free to object, and says nothing. Has it let the thing go? #69 left that to the parties.
+* Read closely, "a forbidden act settles nothing" asks that the verdict be the same with the taking left out. Then only a word or a handing over moves title (`only_word`); the rule that counts silence meets all the rest (`silence_rival`).
+* Counted by what others see, silence takes the thing also from an owner that never knew (`unknowing_too`).
+* What silence does change is what is owed (`word_saves`), and what can still be shown (`stays_unshown`). -/
+
+namespace AE.Quiet
+
+/-- **Only a word moves it.** `moves taken silent gave`: whether title passes, by whether the thing was taken, its owner kept silent, and it gave the thing up by an act of its own. If leaving out the taking changes nothing, silence over nothing passes nothing, and a gift passes, then title passes exactly by the gift. -/
+theorem only_word (moves : Bool → Bool → Bool → Prop) (settles : ∀ s g, moves true s g ↔ moves false s g) (nothing : ∀ s, ¬ moves false s false) (gift : ∀ s, moves false s true) (t s g : Bool) : moves t s g ↔ g = true := by
+  have h : moves t s g ↔ moves false s g := by cases t; exact Iff.rfl; exact settles s g
+  rw [h]
+  cases g
+  · exact ⟨fun m => absurd m (nothing s), fun e => by cases e⟩
+  · exact ⟨fun _ => rfl, fun _ => gift s⟩
+
+/-- **The rival**: title passes by a gift, or by silence over a taking. Force alone moves nothing in it, and only the taking left out tells it apart. -/
+theorem silence_rival : ∃ moves : Bool → Bool → Bool → Prop, (∀ s, ¬ moves false s false) ∧ (∀ s, moves false s true) ∧ ¬ moves true false false ∧ moves true true false ∧ ¬ ∀ s g, moves true s g ↔ moves false s g :=
+  ⟨fun t s g => g = true ∨ (t = true ∧ s = true), by simp, by simp, by simp, by simp, fun h => by have := (h true false).1 (Or.inr ⟨rfl, rfl⟩); simp at this⟩
+
+/-- **The unknowing too**: a rule that goes by what is seen, and lets a silence end a title, ends that of whoever's silence looks the same, though it never knew. -/
+theorem unknowing_too {W O : Type} (sees : W → O) (ends knew : W → Prop) (bySight : ∀ v w, sees v = sees w → ends v → ends w) (w v : W) (same : sees w = sees v) (e : ends w) (n : ¬ knew v) : ∃ u, ends u ∧ ¬ knew u := ⟨v, bySight w v same e, n⟩
+
+/-- **What a word would have saved** isn't owed: of a loss, the part that came after its owner could have stopped it with a word; what came before still is, and never more than the whole. -/
+theorem word_saves (before after : Nat) : (before + after) - after = before ∧ before ≤ before + after := ⟨Nat.add_sub_cancel _ _, Nat.le_add_right _ _⟩
+
+/-- **Once it can't be shown, it stays so**: if what can be shown only shrinks, whoever holds the thing keeps it from then on, though no title has passed. -/
+theorem stays_unshown (shown : Nat → Prop) (fades : ∀ s t, s ≤ t → shown t → shown s) (s : Nat) (gone : ¬ shown s) : ∀ t, s ≤ t → ¬ shown t := fun t le h => gone (fades s t le h)
+
+end AE.Quiet
