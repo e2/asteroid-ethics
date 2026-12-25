@@ -56,7 +56,7 @@ model, and "discrepancy" means that the two differ, not that the author objects 
 - *defending or developing AE*: Hoppe, Kinsella, Van Dun, Eabrasu (2009), Block, Slenzok, Dominiak (2019, on title only; 2023), Theodoro,
   Kalinov, Graf, Gamrot (2025, on title only), and Kheir, who criticises one step and repairs it;
 - *objecting to it*: Murphy and Callahan, Long, Brennan, Frederick, Young, Ashbach, Stayton, Avalos, Juruś;
-- *neither, but next to it*: Gewirth, Beyleveld, Pilon, Habermas, Forst, Simmons, Nine, Friedman (1994), Wollen, Armoutidis, the formalisations.
+- *neither, but next to it*: Kant, Gewirth, Beyleveld, Pilon, Habermas, Forst, Simmons, Nine, Friedman (1994), Wollen, Armoutidis, the formalisations.
 
 Where a source speaks of punishment, its claim is restated in the model's terms (glossary.md): **late
 force** (after the act, up to its degree), **excess force** (beyond the degree) or a **surcharge** (more
@@ -1171,6 +1171,22 @@ Korsgaard's Dewey Lecture, "Thinking in Good Company" (2022), is read in full, f
 | KB7 | That complete scepticism about norms is impossible is not shown; whoever wants no reasons can't be given one to go on (pp. 162–63) | A | **agrees**: `still_used`, `may_stop`, and #186 on somebody calm who wants to die |
 | KD1 | Is "adult" an ideal, so that everyone of an age is to be respected "whether they fully exhibit all the properties of an adult or not", or does it go by what somebody actually is "if you decide" it has the properties? (Dewey Lecture, p. 21) | A | **answered**: the kinds go by facts, whether one can argue, now or some day, and not by age (#188). The worry in "if you decide" is who decides: it is for whoever acts to show (#156), by a test of conduct that no thesis can fail (#147) |
 | KD2 | Rejects accounts that ground ethics in values or reasons "supposed to exist independently of us"; grounds it in practical reason (Dewey Lecture, p. 15) | A | **consistent**: the model supposes no such values. It doesn't claim to ground ethics in reason alone, since the bridge is a premise (§9) |
+
+## Kant, *Groundwork* (1785) and *The Philosophy of Law* (1797)
+
+Read in part, in two old translations that are free to use: the *Groundwork* in T. K. Abbott's (Project Gutenberg, without pages), the four examples and what follows them; and the *Doctrine of Right* in W. Hastie's *The Philosophy of Law* (Edinburgh: T. & T. Clark, 1887; the scan at the Internet Archive), pp. 45–49, 52–53, 70–79, 89–91, 186–87, 210 and 224. Not read: the rest, punishment (pp. 194 on) among it.
+
+| | Claim | Kind | Where it stands |
+|---|---|---|---|
+| KT1 | Right concerns how one's free action stands to another's freedom, and not to "the wish or the mere desire of another, as in acts of benevolence" (p. 45) | A | **agrees**: a verdict here turns on uses, and need gives no title (R31, #26) |
+| KT2 | Whatever hinders freedom by universal laws is wrong, and compulsion against it is right, "as being a hindering of a hindrance of Freedom" (p. 47) | A | **agrees** with R35: what tells against a use is that it would stop a rightful one. The model adds when it ends, and how much (R7, #167) |
+| KT3 | No right of necessity: whoever pushes another off a plank does wrong, but no law could punish it (pp. 52–53) | A | **agrees** on the wrong (#163). #215 has the same split, a wrong that may not be stopped, for bread; to him a right and leave to compel "indicate the same thing" (p. 48), so he would object to it |
+| KT4 | To disturb the first occupier of a piece of land in his use of it is a wrong done to him (p. 70); a first possessor "rightfully resists" before there is a state (p. 79) | A | **agrees**: first possession (#3) |
+| KT5 | A single will can't be a law for all about an outer possession, "because that would be to do violence to the Freedom which is in accordance with universal Laws" (p. 77); nor can the will of two or of some (pp. 89–90) | B | **the strongest Kantian point against R1 for goods**. With KT4 it can't be held where no will is united (`one_will`, #216) |
+| KT6 | Before a state acquisition is only provisional, in the idea of a will to be united, and it is real acquisition all the same (pp. 78, 90–91); a state secures to each what is his and doesn't assign it (p. 78) | A | **mends KT5**, and then a state changes nothing in who has what (`idea_binds`) |
+| KT7 | Everyone with whom a dispute may arise may be compelled to enter a state (pp. 77–78), and those able may be taxed for those who can't keep themselves (pp. 186–87) | A | **discrepancy**: whoever keeps to itself hinders nobody (`stranger`), and an agreement is read into those that gave none (`agreed_anyway`, #214) |
+| KT8 | Final title only in "a universal Union of States" (p. 224), which would in the end become impossible to govern | A | **what follows for now**: every title is provisional, so his law of goods between any two that meet is first possession until all agree (`only_all`) |
+| KT9 | *Groundwork*: a maxim fails if it can't be thought as a law, or can't be willed as one, as when somebody well off would let nobody help anybody and may need help himself | A, B | **partly**: judged by its maxim, one act gets two verdicts (`two_maxims`). The second kind of failure gives what he calls a laxer, meritorious duty; nobody may enforce it, and the model says nothing against it |
 
 ## Not yet read
 

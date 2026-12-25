@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#215). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#216). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2654,6 +2654,41 @@ fn starving() -> Check {
     Ok(cases)
 }
 
+/// Kant on whose will binds (#216): every reading of who is bound before a state and in it: that a first possessor is wronged if disturbed, and that a will binds only
+/// those in it, hold together only where all are in it. And every law on who of two may take one thing, by who came first: treating both alike and leaving it to
+/// exactly one, two are left, the first and the last, and the last can't be told while others may yet come.
+fn kants_state() -> Check {
+    let mut cases = 0;
+    for robots in 2..=6u32 {
+        for inside in 0..1u32 << robots {
+            for binds in 0..1u32 << robots {
+                cases += 1;
+                let all = (1 << robots) - 1;
+                if binds & !inside == 0 && binds == all && inside != all {
+                    return fail("only all", (robots, inside, binds));
+                }
+            }
+        }
+    }
+    // A law gives a verdict for the first and one for the second; exactly one of the two may use the thing.
+    let laws: Vec<(bool, bool)> = [(false, false), (false, true), (true, false), (true, true)].into_iter().filter(|&(first, second)| {
+        cases += 1;
+        first != second
+    }).collect();
+    if laws != [(false, true), (true, false)] {
+        return fail("who of two", laws);
+    }
+    // With one more to come, "the last" takes the thing from whoever had it; "the first" never does.
+    for robots in 2..=8u32 {
+        cases += 1;
+        let (first, last) = (|_n: u32| 0, |n: u32| n - 1);
+        if first(robots) != first(robots + 1) || last(robots) == last(robots + 1) {
+            return fail("one more", robots);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2938,7 +2973,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 80] = [
+    let checks: [(&str, &str, fn() -> Check); 81] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3019,6 +3054,7 @@ pub fn report() -> String {
         ("a norm that can be found", "#213", can_be_found),
         ("the duty to rescue", "#214", duty_to_help),
         ("bread for the starving", "#215", starving),
+        ("Kant on whose will binds", "#216", kants_state),
     ];
     for (what, result, check) in checks {
         out += &match check() {

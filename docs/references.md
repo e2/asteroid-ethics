@@ -40,6 +40,8 @@ another author's report, named).
 | Hoppe2011 | Hoppe, H.-H. (2011). "Of Private, Common, and Public Property and the Rationale for Total Privatization." *Libertarian Papers* 3(1): 1–13. | full | checked against the journal's PDF |
 | Hoppe2016 | Hoppe, H.-H. (2016). "On the Ethics of Argumentation." Lecture, Property and Freedom Society, Bodrum. | full | the transcript as cited by Slenzok (2024, n. 141) |
 | Kheir2023 | Kheir, H. (2023). "Bridging the Use-Ownership Gap: A Reformulation of Hoppe's Argumentation Ethics on Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. | full | checked 2026-12-17 against the journal's page and PDF |
+| Kant1785 | Kant, I. (1785). *Fundamental Principles of the Metaphysic of Morals.* Trans. T. K. Abbott. | part | Project Gutenberg, no. 5682; the four examples and what follows them |
+| Kant1797 | Kant, I. (1797). *The Philosophy of Law.* Trans. W. Hastie. Edinburgh: T. & T. Clark, 1887. | part | the scan at the Internet Archive, cu31924032296547; the pages are listed in literature.md |
 | Kinsella1992 | Kinsella, N. S. (1992). "Estoppel: A New Justification for Individual Rights." *Reason Papers* 17: 61–74. | full | checked against the journal's scan, and against Kinsella 1996b, n. 7 |
 | Kinsella1996a | Kinsella, N. S. (1996). "New Rationalist Directions in Libertarian Rights Theory." *Journal of Libertarian Studies* 12(2): 313–26. | not read | pages checked 2026-12-17 against the journal's listing |
 | Kinsella1996b | Kinsella, N. S. (1996). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian Studies* 12(1): 51–73. | full (English, and the Portuguese translation, *MISES* 4(1): 239–60, 2016) | checked against the published PDF |

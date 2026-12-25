@@ -20525,3 +20525,38 @@ theorem never_below (need k : Nat) : ∀ n, need ≤ n → need ≤ after need k
     split <;> omega
 
 end AE.Hungry
+
+/-! ## Kant on whose will binds (#216)
+
+*The law test.* An act falls under more than one maxim, and a rule that goes by whether its maxim could be a law for all judges it twice (`two_maxims`).
+For one thing that two may want, neither "take it" nor "leave it" can be done by all with the thing used by one; "whoever was first" can (`first_can`).
+*Acquisition* (Doctrine of Right, §§6–9, 14–15):
+* That one will alone binds nobody else, that a first possessor is wronged if disturbed before there is a state, and that before it no will is united, can't all hold (`one_will`).
+* If it is enough that the wills are to be united, first possession binds the same before a state and after it (`idea_binds`).
+* If no will binds anybody whose will isn't in it, only a union of all binds all (`only_all`), and no title is final while somebody is outside.
+* Compulsion is right only against a hindrance; so one that hinders nobody may not be made to join, unless to be a stranger is a hindrance, and then each hinders the other (`stranger`). -/
+
+namespace AE.Kant
+
+/-- **Two maxims, two verdicts**: if an act is right exactly if a maxim it falls under can be a law, and it falls under one that can and one that can't. -/
+theorem two_maxims {A M : Type} (under : A → M → Prop) (law : M → Prop) (right : A → Prop) (a : A) (m n : M) (hm : under a m) (hn : under a n) (can : law m) (cant : ¬ law n) : ¬ ∀ a m, under a m → (right a ↔ law m) :=
+  fun h => cant ((h a n hn).1 ((h a m hm).2 can))
+
+/-- **Whoever was first**: for one thing and two that want it, all taking doesn't leave it to exactly one, nor all leaving it, whoever is first; going by who was first does. -/
+theorem first_can : (¬ ∃ p : Bool, ∀ q, (True ↔ q = p)) ∧ (¬ ∃ p : Bool, ∀ q, (False ↔ q = p)) ∧ ∀ first : Bool, ∃ p : Bool, ∀ q, (q = first ↔ q = p) :=
+  ⟨fun ⟨p, h⟩ => by have := (h (!p)).1 trivial; cases p <;> simp at this, fun ⟨p, h⟩ => (h p).2 rfl, fun first => ⟨first, fun _ => Iff.rfl⟩⟩
+
+/-- **One will**: `binds` that a taking puts the others under a duty, `united` that there is a will of all. -/
+theorem one_will (state united binds : Prop) (alone : binds → united) (before : ¬ state → binds) (only : united → state) (now : ¬ state) : False := now (only (alone (before now)))
+
+/-- **The idea binds**: if a taking binds as far as the wills are to be united, state or no state, then a state changes nothing in who is bound. -/
+theorem idea_binds {T : Type} (idea : T → Prop) (binds : Bool → T → Prop) (as_idea : ∀ s t, binds s t ↔ idea t) (t : T) : binds false t ↔ binds true t := (as_idea false t).trans (as_idea true t).symm
+
+/-- **Only all**: if no will binds anybody that isn't in it, whatever binds everybody has everybody in it. -/
+theorem only_all {R : Type} (inside binds : R → Prop) (rule : ∀ r, binds r → inside r) (outside : ∃ r, ¬ inside r) : ¬ ∀ r, binds r := fun h => outside.elim fun r n => n (rule r (h r))
+
+/-- **A stranger**: where only a hindrance may be answered by force, if somebody may be made to join merely as a stranger, each hinders the other. -/
+theorem stranger {R : Type} (hinders force strange : R → R → Prop) (only : ∀ x y, force x y → hinders y x) (join : ∀ x y, strange x y → force x y) (both : ∀ x y, strange x y → strange y x) (x y : R) (s : strange x y) : hinders x y ∧ hinders y x :=
+  ⟨only y x (join y x (both x y s)), only x y (join x y s)⟩
+
+end AE.Kant

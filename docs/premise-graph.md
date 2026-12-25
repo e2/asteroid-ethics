@@ -210,6 +210,7 @@ on its own line.
 | A norm that can be found (#213) | R13, R25, R31, R33, R38, F1 |
 | The duty to rescue (#214) | R31, R33, R35, R38 |
 | Bread for the starving (#215) | R18, R20, R28, R31, R33, R38 |
+| Kant on whose will binds (#216) | R25, R31, R35 |
 <!-- roots:end -->
 
 ## The premises
@@ -454,6 +455,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #213 | result | A norm that can be found |
 | #214 | result | The duty to rescue |
 | #215 | result | Bread for the starving |
+| #216 | result | Kant on whose will binds |
 
 ## The dependencies
 
@@ -648,6 +650,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #213 | used by | R13 + R25 + R31 + R33 + R38 + F1 | `binds_all`, `safe_either_way`, `outlaw` |
 | #214 | used by | R31 + R33 + R35 + R38 | `both_pass`, `acts_decide` |
 | #215 | used by | R18 + R20 + R28 + R31 + R33 + R38 | `stop_only`, `apart`, `clinging` |
+| #216 | used by | R25 + R31 + R35 | `one_will`, `idea_binds`, `stranger` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

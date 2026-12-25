@@ -239,6 +239,7 @@ digraph premises {
   "#213" [fillcolor="#dddddd", color="#555555", label=<<b>#213</b><br/>A norm that<br/>can be found>];
   "#214" [fillcolor="#dddddd", color="#555555", label=<<b>#214</b><br/>The duty to rescue>];
   "#215" [fillcolor="#dddddd", color="#555555", label=<<b>#215</b><br/>Bread for the starving>];
+  "#216" [fillcolor="#dddddd", color="#555555", label=<<b>#216</b><br/>Kant on whose<br/>will binds>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1418,6 +1419,11 @@ digraph premises {
   "R33" -> j186 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R38" -> j186 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j186 -> "#215" [color="#2b62b5", penwidth=1.3];
+  j187 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R25" -> j187 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j187 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R35" -> j187 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j187 -> "#216" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
