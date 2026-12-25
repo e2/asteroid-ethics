@@ -22,6 +22,7 @@ cd inquiry
 cargo run --release                          # the whole table below
 cargo run --release -- list                  # what a criticism may have shown
 cargo run --release -- check rival says-only # what has to change once that is shown
+cargo run --release -- exchange              # a criticism over time: naming a weak spot, looking, answering, mending
 lean Inquiry.lean                            # the proofs; prints nothing if they hold
 ```
 
@@ -160,6 +161,7 @@ They hold for whoever takes part in looking for such an ethic. They follow from 
 6. **Don't ask others to stop looking** unless you have shown that there is nothing to find. You may ask them to look *in another way*, if theirs wrongs somebody.
 7. **Unanswered isn't refuted, and dismissed isn't false.** What changes nothing now is kept in a list, since it may show where to look, and may be shown later.
 8. **The same goes for the defence.** "You haven't refuted it" doesn't show that a proposal is right, and gives nobody leave to force it on others. To call a proposal certain, basic or finished blocks the search as much as to say that nothing can be found; of the four ways in which Peirce says that inquiry is blocked, three are a proposer's ([literature](literature.md)).
+9. **A named weak spot frees nobody until a flaw is shown.** It asks for an answer, once. Whoever has others wait for its search has to search, and may take the suspicion back at any time ([exchange.md](exchange.md); the waiting is a proposal).
 
 ## Four ideas that didn't hold up, or only in part
 
@@ -179,7 +181,7 @@ go through what the ethics that may be right permit. What all of them say can be
 
 1. **Nobody may hinder the search by force** (`no_leave_to_hinder`). All of them forbid it. The dead look for nothing, so killing whoever may look for it is the plainest case, one as well as a whole people. It needs no reckoning of what the victim would have found.
 2. **To look for it is wrong by none of them** (`looking_is_never_wrong`), in ways that use nothing of others. An ethic that forbids looking could be found only by breaking it, so it binds nobody.
-3. **Whoever saw that there may be such a norm, could have looked, and didn't, has no excuse** (`looking_excuses`). To look never makes one answer for more, and not to look may. Whoever couldn't have found it, for want of means or of wit, doesn't answer for it, nor does one to whom it never occurred that there was something to look for (`never_saw`).
+3. **Whoever saw that there may be such a norm, could have looked, and didn't, has no excuse** (`looking_excuses`). To look doesn't make one answer for more than one could have found anyway, listening to others included, and not to look may (`not_listening`; *corrected*, see [exchange.md](exchange.md)). Whoever couldn't have found it, for want of means or of wit, doesn't answer for it, nor does one to whom it never occurred that there was something to look for (`never_saw`).
    This part is disputed. Some hold that one answers for one's ignorance only if one *knew* that not looking was wrong ([literature](literature.md)). For them it is a proposal and not a result.
 
 *An earlier version of this page said that a wager on an unknown duty would forbid the search as well as ask for it. That was wrong:* by the second part it goes one way only.

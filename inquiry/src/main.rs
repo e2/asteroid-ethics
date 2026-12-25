@@ -1,6 +1,8 @@
 //! Which criticisms of a proposed ethic for everybody count? Every way the world and the proposal may be is gone through. A criticism is what it has shown; it changes something
 //! only if that change is right in *every* state in which what it has shown is so, since nobody can see which state is the true one. See README.md.
 
+mod exchange;
+
 use std::env;
 
 /// The world and the proposal, as they are and not as anybody knows them to be.
@@ -244,6 +246,7 @@ fn main() {
     let words: Vec<&str> = args.iter().map(String::as_str).collect();
     match words.split_first() {
         None => print!("{}", report()),
+        Some((&"exchange", [])) => print!("{}", exchange::report()),
         Some((&"list", [])) => SHOWN.iter().for_each(|(n, d, _)| println!("{n:<12} {d}")),
         Some((&"check", shown)) => match mask(shown) {
             Err(e) => {
@@ -256,7 +259,7 @@ fn main() {
             },
         },
         _ => {
-            eprintln!("inquiry                      the whole table\ninquiry list                 what a criticism may have shown\ninquiry check NAME...        what has to change once that is shown");
+            eprintln!("inquiry                      the whole table\ninquiry list                 what a criticism may have shown\ninquiry check NAME...        what has to change once that is shown\ninquiry exchange             a criticism over time: naming, looking, answering, mending");
             std::process::exit(2);
         }
     }

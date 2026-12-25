@@ -79,7 +79,7 @@ theorem looking_is_never_wrong {N : Type} (binds : N → P → Prop) (letsLook :
 /-- What one answers for: a norm it broke, and knew, or could have found, having seen that there may be one, and didn't look for. -/
 def AnswersFor {N : Type} (broke known findable : N → Prop) (saw looked : Prop) (n : N) : Prop := broke n ∧ (known n ∨ (findable n ∧ saw ∧ ¬ looked))
 
-/-- **To look never makes one answer for more**, and not to look may, once one has seen that there may be something to find. -/
+/-- **To look never makes one answer for more, as long as it teaches nothing one couldn't have found** (`known` is the same on both sides; else see `told_more`), and not to look may, once one has seen that there may be something to find. -/
 theorem looking_excuses {N : Type} (broke known findable : N → Prop) (saw : Prop) (n : N) : (AnswersFor broke known findable saw True n → AnswersFor broke known findable saw False n) ∧ (broke n → ¬ known n → findable n → saw → AnswersFor broke known findable saw False n ∧ ¬ AnswersFor broke known findable saw True n) := by
   simp only [AnswersFor, not_true_eq_false, and_false, or_false, not_false_eq_true, and_true]
   exact ⟨fun h => ⟨h.1, Or.inl h.2⟩, fun b k f s => ⟨⟨b, Or.inr ⟨f, s⟩⟩, fun h => k h.2⟩⟩
@@ -87,11 +87,39 @@ theorem looking_excuses {N : Type} (broke known findable : N → Prop) (saw : Pr
 /-- **It never crossed its mind**: whoever didn't know the norm, nor that there may be one, doesn't answer for not having looked. -/
 theorem never_saw {N : Type} (broke known findable : N → Prop) (saw looked : Prop) (n : N) (k : ¬ known n) (s : ¬ saw) : ¬ AnswersFor broke known findable saw looked n := fun h => h.2.elim k fun f => s f.2.1
 
+/-- **Told more.** Whoever looks may be told what it couldn't have found alone. If only what one can find alone counts, it then answers for more than had it not looked. -/
+theorem told_more {N : Type} (broke known alone told : N → Prop) (saw : Prop) (n : N) (b : broke n) (k : ¬ known n) (a : ¬ alone n) (t : told n) :
+    AnswersFor broke (fun n => known n ∨ told n) alone saw True n ∧ ¬ AnswersFor broke known alone saw False n :=
+  ⟨⟨b, .inl (.inr t)⟩, fun h => h.2.elim k fun f => a f.1⟩
+
+/-- **Not to listen gains nothing.** What one would be told if one listened can be found, by listening. So whoever saw that there may be something to find answers for it either way. -/
+theorem not_listening {N : Type} (broke known alone told : N → Prop) (saw : Prop) (n : N) (s : saw) (h : AnswersFor broke (fun n => known n ∨ told n) (fun n => alone n ∨ told n) saw True n) :
+    AnswersFor broke known (fun n => alone n ∨ told n) saw False n :=
+  ⟨h.1, h.2.elim (fun k => k.elim .inl fun t => .inr ⟨.inr t, s, not_false⟩) fun f => absurd trivial f.2.2⟩
+
 /-- **Nobody can be told to be the one that is needed.** If for all that was shown it may be the one or the other who finds it, that it is any one hasn't been shown. -/
 theorem nobody_is_the_one (finds : W → P) (shown : W → Prop) (w w' : W) (s : shown w) (s' : shown w') (ne : finds w ≠ finds w') : ¬ ∃ p, ∀ v, shown v → finds v = p := fun ⟨_, h⟩ => ne ((h w s).trans (h w' s').symm)
 
 /-- **A duty to stay alive brings back leave to take.** If one has to do whatever its staying alive takes, may do what it has to, and only taking another's bread is left, then it may take it. -/
 theorem must_live_may_take {A : Type} (must may keepsAlive : A → Prop) (live : ∀ a, keepsAlive a → must a) (can : ∀ a, must a → may a) (take : A) (only : keepsAlive take) : may take := can take (live take only)
+
+/-! ## A criticism over time (exchange.md) -/
+
+/-- **Not refuted yet isn't binding.** If whatever isn't refuted binds, and two proposals that aren't refuted ask for an act and for leaving it undone, then one has to do what nobody can. -/
+theorem both_unrefuted {A : Type} (refuted : P → Prop) (asks forbids : P → A → Prop) (must mustnt : A → Prop) (binds : ∀ p a, ¬ refuted p → (asks p a → must a) ∧ (forbids p a → mustnt a)) (p q : P) (a : A) (np : ¬ refuted p) (nq : ¬ refuted q) (x : asks p a) (y : forbids q a) :
+    must a ∧ mustnt a := ⟨(binds p a np).1 x, (binds q a nq).2 y⟩
+
+/-- **A task without end.** If only a finding ends the search, and there is nothing to find, it never ends. -/
+theorem endless (ended found : Nat → Prop) (flawed : Prop) (only : ∀ t, ended t → ∃ s, found s) (honest : ∀ t, found t → flawed) (sound : ¬ flawed) (t : Nat) : ¬ ended t := fun e => let ⟨s, f⟩ := only t e; sound (honest s f)
+
+/-- **What is shown is shown for all.** If what one is held to turns only on what has been shown, the critic that found the flaw is held to just what a bystander is. -/
+theorem shown_for_all {S Q : Type} (held : S → Q → Prop) (reasons : ∀ s p q, held s p ↔ held s q) (s : S) (critic bystander : Q) : ¬ held s critic ↔ ¬ held s bystander := not_congr (reasons s critic bystander)
+
+/-- **What doesn't rest on it still stands.** What every proposal that may be right says is still said by each that is left when some are gone. -/
+theorem still_stands {A : Type} (mayBe out : P → Prop) (says : P → A → Prop) (a : A) (all : ∀ p, mayBe p → says p a) : ∀ p, mayBe p ∧ ¬ out p → says p a := fun p h => all p h.1
+
+/-- **Each unfit for the other.** If to deny a thesis were enough to count as one that can't follow reasons, of two that deny each other's neither could be heard. -/
+theorem each_unfit {Q T : Type} (denies : Q → T → Prop) (unfit : Q → Prop) (byThesis : ∀ q t, denies q t → unfit q) (p q : Q) (t u : T) (x : denies p t) (y : denies q u) : unfit p ∧ unfit q := ⟨byThesis p t x, byThesis q u y⟩
 
 /-! ## What nobody can decide -/
 
