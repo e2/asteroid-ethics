@@ -20866,3 +20866,36 @@ theorem owner_starves (poss : Nat → Prop) (stop : Nat → Nat → Prop) (mustK
 theorem frees (before now : Nat → Prop) (fewer : ∀ l, now l → before l) (n k : Nat) (h : Spare before n k) : Spare now n k := fun l p => h l (fewer l p)
 
 end AE.Winter
+
+/-! ## The only one that would take it (#225)
+
+By #189 whoever broke its duty to a drone owes what somebody asks for taking it in. One that knows it is the only taker may ask for all there is. `least`: what it would do it for if nobody had to pay.
+* If what is owed is whatever is asked, any amount from there up to all the debtor has holds itself up (`feeds_itself`).
+* If what is owed doesn't turn on what is asked, to ask for more brings nothing (`apart`), and it takes the drone in exactly if what is owed covers its least (`takes_iff`). -/
+
+namespace AE.Sole
+
+/-- What the taker gets: what it asks, if that is paid; it is paid up to what is owed, and no more than there is. -/
+def gets (owed has ask : Nat) : Nat := if ask ≤ owed ∧ ask ≤ has then ask else 0
+
+/-- **It feeds itself**: with the debt set at what is asked, every amount the debtor has is paid because it is asked. -/
+theorem feeds_itself (has ask : Nat) (h : ask ≤ has) : gets ask has ask = ask := by simp [gets, h]
+
+/-- **Set apart from the asking**, the debt is all that asking can bring. -/
+theorem apart (owed has ask : Nat) : gets owed has ask ≤ owed := by
+  unfold gets
+  split
+  · rename_i h; exact h.1
+  · exact Nat.zero_le _
+
+/-- **It takes the drone in** for some price that is paid exactly if what is owed, and there, covers its least. -/
+theorem takes_iff (least owed has : Nat) (some : 0 < least) : (∃ ask, least ≤ gets owed has ask) ↔ least ≤ owed ∧ least ≤ has := by
+  constructor
+  · rintro ⟨ask, h⟩
+    unfold gets at h
+    split at h
+    · rename_i g; exact ⟨Nat.le_trans h g.1, Nat.le_trans h g.2⟩
+    · omega
+  · exact fun h => ⟨least, by simp [gets, h.1, h.2]⟩
+
+end AE.Sole

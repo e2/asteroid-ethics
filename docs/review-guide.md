@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1576 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1579 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -196,6 +196,7 @@ in a way the proofs can't show:
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about (*not yet confirmed*) | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | Where nobody knows whether an owner can spare its bread, the starving taker bears the doubt (*not yet confirmed*) | #224 | A sure death is accepted to avoid a possible one. Is that right, or should chances be weighed after all? |
+| What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks (*not yet confirmed*) | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

@@ -219,6 +219,7 @@ on its own line.
 | Silence is not letting go (#222) | R5, R21, R25, R31 |
 | Titles whose history is lost (#223) | R21, R25, R30, R31 |
 | A winter whose length nobody knows (#224) | R18, R20, R25, R31 |
+| The only one that would take it (#225) | R7″, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -472,6 +473,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #222 | result | Silence is not letting go |
 | #223 | result | Titles whose history is lost |
 | #224 | result | A winter whose length nobody knows |
+| #225 | result | The only one that would take it |
 
 ## The dependencies
 
@@ -675,6 +677,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #222 | used by | R5 + R21 + R25 + R31 | `only_word`, `unknowing_too`, `word_saves` |
 | #223 | used by | R21 + R25 + R30 + R31 | `who_may_reclaim`, `all_idle`, `killer_only` |
 | #224 | used by | R18 + R20 + R25 + R31 | `spare_only`, `owner_starves` |
+| #225 | used by | R7″ + R25 + R31 | `feeds_itself`, `apart`, `takes_iff` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
