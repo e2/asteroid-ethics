@@ -21379,3 +21379,40 @@ theorem acts_only (rule : Loaf) (first : FirstElse rule) (acts : ∀ f n n', rul
   exact first f _ rfl
 
 end AE.Proof
+
+/-! ## A ground for looking at acts (#239)
+
+A loss that nobody brought about lies on somebody. Whoever moves it to somebody else acts, and so the loss that one now has is somebody's doing.
+* If a loss that somebody's act brings on others lies on its doer, whoever moves one has to make it good in full (`must_repay`), and one that can't may not (`cant_repay`). It is the same for the one in need and for whoever takes on its behalf, since the theorem asks only who acts.
+* So need gets at most a loan taken by force (`only_a_loan`). Asking is left: whoever gives moves its own (`gives_itself`).
+* Whoever lets need excuse the doer leaves a loss with one that had no part in it (`excused`). -/
+
+namespace AE.Mover
+
+variable {R : Type}
+
+/-- **A loss by somebody's act lies on its doer**: nobody else ends with less than it had. -/
+def OnDoer (doer : R) (before after : R → Nat) : Prop := ∀ x, x ≠ doer → before x ≤ after x
+
+/-- **Whoever moves a loss makes it good**: `k` taken from somebody and `r` given back. -/
+theorem must_repay (doer from_ : R) (ne : from_ ≠ doer) (before after : R → Nat) (k r : Nat) (has : k ≤ before from_) (ends : after from_ = before from_ - k + r) (d : OnDoer doer before after) : k ≤ r := by
+  have h := d from_ ne; omega
+
+/-- **One that can't make it good may not.** -/
+theorem cant_repay (doer from_ : R) (ne : from_ ≠ doer) (before after : R → Nat) (k r most : Nat) (has : k ≤ before from_) (ends : after from_ = before from_ - k + r) (upTo : r ≤ most) (short : most < k) : ¬ OnDoer doer before after := fun d => by
+  have h := must_repay doer from_ ne before after k r has ends d; omega
+
+/-- **Only a loan**: where nobody but the doer and the one it takes from is touched, the loss is the doer's exactly if all of it is given back. -/
+theorem only_a_loan (doer from_ : R) (ne : from_ ≠ doer) (before after : R → Nat) (k r : Nat) (has : k ≤ before from_) (ends : after from_ = before from_ - k + r) (others : ∀ x, x ≠ doer → x ≠ from_ → before x ≤ after x) : OnDoer doer before after ↔ k ≤ r := by
+  refine ⟨must_repay doer from_ ne before after k r has ends, fun h x hx => ?_⟩
+  by_cases e : x = from_
+  · subst e; omega
+  · exact others x hx e
+
+/-- **Whoever gives moves its own**: nothing has to be given back. -/
+theorem gives_itself (giver : R) (before after : R → Nat) (others : ∀ x, x ≠ giver → before x ≤ after x) : OnDoer giver before after := others
+
+/-- **Excused**: if the doer needn't make it good, somebody that had no part in it has less than before. -/
+theorem excused (doer from_ : R) (ne : from_ ≠ doer) (before after : R → Nat) (k r : Nat) (has : k ≤ before from_) (ends : after from_ = before from_ - k + r) (less : r < k) : ∃ x, x ≠ doer ∧ after x < before x := ⟨from_, ne, by omega⟩
+
+end AE.Mover

@@ -262,6 +262,7 @@ digraph premises {
   "#236" [fillcolor="#dddddd", color="#555555", label=<<b>#236</b><br/>Need among the rules,<br/>and two measures of loss>];
   "#237" [fillcolor="#dddddd", color="#555555", label=<<b>#237</b><br/>The exception for<br/>hunger dropped>];
   "#238" [fillcolor="#dddddd", color="#555555", label=<<b>#238</b><br/>Can need be shown<br/>without assuming it?>];
+  "#239" [fillcolor="#dddddd", color="#555555", label=<<b>#239</b><br/>A ground for<br/>looking at acts>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1584,6 +1585,11 @@ digraph premises {
   "R33" -> j209 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R38" -> j209 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j209 -> "#238" [color="#2b62b5", penwidth=1.3];
+  j210 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j210 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j210 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j210 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j210 -> "#239" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

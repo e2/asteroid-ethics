@@ -472,7 +472,7 @@ What chooses is that a claim ends only by its holder's own act (R13 with R5) and
 
 **Narrowed (#143).** Need can't end a claim, if whoever has begun a use may finish it (R24, `need_cuts`), and that comes from publicity and not from property. At the first taking, suppose with the egalitarian that a taking has to leave enough
 for those in need. Then "the needy first" forbids more than that condition asks for, and with no idle prohibition what is left is "take what you like as long as enough is left" (`enough_only`). So the two sides part over
-the units that others need at that moment, and over nothing beyond them. Against that proviso there is only R31, which has no ground an egalitarian must share.
+the units that others need at that moment, and over nothing beyond them. Against that proviso there is only R31, and the ground it has since #239 doesn't reach a condition built into title from the start.
 
 **What the proviso costs (#151).** It holds at the moment of taking only (`later_short`). To be safe against need that comes later, or where need can't be told, a taking has to leave a unit for everyone without one
 (`all_without`, `untold_need`), and a newcomer closes what was open (`newcomer_closes`). What arguing uses up a newcomer brings with it or has from its maker (#138, #154). The author keeps R31, by choice and not by proof (R27 tells against the needy first as well, #126, but an egalitarian needn't share it): someone in plain need may see the last unit
@@ -494,7 +494,7 @@ taken by one that has plenty.
 (`no_bound`); and it can't say why one that can spare must give and not another (`why_me`), so it ends in a levy that somebody has to set. Against need that is plain, through no fault, and faces more than anybody could ever use, there is only R31.
 
 **The strongest case for need (#232).** One water hole is left, there is enough for all if everybody drinks sparingly, nobody made the drought, and it is plain to see (Waldron 1992). There most of the replies above fail: one alone can give (`only_one`), nobody saved or wasted, and what is to spare can be measured. Others may drink here too where that takes nothing from the first (`open_anyway`). What is left is the case where the first would have to draw less. Since #237 that holds also where the others die of thirst, so more hangs on R31 here than before.
-Need that comes by others' acts, by their coming or their children, is met without R31 (`others_acts`). Need by drought isn't (`drought_left`), and there R31 has nothing behind it but itself.
+Need that comes by others' acts, by their coming or their children, is met without R31 (`others_acts`). Need by drought isn't (`drought_left`). There R31 has a ground for whoever grants that a loss lies on whoever's act brings it on another (#239): the drought is nobody's act, and moving its loss is somebody's, who then has to make it good (`must_repay`). So need gets at most a loan by force (`only_a_loan`). Who denies R31 has to say that need excuses the doer (`excused`), or that in want nothing was ever its owner's, or that it makes no difference whose doing a need is.
 
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.
