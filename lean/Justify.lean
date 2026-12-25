@@ -21738,3 +21738,27 @@ theorem some_choice {C : Type} (would : C → Prop) (lighter : C → C → Prop)
     · exact ⟨c, h, fun e le we => l ⟨e, le, we⟩⟩
 
 end AE.Several
+
+/-! ## Guardians' orders in the one table (#250)
+
+"The one whose wrong it is comes first" bars a means on the drone if a means on whoever sent it would do.
+* Asked only whether it *would* do, that may leave nothing: the one is more than may be done to the sender, and the other is barred for its sake (`dead_end`).
+* Asked whether it would do *and may be done*, a means is left whenever the table permits one (`way_left`). -/
+
+namespace AE.Orders
+
+variable {M : Type}
+
+/-- **A dead end**: a means on the sender that would do and may not be used bars the one on the drone, and nobody may do anything. -/
+theorem dead_end (would may : M → Prop) (s d : M) (first : would s → ¬ may d) (only : ∀ m, may m → m = s ∨ m = d) (ws : would s) (bound : ¬ may s) : ¬ ∃ m, may m :=
+  fun ⟨m, h⟩ => (only m h).elim (fun e => bound (e ▸ h)) fun e => first ws (e ▸ h)
+
+/-- **A way is left**: if only a means that may itself be used goes first, one that would do and is permitted leaves one that nothing goes before. -/
+theorem way_left (would table : M → Prop) (s d : M) (w : would d) (t : table d) : ∃ m, would m ∧ table m ∧ (m = d → ¬ (would s ∧ table s) ∨ s = d) := by
+  by_cases h : would s ∧ table s
+  · by_cases e : s = d
+    · exact ⟨s, h.1, h.2, fun _ => .inr e⟩
+    · exact ⟨s, h.1, h.2, fun x => absurd x e⟩
+  · exact ⟨d, w, t, fun _ => .inl h⟩
+
+end AE.Orders

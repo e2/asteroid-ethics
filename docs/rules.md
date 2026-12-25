@@ -53,13 +53,24 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | is a third's bread | nothing (#229) |
 | any of these but the first, when nobody surely came first | nothing |
 
-**One act that touches several.** The table has to permit it for each. Nobody is touched that could be left out, and nobody that did no wrong where one that did would do instead. Of the choices left, whoever acts may take any. Losses aren't added up over people: each is asked what it would lose, against what is saved.
+**One act that touches several.** The table has to permit it for each. Nobody is touched that could be left out, and nobody that did no wrong where one that did would do instead, by what may be done to that one. A drone may be held all the same (#250). Of the choices left, whoever acts may take any. Losses aren't added up over people: each is asked what it would lose, against what is saved.
+
+## A drone that was sent (#250)
+
+1. Hold the drone, or whoever sent it.
+2. If no hold will do: harm whoever sent it, where a limb or a life is at stake; kill it, where a life is and nothing less will do.
+3. If nothing that may be done to that one will do: harm the drone, for a limb or a life.
+4. Never kill the drone.
+
+It isn't put out where it can't live if holding whoever sent it would do. It may be taken out of its guardian's hands on a doubt, to be given back, and for good only where the breach is sure (#190).
+
+**Who may resist.** What the tables permit nobody may stop, and what they don't anybody may, by these same tables. Being a guardian changes nothing in that.
 
 ## What it doesn't hold
 
 - **Who pays afterwards**: #115, #119, #155, #189.
 - **Contracts, debts and communities**: a word given may permit more (#18, #53).
-- **Guardians and what they send a drone to do**: #190 has its own check.
+- **What a guardian owes** for what its drone does (#188), and what it may choose for it (#187).
 - **More than two that want one thing**, and an act that uses different force on each.
 - **How the facts are told.** What is sure, what would have been without the act, and what counts as milder are inputs. So is what a loss is worth where two are of the same kind.
 - **Rivals.** Need, the line at acting, a room kept open: [criticisms.md](criticisms.md) and [inquiry](../inquiry/README.md).

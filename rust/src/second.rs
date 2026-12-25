@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#249). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#250). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4403,6 +4403,141 @@ fn several_at_once() -> Check {
     Ok(cases)
 }
 
+/// A drone and the guardian that may have sent it (#250), in the terms of the one table: `why` and `is` as there, `dies` and `worse` of the drone if it is put out.
+/// `would`: which means would end it: 0 hold the drone or put it out, 1 hold whoever sent it, 2 harm that one, 3 kill it, 4 harm the drone, 5 kill the drone.
+#[derive(Clone, Copy, Debug)]
+struct Sent {
+    why: u8,
+    is: u8,
+    stake: u8,
+    sent: bool,
+    dies: bool,
+    worse: u8,
+    would: u32,
+}
+
+impl Sent {
+    fn on_drone(m: u32) -> bool {
+        m == 0 || m > 3
+    }
+    /// what the table says of a means by itself, that would do
+    fn lets(&self, m: u32) -> bool {
+        let f = Facts { on: 0, guards: false, why: 0, is: self.is, doing: 0, stake: self.stake, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force: [0, 0, 2, 3, 2, 3][m as usize] };
+        self.would >> m & 1 == 1
+            && if Self::on_drone(m) {
+                one_rule(&Facts { on: 1, why: self.why, doing: if self.why == 1 { 2 } else { 1 }, dies: self.dies, worse: self.worse, ..f })
+            } else {
+                self.sent && one_rule(&f)
+            }
+    }
+    /// The one rule: what takes nothing lasting goes first, then whoever sent it, then the drone. Put out where it can't live isn't held.
+    fn may(&self, m: u32) -> bool {
+        let any = |of: &[u32]| of.iter().any(|x| self.lets(*x));
+        self.lets(m)
+            && !match m {
+                0 => self.dies && any(&[1, 2]),
+                1 => false,
+                2 => any(&[1]) || (!self.dies && any(&[0])),
+                3 => any(&[1, 2]) || (!self.dies && any(&[0])),
+                _ => any(&[0, 1, 2, 3]),
+            }
+    }
+    /// #171, #177, #180, #188, #190 and #249 as written, beside the table's bounds
+    fn rules(&self, m: u32) -> Vec<(u32, bool)> {
+        let would = |x: u32| self.would >> x & 1 == 1;
+        let mut says = vec![];
+        if !would(m) {
+            return says;
+        }
+        let sender_would = self.sent && (would(1) || would(2) || would(3));
+        match m {
+            0 if self.why == 0 => says.push((188, self.lets(0))),
+            0 => says.push((247, self.lets(0))),
+            1 => says.push((169, self.lets(1))),
+            2 | 3 => {
+                // "stop whoever sent it", if holding the drone won't do
+                says.push((190, self.sent && self.is == 0 && !would(0)));
+                if !self.lets(m) {
+                    says.push((167, false));
+                }
+                if would(0) || would(1) || (m == 3 && would(2)) {
+                    says.push((171, false));
+                }
+            }
+            _ => {
+                says.push((177, self.lets(m) && !would(0) && !would(1)));
+                if sender_would {
+                    says.push((190, false));
+                }
+            }
+        }
+        // nobody that did no wrong, where one that did would do instead
+        if Self::on_drone(m) && [1, 2, 3].iter().any(|x| self.lets(*x)) {
+            says.push((249, false));
+        }
+        says
+    }
+}
+
+/// Guardians' orders in the one table (#250). As written #249 clashes with #188 and #247 over holding the drone, and #190 with the bounds and with #177 over how far whoever sent it
+/// may be stopped; mended there is always a means left if the table permits any, and what #190 permitted for a life is the same.
+fn orders_in_the_table() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing, mut dead_ends, mut both) = (0u64, 0, 0, 0);
+    for code in 0..2 * 4 * 3 * 2 * 2 * 3 * 64u32 {
+        let s = Sent { why: (code % 2) as u8, is: (code / 2 % 4) as u8, stake: [0, 2, 3][(code / 8 % 3) as usize], sent: code / 24 % 2 == 1, dies: code / 48 % 2 == 1, worse: (code / 96 % 3) as u8, would: code / 288 };
+        if (s.worse > 0 && !s.dies) || (s.dies && s.why == 0) {
+            continue;
+        }
+        let (mut left, mut open) = (false, false);
+        for m in 0..6 {
+            cases += 1;
+            let may = s.may(m);
+            left |= may;
+            open |= s.lets(m);
+            if may && m == 5 {
+                return fail("a drone is killed", s);
+            }
+            let (yes, no): (Vec<_>, Vec<_>) = s.rules(m).into_iter().partition(|r| r.1);
+            if !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+            // what #190 had, for a life, with no other way to stop the guardian than for good
+            if s.why == 0 && s.stake == 3 && s.is != 1 && s.would & 0b100110 == 0 {
+                let danger = [0, 0, 1, 2][s.is as usize];
+                let does = (s.would & 1) | (s.would >> 3 & 1) << 1 | (s.would >> 4 & 1) << 2;
+                if let Some(act) = [Some(0), None, None, Some(1), Some(2), Some(3)][m as usize] {
+                    if guarded(danger, s.sent, 2, does, act) != may {
+                        return fail("against #190", (s, m, may));
+                    }
+                }
+            }
+        }
+        if left != open {
+            return fail("no means left", s);
+        }
+        both += u32::from(s.may(0) && s.may(1));
+        // as written: something would do and the table permits it, and every such means is barred
+        dead_ends += u32::from(open && !(0..6).any(|m| s.lets(m) && s.rules(m).iter().all(|r| r.1)));
+    }
+    // taking a drone out of its guardian's hands: on a doubt to be given back, for good only where the breach is sure
+    for breach in 0..3u8 {
+        for good in [false, true] {
+            cases += 1;
+            let f = Facts { on: 1, guards: false, why: 2, is: [0, 2, 3][breach as usize], doing: 1, stake: 3, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force: 0 };
+            if (one_rule(&f) && (!good || breach == 0)) != guarded(2, false, breach, 0, if good { 5 } else { 4 }) {
+                return fail("rescue", (breach, good));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(177, 190), (177, 249), (188, 249), (190, 167), (190, 171), (247, 249)] || (cases, clashing, dead_ends, both) != (46086, 724, 118, 176) {
+        return fail("which rules clash", (cases, clashing, dead_ends, both, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4687,7 +4822,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 114] = [
+    let checks: [(&str, &str, fn() -> Check); 115] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4802,6 +4937,7 @@ pub fn report() -> String {
         ("a drone in an empty room", "#247", drone_in_a_room),
         ("every rule on conduct in one table", "#248", one_table),
         ("several at once", "#249", several_at_once),
+        ("guardians orders in the one table", "#250", orders_in_the_table),
     ];
     for (what, result, check) in checks {
         out += &match check() {

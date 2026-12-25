@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1676 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1678 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -72,7 +72,7 @@ prose, the results built on it say something else too:
 ## For a philosophy reviewer
 
 **Reading order.**
-1. [paper.md](paper.md): the argument, its premises and its results, in about 18,600 words.
+1. [paper.md](paper.md): the argument, its premises and its results, in about 18,700 words.
 2. [premises.md](premises.md): every premise, named. R1–R38 are readings of what arguing presupposes; C1–C15
    conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the two marked only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and two only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -198,6 +198,7 @@ in a way the proofs can't show:
 | Whoever is at another's thing by an act without leave, its own or somebody else's, may be put out if that surely leaves it no worse than without that act, also where coming in was permitted; not by its guardian, nor if somebody there would take it | #246, #247 | Is it right that somebody who did nothing forbidden may be put out to die when an owner comes home? Which of the four rules in #246 would you give up instead? |
 | What the one that is touched *may* lose counts in full, and for the one that acts only what it *surely* would lose, also where a wrong of the first made the doubt | #248 | Should a thief that may be left worse be spared, or should it bear a doubt that its own wrong made (#156)? |
 | Whoever is in another's empty room first may keep out a second whose coming would or may cost it its life, though the room is neither's | #249 | Is that defending a life, or title by another name? |
+| A drone that was sent may be held though it would do to hold whoever sent it; and it may be harmed where what would stop that one is more than may be done to it | #250 (*not yet confirmed*) | Should a drone lose an arm because its sender may not be killed for an arm? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
