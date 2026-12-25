@@ -98,6 +98,7 @@ results proved in Lean, written a second time and tested over small cases
   can a wrong be superseded                        #230        holds in all 256 cases
   uses, signs and two takers among the rules of force #231        holds in all 768 cases
   the last water hole                              #232        holds in all 67888 cases
+  serious harm short of death                      #233        holds in all 13176 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

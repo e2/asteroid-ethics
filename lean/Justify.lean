@@ -21122,3 +21122,41 @@ theorem what_is_left (cuts dies : Bool) : model cuts dies ≠ true ↔ cuts = tr
 theorem fading (claim turnsOn : Bool → Prop) (basis : ∀ taken, claim taken ↔ turnsOn taken) (before : turnsOn false) (after : ¬ turnsOn true) : ¬ (claim true ↔ claim false) := fun h => after ((basis true).1 (h.2 ((basis false).2 before)))
 
 end AE.WaterHole
+
+/-! ## Serious harm short of death (#233)
+
+#215 keeps an owner from stopping a taker that would surely die of it. #167 counts more losses than death: a function of the body, and great pain. Kinds of loss in one order: 0 goods, 1 a function or great pain, 2 life. `t`: what the taker would lose by being stopped; `o`: what the owner would by the taking.
+* By one measure for both results, a taker may not be stopped if it would lose more than the owner in what counts (`short_of_death`, `worse_only`).
+* To count death alone would let a thief's arm be broken for an apple (`death_only`).
+* To count goods as well changes nothing between two that lose goods (`goods_too`). -/
+
+namespace AE.Harm
+
+open AE.Kinds
+
+/-- **Short of death too**: whoever would lose a function by being stopped may not be, where the owner loses goods. -/
+theorem short_of_death : ¬ Within (fun k => 0 < k) (fun k => k ≤ 1) (fun k => k ≤ 0) := fun w => absurd ((up_to_degree 1 0).1 w) (by decide)
+
+/-- **Only if it is worse off**: stopping is at fault exactly if the taker would lose more, in this order, than the owner. -/
+theorem worse_only (t o : Nat) : ¬ Within (fun k => 0 < k) (fun k => k ≤ t) (fun k => k ≤ o) ↔ o < t := by rw [up_to_degree]; exact Nat.not_le
+
+/-- **Death only**: a measure on which nothing but life counts finds no fault in breaking a thief's arm for its apple. -/
+theorem death_only : Within (fun k => k = 2) (fun k => k = 1) (fun k => k = 0) := by
+  rw [proportion]
+  intro k c f
+  subst c
+  exact absurd f (by decide)
+
+/-- **Goods too**: whatever counts, to stop a taker that loses only goods is no fault, since the owner would lose goods. -/
+theorem goods_too (counts : Nat → Prop) : Within counts (fun k => k = 0) (fun k => k = 0) := (proportion _ _ _).2 fun _ _ f => f
+
+/-- Whether another may drink, with enough for all if the first draw less: if that takes nothing from them, or it would be worse off than they in what counts. -/
+def mayDrink (cuts : Bool) (t o : Nat) : Prop := cuts = false ∨ o < t
+
+/-- **Only goods are left**: where the first would lose none but goods, this parts from "share in want" exactly where the others would lose none but goods either. -/
+theorem only_goods_left (cuts : Bool) (t : Nat) : ¬ mayDrink cuts t 0 ↔ cuts = true ∧ t = 0 := by
+  cases cuts
+  · simp [mayDrink]
+  · simp [mayDrink]
+
+end AE.Harm

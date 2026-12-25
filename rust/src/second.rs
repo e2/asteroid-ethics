@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#232). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#233). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3433,6 +3433,47 @@ fn water_hole() -> Check {
     Ok(cases)
 }
 
+/// Serious harm short of death (#233). What the taker would lose by being stopped and the owner by the taking, as sets of three kinds (goods, a function, life) with every
+/// choice of which count: stopping is at fault if it takes a kind that counts from the taker that the taking wouldn't take from the owner. Counting life alone lets an arm be
+/// broken for an apple, and counting goods changes nothing between two that lose goods. Then a taker that needs something each round, from an owner that keeps what it needs
+/// itself: the owner never goes short, however long it lasts.
+fn harm_short_of_death() -> Check {
+    let mut cases = 0;
+    let up_to = |degree: u32| (1u32 << (degree + 1)) - 1;
+    for counts in 0..8u32 {
+        for (t, o) in (0..3).flat_map(|t| (0..3).map(move |o| (t, o))) {
+            cases += 1;
+            let at_fault = counts & up_to(t) & !up_to(o) != 0;
+            if counts == 6 && at_fault != (o < t) {
+                return fail("worse off in what counts", (t, o));
+            }
+            if at_fault && t == 0 {
+                return fail("goods against goods", (counts, o));
+            }
+            // a function for an apple: life alone counts no fault in it, and what counts in both results does
+            if (t, o) == (1, 0) && at_fault != (counts >> 1 & 1 == 1) {
+                return fail("an arm for an apple", counts);
+            }
+        }
+    }
+    for (store, keeps, comes, needs, rounds) in (0..=12u32).flat_map(|s| (0..=6u32).flat_map(move |k| (0..=3u32).flat_map(move |c| (1..=3u32).flat_map(move |n| (1..=12u32).map(move |r| (s, k, c, n, r)))))) {
+        cases += 1;
+        let mut has = store;
+        let mut debt = 0;
+        for _ in 0..rounds {
+            has += comes;
+            if has >= keeps + needs {
+                has -= needs;
+                debt += needs;
+            }
+        }
+        if store >= keeps && has < keeps || has + debt != store + comes * rounds {
+            return fail("the owner goes short", (store, keeps, comes, needs, rounds));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3717,7 +3758,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 97] = [
+    let checks: [(&str, &str, fn() -> Check); 98] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3815,6 +3856,7 @@ pub fn report() -> String {
         ("can a wrong be superseded", "#230", superseded),
         ("uses, signs and two takers among the rules of force", "#231", uses_together),
         ("the last water hole", "#232", water_hole),
+        ("serious harm short of death", "#233", harm_short_of_death),
     ];
     for (what, result, check) in checks {
         out += &match check() {
