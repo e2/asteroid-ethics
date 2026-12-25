@@ -114,6 +114,7 @@ results proved in Lean, written a second time and tested over small cases
   the later results together                       #246        holds in all 240 cases
   a drone in an empty room                         #247        holds in all 300 cases
   every rule on conduct in one table               #248        holds in all 9536 cases
+  several at once                                  #249        holds in all 16740 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

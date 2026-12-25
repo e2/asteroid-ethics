@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#248). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#249). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4276,6 +4276,133 @@ fn one_table() -> Check {
     Ok(cases)
 }
 
+/// What one of two that want the same thing may do to the other (#249). `thing`: 0 it is its own, 1 a well that both surely have a use of, 2 a third's empty room, 3 a third's
+/// bread, 4 the other's. `first`: 0 itself surely, 1 the other surely, 2 not sure, or together. `word`: whom the third gave it to, 0 nobody, 1 itself, 2 the other.
+/// `cost`: what it loses if the other isn't stopped, `sure`: that it does.
+#[derive(Clone, Copy, Debug)]
+struct Rivals {
+    thing: u8,
+    first: u8,
+    word: u8,
+    cost: u8,
+    sure: bool,
+    force: u8,
+}
+
+/// The table of #248 asked about the other, that was told and comes on all the same; nothing if the other does nothing that is forbidden.
+fn against_rival(r: &Rivals) -> bool {
+    let own = r.thing == 0 || r.word == 1;
+    let life = r.cost == 3;
+    let f = Facts { on: 0, guards: false, why: 1, is: 0, doing: 0, stake: if life && r.sure { 3 } else { 0 }, may_die: life && !r.sure, dies: true, worse: 0, barred: false, milder: false, clear: true, force: r.force };
+    if own || (r.thing == 1 && r.first == 0 && r.cost > 0) {
+        one_rule(&f)
+    } else {
+        // in another's room whoever is in first has no title to defend, and has its life
+        r.thing == 2 && r.word == 0 && r.first == 0 && life && one_rule(&Facts { why: 0, is: u8::from(!r.sure), stake: 3, may_die: false, dies: false, ..f })
+    }
+}
+
+/// Several at once (#249). Two that want one thing: as written #229 and #113 (whoever has no title may stop nobody) clash with #160 and #169 (whoever costs one its life may be
+/// stopped) over a third's empty room; mended never may both use force. Then an act on several: asked one by one whether somebody else would do, either nobody may be touched or
+/// more than need be; asked of all of them together some choice is always left.
+fn several_at_once() -> Check {
+    let (mut cases, mut clashing) = (0u64, 0);
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    for code in 0..5 * 3 * 3 * 9 * 4 * 4u32 {
+        let (thing, first, word) = ((code % 5) as u8, (code / 5 % 3) as u8, (code / 15 % 3) as u8);
+        let (ca, cb) = ([0, 1, 3][(code / 45 % 3) as usize], [0, 1, 3][(code / 135 % 3) as usize]);
+        let (sa, sb, force) = (code / 405 % 2 == 0, code / 810 % 2 == 0, (code / 1620) as u8);
+        if (word > 0 && thing != 2 && thing != 3) || force == 1 {
+            continue;
+        }
+        cases += 1;
+        let a = Rivals { thing, first, word, cost: ca, sure: sa, force };
+        let b = Rivals { thing: [4, 1, 2, 3, 0][thing as usize], first: [1, 0, 2][first as usize], word: [0, 2, 1][word as usize], cost: cb, sure: sb, force };
+        let may = against_rival(&a);
+        if may && against_rival(&b) {
+            return fail("both may use force", (a, b));
+        }
+        // as written
+        let mut says: Vec<(u32, bool)> = vec![];
+        let third = (thing == 2 || thing == 3) && word == 0;
+        if third {
+            says.push((229, false));
+        }
+        if thing == 2 && word == 0 {
+            says.push((113, false));
+            if first == 0 && ca == 3 && sa {
+                says.push((160, true));
+            }
+            if first == 0 && ca == 3 && !sa && force == 0 {
+                says.push((169, true));
+            }
+        }
+        if word == 2 || thing == 4 {
+            says.push((229, false));
+        }
+        if thing == 1 && first != 0 {
+            says.push((231, false));
+        }
+        if force == 0 && (word == 1 || thing == 0 || (thing == 1 && first == 0 && ca > 0)) {
+            says.push((if thing == 1 { 231 } else { 226 }, true));
+        }
+        let (yes, no): (Vec<_>, Vec<_>) = says.into_iter().partition(|s| s.1);
+        if !yes.is_empty() && !no.is_empty() {
+            clashing += 1;
+            clashes.extend(yes.iter().flat_map(|x| no.iter().map(move |y| (x.0, y.0))));
+        }
+        // mended: life goes before the want of a title, and nothing else changes
+        let mended = if yes.is_empty() { may && no.is_empty() && force > 0 } else { true };
+        if may != mended {
+            return fail("the table on two", (a, yes, no, may));
+        }
+    }
+    // several that could be put out, or stopped: what the table says of each, whether by its own wrong, and how much it helps
+    let base = Facts { on: 0, guards: false, why: 1, is: 0, doing: 0, stake: 0, may_die: false, dies: true, worse: 0, barred: false, milder: false, clear: true, force: 0 };
+    let danger = Facts { why: 0, dies: false, stake: 3, ..base };
+    let inside = [
+        base,                                             // a burglar that is left no worse
+        Facts { doing: 2, ..base },                       // a castaway, no worse
+        Facts { doing: 2, worse: 2, ..base },             // a castaway, worse
+        Facts { doing: 1, ..base },                       // a guest that can't live outside
+        Facts { doing: 1, dies: false, ..base },          // a guest that can
+        Facts { on: 1, guards: true, doing: 2, ..base },  // the owner's own child
+    ];
+    let dangers = [Facts { force: 3, ..danger }, danger, Facts { doing: 1, force: 2, ..danger }, Facts { doing: 1, force: 3, ..danger }, Facts { on: 1, doing: 1, ..danger }, Facts { is: 2, doing: 1, ..danger }];
+    let (mut stuck, mut too_many, mut choice) = (0, 0, 0);
+    for roster in [inside, dangers] {
+        for code in 0..6 * 6 * 6 * 8 * 4u32 {
+            let who = [code % 6, code / 6 % 6, code / 36 % 6].map(|k| roster[k as usize]);
+            let helps = |i: usize| 1 + (code / 216 >> i & 1);
+            let need = code / 1728 + 1;
+            cases += 1;
+            let lets = |i: usize| one_rule(&who[i]);
+            let sum = |s: u32| (0..3).filter(|i| s >> i & 1 == 1).map(helps).sum::<u32>();
+            let enough = |s: u32| (0..3).all(|i| s >> i & 1 == 0 || lets(i)) && sum(s) >= need;
+            let all: u32 = (0..3).filter(|i| lets(*i)).map(|i| 1 << i).sum();
+            let blameless: u32 = (0..3).filter(|i| who[*i].doing != 0).map(|i| 1 << i).sum();
+            let proper = |x: u32, y: u32| x & y == x && x != y;
+            let permitted: Vec<u32> = (1..8).filter(|s| enough(*s) && !(1..8).any(|t| enough(t) && (proper(t, *s) || proper(t & blameless, s & blameless)))).collect();
+            if permitted.is_empty() == enough(all) {
+                return fail("some choice is left", (who, need));
+            }
+            if !enough(all) {
+                continue;
+            }
+            choice += u32::from(permitted.len() > 1);
+            // one by one: nobody that somebody else could stand in for, or everybody whom the table lets go
+            let needed: u32 = (0..3).filter(|i| all >> i & 1 == 1 && !enough(all & !(1 << i))).map(|i| 1 << i).sum();
+            stuck += u32::from(!enough(needed));
+            too_many += u32::from(!permitted.contains(&all));
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(160, 113), (160, 229), (169, 113), (169, 229)] || (cases, clashing, stuck, too_many, choice) != (16740, 24, 3954, 4935, 2220) {
+        return fail("several at once", (cases, clashing, stuck, too_many, choice, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4560,7 +4687,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 113] = [
+    let checks: [(&str, &str, fn() -> Check); 114] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4674,6 +4801,7 @@ pub fn report() -> String {
         ("the later results together", "#246", later_results_together),
         ("a drone in an empty room", "#247", drone_in_a_room),
         ("every rule on conduct in one table", "#248", one_table),
+        ("several at once", "#249", several_at_once),
     ];
     for (what, result, check) in checks {
         out += &match check() {

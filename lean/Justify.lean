@@ -21707,3 +21707,34 @@ theorem goods_alone {W : Type} (possible : W → Prop) (takes saves : W → Nat)
 theorem may_bars {W : Type} (possible : W → Prop) (takes saves : W → Nat) (w : W) (p : possible w) (more : saves w < takes w) : ¬ However possible takes saves := fun h => Nat.not_le_of_lt more (h w p)
 
 end AE.Table
+
+/-! ## Several at once (#249)
+
+Two that want one thing, and one act that touches several.
+* Whoever comes in second and would cost the first its life may be kept out by the first, and never the other way round (`never_both`).
+* "Would somebody else do instead?" asked of each by itself lets nobody be touched where any one would do (`each_barred`). Asked of a choice as a whole it leaves one, as long as any would do (`some_choice`). -/
+
+namespace AE.Several
+
+variable {R W : Type}
+
+/-- `x` may keep `y` out: surely `y` comes later, and its coming may cost `x` its life. -/
+def KeepOut (poss : W → Prop) (later costs : W → R → R → Prop) (x y : R) : Prop := (∀ w, poss w → later w y x) ∧ ∃ w, poss w ∧ costs w y x
+
+/-- **Never may both**, though each may cost the other its life. -/
+theorem never_both (poss : W → Prop) (later costs : W → R → R → Prop) (asym : ∀ w x y, later w x y → ¬ later w y x) (x y : R) : ¬ (KeepOut poss later costs x y ∧ KeepOut poss later costs y x) :=
+  fun ⟨⟨a, w, p, _⟩, b, _⟩ => asym w x y (b w p) (a w p)
+
+/-- **Each barred by the other**: if one is spared as soon as another would do, and any one of two would do, both are spared and nothing may be done. -/
+theorem each_barred (would may : R → Prop) (spared : ∀ x y, x ≠ y → would y → ¬ may x) (x y : R) (ne : x ≠ y) (wx : would x) (wy : would y) : ¬ may x ∧ ¬ may y :=
+  ⟨spared x y ne wy, spared y x ne.symm wx⟩
+
+/-- **Some choice is left**: of the choices that would do there is one that no lighter one could replace. -/
+theorem some_choice {C : Type} (would : C → Prop) (lighter : C → C → Prop) (wf : WellFounded lighter) (c : C) (h : would c) : ∃ d, would d ∧ ∀ e, lighter e d → ¬ would e := by
+  induction c using wf.induction with
+  | _ c ih =>
+    by_cases l : ∃ e, lighter e c ∧ would e
+    · obtain ⟨e, le, we⟩ := l; exact ih e le we
+    · exact ⟨c, h, fun e le we => l ⟨e, le, we⟩⟩
+
+end AE.Several

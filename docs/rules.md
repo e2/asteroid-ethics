@@ -41,11 +41,25 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 
 *The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may use an empty room, and may be put out to die when the owner needs it, though it did nothing wrong (#246). So may a child that nobody guards and nobody there will take (#247).
 
+## Several at once (#249)
+
+**Two that want the same thing**
+
+| The thing | What one may do to the other |
+|---|---|
+| is its own, or was given to it | the table above |
+| is a well that both used | whoever surely came first may keep the other off (#231) |
+| is a third's empty room | whoever is in first may keep out a second whose coming would cost it its life; hold it off, and no more, if it only may. For comfort: nothing |
+| is a third's bread | nothing (#229) |
+| any of these but the first, when nobody surely came first | nothing |
+
+**One act that touches several.** The table has to permit it for each. Nobody is touched that could be left out, and nobody that did no wrong where one that did would do instead. Of the choices left, whoever acts may take any. Losses aren't added up over people: each is asked what it would lose, against what is saved.
+
 ## What it doesn't hold
 
 - **Who pays afterwards**: #115, #119, #155, #189.
 - **Contracts, debts and communities**: a word given may permit more (#18, #53).
 - **Guardians and what they send a drone to do**: #190 has its own check.
-- **Several at once.** One acts, on one. Two that starve (#229), a well (#231) and two castaways for one room aren't asked together.
+- **More than two that want one thing**, and an act that uses different force on each.
 - **How the facts are told.** What is sure, what would have been without the act, and what counts as milder are inputs. So is what a loss is worth where two are of the same kind.
 - **Rivals.** Need, the line at acting, a room kept open: [criticisms.md](criticisms.md) and [inquiry](../inquiry/README.md).
