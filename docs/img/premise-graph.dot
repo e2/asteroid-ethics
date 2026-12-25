@@ -232,6 +232,7 @@ digraph premises {
   "#207" [fillcolor="#dddddd", color="#555555", label=<<b>#207</b><br/>Claims on what<br/>others have to spare>];
   "#208" [fillcolor="#dddddd", color="#555555", label=<<b>#208</b><br/>What neglect silences>];
   "#209" [fillcolor="#dddddd", color="#555555", label=<<b>#209</b><br/>"I answer whatever<br/>reaches me">];
+  "#210" [fillcolor="#dddddd", color="#555555", label=<<b>#210</b><br/>Being heard some day>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1372,6 +1373,12 @@ digraph premises {
   "R25" -> j180 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R33" -> j180 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j180 -> "#209" [color="#2b62b5", penwidth=1.3];
+  j181 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R13" -> j181 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j181 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j181 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j181 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j181 -> "#210" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

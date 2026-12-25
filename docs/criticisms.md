@@ -312,6 +312,8 @@ objection can be read that way (the reading is ours). The rival is consistent, b
 - *For bodies it fails R18.* A robot that isn't arguing may be taken hold of, and one that is held never starts (`never_starts`). Each step is permitted, and the robot
   never argues.
 
+**Now, and not some day (#210).** To be heard after one has been used is to be heard too late: nothing of the act is otherwise for it (`too_late`), whoever may be gone by then isn't surely heard at all (`sure_only_now`), and the loss is one that nothing undoes (#167, `before_use`). A critic has to hold that a time of service can be made good, as the use of a thing can.
+
 **For bodies, no dialogue that wasn't held (#193).** The criticism says that the counterfactual is written into self-ownership. There is now a road without it. A rule is justified to somebody only if that one can be heard: some way to object, now, is left it whatever others may lawfully do. That asks what the rule *permits*, and not what would have been said in a
 dialogue that never took place. Every way uses the body, so nobody else may use it (`body_secure`).
 - *Awake and silent* is covered. A rule that gives a body to its robot only while it argues lets others take hold of it before it has said a word, and then it isn't heard. So Murphy and Callahan's reading fails here without counting a possible dialogue, and without R18.

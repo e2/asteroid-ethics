@@ -69,7 +69,7 @@ approach, and Kinsella's comes close to it (2006). It changes when new means let
 The body is in every way of objecting there is. So under P1 each body is its robot's alone (`body_from_openness`), with one amendment that we come to.
 
 Two clauses of P1 matter here. Without "whatever others may lawfully do" one is heard by luck: the master happens to let the slave speak (`by_luck`). And "now" is meant. If it were enough that everybody is heard some day, a body might be taken for a while, though every lasting error came out in the end
-(`some_day`, `not_later`). The ground for it is that the claim is made, and acted on, now (`whenever`). This is where Murphy and Callahan's reading parts from ours. A rule that gives somebody its body only while it is arguing lets it be seized before
+(`some_day`, `not_later`). The ground for it is that the claim is made, and acted on, now (`whenever`). Until an objection is heard, the act goes on alike whether it is good or not (`same_either_way`), and whoever may be gone tomorrow is surely heard only today (`sure_only_now`). What can be made good may wait for its hearing, and a dispute over a thing often can. To be used against one's will is a loss nothing undoes, so there the hearing has to come first (`before_use`). A critic has to say that a time of service can be paid for like the hire of a thing. This is where Murphy and Callahan's reading parts from ours. A rule that gives somebody its body only while it is arguing lets it be seized before
 it speaks, and then it isn't heard.
 
 *A second kidney.* One could object without it, so is it safe? Whoever takes it has to use the body it is in, and that is in every way of objecting. So nobody may take any part, needed or not (`no_part_alone`). A part that comes off without touching the rest isn't covered by this (`comes_off`), and is to be treated as a thing.
@@ -200,7 +200,7 @@ That premise follows from *publicity*, that a justified rule permits its own adv
 | What is claimed | rests on | who may still disagree |
 |---|---|---|
 | nobody can claim that a rule is right which silences somebody | P1 | the egoist, who says only that it suits it; whoever holds that answering what reaches it is enough |
-| each body is its robot's, while it does nothing that may be forbidden | P1; asleep, R23 | whoever says that being heard later is enough |
+| each body is its robot's, while it does nothing that may be forbidden | P1; asleep, R23 | whoever says that being heard later is enough, since service can be paid for |
 | defence, and its end with the attack | P1, with P2 and P3 for which conduct ends it | whoever would punish; whoever would forbid all force |
 | first possession | P1, P2, P3, so R31 and R27 | need; ownership in common |
 | no tribute, no forced service | P1, P2 of bodies, P3, so R31 | need, within bounds |

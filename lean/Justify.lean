@@ -20217,3 +20217,42 @@ theorem sure_iff_heard (answered : O → Prop) (o : O) (hard : ¬ answered o) (h
   · exact fun h has ready r o k => ready o ⟨r, h r, k⟩
 
 end AE.Reaches
+
+/-! ## Heard some day (#210)
+
+"One must be heard, but later will do." An act goes on from round `s` to `e`, and is stopped once a good objection is heard, at `h`.
+* What was done before the hearing is the same whether the objection was good or not (`same_either_way`), so one heard when the act is over changes nothing of it (`too_late`).
+* Where anybody might be gone after this round, one is surely heard only if it is heard now (`sure_only_now`). A promise to hear it some day is never seen to be broken (`always_tomorrow`).
+* If each round of the use is a loss that can't be made good, a hearing is in time (#208) exactly if no use comes before it (`before_use`). -/
+
+namespace AE.SomeDay
+
+/-- The act is going on in round `t`. -/
+def Goes (s e h : Nat) (good : Prop) (t : Nat) : Prop := s ≤ t ∧ t < e ∧ ¬ (good ∧ h ≤ t)
+
+/-- **Before the hearing, good and bad objections fare alike.** -/
+theorem same_either_way (s e h : Nat) (t : Nat) (l : t < h) (good : Prop) : Goes s e h good t ↔ s ≤ t ∧ t < e :=
+  ⟨fun g => ⟨g.1, g.2.1⟩, fun g => ⟨g.1, g.2, fun k => by have := k.2; omega⟩⟩
+
+/-- **Heard when it is over**: nothing of the act is otherwise for it. -/
+theorem too_late (s e h : Nat) (over : e ≤ h) (good : Prop) (t : Nat) : Goes s e h good t ↔ s ≤ t ∧ t < e :=
+  ⟨fun g => ⟨g.1, g.2.1⟩, fun g => ⟨g.1, g.2, fun k => by have := k.2; have := g.2; omega⟩⟩
+
+/-- **Surely heard only now**: if for all anybody can tell this round may be its last. -/
+theorem sure_only_now {W : Type} (there : W → Nat → Prop) (now : ∀ w, there w 0) (w0 : W) (last : ∀ t, 0 < t → ¬ there w0 t) (heard : Nat → Prop) : (∀ w, ∃ t, heard t ∧ there w t) ↔ heard 0 := by
+  constructor
+  · intro h
+    obtain ⟨t, ht, a⟩ := h w0
+    rcases Nat.eq_zero_or_pos t with e | p
+    · exact e ▸ ht
+    · exact absurd a (last t p)
+  · exact fun h w => ⟨0, h, now w⟩
+
+/-- **Always tomorrow**: however long it has waited, that it will be heard some day still fits. -/
+theorem always_tomorrow (n : Nat) : ∃ heard : Nat → Prop, (∀ t, t ≤ n → ¬ heard t) ∧ ∃ t, heard t := ⟨fun t => t = n + 1, fun t l e => by omega, n + 1, rfl⟩
+
+/-- **Heard before it is used**: if each round of use loses something for good, that is what being heard in time comes to. -/
+theorem before_use (lost used : Nat → Prop) (each : ∀ t, used t → lost t) (h : Nat) (inTime : ∀ t, lost t → h ≤ t) : ∀ t, t < h → ¬ used t :=
+  fun t l u => (AE.Silenced.in_time lost h).1.1 inTime t l (each t u)
+
+end AE.SomeDay

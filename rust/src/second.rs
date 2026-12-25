@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#209). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#210). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2435,6 +2435,33 @@ fn what_reaches() -> Check {
     Ok(cases)
 }
 
+/// Heard some day (#210): acts of up to six rounds, a hearing in any round, objections good and bad: until the hearing both fare alike, and one heard when the act
+/// is over changes nothing. And every set of rounds in which one is heard, every length its life may turn out to have: it is surely heard exactly if it is now.
+fn heard_some_day() -> Check {
+    let mut cases = 0;
+    let goes = |s: u32, e: u32, h: u32, good: bool, t: u32| s <= t && t < e && !(good && h <= t);
+    for s in 0..=6u32 {
+        for e in s..=6 {
+            for h in 0..=7u32 {
+                cases += 1;
+                let differ = (0..7).find(|&t| goes(s, e, h, true, t) != goes(s, e, h, false, t));
+                if differ.is_some_and(|t| t < h) || (e <= h && differ.is_some()) || (s < e && h < e && differ.is_none()) {
+                    return fail("either way", (s, e, h));
+                }
+            }
+        }
+    }
+    for heard in 0..256u32 {
+        cases += 1;
+        // Its last round may be any, this one included.
+        let sure = (0..8u32).all(|last| (0..=last).any(|t| heard >> t & 1 == 1));
+        if sure != (heard & 1 == 1) {
+            return fail("surely", heard);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2719,7 +2746,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 74] = [
+    let checks: [(&str, &str, fn() -> Check); 75] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2794,6 +2821,7 @@ pub fn report() -> String {
         ("claims on what others have to spare", "#207", surplus_claims),
         ("what neglect silences", "#208", silencing),
         ("I answer whatever reaches me", "#209", what_reaches),
+        ("being heard some day", "#210", heard_some_day),
     ];
     for (what, result, check) in checks {
         out += &match check() {
