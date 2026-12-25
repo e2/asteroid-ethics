@@ -156,9 +156,10 @@ They hold for whoever takes part in looking for such an ethic. They follow from 
 2. **Ask only for the change that it forces.** A gap in an argument doesn't show that its conclusion is false.
 3. **A rival comes with its own premises,** and is held to the standard that it holds the other to.
 4. **Say what is assumed.** A premise that is named as one is no error. Calling it proved is.
-5. **Don't ask others to stop looking** unless you have shown that there is nothing to find. You may ask them to look *in another way*, if theirs wrongs somebody.
-6. **Unanswered isn't refuted, and dismissed isn't false.** What changes nothing now is kept in a list, since it may show where to look, and may be shown later.
-7. **The same goes for the defence.** "You haven't refuted it" doesn't show that a proposal is right, and gives nobody leave to force it on others.
+5. **A question isn't a criticism.** "What does this rest on?" needs no ground, and has to be answered once. "On a premise" is an answer. Whoever isn't content with it has to show something, as in 1.
+6. **Don't ask others to stop looking** unless you have shown that there is nothing to find. You may ask them to look *in another way*, if theirs wrongs somebody.
+7. **Unanswered isn't refuted, and dismissed isn't false.** What changes nothing now is kept in a list, since it may show where to look, and may be shown later.
+8. **The same goes for the defence.** "You haven't refuted it" doesn't show that a proposal is right, and gives nobody leave to force it on others. To call a proposal certain, basic or finished blocks the search as much as to say that nothing can be found; of the four ways in which Peirce says that inquiry is blocked, three are a proposer's ([literature](literature.md)).
 
 ## Four ideas that didn't hold up, or only in part
 
@@ -178,7 +179,8 @@ go through what the ethics that may be right permit. What all of them say can be
 
 1. **Nobody may hinder the search by force** (`no_leave_to_hinder`). All of them forbid it. The dead look for nothing, so killing whoever may look for it is the plainest case, one as well as a whole people. It needs no reckoning of what the victim would have found.
 2. **To look for it is wrong by none of them** (`looking_is_never_wrong`), in ways that use nothing of others. An ethic that forbids looking could be found only by breaking it, so it binds nobody.
-3. **Whoever could have looked and didn't has no excuse** (`looking_excuses`). One answers for a norm that one broke and knew, or could have found. To look never makes one answer for more, and not to look may. Whoever couldn't have found it, for want of means or of wit, doesn't answer for it.
+3. **Whoever saw that there may be such a norm, could have looked, and didn't, has no excuse** (`looking_excuses`). To look never makes one answer for more, and not to look may. Whoever couldn't have found it, for want of means or of wit, doesn't answer for it, nor does one to whom it never occurred that there was something to look for (`never_saw`).
+   This part is disputed. Some hold that one answers for one's ignorance only if one *knew* that not looking was wrong ([literature](literature.md)). For them it is a proposal and not a result.
 
 *An earlier version of this page said that a wager on an unknown duty would forbid the search as well as ask for it. That was wrong:* by the second part it goes one way only.
 
@@ -195,6 +197,10 @@ on who may use what, so one is needed. (That a planner lacks the prices to recko
 
 *Machines.* One that can look for the ethic by reasons can follow reasons. Then it is one of those the ethic would be for, and the work isn't pointless without anybody else.
 
+## Who has said it before
+
+[literature.md](literature.md): Peirce, Lakatos, Bartley, Godden and Walton, Friedman, and the dispute on culpable ignorance, with what each agrees with and what tells against this page.
+
 ## Applied to the criticisms of Asteroid Ethics
 
 See [sorted.md](sorted.md): nothing known rejects the model now, several of its premises face a rival at the same standard, and a bare "this seems wrong" needs no more than a place in the list.
@@ -202,7 +208,8 @@ See [sorted.md](sorted.md): nothing known rejects the model now, several of its 
 ## Limits
 
 - **What was shown is an input.** Whether an argument really shows a clash or a gap is the work itself, and no table does it.
-- *Clash* is said of the proposal as a whole. What is left after a premise is dropped is a new proposal.
+- *Clash* is said of the proposal as a whole. What is left after a premise is dropped is a new proposal. To reject one isn't to stop working on it: it may be set aside and mended. What it can't do meanwhile is settle anything, since from a clash anything follows.
+- *The four suppositions aren't beyond criticism.* They can't be denied by way of a criticism without giving up its ground, which is less. Whether everything can be open to criticism at once, this standard included, is an old dispute ([literature](literature.md)), and isn't settled here.
 - *"The same standard"* has to be named by whoever compares: the same tests, and the premises listed on both sides.
 - An argument that starts from the four suppositions and derives a contradiction from them would hit every proposal and every criticism alike. It would count, and isn't modelled.
 - A clear case that seems wrong to nearly everybody is no proof here. Whoever thinks that such cases can show something has to say how; then they enter as a premise. The project's own rule for them is [#165](../docs/premises.md).

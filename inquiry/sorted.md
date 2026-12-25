@@ -52,6 +52,9 @@ Sixteen of the 26 in [open.md](../docs/open.md) aren't settled in full: 014, and
 
 ## What is worth doing next
 
-Every rival in part 2 has now been set beside the model, but for one: **claims that count only while somebody is there to press them**, against R23.
+Two rivals of part 2 are still owed a full comparison:
 
-What comes nearest to part 1 is a reading (#242). A norm binds only whom it leaves able to find it, "whatever others may lawfully do". Read plainly, title then doesn't bind a castaway with nowhere to go. The model reads it by the measure of #237. **If that reading fails, this is a `clash`** between R38 and title for everybody.
+- **Claims that count only while somebody is there to press them**, against R23.
+- **Caution between norms**, for the line at acting. Guerrero (2007, [literature](literature.md)): where one course may be a grave wrong and nothing of weight speaks for it, don't take it, also if one doubts that it is wrong. He applies it to killing animals. #168 counts doubts about whether somebody will *argue*, and none about whether arguing is the right line. This is the newest challenge to that line, and has not been answered.
+
+What came nearest to part 1 was a reading of R38 (#242). It has a ground now that doesn't use title (#243), so it isn't a `clash`; it is a reading, adopted for now.

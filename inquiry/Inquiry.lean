@@ -76,13 +76,16 @@ theorem not_yet_a_duty {N A : Type} (mayBe : N → Prop) (asks : N → A → Pro
 /-- **An ethic that forbids the search binds nobody.** A norm that can be found only by breaking it isn't left to be found. So if a norm binds only where looking for it is permitted, looking is wrong by none that binds. -/
 theorem looking_is_never_wrong {N : Type} (binds : N → P → Prop) (letsLook : N → Prop) (found : ∀ n p, binds n p → letsLook n) (n : N) (p : P) (b : binds n p) : letsLook n := found n p b
 
-/-- What one answers for: a norm it broke, and knew, or could have found and didn't look for. -/
-def AnswersFor {N : Type} (broke known findable : N → Prop) (looked : Prop) (n : N) : Prop := broke n ∧ (known n ∨ (findable n ∧ ¬ looked))
+/-- What one answers for: a norm it broke, and knew, or could have found, having seen that there may be one, and didn't look for. -/
+def AnswersFor {N : Type} (broke known findable : N → Prop) (saw looked : Prop) (n : N) : Prop := broke n ∧ (known n ∨ (findable n ∧ saw ∧ ¬ looked))
 
-/-- **To look never makes one answer for more**, and not to look may. -/
-theorem looking_excuses {N : Type} (broke known findable : N → Prop) (n : N) : (AnswersFor broke known findable True n → AnswersFor broke known findable False n) ∧ (broke n → ¬ known n → findable n → AnswersFor broke known findable False n ∧ ¬ AnswersFor broke known findable True n) := by
+/-- **To look never makes one answer for more**, and not to look may, once one has seen that there may be something to find. -/
+theorem looking_excuses {N : Type} (broke known findable : N → Prop) (saw : Prop) (n : N) : (AnswersFor broke known findable saw True n → AnswersFor broke known findable saw False n) ∧ (broke n → ¬ known n → findable n → saw → AnswersFor broke known findable saw False n ∧ ¬ AnswersFor broke known findable saw True n) := by
   simp only [AnswersFor, not_true_eq_false, and_false, or_false, not_false_eq_true, and_true]
-  exact ⟨fun h => ⟨h.1, Or.inl h.2⟩, fun b k f => ⟨⟨b, Or.inr f⟩, fun h => k h.2⟩⟩
+  exact ⟨fun h => ⟨h.1, Or.inl h.2⟩, fun b k f s => ⟨⟨b, Or.inr ⟨f, s⟩⟩, fun h => k h.2⟩⟩
+
+/-- **It never crossed its mind**: whoever didn't know the norm, nor that there may be one, doesn't answer for not having looked. -/
+theorem never_saw {N : Type} (broke known findable : N → Prop) (saw looked : Prop) (n : N) (k : ¬ known n) (s : ¬ saw) : ¬ AnswersFor broke known findable saw looked n := fun h => h.2.elim k fun f => s f.2.1
 
 /-- **Nobody can be told to be the one that is needed.** If for all that was shown it may be the one or the other who finds it, that it is any one hasn't been shown. -/
 theorem nobody_is_the_one (finds : W → P) (shown : W → Prop) (w w' : W) (s : shown w) (s' : shown w') (ne : finds w ≠ finds w') : ¬ ∃ p, ∀ v, shown v → finds v = p := fun ⟨_, h⟩ => ne ((h w s).trans (h w' s').symm)
