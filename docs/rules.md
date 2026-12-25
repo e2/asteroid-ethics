@@ -39,6 +39,8 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **It is another's, who needs it or would find it used up** | left alone (#194) |
 | **It surely was let go, or nobody is left whose it is** | used, and used up (#223) |
 
+*The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may use an empty room, and may be put out to die when the owner needs it, though it did nothing wrong (#246). So may a child that nobody guards and nobody there will take (#247).
+
 ## What it doesn't hold
 
 - **Who pays afterwards**: #115, #119, #155, #189.

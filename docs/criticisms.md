@@ -169,7 +169,7 @@ reading (R18′), which was the model's until then and which a community may sti
 | What one needs to live | no (since #237) | nobody; a guardian owes it to its drone, and whoever holds somebody to the one it holds | `put_back` (#237), `drained` (#200) |
 | What was lost is made good | yes, the certain loss | whoever did the wrong or wilfully let it happen, as far as it has anything | `certain` (#115), `neglect_only` (#155) |
 
-The first two are duties to leave alone. The hearing and the making good arise from one's own part in something. The other two would be duties to provide, and there are none, except of makers, of guardians and of whoever has agreed.
+A room that stands empty may be used by whoever needs it, until its owner does (#246). That is a leave and no guarantee: there may be no such room, or none within reach, and it ends when the owner comes. The first two are duties to leave alone. The hearing and the making good arise from one's own part in something. The other two would be duties to provide, and there are none, except of makers, of guardians and of whoever has agreed.
 
 *Who has no place, and what follows.* Everyone below keeps its body, may argue from wherever it is, and may take up whatever nobody owns.
 
