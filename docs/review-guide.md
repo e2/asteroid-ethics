@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -192,7 +192,7 @@ in a way the proofs can't show:
 | Whoever has a part in another's having no way to object owes it a hearing before anything is lost for good, and no more on that account | #208 | It says when neglect silences. Is it enough that a hearing comes in time? Has a bystander with the only voice really no part? |
 | A norm binds only whom it leaves able to find it out and to check it, whatever others may lawfully do | #213 | It gives each its body by any norm that binds everybody, whatever anybody claims. Is it enough to be told the norm? May a norm bind some and leave the others outside it? |
 | What force takes from somebody is what it would have had without the forbidden act that is being stopped, so a starving taker may be kept from another's bread | #236, #237 | It replaces an exception for hunger (#215) that let a wrong get its doer a protection. Somebody may starve beside a full store. Is the baseline the right one? |
-| Only the act that is being stopped is left out, and no old wrong; and it is left out whoever does it, a child too (*not yet confirmed*) | #237 | Without the first, an old wrong would make an outlaw. Without the second, whoever sends a child is protected. Is it too hard on a child that nobody looks after? |
+| Only the act that is being stopped is left out, and no old wrong; and it is left out whoever does it, a child too | #237 | Without the first, an old wrong would make an outlaw. Without the second, whoever sends a child is protected. Is it too hard on a child that nobody looks after? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
