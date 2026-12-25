@@ -21333,3 +21333,49 @@ def byBlame (blamed : Bool) (without withAct left : Nat) : Nat := if blamed then
 theorem through_a_child (without withAct left : Nat) (back : without ≤ left) (saved : left < withAct) : byBlame true without withAct left = 0 ∧ 0 < byBlame false without withAct left := by simp [byBlame, loss]; omega
 
 end AE.Dropped
+
+/-! ## Can need be shown without assuming it? (#238)
+
+Whoever says that the starving one is wronged has to say by what. Three ways to get that from arguing alone.
+* *"Whoever can't stay alive can't object."* If a rule has to leave everybody a voice whatever happens, none passes, since things can happen under any rule (`whatever_happens`). If only as far as some rule could, it asks for more than bread: for whatever the other can object without, a kidney and a day's work among them (`reaches_all`).
+* *"Whoever refuses contradicts itself."* It would have to grant, by refusing, what it refuses. What refusing needs is one's own voice, and the refusal leaves the other's as it was.
+* *From what any norm for everybody must be like.* Two rules meet the same conditions, decide every case and treat both alike; one lets need take the bread and the other doesn't. So these conditions prove neither (`proves_neither`), and whoever takes need into account has added something, as whoever leaves it out has (`acts_only`). -/
+
+namespace AE.Proof
+
+variable {R T Rule World : Type}
+
+/-- **Whatever happens**: if under any rule things can go so that somebody is silenced, no rule leaves everybody a voice whatever happens. -/
+theorem whatever_happens (heard : Rule → World → R → Prop) (chance : ∀ rule, ∃ w p, ¬ heard rule w p) : ¬ ∃ rule, ∀ w p, heard rule w p := fun ⟨r, h⟩ => let ⟨w, p, n⟩ := chance r; n (h w p)
+
+/-- **It reaches all**: if a thing is due because one can't object without it and the other can, then so is everything of which that is true, whatever it is. -/
+theorem reaches_all (due needs without_ : R → R → T → Prop) (ground : ∀ p q t, needs p q t → without_ p q t → due p q t) (kidney : T) (p q : R) (n : needs p q kidney) (w : without_ p q kidney) : due p q kidney := ground p q kidney n w
+
+/-- A rule for one loaf and two robots: who may have it, by who was first and who needs it. -/
+abbrev Loaf := Bool → (Bool → Bool) → Bool
+
+/-- **Alike for both**: with the robots renamed, the verdict is renamed. -/
+def Alike (rule : Loaf) : Prop := ∀ f n, rule (!f) (fun p => n (!p)) = !rule f n
+
+/-- Where need doesn't tell them apart, whoever was first has it. -/
+def FirstElse (rule : Loaf) : Prop := ∀ f n, n true = n false → rule f n = f
+
+/-- Title: whoever was first. -/
+def title : Loaf := fun f _ => f
+
+/-- Need: the other, if it needs the loaf and the first doesn't. -/
+def need : Loaf := fun f n => if n (!f) && !n f then !f else f
+
+/-- **It proves neither**: both treat the two alike, decide every case and agree where need says nothing, and they part over the starving one. -/
+theorem proves_neither : (Alike title ∧ FirstElse title) ∧ (Alike need ∧ FirstElse need) ∧ ∃ f n, title f n ≠ need f n := by
+  refine ⟨⟨fun _ _ => rfl, fun _ _ _ => rfl⟩, ⟨?_, ?_⟩, ⟨true, fun p => !p, by decide⟩⟩
+  · intro f n; cases f <;> cases ht : n true <;> cases hf : n false <;> simp [need, ht, hf]
+  · intro f n e; cases f <;> cases ht : n true <;> cases hf : n false <;> simp_all [need]
+
+/-- **What decides it**: a rule that looks at what was done, and not at what anybody lacks (R31), is title. -/
+theorem acts_only (rule : Loaf) (first : FirstElse rule) (acts : ∀ f n n', rule f n = rule f n') : rule = title := by
+  funext f n
+  rw [acts f n (fun _ => false)]
+  exact first f _ rfl
+
+end AE.Proof

@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#237). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#238). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3631,6 +3631,31 @@ fn hunger_dropped() -> Check {
     Ok(cases)
 }
 
+/// Can need be shown without assuming it (#238)? All 256 rules on who has a loaf, by who was first and which of two needs it. Those that treat both alike and give it to the
+/// first where need doesn't tell them apart are four, title and "to whoever needs it" among them; only one of them doesn't look at need.
+fn need_unproved() -> Check {
+    let (mut fit, mut blind) = (vec![], vec![]);
+    for rule in 0..256u32 {
+        let at = |f: u32, n: u32| rule >> (f * 4 + n) & 1;
+        let other = |n: u32| (n >> 1) | (n & 1) << 1;
+        let alike = (0..2).all(|f| (0..4).all(|n| at(1 - f, other(n)) == 1 - at(f, n)));
+        let first = (0..2).all(|f| [0, 3].iter().all(|n| at(f, *n) == f));
+        if alike && first {
+            fit.push(rule);
+            if (0..2).all(|f| (0..4).all(|n| at(f, n) == at(f, 0))) {
+                blind.push(rule);
+            }
+        }
+    }
+    let table = |g: &dyn Fn(u32, u32) -> u32| (0..8).fold(0, |t, i| t | g(i / 4, i % 4) << i);
+    let title = table(&|f, _| f);
+    let need = table(&|f, n| if n >> (1 - f) & 1 == 1 && n >> f & 1 == 0 { 1 - f } else { f });
+    if fit.len() != 4 || !fit.contains(&need) || blind != [title] {
+        return fail("which rules fit", (fit, blind));
+    }
+    Ok(256)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3915,7 +3940,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 102] = [
+    let checks: [(&str, &str, fn() -> Check); 103] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4018,6 +4043,7 @@ pub fn report() -> String {
         ("the extortionate offer", "#235", extortionate_offer),
         ("need among the rules, and two measures of loss", "#236", need_together),
         ("the exception for hunger dropped", "#237", hunger_dropped),
+        ("can need be shown without assuming it", "#238", need_unproved),
     ];
     for (what, result, check) in checks {
         out += &match check() {

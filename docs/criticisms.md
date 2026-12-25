@@ -151,6 +151,8 @@ reading (R18′), which was the model's until then and which a community may sti
 
 *The starving, where others own all the food (#237).* They may ask, trade and work, and may be kept from what is another's. For a day the model had an exception here (#215): whoever would surely die of being stopped couldn't be stopped. It is *withdrawn* by the author. It measured what force takes with the wrong already done, so breaking a door got its doer what asking couldn't (`got_by_wrong`), and it grew into riders on harm, work and prices (#233–#235). What force takes is now told without the forbidden act (`put_back`). A castaway washed aboard stays safe (`nothing_forbidden`), and nobody is shot over bread (`shot`).
 
+*Can a critic show that this is wrong, and not only feel it (#238)?* Not by the three ways we know. That everyone must be kept able to object holds for no rule if it means whatever happens (`whatever_happens`), and asks for a kidney as well as bread if it means as far as some rule could (`reaches_all`). Refusing contradicts nothing that refusing needs. And what any norm for everybody must be like fits need and title alike (`proves_neither`). *But that last one cuts both ways:* it doesn't show that need doesn't count either. That is R31 (`acts_only`), a premise. So the case doesn't refute the model, and it isn't arbitrary: it shows what R31 costs.
+
 *Six guarantees, not to be confused.*
 
 | Guarantee | Does the model give it? | Against whom | Shown by |
