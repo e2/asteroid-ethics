@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#208). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#209). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2411,6 +2411,30 @@ fn silencing() -> Check {
     Ok(cases)
 }
 
+/// "I answer whatever reaches me" (#209): three robots, two objections, every way they may be spread, every choice of who is heard and of what is answered.
+/// Whoever hears nobody is ready, hearing fewer never undoes it, and that all heard is answered shows that no objection stands exactly if everyone is heard.
+fn what_reaches() -> Check {
+    let mut cases = 0;
+    for answered in 0..4u32 {
+        for heard in 0..8u32 {
+            let mut shows = true;
+            for has in 0..64u32 {
+                cases += 1;
+                let put = |by: u32| (0..3).filter(|r| by >> r & 1 == 1).fold(0u32, |m, r| m | has >> (2 * r) & 3);
+                let ready = |by: u32| put(by) & !answered == 0;
+                if !ready(0) || (ready(heard) && (0..8).any(|fewer| fewer & !heard == 0 && !ready(fewer))) {
+                    return fail("fewer", (answered, heard, has));
+                }
+                shows &= !ready(heard) || ready(7);
+            }
+            if shows != (heard == 7 || answered == 3) {
+                return fail("shows", (answered, heard));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2695,7 +2719,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 73] = [
+    let checks: [(&str, &str, fn() -> Check); 74] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2769,6 +2793,7 @@ pub fn report() -> String {
         ("the second kidney", "#206", second_kidney),
         ("claims on what others have to spare", "#207", surplus_claims),
         ("what neglect silences", "#208", silencing),
+        ("I answer whatever reaches me", "#209", what_reaches),
     ];
     for (what, result, check) in checks {
         out += &match check() {

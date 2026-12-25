@@ -20182,3 +20182,38 @@ theorem silence_pays {E : Type} (e : E) : ∃ (liable : (E → Prop) → Prop) (
 theorem nothing_gained {E : Type} (shows : (E → Prop) → Prop) (might : (E → Prop) → Prop) (would : E → Prop) (among : might would) (s : shows would) : ∃ r, might r ∧ shows r := ⟨would, among, s⟩
 
 end AE.Silenced
+
+/-! ## "I answer whatever reaches me" (#209)
+
+The chief rival to openness as #202 reads it: a claim is open if its maker answers every objection that reaches it (`Ready`), whoever may be kept from putting one.
+* Then to silence everybody makes any claim open (`anything_ready`), and to silence more never makes one less so (`more_silence`).
+* It doesn't help that the claimant itself silences nobody, if its rule lets others do it (`others_gag`).
+* One that has answered all it heard can tell that no objection stands exactly if everyone is heard (`sure_iff_heard`). -/
+
+namespace AE.Reaches
+
+variable {R O : Type}
+
+/-- Every objection that somebody who is heard has is answered. -/
+def Ready (has : R → O → Prop) (answered : O → Prop) (heard : R → Prop) : Prop := ∀ o, (∃ r, heard r ∧ has r o) → answered o
+
+/-- **Whoever hears nobody is ready**, whatever it claims and whatever there is to say against it. -/
+theorem anything_ready (has : R → O → Prop) (answered : O → Prop) : Ready has answered fun _ => False := fun _ ⟨_, f, _⟩ => f.elim
+
+/-- **Silence more, and it is no less so.** -/
+theorem more_silence (has : R → O → Prop) (answered : O → Prop) (heard fewer : R → Prop) (sub : ∀ r, fewer r → heard r) (h : Ready has answered heard) : Ready has answered fewer :=
+  fun o ⟨r, f, k⟩ => h o ⟨r, sub r f, k⟩
+
+/-- **By others' hands**: the claimant `none` silences nobody, the rule lets the other two silence each other, and neither is heard. -/
+theorem others_gag : ∃ silences : Option Bool → Option Bool → Prop, (∀ r, ¬ silences none r) ∧ ∀ b, ∃ y, silences y (some b) :=
+  ⟨fun y r => ∃ b, y = some b ∧ r = some !b, fun _ ⟨_, e, _⟩ => (nomatch e), fun b => ⟨some !b, !b, rfl, by simp⟩⟩
+
+/-- **Nobody can tell that none stands but by hearing everyone**, as long as there could be one it has no answer to. -/
+theorem sure_iff_heard (answered : O → Prop) (o : O) (hard : ¬ answered o) (heard : R → Prop) : (∀ has : R → O → Prop, Ready has answered heard → ∀ r o, has r o → answered o) ↔ ∀ r, heard r := by
+  constructor
+  · intro h p
+    refine Classical.byContradiction fun n => hard (h (fun r _ => r = p) (fun _ ⟨r, k, e⟩ => ?_) p o rfl)
+    exact absurd (e ▸ k) n
+  · exact fun h has ready r o k => ready o ⟨r, h r, k⟩
+
+end AE.Reaches
