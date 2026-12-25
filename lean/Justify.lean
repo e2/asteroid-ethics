@@ -21086,3 +21086,39 @@ theorem one_side (poss : W → Prop) (earlier : W → R → R → Prop) (dies : 
 theorem order_unknown (poss : W → Prop) (earlier : W → R → R → Prop) (dies : R → Prop) (x y : R) (v w : W) (pv : poss v) (pw : poss w) (nv : ¬ earlier v x y) (nw : ¬ earlier w y x) : ¬ Mended poss earlier dies x y ∧ ¬ Mended poss earlier dies y x := ⟨fun m => nv (m.1 v pv), fun m => nw (m.1 w pw)⟩
 
 end AE.Well
+
+/-! ## The last water hole: the best case for need (#232)
+
+Waldron (1992): all water holes dry up but one, which others were first to use. There is enough for all, if everybody drinks sparingly; nobody made the drought, and it is plain to see.
+* Where the first users surely have more than they ever draw, need isn't wanted: others' drawing stops nothing (`open_anyway`).
+* "Why me, and not another that can spare it?" falls where one alone can (`only_one`).
+* If nobody's right to a use ends by what others do, need that others bring about, by coming or by having children, ends none; a drought isn't excluded by that (`others_acts`, `drought_left`).
+* What is left between Waldron and the model is one case, that the first would have to draw less and nobody would die (`what_is_left`).
+* Waldron's other argument, that a claim fades as its holder's life goes on without the thing, does rest on the wrong (`fading`). -/
+
+namespace AE.WaterHole
+
+/-- **Open anyway**: of a flow that surely covers all the first users ever draw and some more, another may draw that and leaves them every draught they would have had. -/
+theorem open_anyway (poss : Nat → Prop) (flow more : Nat) (surely : ∀ draws, poss draws → draws + more ≤ flow) : ∀ draws, poss draws → draws ≤ flow - more := fun d p => by have := surely d p; omega
+
+/-- **Only one**: a rule that treats alike all that can spare something and lets need tell against one of them lets it tell against exactly one, if one alone can. -/
+theorem only_one {R : Type} (can bears : R → Prop) (x : R) (alone : ∀ y, can y ↔ y = x) (alike : ∀ y z, can y → can z → (bears y ↔ bears z)) (onlyThose : ∀ y, bears y → can y) (some_ : ∃ y, bears y) : ∀ y, bears y ↔ y = x := by
+  obtain ⟨z, bz⟩ := some_
+  exact fun y => ⟨fun b => (alone y).1 (onlyThose y b), fun e => (alike z y (onlyThose z bz) ((alone y).2 e)).1 bz⟩
+
+/-- **By others' acts**: `holds n a`: that a use stands, `n` what nature did and `a` what others did. If it is secure against whatever others do, no need that comes by their acts ends it. -/
+theorem others_acts {N A : Type} (holds : N → A → Prop) (secure : ∀ n a b, holds n a ↔ holds n b) (n : N) (before after : A) (h : holds n before) : holds n after := (secure n before after).1 h
+
+/-- **The drought is left**: a right may be secure against whatever others do and still end by a drought. -/
+theorem drought_left : ∃ holds : Bool → Bool → Prop, (∀ n a b, holds n a ↔ holds n b) ∧ holds false false ∧ ¬ holds true false := ⟨fun n _ => n = false, by simp, by simp, by simp⟩
+
+/-- Whether another may drink, with enough for all if the first draw less where they have to. The model: if that takes nothing from them, or it would die. -/
+def model (cuts dies : Bool) : Bool := !cuts || dies
+
+/-- **What is left**: Waldron lets it drink in every case, and the model in all but one. -/
+theorem what_is_left (cuts dies : Bool) : model cuts dies ≠ true ↔ cuts = true ∧ dies = false := by cases cuts <;> cases dies <;> simp [model]
+
+/-- **Fading**: if a claim ends when its holder's life no longer turns on the thing, and a taking brings that about, the verdict isn't the same with the taking left out. -/
+theorem fading (claim turnsOn : Bool → Prop) (basis : ∀ taken, claim taken ↔ turnsOn taken) (before : turnsOn false) (after : ¬ turnsOn true) : ¬ (claim true ↔ claim false) := fun h => after ((basis true).1 (h.2 ((basis false).2 before)))
+
+end AE.WaterHole

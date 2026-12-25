@@ -226,6 +226,7 @@ on its own line.
 | Two that starve, and one loaf to spare (#229) | R5, R18, R20, R21, R31 |
 | Can a wrong be superseded? (#230) | R21, R31 |
 | A well that runs low (#231) | R18, R19, R20, R21, R25 |
+| The last water hole: the best case for need (#232) | R19, R21, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -486,6 +487,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #229 | result | Two that starve, and one loaf to spare |
 | #230 | result | Can a wrong be superseded? |
 | #231 | result | A well that runs low |
+| #232 | result | The last water hole: the best case for need |
 
 ## The dependencies
 
@@ -696,6 +698,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #229 | used by | R5 + R18 + R20 + R21 + R31 | `neither_faulted`, `neither_may`, `word_settles`, `having_settles` |
 | #230 | used by | R21 + R31 | `as_a_stranger`, `never_superseded` |
 | #231 | used by | R18 + R19 + R20 + R21 + R25 | `later_yields`, `one_side`, `order_unknown` |
+| #232 | used by | R19 + R21 + R31 | `others_acts`, `drought_left`, `what_is_left`, `fading` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

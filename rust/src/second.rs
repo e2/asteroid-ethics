@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#231). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#232). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3398,6 +3398,41 @@ fn uses_together() -> Check {
     Ok(cases)
 }
 
+/// The last water hole (#232): what flows, what the first draw, the least they live on, and what another needs, each up to six, and whether it would die without. Others may
+/// drink by the model where that takes nothing from the first, or they would die otherwise and the first live. Against a rule that lets everybody drink where there is enough for
+/// all to live on: they part only where the first would have to draw less and nobody would die. Then every rule on whether a use stands, by four states of nature and four of
+/// what others did: those secure against others' acts may still turn on nature.
+fn water_hole() -> Check {
+    let (mut cases, mut parts, mut only_need) = (0, 0, 0);
+    for (flow, draws, least, needs) in (0..=6u32).flat_map(|f| (0..=6u32).flat_map(move |d| (0..=d).flat_map(move |l| (1..=6u32).map(move |n| (f, d, l, n))))) {
+        for dies in [false, true] {
+            cases += 1;
+            let enough = least + needs <= flow;
+            let takes_nothing = draws + needs <= flow;
+            let model = takes_nothing || (dies && enough);
+            if model && !enough {
+                return fail("more than there is", (flow, draws, least, needs));
+            }
+            if enough != model {
+                parts += 1;
+                if dies || takes_nothing {
+                    return fail("where they part", (flow, draws, least, needs, dies));
+                }
+            }
+        }
+    }
+    for rule in 0..65536u32 {
+        cases += 1;
+        let holds = |nature: u32, others: u32| rule >> (nature * 4 + others) & 1 == 1;
+        let secure = (0..4).all(|n| (0..4).all(|a| holds(n, a) == holds(n, 0)));
+        only_need += u32::from(secure && (0..4).any(|n| holds(n, 0) != holds(0, 0)));
+    }
+    if parts == 0 || only_need != 14 {
+        return fail("nature alone", (parts, only_need));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3682,7 +3717,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 96] = [
+    let checks: [(&str, &str, fn() -> Check); 97] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3779,6 +3814,7 @@ pub fn report() -> String {
         ("two that starve, and one loaf", "#229", two_starve),
         ("can a wrong be superseded", "#230", superseded),
         ("uses, signs and two takers among the rules of force", "#231", uses_together),
+        ("the last water hole", "#232", water_hole),
     ];
     for (what, result, check) in checks {
         out += &match check() {

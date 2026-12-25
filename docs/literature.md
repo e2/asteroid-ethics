@@ -1114,17 +1114,35 @@ whole title are separate questions.
 ## Nine, "Superseding historic injustice and territorial rights" (2008)
 
 *Critical Review of International Social and Political Philosophy* 11(1): 79–87, doi:10.1080/13698230701880513. Read in full. A reply to Waldron's "Superseding Historic
-Injustice" (1992), which is known here only as she and Simmons report it. Rows are NI1–NI5.
+Injustice" (1992), which has its own section below (WD1–WD9). Rows are NI1–NI5.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| NI1 | Waldron, as she quotes him: an act unjust when it was done "may be transformed, so far as its ongoing effect is concerned, into a just situation if circumstances change" | 79, 81 | A | **against R21's "only by acts"**, at second hand: here circumstances alone change nothing that a rule permits. That is R31's doing and not R21's: with the wrong left out Waldron's verdict is the same (`as_a_stranger`, #230) |
+| NI1 | Waldron, as she quotes him: an act unjust when it was done "may be transformed, so far as its ongoing effect is concerned, into a just situation if circumstances change" | 79, 81 | A | **against R21's "only by acts"**, here circumstances alone change nothing that a rule permits. That is R31's doing and not R21's: with the wrong left out Waldron's verdict is the same (`as_a_stranger`, #230) |
 | NI2 | The change gives the taker access, not title: if every other water hole dries up, the one who took the last must give it back, and may then buy water at a reasonable price | 83 | B | **agrees with R21**, as we read it: the taking gains nothing that need wouldn't give a stranger. The same shape as a right of way, which leaves title where it was (`eased_means`, #73). That price is a duty the model doesn't have (#37) |
 | NI3 | A right needn't be all or nothing: changed circumstances may leave it limited | 84 | A | **agrees in kind**: R18′, which the model no longer adopts, limits title in the same way, but for arguing only |
 | NI4 | Waldron's case can be partly saved if what is at stake is a group's self-determination, which needs sovereignty and not only residence; then both groups have a claim | 84–85 | (reply) | **outside**: the model has no groups and no sovereignty |
 | NI5 | But then need makes claims from history superfluous, even for groups with no tie to the land | 85–86 | B | **a price tag**: what letting need move title would cost a theory of first possession; it is why #230 counts this as one dispute with need, and not a second one |
 
 What it adds: a clean separation of access from title, which is the one the model draws for the open room.
+
+## Waldron, "Superseding Historic Injustice" (1992)
+
+*Ethics* 103(1): 4–28. Read in full on 25 December 2026. Until then it was known here only through Simmons and Nine. It gives two reasons why an old claim might not stand, and they fare differently here. Rows are WD1–WD9.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| WD1 | What people would have chosen, had there been no wrong, is no guide to what is owed: "there is no fact of the matter anywhere until the choice has been made" | 9–11 | A | **agrees**: what hung on choices never made isn't owed, and only what is lost in every course is (#115) |
+| WD2 | An old taking may be a wrong that goes on, as with a stolen car; then to give it back needs no guess at what would have been. The question is whether the claim survives | 14–15 | A | **agrees**: title stays, and the thing goes back (#20, #115, #222) |
+| WD3 | A claim may *fade*: if its ground is that the thing was the centre of its holder's plans, then after a long time without it, life goes on around other things | 18–19 | A | **differs in both steps**: title doesn't rest on plans here (R13, R24, R36), and it was the taking that turned the holder's life away (#232) |
+| WD4 | This rewards whoever takes and holds on, and that can't be avoided "unless we introduce a different theory of the basis of property entitlements" | 19 | A | **agrees that it does**: it is what R21 excludes; and the other theory is what this project looks for |
+| WD5 | An owner relies on its title anew each day against others who want the thing, so it has to be justified anew as things are | 22 | A | **the best argument against R31 found so far**: here too a prohibition needs an answer whenever it is raised (R34). The answer, that one would stop a use rightly begun, is the same each day (R35) |
+| WD6 | Or a title is from the start a right to exclude in plenty and a duty to share in want: "circumstantially sensitive in the actions it licenses" | 23 | A | **consistent**, and close to what #231 says of a later use, which gives way when the well runs low. There the condition is another's earlier use, and here it is another's need (#232) |
+| WD7 | The last water hole: when all others dry up, its first users must share, with "a rationing scheme"; so those who had forced their way in may now stay, and the wrong is superseded | 24–25 | A | **in part**: where there is more than the first ever draw, and where somebody would die, others may drink here too. Not where the first would have to draw less and nobody dies (`what_is_left`, #232) |
+| WD8 | No wrongdoer gains by that, since the owners "would have had to share their lands, whether the original injustice had taken place or not" | 25 | A | **agrees**: it is `as_a_stranger` (#230), said by Waldron |
+| WD9 | It applies above all since the population "has increased manyfold"; and only where there is an honest attempt to do justice now | 26–27 | B | **differs**: a drought is nobody's act, and others' coming is an act. That others' acts end nobody's right takes less than R31 (`others_acts`, #232) |
+
+What it adds: the strongest form of the objection from need, which starts from one source, a drought nobody made and enough for all, and so escapes most of what #200 says against need.
 
 ## Hoppe, "Of Private, Common, and Public Property and the Rationale for Total Privatization" (2011)
 
@@ -1253,7 +1271,7 @@ On the strongest criticisms left (criticisms.md), found by search on 2026-12-20 
 - *Does a permission have to hold up when contested (R23; criticisms 3, 5)?* Forst, *The Right to Justification* (Columbia University Press, 2012): reciprocity and
   generality give those affected a qualified veto, which is close to R23's weaker form (a later book is read in part: FT1–FT4); Besch's criticism of Forst on the reasonable. Against: Wellmer,
   *Ethik und Dialog* (1986), and Hapla on Alexy, that treating others as partners in discourse doesn't yet show how to treat them elsewhere.
-- *Can a wrong settle a matter in time (R21; criticism 1)?* Waldron, "Superseding Historic Injustice" (*Ethics* 103, 1992), known so far through Simmons and Nine (SI1–SI8, NI1–NI5); Meyer and Waligore (eds.), *Superseding Historical Injustice* (Routledge).
+- *Can a wrong settle a matter in time (R21; criticism 1)?* Waldron (1992) is read now (WD1–WD9), with Simmons and Nine (SI1–SI8, NI1–NI5); still to read: Meyer and Waligore (eds.), *Superseding Historical Injustice* (Routledge).
 - *May one robot's act bind all the others (open start; criticism 3)?* Van der Vossen, "Imposing Duties and Original Appropriation" (*Journal of Political Philosophy*
   23(1), 2015: 64–85); Spafford, "Does Initial Appropriation Create New Obligations?" (*Journal of Ethics and Social Philosophy* 17(2), 2020), against it.
 - *The open room (R18′; criticism 2).* Dominiak, "Libertarian Easements Revisited" (2021), after the 2019 paper (DM1–DM7). Gamrot (2025) is read (GM1–GM6); it announces a separate

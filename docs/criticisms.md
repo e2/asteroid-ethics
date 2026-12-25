@@ -91,7 +91,7 @@ criticism is part of the act of claiming, as dialogue logic has it (`answers_bel
 an object shown (`evidence_lost`, #90), and even there it calls for access and that the thing not be altered while the claim is open, not for title (`access_keeps`, #111). Elsewhere the open room, which answers criticism 2, is just what lets a critic say "answer elsewhere". If a user may
 mark a thing as still wanted, the rival is title with an unmarked end read as dropping (`marks_are_title`), so the rest is C7's question. R17, R21, R25 and R13(b) do the decisive work. The conditions are also close to those of the route through freedom (#61), so this is a better
 ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
-reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron's argument is a different one: what was wrongly taken can become
+reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron (1992) has two arguments. One, that a claim fades as its holder's life goes on without the thing, does let the taking count, and falls with R21. The other is about need: what was wrongly taken can become
 justly held when circumstances change, say when all the other water holes dry up. Nine replies that the change gives the taker access and not title (NI2), and Simmons that the
 taker still owes for the time before (SI3). On that reading R21 stands, since the taking gains nothing that the same need wouldn't give a stranger (`as_a_stranger`, #230). So this is criticism 9's dispute over need, and not another one. But need would then
 limit title, which the model grants nowhere now (R18, #154). The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
@@ -490,6 +490,9 @@ taken by one that has plenty.
 
 **Need against surplus (#200).** For what is already held, one form of need stands as well: whoever lacks what it needs takes from somebody that can do without. It is steady (`steady`) and contradicts nothing. Its price: it drains whoever saves (`drained`); nobody surely can do without unless what it may yet need has a bound
 (`no_bound`); and it can't say why one that can spare must give and not another (`why_me`), so it ends in a levy that somebody has to set. Against need that is plain, through no fault, and faces more than anybody could ever use, there is only R31.
+
+**The strongest case for need (#232).** One water hole is left, there is enough for all if everybody drinks sparingly, nobody made the drought, and it is plain to see (Waldron 1992). There most of the replies above fail: one alone can give (`only_one`), nobody saved or wasted, and what is to spare can be measured. Others may drink here too where that takes nothing from the first, and where they would die. What is left is the case where the first would have to draw less and the others would only be worse off (`what_is_left`).
+Need that comes by others' acts, by their coming or their children, is met without R31 (`others_acts`). Need by drought isn't (`drought_left`), and there R31 has nothing behind it but itself.
 
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.
