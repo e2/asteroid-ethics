@@ -18,6 +18,7 @@ grounded in its agreement, and the ground is named instead.
 | Nobody uninvolved is left worse off by a defence | whoever acts at its cost must be sure (R25) | `must_be_sure` (#174) |
 | Force on a body ends with the attack. Whoever attacked a life may be held while it is open whether that is over | being heard; the doubt is the attacker's (R15) | `late_unheard`, #169, #203 |
 | Nobody is killed over goods; whoever would surely die of being kept from bread isn't stopped by force, and owes what it took | R18, R20 | `goods`, `stop_only` (#164, #215) |
+| An owner may keep from a starving one what the longest winter asks for that can't be ruled out | whoever acts at another's cost must be sure (R25) | `spare_only` (#224) |
 | Nobody is put out where it can't live | to put it out there is to strike it | `put_out_only` (#157) |
 | Whoever did wrong owes the certain loss, in goods, and no more | a wrong changes nobody's entitlement but its doer's (R7″) | `falls_on_doer` (#115, #124) |
 | Whoever had a part in another's silence owes it a hearing before anything is lost for good | #155, #182 | `minimum`, `in_time` (#208) |
@@ -57,7 +58,6 @@ Where nothing was said and the premises don't decide, the model has no answer to
 - **Who may collect what a wrongdoer owes,** anybody or the victim alone (C10).
 - **When a thing long unused is let go** (C7).
 - **Who goes first** where two came at once, or where there is too little for all (#64, `impartial_bars`).
-- **How much one needs to live on,** when nobody knows how long the winter is (#215).
 
 Conventions C5 (orders), C12 (neglect) and C15 (how far "some day" reaches) were left to agreement at first, and the author has since settled them for the cases named in premises.md.
 

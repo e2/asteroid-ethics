@@ -67,7 +67,7 @@ Whoever wants forfeiture has to make an exception to the first, for whoever sure
 **A gap in the Principles that the model fills.** Adoption is voluntary, and yet "any law contrary to these Principles is unjust", for everybody. So something holds for those who never signed, and the
 text doesn't say why. By #213 and #217 it can't be the signature.
 
-**A gap in both.** Neither says how much an owner needs to live on when the future is unknown (#215), or how a tie between two first users is settled (#64).
+**A gap in both.** Neither says how a tie between two first users is settled (#64). The *Principles* don't say either how much an owner may keep from somebody that starves; the model does since #224.
 
 **What the Principles have and the model doesn't.** Juries, courts of appeal, security firms and registers: ways to run things, which the model leaves to agreement.
 

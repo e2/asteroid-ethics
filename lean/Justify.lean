@@ -20839,3 +20839,30 @@ theorem all_idle (poss : W → Prop) (owner : W → R) (may : R → Prop) (mustK
 theorem killer_only (part may mightWithout : R → Prop) (idle : ∀ r, ¬ part r → may r) (gain : ∀ r, part r → may r → mightWithout r) (closed : ∀ r, ¬ mightWithout r) (r : R) : may r ↔ ¬ part r := ⟨fun m p => closed r (gain r p m), idle r⟩
 
 end AE.Lost
+
+/-! ## A winter whose length nobody knows (#224)
+
+#215 leaves an owner what it lives on. `n`: what it has; it lives on one a round; `poss l`: that for all others can tell the winter lasts `l` rounds; `k`: what is taken.
+* If a taker has to be sure that its taking doesn't cost the owner its life, and may not be stopped where that is sure, one rule is left (`spare_only`), and it turns on the longest winter that can't be ruled out (`longest`).
+* If the owner had to be sure that it needs the bread, it might be left to starve (`owner_starves`).
+* Each winter that is ruled out sets more free (`frees`). -/
+
+namespace AE.Winter
+
+/-- That the owner surely lives, if `k` are taken. -/
+def Spare (poss : Nat → Prop) (n k : Nat) : Prop := ∀ l, poss l → l + k ≤ n
+
+/-- **One rule**: it may be stopped exactly if it isn't sure that the owner can spare what it takes. -/
+theorem spare_only (poss : Nat → Prop) (stop : Nat → Nat → Prop) (doubt : ∀ n k, ¬ Spare poss n k → stop n k) (fault : ∀ n k, Spare poss n k → ¬ stop n k) (n k : Nat) : stop n k ↔ ¬ Spare poss n k := ⟨fun s h => fault n k h s, doubt n k⟩
+
+/-- **The longest winter** that can't be ruled out is what counts. -/
+theorem longest (poss : Nat → Prop) (m : Nat) (pm : poss m) (most : ∀ l, poss l → l ≤ m) (n k : Nat) : Spare poss n k ↔ m + k ≤ n := ⟨fun h => h m pm, fun h l p => Nat.le_trans (Nat.add_le_add_right (most l p) k) h⟩
+
+/-- **The owner starves**: if it may keep only what it surely needs, and the shortest winter that may come is shorter than another, there is a taking it may not stop and a winter in which it hasn't enough. -/
+theorem owner_starves (poss : Nat → Prop) (stop : Nat → Nat → Prop) (mustKnow : ∀ n k, stop n k → ∀ l, poss l → n < l + k) (short long : Nat) (ps : poss short) (pl : poss long) (lt : short < long) : ∃ n k, ¬ stop n k ∧ ∃ l, poss l ∧ n < l + k :=
+  ⟨long, long - short, fun s => by have := mustKnow _ _ s short ps; omega, long, pl, by omega⟩
+
+/-- **What is ruled out frees**: with fewer winters possible, whatever could be spared still can. -/
+theorem frees (before now : Nat → Prop) (fewer : ∀ l, now l → before l) (n k : Nat) (h : Spare before n k) : Spare now n k := fun l p => h l (fewer l p)
+
+end AE.Winter
