@@ -246,6 +246,7 @@ digraph premises {
   "#220" [fillcolor="#dddddd", color="#555555", label=<<b>#220</b><br/>Forfeiture and estoppel<br/>at their strongest>];
   "#221" [fillcolor="#dddddd", color="#555555", label=<<b>#221</b><br/>Refusing to deal>];
   "#222" [fillcolor="#dddddd", color="#555555", label=<<b>#222</b><br/>Silence is<br/>not letting go>];
+  "#223" [fillcolor="#dddddd", color="#555555", label=<<b>#223</b><br/>Titles whose<br/>history is lost>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1470,6 +1471,12 @@ digraph premises {
   "R25" -> j193 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j193 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j193 -> "#222" [color="#2b62b5", penwidth=1.3];
+  j194 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R21" -> j194 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j194 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R30" -> j194 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j194 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j194 -> "#223" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

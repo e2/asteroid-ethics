@@ -23,6 +23,7 @@ grounded in its agreement, and the ground is named instead.
 | Whoever had a part in another's silence owes it a hearing before anything is lost for good | #155, #182 | `minimum`, `in_time` (#208) |
 | A danger that has hurt nobody may be stopped on a doubt only in a way that can be undone and is made good; a person isn't held for being thought dangerous | in doubt, the loss that can be made good gives way | `stop_only`, `doubt_only_undoes` (#182, #185) |
 | Whoever uses force shows its ground; whoever holds a thing is taken for its owner until shown otherwise | R25 | #15, #156 |
+| A thing is taken back only by those among whom its owner surely is, all together; with no owner left it is open, but not to whoever brought that about | whoever acts must be sure (R25); a ban for nobody's sake is idle (R30) | `who_may_reclaim`, `killer_only` (#223) |
 
 ## 2. What agreement can change
 

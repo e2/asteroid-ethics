@@ -217,6 +217,7 @@ on its own line.
 | Forfeiture and estoppel at their strongest (#220) | R7, R7′, R25, R33 |
 | Refusing to deal (#221) | R5, R26, R31 |
 | Silence is not letting go (#222) | R5, R21, R25, R31 |
+| Titles whose history is lost (#223) | R21, R25, R30, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -468,6 +469,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #220 | result | Forfeiture and estoppel at their strongest |
 | #221 | result | Refusing to deal |
 | #222 | result | Silence is not letting go |
+| #223 | result | Titles whose history is lost |
 
 ## The dependencies
 
@@ -669,6 +671,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #220 | used by | R7 + R7′ + R25 + R33 | `one_case`, `innocent_too`, `exception_stands` |
 | #221 | used by | R5 + R26 + R31 | `no_ground`, `any_outcast`, `terms_pay` |
 | #222 | used by | R5 + R21 + R25 + R31 | `only_word`, `unknowing_too`, `word_saves` |
+| #223 | used by | R21 + R25 + R30 + R31 | `who_may_reclaim`, `all_idle`, `killer_only` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

@@ -20806,3 +20806,36 @@ theorem word_saves (before after : Nat) : (before + after) - after = before ∧ 
 theorem stays_unshown (shown : Nat → Prop) (fades : ∀ s t, s ≤ t → shown t → shown s) (s : Nat) (gone : ¬ shown s) : ∀ t, s ≤ t → ¬ shown t := fun t le h => gone (fades s t le h)
 
 end AE.Quiet
+
+/-! ## Titles whose history is lost (#223)
+
+Somebody was robbed of this land, some time, and nobody can say who. Who may put its holder out? `poss w`: that for all others can tell things may be as in `w`; `owner w`: whose it is then.
+* Only those may who, together, surely are the owner (`who_may_reclaim`); as less can be told, fewer may (`time_narrows`), and where it may be the holder's own, nobody may without it (`holder_too`).
+* If one had to be sure before using a thing, nobody might use anything old (`all_idle`).
+* When its owner is gone and has no heir, a thing is open again, to all but whoever brought that about (`killer_only`). -/
+
+namespace AE.Lost
+
+variable {R W : Type}
+
+/-- **Who may reclaim**: a group may, if its owner is surely in it, and whoever may take a thing back never takes it from its owner. -/
+theorem who_may_reclaim (poss : W → Prop) (owner : W → R) (may : (R → Prop) → Prop) (sure : ∀ G, (∀ w, poss w → G (owner w)) → may G) (safe : ∀ G, may G → ∀ w, poss w → G (owner w)) (G : R → Prop) : may G ↔ ∀ w, poss w → G (owner w) := ⟨safe G, sure G⟩
+
+/-- **One of two**: it is surely the one's or the other's, and nobody can tell whose. Neither may alone, and both may together. -/
+theorem one_of_two (poss : W → Prop) (owner : W → R) (a b : R) (ne : a ≠ b) (v w : W) (pv : poss v) (pw : poss w) (ov : owner v = a) (ow : owner w = b) (only : ∀ u, poss u → owner u = a ∨ owner u = b) :
+    (¬ ∀ u, poss u → owner u = a) ∧ (¬ ∀ u, poss u → owner u = b) ∧ ∀ u, poss u → (fun r => r = a ∨ r = b) (owner u) :=
+  ⟨fun h => ne ((h w pw).symm.trans ow), fun h => ne (ov.symm.trans (h v pv)), only⟩
+
+/-- **Time narrows it**: if more can't be ruled out, whoever may reclaim now might before, and not the other way round. -/
+theorem time_narrows (before now : W → Prop) (owner : W → R) (less : ∀ w, before w → now w) (G : R → Prop) (h : ∀ w, now w → G (owner w)) : ∀ w, before w → G (owner w) := fun w b => h w (less w b)
+
+/-- **The holder too**: where it may be the holder's own, no group may that the holder isn't in. -/
+theorem holder_too (poss : W → Prop) (owner : W → R) (x : R) (w : W) (p : poss w) (own : owner w = x) (G : R → Prop) (h : ∀ w, poss w → G (owner w)) : G x := own ▸ h w p
+
+/-- **All idle**: if one may use a thing only when it surely isn't another's, and it may be more than one's, nobody may use it. -/
+theorem all_idle (poss : W → Prop) (owner : W → R) (may : R → Prop) (mustKnow : ∀ r, may r → ∀ w, poss w → owner w = r) (v w : W) (pv : poss v) (pw : poss w) (ne : owner v ≠ owner w) : ∀ r, ¬ may r := fun r m => ne ((mustKnow r m v pv).trans (mustKnow r m w pw).symm)
+
+/-- **The killer only**: once nobody is left whose it is, whoever had no part in that may use it, as the ban would serve nobody; and whoever brought it about may do what it might have done without, which is nothing. -/
+theorem killer_only (part may mightWithout : R → Prop) (idle : ∀ r, ¬ part r → may r) (gain : ∀ r, part r → may r → mightWithout r) (closed : ∀ r, ¬ mightWithout r) (r : R) : may r ↔ ¬ part r := ⟨fun m p => closed r (gain r p m), idle r⟩
+
+end AE.Lost
