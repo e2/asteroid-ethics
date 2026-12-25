@@ -148,7 +148,7 @@ reading (R18′), which was the model's until then and which a community may sti
 
 *Who has no way to object just now* stays a robot, whatever was taken from it (`faculty_only`, #208). Its silence isn't held against it, its claim stays open, and whoever had a part in its silence owes it a hearing before anything is lost for good (`minimum`). A bystander owes nothing, and that is where a critic will press.
 
-*The starving, where others own all the food (#215).* The same comparison that keeps a castaway aboard covers it, on a reading not yet confirmed: the bread stays its owner's and has to be made good, but whoever would surely die of being stopped may not be stopped by force over goods (`stop_only`). Nobody has to give or serve. A critic can say that hunger does it and not the owner; by that measure whoever clings to a hull may be prised off (`clinging`).
+*The starving, where others own all the food (#215).* The same comparison that keeps a castaway aboard covers it (*decided* by the author): the bread stays its owner's and has to be made good, but whoever would surely die of being stopped may not be stopped by force over goods (`stop_only`). Nobody has to give or serve. A critic can say that hunger does it and not the owner; by that measure whoever clings to a hull may be prised off (`clinging`).
 
 *Who has no place, and what follows.* Everyone below keeps its body, may argue from wherever it is, and may take up whatever nobody owns.
 
@@ -159,6 +159,7 @@ reading (R18′), which was the model's until then and which a community may sti
 | had its place taken | take it back at any time, and others may help it | the taker: the place, and what was certainly lost with it | `owner_recovers` (#74), `title_stays` (#154), #115 |
 | had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. For what was in the place, its owner's word is taken as far as others can't rule it out. If the wrongdoer has nothing, the claim is empty | #17, #115, #170 |
 | lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
+| starving, where others own all the food | take what it lives on, if nothing else keeps it alive and it has asked; it may not be stopped by force | nobody has to give or serve; it owes what it took | `stop_only`, `never_below` (#215) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |
 | passenger | stay as agreed, and after that until it can be put down where it can live | the owner: what was agreed | `put_out_only`, `who_pays` (#157) |

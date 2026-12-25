@@ -72,7 +72,7 @@ prose, the results built on it say something else too:
 ## For a philosophy reviewer
 
 **Reading order.**
-1. [paper.md](paper.md): the argument, its premises and its results, in about 16,100 words.
+1. [paper.md](paper.md): the argument, its premises and its results, in about 16,200 words.
 2. [premises.md](premises.md): every premise, named. R1–R38 are readings of what arguing presupposes; C1–C15
    conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -191,7 +191,7 @@ in a way the proofs can't show:
 | What a rule says of an act turns only on what tells against it, and on whether one could object by it | #204 | With being heard it gives that every prohibition needs an answer. May something tell *for* an act too, such as that it is the only way left to object? |
 | Whoever has a part in another's having no way to object owes it a hearing before anything is lost for good, and no more on that account | #208 | It says when neglect silences. Is it enough that a hearing comes in time? Has a bystander with the only voice really no part? |
 | A norm binds only whom it leaves able to find it out and to check it, whatever others may lawfully do | #213 | It gives each its body by any norm that binds everybody, whatever anybody claims. Is it enough to be told the norm? May a norm bind some and leave the others outside it? |
-| What force takes from a starving taker is measured against what would come if it weren't used, so it may not be stopped by force if it would surely die of that and the owner loses only goods (*not yet confirmed*) | #215 | It treats the starving one as #157 treats the castaway, and leaves title and debt as they were. Is somebody that is kept from bread killed by hunger or by whoever stops it? |
+| What force takes from a starving taker is measured against what would come if it weren't used, so it may not be stopped by force if it would surely die of that and the owner loses only goods | #215 | It treats the starving one as #157 treats the castaway, and leaves title and debt as they were. Is somebody that is kept from bread killed by hunger or by whoever stops it? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
