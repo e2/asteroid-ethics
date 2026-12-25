@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#222). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#226). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3026,6 +3026,157 @@ fn silent_owner() -> Check {
     Ok(cases)
 }
 
+/// Lost history (#223): four robots, three ways things may have been, every owner in each and every set of them left open. A group may take a thing back if its owner is
+/// surely in it; ruling out less leaves fewer such groups; the holder is in each where it may be the holder's own; and if use had to wait for certainty nobody might use what
+/// may be two robots'. Then every rule on who may use a thing whose owner is gone.
+fn lost_history() -> Check {
+    let mut cases = 0;
+    let groups = |owners: u32, poss: u32| -> u32 {
+        (0..16u32).filter(|g| (0..3).all(|w| poss >> w & 1 == 0 || g >> (owners >> (2 * w) & 3) & 1 == 1)).map(|g| 1 << g).sum()
+    };
+    for (owners, poss) in (0..64u32).flat_map(|o| (1..8u32).map(move |p| (o, p))) {
+        cases += 1;
+        let may = groups(owners, poss);
+        let open: u32 = (0..3).filter(|w| poss >> w & 1 == 1).fold(0, |a, w| a | 1 << (owners >> (2 * w) & 3));
+        // the smallest group that may is all who may be the owner, and it is in every other
+        if (0..16u32).any(|g| (may >> g & 1 == 1) != (g & open == open)) {
+            return fail("who may take it back", (owners, poss));
+        }
+        if (1..8u32).any(|more| more & poss == poss && groups(owners, more) & !may != 0) {
+            return fail("as less can be told", (owners, poss));
+        }
+        let alone = (0..4).filter(|r| may >> (1u32 << r) & 1 == 1).count() as u32;
+        if alone != u32::from(open.count_ones() == 1) {
+            return fail("one alone", (owners, poss));
+        }
+    }
+    // by whether one had a part in the owner's end, and whether one might have used it without
+    let left = (0..16u32).filter(|rule| {
+        cases += 1;
+        let may = |part: u32, without: u32| rule >> (2 * part + without) & 1 == 1;
+        (0..2).all(|w| may(0, w)) && !may(1, 0) && may(1, 1)
+    });
+    if left.collect::<Vec<_>>() != [0b1011] {
+        return fail("whose owner is gone", 0);
+    }
+    Ok(cases)
+}
+
+/// A winter whose length nobody knows (#224): up to eight units, up to eight taken, every set of lengths up to six that can't be ruled out. The owner eats one a round. It
+/// surely lives exactly if what is left lasts the longest winter; if it might keep only what it surely needs, it is left short in some winter wherever two lengths are open.
+fn unknown_winter() -> Check {
+    let mut cases = 0;
+    let lives = |mut has: u32, rounds: u32| {
+        (0..rounds).all(|_| {
+            let eats = has > 0;
+            has = has.saturating_sub(1);
+            eats
+        })
+    };
+    for poss in 1..128u32 {
+        let open = || (0..7u32).filter(move |l| poss >> l & 1 == 1);
+        let mut starves = false;
+        for (n, k) in (0..=8u32).flat_map(|n| (0..=n).map(move |k| (n, k))) {
+            cases += 1;
+            let spare = open().all(|l| lives(n - k, l));
+            if spare != (open().max().unwrap_or(0) + k <= n) {
+                return fail("the longest winter", (poss, n, k));
+            }
+            // the rival: it may stop a taker only if it would surely die of the taking
+            starves |= open().any(|l| lives(n - k, l)) && !spare && open().all(|l| lives(n, l));
+        }
+        if starves != (poss.count_ones() > 1) {
+            return fail("only what it surely needs", poss);
+        }
+    }
+    Ok(cases)
+}
+
+/// The only one that would take a drone in (#225): every least it would do it for, every amount the debtor has and every debt. It asks for whatever brings it most. If the debt
+/// is whatever is asked, it gets all there is; if the debt is set apart from the asking, never more than that, and it takes the drone in exactly if its least is covered.
+fn only_taker() -> Check {
+    let mut cases = 0;
+    for (least, has, owed) in (1..8u32).flat_map(|l| (0..12u32).flat_map(move |h| (0..12u32).map(move |o| (l, h, o)))) {
+        cases += 1;
+        let best = |debt: &dyn Fn(u32) -> u32| (least..16).filter(|ask| *ask <= debt(*ask) && *ask <= has).max();
+        if best(&|ask| ask) != Some(has).filter(|h| *h >= least) {
+            return fail("a debt of what is asked", (least, has));
+        }
+        if best(&|_| owed) != Some(has.min(owed)).filter(|p| *p >= least) {
+            return fail("a debt set apart", (least, has, owed));
+        }
+    }
+    Ok(cases)
+}
+
+/// Title, doubt and bread among the rules of force (#226). `claim`: 0 not sure whose the thing is, 1 surely the thing of whoever uses force, 2 not sure, and the other surely
+/// made that doubt by a wrong. `without`: the other surely dies if it doesn't have the thing. `owner`: 0 whoever uses force surely lives without it, 1 may not, 2 surely not.
+/// `force` as in #177. As written each permission stands by itself; `mended`, the bounds come first.
+fn thing_rules(claim: u8, without: bool, owner: u8, milder: bool, clear: bool, force: u8, mended: bool) -> Vec<(u32, bool)> {
+    let takes = [0, 3, 2, 3][force as usize];
+    let stake = if owner == 2 { 3 } else { 0 };
+    let mut says = vec![];
+    let bounds = clear && !milder && takes <= stake && !(without && owner == 0);
+    let mut yes = |n: u32, when: bool| {
+        if when && (bounds || !mended) {
+            says.push((n, true));
+        }
+    };
+    yes(222, claim == 1);
+    yes(156, claim == 2);
+    yes(224, claim != 0 && owner == 1);
+    let mut no = |n: u32, when: bool| {
+        if when {
+            says.push((n, false));
+        }
+    };
+    no(223, claim == 0);
+    no(215, without && owner == 0);
+    no(164, force == 3 && owner == 0);
+    no(162, force == 3 && owner == 1);
+    no(167, takes > stake);
+    no(171, milder);
+    no(174, !clear);
+    says
+}
+
+/// The later results on things among the rules of force (#226), in all 288 cases.
+fn things_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0, 0);
+    for code in 0..3 * 2 * 3 * 2 * 2 * 4u32 {
+        let (claim, without, owner) = ((code % 3) as u8, code / 3 % 2 == 1, (code / 6 % 3) as u8);
+        let (milder, clear, force) = (code / 18 % 2 == 1, code / 36 % 2 == 1, (code / 72) as u8);
+        cases += 1;
+        let split = |mended: bool| -> (Vec<u32>, Vec<u32>) {
+            let says = thing_rules(claim, without, owner, milder, clear, force, mended);
+            let who = |v: bool| says.iter().filter(|s| s.1 == v).map(|s| s.0).collect();
+            (who(true), who(false))
+        };
+        let (yes, no) = split(false);
+        clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+        clashing += u32::from(!yes.is_empty() && !no.is_empty());
+        let takes = [0, 3, 2, 3][force as usize];
+        let one = claim != 0 && clear && !milder && takes <= (if owner == 2 { 3 } else { 0 }) && !(without && owner == 0);
+        let (yes, no) = split(true);
+        if yes.is_empty() == one || no.is_empty() != one {
+            return fail("one rule for a thing", (claim, without, owner, milder, clear, force, yes, no, one));
+        }
+        // where a hold is judged by both, this agrees with #185 on a taker's own doing
+        let old: Vec<bool> = aided_rules(0, false, 0, 0, if owner == 2 { 3 } else { 0 }, milder, clear, force, true).into_iter().filter_map(|s| s.1).collect();
+        if claim == 1 && !without && ((one && old.contains(&false)) || (!one && old.contains(&true))) {
+            return fail("against the rules of force", (owner, milder, clear, force, old, one));
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    let with = |a: u32, no: &[u32]| no.iter().map(move |b| (a, *b)).collect::<Vec<_>>();
+    let known = [with(156, &[162, 164, 167, 171, 174, 215]), with(222, &[162, 164, 167, 171, 174, 215]), with(224, &[162, 167, 171, 174])].concat();
+    if pairs != known || (cases, clashing) != (288, 170) {
+        return fail("which rules clash", (cases, clashing, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3310,7 +3461,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 87] = [
+    let checks: [(&str, &str, fn() -> Check); 91] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3398,6 +3549,10 @@ pub fn report() -> String {
         ("forfeiture and estoppel", "#220", forfeiture),
         ("refusing to deal", "#221", refusing),
         ("silence is not letting go", "#222", silent_owner),
+        ("titles whose history is lost", "#223", lost_history),
+        ("a winter whose length nobody knows", "#224", unknown_winter),
+        ("the only one that would take it", "#225", only_taker),
+        ("title, doubt and bread among the rules of force", "#226", things_together),
     ];
     for (what, result, check) in checks {
         out += &match check() {
