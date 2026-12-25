@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#243). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#244). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3840,6 +3840,32 @@ fn left_able() -> Check {
     Ok(cases)
 }
 
+/// Doubt about the norm (#244): an act, stopping it, and stopping that; the 8 norms on the three, and every set of them that may be right. Where a doubt gives leave to stop, the act
+/// and its stopping may both be stopped whenever one norm forbids the one and another the other; by a single norm that is whole, never.
+fn doubt_about_the_norm() -> Check {
+    let (mut cases, mut both) = (0, 0);
+    for live in 1..256u32 {
+        cases += 1;
+        let norms = || (0..8u32).filter(move |n| live >> n & 1 == 1);
+        let doubted = |a: u32| norms().any(|n| n >> a & 1 == 1);
+        let agreed = |a: u32| norms().all(|n| n >> a & 1 == 1) || norms().all(|n| n >> a & 1 == 0);
+        for a in 0..3 {
+            if agreed(a) && doubted(a) != norms().all(|n| n >> a & 1 == 1) {
+                return fail("agreed", (live, a));
+            }
+        }
+        both += u32::from(doubted(0) && doubted(1));
+        // a norm is whole if it doesn't forbid an act and also the stopping of it
+        if norms().any(|n| n & n >> 1 & 3 == 0 && n & 3 == 3) {
+            return fail("one claim", live);
+        }
+    }
+    if both == 0 {
+        return fail("each may stop", both);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4124,7 +4150,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 108] = [
+    let checks: [(&str, &str, fn() -> Check); 109] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4233,6 +4259,7 @@ pub fn report() -> String {
         ("arguing against acting", "#241", arguing_or_acting),
         ("one room kept open", "#242", one_room_kept),
         ("left able, told without title", "#243", left_able),
+        ("doubt about the norm", "#244", doubt_about_the_norm),
     ];
     for (what, result, check) in checks {
         out += &match check() {

@@ -21533,3 +21533,29 @@ theorem one_seat (sits : R → Prop) (one : ∀ p q, sits p → sits q → p = q
 theorem idle_silent (uses : R → T → Prop) (t : T) (idle : ∀ p, ¬ uses p t) : ∀ p, ¬ Takes uses (fun s => s = t) p := fun p ⟨_, e, u⟩ => idle p (e ▸ u)
 
 end AE.Able
+
+/-! ## Doubt about the norm (#244)
+
+"If you don't know whether it counts, don't kill it" (Guerrero). Does a doubt about which norm is right protect what acts and surely never will argue?
+* Where the norms that may be right agree, the doubt adds nothing (`agreed`).
+* If a doubt gave leave to stop somebody by force, it would give leave to stop the stopper too (`each_may_stop`).
+* Whoever goes by one norm, and answers for it, has no such trouble (`one_claim`). So force goes by a norm that is claimed, and a doubt is a reason for one's own conduct. -/
+
+namespace AE.Caution
+
+variable {N A : Type}
+
+/-- Some norm that may be right forbids it. -/
+def Doubted (live : N → Prop) (forbids : N → A → Prop) (a : A) : Prop := ∃ n, live n ∧ forbids n a
+
+/-- **Where they agree** on an act, to be cautious is to do what each of them says. -/
+theorem agreed (live : N → Prop) (forbids : N → A → Prop) (a : A) (m : N) (some_ : live m) (same : ∀ n k, live n → live k → (forbids n a ↔ forbids k a)) : Doubted live forbids a ↔ ∀ n, live n → forbids n a :=
+  ⟨fun ⟨k, l, f⟩ n ln => (same n k ln l).2 f, fun h => ⟨m, some_, h m some_⟩⟩
+
+/-- **Each may stop the other**: if a doubt is enough to stop an act by force, and one norm that may be right forbids the act and another forbids stopping it, both may be stopped. -/
+theorem each_may_stop (live : N → Prop) (forbids : N → A → Prop) (stop : A → A) (may_stop : A → Prop) (on_doubt : ∀ a, Doubted live forbids a → may_stop a) (a : A) (theirs ours : N) (lt : live theirs) (lo : live ours) (f : forbids theirs a) (g : forbids ours (stop a)) : may_stop a ∧ may_stop (stop a) := ⟨on_doubt a ⟨theirs, lt, f⟩, on_doubt _ ⟨ours, lo, g⟩⟩
+
+/-- **One norm, claimed**: whoever stops only what one norm forbids, where that norm doesn't also forbid the stopping, never may stop both. -/
+theorem one_claim (forbids : N → A → Prop) (stop : A → A) (n : N) (whole : ∀ a, forbids n a → ¬ forbids n (stop a)) (a : A) : ¬ (forbids n a ∧ forbids n (stop a)) := fun h => whole a h.1 h.2
+
+end AE.Caution

@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1655 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1658 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the two marked only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and two only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -194,6 +194,7 @@ in a way the proofs can't show:
 | What force takes from somebody is what it would have had without the forbidden act that is being stopped, so a starving taker may be kept from another's bread | #236, #237 | It replaces an exception for hunger (#215) that let a wrong get its doer a protection. Somebody may starve beside a full store. Is the baseline the right one? |
 | Only the act that is being stopped is left out, and no old wrong; and it is left out whoever does it, a child too | #237 | Without the first, an old wrong would make an outlaw. Without the second, whoever sends a child is protected. Is it too hard on a child that nobody looks after? |
 | Being able to find and check a norm "whatever others may lawfully do" (R33, R38) is told by what one is using: whoever is kept out of what it isn't using is left as able as it was | #242, #243 (*adopted for now*) | Read plainly, title wouldn't bind a castaway with nowhere to go. Are the three reasons in #243 good ones, or was the reading chosen for its result? |
+| A doubt about which norm is right is a reason for one's own conduct, and gives no leave to force others: force goes by a norm that one claims and answers for | #244 (*not yet confirmed*) | Is this fair to whoever is killed while others doubt? Or does the model use its own unproved premises to forbid what doubt would forbid? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
