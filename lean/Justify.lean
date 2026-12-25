@@ -20928,3 +20928,43 @@ theorem unsure_moves_nobody (may : Bool → Bool → Prop) (surely : may true fa
   cases sure <;> cases made <;> simp [surely, bears, both, actor]
 
 end AE.Sorted
+
+/-! ## Neglect is no act (#227)
+
+May a thing be let go by neglect, shown by its holder's doing nothing with it, and without any count of time? `kept n`: that it is still its holder's after `n` rounds in which the holder did nothing.
+* Each such rule has a set time in it, or never ends a title (`time_or_never`).
+* Whoever is locked up does nothing. If a wrong settles nothing, a rule that goes by what the holder does lets no title end by nothing (`doing_nothing`).
+* So doing nothing can only be a sign, and it is enough when it leaves no other way things may be (`sure_sign`). -/
+
+namespace AE.Neglect
+
+/-- **A set time, or never**: a rule under which doing nothing may end a title, for good, ends it after some fixed number of rounds and not before, or never. -/
+theorem time_or_never (kept : Nat → Prop) (start : kept 0) (stays : ∀ n, ¬ kept n → ¬ kept (n + 1)) : (∀ n, kept n) ∨ ∃ n, ∀ k, kept k ↔ k ≤ n := by
+  have later : ∀ m d, ¬ kept m → ¬ kept (m + d) := fun m d h => by
+    induction d with
+    | zero => exact h
+    | succ d ih => exact stays _ ih
+  have find : ∀ m, ¬ kept m → ∃ n, ∀ k, kept k ↔ k ≤ n := fun m => by
+    induction m with
+    | zero => exact fun h => absurd start h
+    | succ m ih =>
+      intro h
+      by_cases km : kept m
+      · refine ⟨m, fun k => ⟨fun kk => Classical.byContradiction fun g => ?_, fun le => Classical.byContradiction fun g => ?_⟩⟩
+        · have e : k = m + 1 + (k - (m + 1)) := by omega
+          exact later (m + 1) (k - (m + 1)) h (e ▸ kk)
+        · have e : m = k + (m - k) := by omega
+          exact later k (m - k) g (e ▸ km)
+      · exact ih km
+  by_cases all : ∀ n, kept n
+  · exact Or.inl all
+  · obtain ⟨m, h⟩ := Classical.not_forall.1 all
+    exact Or.inr (find m h)
+
+/-- **Doing nothing loses nothing**: let a rule go by what the holder does, and let a wrong (`hinder`) that keeps the holder from doing anything leave the verdict as it was. Then if any conduct keeps the thing, doing nothing does. -/
+theorem doing_nothing {A : Type} (lost : A → Prop) (hinder : A → A) (nothing : A) (settles : ∀ a, lost (hinder a) ↔ lost a) (idle : ∀ a, hinder a = nothing) (a : A) (kept : ¬ lost a) : ¬ lost nothing := fun l => kept ((settles a).1 ((idle a).symm ▸ l))
+
+/-- **A sure sign**: whoever may take a thing for good only if it is surely nobody's, and may if it is, may exactly if in every way things may be it was given up or nobody is left whose it is. -/
+theorem sure_sign {W : Type} (poss gaveUp noneLeft : W → Prop) (may : Prop) (sure : (∀ w, poss w → gaveUp w ∨ noneLeft w) → may) (safe : ∀ w, poss w → may → gaveUp w ∨ noneLeft w) : may ↔ ∀ w, poss w → gaveUp w ∨ noneLeft w := ⟨fun m w p => safe w p m, sure⟩
+
+end AE.Neglect

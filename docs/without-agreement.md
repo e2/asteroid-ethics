@@ -56,7 +56,7 @@ Where nothing was said and the premises don't decide, the model has no answer to
 - **A gift got by a lie,** and one its receiver never chose (C8, C9).
 - **Whether title passes on delivery or on payment** (C1), and what a gift of the very means to argue does (C3).
 - **Who may collect what a wrongdoer owes,** anybody or the victim alone (C10).
-- **When a thing long unused is let go** (C7).
+- **When a thing long unused is let go** (C7), short of a word from its holder or of nobody being left (#227). A holder can name a time itself.
 - **Who goes first** where two came at once, or where there is too little for all (#64, `impartial_bars`).
 
 Conventions C5 (orders), C12 (neglect) and C15 (how far "some day" reaches) were left to agreement at first, and the author has since settled them for the cases named in premises.md.

@@ -490,7 +490,7 @@ fallback, but it needs a further premise (R15) to deal with aggressors, the same
   whole when its owner's uses fill it. Between its acts the owner may refuse whatever others can't rule out would spoil its use or be in its way,
   and nothing else (#113). What spoils a use is leaving the thing in a state in which that use hasn't been seen to go on (`fit_iff`, #127), up to differences everyone can
   tell are idle. Which those are is still a fact to be put in, and disputes will turn on it.
-- *Abandonment.* What counts as letting go is only bounded: a taker's use can't count as the owner's neglect, and a set time out of use cuts off any act
+- *Abandonment.* Letting go takes an act: to do nothing is a sign and no more (`time_or_never`, `doing_nothing`, #227), and is enough where nobody can be left whose the thing is. What counts as such an act is only bounded: a taker's use can't count as the owner's neglect, and a set time out of use cuts off any act
   that pauses longer (#81). Between those bounds it is a convention, and if only an express act counts, what its owner never gives up stays closed for good
   (`dead_hand`), except to uses that spoil nothing and give way (#113). That a lender may have its thing back
   rests on reading R24 of uses in one's own right (#82), which consent to touch requires for bodies and nothing forces for goods (open question 020).
