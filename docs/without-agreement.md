@@ -26,6 +26,7 @@ grounded in its agreement, and the ground is named instead.
 | Whoever uses force shows its ground; whoever holds a thing is taken for its owner until shown otherwise | R25 | #15, #156 |
 | A thing is taken back only by those among whom its owner surely is, all together; with no owner left it is open, but not to whoever brought that about | whoever acts must be sure (R25); a ban for nobody's sake is idle (R30) | `who_may_reclaim`, `killer_only` (#223) |
 | Whoever surely used a path, a pasture or a well may alone have ended what stops that use, and gets back the use and no more | title is to uses (R19, R24) | `own_enough`, `rest_kept` (#228) |
+| Where a well that several used runs low, whoever surely came first goes first; where that isn't sure, nobody may use force over it | a later use was open only as far as it stopped none (R19, #113) | `later_yields`, `one_side`, `order_unknown` (#231) |
 
 ## 2. What agreement can change
 

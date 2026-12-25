@@ -21055,3 +21055,34 @@ theorem two_questions : (∃ may : Bool → Bool → Prop, (∀ w c, may w c ↔
 theorem never_superseded (may : Bool → C → Prop) (first : C) (settles : ∀ w c, may w c ↔ may false c) (acts : ∀ w c, may w c ↔ may w first) (w : Bool) (c : C) : may w c ↔ may false first := (settles w c).trans (acts false c)
 
 end AE.Superseded
+
+/-! ## A well that runs low (#231)
+
+#227–#229 among the rules of force. Of two that each surely had a use of a well, neither stopped the other while there was enough. Now there isn't, and both would die.
+* By the rule of #226 each may then use any force on the other (`both_force`).
+* But a use begun beside another's was open only if it fitted in whatever way things might be, or gave way (#113). So where a drought was to be reckoned with, whoever came later gives way (`later_yields`).
+* With force only for whoever surely came first, never may both (`one_side`), and where the order isn't sure neither may (`order_unknown`). -/
+
+namespace AE.Well
+
+variable {R W : Type}
+
+/-- Force for a use that is surely one's own, as #226 has it for a thing. -/
+def AsWritten (own dies : R → Prop) (x y : R) : Prop := own x ∧ (¬ dies y ∨ dies x)
+
+/-- **Both may**, if each has a use of its own and both would die. -/
+theorem both_force (own dies : R → Prop) (x y : R) (ox : own x) (oy : own y) (dx : dies x) (dy : dies y) : AsWritten own dies x y ∧ AsWritten own dies y x := ⟨⟨ox, Or.inr dx⟩, oy, Or.inr dy⟩
+
+/-- **Whoever came later gives way**, in any situation that had to be reckoned with. -/
+theorem later_yields {S : Type} (reckoned stops : S → Prop) (yields : Prop) (open_ : yields ∨ ∀ s, reckoned s → ¬ stops s) (s : S) (r : reckoned s) (t : stops s) : yields := open_.elim id fun h => absurd t (h s r)
+
+/-- The repair: force only for whoever surely came first. -/
+def Mended (poss : W → Prop) (earlier : W → R → R → Prop) (dies : R → Prop) (x y : R) : Prop := (∀ w, poss w → earlier w x y) ∧ (¬ dies y ∨ dies x)
+
+/-- **Never both**, whatever is known. -/
+theorem one_side (poss : W → Prop) (earlier : W → R → R → Prop) (dies : R → Prop) (asym : ∀ w x y, earlier w x y → ¬ earlier w y x) (w : W) (p : poss w) (x y : R) : ¬ (Mended poss earlier dies x y ∧ Mended poss earlier dies y x) := fun ⟨a, b⟩ => asym w x y (a.1 w p) (b.1 w p)
+
+/-- **Neither**, where it may have been the one or the other, or both at once. -/
+theorem order_unknown (poss : W → Prop) (earlier : W → R → R → Prop) (dies : R → Prop) (x y : R) (v w : W) (pv : poss v) (pw : poss w) (nv : ¬ earlier v x y) (nw : ¬ earlier w y x) : ¬ Mended poss earlier dies x y ∧ ¬ Mended poss earlier dies y x := ⟨fun m => nv (m.1 v pv), fun m => nw (m.1 w pw)⟩
+
+end AE.Well
