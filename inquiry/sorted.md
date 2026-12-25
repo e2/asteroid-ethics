@@ -13,9 +13,9 @@ None that we know of. Four kinds would: two premises that can't both be so, a pr
 |---|---|---|
 | Title that yields in want | R31 (criticisms 2, 7) | yes, #240 |
 | A room kept open for all (R18′) | R18 (criticism 2: whoever holds nothing has nowhere to argue) | yes, #242 |
-| Bodies drawn at acting and not at arguing | the line at arguing (criticism 9: a conscious human who surely never will argue) | yes, #241 |
+| Bodies drawn at acting and not at arguing | the line at arguing (criticism 9: a conscious human who surely never will argue) | yes, #241; as a doubt about the line, #244 |
 | An equal start, then title; a cap | first possession (criticism 7) | yes, #211 and #212 |
-| Claims that count only while somebody is there to press them | R23 (criticism 5) | in part (#70) |
+| Claims that count only while somebody is there to press them | R23 (criticism 5) | yes, #245 |
 | Forfeiture, for whoever surely did wrong | R33 (criticism 6, criticism 9) | yes, #220 |
 
 ## 3. Asks for a word to be corrected
@@ -52,9 +52,9 @@ Sixteen of the 26 in [open.md](../docs/open.md) aren't settled in full: 014, and
 
 ## What is worth doing next
 
-Two rivals of part 2 are still owed a full comparison:
+The rivals in part 2 that were still owed a comparison have had one:
 
-- **Claims that count only while somebody is there to press them**, against R23.
-- **Caution between norms**, for the line at acting. Guerrero (2007, [literature](literature.md)): where one course may be a grave wrong and nothing of weight speaks for it, don't take it, also if one doubts that it is wrong. He applies it to killing animals. #168 counts doubts about whether somebody will *argue*, and none about whether arguing is the right line. This is the newest challenge to that line, and has not been answered.
+- **Claims that count only while somebody is there to press them** (#245). Either such a claim ends when its owner listens for the answer, or when the other walks off, or it is title for whoever has said so once. The first two contradict nothing, and can't be held together with "a claim has to be open to an answer".
+- **Caution between norms** (#244). Guerrero's principle speaks of blame, and to whoever knows that it doesn't know. That is a reason for one's own conduct, for the author too. As leave to force others it would let each stop the other. This is a reading, not yet confirmed.
 
 What came nearest to part 1 was a reading of R38 (#242). It has a ground now that doesn't use title (#243), so it isn't a `clash`; it is a reading, adopted for now.
