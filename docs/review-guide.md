@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but those marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -194,9 +194,9 @@ in a way the proofs can't show:
 | What force takes from a starving taker is measured against what would come if it weren't used, so it may not be stopped by force if it would surely die of that and the owner loses only goods | #215 | It treats the starving one as #157 treats the castaway, and leaves title and debt as they were. Is somebody that is kept from bread killed by hunger or by whoever stops it? |
 | Whoever keeps a starving one from bread by force may be pushed aside or held, harmed only if nothing less does, and never killed | #219 | It treats hunger as nobody's doing. May somebody fight at all for what is another's? And if it may, why not as one fights for its life? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
-| Once nobody is left whose a thing is, it is open to all but whoever brought that about (*not yet confirmed*) | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
-| Where nobody knows whether an owner can spare its bread, the starving taker bears the doubt (*not yet confirmed*) | #224 | A sure death is accepted to avoid a possible one. Is that right, or should chances be weighed after all? |
-| What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks (*not yet confirmed*) | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
+| Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
+| Where nobody knows whether an owner can spare its bread, the starving taker bears the doubt | #224 | A sure death is accepted to avoid a possible one. Is that right, or should chances be weighed after all? |
+| What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

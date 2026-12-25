@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#226). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#227). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3177,6 +3177,40 @@ fn things_together() -> Check {
     Ok(cases)
 }
 
+/// Neglect (#227): every rule on when doing nothing ends a title for good, over ten rounds: each is a set time or never. Then every conduct of eight rounds with its holder
+/// locked up for any stretch of them: under every set time the lock-up ends a title that stood without it, and under "never" none does.
+fn neglected() -> Check {
+    let mut cases = 0;
+    let mut rules = 0;
+    for kept in 0..1024u32 {
+        cases += 1;
+        let at = |n: u32| kept >> n & 1 == 1;
+        if !at(0) || (0..9).any(|n| !at(n) && at(n + 1)) {
+            continue;
+        }
+        rules += 1;
+        if !(0..10).any(|last| (0..10).all(|n| at(n) == (n <= last))) {
+            return fail("a set time or never", kept);
+        }
+    }
+    if rules != 10 {
+        return fail("how many rules", rules);
+    }
+    let longest = |uses: u32| (0..8).fold((0, 0), |(run, most), i| if uses >> i & 1 == 1 { (0, most) } else { (run + 1, std::cmp::max(most, run + 1)) }).1;
+    for limit in 0..=8u32 {
+        let mut settled = false;
+        for (uses, from, to) in (0..256u32).flat_map(|u| (0..8u32).flat_map(move |f| (f..8).map(move |t| (u, f, t)))) {
+            cases += 1;
+            let locked = (from..=to).fold(uses, |u, i| u & !(1 << i));
+            settled |= (longest(locked) > limit) != (longest(uses) > limit);
+        }
+        if settled != (limit < 8) {
+            return fail("locked up", limit);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3461,7 +3495,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 91] = [
+    let checks: [(&str, &str, fn() -> Check); 92] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3553,6 +3587,7 @@ pub fn report() -> String {
         ("a winter whose length nobody knows", "#224", unknown_winter),
         ("the only one that would take it", "#225", only_taker),
         ("title, doubt and bread among the rules of force", "#226", things_together),
+        ("neglect is no act", "#227", neglected),
     ];
     for (what, result, check) in checks {
         out += &match check() {
