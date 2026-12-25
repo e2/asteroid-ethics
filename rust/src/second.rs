@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#239). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#240). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3680,6 +3680,61 @@ fn whoever_moves_a_loss() -> Check {
     Ok(cases)
 }
 
+/// Title that yields in want, beside title (#240). Two owners with up to six, who need two each; up to two in want, who need two and have none, each by bad luck or by waste.
+/// What each rule costs, over every such world: title (0), title that yields as stated (1), and with what it needs added (2): an order among those in want, which owner is asked
+/// (the one that has most, then the first), only bad luck, and no killing over it.
+fn title_that_yields() -> Check {
+    // starves beside plenty; two may have the same; nobody says who is asked; an owner may be killed for keeping; one's leave ends by nobody's act; whoever saved loses, not whoever used up
+    let mut costs = [0u32; 3];
+    let mut cases = 0;
+    for code in 0..7 * 7 * 9u32 {
+        let has = [code % 7, code / 7 % 7];
+        let wants: Vec<bool> = [code / 49 % 3, code / 147].iter().filter(|w| **w > 0).map(|w| *w == 1).collect(); // true: by bad luck
+        for (rule, cost) in costs.iter_mut().enumerate() {
+            cases += 1;
+            let mut left = has;
+            let mut fed = 0;
+            let counts: Vec<bool> = wants.iter().map(|luck| rule == 1 || (rule == 2 && *luck)).collect();
+            let claims = counts.iter().filter(|c| **c).count();
+            let can = |h: u32| h >= 4;
+            let spare: u32 = has.iter().map(|h| h.saturating_sub(2) / 2).sum();
+            if claims > 0 && spare > 0 {
+                *cost |= 16;
+                if rule == 1 && claims as u32 > spare {
+                    *cost |= 2;
+                }
+                if rule == 1 && has.iter().all(|h| can(*h)) {
+                    *cost |= 4;
+                }
+                if rule == 1 {
+                    *cost |= 8;
+                }
+            }
+            for _ in 0..claims {
+                let from = if left[1] > left[0] { 1 } else { 0 };
+                if can(left[from]) {
+                    left[from] -= 2;
+                    fed += 1;
+                }
+            }
+            if (0..2).any(|i| left[i] < has[i] && has[1 - i] < has[i] && left[1 - i] == has[1 - i]) {
+                *cost |= 32;
+            }
+            if left.iter().any(|h| *h < 2 && has.iter().all(|h| *h >= 2)) {
+                return fail("an owner goes short", (has, wants, rule));
+            }
+            if fed < wants.len() && left.iter().any(|h| can(*h)) {
+                *cost |= 1;
+            }
+        }
+    }
+    // title: somebody starves beside plenty, and nothing else. Mended, the rival still lets the one that wasted starve; its verdict still turns without an act, and falls on whoever saved.
+    if costs != [1, 2 | 4 | 8 | 16 | 32, 1 | 16 | 32] {
+        return fail("what each costs", costs);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3964,7 +4019,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 104] = [
+    let checks: [(&str, &str, fn() -> Check); 105] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4069,6 +4124,7 @@ pub fn report() -> String {
         ("the exception for hunger dropped", "#237", hunger_dropped),
         ("can need be shown without assuming it", "#238", need_unproved),
         ("a ground for looking at acts", "#239", whoever_moves_a_loss),
+        ("title that yields in want, beside title", "#240", title_that_yields),
     ];
     for (what, result, check) in checks {
         out += &match check() {

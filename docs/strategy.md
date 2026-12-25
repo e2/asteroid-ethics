@@ -83,7 +83,7 @@ Relative to a formal model, every objection falls into one of five kinds:
 ## 5. Next steps
 
 What has been done is in the ledger (premises.md), result by result, and isn't repeated here. In short: the core (bodies, first
-possession, the failure of every rival standard) is proved at every length; property in goods has a second route that doesn't rest on the
+possession, the failure of every rival standard on the same account of when a claim begins and ends, #142) is proved at every length; property in goods has a second route that doesn't rest on the
 test's wording; force, liability, creditors, estates and the holding of those who attack a life each rest on named premises; and the
 hardest criticisms, with what remains of each, are in criticisms.md. What is left:
 

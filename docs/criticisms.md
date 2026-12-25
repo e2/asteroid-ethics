@@ -498,6 +498,18 @@ taken by one that has plenty.
 **The strongest case for need (#232).** One water hole is left, there is enough for all if everybody drinks sparingly, nobody made the drought, and it is plain to see (Waldron 1992). There most of the replies above fail: one alone can give (`only_one`), nobody saved or wasted, and what is to spare can be measured. Others may drink here too where that takes nothing from the first (`open_anyway`). What is left is the case where the first would have to draw less. Since #237 that holds also where the others die of thirst, so more hangs on R31 here than before.
 Need that comes by others' acts, by their coming or their children, is met without R31 (`others_acts`). Need by drought isn't (`drought_left`). There R31 has a ground for whoever grants that a loss lies on whoever's act brings it on another (#239): the drought is nobody's act, and moving its loss is somebody's, who then has to make it good (`must_repay`). So need gets at most a loan by force (`only_a_loan`). Who denies R31 has to say that need excuses the doer (`excused`), or that in want nothing was ever its owner's, or that it makes no difference whose doing a need is.
 
+**The rival at its best (#240).** Title that from the start yields to whoever would surely die without. As stated it lets two have one loaf (`both_may`) and an owner be killed over its bread (`over_bread`). With four additions it doesn't, and then it stands. Side by side:
+
+| | Title | Title that yields in want, mended |
+|---|---|---|
+| premises of its own | that a rule looks at what was done (R31) | that want counts; an order among those in want; which owner is asked; that waste doesn't count; no killing over it |
+| who may starve beside a full store | whoever is given and sold nothing | whoever wasted what it had, or comes after another in want |
+| when an owner's leave ends | by its own act | also when nobody did anything (`without_an_act`) |
+| whom it falls on | nobody | whoever saved, and not whoever used up |
+| what has to be known | what was done | also who is in want, why, and how much is to spare |
+
+Neither list holds all that is in the other, so this is a choice, and the author's is title.
+
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.
 

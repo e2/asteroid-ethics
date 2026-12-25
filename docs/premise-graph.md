@@ -234,6 +234,7 @@ on its own line.
 | The exception for hunger dropped (#237) | R18, R20, R21, R31 |
 | Can need be shown without assuming it? (#238) | R18, R20, R31, R33, R38 |
 | A ground for looking at acts (#239) | R5, R21, R31 |
+| Title that yields in want, beside title (#240) | R13, R19, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -502,6 +503,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #237 | result | The exception for hunger dropped |
 | #238 | result | Can need be shown without assuming it? |
 | #239 | result | A ground for looking at acts |
+| #240 | result | Title that yields in want, beside title |
 
 ## The dependencies
 
@@ -720,6 +722,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #237 | used by | R18 + R20 + R21 + R31 | `put_back`, `outlawed`, `through_a_child` |
 | #238 | used by | R18 + R20 + R31 + R33 + R38 | `proves_neither`, `acts_only`, `reaches_all` |
 | #239 | used by | R5 + R21 + R31 | `must_repay`, `only_a_loan`, `excused` |
+| #240 | used by | R13 + R19 + R31 | `both_may`, `over_bread`, `without_an_act` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

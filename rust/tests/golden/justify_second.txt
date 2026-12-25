@@ -105,6 +105,7 @@ results proved in Lean, written a second time and tested over small cases
   the exception for hunger dropped                 #237        holds in all 525 cases
   can need be shown without assuming it            #238        holds in all 256 cases
   a ground for looking at acts                     #239        holds in all 180 cases
+  title that yields in want, beside title          #240        holds in all 1323 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

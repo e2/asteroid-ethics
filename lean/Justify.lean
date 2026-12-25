@@ -21416,3 +21416,34 @@ theorem gives_itself (giver : R) (before after : R → Nat) (others : ∀ x, x �
 theorem excused (doer from_ : R) (ne : from_ ≠ doer) (before after : R → Nat) (k r : Nat) (has : k ≤ before from_) (ends : after from_ = before from_ - k + r) (less : r < k) : ∃ x, x ≠ doer ∧ after x < before x := ⟨from_, ne, by omega⟩
 
 end AE.Mover
+
+/-! ## Title that yields in want (#240)
+
+The strongest rival: a thing is its first user's, *except from the start* that whoever is in want may use what its owner has to spare. Nothing is taken from the owner then, so #239 doesn't reach it.
+* As stated it lets two in want both have the one loaf (`both_may`). With an order among them it doesn't (`one_may`).
+* To keep the loaf is then a wrong that costs a life, and whatever may be done against such wrongs may be done to an owner that keeps its own (`over_bread`).
+* What one may do turns on something that nobody did (`without_an_act`). -/
+
+namespace AE.Yields
+
+variable {R : Type}
+
+/-- Who may use what an owner has to spare: whoever is in want, and the owner if nobody is. -/
+def May (owner : R) (want : R → Prop) (p : R) : Prop := want p ∨ (p = owner ∧ ∀ q, ¬ want q)
+
+/-- **Two in want**: both may have the one loaf, and only one can. -/
+theorem both_may (owner p q : R) (want : R → Prop) (hp : want p) (hq : want q) : May owner want p ∧ May owner want q := ⟨Or.inl hp, Or.inl hq⟩
+
+/-- **With an order among them** at most one may, whatever the order goes by. -/
+theorem one_may (want : R → Prop) (before : R → R → Prop) (asymm : ∀ p q, before p q → ¬ before q p) (p q : R) (hp : want p ∧ ∀ x, want x → x ≠ p → before p x) (hq : want q ∧ ∀ x, want x → x ≠ q → before q x) : p = q :=
+  Classical.byContradiction fun n => asymm p q (hp.2 q hq.1 fun e => n e.symm) (hq.2 p hp.1 n)
+
+/-- **Over bread**: let whoever does a wrong that costs a life be open to being killed where nothing less stops it. If keeping is such a wrong, so is an owner that keeps its own; if it isn't one, nothing follows. -/
+theorem over_bread {A : Type} (wrong costsLife lessWill killed : A → Prop) (rule : ∀ a, killed a ↔ wrong a ∧ costsLife a ∧ ¬ lessWill a) (keeping : A) (life : costsLife keeping) (nothingLess : ¬ lessWill keeping) : killed keeping ↔ wrong keeping := by
+  rw [rule]; exact ⟨fun h => h.1, fun h => ⟨h, life, nothingLess⟩⟩
+
+/-- **Without an act**: the owner may use its thing, somebody comes to be in want, and it may not, though nobody did anything. -/
+theorem without_an_act (owner p : R) (ne : p ≠ owner) : May owner (fun _ => False) owner ∧ ¬ May owner (fun x => x = p) owner :=
+  ⟨Or.inr ⟨rfl, fun _ h => h⟩, fun h => h.elim (fun e => ne e.symm) fun h => h.2 p rfl⟩
+
+end AE.Yields
