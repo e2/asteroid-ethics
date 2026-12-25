@@ -73,6 +73,20 @@ theorem no_leave_to_hinder {N A : Type} (binds : N → P → Prop) (may : N → 
 /-- **Not yet a duty.** If some ethic that may be right asks for a thing, and another that may be right doesn't, then that it is asked hasn't been shown. -/
 theorem not_yet_a_duty {N A : Type} (mayBe : N → Prop) (asks : N → A → Prop) (a : A) (n : N) (m : mayBe n) (no : ¬ asks n a) : ¬ ∀ n, mayBe n → asks n a := fun h => no (h n m)
 
+/-- **An ethic that forbids the search binds nobody.** A norm that can be found only by breaking it isn't left to be found. So if a norm binds only where looking for it is permitted, looking is wrong by none that binds. -/
+theorem looking_is_never_wrong {N : Type} (binds : N → P → Prop) (letsLook : N → Prop) (found : ∀ n p, binds n p → letsLook n) (n : N) (p : P) (b : binds n p) : letsLook n := found n p b
+
+/-- What one answers for: a norm it broke, and knew, or could have found and didn't look for. -/
+def AnswersFor {N : Type} (broke known findable : N → Prop) (looked : Prop) (n : N) : Prop := broke n ∧ (known n ∨ (findable n ∧ ¬ looked))
+
+/-- **To look never makes one answer for more**, and not to look may. -/
+theorem looking_excuses {N : Type} (broke known findable : N → Prop) (n : N) : (AnswersFor broke known findable True n → AnswersFor broke known findable False n) ∧ (broke n → ¬ known n → findable n → AnswersFor broke known findable False n ∧ ¬ AnswersFor broke known findable True n) := by
+  simp only [AnswersFor, not_true_eq_false, and_false, or_false, not_false_eq_true, and_true]
+  exact ⟨fun h => ⟨h.1, Or.inl h.2⟩, fun b k f => ⟨⟨b, Or.inr f⟩, fun h => k h.2⟩⟩
+
+/-- **Nobody can be told to be the one that is needed.** If for all that was shown it may be the one or the other who finds it, that it is any one hasn't been shown. -/
+theorem nobody_is_the_one (finds : W → P) (shown : W → Prop) (w w' : W) (s : shown w) (s' : shown w') (ne : finds w ≠ finds w') : ¬ ∃ p, ∀ v, shown v → finds v = p := fun ⟨_, h⟩ => ne ((h w s).trans (h w' s').symm)
+
 /-- **A duty to stay alive brings back leave to take.** If one has to do whatever its staying alive takes, may do what it has to, and only taking another's bread is left, then it may take it. -/
 theorem must_live_may_take {A : Type} (must may keepsAlive : A → Prop) (live : ∀ a, keepsAlive a → must a) (can : ∀ a, must a → may a) (take : A) (only : keepsAlive take) : may take := can take (live take only)
 

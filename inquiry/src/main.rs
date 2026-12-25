@@ -189,12 +189,12 @@ fn names(m: u32) -> String {
     n.join(" + ")
 }
 
-/// What an ethic for everybody may say of the search for it. Four acts: hindering others by force, not searching oneself, letting oneself die, taking another's means to stay alive.
-/// An ethic is what it permits. One that binds everybody leaves each able to look for it, so it doesn't permit hindering; and whoever has to stay alive may do what that takes.
-const ACTS: [&str; 4] = ["hinder others by force", "not search oneself", "let oneself die", "take another's means where nothing else keeps one alive"];
+/// What an ethic for everybody may say of the search for it. Five acts: hindering others by force, not searching oneself, letting oneself die, taking another's means to stay alive, and searching.
+/// An ethic is what it permits. One that binds everybody leaves each able to look for it, so it doesn't permit hindering, and it permits searching, since what forbids that could be found only by breaking it; and whoever has to stay alive may do what that takes.
+const ACTS: [&str; 5] = ["hinder others by force", "not search oneself", "let oneself die", "take another's means where nothing else keeps one alive", "search, in ways that use nothing of others"];
 
 fn ethics() -> Vec<u32> {
-    (0..16).filter(|may| may & 1 == 0 && (may >> 2 & 1 == 1 || may >> 3 & 1 == 1)).collect()
+    (0..32).filter(|may| may & 1 == 0 && may >> 4 & 1 == 1 && (may >> 2 & 1 == 1 || may >> 3 & 1 == 1)).collect()
 }
 
 /// Whether what was shown could be so where there is no ethic, so that nobody could bring the right one instead.
@@ -219,7 +219,7 @@ fn report() -> String {
     o += &format!("  a criticism that has shown nothing changes:                {}\n", said(&changes(&all, 0).unwrap()));
     o += &format!("  the same with a rival at the same standard:                {}\n", said(&changes(&all, mask(&["rival"]).unwrap()).unwrap()));
     let ethics = ethics();
-    o += &format!("\nWhat the ethics that may be right say of the search ({} of 16 are left):\n", ethics.len());
+    o += &format!("\nWhat the ethics that may be right say of the search ({} of 32 are left):\n", ethics.len());
     for (i, act) in ACTS.iter().enumerate() {
         let may = ethics.iter().filter(|e| *e >> i & 1 == 1).count();
         let shown = if may == 0 { "forbidden by all" } else if may == ethics.len() { "permitted by all" } else { "not settled" };
@@ -317,9 +317,9 @@ mod tests {
     }
 
     #[test]
-    fn only_hindering_is_settled() {
+    fn only_hindering_and_searching_are_settled() {
         let e = ethics();
-        assert!(e.iter().all(|m| m & 1 == 0));
+        assert!(e.iter().all(|m| m & 1 == 0 && m >> 4 & 1 == 1));
         assert!((1..4).all(|i| e.iter().any(|m| m >> i & 1 == 1) && e.iter().any(|m| m >> i & 1 == 0)));
     }
 

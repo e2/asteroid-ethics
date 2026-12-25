@@ -83,11 +83,12 @@ Must a criticism bring something better?
   a criticism that has shown nothing changes:                nothing
   the same with a rival at the same standard:                set it beside the rival and compare
 
-What the ethics that may be right say of the search (6 of 16 are left):
+What the ethics that may be right say of the search (6 of 32 are left):
   hinder others by force                                     permitted by 0: forbidden by all
   not search oneself                                         permitted by 3: not settled
   let oneself die                                            permitted by 4: not settled
   take another's means where nothing else keeps one alive    permitted by 4: not settled
+  search, in ways that use nothing of others                 permitted by 6: permitted by all
   of those that forbid letting oneself die, 2 of 2 permit taking another's means
 
 Kinds of criticism, where each can be so, and what it changes:
@@ -166,18 +167,31 @@ They came up while this was made, and are here so that nobody has to try them ag
 - *"Every criticism must bring an improvement."* Half of it holds. **It holds for whatever has shown nothing:** "it seems wrong", "I don't accept that", "it could be wrong" change nothing until they bring a rival at the same standard. It doesn't hold for what has shown something, and that goes for all nine things that can be shown and not only for a contradiction: each can be so where there is no right ethic to bring instead (see the table). To ask for a repair there would keep what was shown to be wrong for as long as nobody has a better one (`repair_shelters`). Nor is it needed: what was shown names what to change, and whatever decides against one proposal leaves fewer, with the right one still among them (`narrows`).
 - *"Only an a priori criticism can refute."* It has to be decisive, and that is something else. What the proposer grants is enough, and so is a plain fact against a premise about facts.
 - *"Which criticisms are allowed depends on whether there is such an ethic."* It can't, since nobody knows that beforehand. The table shows that it needn't.
-- *"To look for the ethic can never be wrong."* That there is an ethic that forbids some ways of looking, or puts a limit on what it may cost, contradicts nothing. But it would have to be shown, and that is looking.
+- *"To look for the ethic can never be wrong."* It holds for looking as such, and not for every way of it. An ethic that forbids some ways, or puts a limit on what it may cost, contradicts nothing.
 
 ## What the search asks of people
 
-Whoever sees that there may be an ethic for everybody: do they owe the search something? Go through the ethics that may be right, by what they permit. One more thing is supposed here, and it is a premise: *a norm binds only whom it leaves able to look for it and check it*, whatever others may do (R38 of Asteroid Ethics).
+Nobody knows the ethic yet, and yet something can be said of it. Suppose that it can be followed: it isn't contradictory, it holds for all alike, *and a norm binds only whom it leaves able to look for it and check it*, whatever others may do. The last is a premise (R38 of Asteroid Ethics). Then
+go through what the ethics that may be right permit. What all of them say can be said now.
 
-- **To hinder the search by force is permitted by none of them** (`no_leave_to_hinder`). That can be said now, whatever is found later. It may be stopped as far as any use of others' bodies and means may be. A bad argument, a refusal to help, or giving up one's own search hinders nobody.
-- **That one has to search isn't shown** (`not_yet_a_duty`). Some of the ethics that may be right ask for it, and some don't. To take the possible duty for a real one is a wager, and the same wager would forbid the search as well, for an ethic that may forbid it.
-- **Nor that one has to stay alive for it.** And whoever adds that duty gets more than it asked for: if one has to stay alive, may do what one has to, and nothing but another's bread is left, one may take it (`must_live_may_take`). That is the exception for hunger again, and this time for whoever says that it is searching.
-- **Nor does understanding the idea put anybody under it**, at least for whoever holds that duties come from what one has done (R31).
+**A minimal norm, in three parts.**
 
-What may be said instead: *whoever claims any norm for everybody has a reason to keep the search open*, since it asks others to follow what they may check. And whoever wants the search to go on may agree with others to pay for it, keep its records and guard it. If nothing can ever be settled (C and F), a duty to go on until there is a result would never end; an agreement can say when it does.
+1. **Nobody may hinder the search by force** (`no_leave_to_hinder`). All of them forbid it. The dead look for nothing, so killing whoever may look for it is the plainest case, one as well as a whole people. It needs no reckoning of what the victim would have found.
+2. **To look for it is wrong by none of them** (`looking_is_never_wrong`), in ways that use nothing of others. An ethic that forbids looking could be found only by breaking it, so it binds nobody.
+3. **Whoever could have looked and didn't has no excuse** (`looking_excuses`). One answers for a norm that one broke and knew, or could have found. To look never makes one answer for more, and not to look may. Whoever couldn't have found it, for want of means or of wit, doesn't answer for it.
+
+*An earlier version of this page said that a wager on an unknown duty would forbid the search as well as ask for it. That was wrong:* by the second part it goes one way only.
+
+**What this doesn't give.** That everybody *has to* search (`not_yet_a_duty`): some of the ethics that may be right ask for it and some don't. So whoever neglects it takes a risk and loses an excuse, and may not be forced. To stop looking, to refuse help or to argue badly hinders nobody. To give up one's own life uses nothing of others either;
+what one owes to a child or by one's word is another matter.
+
+**Hunger, power and paper.** That one has to stay alive for the search isn't shown, and would bring back leave to take (`must_live_may_take`). Nor can anybody be ranked by use to the search: for all that was shown, the hungry one may be who finds it, or the other (`nobody_is_the_one`). So these can't be settled by asking what serves the search most:
+the last power for warmth or for the computer, a cook or an expert, and the same among the last two or three people as among millions. What can be told is whose the power or the paper is. To eat another's calculations is to take what is another's, and to burn one's own isn't. *This doesn't prove property.* It shows that "whatever helps the search" can't stand in for a rule
+on who may use what, so one is needed. (That a planner lacks the prices to reckon with is a further reason, about means and not about right.)
+
+**Who can't search.** That somebody can't argue or propose doesn't make them expendable. The three parts say nothing about such a one, for or against. Who counts is asked elsewhere ([#241](../docs/premises.md)). If nobody is left who can follow a reason, or come to, there is nobody whom an ethic would be for.
+
+**What a criticism may ask.** To accept one is to act on it. So what it asks for has to be something that whoever accepts it can do without giving up what raising it supposes, and without hindering the search. One that can't be accepted in this way asks for nothing.
 
 *Machines.* One that can look for the ethic by reasons can follow reasons. Then it is one of those the ethic would be for, and the work isn't pointless without anybody else.
 

@@ -12,8 +12,8 @@ None that we know of. Four kinds would: two premises that can't both be so, a pr
 | Rival | Against | Side by side? |
 |---|---|---|
 | Title that yields in want | R31 (criticisms 2, 7) | yes, #240 |
-| A room kept open for all (R18′) | R18 (criticism 2: whoever holds nothing has nowhere to argue) | in part (#154); not yet as two lists |
-| Bodies drawn at acting and not at arguing | the line at arguing (criticism 9: a conscious human who surely never will argue) | in part (#144, #145); not yet as two lists |
+| A room kept open for all (R18′) | R18 (criticism 2: whoever holds nothing has nowhere to argue) | yes, #242 |
+| Bodies drawn at acting and not at arguing | the line at arguing (criticism 9: a conscious human who surely never will argue) | yes, #241 |
 | An equal start, then title; a cap | first possession (criticism 7) | yes, #211 and #212 |
 | Claims that count only while somebody is there to press them | R23 (criticism 5) | in part (#70) |
 | Forfeiture, for whoever surely did wrong | R33 (criticism 6, criticism 9) | yes, #220 |
@@ -52,4 +52,6 @@ Sixteen of the 26 in [open.md](../docs/open.md) aren't settled in full: 014, and
 
 ## What is worth doing next
 
-By this list, two comparisons are owed: **a room kept open (R18′) against R18**, and **the line at acting against the line at arguing**. The second is the heavier: it decides who counts at all.
+Every rival in part 2 has now been set beside the model, but for one: **claims that count only while somebody is there to press them**, against R23.
+
+What comes nearest to part 1 is a reading (#242). A norm binds only whom it leaves able to find it, "whatever others may lawfully do". Read plainly, title then doesn't bind a castaway with nowhere to go. The model reads it by the measure of #237. **If that reading fails, this is a `clash`** between R38 and title for everybody.
