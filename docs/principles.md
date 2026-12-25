@@ -30,7 +30,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | 2, 10. It "may be forfeited" by aggression | differs | Nothing is forfeited. An attacker is stopped for what goes on, not for what it did (`from_the_start`, #196) |
 | 3. The first to demarcate, occupy or transform a thing owns it | same in part | First use gives title (#66, #194), to the uses made, and to the whole only where they fill it (`whole_refuses`, #112). A mark alone is no use |
 | 3. Kept until handed over, taken for a debt or abandoned | same | #8, #17, #33 |
-| 3. Open possession by another may ripen into title | differs | A wrong moves nothing (`neglect_moves`, #81). Only the silence of an owner that knows and is free could count (`clean_iff`, #69), and whether it does is open (question 017) |
+| 3. Open possession by another may ripen into title | differs | A wrong moves nothing (`neglect_moves`, #81). The silence of an owner that knows and is free passes nothing either (`only_word`, #222). It lowers what is owed, and as proof fades the possessor is taken for the owner |
 | 4. Contracts pass title; mere promises bind to nothing | same | #18, #20. When title passes in a sale on credit is left to agreement (C1) |
 | 5. Compensation in proportion to the harm | same in part | The certain loss, in goods (#115) |
 | 5. More for bad motives, for the loss as its victim feels it, and for the punishment it might have imposed | differs | None of the three counts (#149, #178, #218). More may be agreed on beforehand (#120) |
