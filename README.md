@@ -296,6 +296,7 @@ tool is `ae`.
 | [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, the criticisms it answers |
 | [`docs/premise-graph.md`](docs/premise-graph.md) | the premises as a graph: which are roots, and what rests on what |
 | [`docs/without-agreement.md`](docs/without-agreement.md) | what holds between strangers without a word, what agreement can change, and what it can't |
+| [`docs/principles.md`](docs/principles.md) | the Universal Principles of Liberty next to the model, article by article: what is derived, and where the two part |
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/criticisms.md`](docs/criticisms.md) | the strongest criticisms that still stand, against the model and the approach |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
