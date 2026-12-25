@@ -220,6 +220,7 @@ on its own line.
 | Titles whose history is lost (#223) | R21, R25, R30, R31 |
 | A winter whose length nobody knows (#224) | R18, R20, R25, R31 |
 | The only one that would take it (#225) | R7″, R25, R31 |
+| Title, doubt and bread among the rules of force (#226) | R18, R20, R21, R25, R28 |
 <!-- roots:end -->
 
 ## The premises
@@ -474,6 +475,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #223 | result | Titles whose history is lost |
 | #224 | result | A winter whose length nobody knows |
 | #225 | result | The only one that would take it |
+| #226 | result | Title, doubt and bread among the rules of force |
 
 ## The dependencies
 
@@ -678,6 +680,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #223 | used by | R21 + R25 + R30 + R31 | `who_may_reclaim`, `all_idle`, `killer_only` |
 | #224 | used by | R18 + R20 + R25 + R31 | `spare_only`, `owner_starves` |
 | #225 | used by | R7″ + R25 + R31 | `feeds_itself`, `apart`, `takes_iff` |
+| #226 | used by | R18 + R20 + R21 + R25 + R28 | `for_goods`, `unsure_moves_nobody` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

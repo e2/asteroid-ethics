@@ -20899,3 +20899,32 @@ theorem takes_iff (least owed has : Nat) (some : 0 < least) : (∃ ask, least �
   · exact fun h => ⟨least, by simp [gets, h.1, h.2]⟩
 
 end AE.Sole
+
+/-! ## Title, doubt and bread among the rules of force (#226)
+
+#219–#225 put on one situation: somebody has or takes a thing, and another uses force to get or keep it.
+* Title says whose a thing is, and not what may be done for it: read as leave to use force, it clashes with every bound (`title_clash`).
+* With the bounds first, one rule is left (`for_goods`), and a claim that isn't sure moves nobody (`unsure_moves_nobody`). -/
+
+namespace AE.Sorted
+
+/-- **Title as leave clashes**: if whoever's thing it is may use any force for it, and nobody may be killed over goods, there is nobody whose thing it is. -/
+theorem title_clash {F : Type} (its : Prop) (may : F → Prop) (deadly : F) (leave : its → ∀ f, may f) (goods : ¬ may deadly) : ¬ its := fun i => goods (leave i deadly)
+
+/-- **One rule on force for a thing**: `sure`, that it surely is the thing of whoever uses force; `dies`, that whoever it is used on surely dies of it; `lives`, that whoever uses it surely lives without the thing; `least`, that nothing milder does as well and nobody uninvolved is worse off. -/
+theorem for_goods (may : Bool → Bool → Bool → Bool → Prop) (unsure : ∀ d l m, ¬ may false d l m) (rough : ∀ s d l, ¬ may s d l false) (fault : ∀ s m, ¬ may s true true m) (back : ∀ l, may true false l true) (life : may true true false true) (s d l m : Bool) : may s d l m ↔ s = true ∧ m = true ∧ (d = false ∨ l = false) := by
+  cases s
+  · simp [unsure]
+  · cases m
+    · simp [rough]
+    · cases d
+      · simp [back]
+      · cases l
+        · simp [life]
+        · simp [fault]
+
+/-- **An unsure claim moves nobody**, whoever holds the thing and however it came by it, unless the holder surely made the doubt by its own wrong. -/
+theorem unsure_moves_nobody (may : Bool → Bool → Prop) (surely : may true false) (bears : may false true) (both : may true true) (actor : ¬ may false false) (sure made : Bool) : may sure made ↔ (sure = true ∨ made = true) := by
+  cases sure <;> cases made <;> simp [surely, bears, both, actor]
+
+end AE.Sorted
