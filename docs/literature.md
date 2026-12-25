@@ -1099,9 +1099,9 @@ history, with the land claims of Native American tribes as its case. It doesn't 
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| SI1 | "Mere passage of time, considered strictly by itself, can have no effects on the substance of our moral rights"; prescription rests on evidence and on innocent third parties | 21–22 | A | **support for R21**, from outside AE (`force_moves_nothing`, #66) |
-| SI2 | Theft isn't abandonment, though both take the thing out of its owner's plans; keeping a right needn't meet the conditions for acquiring it | 22–23 | A | **agrees**: only the entitled robot's letting go ends a title (R5, #66, #67) |
-| SI3 | Against Waldron: where circumstances later make a wrongful holding rightful, the wrong isn't simply superseded, since payment is due for the time before | 20 | B | **outside**: payment for lost use isn't in the one model (#35, #71). That the taking itself gains nothing agrees with R21 |
+| SI1 | "Mere passage of time, considered strictly by itself, can have no effects on the substance of our moral rights"; prescription rests on evidence and on innocent third parties | 21–22 | A | **support for R21**, from outside AE (`force_moves_nothing`, #66). What he says of evidence and of third parties without fault is worked out in #222 and #223 |
+| SI2 | Theft isn't abandonment, though both take the thing out of its owner's plans; keeping a right needn't meet the conditions for acquiring it | 22–23 | A | **agrees**: only the entitled robot's letting go ends a title (R5, #66, #67), and neither silence nor neglect is that (#222, #227) |
+| SI3 | Against Waldron: where circumstances later make a wrongful holding rightful, the wrong isn't simply superseded, since payment is due for the time before | 20 | B | **agrees**: the use withheld is owed (#115), though not in the one model (#35, #71). That the taking itself gains nothing agrees with R21 |
 | SI4 | A right isn't ended by removing its holder's power to use it: it stays "a moral asset" | 23 | A | **bears on open question 019**: said of contractual rights, but it tells against taking an unusable permission to be empty (#75) |
 | SI5 | No historical theory is plausible without a proviso on holding as well as taking: when people multiply, earlier owners must reduce their holdings to a fair share | 14–16 | A | **discrepancy**: the model limits title nowhere (#154); a community may keep a room (R18′, #62) and a reserve (#65). It has no fair shares (criticisms.md 9, 12) |
 | SI6 | The owner chooses which part to give up; newcomers must say what they need and pay for improvements; only if the owner refuses may they take, and then what matters least to it | 19–20 | A | **a candidate answer** to who gives up a room where all is owned (open question 016); not modelled |
@@ -1118,11 +1118,11 @@ Injustice" (1992), which is known here only as she and Simmons report it. Rows a
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
-| NI1 | Waldron, as she quotes him: an act unjust when it was done "may be transformed, so far as its ongoing effect is concerned, into a just situation if circumstances change" | 79, 81 | A | **against R21's "only by acts"**, at second hand: here circumstances alone change nothing that a rule permits |
+| NI1 | Waldron, as she quotes him: an act unjust when it was done "may be transformed, so far as its ongoing effect is concerned, into a just situation if circumstances change" | 79, 81 | A | **against R21's "only by acts"**, at second hand: here circumstances alone change nothing that a rule permits. That is R31's doing and not R21's: with the wrong left out Waldron's verdict is the same (`as_a_stranger`, #230) |
 | NI2 | The change gives the taker access, not title: if every other water hole dries up, the one who took the last must give it back, and may then buy water at a reasonable price | 83 | B | **agrees with R21**, as we read it: the taking gains nothing that need wouldn't give a stranger. The same shape as a right of way, which leaves title where it was (`eased_means`, #73). That price is a duty the model doesn't have (#37) |
 | NI3 | A right needn't be all or nothing: changed circumstances may leave it limited | 84 | A | **agrees in kind**: R18′, which the model no longer adopts, limits title in the same way, but for arguing only |
 | NI4 | Waldron's case can be partly saved if what is at stake is a group's self-determination, which needs sovereignty and not only residence; then both groups have a claim | 84–85 | (reply) | **outside**: the model has no groups and no sovereignty |
-| NI5 | But then need makes claims from history superfluous, even for groups with no tie to the land | 85–86 | B | **a price tag**: what letting need move title would cost a theory of first possession |
+| NI5 | But then need makes claims from history superfluous, even for groups with no tie to the land | 85–86 | B | **a price tag**: what letting need move title would cost a theory of first possession; it is why #230 counts this as one dispute with need, and not a second one |
 
 What it adds: a clean separation of access from title, which is the one the model draws for the open room.
 

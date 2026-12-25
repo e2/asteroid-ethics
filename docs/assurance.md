@@ -7,7 +7,7 @@ map for reviewers. The citation lint checks that every Lean theorem a row names 
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit 9798d56 (2026-12-25, Lean 4.36.0, rustc
-1.93.1), from a fresh clone in one run of 41 minutes: all the Lean theorems (1582 then; the file now has 1594 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone in one run of 41 minutes: all the Lean theorems (1582 then; the file now has 1597 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 97 reports identical to their golden files. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -194,6 +194,7 @@ result needs of it.
 | a rule that lets doing nothing end a title has a set time in it; if a wrong settles nothing and a rule goes by what the holder does, doing nothing ends no title; it is a sign, and enough where it leaves no other way things may be (#227) | `time_or_never`, `doing_nothing`, `sure_sign` | `ae justify second`: 83968 cases | none | R5, R21, R25 |
 | where title is to uses, whoever surely had a use may alone have ended what stops it; sure claims never collide; what stops nothing anybody may have had goes on (#228) | `who_may_end`, `own_enough`, `some_use`, `sure_fit`, `rest_kept` | `ae justify second`: 27720 cases | none | R5, R19, R21, R24, R25 |
 | of two that starve neither may use force on the other over a third's loaf; the owner's word settles which of them may keep it, and having taken it doesn't (#229) | `neither_faulted`, `neither_may`, `word_settles`, `having_settles` | `ae justify second`: 19531 cases | none | R5, R18, R20, R21, R31 |
+| if a wrong settles nothing, a taker may what a stranger may as things are; that circumstances change no title is a separate condition, and with both no verdict changes (#230) | `as_a_stranger`, `two_questions`, `never_superseded` | `ae justify second`: 256 cases | none | R21, R31 |
 | if using anything takes everyone's agreement, agreeing included, nobody may ever act; with places to agree from the rival stands, and one that never agrees closes the rest; the needy first refuses what stops nobody and rewards waste (#126) | `strict_silent`, `exempt_speaks`, `one_missing`, `need_refuses`, `waste_pays` | `ae justify second` | none | R26, R27, R30, R31, F1, F2 |
 | a use between an owner's acts is sure to leave the thing fit exactly if it leaves it in a state in which the owner's use has been seen to go on, up to differences everyone can tell are idle (#127) | `fit_iff`, `fit_upto`, `says_less`, `claims_more`, `visits`, `wear_first` | `ae justify second` | none | R19, R25, R27 |
 | whether a killer may be held after its act turns on who bears the doubt that the attack is over: on the attacker, it is never let go without a pardon; on the others, never held (#128) | `doubt_holds`, `proof_frees`, `holds_harmless` | `ae variation killers`, `tests/justice.rs` | none | R7‴ (adopted for killers), R15, R25, R28, R29, F11 |

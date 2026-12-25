@@ -21033,3 +21033,25 @@ theorem having_settles (keeps : Option R → R → Prop) (byHaving : ∀ h x, ke
   exact absurd ((byHaving _ _).1 h) (by simp)
 
 end AE.TwoTakers
+
+/-! ## Can a wrong be superseded? (#230)
+
+Waldron (as Nine and Simmons report it): what was wrongly taken may later be rightly held, since circumstances change, as when all other water holes dry up. `may w c`: that the taker may use the thing, `w` whether it took it by a wrong, `c` how things are.
+* If a wrong settles nothing, the taker may exactly what a stranger may as things are (`as_a_stranger`). So the argument doesn't deny that; it denies that circumstances change no title.
+* The two are separate: each can be held without the other (`two_questions`), and only both keep the verdict as it was (`never_superseded`). -/
+
+namespace AE.Superseded
+
+variable {C : Type}
+
+/-- **As a stranger**: if the verdict is the same with the wrong left out, then whenever the taker may, a stranger that took nothing may as well, and the other way round. -/
+theorem as_a_stranger (may : Bool → C → Prop) (settles : ∀ w c, may w c ↔ may false c) (c : C) : may true c ↔ may false c := settles true c
+
+/-- **Two questions**: a rule may let need open a thing and no wrong count, or let a wrong count and no circumstance. -/
+theorem two_questions : (∃ may : Bool → Bool → Prop, (∀ w c, may w c ↔ may false c) ∧ ¬ ∀ w c, may w c ↔ may w false) ∧ ∃ may : Bool → Bool → Prop, (∀ w c, may w c ↔ may w false) ∧ ¬ ∀ w c, may w c ↔ may false c :=
+  ⟨⟨fun _ c => c = true, by simp, fun h => by have := (h true true).1 rfl; exact Bool.noConfusion this⟩, fun w _ => w = true, by simp, fun h => by have := (h true true).1 rfl; exact Bool.noConfusion this⟩
+
+/-- **Never superseded**: with both, what was closed to the taker at first stays closed, whatever it did and however things are. -/
+theorem never_superseded (may : Bool → C → Prop) (first : C) (settles : ∀ w c, may w c ↔ may false c) (acts : ∀ w c, may w c ↔ may w first) (w : Bool) (c : C) : may w c ↔ may false first := (settles w c).trans (acts false c)
+
+end AE.Superseded

@@ -93,7 +93,7 @@ mark a thing as still wanted, the rival is title with an unmarked end read as dr
 ground more than a new theorem. Legal systems often let long possession settle a matter even if it began in a wrong, and whoever thinks that right will
 reject R21. Simmons, who defends historical rights, denies that time by itself can do this (SI1). Waldron's argument is a different one: what was wrongly taken can become
 justly held when circumstances change, say when all the other water holes dry up. Nine replies that the change gives the taker access and not title (NI2), and Simmons that the
-taker still owes for the time before (SI3). On that reading R21 stands, since the taking gains nothing that the same need wouldn't give a stranger. But need would then
+taker still owes for the time before (SI3). On that reading R21 stands, since the taking gains nothing that the same need wouldn't give a stranger (`as_a_stranger`, #230). So this is criticism 9's dispute over need, and not another one. But need would then
 limit title, which the model grants nowhere now (R18, #154). The route through the test still has tenure in its wording: of that one, say "characterised by", not "derived from".
 
 **A pause or an end (#125).** The rival has to say when an act is over, and others have to be able to tell. If all they can see fits a use that is only paused, a rule that lets

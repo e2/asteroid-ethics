@@ -621,7 +621,7 @@ one says that everybody has to be left able to object, the other everybody but w
 
 **Old wrongs** (ledger #222, #223, #226). Most land was seized at some time. Do such wrongs lapse? Here they don't. A knowing owner's silence over a taking passes title only with the taking's help, so if a wrong settles nothing, also as part of what does, it passes none (`only_word`). A rule that counts such silence contradicts nothing else (`silence_rival`); it is this reading that excludes it. Silence lowers what is owed, by what a word would have saved
 (`word_saves`), and time takes away proof (`stays_unshown`). Whoever takes a thing back has to be sure of not taking it from its owner. So a group may, exactly if the owner is surely in it (`who_may_reclaim`): of two that may own a thing, neither may alone and both may together (`one_of_two`). As less can be told fewer may (`time_narrows`), and nobody without a holder whose own it may be (`holder_too`). A holder with no part in the wrong
-goes on meanwhile (`all_idle`). Read to the letter, the rule would close a murdered owner's land for ever, for nobody's sake. So once nobody is left whose it is, we take it to be open to all but whoever brought that about (`killer_only`). So the rule doesn't condemn the titles of today, nor call their origin right. Its price is that a people that surely was robbed gets nothing if it can't show its heirs. Nor does title say what may be done for a thing: read as
+goes on meanwhile (`all_idle`). Read to the letter, the rule would close a murdered owner's land for ever, for nobody's sake. So once nobody is left whose it is, we take it to be open to all but whoever brought that about (`killer_only`). So the rule doesn't condemn the titles of today, nor call their origin right. That circumstances may make a wrongful holding rightful, as Waldron is reported to argue (Nine 2008), is no exception: with the taking left out the verdict is the same (`as_a_stranger`, #230). What it denies is that circumstances change no title, and that is the dispute over need (§1.1). Its price is that a people that surely was robbed gets nothing if it can't show its heirs. Nor does title say what may be done for a thing: read as
 leave to use force, it clashes with every bound on force (`title_clash`), and with the bounds first one rule is left (`for_goods`).
 
 Two recent critics land on the same places. Stayton (2025) argues a double bind: a weak universalisation
@@ -854,4 +854,6 @@ Each entry's details, how it was read and whether they were checked against a pr
   Inalienability." *Journal of Libertarian Studies* 17(2): 11–37.
 - Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal
   of Libertarian Studies* 20(2): 53–64. (read)
+- Nine, C. (2008). "Superseding Historic Injustice and Territorial Rights." *Critical Review of International
+  Social and Political Philosophy* 11(1): 79–87. (read)
 - Rothbard, M. N. (1982). *The Ethics of Liberty.* Humanities Press.

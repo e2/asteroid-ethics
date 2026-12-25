@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#229). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#231). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3299,6 +3299,105 @@ fn two_starve() -> Check {
     Ok(cases)
 }
 
+/// Can a wrong be superseded? (#230) Every rule on whether a taker may use a thing, by whether it took it by a wrong and by which of four ways things are: where no wrong
+/// counts, it may what a stranger may; that is one condition, and that circumstances count for nothing is another; with both the verdict never changes.
+fn superseded() -> Check {
+    let (mut cases, mut need_only, mut wrong_only) = (0, 0, 0);
+    for rule in 0..256u32 {
+        cases += 1;
+        let may = |wrong: u32, how: u32| rule >> (wrong * 4 + how) & 1 == 1;
+        let no_wrong = (0..4).all(|c| may(1, c) == may(0, c));
+        let acts_only = (0..2).all(|w| (0..4).all(|c| may(w, c) == may(w, 0)));
+        let constant = (0..8).all(|i| (rule >> i & 1) == (rule & 1));
+        if (no_wrong && acts_only) != constant {
+            return fail("both conditions", rule);
+        }
+        need_only += u32::from(no_wrong && !acts_only);
+        wrong_only += u32::from(acts_only && !no_wrong);
+    }
+    if (need_only, wrong_only) != (14, 2) {
+        return fail("two questions", (need_only, wrong_only));
+    }
+    Ok(cases)
+}
+
+/// #227–#229 among the rules of force (#231). `claim`, of whoever uses force: 0 its own thing; 1 its own use, which the other stops with no use of its own; 2, 3, 4 both had
+/// uses that no longer go together, and it surely came first, surely later, or nobody knows; 5 the thing only looked forsaken; 6 it surely was, and it took it up; 7 a third's,
+/// and both starve or may. The rest as in #226. As written each result speaks for itself; `mended`, #226's bounds come first and only whoever surely came first may.
+fn use_rules(claim: u8, without: bool, own: u8, milder: bool, clear: bool, force: u8, mended: bool) -> Vec<(u32, bool)> {
+    let takes = [0, 3, 2, 3][force as usize];
+    let stake = if own == 2 { 3 } else { 0 };
+    let bounds = clear && !milder && takes <= stake && !(without && own == 0);
+    let mut says = vec![];
+    let mut yes = |n: u32, when: bool| {
+        if when && (bounds || !mended) {
+            says.push((n, true));
+        }
+    };
+    yes(222, claim == 0);
+    yes(228, matches!(claim, 1 | 2) || (!mended && matches!(claim, 3 | 4)));
+    yes(227, claim == 6);
+    let mut no = |n: u32, when: bool| {
+        if when {
+            says.push((n, false));
+        }
+    };
+    no(113, matches!(claim, 3 | 4));
+    no(227, claim == 5);
+    no(229, claim == 7);
+    no(215, without && own == 0);
+    no(164, force == 3 && own == 0);
+    no(162, force == 3 && own == 1);
+    no(167, takes > stake);
+    no(171, milder);
+    no(174, !clear);
+    says
+}
+
+/// The well that runs low, and the rest of #227–#229, in all 768 cases (#231).
+fn uses_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing, mut both) = (0, 0, 0);
+    let may = |claim: u8, other_dies: bool, own: u8, force: u8, mended: bool| {
+        let says = use_rules(claim, other_dies, own, false, true, force, mended);
+        // as #226 has it: the bounds come first in either reading
+        let bounds = !says.iter().any(|s| !s.1 && s.0 != 113);
+        bounds && says.iter().any(|s| s.1)
+    };
+    for code in 0..8 * 2 * 3 * 2 * 2 * 4u32 {
+        let (claim, without, own) = ((code % 8) as u8, code / 8 % 2 == 1, (code / 16 % 3) as u8);
+        let (milder, clear, force) = (code / 48 % 2 == 1, code / 96 % 2 == 1, (code / 192) as u8);
+        cases += 1;
+        let split = |mended: bool| -> (Vec<u32>, Vec<u32>) {
+            let says = use_rules(claim, without, own, milder, clear, force, mended);
+            let who = |v: bool| says.iter().filter(|s| s.1 == v).map(|s| s.0).collect();
+            (who(true), who(false))
+        };
+        let (yes, no) = split(false);
+        clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+        clashing += u32::from(!yes.is_empty() && !no.is_empty());
+        let (yes, no) = split(true);
+        if yes.is_empty() == no.is_empty() {
+            return fail("mended", (claim, without, own, milder, clear, force, yes, no));
+        }
+        // the other side of the same well: first and later change places, and so do the two that may die
+        if matches!(claim, 2..=4) && own != 1 {
+            let (theirs, their_own) = ([3, 2, 4][claim as usize - 2], if without { 2 } else { 0 });
+            both += u32::from(may(claim, without, own, force, false) && may(theirs, own == 2, their_own, force, false));
+            if may(claim, without, own, force, true) && may(theirs, own == 2, their_own, force, true) {
+                return fail("both may", (claim, without, own, force));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    let with = |a: u32, no: &[u32]| no.iter().map(move |b| (a, *b)).collect::<Vec<_>>();
+    let known = [with(222, &[162, 164, 167, 171, 174, 215]), with(227, &[162, 164, 167, 171, 174, 215]), with(228, &[113, 162, 164, 167, 171, 174, 215])].concat();
+    if pairs != known || (cases, clashing, both) != (768, 532, 60) {
+        return fail("which clash", (cases, clashing, both, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3583,7 +3682,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 94] = [
+    let checks: [(&str, &str, fn() -> Check); 96] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3678,6 +3777,8 @@ pub fn report() -> String {
         ("neglect is no act", "#227", neglected),
         ("land that several used", "#228", used_by_several),
         ("two that starve, and one loaf", "#229", two_starve),
+        ("can a wrong be superseded", "#230", superseded),
+        ("uses, signs and two takers among the rules of force", "#231", uses_together),
     ];
     for (what, result, check) in checks {
         out += &match check() {
