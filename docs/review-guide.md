@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -197,7 +197,7 @@ in a way the proofs can't show:
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | Where nobody knows whether an owner can spare its bread, the starving taker bears the doubt | #224 | A sure death is accepted to avoid a possible one. Is that right, or should chances be weighed after all? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
-| A taker may not be stopped by force either where it would surely lose a function of its body, or suffer great pain, and the owner only goods (*not yet confirmed*) | #233 | It extends #215 beyond death. Is the line at what goods can't answer the right one? Does it ask too much of whoever keeps medicines? |
+| A taker may not be stopped by force either where it would surely lose a function of its body, or suffer great pain, and the owner only goods | #233 | It extends #215 beyond death. Is the line at what goods can't answer the right one? Does it ask too much of whoever keeps medicines? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
