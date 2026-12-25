@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#212). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#213). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2542,6 +2542,43 @@ fn equal_start() -> Check {
     Ok(cases)
 }
 
+/// A norm that can be found (#213): every rule on who may use which of three bodies, and every choice of whom it binds. If it leaves whomever it binds able to
+/// find it out with its own body, whatever others lawfully do, then one that binds all leaves each its body, and one that doesn't may give an outlaw's away. And
+/// every spread of two objections over three robots: silencing any one loses none exactly if no objection is had by one alone, or by nobody.
+fn can_be_found() -> Check {
+    let mut cases = 0;
+    let mut outlaws = 0;
+    for may in 0..512u32 {
+        let secure = |p: u32| may >> (3 * p + p) & 1 == 1 && (0..3).all(|y| y == p || may >> (3 * y + p) & 1 == 0);
+        for binds in 0..8u32 {
+            cases += 1;
+            // Whatever set of the bodies others lawfully take, its own is still there.
+            let lawful = (0..3u32).filter(|&p| binds >> p & 1 == 1).all(|p| {
+                (0..8u32).filter(|taken| (0..3).all(|u| taken >> u & 1 == 0 || (0..3).any(|y| y != p && may >> (3 * y + u) & 1 == 1)))
+                    .all(|taken| may >> (3 * p + p) & 1 == 1 && taken >> p & 1 == 0)
+            });
+            if !lawful {
+                continue;
+            }
+            if binds == 7 && !(0..3).all(secure) {
+                return fail("binds all", may);
+            }
+            outlaws += u32::from(binds != 0 && binds != 7 && (0..3).any(|p| binds >> p & 1 == 0 && (0..3).any(|y| y != p && may >> (3 * y + p) & 1 == 1)));
+        }
+    }
+    if outlaws == 0 {
+        return fail("no outlaw", ());
+    }
+    for has in 0..64u32 {
+        cases += 1;
+        let spare = (0..3u32).all(|gone| (0..2u32).all(|o| (has >> (3 * o) & 7) & !(1 << gone) != 0));
+        if spare != (0..2u32).all(|o| (has >> (3 * o) & 7).count_ones() >= 2) {
+            return fail("one to spare", has);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2826,7 +2863,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 77] = [
+    let checks: [(&str, &str, fn() -> Check); 78] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2904,6 +2941,7 @@ pub fn report() -> String {
         ("being heard some day", "#210", heard_some_day),
         ("can a cap be enforced", "#211", a_cap),
         ("an equal start, then title", "#212", equal_start),
+        ("a norm that can be found", "#213", can_be_found),
     ];
     for (what, result, check) in checks {
         out += &match check() {

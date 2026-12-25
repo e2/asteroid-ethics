@@ -207,6 +207,7 @@ on its own line.
 | Being heard some day (#210) | R13, R25, R33, F1 |
 | Can a cap be enforced? (#211) | argumentative justification, universality, R17, R19, R21, R23, R25, R31, R33, R35, F9 |
 | An equal start, then title (#212) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
+| A norm that can be found (#213) | R13, R25, R31, R33, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -447,6 +448,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #210 | result | Being heard some day |
 | #211 | result | Can a cap be enforced? |
 | #212 | result | An equal start, then title |
+| #213 | result | A norm that can be found |
 
 ## The dependencies
 
@@ -638,6 +640,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #210 | used by | R13 + R25 + R33 + F1 | `sure_only_now`, `before_use` |
 | #211 | used by | R24 + R31 + R33 + R35 | `unprotected`, `arrival_lowers`, `heads_pay` |
 | #212 | used by | R24 + R30 + R31 | `by_arrival`, `no_safe_take`, `unused_open` |
+| #213 | used by | R13 + R25 + R31 + R33 + F1 | `binds_all`, `safe_either_way`, `outlaw` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

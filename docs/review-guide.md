@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1501 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1508 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -190,6 +190,7 @@ in a way the proofs can't show:
 | A held attacker is cleared when no fault that has a precedent, and that its trials would have missed, can show where nothing wards it | #203 | It says what ends a hold, and that trials are for faults and wards for ill will. Is it fair that an attack is taken for ill will until shown to be a fault? |
 | What a rule says of an act turns only on what tells against it, and on whether one could object by it | #204 | With being heard it gives that every prohibition needs an answer. May something tell *for* an act too, such as that it is the only way left to object? |
 | Whoever has a part in another's having no way to object owes it a hearing before anything is lost for good, and no more on that account | #208 | It says when neglect silences. Is it enough that a hearing comes in time? Has a bystander with the only voice really no part? |
+| A norm binds only whom it leaves able to find it out and to check it, whatever others may lawfully do (*not yet confirmed*) | #213 | It gives each its body by any norm that binds everybody, whatever anybody claims. Is it enough to be told the norm? May a norm bind some and leave the others outside it? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

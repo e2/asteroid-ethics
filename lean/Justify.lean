@@ -20360,3 +20360,64 @@ theorem unused_open {U : Type} (closed used : U → Prop) : (∀ u, closed u →
   ⟨fun h u n c => n (h u c), fun h u c => Classical.byContradiction fun n => h u n c⟩
 
 end AE.Start
+
+/-! ## A norm that can be found (#213)
+
+Nobody knows yet which norm is right, or whether any is. Not knowing the law is no excuse; but a law nobody could find out binds nobody.
+* If whatever could be right counts, for each act some candidate forbids it, the search included (`any_candidate`).
+* Admitting that one may be wrong isn't enough: where two have each objection, one of them can be spared (`one_to_spare`).
+* If a norm binds only whom it leaves able to find it out, whatever others may lawfully do, then one that binds everybody leaves each its body (`binds_all`), whichever norm it is.
+* So to leave another's body alone is wrong by no such norm, and to take it is wrong by each (`safe_either_way`), though none need be right.
+* What it doesn't give: a norm may bind some and leave the others outside it (`outlaw`), and none need command the search (`search_unasked`).
+* If finding out always takes another round, no round is one in which a life may end by others' leave (`another_round`). -/
+
+namespace AE.Found
+
+open AE.Claim (SecureUse rival)
+open AE.Heard (Heard)
+
+/-- **If anything not refuted counts**, each act is forbidden by some candidate, and so is leaving it undone. -/
+theorem any_candidate {A : Type} (a undone : A) : (∃ forbids : A → Prop, forbids a) ∧ ∃ forbids : A → Prop, forbids undone := ⟨⟨fun _ => True, trivial⟩, fun _ => True, trivial⟩
+
+/-- **One to spare**: where each objection is had by two, silencing any one loses none. -/
+theorem one_to_spare {R O : Type} (has : O → R → Prop) (two : ∀ o, ∃ a b, a ≠ b ∧ has o a ∧ has o b) (silenced : R) : ∀ o, ∃ a, a ≠ silenced ∧ has o a := by
+  intro o
+  obtain ⟨a, b, ne, ha, hb⟩ := two o
+  by_cases e : a = silenced
+  · exact ⟨b, fun f => ne (e.trans f.symm), hb⟩
+  · exact ⟨a, e, ha⟩
+
+variable {R K : Type}
+
+/-- **A norm that binds everybody leaves each its body**, if it binds only whom it leaves able to find it out. -/
+theorem binds_all (may : R → K → Prop) (finds : R → (K → Prop) → Prop) (binds : R → Prop) (bodyOf : R → K) (body : ∀ p a, finds p a → a (bodyOf p)) (found : ∀ p, binds p → Heard may finds p) (all : ∀ p, binds p) (p : R) : SecureUse may rival p (bodyOf p) :=
+  AE.Heard.body_secure may finds p _ (body p) (found p (all p))
+
+/-- **Safe either way**: `none` is that no norm is right, `some x` that `x` is; a norm permits what it commands. In no case is another's body to be taken, and wherever some norm is right it may not be. -/
+theorem safe_either_way {X : Type} (may commands : X → R → K → Prop) (finds : R → (K → Prop) → Prop) (bodyOf : R → K) (body : ∀ p a, finds p a → a (bodyOf p)) (fit : ∀ x p k, commands x p k → may x p k) (found : ∀ x p, Heard (may x) finds p) (p q : R) (ne : q ≠ p) (w : Option X) :
+    (∀ x, w = some x → ¬ commands x q (bodyOf p)) ∧ (w ≠ none → ∃ x, w = some x ∧ ¬ may x q (bodyOf p)) := by
+  have no : ∀ x, ¬ may x q (bodyOf p) := fun x m => (AE.Heard.body_secure (may x) finds p _ (body p) (found x p)).2 q _ ⟨rfl, ne⟩ m
+  refine ⟨fun x _ c => no x (fit x q _ c), fun h => ?_⟩
+  cases w with
+  | none => exact absurd rfl h
+  | some x => exact ⟨x, rfl, no x⟩
+
+/-- **An outlaw**: a norm that binds `true` alone, whom it leaves able to find it out, and permits it the body of `false`. -/
+theorem outlaw : ∃ (may : Bool → Bool → Prop) (binds : Bool → Prop), (∀ p, binds p → Heard may (fun p a => a = fun u => u = p) p) ∧ binds true ∧ ¬ binds false ∧ may true false := by
+  refine ⟨fun y _ => y = true, fun p => p = true, ?_, rfl, Bool.noConfusion, rfl⟩
+  intro p e
+  subst e
+  exact (AE.Heard.some_way_secure _ _ _).2 ⟨_, rfl, fun u _ => ⟨rfl, fun y j st m => st.2 m⟩⟩
+
+/-- **The search isn't commanded**: a norm may leave everybody able to find it out and command nothing. -/
+theorem search_unasked : ∃ may commands : Bool → Bool → Prop, (∀ p, Heard may (fun p a => a = fun u => u = p) p) ∧ (∀ p k, commands p k → may p k) ∧ ∀ p k, ¬ commands p k := by
+  refine ⟨fun y u => y = u, fun _ _ => False, fun p => ?_, fun _ _ c => c.elim, fun _ _ c => c⟩
+  refine (AE.Heard.some_way_secure _ _ _).2 ⟨_, rfl, fun u hu => ⟨hu.symm, ?_⟩⟩
+  rintro y j ⟨e, ne⟩ m
+  subst e
+  exact ne (m.trans hu)
+
+/-- **Another round**: `left t` is that nobody has been permitted to end this life by round `t`. If whoever is bound needs the next round to find out, there is no last one. -/
+theorem another_round (left : Nat → Prop) (start : left 0) (takes : ∀ t, left t → left (t + 1)) : ∀ t, left t := fun t => Nat.rec start takes t
+
+end AE.Found

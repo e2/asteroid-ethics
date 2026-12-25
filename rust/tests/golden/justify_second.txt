@@ -78,6 +78,7 @@ results proved in Lean, written a second time and tested over small cases
   being heard some day                             #210        holds in all 480 cases
   can a cap be enforced                            #211        holds in all 946 cases
   an equal start, then title                       #212        holds in all 9401 cases
+  a norm that can be found                         #213        holds in all 4160 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)
