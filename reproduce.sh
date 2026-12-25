@@ -52,6 +52,10 @@ echo "lean/labelled_table.txt is Lean's output ($(wc -l < lean/labelled_table.tx
 if ! cmp -s "$out/lean-union-table.txt" lean/union_table.txt; then echo "lean/union_table.txt is not Lean's output" >&2; exit 1; fi
 echo "lean/union_table.txt is Lean's output ($(wc -l < lean/union_table.txt) histories)"
 
+echo "== Inquiry: which criticisms count (inquiry/), its proofs and its table"
+(cd inquiry && lean Inquiry.lean)
+if ! (cd inquiry && cargo test --release --quiet) > "$out/inquiry.txt" 2>&1; then cat "$out/inquiry.txt" >&2; echo "inquiry's tests failed" >&2; exit 1; fi
+
 # AE_MEMORY_KB caps the memory of what follows (ulimit -v); Lean can't run under such a cap, so it starts here
 if [ -n "${AE_MEMORY_KB:-}" ]; then ulimit -v "$AE_MEMORY_KB"; fi
 

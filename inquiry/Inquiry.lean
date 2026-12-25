@@ -1,0 +1,74 @@
+/-
+Which criticisms of a proposed ethic count? This file stands alone and imports nothing.
+
+`W`: the ways things may be, for all that has been shown so far (`may`). `P`: proposals. `right w p`: if things are so, `p` is an ethic for everybody. In some ways things may be no proposal is.
+What a criticism has *shown* is a condition on `W`: it says which ways are left.
+-/
+
+namespace Inquiry
+
+variable {W P C : Type}
+
+/-- A criticism **decides against** `p` if `p` isn't right in any way things may be that agrees with what it has shown. -/
+def Decides (may : W → Prop) (right : W → P → Prop) (shown : W → Prop) (p : P) : Prop := ∀ w, may w → shown w → ¬ right w p
+
+/-! ## Which criticisms a proposal has to be rejected for -/
+
+/-- **One standard is left.** Let a standard never reject a proposal that may be right for all that was shown, and always reject one that was shown not to be. Then it rejects for deciding criticisms and for no others. -/
+theorem one_standard (may : W → Prop) (right : W → P → Prop) (rejects : (W → Prop) → P → Prop)
+    (safe : ∀ shown p, rejects shown p → ∀ w, may w → shown w → ¬ right w p)
+    (acts : ∀ shown p, Decides may right shown p → rejects shown p) :
+    ∀ shown p, rejects shown p ↔ Decides may right shown p := fun s p => ⟨safe s p, acts s p⟩
+
+/-- **"It could be wrong"** decides nothing, as long as it could also be right. -/
+theorem could_be_wrong (may : W → Prop) (right : W → P → Prop) (shown : W → Prop) (p : P) (w : W) (m : may w) (s : shown w) (r : right w p) : ¬ Decides may right shown p := fun d => d w m s r
+
+/-- **Showing nothing hits everything.** A standard that rejects a proposal for a criticism that shows nothing about it, and treats proposals alike, rejects every proposal, the right one included. -/
+theorem nothing_hits_all (rejects : (W → Prop) → P → Prop) (alike : ∀ p q, rejects (fun _ => True) p → rejects (fun _ => True) q) (p : P) (h : rejects (fun _ => True) p) : ∀ q, rejects (fun _ => True) q := fun q => alike p q h
+
+/-- **The machine.** It makes every criticism against every proposal. If being made were enough, none would be left; so that somebody has made a criticism says nothing. -/
+theorem machine (made : C → P → Prop) (out : P → Prop) (enough : ∀ c p, made c p → out p) (all : ∀ p, ∃ c, made c p) : ∀ p, out p := fun p => let ⟨c, h⟩ := all p; enough c p h
+
+/-! ## What a rival does -/
+
+/-- **A rival alone rejects nobody.** If standing beside a rival put a proposal out, it would put the rival out as well. -/
+theorem rival_alone (rival : P → P → Prop) (out : P → Prop) (symm : ∀ p q, rival p q → rival q p) (enough : ∀ p q, rival p q → out p) (p q : P) (h : rival p q) : out p ∧ out q := ⟨enough p q h, enough q p (symm p q h)⟩
+
+/-- **It ends "only".** If another meets the same standard, the proposal isn't the only one that does. -/
+theorem not_only (meets : P → Prop) (p q : P) (ne : q ≠ p) (h : meets q) : ¬ ∀ x, meets x → x = p := fun only => ne (only q h)
+
+/-! ## What a criticism need not bring -/
+
+/-- **It narrows the search by itself**: with a proposal gone that was decided against, there are fewer, and whichever is right is still there. -/
+theorem narrows (may : W → Prop) (right : W → P → Prop) (shown : W → Prop) (out : P → Bool) (just : ∀ p, out p = true → Decides may right shown p) (l : List P) (q : P) (inL : q ∈ l) (gone : out q = true) :
+    (l.filter fun p => !out p).length < l.length ∧ ∀ w p, may w → shown w → right w p → p ∈ l → p ∈ l.filter fun p => !out p := by
+  constructor
+  · exact List.length_filter_lt_length_iff_exists.mpr ⟨q, inL, by simp [gone]⟩
+  · intro w p m s r h
+    refine List.mem_filter.mpr ⟨h, ?_⟩
+    cases e : out p with
+    | false => rfl
+    | true => exact absurd r (just p e w m s)
+
+/-- **To ask for a repair shelters what can't be repaired.** If a proposal went only when somebody has a better one, a proposal shown to be wrong would stay for as long as nobody has. -/
+theorem repair_shelters (may : W → Prop) (right : W → P → Prop) (shown : W → Prop) (repair : P → Prop) (out : P → Prop) (only : ∀ p, out p → Decides may right shown p ∧ repair p) (p : P) (none_ : ¬ repair p) : ¬ out p := fun o => none_ (only p o).2
+
+/-! ## Ending the search -/
+
+/-- **"There is none"** takes as much as deciding against every proposal there could be. -/
+theorem none_is_all (may : W → Prop) (right : W → P → Prop) (shown : W → Prop) : (∀ w, may w → shown w → ¬ ∃ p, right w p) ↔ ∀ p, Decides may right shown p :=
+  ⟨fun h p w m s r => h w m s ⟨p, r⟩, fun h w m s ⟨p, r⟩ => h p w m s r⟩
+
+/-- **"There are no norms, so you ought to stop"** asks for a norm. -/
+theorem no_norm_no_stop {N : Type} (binds : N → Prop) (none_ : ∀ n, ¬ binds n) (stop : N) : ¬ binds stop := none_ stop
+
+/-- **What takes away its own ground.** If a criticism can be shown only where something holds, and says that it doesn't, it can't be shown. -/
+theorem undercut (shown holds : Prop) (needs : shown → holds) (says : shown → ¬ holds) : ¬ shown := fun s => says s (needs s)
+
+/-! ## What nobody can decide -/
+
+/-- **It may stay undecided.** Where a proposal is right in one way things may be and not in another, and what is shown fits both, no standard both spares it if it is right and rejects it if it isn't. -/
+theorem undecided (right : W → P → Prop) (shown : W → Prop) (rejects : (W → Prop) → P → Prop) (p : P) (w w' : W) (r : right w p) (n : ¬ right w' p) (s : shown w) (s' : shown w') :
+    ¬ ∀ v, shown v → (rejects shown p ↔ ¬ right v p) := fun h => (h w s).1 ((h w' s').2 n) r
+
+end Inquiry

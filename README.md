@@ -299,6 +299,7 @@ tool is `ae`.
 | [`docs/principles.md`](docs/principles.md) | the Universal Principles of Liberty next to the model, article by article: what is derived, and where the two part |
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/criticisms.md`](docs/criticisms.md) | the strongest criticisms that still stand, against the model and the approach |
+| [`inquiry/`](inquiry/README.md) | a small separate model: which criticisms of a proposed ethic count, and what each can change |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |
 | [`docs/glossary.md`](docs/glossary.md) | the vocabulary; how to read a witness; which command checks what |
 | [`docs/justification.md`](docs/justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`docs/justification/`](docs/justification/) |

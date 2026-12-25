@@ -1,0 +1,8 @@
+[package]
+name = "inquiry"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Which criticisms of a proposed ethic count, by going through every way the world and the proposal may be"
+
+[dependencies]

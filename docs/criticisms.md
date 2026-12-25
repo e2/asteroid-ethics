@@ -18,6 +18,8 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 4. **"No norm binds anybody."** This is outside the project, which asks what a norm for everybody must be like *if there is one* (#213). It isn't refuted here: that it would excuse atrocities shows what it costs, and not that it is false. But three things can be said. That nobody has proved a norm doesn't show
    that there is none. By this view no wrong is done to anybody who is stopped, its holder included. And it is no ground for preferring another theory of what is right, since it tells against each alike.
 
+A small model of its own works out what each kind can achieve, from what a criticism has *shown*: [inquiry](../inquiry/README.md). By it a flaw rejects, a rival opens a choice, and a verdict that only seems wrong changes nothing until it comes with a rival.
+
 The criticisms below are of the first three kinds.
 
 | # | Criticism | What it threatens | Standing |
@@ -30,7 +32,7 @@ The criticisms below are of the first three kinds.
 | 6 | The test forbids defence until it is amended | the claim that one principle gives libertarian law | narrowed: that force may be used follows from the premise that gives title its persistence (R21, #160), killing included (#162), and killing over goods is excluded by R18 and R20 (#164); proportion below killing follows once it is said which losses count (#167); holding an attacker afterwards is defence in doubt (#169); an attacker can be heard by stopping, so defence and its end need no exemption on the road from objections (#196), but a hold that nothing the held one does could end takes a further reading there (#198); what is left rests on R21, R28 and on who bears a doubt (R15) |
 | 7 | "The only standard" means the only one of this form | every uniqueness claim | now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); against need, what is left in dispute is a proviso that enough be left (#143) |
 | 8 | The law runs out where disputes begin | usefulness as a legal theory | holds |
-| 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139); doubt covers whoever looks like someone found to argue (#168); intuitions are now held to one standard, and four count against the model (#165) |
+| 9 | Who is left out | moral adequacy | holds for those known never to argue, accepted by the author (#145); doubt protects whoever may yet (#139); doubt covers whoever looks like someone found to argue (#168); intuitions are now held to one standard, and five count against the model (#165) |
 | 12 | Rights that shift with numbers | stability of title, and any duty to provide | met: no title shifts when others come (#138, #154); the price has moved to criticism 2 |
 | 10 | The proofs verify the easy part | the weight "mechanized" seems to carry | holds |
 | 11 | One author chose the premises, the rivals and the labels | trust in all the classifications | holds until reviewed |
