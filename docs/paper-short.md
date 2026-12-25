@@ -124,7 +124,7 @@ of section 6.
 
 **Pay or be seized.** One gap is left by section 3. If it is enough to have some conduct that ends the force, a tribute is in order: whoever is seized unless it pays can end it by paying (`tribute_open`). As a prohibition, "you may not keep it",
 this has no answer. But it needn't forbid anything: "keep it, by all means, and then I may seize you". So P2 has to be read of what may be done to somebody in an act as well as of whether the act is forbidden. Going about one's business with one's own body is itself a use, and seizing would
-stop it. Then somebody may be stopped in exactly the conduct that some answer tells against (`stopped_iff`). With P3, an attacker may be. Whoever keeps its own, stands by or won't serve may not (`no_tribute`). So there is no
+stop it. Then somebody may be stopped in exactly the conduct that some answer tells against (`stopped_iff`). With P3, an attacker may be. Whoever keeps its own, stands by or won't serve may not (`no_tribute`). Nor does it help to say that such a one has agreed, by living here or by being rational. What one is bound to by agreeing, one wouldn't be bound to had one refused. Where it is bound whatever it says, it isn't its word that binds it (`no_way_out`). So there is no
 forced labour, no tax on what is one's own, and no enforceable duty to rescue. The condition of section 3 follows, wherever somebody has some conduct that nothing tells against (`open_follows`), so it is no premise of its own.
 
 This stands and falls with P3. Let need override it, and tribute to need is back, in goods and in labour alike (`need_returns`). There is a bound even then: a need that nothing one does would meet leaves whoever it tells against no way to be
@@ -221,7 +221,10 @@ Defenders' accounts, and neighbouring theories, fit the same map.
   added (a free good may be taken up, a holder may go on, no claim ends by another's act, all of them after wrongs too). The definition of conflict is the model's, not his. Peace alone leaves rivals, such as a ban on every use (`AE.Peace`).
 - **Kinsella (1996b, 1997)**: estoppel has the test's form, and parts from it on what is presupposed, the view an act manifests rather than the means a dialogue uses. That difference is the whole dispute over force after the act.
 - **Gewirth (1979)** starts from action, which no agent can avoid, and must show that whoever acts claims a right. His critics describe an egoist that keeps its principle to itself and an amoralist that only threatens (Kalin and Nielsen, in Regis 1984). Whoever claims that a rule is right has left both positions. The cost is scope: one that justifies nothing isn't
-  refuted, and is judged by the rules that others can justify.
+  refuted, and is judged by the rules that others can justify. On the body we agree with him. We part over his duty to rescue "at no comparable cost" (1978: 217–230). It is consistent (`it_holds`), though a cost counted each time anew ends by taking everything, and counted in all it leaves the next one, in the same need, without help (`each_or_all`, `next_one`).
+  Openness doesn't decide between his answer and ours (`both_pass`). R31, that only what was done counts, does (`acts_decide`).
+- **Kant (1797)** is the nearest to us on goods. That one will alone can't bind others, and that a first possessor is wronged if disturbed before there is a state, can't both be held where no wills are united (`one_will`). He mends it: the idea of a will to be united is enough. Then a state changes nothing in who has what (`idea_binds`). We part on two things. *Strangers may be
+  made to join a state:* but his ground, that they can't be sure of each other, asks for one state of all or for nothing (`one_state`, `own_state`). *Every crime has to be punished,* and never as a means: but force is right, he says, as the hindering of a hindrance, and a crime that is over may leave nothing to hinder (`both_only_if`). As a second principle punishment is consistent, and he states it without deriving it.
 - **Habermas** (as reconstructed in the *Stanford Encyclopedia*, 2023): performative contradiction identifies rules of discourse rather than justifying them, with a weak necessity resting on empirical premises. The model claims the same, and shares with him that a claim is open to criticism (P1). It parts at his principle (U), validity by acceptable consequences, a test of another kind.
 
 ## 9. What is not shown
@@ -245,9 +248,11 @@ begun would be stopped. That title outlasts the act takes a reading more, and th
 - Forst, R. (2020). *Toleration, Power and the Right to Justification: Rainer Forst in Dialogue.* Manchester: Manchester University Press.
 - Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
   *Reason Papers* 35(1): 92–106.
+- Gewirth, A. (1978). *Reason and Morality.* Chicago: University of Chicago Press.
 - Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70.
 - Hoppe, H.-H. (1988). "The Ultimate Justification of the Private Property Ethic." *Liberty* 2(1): 20–22.
 - Hoppe, H.-H. (1989). *A Theory of Socialism and Capitalism.* Boston: Kluwer.
+- Kant, I. (1797). *The Philosophy of Law.* Trans. W. Hastie. Edinburgh: T. & T. Clark, 1887.
 - Kinsella, N. S. (1996b). "Punishment and Proportionality: The Estoppel Approach." *Journal of Libertarian
   Studies* 12(1): 51–73.
 - Kinsella, N. S. (2006). "How We Come to Own Ourselves." Mises Daily, 7 September; revised as ch. 4 of *Legal Foundations of a Free Society* (2023).

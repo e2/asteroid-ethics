@@ -72,13 +72,13 @@ prose, the results built on it say something else too:
 ## For a philosophy reviewer
 
 **Reading order.**
-1. [paper.md](paper.md): the argument, its premises and its results, in about 16,200 words.
+1. [paper.md](paper.md): the argument, its premises and its results, in about 16,600 words.
 2. [premises.md](premises.md): every premise, named. R1–R38 are readings of what arguing presupposes; C1–C15
    conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
-4. [literature.md](literature.md): 486 claims from 47 sources, each with its page and where the model
+4. [literature.md](literature.md): 490 claims from 47 sources, each with its page and where the model
    stands on it: answered, conceded, a reading, a convention, or outside the model (kind E).
 5. [criticisms.md](criticisms.md): the strongest criticisms that still stand.
 6. [open.md](open.md): what is unresolved, by the project's own account.

@@ -139,7 +139,7 @@ and the model names it.
 | **Brute force** | Every rule the model can state (one verdict per resource per history) and every history in small worlds, checked in Rust. One small asteroid, with two miners and one rogue over three shifts, has 14.7 trillion possible histories. The checker counts every one of them. |
 | **Counterexamples** | Every refutation prints a *witness*: a concrete history where the rule breaks. |
 | **Bookkeeping** | 218 results, each listing the premises it uses ([`docs/premises.md`](docs/premises.md)). |
-| **The literature** | 486 published claims from 47 sources (defenders such as Kinsella, Van Dun and Slenzok; critics such as Murphy and Callahan, Long and Frederick; neighbours such as Gewirth and Habermas), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
+| **The literature** | 490 published claims from 47 sources (defenders such as Kinsella, Van Dun and Slenzok; critics such as Murphy and Callahan, Long and Frederick; neighbours such as Gewirth and Habermas), each mapped to the result or premise it hits ([`docs/literature.md`](docs/literature.md)). |
 | **Beyond brute force** | Worlds too big to search are sampled with random stories. The stories are marked as sampled and can be replayed to confirm on a bigger machine. Weighted samples estimate how many histories fail, with a standard error, and are checked against the exhaustive counts; resampling the stories each round keeps the estimates steady at long horizons. |
 
 A witness looks like this (`ae justify --gifts`):
@@ -291,7 +291,7 @@ tool is `ae`.
 | Where | What |
 |---|---|
 | [`docs/paper.md`](docs/paper.md) | the paper draft: start here for the argument |
-| [`docs/paper-short.md`](docs/paper-short.md) | the short version for submission (about 6,900 words with its references): what a rule must answer, the body, goods, when force may be used |
+| [`docs/paper-short.md`](docs/paper-short.md) | the short version for submission (about 7,200 words with its references): what a rule must answer, the body, goods, when force may be used |
 | [`docs/explainer/index.html`](docs/explainer/index.html) | an interactive page on the self-application test: write a history of two robots and a good, and see which standards keep the proposer its good; it checks every history up to five rounds. Illustration only, not evidence |
 | [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, the criticisms it answers |
 | [`docs/premise-graph.md`](docs/premise-graph.md) | the premises as a graph: which are roots, and what rests on what |

@@ -597,6 +597,14 @@ holder keeps a good until it lets go (§3.7, ledger #33); with losing hold, poss
 exactly R5. Kheir bridges it through arbitration, which he argues presupposes that future use can be
 controlled. That premise does the work openness does here, for argument in general.
 
+**Where Gewirth and Kant part from the model.** Both were read for a contradiction that would rule them out, and neither falls to one.
+*Gewirth* agrees on the body. His duty to rescue "at no comparable cost" (1978: 217–230) is consistent (`it_holds`, ledger #214). It is strained where the cost is counted: each time anew, it takes everything in the end; in all, it is due to one and not to the next in the same need (`each_or_all`, `next_one`). Nor can he ground it in what a rational agent agrees to, since then no duty
+is against anybody's will (`agreed_anyway`). Of the 256 rules on who has to help that ask about a part in the danger, a comparable cost and whose fault it is, what openness needs leaves four, his and the model's among them (`both_pass`). R31 decides (`acts_decide`).
+*Kant* (1797) holds that one will alone binds nobody else, that a first possessor is wronged if disturbed before there is a state, and that wills are united only in one. Those can't all be true where there is no state (`one_will`, #216). He mends it by the idea of a will that is to be united, and then a state secures what each has and changes nothing in it (`idea_binds`): his law of goods is first
+possession until all agree. The two part on three things. *Joining a state* (#217): strangers can't be sure of each other, so they may be made to join. That asks for one state of all (`one_state`, `chain`), or, if any state will do, for nothing, since each may be its own (`own_state`); and whoever judges every dispute is a party to some (`final_judge`). *Taxes for the poor,* because whoever lives in
+a state has submitted to it. But what one is bound to by agreeing, one wouldn't be bound to had one refused; where it is bound whatever it says, it isn't its word that binds it (`no_way_out`), and to make leaving one's own land the price of a no is to treat the land as the state's. *Punishment* (#218): every crime is to be punished, and never as a means. Force is right, he says, as the hindering of a
+hindrance, so both hold only if every crime leaves something to stop (`both_only_if`). As a principle of its own punishment is consistent (R7′), and he states it without deriving it. For whoever claims its rule to be right, openness excludes punishing a body, as nothing its target does from then on would end the force (`late_unheard`).
+
 Three recent defences each keep one normative step, each at a different premise of the model. Dominiak (2023)
 puts the contradiction in Hohfeld's terms: the act of arguing presupposes the proponent's duty not to
 interfere, the denial's content its liberty to interfere. The duty follows only if the "ought" is moral,
@@ -767,6 +775,7 @@ Each entry's details, how it was read and whether they were checked against a pr
 
 - Fuenmayor, D., and Benzmüller, C. (2018). "Formalisation and Evaluation of Alan Gewirth's Proof for the
   Principle of Generic Consistency in Isabelle/HOL." *Archive of Formal Proofs*, `GewirthPGCProof`. (read)
+- Gewirth, A. (1978). *Reason and Morality.* Chicago: University of Chicago Press. (read in part)
 - Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70. (read)
 - Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.*
   University of Chicago Press. (read)
@@ -792,6 +801,7 @@ Each entry's details, how it was read and whether they were checked against a pr
 - Theodoro, J. M. (2026). "Metaethics: Reconstructing Hoppean Argumentation Ethics." *Journal of
   Libertarian Studies* 30(1): 16–23. (read)
 - Hoppe, H.-H. (2016). "On the Ethics of Argumentation." Lecture, Property and Freedom Society, Bodrum. (read)
+- Kant, I. (1797). *The Philosophy of Law.* Trans. W. Hastie. Edinburgh: T. & T. Clark, 1887. (read in part)
 - Kheir, H. (2023). "Bridging the Use-Ownership Gap: A Reformulation of Hoppe's Argumentation Ethics on
   Praxeological Grounds." *Journal of Libertarian Studies* 27(1): 115–34. (read)
 - Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. (via
