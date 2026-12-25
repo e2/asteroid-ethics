@@ -150,6 +150,19 @@ reading (R18′), which was the model's until then and which a community may sti
 
 *The starving, where others own all the food (#215).* The same comparison that keeps a castaway aboard covers it (*decided* by the author): the bread stays its owner's and has to be made good, but whoever would surely die of being stopped may not be stopped by force over goods (`stop_only`). Nobody has to give or serve. A critic can say that hunger does it and not the owner; by that measure whoever clings to a hull may be prised off (`clinging`).
 
+*Six guarantees, not to be confused.*
+
+| Guarantee | Does the model give it? | Against whom | Shown by |
+|---|---|---|---|
+| Nobody is deprived of the place it has | yes (R18) | everybody, always | `title_stays`, `place_kept` (#154) |
+| Leave to argue | yes, from wherever one lawfully is | everybody, always | `self_ownership`, `body_secure` (#193) |
+| A place one can reach | no; only where a community keeps one (R18′) | that community | `all_owned` (#154), `forum_secure` (#62) |
+| A hearing in time, before what can't be undone | yes, for one that can't object just now | whoever had a part in its silence, and whoever would do the act; no bystander | `minimum` (#208), `before_use` (#210) |
+| What one needs to live | no; but whoever takes it in the last need may not be stopped by a force that surely kills it, as long as the owner surely has enough | nobody has to give or serve | `stop_only` (#215), `spare_only` (#224) |
+| What was lost is made good | yes, the certain loss | whoever did the wrong or wilfully let it happen, as far as it has anything | `certain` (#115), `neglect_only` (#155) |
+
+The first two are duties to leave alone. The hearing and the making good arise from one's own part in something. The other two would be duties to provide, and there are none, except of makers, of guardians and of whoever has agreed.
+
 *Who has no place, and what follows.* Everyone below keeps its body, may argue from wherever it is, and may take up whatever nobody owns.
 
 | Who | What it may do | Who owes it what | Shown by |
