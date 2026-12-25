@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#227). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#229). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3211,6 +3211,94 @@ fn neglected() -> Check {
     Ok(cases)
 }
 
+/// Land that several used (#228): three robots walk, graze or till one place, up to three events by #80's law of first use; to till stops the others' walking and grazing, and
+/// the other way round. Every three ways things may have been: sure claims fit together, whoever surely had a use may alone have ended what stops it, and what stops nothing
+/// that anybody had goes on whoever joins.
+fn used_by_several() -> Check {
+    let stops = |u: u32, v: u32| (u == 2) != (v == 2) || (u == 2 && v == 2);
+    let had = |set: u32, r: u32, u: u32| set >> (r * 3 + u) & 1 == 1;
+    let uses = || (0..3u32).flat_map(|r| (0..3u32).map(move |u| (r, u)));
+    let mut sets: std::collections::BTreeSet<u32> = [0].into();
+    for _ in 0..3 {
+        for set in sets.clone() {
+            for (r, u) in uses() {
+                sets.insert(set & !(1 << (r * 3 + u)));
+                if uses().all(|(z, w)| z == r || !had(set, z, w) || !stops(w, u)) {
+                    sets.insert(set | 1 << (r * 3 + u));
+                }
+            }
+        }
+    }
+    let sets: Vec<u32> = sets.into_iter().collect();
+    let (mut cases, mut alone, mut which) = (0, 0, 0);
+    for (i, a) in sets.iter().enumerate() {
+        for (j, b) in sets.iter().enumerate().skip(i) {
+            for c in &sets[j..] {
+                cases += 1;
+                let open = [*a, *b, *c];
+                let sure = a & b & c;
+                if uses().any(|(x, u)| uses().any(|(y, v)| x != y && had(sure, x, u) && had(sure, y, v) && stops(u, v))) {
+                    return fail("sure claims", open);
+                }
+                for v in 0..3 {
+                    let may = |group: u32| open.iter().all(|s| uses().any(|(y, u)| group >> y & 1 == 1 && had(*s, y, u) && stops(v, u)));
+                    for y in 0..3 {
+                        let known = (0..3).any(|u| had(sure, y, u) && stops(v, u));
+                        if known && !may(1 << y) {
+                            return fail("one's own is enough", (open, v, y));
+                        }
+                        alone += u32::from(known);
+                        which += u32::from(may(1 << y) && !known);
+                    }
+                    if may(7) && open.iter().any(|s| uses().all(|(y, u)| !had(*s, y, u) || !stops(v, u))) {
+                        return fail("the rest is kept", (open, v));
+                    }
+                }
+            }
+        }
+    }
+    if alone == 0 || which == 0 {
+        return fail("nobody alone", (alone, which));
+    }
+    Ok(cases)
+}
+
+/// Two that starve and one loaf to spare (#229): every course of up to six acts, in which the owner may give the loaf to one of them, once, and each may take it from
+/// wherever it is. Who may use force goes by title: at most one of the two may, neither before the owner's word, and leaving out the takings changes nothing. If it went by
+/// who has the loaf, that would change it.
+fn two_starve() -> Check {
+    let mut cases = 0;
+    let mut by_having_moves = 0;
+    // 0 the owner, 1 and 2 the two that starve; may `x` keep `y` from it by force?
+    let title = |acts: &[u32]| acts.iter().find(|a| **a < 2).map_or(0, |a| a + 1);
+    let holder = |acts: &[u32]| acts.iter().fold(0, |h, a| match a {
+        2 | 3 => a - 1,
+        _ => h,
+    });
+    let may = |owner: u32, x: u32, y: u32| owner == x && (y == 0 || x != 0);
+    for n in 0..=6u32 {
+        for code in 0..5u32.pow(n) {
+            cases += 1;
+            // 0, 1 given to the one or the other; 2, 3 taken by the one or the other; 4 nothing
+            let acts: Vec<u32> = (0..n).map(|i| code / 5u32.pow(i) % 5).collect();
+            let without: Vec<u32> = acts.iter().copied().filter(|a| !(2..4).contains(a)).collect();
+            let owner = title(&acts);
+            let (one, other) = (may(owner, 1, 2), may(owner, 2, 1));
+            if (one && other) || (one || other) != (owner != 0) || may(0, 0, 1) || may(0, 0, 2) {
+                return fail("who may use force", acts);
+            }
+            if owner != title(&without) {
+                return fail("takings left out", acts);
+            }
+            by_having_moves += u32::from(holder(&acts) != holder(&without));
+        }
+    }
+    if by_having_moves == 0 {
+        return fail("by who has it", 0);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3495,7 +3583,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 92] = [
+    let checks: [(&str, &str, fn() -> Check); 94] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3588,6 +3676,8 @@ pub fn report() -> String {
         ("the only one that would take it", "#225", only_taker),
         ("title, doubt and bread among the rules of force", "#226", things_together),
         ("neglect is no act", "#227", neglected),
+        ("land that several used", "#228", used_by_several),
+        ("two that starve, and one loaf", "#229", two_starve),
     ];
     for (what, result, check) in checks {
         out += &match check() {

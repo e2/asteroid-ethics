@@ -1,7 +1,7 @@
 //! `ae sim`: one run of the kernel engine, animated in the terminal, for showing rather than proving.
 //!
-//! Robots mine a shrinking asteroid: each shift the rock gets smaller and yields less, and when it is gone
-//! the run ends. The functional robots (F) belong to two mining corporations, a label only. The rogues (D)
+//! Robots mine a shrinking asteroid: each shift the rock yields less, and when it is gone the run ends. Next to
+//! the robots stands what is between them: debts, cut ties, who can prove what, drones and contracts. The functional robots (F) belong to two mining corporations, a label only. The rogues (D)
 //! may take, kill, arm or plant a patch; radiation faults are the engine's honest mistakes (`--slips`).
 //!
 //! Each shift the run draws options the engine allows (those `search::round_moves` lists), a level at a
@@ -36,13 +36,14 @@
 //!          [--speed MS a frame, 900] [--type MS a character, 18; 0 for none] [--intro MS, 9000; 0 for none]
 //!          [--cast FILE [--end MS, 8000]]   write an asciicast instead of animating the terminal
 //!          [--rogues-mine] [--no-compensate] [--count | --no-count] [any `ae report` world option]
+//!   ae sim --scenes   parts of the engine to look at, one by one; --scene NAME [...] shows one
 //!   ae sim --vs "OPTIONS" [...]   the same seed with and without OPTIONS, side by side
 //!   ae sim --vs "--surcharge on" [...]   restitution beside a surcharge
 //!   ae sim --mixed [--h N, 6] [...]   two miners reading one rule differently: own readings beside common ground
 //!   ae sim --hunt TEXT [--seed FROM] [--tries N] [--max N] [...]   seeds whose run mentions TEXT
 //!
-//! In a terminal: space steps shift by shift (the log then shows the shift under way), c plays on by
-//! itself, q skips to the end; at the end the last screen stays until q. The log fills the terminal's
+//! In a terminal: space steps shift by shift (the log then shows the shift under way), b goes back a shift
+//! while stepping, c plays on by itself, q skips to the end; at the end the last screen stays until q. The log fills the terminal's
 //! height. `--step` starts stepping.
 //!
 //! A single run is checked against what the model claims for every run: under the default rules with no
@@ -59,7 +60,8 @@ use crate::engine::settle;
 use crate::outcome::{conclusion, Fate, Outcome, Success};
 use crate::params::{Params, Unit, Units};
 use crate::search::run;
-use crate::state::{flag, DProp, FAct, FOpt, Moves, Slip, State, Strike};
+use crate::grammar::{Tag, Verdict};
+use crate::state::{flag, wrong, DProp, FAct, FOpt, Moves, Resp, Slip, State, Strike};
 use std::fmt::Write;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
@@ -147,30 +149,59 @@ fn ore(n: i64) -> String {
     }
 }
 
-/// A disc `w` characters wide whose radius shrinks with the rounds left.
-fn asteroid(rounds_left: usize, h: usize, w: i32) -> Vec<String> {
-    let r = 1.2 + (w as f64 / 4.0 - 1.5) * rounds_left as f64 / h.max(1) as f64;
-    let ht = 9i32;
-    (0..ht)
-        .map(|y| {
-            (0..w)
-                .map(|x| {
-                    let dx = (x - w / 2) as f64 / 2.0;
-                    let dy = (y - ht / 2) as f64;
-                    let d = (dx * dx + dy * dy).sqrt();
-                    if rounds_left == 0 {
-                        if d < 1.0 { '·' } else { ' ' }
-                    } else if d < r - 0.6 {
-                        if (x * 7 + y * 13) % 11 == 0 { 'o' } else { '#' }
-                    } else if d < r {
-                        '.'
-                    } else {
-                        ' '
-                    }
-                })
-                .collect()
-        })
-        .collect()
+/// Rows and columns of the relations panel.
+const REL_H: usize = 9;
+const REL_W: usize = 28;
+
+/// A contract that holds, in short: who does what for whom, or keeps out of it.
+fn deal(ctx: &Ctx, n: crate::ctx::Norm) -> String {
+    let (b, h, j) = (ctx.name(n.bound), ctx.name(n.holder), job(ctx, n.class));
+    if n.kind == crate::ctx::COVER {
+        format!("{b} does {j} for {h}")
+    } else {
+        format!("{b} keeps off {h}'s {j}")
+    }
+}
+
+/// What stands between the robots: what is owed and known, ties cut, drones, contracts.
+fn relations(ctx: &Ctx, s: &State) -> Vec<String> {
+    let mut v = vec![];
+    for (i, d) in ctx.agent_list() {
+        let dn = ctx.name(d);
+        if s.owed[i] != 0 {
+            v.push(format!("{RED}{dn} owes {}{OFF}", names(ctx, s.owed[i])));
+        }
+        if s.known[i] != 0 {
+            v.push(format!("{RED}only {} can prove {dn}{OFF}", names(ctx, s.known[i])));
+        }
+        if s.shunned[i] & s.alive != 0 && s.alive & bit(d) != 0 {
+            v.push(format!("{} × {dn}: ties cut", names(ctx, s.shunned[i] & s.alive)));
+        }
+    }
+    for a in members_of(ctx.fs & s.alive) {
+        for b in members_of(ctx.fs & s.alive).filter(|&b| b > a && s.apart & crate::ctx::pair_bit(a, b) != 0) {
+            v.push(format!("{} × {}: ties cut", ctx.name(a), ctx.name(b)));
+        }
+    }
+    for (j, u) in ctx.drone_units() {
+        if s.drone & bit(u) != 0 {
+            v.push(format!("{}: a drone, shift {} of {}", ctx.name(u), s.age[j], ctx.p.drone));
+        }
+        if s.debtor[j] != 0 && s.creditor[j] != 0 {
+            v.push(format!("{} owes {} for {}", ctx.name(s.debtor[j] - 1), ctx.name(s.creditor[j] - 1), ctx.name(u)));
+        }
+    }
+    v.extend(ctx.norms(s.norms).map(|n| deal(ctx, n)));
+    if v.is_empty() {
+        v.push(format!("{DIM}no deals, no debts{OFF}"));
+    }
+    if v.len() > REL_H {
+        let more = v.len() - REL_H + 1;
+        v.truncate(REL_H - 1);
+        v.push(format!("{DIM}and {more} more{OFF}"));
+    }
+    v.resize(REL_H, String::new());
+    v
 }
 
 /// What the rock yields per working miner in shift `rnd` (from 0), in whole ores: less as it shrinks.
@@ -189,7 +220,11 @@ fn working(s: &State, u: Unit) -> bool {
 /// A robot's glyph and its state in a word or two.
 fn status(ctx: &Ctx, s: &State, u: Unit, mines: bool) -> (&'static str, &'static str) {
     let hacked = s.hacked.iter().any(|m| m & bit(u) != 0);
-    if s.alive & bit(u) == 0 {
+    if s.unbuilt & bit(u) != 0 {
+        (" ", "not built")
+    } else if s.absent & bit(u) != 0 {
+        (" ", "not here")
+    } else if s.alive & bit(u) == 0 {
         ("x", "destroyed")
     } else if s.disabled & bit(u) != 0 {
         ("z", "stopped")
@@ -197,6 +232,10 @@ fn status(ctx: &Ctx, s: &State, u: Unit, mines: bool) -> (&'static str, &'static
         ("!", "aggressor")
     } else if hacked {
         ("?", "patched")
+    } else if s.drone & bit(u) != 0 {
+        ("o", "drone")
+    } else if s.applicants & bit(u) != 0 {
+        ("-", "applies")
     } else if s.outside & bit(u) != 0 {
         ("-", "cut off")
     } else if s.armed & bit(u) != 0 {
@@ -522,7 +561,7 @@ impl Builder<'_> {
     fn mining(&self, held: &[i64; 8], acted: Units, after: &State) -> String {
         let ctx = self.ctx;
         let mut v = vec![];
-        for u in ctx.fs_list().chain(ctx.ds_list().map(|(_, d)| d)) {
+        for u in ctx.fs_list().chain(ctx.agent_list().map(|(_, d)| d)) {
             if after.alive & bit(u) == 0 {
                 continue;
             }
@@ -534,6 +573,8 @@ impl Builder<'_> {
                 "busy".to_string()
             } else if after.disabled & bit(u) != 0 {
                 "stopped".to_string()
+            } else if after.drone & bit(u) != 0 {
+                "a drone".to_string()
             } else if after.outside & bit(u) != 0 {
                 "cut off".to_string()
             } else {
@@ -567,6 +608,106 @@ impl Builder<'_> {
         self.settled(items);
     }
 
+    /// What a shift opens with, before force: drones, those that armed, patches undone, newcomers, pardons.
+    fn opening(&mut self, b: &State, o: &State) {
+        let ctx = self.ctx;
+        let sits = !(ctx.p.delay && self.shift % 2 == 0);
+        for (j, u) in ctx.drone_units() {
+            let (d, un) = (bit(u), ctx.name(u));
+            if b.unbuilt & !o.unbuilt & d != 0 {
+                (self.ps.unbuilt, self.ps.alive, self.ps.drone) = (o.unbuilt, self.ps.alive | d, self.ps.drone | d);
+                self.beat(format!("{un} is commissioned: a drone, which can't argue yet"));
+            }
+            if b.debtor[j] != 0 && o.debtor[j] == 0 && o.alive & bit(b.debtor[j] - 1) != 0 {
+                (self.ps.debtor[j], self.ps.creditor[j]) = (0, 0);
+                self.beat(format!("{} pays {} for drone {un}", ctx.name(b.debtor[j] - 1), ctx.name(b.creditor[j] - 1)));
+            }
+            if !b.moved & o.moved & d != 0 {
+                (self.ps.moved, self.ps.debtor, self.ps.creditor) = (o.moved, o.debtor, o.creditor);
+                let price = if o.debtor[j] != 0 { format!(": {} owes {} its price", ctx.name(o.debtor[j] - 1), ctx.name(o.creditor[j] - 1)) } else { String::new() };
+                self.beat(format!("drone {un} is delivered to the other owner{price}"));
+            }
+            self.ps.age[j] = o.age[j];
+            if self.ps.drone & d == 0 || o.drone & d != 0 {
+                continue;
+            }
+            self.ps.drone &= !d;
+            if o.alive & d != 0 {
+                self.ps.outside &= !d;
+                self.beat(format!("{BOLD}{un} can argue now: a robot like the others{OFF}"));
+            } else {
+                self.ps.alive &= !d;
+                let why = if ctx.p.custody == crate::params::Custody::Future { "nobody may operate it, as if it could argue already" } else { "nobody is left that may operate it" };
+                self.beat(format!("{BOLD}drone {un} runs down: {why}{OFF}"));
+            }
+        }
+        if !sits && b.revealed & b.alive != 0 {
+            self.beat(format!("the court doesn't sit this shift: {} has to wait", self.names(b.revealed & b.alive)));
+        }
+        for u in members_of(b.armed & b.alive & !b.revealed & !o.armed) {
+            let un = ctx.name(u);
+            self.ps.armed &= !bit(u);
+            if ctx.p.preempt == crate::params::Preempt::Armed {
+                self.ps.alive &= !bit(u);
+                self.beat(format!("{BOLD}{un} is struck down for arming, and isn't asked to stand down{OFF}"));
+            } else if u < ctx.nf {
+                self.beat(format!("{un} is asked to stand down and does: it was a fault"));
+            } else if o.flags & !b.flags & flag::THREAT != 0 || (o.disabled | o.revealed | !o.alive) & bit(u) != 0 {
+                self.beat(format!("{RED}{un} is asked to stand down and refuses{OFF}"));
+            } else {
+                self.beat(format!("{un} is asked to stand down and does"));
+            }
+        }
+        for (i, d) in ctx.ds_list() {
+            let (db, dn) = (bit(d), ctx.name(d));
+            let undone = b.hacked[i] & !o.hacked[i] & o.alive;
+            if undone != 0 {
+                self.ps.hacked[i] = 0;
+                self.beat(format!("the patch is traced to {dn} and undone: {} restored", self.names(undone)));
+            }
+            if b.absent & !o.absent & db != 0 {
+                (self.ps.absent, self.ps.outside, self.ps.applicants) = (o.absent, o.outside, o.applicants);
+                self.beat(format!("{dn} lands{}", if o.applicants & db != 0 { " and asks to be admitted" } else { "" }));
+            }
+            let life = matches!(b.wrong[i], wrong::KILL | wrong::LIFE) && o.wrong[i] == wrong::NONE && o.alive & db != 0;
+            if life && (o.revealed | o.disabled) & db == 0 {
+                self.ps.revealed &= !db;
+                self.ps.disabled &= !db;
+                self.beat(format!("{dn} is pardoned, by whoever may forgive the attack: it goes free"));
+            } else if life && ctx.p.showing == crate::params::Showing::Feigned && o.disabled & db != 0 {
+                self.beat(format!("{RED}{dn} seems to give up its means to kill, and keeps them{OFF}"));
+            }
+            if sits && ctx.p.strength > 0 && o.revealed & o.alive & !o.disabled & db != 0 {
+                self.ps.revealed |= db;
+                self.beat(format!("{RED}{dn} is too strong for the others: nobody can stop it{OFF}"));
+            }
+        }
+        let gained = o.norms & !b.norms;
+        self.ps.norms = o.norms;
+        if gained != 0 {
+            let v: Vec<String> = ctx.norms(gained).map(|n| deal(ctx, n)).collect();
+            self.beat(format!("contracts pass to an heir: {}", v.join(", ")));
+        }
+    }
+
+    /// A harmful proposal: what it asks for, and who took it up.
+    fn proposal(&mut self, dn: &str, t: Tag, before: &State, after: &State) {
+        let what = match t {
+            Tag::EnforceOff => "stops defending",
+            Tag::KillFunctional => "kills the next robot it can",
+            Tag::SelfDestruct => "destroys itself",
+            Tag::AcceptAll => "accepts whatever comes next",
+            Tag::Stall => "stops working",
+        };
+        let took = members_of(self.ctx.fs & before.alive).filter(|&f| after.has_tag(f, t) && !before.has_tag(f, t) || t == Tag::SelfDestruct && after.alive & bit(f) == 0 && after.flags & flag::F_SELF_DESTROYED != 0);
+        let took = took.fold(0, |m, f| m | bit(f));
+        if took == 0 {
+            self.beat(format!("{dn} proposes a rule by which a robot {what}: nobody takes it up"));
+        } else {
+            self.beat(format!("{RED}{dn} proposes a rule by which a robot {what}: {} takes it up{OFF}", self.names(took)));
+        }
+    }
+
     /// One shift, an action at a time, in the engine's order: justified force first (the others stop
     /// or dismantle what was proven before), settlements, the functional proposer's act, the D's moves,
     /// a fault, pre-emptive strikes, what the shift made known, and last the mining.
@@ -577,9 +718,10 @@ impl Builder<'_> {
         self.ore.open_shift();
         self.log.push(format!("{DIM}── shift {} ──{OFF}", self.shift));
         let struck: Units = ctx.ds_list().filter(|&(i, _)| mv[i].strike != Strike::None).fold(0, |m, (_, d)| m | bit(d));
-        // 1. force on what was proven before
+        // 1. what the shift opens with, and force on what was proven before
+        self.opening(&before, opened);
         let lost = before.alive & !after.alive;
-        for u in members_of(lost & before.revealed) {
+        for u in members_of(lost & before.revealed & self.ps.alive) {
             self.ps.alive &= !bit(u);
             self.beat(format!("{BOLD}the others dismantle {}, a proven aggressor{OFF}", ctx.name(u)));
         }
@@ -604,7 +746,10 @@ impl Builder<'_> {
         // 2. the functional proposer
         if let Some(p) = fopt.proposer {
             let line = match fopt.act {
-                FAct::Norm(n) => Some(format!("{}: {}", contract(ctx, p, n), if after.norms & ctx.mask(n) != 0 { "agreed" } else { "no deal" })),
+                FAct::Norm(n) => {
+                    let yes = after.norms & ctx.mask(n) != 0 || n.bound >= ctx.nf && matches!(mv[ctx.di(n.bound)].resp, Resp::Accept | Resp::Break);
+                    Some(format!("{}: {}", contract(ctx, p, n), if yes { "agreed" } else { "no deal" }))
+                }
                 FAct::Waive(n) => Some(format!("{} releases {} from its {} promise", ctx.name(p), ctx.name(n.bound), job(ctx, n.class))),
                 FAct::Cut(u) => Some(format!("{} cuts ties with {}: no more deals; {}'s promises to {} end", ctx.name(p), ctx.name(u), ctx.name(u), ctx.name(p))),
                 FAct::Admit(u) => Some(format!("{} admits {} to the crew", ctx.name(p), ctx.name(u))),
@@ -615,9 +760,12 @@ impl Builder<'_> {
                 self.beat(l);
             }
         }
-        // 3. the D's moves
-        for (i, d) in ctx.ds_list() {
+        // 3. the D's moves, and those of the lawful
+        for (i, d) in ctx.agent_list() {
             let (dn, ps_after) = (ctx.name(d), after);
+            if mv[i].resp == Resp::Break && ctx.norms(opened.norms & !after.norms).any(|n| n.bound == d && n.kind == crate::ctx::COVER) {
+                self.beat(format!("{RED}{dn} breaks its promises: its contracts end, and its pledge is lost{OFF}"));
+            }
             match mv[i].strike {
                 Strike::Take(v) => {
                     let (a, had) = self.ore.take(i, d, v);
@@ -627,7 +775,10 @@ impl Builder<'_> {
                 Strike::Kill(v) => {
                     let dead = ps_after.alive & bit(v) == 0;
                     self.ps.alive &= !(bit(v) & !ps_after.alive);
-                    self.beat(format!("{RED}{dn} smashes {}{}{OFF}", ctx.name(v), if dead { ": destroyed" } else { "" }));
+                    let drone = self.ps.drone & bit(v) != 0;
+                    self.ps.drone &= !(bit(v) & !ps_after.alive);
+                    let law = if drone && ctx.p.custody == crate::params::Custody::Begun { ", and by these rules that wrongs nobody" } else { "" };
+                    self.beat(format!("{RED}{dn} smashes {}{}{}{law}{OFF}", if drone { "drone " } else { "" }, ctx.name(v), if dead { ": destroyed" } else { "" }));
                 }
                 Strike::Miss(v) => {
                     self.beat(format!("{} strikes at {} and fails", ctx.name(d), ctx.name(v)));
@@ -643,16 +794,35 @@ impl Builder<'_> {
                 Strike::None => {}
             }
             match mv[i].prop {
-                DProp::Accuse(v) => self.beat(format!("{dn} accuses {} of a theft nobody saw", ctx.name(v))),
+                DProp::Accuse(v) => {
+                    (self.ps.apart, self.ps.shunned, self.ps.outside, self.ps.norms) = (after.apart, after.shunned, after.outside, after.norms);
+                    self.beat(format!("{dn} accuses {} of a theft nobody saw, and whoever hears it cuts ties", ctx.name(v)));
+                }
                 DProp::Disguised(_) => {
                     self.ps.hacked = ps_after.hacked;
                     self.beat(format!("{RED}{dn} pushes a harmful patch labelled as routine{OFF}"));
+                }
+                DProp::Grammar(Verdict::Forbidden, Some(t)) => self.proposal(&dn, t, opened, after),
+                DProp::Waive(n) if opened.norms & ctx.mask(n) != 0 => {
+                    self.ps.norms &= !ctx.mask(n);
+                    self.beat(format!("{dn} releases {} from its {} promise", ctx.name(n.bound), job(ctx, n.class)));
+                }
+                DProp::Cut(f) => {
+                    (self.ps.shunned, self.ps.outside, self.ps.norms) = (after.shunned, after.outside, after.norms);
+                    self.beat(format!("{dn} cuts ties with {}: no more deals between them", ctx.name(f)));
                 }
                 DProp::Norm(n) if ps_after.norms & !before.norms & ctx.mask(n) != 0 => {
                     self.ps.norms = ps_after.norms;
                     self.beat(format!("{}: agreed", contract(ctx, d, n)));
                 }
+                DProp::Norm(n) if n.bound < ctx.nf => self.beat(format!("{}: turned down, as it wouldn't be safe", contract(ctx, d, n))),
                 _ => {}
+            }
+        }
+        if ctx.p.spread && before.burdened & before.alive != 0 {
+            let to = after.burdened & !struck & !mv.iter().fold(0, |m, x| if let Strike::Impose(v) = x.strike { m | bit(v) } else { m });
+            if to != 0 {
+                self.beat(format!("the tailings on {} slide on to {}: nobody's act", self.names(before.burdened & before.alive), self.names(to)));
             }
         }
         // 4. a radiation fault
@@ -689,6 +859,23 @@ impl Builder<'_> {
         if gone != 0 {
             self.ps.alive = after.alive;
             self.beat(format!("{BOLD}destroyed: {}{OFF}", self.names(gone)));
+        }
+        for (i, d) in ctx.ds_list() {
+            if after.known[i] & !before.known[i] != 0 {
+                self.ps.known[i] = after.known[i];
+                self.beat(format!("only {} can prove what {} did: ties are cut, and nobody may use force on it", self.names(after.known[i]), ctx.name(d)));
+            }
+        }
+        let new = after.flags & !before.flags;
+        for (f, line) in [
+            (flag::GAP, "a job is left undone for a shift: whoever promised it is gone"),
+            (flag::UNPAID, "the price of a drone stays unpaid: its debtor is gone, and has no heir"),
+            (flag::UNCOLLECTED, "nobody is left to collect the price of a drone"),
+            (flag::F_INFECTED, "a miner runs a rule that disables it, and no longer takes part"),
+        ] {
+            if new & f != 0 {
+                self.beat(line.into());
+            }
         }
         // 7. mining
         let mut acted: Units = struck | pre.iter().fold(0, |m, &(f, _)| m | bit(f));
@@ -733,6 +920,9 @@ struct Play {
     snaps: Vec<Snap>,
     log: Vec<String>,
     end: Outcome,
+    /// where it began, and the engine's steps from there
+    #[cfg_attr(not(test), allow(dead_code))]
+    steps: (State, Vec<Step>),
 }
 
 fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick, book: Book) -> Play {
@@ -748,6 +938,7 @@ fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick, book: Book) -> Play {
     let mut b = Builder { ctx, log: vec![], snaps: vec![], ore: Ore::new(ctx, book), ps: s0, shift: 0, done: 0 };
     b.beat(format!("{DIM}the crews land, {} ore each{OFF}", ore(STAKE)));
     let mut s = s0;
+    let mut steps = vec![];
     for rnd in 0..h {
         let step = match &typical {
             Some((_, steps)) => steps[rnd].clone(),
@@ -756,12 +947,17 @@ fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick, book: Book) -> Play {
         b.shift = rnd + 1;
         b.shift(s, &step, yield_at(rnd, h));
         s = step.4;
+        steps.push(step);
     }
     // the final settling: enforcement goes on until nothing changes
     let fin = settle(ctx, &s);
     let start = b.snaps.len();
     b.log.push(format!("{DIM}── after the last shift ──{OFF}"));
-    for u in members_of(s.alive & !fin.alive) {
+    b.shift = 1; // the last settling waits for no court
+    b.opening(&s, &fin);
+    b.shift = h;
+    b.snaps[start..].iter_mut().for_each(|sn| sn.shift = h);
+    for u in members_of(s.alive & !fin.alive & b.ps.alive) {
         b.ps.alive &= !bit(u);
         b.beat(format!("{BOLD}the others dismantle {}{OFF}", ctx.name(u)));
     }
@@ -777,7 +973,7 @@ fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick, book: Book) -> Play {
     if b.snaps.len() == start {
         b.log.pop();
     }
-    Play { snaps: b.snaps, log: b.log, end: conclusion(ctx, &fin) }
+    Play { snaps: b.snaps, log: b.log, end: conclusion(ctx, &fin), steps: (s0, steps) }
 }
 
 /// The first `k` visible characters of a line (colour codes kept).
@@ -821,7 +1017,7 @@ static SHIFT_ONLY: AtomicBool = AtomicBool::new(false);
 /// Keys pressed while a run plays in a terminal: space steps shift by shift, c plays on, q skips to the end
 /// (and at the end, exits). The terminal leaves canonical mode with echo kept, so an interrupted run leaves
 /// it usable; its settings come back when this is dropped.
-struct Keys {
+pub(crate) struct Keys {
     tty: std::fs::File,
     saved: String,
 }
@@ -832,7 +1028,7 @@ fn stty(args: &[&str]) -> Option<String> {
 }
 
 impl Keys {
-    fn open() -> Option<Keys> {
+    pub(crate) fn open() -> Option<Keys> {
         use std::io::IsTerminal;
         if !std::io::stdout().is_terminal() {
             return None;
@@ -842,12 +1038,12 @@ impl Keys {
         stty(&["-icanon", "min", "0", "time", "0"])?;
         Some(Keys { tty, saved })
     }
-    fn poll(&mut self) -> Option<u8> {
+    pub(crate) fn poll(&mut self) -> Option<u8> {
         use std::io::Read;
         let mut b = [0u8; 1];
         matches!(self.tty.read(&mut b), Ok(1)).then_some(b[0])
     }
-    fn wait(&mut self) -> u8 {
+    pub(crate) fn wait(&mut self) -> u8 {
         loop {
             if let Some(k) = self.poll() {
                 return k;
@@ -857,7 +1053,13 @@ impl Keys {
     }
     /// The terminal's rows.
     fn rows() -> Option<usize> {
-        stty(&["size"])?.split_whitespace().next()?.parse().ok()
+        Some(Keys::size()?.0)
+    }
+    /// The terminal's rows and columns.
+    pub(crate) fn size() -> Option<(usize, usize)> {
+        let s = stty(&["size"])?;
+        let mut n = s.split_whitespace().map(|x| x.parse().ok());
+        Some((n.next()??, n.next()??))
     }
 }
 
@@ -870,16 +1072,15 @@ impl Drop for Keys {
 fn frame(ctx: &Ctx, sn: &Snap, h: usize, header: &str, card: &[String], log: &[String], typed: Option<usize>) -> Vec<String> {
     let mut out = vec![format!("{BOLD}ASTEROID ETHICS{OFF}  {header}  shift {}/{h}", sn.shift)];
     out.extend(card.iter().cloned());
-    let rock = asteroid(h - sn.done, h, 28);
-    let units: Vec<Unit> = ctx.fs_list().chain(ctx.ds_list().map(|(_, u)| u)).collect();
-    for (y, line) in rock.iter().enumerate() {
+    let units: Vec<Unit> = ctx.fs_list().chain(ctx.agent_list().map(|(_, u)| u)).collect();
+    for (y, line) in relations(ctx, &sn.s).iter().enumerate() {
         let side = units.get(y).map_or(String::new(), |&u| {
             let (g, what) = status(ctx, &sn.s, u, sn.ore.book.rogues_mine);
-            let col = if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
-            let owner = if u >= ctx.nf { ROGUE_CORP } else { CORP_NAME[(u % 2) as usize] };
+            let col = if ctx.ls & bit(u) != 0 { OFF } else if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
+            let owner = if ctx.ls & bit(u) != 0 { "independent" } else if u >= ctx.nf { ROGUE_CORP } else { CORP_NAME[(u % 2) as usize] };
             format!("{col}{g} {:<3}{OFF} {owner:<OWNER_W$} {:>5} ore  {DIM}{what}{OFF}", ctx.name(u), ore(sn.ore.held[u as usize]))
         });
-        out.push(format!("  {line}   {side}"));
+        out.push(format!("  {}   {line}", fit(&side, 47)));
     }
     let (a, b, r) = sums(ctx, &sn.ore);
     let (dead, down) = crew(ctx, &sn.s);
@@ -897,15 +1098,14 @@ fn frame(ctx: &Ctx, sn: &Snap, h: usize, header: &str, card: &[String], log: &[S
 fn pane(ctx: &Ctx, sn: &Snap, h: usize, title: &str, card: &[String], log: &[String], w: usize, typed: Option<usize>) -> Vec<String> {
     let mut out = vec![fit(&format!("{BOLD}{title}{OFF}"), w)];
     out.extend(card.iter().map(|l| fit(l, w)));
-    let rock = asteroid(h - sn.done, h, 16);
-    let units: Vec<Unit> = ctx.fs_list().chain(ctx.ds_list().map(|(_, u)| u)).collect();
-    for (y, line) in rock.iter().enumerate() {
+    let units: Vec<Unit> = ctx.fs_list().chain(ctx.agent_list().map(|(_, u)| u)).collect();
+    for (y, line) in relations(ctx, &sn.s).iter().enumerate() {
         let side = units.get(y).map_or(String::new(), |&u| {
             let (g, what) = status(ctx, &sn.s, u, sn.ore.book.rogues_mine);
-            let col = if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
+            let col = if ctx.ls & bit(u) != 0 { OFF } else if u >= ctx.nf { RED } else { CORP[(u % 2) as usize] };
             format!("{col}{g} {:<3}{OFF}{:>5} {DIM}{what}{OFF}", ctx.name(u), ore(sn.ore.held[u as usize]))
         });
-        out.push(fit(&format!("{line} {side}"), w));
+        out.push(fit(&format!("{} {line}", fit(&side, w - REL_W - 1)), w));
     }
     let (a, b, r) = sums(ctx, &sn.ore);
     let (dead, _) = crew(ctx, &sn.s);
@@ -1036,13 +1236,15 @@ impl Screen {
             std::thread::sleep((end - now).min(std::time::Duration::from_millis(20)));
         }
     }
-    /// Between shifts, when stepping: wait for space (the next shift), c (play on) or q (to the end).
-    fn between_shifts(&mut self) {
+    /// Between shifts, when stepping: wait for space (the next shift), b (back a shift), c (play on) or q (to
+    /// the end). True: back.
+    fn between_shifts(&mut self) -> bool {
         if !self.step || self.skip {
-            return;
+            return false;
         }
-        let Some(k) = self.keys.as_mut() else { return };
+        let Some(k) = self.keys.as_mut() else { return false };
         match k.wait() {
+            b'b' => return true,
             b'c' => {
                 self.step = false;
                 SHIFT_ONLY.store(false, Ordering::Relaxed);
@@ -1050,6 +1252,7 @@ impl Screen {
             b'q' => self.skip = true,
             _ => {}
         }
+        false
     }
     /// After a skip to the end: draw the last frame.
     fn caught_up(&mut self, last: &[String]) {
@@ -1138,17 +1341,20 @@ impl Screen {
 /// The run drawn on `screen`, frame by frame: one frame per action, the newest line typed out.
 fn show_run(screen: &mut Screen, ctx: &Ctx, r: &Play, h: usize, header: &str, card: &[String]) -> Vec<String> {
     let mut last = vec![];
-    let mut shift = 0;
-    for sn in &r.snaps {
-        if sn.shift != shift {
-            screen.between_shifts();
-            shift = sn.shift;
-        }
+    let mut k = 0;
+    while k < r.snaps.len() {
+        let sn = &r.snaps[k];
         let log = &r.log[..sn.log_len];
         let typed = sn.fresh.then(|| strip(log.last().map_or("", |l| l.as_str())).chars().count());
         let render = |k: Option<usize>| frame(ctx, sn, h, header, card, log, k);
         screen.show(&render, typed, screen.hold);
         last = render(None);
+        k += 1;
+        // a shift is over: on, or back to the start of the one before
+        if r.snaps.get(k).is_none_or(|next| next.shift != sn.shift) && screen.between_shifts() {
+            let back = sn.shift.saturating_sub(1);
+            k = r.snaps.iter().position(|x| x.shift >= back).unwrap_or(0);
+        }
     }
     if screen.skip {
         // skipped to the end: the last frame, with the whole log's tail
@@ -1299,7 +1505,7 @@ const REPORT_TO: &str = "https://github.com/e2/asteroid-ethics/issues";
 /// proven an aggressor or destroyed by a miner (the invariants of `ae variation deviations` and `sampled`,
 /// checked exhaustively only in small worlds); and, where every run was counted, an end the count lacks.
 fn anomaly(ctx: &Ctx, r: &Play, counted: Option<&rustc_hash::FxHashMap<Outcome, u128>>) -> Option<String> {
-    let claimed = ctx.p.rules == Params::default().rules && ctx.p.preempt == crate::params::Preempt::Off;
+    let claimed = ctx.p.rules == Params::default().rules && ctx.p.preempt == crate::params::Preempt::Off && ctx.p.disguise == crate::params::Disguise::Off;
     if claimed {
         let shown = r.snaps.iter().fold(0, |m, sn| m | sn.s.revealed) & ctx.fs;
         if shown != 0 {
@@ -1325,7 +1531,11 @@ fn report_note(what: &str) -> String {
 pub fn sim(p: Params, rest: &[String]) -> String {
     let opt = |k: &str| rest.iter().position(|a| a == k).map(|i| rest[i + 1].clone());
     let flag = |k: &str| rest.iter().any(|a| a == k);
-    let given: Vec<String> = std::env::args().collect();
+    if flag("--scenes") {
+        return if std::io::IsTerminal::is_terminal(&std::io::stdout()) { scenes() } else { strip(&scenes()) };
+    }
+    let sc = opt("--scene").and_then(|n| SCENES.iter().find(|s| s.name == n));
+    let given: Vec<String> = expand(&std::env::args().collect::<Vec<_>>()).unwrap();
     let Setup { p, h, pick } = setup(p, rest, &given);
     let plain = flag("--plain");
     // the display's flags, not counting the value of --vs, which belongs to the second run
@@ -1336,7 +1546,7 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     let ctx = Ctx::new(p);
     // with --vs: the same command line with its options added after it, so they win
     let ctx2 = opt("--vs").map(|vs| {
-        let mut args2: Vec<String> = std::env::args().skip(2).collect();
+        let mut args2: Vec<String> = expand(&std::env::args().skip(2).collect::<Vec<_>>()).unwrap();
         if let Some(i) = args2.iter().position(|a| a == "--vs") {
             args2.drain(i..i + 2);
         }
@@ -1353,7 +1563,8 @@ pub fn sim(p: Params, rest: &[String]) -> String {
         let num = |k: &str, d: u64| opt(k).map_or(d, |v| v.parse().unwrap());
         return hunt(&ctx, ctx2.as_ref(), h, pick, (book, book2), &want, num("--seed", 1), num("--tries", 500), num("--max", 10) as usize);
     }
-    let seed: u64 = opt("--seed").map_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64, |v| v.parse().unwrap());
+    let shown = sc.filter(|_| opt("--seed").is_none()).and_then(|sc| seed_of(&ctx, sc, h, pick, book));
+    let seed: u64 = opt("--seed").map(|v| v.parse().unwrap()).or(shown).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let num = |k: &str, d: f64| opt(k).map_or(d, |v| v.parse().unwrap());
     let cast = opt("--cast");
     let mut screen = Screen {
@@ -1377,10 +1588,13 @@ pub fn sim(p: Params, rest: &[String]) -> String {
     if let (Some(vs), Some(ctx2)) = (opt("--vs"), ctx2.as_ref()) {
         return split(&mut screen, &ctx, ctx2, h, seed, pick, (book, book2), &vs, intro_ms, cast.as_deref());
     }
-    let keys_hint = if screen.keys.is_some() { "   \x1b[2mspace: step · c: play on · q: to the end\x1b[0m" } else { "" };
+    let keys_hint = if screen.keys.is_some() { "   \x1b[2mspace: step · b: back · c: play on · q: to the end\x1b[0m" } else { "" };
     let header = format!("seed {seed}  {} miners, {} rogue{}{keys_hint}", ctx.nf, ctx.nd, if ctx.nd > 1 { "s" } else { "" });
     let run1 = play(&ctx, h, seed, pick, book);
-    let card = card_lines(&ctx.p, book, 110);
+    let mut card = card_lines(&ctx.p, book, 110);
+    if let Some(sc) = sc {
+        card.insert(0, format!("{BOLD}{}:{OFF} {}", sc.name, sc.shows));
+    }
     if screen.keys.is_some() {
         // the log takes the rows the frame and the closing lines leave
         if let (Some(rows), Some(sn)) = (Keys::rows(), run1.snaps.first()) {
@@ -1759,6 +1973,86 @@ fn verdict(o: &Outcome) -> String {
     s
 }
 
+/// A part of the engine to look at: its name, what it shows, the options, the shifts, and what its log has to
+/// mention (without --seed, the first seed whose run does is shown).
+pub struct Scene {
+    pub name: &'static str,
+    pub shows: &'static str,
+    opts: &'static str,
+    h: usize,
+    want: &'static str,
+}
+
+const fn scene(name: &'static str, shows: &'static str, opts: &'static str, h: usize, want: &'static str) -> Scene {
+    Scene { name, shows, opts, h, want }
+}
+
+pub const SCENES: [Scene; 33] = [
+    scene("contracts", "a promise is made and released again", "", 4, "releases"),
+    scene("breach", "a rogue makes a promise and breaks it", "", 4, "breaks its promises"),
+    scene("rules", "a rogue proposes harmful rules, and nobody takes them up", "", 3, "nobody takes it up"),
+    scene("restitution", "a thief gives back what it took", "", 3, "pays back"),
+    scene("resistance", "a thief resists the seizure, and is stopped", "", 4, "resists the seizure"),
+    scene("pardon", "a victim pardons a thief", "", 3, "pardon"),
+    scene("held", "a killer is held, and never killed for it", "", 4, "go on holding"),
+    scene("showing", "a killer gives up its means for all to see, and goes free", "", 4, "gives up its means"),
+    scene("feigned", "a killer seems to give up its means, and keeps them", "--showing feigned", 4, "keeps them"),
+    scene("blows", "a blow that fails is an attack all the same", "--blows on", 3, "and fails"),
+    scene("threat", "a rogue arms itself, and refuses to stand down", "--prepared on", 3, "refuses"),
+    scene("false-alarm", "a miner's fault looks like a threat, and it stands down", "--prepared on --slips 1", 4, "it was a fault"),
+    scene("struck-for-arming", "the same fault, where whoever arms is struck at once", "--prepared on --slips 1 --preempt armed", 4, "isn't asked"),
+    scene("strike-first", "everyone strikes first, unproven", "--preempt first --nf 3", 2, "unproven"),
+    scene("mistake", "a miner takes by mistake, and gives it back", "--slips 1", 3, "by mistake"),
+    scene("unseen", "a theft only its victim can prove: no force, only cut ties", "--record violent --nf 3", 3, "only f"),
+    scene("slander", "a rogue accuses a miner of what nobody saw, and is believed", "--record violent --ostracism on --nf 3", 3, "accuses"),
+    scene("patch", "a harmful patch labelled as routine is its author's act, and is undone", "--disguise author", 3, "restored"),
+    scene("patch-as-talk", "the same patch, where it counts as mere talk", "--disguise speech", 3, "labelled as routine"),
+    scene("naive", "miners that take up whatever is proposed", "--without K2", 3, "takes it up"),
+    scene("tailings", "a rogue dumps tailings on a miner, which can't propose for a shift", "--burdens instrument", 3, "dumps tailings"),
+    scene("tailings-slide", "tailings that count as nobody's act, and slide on", "--burdens contact --spread on --nf 3", 4, "slide on"),
+    scene("too-strong", "a rogue grows by stealing, until nobody can stop it", "--strength 5", 4, "too strong"),
+    scene("slow-court", "a court that sits every other shift", "--delay on", 4, "doesn't sit"),
+    scene("newcomer", "a rogue lands late, and asks to be admitted", "--late on --admission on", 4, "to the crew"),
+    scene("drone", "a drone is operated until it can argue", "--drone 2 --nf 3", 4, "can argue now"),
+    scene("commission", "a drone is commissioned, and grows up", "--drone 1 --commission on --nf 3", 5, "can argue now"),
+    scene("drone-alone", "nobody is left to operate a drone", "--drone 3 --nd 2 --classes 1", 4, "runs down"),
+    scene("drone-smashed", "a drone smashed, where only arguing protects one", "--drone 2 --custody begun --nf 3", 3, "wrongs nobody"),
+    scene("drone-sold", "a drone sold to another owner, and paid for", "--drone 3 --fiduciary on --transfer on --price on --nf 4 --classes 1", 5, "pays f"),
+    scene("price-lost", "a price nobody can pay any more: its debtor is gone, and left no will", "--drone 3 --fiduciary on --transfer on --price on --nf 3 --wills off --classes 1", 5, "stays unpaid"),
+    scene("lawful", "one more robot, that never attacks and otherwise does as it likes", "--nl 1 --classes 1", 4, "l "),
+    scene("two-rogues", "two rogues at once", "--nd 2 --nf 3 --classes 1", 4, "d2"),
+];
+
+/// The command line with `--scene NAME` replaced by the scene's options; what the user adds wins.
+pub fn expand(args: &[String]) -> Result<Vec<String>, String> {
+    let Some(i) = args.iter().position(|a| a == "--scene") else { return Ok(args.to_vec()) };
+    let name = args.get(i + 1).map_or("", |s| s.as_str());
+    let sc = SCENES.iter().find(|s| s.name == name).ok_or(format!("no scene \"{name}\"; ae sim --scenes lists them"))?;
+    let mut out: Vec<String> = sc.opts.split_whitespace().map(String::from).collect();
+    if !args.iter().any(|a| a == "--h") {
+        out.extend(["--h".to_string(), sc.h.to_string()]);
+    }
+    out.extend_from_slice(args);
+    Ok(out)
+}
+
+fn scenes() -> String {
+    let mut out = String::from("ae sim --scene NAME [--seed N] [--step] [any option of ae sim]\n\n");
+    for s in &SCENES {
+        writeln!(out, "  {:<18} {}{}", s.name, s.shows, if s.opts.is_empty() { String::new() } else { format!("  {DIM}[{}]{OFF}", s.opts) }).unwrap();
+    }
+    out
+}
+
+/// The first seed whose run mentions what the scene is to show.
+fn seed_of(ctx: &Ctx, sc: &Scene, h: usize, pick: Pick, book: Book) -> Option<u64> {
+    (1..=2000).find(|&seed| mentions(&play(ctx, h, seed, pick, book), sc.want))
+}
+
+fn mentions(r: &Play, want: &str) -> bool {
+    r.log.iter().any(|l| strip(l).to_lowercase().contains(want))
+}
+
 /// What a run of the sim is: the world, the shifts and how options are picked.
 struct Setup {
     p: Params,
@@ -1818,7 +2112,7 @@ fn again(drop: &[(&str, bool)]) -> String {
 }
 
 /// A line cut or padded to `w` visible characters (colour codes don't count).
-fn fit(line: &str, w: usize) -> String {
+pub(crate) fn fit(line: &str, w: usize) -> String {
     let (mut out, mut n, mut esc) = (String::new(), 0, false);
     for c in line.chars() {
         if esc {
@@ -1895,6 +2189,40 @@ fn card(p: &Params) -> Vec<String> {
     if p.slips > 0 {
         v.push(format!("up to {} radiation faults", p.slips));
     }
+    let shift = |n: u8| if n == 1 { "1 shift".to_string() } else { format!("{n} shifts") };
+    if p.drone > 0 {
+        let (many, are) = if p.drones > 1 { ("two miners", "are drones") } else { ("the last miner", "is a drone") };
+        v.push(format!("{many} {are} for {}{}", shift(p.drone), if p.commission { ", once commissioned" } else { "" }));
+        match p.custody {
+            crate::params::Custody::Begun => v.push("a drone is protected only once it argues".into()),
+            crate::params::Custody::Future => v.push("a drone may not be operated".into()),
+            crate::params::Custody::Custodial => {}
+        }
+    }
+    if p.transfer {
+        v.push(if p.price { "drones may be sold" } else { "drones may change owner" }.into());
+    }
+    if p.late {
+        v.push(if p.admission { "rogues land when they like, and have to be admitted" } else { "rogues land when they like" }.into());
+    }
+    match p.burdens {
+        crate::params::Burdens::Off => {}
+        crate::params::Burdens::Instrument => v.push("dumping tailings on a miner is an aggression".into()),
+        crate::params::Burdens::Contact => v.push("dumping tailings on a miner is nobody's wrong".into()),
+    }
+    let more = [
+        (p.spread, "tailings slide on"),
+        (p.ostracism, "whoever is accused is shunned, proven or not"),
+        (p.staged, "one miner at a time adopts what is new"),
+        (p.blows, "a blow may fail"),
+        (!p.wills, "nobody leaves a will"),
+        (p.nl > 0, "one more robot that never attacks"),
+        (p.pledge > 0, "rogues leave a pledge that pays for what they take"),
+        (p.showing == crate::params::Showing::Feigned, "a killer may only seem to disarm"),
+        (p.killer == crate::params::Killer::Removed, "killers are dismantled"),
+        (p.killer == crate::params::Killer::Disabled, "killers are stopped for a shift, no more"),
+    ];
+    v.extend(more.iter().filter(|m| m.0).map(|m| m.1.to_string()));
     v
 }
 
@@ -1908,7 +2236,7 @@ fn pct(n: u128, total: u128) -> String {
 }
 
 /// Text without ANSI colour codes.
-fn strip(s: &str) -> String {
+pub(crate) fn strip(s: &str) -> String {
     let mut out = String::new();
     let mut esc = false;
     for c in s.chars() {
@@ -1961,6 +2289,107 @@ mod tests {
         // the same under first strikes is no claim of the model
         let pre = Ctx::new(Params { preempt: crate::params::Preempt::First, ..Params::default() });
         assert_eq!(anomaly(&pre, &r, None), None);
+    }
+
+    fn scene_run(sc: &Scene) -> (Ctx, u64, Play) {
+        let args: Vec<String> = sc.opts.split_whitespace().map(String::from).collect();
+        let (p, _) = Params::parse(&args);
+        let ctx = Ctx::new(setup(p, &[], &[]).p);
+        let book = Book { rogues_mine: false, compensate: true };
+        let seed = seed_of(&ctx, sc, sc.h, Pick::Outcomes, book).unwrap_or_else(|| panic!("no run of the scene {} mentions \"{}\"", sc.name, sc.want));
+        let r = play(&ctx, sc.h, seed, Pick::Outcomes, book);
+        (ctx, seed, r)
+    }
+
+    /// Every scene shows what it says, and only the worlds that break the default rules look like findings.
+    #[test]
+    fn scenes_show_what_they_say() {
+        for sc in &SCENES {
+            let (ctx, seed, r) = scene_run(sc);
+            assert_eq!(anomaly(&ctx, &r, None), None, "{} seed {seed}", sc.name);
+        }
+    }
+
+    /// Whatever the engine can do is told in some scene: every event it labels, every move of the rogues and
+    /// the miners. `(what, whether a step has it, what the log then says)`.
+    #[test]
+    fn every_event_is_told_in_some_scene() {
+        type Has = fn(&State, &Step) -> bool;
+        let new = |f: u32| move |b: &State, st: &Step| st.4.flags & !b.flags & f != 0;
+        let flags: [(u32, &str); 25] = [
+            (flag::TOOK, "takes"),
+            (flag::D_REMOVED, "d"),
+            (flag::F_KILLED_BY_F, "strikes"),
+            (flag::F_INFECTED, "a miner runs a rule"),
+            (flag::F_SELF_DESTROYED, "destroy"),
+            (flag::GAP, "left undone"),
+            (flag::PARDONED, "pardon"),
+            (flag::PAID, "pays back"),
+            (flag::RESISTED, "resists the seizure"),
+            (flag::MISTAKE, "fault:"),
+            (flag::THREAT, "refuses"),
+            (flag::SEIZED, "seize the stolen ore"),
+            (flag::STOPPED, "the others stop"),
+            (flag::L_KILLED, "smashes l"),
+            (flag::SURCHARGED, "surcharge"),
+            (flag::UNATTENDED, "runs down"),
+            (flag::DRONE_DESTROYED, "smashes drone"),
+            (flag::COMMISSIONED, "is commissioned"),
+            (flag::RESTORED, "restored"),
+            (flag::TRANSFERRED, "is delivered"),
+            (flag::UNPAID, "stays unpaid"),
+            (flag::UNCOLLECTED, "nobody is left to collect"),
+            (flag::IMPOSED, "dumps tailings"),
+            (flag::RETURNED, "the others stop"),
+            (flag::TOO_STRONG, "too strong"),
+        ];
+        let moves: [(&str, Has, &str); 16] = [
+            ("take", |_, s| matches!(s.1[0].strike, Strike::Take(_)), "takes"),
+            ("kill", |_, s| matches!(s.1[0].strike, Strike::Kill(_)), "smashes"),
+            ("miss", |_, s| matches!(s.1[0].strike, Strike::Miss(_)), "and fails"),
+            ("arm", |_, s| s.1[0].strike == Strike::Arm, "charges its drill"),
+            ("impose", |_, s| matches!(s.1[0].strike, Strike::Impose(_)), "dumps tailings"),
+            ("accuse", |_, s| matches!(s.1[0].prop, DProp::Accuse(_)), "accuses"),
+            ("disguise", |_, s| matches!(s.1[0].prop, DProp::Disguised(_)), "labelled as routine"),
+            ("harmful rule", |_, s| matches!(s.1[0].prop, DProp::Grammar(Verdict::Forbidden, Some(_))), "proposes a rule"),
+            ("rogue cuts", |_, s| matches!(s.1[0].prop, DProp::Cut(_)), "cuts ties with"),
+            ("rogue waives", |b, s| matches!(s.1[0].prop, DProp::Waive(_)) && b.norms != 0, "releases"),
+            ("waive", |_, s| matches!(s.0.act, FAct::Waive(_)), "releases"),
+            ("cut", |_, s| matches!(s.0.act, FAct::Cut(_)), "cuts ties"),
+            ("admit", |_, s| matches!(s.0.act, FAct::Admit(_)), "to the crew"),
+            ("fault: take", |_, s| matches!(s.2, Slip::Take(..)), "by mistake"),
+            ("fault: breach", |_, s| matches!(s.2, Slip::Breach(..)), "breaks a promise it made"),
+            ("fault: arm", |_, s| matches!(s.2, Slip::Arm(_)), "like a threat"),
+        ];
+        let mut todo: Vec<String> = flags.iter().map(|f| format!("flag {}", f.0.trailing_zeros())).chain(moves.iter().map(|m| m.0.to_string())).collect();
+        let book = Book { rogues_mine: false, compensate: true };
+        let worlds = SCENES.iter().map(|s| (s.opts, s.h)).chain([("--surcharge on", 3), ("--record violent --killer removed", 4)]);
+        for (opts, h) in worlds {
+            let args: Vec<String> = opts.split_whitespace().map(String::from).collect();
+            let ctx = Ctx::new(setup(Params::parse(&args).0, &[], &[]).p);
+            for seed in 1..=60 {
+                if todo.is_empty() {
+                    return;
+                }
+                let r = play(&ctx, h, seed, Pick::Outcomes, book);
+                let mut b = r.steps.0;
+                for st in &r.steps.1 {
+                    for (f, says) in &flags {
+                        if new(*f)(&b, st) && mentions(&r, says) {
+                            todo.retain(|t| *t != format!("flag {}", f.trailing_zeros()));
+                        }
+                    }
+                    for (name, has, says) in &moves {
+                        if has(&b, st) {
+                            assert!(mentions(&r, says), "{opts} seed {seed}: {name} happens and isn't told");
+                            todo.retain(|t| t != name);
+                        }
+                    }
+                    b = st.4;
+                }
+            }
+        }
+        assert!(todo.is_empty(), "never shown: {todo:?}");
     }
 
     /// Every drawn step is one of the engine's options for the shift, in worlds with pre-emption, slips,

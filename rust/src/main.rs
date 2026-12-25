@@ -9,6 +9,8 @@
 //!   ae table   [options] H                  TSV: parameters, outcome, failure atoms, count
 //!   ae variation NAME                       world, mistakes, coalition, defence, evidence, authority, coverage, deterrable, revision, dominance, conventions, mixed, drones, fleets
 //!   ae sample  [options] [--h H --stories N --seed S --replay K]   sampled stories (kernel.md §9.17)
+//!   ae sim     [--scenes | --scene NAME]    one run, animated; a scene shows one part of the engine
+//!   ae colony  [--seed N --log FILE --replay FILE --survey N]   a small roguelike world of robots, drones and goods
 //!   ae evidence NF ND H                     the rules of proof without a shared record
 //!   ae justify [reflexive|horizon|closed|reliance|force|drones|fiduciary|disputes|firms|restitution|compensation|compensation3|priority|strangers|consequences|burdens|promises|joint|labour|fraud|imposed|sale|capability|parties|necessity|surplus|parts|characterise|openness|cotenancy|reach|duties|labelled-table|premises]
 //!              [--rounds T --standard S --defence --copyable --gifts
@@ -33,6 +35,19 @@ fn main() {
         eprintln!("[{:.2}s]", t.elapsed().as_secs_f64());
         return;
     }
+    if cmd == "colony" {
+        // its own options: the engine's don't apply to it
+        print!("{}", ae::colony_play::cli(tail));
+        return;
+    }
+    let tail = &if cmd == "sim" {
+        ae::sim::expand(tail).unwrap_or_else(|e| {
+            eprintln!("ae sim: {e}");
+            std::process::exit(2)
+        })
+    } else {
+        tail.to_vec()
+    };
     let (p, rest) = Params::parse(tail);
     // an option the command doesn't know is an error, not a default: a renamed flag must not pass silently
     let known: &[&str] = match cmd {
@@ -40,7 +55,7 @@ fn main() {
         "reach" => &["--maxd", "--no-store-last", "--fields", "--summary"],
         "sample" => &["--h", "--stories", "--seed", "--replay", "--reference-world", "--reference-nd", "--estimate", "--check", "--resample"],
         // `ae sim`'s own options (kept here: sim.rs is open in an editor)
-        "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--tries", "--type", "--vs"],
+        "sim" => &["--cast", "--count", "--end", "--h", "--hunt", "--intro", "--max", "--mixed", "--no-compensate", "--no-count", "--pick", "--plain", "--rogues-mine", "--scene", "--scenes", "--seed", "--showcase", "--speed", "--step", "--no-keys", "--tries", "--type", "--vs"],
         _ => &[],
     };
     if let Some(a) = rest.iter().find(|a| a.starts_with("--") && !a.contains(' ') && !known.contains(&a.as_str())) {

@@ -291,23 +291,24 @@ fn results_name_the_premises_their_theorems_assume() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
-/// The simulator (`ae sim`) is for showing, not proving: no module but `main` uses it, and the evidence of
-/// docs/premises.md and docs/assurance.md never cites it (rust/README.md, "What carries a claim").
+/// The simulators (`ae sim`, `ae colony`) are for showing, not proving: no module but `main` uses them (the colony
+/// borrows the sim's screen), and the evidence of
+/// docs/premises.md and docs/assurance.md never cites them (rust/README.md, "What carries a claim").
 #[test]
 fn no_claim_rests_on_the_simulator() {
     let dir = format!("{}/src", env!("CARGO_MANIFEST_DIR"));
     for e in std::fs::read_dir(&dir).unwrap() {
         let p = e.unwrap().path();
         let name = p.file_name().unwrap().to_string_lossy().to_string();
-        if name == "sim.rs" || name == "main.rs" || name == "lib.rs" {
+        if name == "sim.rs" || name == "main.rs" || name == "lib.rs" || name.starts_with("colony") {
             continue;
         }
         let text = std::fs::read_to_string(&p).unwrap();
-        assert!(!text.contains("sim::"), "{name} uses the simulator");
+        assert!(!text.contains("sim::") && !text.contains("colony"), "{name} uses a simulator");
     }
     for doc in ["docs/premises.md", "docs/assurance.md"] {
         let text = read(doc);
-        assert!(!text.contains("ae sim") && !text.contains("sim.rs"), "{doc} cites the simulator");
+        assert!(!text.contains("ae sim") && !text.contains("sim.rs") && !text.contains("ae colony") && !text.contains("colony.rs"), "{doc} cites a simulator");
     }
 }
 

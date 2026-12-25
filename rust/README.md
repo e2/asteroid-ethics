@@ -56,13 +56,15 @@ cargo build --release
 ./target/release/ae revision 2 2 2                  # revision of findings with colluding Ds (2F, 2 D, h=2)
 ./target/release/ae sim --seed 7                     # one random run, animated: robots mining a shrinking asteroid
 ./target/release/ae sim --seed 7 --preempt first     # the same world where robots strike first: every run fails
-./target/release/ae sim --seed 7 --h 8 --step         # 8 shifts, one at a time: space for the next, c plays on, q to the end
+./target/release/ae sim --seed 7 --h 8 --step         # 8 shifts, one at a time: space for the next, b back, c plays on, q to the end
 ./target/release/ae sim --record private --pick typical  # runs shown as often as they occur among the scenarios (approximately)
                                                     # a run that breaks a claim of the model ends with a note to report it
 ./target/release/ae sample --nf 6 --nd 2 --classes 1 --h 3 --stories 1000   # sampled stories in a world too large to search; --replay K tells one
 ./target/release/ae sample --nf 4 --h 4 --stories 2000 --reference-world 2 4  # confirm a sample's signatures against 2F 1D h=4 (33 min, 6.3 GB)
 ./target/release/ae sample --record private --h 3 --stories 200000 --estimate --check  # weighted stories: estimates with standard errors, beside the exhaustive count
 ./target/release/ae sample --nf 4 --record private --h 4 --stories 100000 --estimate --resample 50  # the same, resampled each round: for long horizons
+./target/release/ae sim --scenes                     # the engine's parts to look at, one by one: contracts, pardons, a slow court, drones sold ...
+./target/release/ae sim --scene drone-sold           # one of them; any other option can be added
 ./target/release/ae sim --showcase                   # 4 miners, radiation faults, threats, 8 shifts, the eventful turns favoured
 ./target/release/ae sim --showcase --hunt dismantle  # seeds whose run mentions the text (log or verdict), for picking clips
 ./target/release/ae sim --seed 4 --vs "--preempt first"  # the same seed under these rules and with the options added, side by side
@@ -72,6 +74,10 @@ agg --idle-time-limit 10 --last-frame-duration 8 out.cast out.gif    # agg's def
 ./target/release/ae sim --seed 5 --vs "--no-compensate"  # victims paid for lost work (a convention) beside not
 ./target/release/ae sim --mixed                        # two miners reading one rule differently: own readings feud, common ground doesn't (#51)
 ./target/release/ae sim --vs "--surcharge on" --hunt surcharge  # with --vs, --hunt searches the second run and lists both
+./target/release/ae colony --seed 1                  # a small roguelike world: robots, drones and goods, an open room, homesteads, characters that wear out
+./target/release/ae colony --seed 1 --log a.log      # its log: every act a line, with what came of it and the ledger's row
+./target/release/ae colony --replay a.log --until 40 # play a log again, edited or not; from turn 40 the characters go on by themselves
+./target/release/ae colony --survey 200              # 200 worlds: the cases no row was found for, the hard ones, and where to see each
 cargo test --release                                # justice properties (src/justice.rs), the justification model's
                                                     # golden files, the engine at one round (about a minute)
 AE_GOLDEN_ALL=1 cargo test --release                # also the survival studies and longer engine runs (minutes)
@@ -96,6 +102,7 @@ Threads: `RAYON_NUM_THREADS`. Large runs need a lot of memory; cap them with `ul
 | `outcome` | `Outcome` (failure atoms as bits, `Success`, losses, gap) and its wording |
 | `search` | exact counts (`run`, parallel), `reach` (closure), `example` (traces), report text |
 | `sim` | `ae sim`: one random run through the engine's options (drawn a level at a time, each a step `round_moves` lists), drawn in the terminal a frame per action (typed out, after an opening legend), with plain-word events and verdict, an ore ledger kept by the display (stakes, mining that halves for a robot that acts, restitution, compensation to victims for lost work, a convention; defenders who lost nothing bear their own cost; a surcharge), a ledger test that ore is never made or lost, and the exhaustive count as a footer where it is small (`--seed`, `--h`, `--speed`, `--pick options\|outcomes\|drama`, `--showcase`, `--rogues-mine`, `--no-compensate`, `--plain`, `--speed`, `--type`, `--intro`, `--cast FILE`, `--end`, `--count`, `--no-count`; `--hunt TEXT --tries N --max N` lists matching seeds; `--vs "OPTIONS"` splits the screen; `--mixed` shows two readings of one rule, own readings beside common ground (#51); a rules card heads every frame, with only what differs from the defaults) |
+| `colony`, `colony_law`, `colony_mind`, `colony_play` | `ae colony`: a small roguelike world, apart from the engine: a map with ore, plots and an open room; robots that wear out into drones and goods or are mended; homesteading, sale, gifts, wills, guards, force, holding, silencing, custody, salvage. Each act is a line of text and the world follows from the acts, so a log replays exactly and an edited one is another history. The rules are written by hand from the ledger, each line citing its row; what no row was found for is logged as `review` |
 | `report` | kernel reports and the golden engine jobs |
 | `experiments` | the studies of docs/kernel.md §9 |
 | `evidence` | the rules of proof without a shared record (a separate model) |
@@ -125,9 +132,11 @@ Every module but one supports a claim of the docs, and a change to it can change
 
 `sim` (`ae sim`, the animated run) is for showing, not proving: no result, golden file or estimate depends
 on it, and it may change freely. It draws its runs through the engine's own options, so what it shows is a
-scenario of the engine, but its ore ledger, characters and display are its own. The test
-`no_claim_rests_on_the_simulator` keeps it so: no module but `main` uses it, and neither premises.md nor
-assurance.md cites it.
+scenario of the engine, but its ore ledger, characters and display are its own. `colony` (`ae colony`) proves
+even less: its rules are a reading of the ledger, not its checks, so a case it logs for review is a question
+to take to the ledger, and nothing it shows is evidence for an answer. The test
+`no_claim_rests_on_the_simulator` keeps it so: no module but `main` uses them, and neither premises.md
+nor assurance.md cites them.
 
 ## Invariants the code relies on
 

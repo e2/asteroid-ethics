@@ -13,8 +13,14 @@
 //! - `evidence`: the rules of proof without a shared record (a separate model).
 //! - `justify`: the justification model: two robots, both bodies and one good; which norms survive the
 //!   presuppositions of argumentation, its self-application test, and the closed form.
+//! - `colony`, `colony_law`, `colony_mind`, `colony_play`: `ae colony`, a small world to explore, apart from the
+//!   engine: what happens in it, what the ledger says of it, its characters, and logs, replays and the screen.
 //! - `table`: rows of (parameters, outcome, count) for analysis across parameters.
 pub mod characterise;
+pub mod colony;
+pub mod colony_law;
+pub mod colony_mind;
+pub mod colony_play;
 pub mod cotenancy;
 pub mod burdens;
 pub mod consequences;
