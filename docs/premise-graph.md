@@ -228,6 +228,7 @@ on its own line.
 | A well that runs low (#231) | R18, R19, R20, R21, R25 |
 | The last water hole: the best case for need (#232) | R19, R21, R31 |
 | Serious harm short of death (#233) | R18, R20, R28 |
+| Need that doesn't end (#234) | R7″, R18, R20, R28, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -490,6 +491,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #231 | result | A well that runs low |
 | #232 | result | The last water hole: the best case for need |
 | #233 | result | Serious harm short of death |
+| #234 | result | Need that doesn't end |
 
 ## The dependencies
 
@@ -702,6 +704,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #231 | used by | R18 + R19 + R20 + R21 + R25 | `later_yields`, `one_side`, `order_unknown` |
 | #232 | used by | R19 + R21 + R31 | `others_acts`, `drought_left`, `what_is_left`, `fading` |
 | #233 | used by | R18 + R20 + R28 | `short_of_death`, `worse_only`, `only_goods_left` |
+| #234 | used by | R7″ + R18 + R20 + R28 + R31 | `no_cap`, `way_out`, `empty_iff` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

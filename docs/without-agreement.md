@@ -18,6 +18,7 @@ grounded in its agreement, and the ground is named instead.
 | Nobody uninvolved is left worse off by a defence | whoever acts at its cost must be sure (R25) | `must_be_sure` (#174) |
 | Force on a body ends with the attack. Whoever attacked a life may be held while it is open whether that is over | being heard; the doubt is the attacker's (R15) | `late_unheard`, #169, #203 |
 | Nobody is killed over goods; whoever would surely die, or lose a function of its body, by being kept from bread or a drug isn't stopped by force, and owes what it took | R18, R20 | `goods`, `stop_only` (#164, #215) |
+| Whoever has a way out of its need, paid work it can do among them, may be stopped; whoever has none may take again and again, never what an owner needs itself, and owes it | R18, R20 | `way_out`, `no_cap`, `not_below` (#234) |
 | An owner may keep from a starving one what the longest winter asks for that can't be ruled out | whoever acts at another's cost must be sure (R25) | `spare_only` (#224) |
 | Nobody is put out where it can't live | to put it out there is to strike it | `put_out_only` (#157) |
 | Whoever did wrong owes the certain loss, in goods, and no more | a wrong changes nobody's entitlement but its doer's (R7″) | `falls_on_doer` (#115, #124) |

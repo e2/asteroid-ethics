@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#233). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#234). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3474,6 +3474,70 @@ fn harm_short_of_death() -> Check {
     Ok(cases)
 }
 
+/// Need that doesn't end (#234). One that needs `need` each round, earns `wage` if it works, and may take from two owners as long as each keeps what it needs itself. Work, its
+/// own goods and what it earned come first, and what it has beyond its need pays its debts. Played out for twelve rounds: no owner goes short; whoever can live by its work takes
+/// nothing; what is owed is what was taken less what was paid; and any cap on the number of takings leaves it without at a time when somebody has to spare.
+fn need_without_end() -> Check {
+    let (mut cases, mut capped, mut down) = (0, 0, 0);
+    for code in 0..13 * 13 * 4 * 3 * 5 * 2 * 4u32 {
+        let (a, code) = (code % 13, code / 13);
+        let (b, code) = (code % 13, code / 13);
+        let (keep, code) = (code % 4, code / 4);
+        let (need, code) = (code % 3 + 1, code / 3);
+        let (wage, code) = (code % 5, code / 5);
+        let (income, cap) = (code % 2, [0, 1, 3, 99][(code / 2) as usize]);
+        cases += 1;
+        let mut has = [a, b];
+        let start = has;
+        let (mut own, mut taken, mut paid, mut takings) = (0u32, 0u32, 0u32, 0u32);
+        let mut without_though = false;
+        for _ in 0..12 {
+            has.iter_mut().for_each(|h| *h += income);
+            own += wage;
+            if own < need {
+                let lacks = need - own;
+                let spare = (0..2).find(|i| has[*i] >= keep + lacks);
+                match spare {
+                    Some(i) if takings < cap => {
+                        has[i] -= lacks;
+                        taken += lacks;
+                        takings += 1;
+                        own = 0;
+                    }
+                    Some(_) => {
+                        without_though = true;
+                        own = 0;
+                    }
+                    None => own = 0,
+                }
+            } else {
+                own -= need;
+                let pays = own.min(taken - paid);
+                own -= pays;
+                paid += pays;
+            }
+        }
+        if (0..2).any(|i| start[i] >= keep && has[i] < keep) {
+            return fail("an owner goes short", (a, b, keep, need, wage, income, cap));
+        }
+        if has.iter().sum::<u32>() + taken != a + b + 24 * income {
+            return fail("what is owed", (a, b, keep, need, wage, income, cap));
+        }
+        if wage >= need && (taken > 0 || without_though) {
+            return fail("one that can work", (a, b, keep, need, wage, income, cap));
+        }
+        if cap == 99 && without_though {
+            return fail("without a cap", (a, b, keep, need, wage, income));
+        }
+        capped += u32::from(without_though);
+        down += u32::from(cap == 99 && income == 0 && taken > 0 && (0..2).all(|i| has[i] < keep + need));
+    }
+    if capped == 0 || down == 0 {
+        return fail("a cap, and an owner brought down", (capped, down));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3758,7 +3822,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 98] = [
+    let checks: [(&str, &str, fn() -> Check); 99] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3857,6 +3921,7 @@ pub fn report() -> String {
         ("uses, signs and two takers among the rules of force", "#231", uses_together),
         ("the last water hole", "#232", water_hole),
         ("serious harm short of death", "#233", harm_short_of_death),
+        ("need that doesn't end", "#234", need_without_end),
     ];
     for (what, result, check) in checks {
         out += &match check() {

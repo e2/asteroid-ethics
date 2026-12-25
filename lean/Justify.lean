@@ -21160,3 +21160,85 @@ theorem only_goods_left (cuts : Bool) (t : Nat) : ¬ mayDrink cuts t 0 ↔ cuts 
   · simp [mayDrink]
 
 end AE.Harm
+
+/-! ## Need that doesn't end (#234)
+
+Somebody needs a drug each week for life, and takes it each week from an owner that has more than it needs itself (#233).
+* No number of takings ends that by itself (`no_cap`): each time the same two losses are compared.
+* So one taker may bring an owner down to what it needs, and no further (`comes_down`, `not_below`).
+* But whoever has a way out loses nothing by being stopped that it can't avoid: a job, a loan, its own goods. Then it may be stopped (`way_out`).
+* The debt stands. It is paid from whatever the taker has beyond its need, and comes to nothing exactly if there never is any (`empty_iff`). -/
+
+namespace AE.Again
+
+open AE.Kinds
+
+/-- **No cap**: if to stop it is at fault when it has taken nothing yet, it is at fault after any number of takings. A rule with a cap stops it all the same. -/
+theorem no_cap (stop : Nat → Prop) (t o : Nat) (worse : o < t) (within : ∀ n, stop n → Within (fun k => 0 < k) (fun k => k ≤ t) (fun k => k ≤ o)) : ∀ n, ¬ stop n := fun n s => AE.Harm.worse_only t o |>.2 worse (within n s)
+
+/-- What an owner has after so many takings of `need`, each only while it keeps `keep` after it. -/
+def after (keep need : Nat) : Nat → Nat → Nat
+  | 0, has => has
+  | n + 1, has => after keep need n (if keep + need ≤ has then has - need else has)
+
+/-- **Not below** what it needs itself. -/
+theorem not_below (keep need : Nat) : ∀ n has, keep ≤ has → keep ≤ after keep need n has := by
+  intro n
+  induction n with
+  | zero => exact fun _ h => h
+  | succ n ih =>
+    intro has h
+    refine ih _ ?_
+    split <;> omega
+
+/-- **It comes down** to that, if nothing comes in: after enough takings there isn't one more to be had. -/
+theorem comes_down (keep need : Nat) (pos : 0 < need) : ∀ n has, has ≤ n → after keep need n has < keep + need := by
+  intro n
+  induction n with
+  | zero => intro has h; simp only [after]; omega
+  | succ n ih =>
+    intro has h
+    simp only [after]
+    by_cases c : keep + need ≤ has
+    · rw [ite_eq_left c]; exact ih _ (by omega)
+    · rw [ite_eq_right c]
+      by_cases e : has ≤ n
+      · exact ih _ e
+      · have stays : ∀ m, after keep need m has = has := by
+          intro m
+          induction m with
+          | zero => rfl
+          | succ m im => simp only [after, ite_eq_right c]; exact im
+        rw [stays]; omega
+
+/-- **A way out**: let it be at fault to stop somebody only where that surely costs it what counts, whatever it does then. It may be stopped exactly if some way that is open to it doesn't. -/
+theorem way_out {W : Type} (open_ costs : W → Prop) (stop : Prop) (fault : (∀ w, open_ w → costs w) → ¬ stop) (else_ : ¬ (∀ w, open_ w → costs w) → stop) : stop ↔ ∃ w, open_ w ∧ ¬ costs w := by
+  constructor
+  · intro s
+    exact Classical.byContradiction fun n => fault (fun w o => Classical.byContradiction fun c => n ⟨w, o, c⟩) s
+  · rintro ⟨w, o, c⟩
+    exact else_ fun h => c (h w o)
+
+/-- What is paid on a debt from what the debtor has beyond its need, round by round. -/
+def paid : Nat → List Nat → Nat
+  | _, [] => 0
+  | d, x :: l => min d x + paid (d - min d x) l
+
+/-- **Worth nothing** exactly if there never is anything beyond the need. -/
+theorem empty_iff (d : Nat) (pos : 0 < d) : ∀ l, paid d l = 0 ↔ ∀ x ∈ l, x = 0 := by
+  intro l
+  induction l with
+  | nil => simp [paid]
+  | cons x l ih =>
+    simp only [paid, List.mem_cons, forall_eq_or_imp]
+    constructor
+    · intro h
+      have hx : x = 0 := by omega
+      subst hx
+      refine ⟨rfl, ih.1 ?_⟩
+      have : paid (d - min d 0) l = 0 := by omega
+      simpa using this
+    · rintro ⟨rfl, h⟩
+      simpa using ih.2 h
+
+end AE.Again

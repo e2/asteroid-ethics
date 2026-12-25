@@ -174,6 +174,8 @@ The first two are duties to leave alone. The hearing and the making good arise f
 | lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
 | starving, or sure to lose a function of its body, where others own all that would help | take what it lives on, if nothing else keeps it alive and it has asked; it may not be stopped by force | nobody has to give or serve; it owes what it took | `stop_only`, `never_below` (#215), `short_of_death` (#233) |
 | one of two that starve, with one loaf to spare | go for it, laying no hand on the other; once the owner has given it the loaf, keep the other off | nobody owes it the loaf; the owner may give it to either | `neither_may`, `word_settles` (#229) |
+| in need for good, and able to work for what it needs | nothing more than others may: paid work it can do is a way out | nobody owes it the work | `way_out` (#234) |
+| in need for good, and unable | take what it needs, each time from somebody that surely has enough | nobody has to give or make more; it owes what it took, which may never be worth anything | `no_cap`, `not_below`, `empty_iff` (#234) |
 | one of several at a well that runs low | draw first, and keep the others off, if it surely came first; otherwise draw, laying no hand on anybody | nobody owes it water | `one_side`, `order_unknown` (#231) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |
