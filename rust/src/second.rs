@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#214). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#215). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2613,6 +2613,47 @@ fn duty_to_help() -> Check {
     Ok(cases)
 }
 
+/// Bread for the starving (#215): every rule on when a taker may be stopped, by whether it dies of that and whether the owner would die of the taking: one is left.
+/// Every way that living may hang on the owner's force and on one's own act: the two measures of what force takes agree wherever living takes no act of one's own.
+/// And up to ten units, any need, up to twelve takers: the owner is never brought below what it lives on.
+fn starving() -> Check {
+    let mut cases = 0;
+    let mut left = Vec::new();
+    for rule in 0..16u32 {
+        cases += 1;
+        // Bit 0: the taker dies of being stopped; bit 1: the owner would die of the taking.
+        let may = |dies: u32, owner: u32| rule >> (dies | owner << 1) & 1 == 1;
+        if may(0, 0) && may(0, 1) && may(1, 1) && !may(1, 0) {
+            left.push(rule);
+        }
+    }
+    if left != [0b1101] {
+        return fail("one rule", left);
+    }
+    for lives in 0..16u32 {
+        cases += 1;
+        let alive = |force: u32, acts: u32| lives >> (force | acts << 1) & 1 == 1;
+        let by_force = alive(0, 1) && !alive(1, 1);
+        let by_still = alive(0, 0) && !alive(1, 0);
+        let no_act_needed = alive(0, 0) == alive(0, 1) && alive(1, 0) == alive(1, 1);
+        if no_act_needed && by_force != by_still {
+            return fail("two measures", lives);
+        }
+    }
+    for units in 0..=10u32 {
+        for need in 0..=units {
+            for takers in 0..=12u32 {
+                cases += 1;
+                let rest = (0..takers).fold(units, |n, _| if need < n { n - 1 } else { n });
+                if rest < need {
+                    return fail("never below", (units, need, takers));
+                }
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2897,7 +2938,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 79] = [
+    let checks: [(&str, &str, fn() -> Check); 80] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2977,6 +3018,7 @@ pub fn report() -> String {
         ("an equal start, then title", "#212", equal_start),
         ("a norm that can be found", "#213", can_be_found),
         ("the duty to rescue", "#214", duty_to_help),
+        ("bread for the starving", "#215", starving),
     ];
     for (what, result, check) in checks {
         out += &match check() {

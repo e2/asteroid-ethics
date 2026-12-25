@@ -148,6 +148,8 @@ reading (R18′), which was the model's until then and which a community may sti
 
 *Who has no way to object just now* stays a robot, whatever was taken from it (`faculty_only`, #208). Its silence isn't held against it, its claim stays open, and whoever had a part in its silence owes it a hearing before anything is lost for good (`minimum`). A bystander owes nothing, and that is where a critic will press.
 
+*The starving, where others own all the food (#215).* The same comparison that keeps a castaway aboard covers it, on a reading not yet confirmed: the bread stays its owner's and has to be made good, but whoever would surely die of being stopped may not be stopped by force over goods (`stop_only`). Nobody has to give or serve. A critic can say that hunger does it and not the owner; by that measure whoever clings to a hull may be prised off (`clinging`).
+
 *Who has no place, and what follows.* Everyone below keeps its body, may argue from wherever it is, and may take up whatever nobody owns.
 
 | Who | What it may do | Who owes it what | Shown by |
@@ -459,7 +461,7 @@ taken by one that has plenty.
 
 **What such a claim comes to (#207).** If it is to last whatever the holder does, it is a cap: nobody may ever use what is above the bound, in need or not (`bound_iff`). If it takes what is left when need comes, it takes from whoever saved, and nothing from whoever used up all (`saver_pays`). If it binds from when somebody is in need, one in need binds everyone that has to spare, and where somebody always is, it is the cap again (`always_somebody`). None of this contradicts anything. It tells the critic what has to be defended: equal shares, and not help for one in need.
 
-**The duty to rescue (#214).** Gewirth's duty to help at no comparable cost is consistent by his own premises (`it_holds`). It is strained: counted for each act alone it takes everything, and counted in all it is due to one and not to the next in the same need (`each_or_all`, `next_one`). What the search for norms needs shuts out helping at any cost, and leaving those one has put in danger, but leaves his rule and ours alike (`both_pass`). Only R31 decides between them (`acts_decide`). And the same sieve presses on title where others own all the food there is, which is not decided.
+**The duty to rescue (#214).** Gewirth's duty to help at no comparable cost is consistent by his own premises (`it_holds`). It is strained: counted for each act alone it takes everything, and counted in all it is due to one and not to the next in the same need (`each_or_all`, `next_one`). What the search for norms needs shuts out helping at any cost, and leaving those one has put in danger, but leaves his rule and ours alike (`both_pass`). Only R31 decides between them (`acts_decide`). The same sieve presses on title where others own all the food there is (#215, under criticism 2).
 
 **Can a cap be enforced? (#211)** Yes, and without using anybody: what is above it is left unprotected (`unprotected`). So it isn't slavery, and where somebody resists, title needs force in the same way. Its weakness is in the numbers. A cap that stays leaves somebody without (`fixed_short`); one that serves everybody falls as others come (`arrival_lowers`); and shares by the head reward whoever makes more heads (`heads_pay`), which robots can do quickly. If whoever makes a newcomer has to supply its share, both are cured, and what is left is title from an equal start. So the dispute is over what may be taken at first, where R31 stays a choice (#151).
 

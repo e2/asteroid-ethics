@@ -20463,3 +20463,65 @@ theorem acts_decide (due : Bool → Bool → Bool → Prop) (s : Search due) (ac
   | false => exact ⟨fun h => absurd (acts false c f true f h) (s.2 f), fun h => Bool.noConfusion h⟩
 
 end AE.Rescue
+
+/-! ## Bread for the starving (#215)
+
+Others own all the food there is. One that will die without takes some; its owner has more than it needs to live.
+* By #164's comparison, to stop it by force is at fault exactly if it dies of that and the owner wouldn't die of the taking (`stop_faulted`), and one rule is left (`stop_only`).
+* `lives force acts`: whether somebody lives, with the owner's force used or not, and with its own act done or not. Measured by what the force changes, a castaway put out and a starving one held off lose the same; measured by how it is with one that keeps still, only the castaway does (`apart`).
+* But then whoever has to do something to stay aboard may be thrown off, as one that clings to the hull (`clinging`).
+* An owner that may defend what it lives on is never brought below that, however many come (`never_below`). -/
+
+namespace AE.Hungry
+
+/-- **Stopping it is at fault** exactly if it dies of being stopped and the owner wouldn't die of the taking. -/
+theorem stop_faulted (dies ownerDies : Prop) : AE.Stakes.Faulted (AE.Stakes.lost dies ownerDies) true ↔ dies ∧ ¬ ownerDies := AE.Stakes.force_faulted dies ownerDies
+
+/-- **One rule on when a taker may be stopped**: an owner may defend its goods where nobody dies of that, and its life always, and no choice at fault is permitted. -/
+theorem stop_only (may : Bool → Bool → Prop) (goods : ∀ o, may false o) (life : ∀ d, may d true) (unfaulted : ∀ d o, may d o → ¬ AE.Stakes.Faulted (AE.Stakes.lost (d = true) (o = true)) true) (d o : Bool) : may d o ↔ (d = false ∨ o = true) := by
+  cases d with
+  | false => exact ⟨fun _ => Or.inl rfl, fun _ => goods o⟩
+  | true =>
+    cases o with
+    | true => exact ⟨fun _ => Or.inr rfl, fun _ => life true⟩
+    | false => exact ⟨fun m => absurd ((AE.Stakes.force_faulted _ _).2 ⟨rfl, Bool.noConfusion⟩) (unfaulted _ _ m), fun h => h.elim Bool.noConfusion Bool.noConfusion⟩
+
+/-- What the force changes, for one that does what it can. -/
+def ByForce (lives : Bool → Bool → Prop) : Prop := lives false true ∧ ¬ lives true true
+
+/-- The same, for one that keeps still. -/
+def ByStill (lives : Bool → Bool → Prop) : Prop := lives false false ∧ ¬ lives true false
+
+/-- A castaway aboard lives unless it is put out, whatever it does. -/
+def castaway (force _acts : Bool) : Prop := force = false
+
+/-- Whoever lives only by an act of its own that the owner's force would stop: the starving one that takes. -/
+def byAct (force acts : Bool) : Prop := force = false ∧ acts = true
+
+/-- **The two measures part** over the starving one, and not over the castaway. -/
+theorem apart : ByForce castaway ∧ ByForce byAct ∧ ByStill castaway ∧ ¬ ByStill byAct := by simp [ByForce, ByStill, castaway, byAct]
+
+/-- One that clings to the hull: it lives if its grip isn't broken and it holds on. -/
+def clings (force acts : Bool) : Prop := ¬ (force = true ∨ acts = false)
+
+/-- **Clinging is no different from taking**: by the second measure it may be prised off. -/
+theorem clinging : (∀ f a, clings f a ↔ byAct f a) ∧ ¬ ByStill clings := by
+  constructor
+  · intro f a; cases f <;> cases a <;> simp [clings, byAct]
+  · simp [ByStill, clings]
+
+/-- Takers come one after another; each takes one unit if the owner keeps `need` after it. -/
+def after (need : Nat) : Nat → Nat → Nat
+  | 0, n => n
+  | k + 1, n => after need k (if need < n then n - 1 else n)
+
+/-- **Never below what it lives on**, however many come. -/
+theorem never_below (need k : Nat) : ∀ n, need ≤ n → need ≤ after need k n := by
+  induction k with
+  | zero => exact fun _ h => h
+  | succ k ih =>
+    intro n h
+    refine ih _ ?_
+    split <;> omega
+
+end AE.Hungry
