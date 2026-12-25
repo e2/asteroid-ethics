@@ -21242,3 +21242,19 @@ theorem empty_iff (d : Nat) (pos : 0 < d) : ∀ l, paid d l = 0 ↔ ∀ x ∈ l,
       simpa using ih.2 h
 
 end AE.Again
+
+/-! ## The extortionate offer (#235)
+
+By #234 a taker with a way out may be stopped, and an offer is one. The owner of the only drug asks for all that the sick one will ever earn. `loss`: what a taking would certainly cost the owner, and what the taker would owe.
+* If an offer counts exactly as far as asking for more than the loss brings the owner nothing, one rule is left (`fair_only`).
+* That is a cap on the price, in effect, for whoever is in such need (`cap_in_effect`). -/
+
+namespace AE.Offer
+
+/-- **Only what would make it whole**: every offer up to the loss is a way out, and none by which its owner would get more than that. -/
+theorem fair_only (counts : Nat → Prop) (loss : Nat) (whole : ∀ ask, ask ≤ loss → counts ask) (noMore : ∀ ask, counts ask → ask - loss = 0) (ask : Nat) : counts ask ↔ ask ≤ loss := ⟨fun c => by have := noMore ask c; omega, whole ask⟩
+
+/-- **A cap in effect**: whoever may either take and owe the loss, or accept what is asked, never has to pay more than the loss, whatever is asked. -/
+theorem cap_in_effect (loss ask : Nat) : min loss ask ≤ loss := Nat.min_le_left _ _
+
+end AE.Offer

@@ -258,6 +258,7 @@ digraph premises {
   "#232" [fillcolor="#dddddd", color="#555555", label=<<b>#232</b><br/>The last water hole:<br/>the best case for need>];
   "#233" [fillcolor="#dddddd", color="#555555", label=<<b>#233</b><br/>Serious harm<br/>short of death>];
   "#234" [fillcolor="#dddddd", color="#555555", label=<<b>#234</b><br/>Need that doesn't end>];
+  "#235" [fillcolor="#dddddd", color="#555555", label=<<b>#235</b><br/>The extortionate offer>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1553,6 +1554,13 @@ digraph premises {
   "R28" -> j205 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j205 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j205 -> "#234" [color="#2b62b5", penwidth=1.3];
+  j206 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R7″" -> j206 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R18" -> j206 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R20" -> j206 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j206 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j206 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j206 -> "#235" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#234). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#235). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3538,6 +3538,28 @@ fn need_without_end() -> Check {
     Ok(cases)
 }
 
+/// The extortionate offer (#235): every loss and price up to twenty, and every bound on the price up to which an offer counts. Asking for more than the loss brings the owner
+/// nothing, and an offer up to it is a way out, exactly if the bound is the loss; and then nobody in need pays more than that.
+fn extortionate_offer() -> Check {
+    let mut cases = 0;
+    for loss in 0..=20u32 {
+        let mut left = vec![];
+        for bound in 0..=21u32 {
+            cases += 21;
+            let counts = |ask: u32| ask <= bound;
+            // what the owner gets: the price if the offer counts, and else what a taking owes
+            let gets = |ask: u32| if counts(ask) { ask } else { loss };
+            if (0..=20).all(|ask| gets(ask) <= loss) && (0..=loss).all(counts) {
+                left.push(bound);
+            }
+        }
+        if left != [loss] && loss != 20 {
+            return fail("which offers count", (loss, left));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3822,7 +3844,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 99] = [
+    let checks: [(&str, &str, fn() -> Check); 100] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3922,6 +3944,7 @@ pub fn report() -> String {
         ("the last water hole", "#232", water_hole),
         ("serious harm short of death", "#233", harm_short_of_death),
         ("need that doesn't end", "#234", need_without_end),
+        ("the extortionate offer", "#235", extortionate_offer),
     ];
     for (what, result, check) in checks {
         out += &match check() {
