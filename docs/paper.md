@@ -614,6 +614,11 @@ from the body to external goods is uniformity (ledger #4), a premise the model n
 time objection (1997), that responsibility for an act stays imputed, is the lasting exemption argued for;
 imputing an act and exempting its author are different things.
 
+**Forfeiture, put as strongly as it goes** (ledger #220). Each argument for force on a body after the act was asked what it gives by itself. *The wrongdoer can't object:* the blow then rests on a view that whoever strikes holds to be false (`false_ground`); others can object (`another_says`); and if only the target's record counts, what clears its victim clears a thug (`whoever_strikes`).
+*It condemns its act now, so it admits what it deserves:* it admits a wrong, and that force after it is right is a further step. *It agreed by its deed:* leave to use a body can be taken back (`leave_back`). *It is tried first:* if a hearing were enough, somebody that did nothing might be heard and then made to serve (`hearing_alike`). What is left is an exception to being heard, for wrongdoers. A rule
+mustn't say itself who they are, or it could name its critics (`sealed`), and on a doubt the exception reaches the innocent (`innocent_too`). With the wrong fixed beforehand and sure, it is consistent (`exception_stands`). So we don't claim that forfeiture contradicts itself. The two sides agree on whoever attacks and on whoever did nothing, and differ on whoever attacked and has stopped (`one_case`):
+one says that everybody has to be left able to object, the other everybody but wrongdoers. For the first, an objection isn't worse for who makes it. Its price is that the quick go unstopped (`quick_unstopped`). What remains against them is a debt, a hold while the danger is open, and that others needn't deal with them but on their terms (#221).
+
 Two recent critics land on the same places. Stayton (2025) argues a double bind: a weak universalisation
 principle makes "justification is argumentative" plausible but doesn't yield unconditional norms, and a
 strong one yields them but leaves that premise unsupported. The strong principle (every actor keeps its
