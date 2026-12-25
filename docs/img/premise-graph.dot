@@ -54,6 +54,7 @@ digraph premises {
   "R35" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R35</b><br/>The answer that counts<br/><font point-size="10">normative</font>>];
   "R36" [fillcolor="#fbe6a2", penwidth=2.4, label=<<b>R36</b><br/>A pause doesn't<br/>end a use<br/><font point-size="10">reading</font>>];
   "R37" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R37</b><br/>Only what tells<br/>against an act counts<br/><font point-size="10">normative</font>>];
+  "R38" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>R38</b><br/>A norm can be found<br/><font point-size="10">normative</font>>];
   "the parties' choice" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>the parties' choice</b><br/>Every reading leaves prior<br/>agreement to the parties<br/><font point-size="10">normative</font>>];
   "holders only" [fillcolor="#f6c9b8", penwidth=2.4, label=<<b>holders only</b><br/>Universality covers only<br/>proposals from what one holds<br/><font point-size="10">normative</font>>];
   "F1" [fillcolor="#bfe0c8", penwidth=2.4, label=<<b>F1</b><br/>One argues with<br/>one's own body<br/><font point-size="10">fact</font>>];
@@ -1398,6 +1399,7 @@ digraph premises {
   "R25" -> j184 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j184 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R33" -> j184 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R38" -> j184 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F1" -> j184 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j184 -> "#213" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

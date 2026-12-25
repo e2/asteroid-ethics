@@ -72,6 +72,8 @@ Two clauses of P1 matter here. Without "whatever others may lawfully do" one is 
 (`some_day`, `not_later`). The ground for it is that the claim is made, and acted on, now (`whenever`). Until an objection is heard, the act goes on alike whether it is good or not (`same_either_way`), and whoever may be gone tomorrow is surely heard only today (`sure_only_now`). What can be made good may wait for its hearing, and a dispute over a thing often can. To be used against one's will is a loss nothing undoes, so there the hearing has to come first (`before_use`). A critic has to say that a time of service can be paid for like the hire of a thing. This is where Murphy and Callahan's reading parts from ours. A rule that gives somebody its body only while it is arguing lets it be seized before
 it speaks, and then it isn't heard.
 
+*Whoever takes, and claims nothing,* isn't reached by P1. It is by what binding is. Not knowing the law is no excuse, but only for whoever could have known it. So let a norm bind only whom it leaves able to find it out and to check it, whatever others may lawfully do. Then any norm that binds everybody leaves each its body, whichever norm is right (`binds_all`). Nobody need know which it is: to leave another's body alone is wrong by none of them, and to take it is wrong by each (`safe_either_way`). A critic can say that a norm binds only some. Then the others are under none, and a slave does no wrong by running (`outlaw`). Or that there is no norm at all, and then nobody is wronged by being stopped.
+
 *A second kidney.* One could object without it, so is it safe? Whoever takes it has to use the body it is in, and that is in every way of objecting. So nobody may take any part, needed or not (`no_part_alone`). A part that comes off without touching the rest isn't covered by this (`comes_off`), and is to be treated as a thing.
 
 *One asleep* has no way to object now. That its body is still its own takes a premise besides, that a verdict doesn't turn on who is arguing at the moment (R23). Nor does this bar others from helping it: of one that can't object now we ask whether it loses something lasting by what is done, or has refused it.
@@ -201,6 +203,7 @@ That premise follows from *publicity*, that a justified rule permits its own adv
 |---|---|---|
 | nobody can claim that a rule is right which silences somebody | P1 | the egoist, who says only that it suits it; whoever holds that answering what reaches it is enough |
 | each body is its robot's, while it does nothing that may be forbidden | P1; asleep, R23 | whoever says that being heard later is enough, since service can be paid for |
+| each body is its robot's, whoever takes it and whatever it claims | a norm binds only whom it leaves able to find it out | whoever holds that a norm may bind some only, or none; that being told is enough |
 | defence, and its end with the attack | P1, with P2 and P3 for which conduct ends it | whoever would punish; whoever would forbid all force |
 | first possession | P1, P2, P3, so R31 and R27 | need; ownership in common |
 | no tribute, no forced service | P1, P2 of bodies, P3, so R31 | need, within bounds |

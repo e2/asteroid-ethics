@@ -207,7 +207,7 @@ on its own line.
 | Being heard some day (#210) | R13, R25, R33, F1 |
 | Can a cap be enforced? (#211) | argumentative justification, universality, R17, R19, R21, R23, R25, R31, R33, R35, F9 |
 | An equal start, then title (#212) | argumentative justification, universality, R17, R19, R21, R23, R25, R30, R31, F9 |
-| A norm that can be found (#213) | R13, R25, R31, R33, F1 |
+| A norm that can be found (#213) | R13, R25, R31, R33, R38, F1 |
 <!-- roots:end -->
 
 ## The premises
@@ -267,6 +267,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | R35 | normative | The answer that counts |
 | R36 | reading | A pause doesn't end a use |
 | R37 | normative | Only what tells against an act counts |
+| R38 | normative | A norm can be found |
 | the parties' choice | normative | Every reading leaves prior agreement to the parties |
 | holders only | normative | Universality covers only proposals from what one holds |
 | F1 | fact | One argues with one's own body |
@@ -640,7 +641,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #210 | used by | R13 + R25 + R33 + F1 | `sure_only_now`, `before_use` |
 | #211 | used by | R24 + R31 + R33 + R35 | `unprotected`, `arrival_lowers`, `heads_pay` |
 | #212 | used by | R24 + R30 + R31 | `by_arrival`, `no_safe_take`, `unused_open` |
-| #213 | used by | R13 + R25 + R31 + R33 + F1 | `binds_all`, `safe_either_way`, `outlaw` |
+| #213 | used by | R13 + R25 + R31 + R33 + R38 + F1 | `binds_all`, `safe_either_way`, `outlaw` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
@@ -658,7 +659,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 later point until release, so priority and persistence come in with it ([criticisms.md](criticisms.md), 1).
 
 **What isn't drawn.** The design choices D1–D5 are the model's frame and lie under everything. F4 does too, since a history records one
-holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R37.
+holder at a time; its arrow shows where it is used as a premise, for R2. Conflict-freedom (#61) is a separate route that uses none of R1–R38.
 The other results are in premises.md, each with its premises. Which convention hangs from which premise is sorted here by subject.
 
 **Keeping it true.** The table above is the source. `rust/tests/premise_graph.rs` checks that every reading, convention and fact of
