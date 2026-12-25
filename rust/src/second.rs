@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#220). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#221). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2932,6 +2932,49 @@ fn forfeiture() -> Check {
     Ok(cases)
 }
 
+/// Refusing to deal (#221): five robots, every set of outcasts, every worth of dealing with one of them and with each other, and one to four rounds left. "Refuse the
+/// outcasts, and whoever deals with one" holds if nobody gains by breaking it, in its first half or its second. Whether it does turns on how many are left, never on who
+/// is out. Then one that owes, on terms or refused.
+fn refusing() -> Check {
+    let mut cases = 0;
+    for (g, v, n) in (0..6u32).flat_map(|g| (0..4u32).flat_map(move |v| (1..5u32).map(move |n| (g, v, n)))) {
+        let holds = |out: u32| {
+            (0..5u32).filter(|r| out >> r & 1 == 0).all(|r| {
+                // Kept: it deals with all the others that are in, each round. Broken: it deals with an outcast now, and is out with everybody after.
+                let others = (0..5u32).filter(|s| *s != r && out >> s & 1 == 0).count() as u32;
+                let kept: u32 = (0..n).map(|_| v * others).sum();
+                let broken = v * others + g;
+                // The second half: one other has dealt with an outcast. To go on dealing with it brings what it is worth, and costs the rest.
+                let shuns: u32 = (0..n).map(|_| v * others.saturating_sub(1)).sum();
+                let stays = v * others;
+                broken <= kept && (others == 0 || stays <= shuns)
+            })
+        };
+        let of_size: Vec<Vec<bool>> = (0..=5).map(|k| (0..32u32).filter(|o| o.count_ones() == k).map(holds).collect()).collect();
+        cases += 32;
+        if of_size.iter().any(|s| s.iter().any(|h| *h != s[0])) {
+            return fail("who is out", (g, v, n));
+        }
+        // with one outcast there are three others: what is lost is their dealings in the rounds after this one
+        let one = g <= 3 * v * (n - 1) && 3 * v <= 2 * v * n;
+        if of_size[1][0] != one {
+            return fail("one outcast", (g, v, n));
+        }
+    }
+    for (debt, wage) in (1..20u32).flat_map(|d| (0..5u32).map(move |w| (d, w))) {
+        cases += 1;
+        let (mut left, mut rounds) = (debt, 0);
+        while left > 0 && rounds < 40 {
+            left = left.saturating_sub(wage);
+            rounds += 1;
+        }
+        if (left == 0) != (wage > 0) || (wage > 0 && rounds > debt) {
+            return fail("what is owed", (debt, wage));
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3216,7 +3259,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 85] = [
+    let checks: [(&str, &str, fn() -> Check); 86] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3302,6 +3345,7 @@ pub fn report() -> String {
         ("punishment for its own sake", "#218", punishing),
         ("the later results and the rules of force", "#219", later_together),
         ("forfeiture and estoppel", "#220", forfeiture),
+        ("refusing to deal", "#221", refusing),
     ];
     for (what, result, check) in checks {
         out += &match check() {

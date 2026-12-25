@@ -20736,3 +20736,41 @@ theorem quick_unstopped (n d : Nat) : (∀ t, d ≤ t → ¬ t < n) ↔ n ≤ d 
   ⟨fun h => Nat.le_of_not_lt (h d (Nat.le_refl d)), fun h _ le lt => absurd lt (Nat.not_lt.2 (Nat.le_trans h le))⟩
 
 end AE.Forfeit
+
+/-! ## Refusing to deal (#221)
+
+What can people do about somebody that did a grave wrong, is over with it, and may not be touched (#220)? They may keep what is theirs to themselves.
+* It needs no ground, so it is as open against whoever did nothing (`no_ground`), and the rule "refuse it, and whoever deals with it" holds against any outcast or none (`any_outcast`).
+* It cuts off only what the others have (`own_enough`), and only if all of them refuse (`one_deals`).
+* It weighs as much as the dealings that are left (`weighs`), so nothing for one that has few rounds left (`last_round`).
+* To refuse for good leaves a debt unpaid; to deal on terms pays it (`terms_pay`, `never_paid`). -/
+
+namespace AE.Refuse
+
+variable {R : Type}
+
+/-- **No ground needed**: if whoever owns a thing may keep it from anybody, it may keep it from one that did wrong, and as well from one that didn't. -/
+theorem no_ground {K : Type} (owns : R → K → Prop) (mayRefuse : R → K → R → Prop) (own : ∀ r k p, owns r k → mayRefuse r k p) (did : R → Prop) (r : R) (k : K) (o : owns r k) : (∀ p, did p → mayRefuse r k p) ∧ ∀ p, ¬ did p → mayRefuse r k p := ⟨fun p _ => own r k p o, fun p _ => own r k p o⟩
+
+/-- **One is enough**: it is cut off exactly if everybody refuses. -/
+theorem one_deals (deals : R → Prop) : (¬ ∃ r, deals r) ↔ ∀ r, ¬ deals r := ⟨fun h r d => h ⟨r, d⟩, fun h ⟨r, d⟩ => h r d⟩
+
+/-- **Enough of its own**: whoever lives on what it has isn't reached, whoever refuses. -/
+theorem own_enough (own got need : Nat) (e : need ≤ own) : need ≤ own + got := Nat.le_trans e (Nat.le_add_right _ _)
+
+/-- **Any outcast**: `gain`, what dealing with somebody brings; `lost`, what being shunned for it costs. Where being shunned costs at least as much, nobody gains by dealing with an outcast, whoever the outcasts are. -/
+theorem any_outcast (gain : R → R → Nat) (lost : R → Nat) (dear : ∀ r p, gain r p ≤ lost r) (outcast : R → Prop) : ∀ r p, outcast p → gain r p ≤ lost r := fun r p _ => dear r p
+
+/-- **What it weighs**: `v`, what dealing with the others brings in a round, `n`, the rounds left. The wrong brings nothing exactly if it is worth no more than that. -/
+theorem weighs (spoils v n : Nat) : spoils - v * n = 0 ↔ spoils ≤ v * n := Nat.sub_eq_zero_iff_le
+
+/-- **The last round**: with no dealings left to lose, any spoils are worth it. -/
+theorem last_round (spoils v : Nat) (s : 0 < spoils) : ¬ spoils ≤ v * 0 := by omega
+
+/-- **Dealing on terms pays**: if it may earn `w` a round on the terms that it goes to what is owed, the debt is paid after as many rounds as it owes. -/
+theorem terms_pay (debt w : Nat) (earns : 0 < w) : debt ≤ w * debt := Nat.le_mul_of_pos_left debt earns
+
+/-- **Refused for good, never paid**: one that has nothing and earns nothing pays nothing, however long one waits. -/
+theorem never_paid (debt : Nat) (owes : 0 < debt) : ∀ n, ¬ debt ≤ 0 * n := by intro n h; rw [Nat.zero_mul] at h; omega
+
+end AE.Refuse

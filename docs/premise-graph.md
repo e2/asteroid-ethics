@@ -215,6 +215,7 @@ on its own line.
 | Punishment for its own sake (#218) | R7′, R25, R33, R35 |
 | The later results among the rules of force (#219) | R15, R18, R20, R25, R28, R31, R33, R38 |
 | Forfeiture and estoppel at their strongest (#220) | R7, R7′, R25, R33 |
+| Refusing to deal (#221) | R5, R26, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -464,6 +465,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #218 | result | Punishment for its own sake |
 | #219 | result | The later results among the rules of force |
 | #220 | result | Forfeiture and estoppel at their strongest |
+| #221 | result | Refusing to deal |
 
 ## The dependencies
 
@@ -663,6 +665,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #218 | used by | R7′ + R25 + R33 + R35 | `nothing_left`, `both_only_if`, `second_principle` |
 | #219 | used by | R15 + R18 + R20 + R25 + R28 + R31 + R33 + R38 | `found_late`, `part_only`, `resist_only` |
 | #220 | used by | R7 + R7′ + R25 + R33 | `one_case`, `innocent_too`, `exception_stands` |
+| #221 | used by | R5 + R26 + R31 | `no_ground`, `any_outcast`, `terms_pay` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

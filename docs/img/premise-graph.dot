@@ -244,6 +244,7 @@ digraph premises {
   "#218" [fillcolor="#dddddd", color="#555555", label=<<b>#218</b><br/>Punishment for<br/>its own sake>];
   "#219" [fillcolor="#dddddd", color="#555555", label=<<b>#219</b><br/>The later results among<br/>the rules of force>];
   "#220" [fillcolor="#dddddd", color="#555555", label=<<b>#220</b><br/>Forfeiture and estoppel<br/>at their strongest>];
+  "#221" [fillcolor="#dddddd", color="#555555", label=<<b>#221</b><br/>Refusing to deal>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1457,6 +1458,11 @@ digraph premises {
   "R25" -> j191 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R33" -> j191 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j191 -> "#220" [color="#2b62b5", penwidth=1.3];
+  j192 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j192 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R26" -> j192 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j192 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j192 -> "#221" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

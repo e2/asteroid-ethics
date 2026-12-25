@@ -42,6 +42,7 @@ An agreement works by handing something over or by giving leave, not by a promis
 | What | Why | Shown by |
 |---|---|---|
 | Nobody becomes another's: a body isn't let go, so leave may be taken back | R5 | #8 |
+| Whoever is refused by everybody may still not be left to die where others have bread to spare | what stops it by force would take its life for goods (#215) | #221 |
 | Those that didn't agree are bound to nothing by it | #217 | `no_way_out`, `only_all` |
 | What was handed over under a threat | it moved nothing | #14, #176 |
 | Living somewhere, being rational or keeping silent isn't agreeing | whoever would be bound had it refused isn't bound by its word; silence counts only from one that knows and is free | `no_way_out`, `clean_iff` (#69, #217) |
