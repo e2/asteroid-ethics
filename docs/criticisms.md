@@ -13,6 +13,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
    alternatives are.
 2. **A rival.** A premise is denied, and another put in its place. This has to say which rule then passes, and what that rule permits, and it is held to the same questions as the model. [premises.md](premises.md) does this for each premise, with a rule that passes without it. "This premise can be refused"
    is true of every premise of every theory. It counts by what the refusal costs. Rivals are compared by listing what each gives up, and one is worse only if it gives up all that the other does and more; otherwise the lists are put side by side, and the choice is named as one.
+   So whoever says that need is a ground of right has to say what makes it one, whose need, against whom, and how others can tell. That need has no proof from first principles doesn't show that the model has one: it rests on premises too, and they are listed.
 3. **A verdict that seems wrong.** It counts if it meets the four conditions of #165, and then against the premises taken together.
 4. **"No norm binds anybody."** This is outside the project, which asks what a norm for everybody must be like *if there is one* (#213). It isn't refuted here: that it would excuse atrocities shows what it costs, and not that it is false. But three things can be said. That nobody has proved a norm doesn't show
    that there is none. By this view no wrong is done to anybody who is stopped, its holder included. And it is no ground for preferring another theory of what is right, since it tells against each alike.
@@ -176,6 +177,7 @@ The first two are duties to leave alone. The hearing and the making good arise f
 | one of two that starve, with one loaf to spare | go for it, laying no hand on the other; once the owner has given it the loaf, keep the other off | nobody owes it the loaf; the owner may give it to either | `neither_may`, `word_settles` (#229) |
 | in need for good, and able to work for what it needs | nothing more than others may: paid work it can do is a way out | nobody owes it the work | `way_out` (#234) |
 | in need for good, and unable | take what it needs, each time from somebody that surely has enough | nobody has to give or make more; it owes what it took, which may never be worth anything | `no_cap`, `not_below`, `empty_iff` (#234) |
+| starving, if a loss is told with the wrong left out | ask, and take what is given or sold | it may be kept from another's food, though not shot for it | `starving`, `none_by_wrong` (#236; which measure is open) |
 | one of several at a well that runs low | draw first, and keep the others off, if it surely came first; otherwise draw, laying no hand on anybody | nobody owes it water | `one_side`, `order_unknown` (#231) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |

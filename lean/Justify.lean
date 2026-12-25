@@ -21258,3 +21258,44 @@ theorem fair_only (counts : Nat → Prop) (loss : Nat) (whole : ∀ ask, ask ≤
 theorem cap_in_effect (loss ask : Nat) : min loss ask ≤ loss := Nat.min_le_left _ _
 
 end AE.Offer
+
+/-! ## Loss, with the wrong left out (#236)
+
+What does force take from somebody that is doing a wrong? `keeps f w`: that it keeps its life (or its sight), `f` if force is used on it, `w` if it has done the wrong.
+* #215 compares force with no force, the wrong being done (`Given`). #115 and #222 leave the wrong out of the record. Read so, force takes what its target would have had if it had done no wrong and hadn't been stopped (`LeftOut`).
+* The two agree wherever the wrong doesn't itself bring what is lost (`agree`). They part over whoever lives only by its wrong: the starving taker (`starving`). A thief's arm, and a stowaway that could have stayed where it was, are safe by both (`arm`, `stowaway`), and so is one that clings to a hull by no wrong (`agree`).
+* By the first a wrong gets its doer a protection that it hadn't before (`got_by_wrong`); by the second none can (`none_by_wrong`). -/
+
+namespace AE.LeftOut
+
+/-- What force changes, the wrong being done. -/
+def Given (keeps : Bool → Bool → Prop) : Prop := keeps false true ∧ ¬ keeps true true
+
+/-- What it would have had without the wrong, and hasn't after the force. -/
+def LeftOut (keeps : Bool → Bool → Prop) : Prop := keeps false false ∧ ¬ keeps true true
+
+/-- **They agree** where the wrong doesn't change whether it keeps the thing. -/
+theorem agree (keeps : Bool → Bool → Prop) (same : keeps false false ↔ keeps false true) : Given keeps ↔ LeftOut keeps := by unfold Given LeftOut; rw [same]
+
+/-- **The starving taker** lives only if it takes and isn't stopped: force takes its life by the first measure, and nothing by the second. -/
+theorem starving : Given (fun f w => w = true ∧ f = false) ∧ ¬ LeftOut (fun f w => w = true ∧ f = false) := by simp [Given, LeftOut]
+
+/-- **A thief's arm** is whole unless it is broken, whatever it took. -/
+theorem arm : Given (fun f _ => f = false) ∧ LeftOut (fun f _ => f = false) := by simp [Given, LeftOut]
+
+/-- **A stowaway** that could have stayed ashore lives unless it came aboard and is put out. -/
+theorem stowaway : Given (fun f w => ¬ (w = true ∧ f = true)) ∧ LeftOut (fun f w => ¬ (w = true ∧ f = true)) := by simp [Given, LeftOut]
+
+/-- **Got by a wrong**: by the first measure somebody may be protected in what it wouldn't have had without its wrong. -/
+theorem got_by_wrong : ∃ keeps : Bool → Bool → Prop, Given keeps ∧ ¬ keeps false false := ⟨fun f w => w = true ∧ f = false, by simp [Given], by simp⟩
+
+/-- **None by a wrong**: by the second, whatever force takes is something it would have had without the wrong. -/
+theorem none_by_wrong (keeps : Bool → Bool → Prop) (l : LeftOut keeps) : keeps false false := l.1
+
+/-- What a wrong costs somebody else: what it would have kept without it. -/
+def CostsOther (keeps : Bool → Prop) : Prop := keeps false ∧ ¬ keeps true
+
+/-- **The place that is needed**: one adrift that would be taken aboard if a stowaway weren't in the place loses its life by the stowaway's wrong. -/
+theorem place_needed : CostsOther (fun w => w = false) := by simp [CostsOther]
+
+end AE.LeftOut

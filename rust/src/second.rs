@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#235). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#236). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3560,6 +3560,50 @@ fn extortionate_offer() -> Check {
     Ok(cases)
 }
 
+/// #232–#235 put together, and two measures of loss (#236). A taker would lose `t` by being stopped (0 goods, 1 a function, 2 life) and the owner `o` by the taking; it takes a
+/// thing, a part of a body or somebody's work; the taking may stop no use of the owner's (`open`); it has no way out, a fair offer, or an extortionate one; and it would have
+/// lost the same without the taking (`anyway`), or not. As written the results clash; with one order they don't. Then the two measures: they differ just where a thing is taken
+/// that isn't open, there is no way out, the taker would lose more, and would have lost it anyway.
+fn need_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing, mut differ) = (0, 0, 0);
+    for code in 0..3 * 3 * 3 * 2 * 3 * 2u32 {
+        let (t, o, what) = (code % 3, code / 3 % 3, code / 9 % 3);
+        let (open, way, anyway) = (code / 27 % 2 == 1, code / 54 % 3, code / 162 == 1);
+        cases += 1;
+        let yes: Vec<u32> = [(206, what != 0), (233, t <= o), (234, way != 0)].into_iter().filter(|r| r.1).map(|r| r.0).collect();
+        let no: Vec<u32> = [(232, open), (233, t > o), (235, way == 2 && t > o)].into_iter().filter(|r| r.1).map(|r| r.0).collect();
+        clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+        clashing += u32::from(!yes.is_empty() && !no.is_empty());
+        let stop = |loses: u32| what != 0 || (!open && (way == 1 || loses <= o));
+        let (given, left_out) = (stop(t), stop(if anyway { 0 } else { t }));
+        if given && !left_out {
+            return fail("the wrong left out", (t, o, what, open, way, anyway));
+        }
+        if given != left_out {
+            differ += 1;
+            if !(what == 0 && !open && way != 1 && t > o && anyway) {
+                return fail("where the measures differ", (t, o, what, open, way, anyway));
+            }
+        }
+    }
+    let mut protected_by_wrong = 0;
+    for keeps in 0..16u32 {
+        cases += 1;
+        let at = |force: u32, wrong: u32| keeps >> (force + 2 * wrong) & 1 == 1;
+        let (given, left_out) = (at(0, 1) && !at(1, 1), at(0, 0) && !at(1, 1));
+        if at(0, 0) == at(0, 1) && given != left_out {
+            return fail("where the wrong changes nothing", keeps);
+        }
+        protected_by_wrong += u32::from(given && !at(0, 0));
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if (pairs.len(), clashing, differ, protected_by_wrong) != (7, 204, 6, 2) {
+        return fail("clashes", (cases, clashing, differ, protected_by_wrong, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3844,7 +3888,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 100] = [
+    let checks: [(&str, &str, fn() -> Check); 101] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3945,6 +3989,7 @@ pub fn report() -> String {
         ("serious harm short of death", "#233", harm_short_of_death),
         ("need that doesn't end", "#234", need_without_end),
         ("the extortionate offer", "#235", extortionate_offer),
+        ("need among the rules, and two measures of loss", "#236", need_together),
     ];
     for (what, result, check) in checks {
         out += &match check() {

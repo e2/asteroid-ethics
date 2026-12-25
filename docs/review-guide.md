@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1619 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1626 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -198,6 +198,7 @@ in a way the proofs can't show:
 | Where nobody knows whether an owner can spare its bread, the starving taker bears the doubt | #224 | A sure death is accepted to avoid a possible one. Is that right, or should chances be weighed after all? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
 | A taker may not be stopped by force either where it would surely lose a function of its body, or suffer great pain, and the owner only goods | #233 | It extends #215 beyond death. Is the line at what goods can't answer the right one? Does it ask too much of whoever keeps medicines? |
+| *Open:* what force takes from a wrongdoer is measured with its wrong done (#215, #233), or with it left out | #236 | The first lets a wrong get its doer a protection. The second lets somebody starve beside a full store. Which is right? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).
