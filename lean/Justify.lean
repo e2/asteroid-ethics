@@ -21447,3 +21447,30 @@ theorem without_an_act (owner p : R) (ne : p ≠ owner) : May owner (fun _ => Fa
   ⟨Or.inr ⟨rfl, fun _ h => h⟩, fun h => h.elim (fun e => ne e.symm) fun h => h.2 p rfl⟩
 
 end AE.Yields
+
+/-! ## Arguing against acting (#241)
+
+Whose bodies are nobody's goods: those of whoever may yet argue, or those of whoever acts as well?
+* The two lines part only over one that acts and surely never will argue (`part_only_never`).
+* Nobody is killed for what isn't its own wrong (#163). Protect one that can answer for nothing as the others are, and it may never be killed, whatever it does (`wolf`).
+* A use of a protected body takes its leave, and it can give none (`no_leave_no_use`). -/
+
+namespace AE.Line
+
+variable {R : Type}
+
+/-- **They part only there.** -/
+theorem part_only_never (acts mayArgue : R → Prop) (x : R) : ((acts x ∨ mayArgue x) ∧ ¬ mayArgue x) ↔ acts x ∧ ¬ mayArgue x := by
+  constructor
+  · rintro ⟨a | m, n⟩
+    · exact ⟨a, n⟩
+    · exact absurd m n
+  · exact fun ⟨a, n⟩ => ⟨Or.inl a, n⟩
+
+/-- **The wolf**: if a protected one is killed only for its own wrong, and only whoever can follow a reason does wrong, then a protected one that can't is never killed. -/
+theorem wolf (protected_ killed wrong follows : R → Prop) (own : ∀ x, protected_ x → killed x → wrong x) (answer : ∀ x, wrong x → follows x) (x : R) (p : protected_ x) (n : ¬ follows x) : ¬ killed x := fun k => n (answer x (own x p k))
+
+/-- **No leave, no use.** -/
+theorem no_leave_no_use (protected_ used gives follows : R → Prop) (leave : ∀ x, protected_ x → used x → gives x) (can : ∀ x, gives x → follows x) (x : R) (p : protected_ x) (n : ¬ follows x) : ¬ used x := fun u => n (can x (leave x p u))
+
+end AE.Line

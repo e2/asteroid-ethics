@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#240). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#241). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3735,6 +3735,45 @@ fn title_that_yields() -> Check {
     Ok(cases)
 }
 
+/// Arguing against acting (#241): every being, by whether it acts, may yet argue, is owned machinery, is a danger that nothing less than killing stops, and is wanted for a use that
+/// harms it. Three lines: arguing (0), acting (1), and acting with what it needs added (2): only where somebody is there and not in a machine that runs, and a danger that can
+/// answer for nothing may be killed. What each costs, beyond what all three share.
+fn arguing_or_acting() -> Check {
+    // one that acts, with somebody there, may be owned; a wolf may not be killed to save a life; a machine that runs is nobody's; no use that harms one that acts
+    let mut costs = [0u32; 3];
+    let mut cases = 0;
+    for code in 0..32u32 {
+        let [acts, may_argue, machine, danger, wanted] = [0, 1, 2, 3, 4].map(|i| code >> i & 1 == 1);
+        if may_argue && !acts {
+            continue; // whoever may argue acts, now or later
+        }
+        for (line, cost) in costs.iter_mut().enumerate() {
+            cases += 1;
+            let protected = may_argue || (acts && (line == 1 || (line == 2 && !machine)));
+            if may_argue != protected && !(acts && !may_argue) {
+                return fail("where the lines part", code);
+            }
+            if acts && !may_argue && !machine && !protected {
+                *cost |= 1;
+            }
+            let killable = !protected || (line == 2 && !may_argue);
+            if danger && !may_argue && !killable {
+                *cost |= 2;
+            }
+            if machine && !may_argue && protected {
+                *cost |= 4;
+            }
+            if wanted && acts && !may_argue && !machine && protected {
+                *cost |= 8;
+            }
+        }
+    }
+    if costs != [1, 2 | 4 | 8, 8] {
+        return fail("what each line costs", costs);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4019,7 +4058,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 105] = [
+    let checks: [(&str, &str, fn() -> Check); 106] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4125,6 +4164,7 @@ pub fn report() -> String {
         ("can need be shown without assuming it", "#238", need_unproved),
         ("a ground for looking at acts", "#239", whoever_moves_a_loss),
         ("title that yields in want, beside title", "#240", title_that_yields),
+        ("arguing against acting", "#241", arguing_or_acting),
     ];
     for (what, result, check) in checks {
         out += &match check() {

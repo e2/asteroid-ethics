@@ -264,6 +264,7 @@ digraph premises {
   "#238" [fillcolor="#dddddd", color="#555555", label=<<b>#238</b><br/>Can need be shown<br/>without assuming it?>];
   "#239" [fillcolor="#dddddd", color="#555555", label=<<b>#239</b><br/>A ground for<br/>looking at acts>];
   "#240" [fillcolor="#dddddd", color="#555555", label=<<b>#240</b><br/>Title that yields in<br/>want, beside title>];
+  "#241" [fillcolor="#dddddd", color="#555555", label=<<b>#241</b><br/>Arguing against acting>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1596,6 +1597,13 @@ digraph premises {
   "R19" -> j211 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R31" -> j211 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j211 -> "#240" [color="#2b62b5", penwidth=1.3];
+  j212 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R18" -> j212 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j212 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R27" -> j212 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R30" -> j212 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F1" -> j212 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j212 -> "#241" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

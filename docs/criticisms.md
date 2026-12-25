@@ -570,6 +570,17 @@ a rule that forbids nothing idly may not protect it for its own sake (`never_unp
 The reasons are one simple system for humans and robots, that organs nobody argues with may save a life, that the category changes when new means of arguing come (`category_changes`), and that whoever cares can protect such beings by agreement or
 by owning them.
 
+**Side by side (#241).** The rival line is at acting. The two part only over one that acts and surely never will argue (`part_only_never`). Protected as everybody else, a wolf may never be killed, whatever it does (`wolf`), nor an animal be used at all (`no_leave_no_use`). Mended, the rival stands:
+
+| | Line at arguing | Line at acting, mended |
+|---|---|---|
+| premises of its own | nothing is forbidden that nobody could object to (R30, for bodies) | whoever acts counts, also if bound by nothing; what acting is; a second, weaker kind of protection; who speaks for those that can't |
+| the hardest verdict | a conscious human who surely never will argue may be owned | animals may not be harmed for food or medicine, whoever agrees |
+| what others have to tell | whether it may yet argue; in doubt it is protected | whether somebody is there |
+| classes of beings protected | one | two |
+
+Neither list holds all that is in the other. The author's choice is arguing.
+
 **What remains of it.** All of it, for these beings. Protection by others' care reaches only those somebody cares for. A conscious human who will never argue is not an organ, and the case of the organ doesn't settle that one: the line at acting would permit
 the transplant too. How sure "never" must be, and which means count, is partly a convention (C15), and those it is about have no say in it. Kinsella draws the line in nearly the same place (KC6), so this is a criticism of the approach and not of the model alone.
 
