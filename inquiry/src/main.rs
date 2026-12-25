@@ -189,6 +189,19 @@ fn names(m: u32) -> String {
     n.join(" + ")
 }
 
+/// What an ethic for everybody may say of the search for it. Four acts: hindering others by force, not searching oneself, letting oneself die, taking another's means to stay alive.
+/// An ethic is what it permits. One that binds everybody leaves each able to look for it, so it doesn't permit hindering; and whoever has to stay alive may do what that takes.
+const ACTS: [&str; 4] = ["hinder others by force", "not search oneself", "let oneself die", "take another's means where nothing else keeps one alive"];
+
+fn ethics() -> Vec<u32> {
+    (0..16).filter(|may| may & 1 == 0 && (may >> 2 & 1 == 1 || may >> 3 & 1 == 1)).collect()
+}
+
+/// Whether what was shown could be so where there is no ethic, so that nobody could bring the right one instead.
+fn beyond_repair(all: &[State], shown: u32) -> bool {
+    all.iter().any(|s| fits(s, shown) && !s.exists)
+}
+
 fn report() -> String {
     let all = states();
     let mut o = format!("{} states of the world and the proposal\n\nHow things may be:\n", all.len());
@@ -199,6 +212,21 @@ fn report() -> String {
     for (c, sets) in smallest(&all).iter().enumerate() {
         o += &format!("  {:<40} {}\n", CHANGES[c].0, sets.iter().map(|m| names(*m)).collect::<Vec<_>>().join(", or "));
     }
+    let alone: Vec<&str> = (0..9).filter(|i| !changes(&all, 1 << i).unwrap().is_empty()).map(|i| SHOWN[i].0).collect();
+    let repair: Vec<&str> = (0..9).filter(|i| beyond_repair(&all, 1 << i)).map(|i| SHOWN[i].0).collect();
+    o += &format!("\nMust a criticism bring something better?\n  changes something by itself, whatever the proposal claims: {}\n", alone.join(", "));
+    o += &format!("  can be so where there is nothing better to bring:          {}\n", repair.join(", "));
+    o += &format!("  a criticism that has shown nothing changes:                {}\n", said(&changes(&all, 0).unwrap()));
+    o += &format!("  the same with a rival at the same standard:                {}\n", said(&changes(&all, mask(&["rival"]).unwrap()).unwrap()));
+    let ethics = ethics();
+    o += &format!("\nWhat the ethics that may be right say of the search ({} of 16 are left):\n", ethics.len());
+    for (i, act) in ACTS.iter().enumerate() {
+        let may = ethics.iter().filter(|e| *e >> i & 1 == 1).count();
+        let shown = if may == 0 { "forbidden by all" } else if may == ethics.len() { "permitted by all" } else { "not settled" };
+        o += &format!("  {act:<58} permitted by {may}: {shown}\n");
+    }
+    let live: Vec<_> = ethics.iter().filter(|e| *e >> 2 & 1 == 0).collect();
+    o += &format!("  of those that forbid letting oneself die, {} of {} permit taking another's means\n", live.iter().filter(|e| **e >> 3 & 1 == 1).count(), live.len());
     o += "\nKinds of criticism, where each can be so, and what it changes:\n";
     for (name, shown, denies) in KINDS {
         let m = mask(shown).expect("known names");
@@ -278,6 +306,21 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn no_kind_of_criticism_may_be_asked_for_a_repair() {
+        // each thing that can be shown can be so where there is no right ethic to put in the proposal's place
+        assert!((0..9).all(|i| beyond_repair(&states(), 1 << i)));
+        // and one that shows nothing changes something as soon as it brings a rival
+        assert!(after(&[]).is_empty() && !after(&["rival"]).is_empty());
+    }
+
+    #[test]
+    fn only_hindering_is_settled() {
+        let e = ethics();
+        assert!(e.iter().all(|m| m & 1 == 0));
+        assert!((1..4).all(|i| e.iter().any(|m| m >> i & 1 == 1) && e.iter().any(|m| m >> i & 1 == 0)));
     }
 
     #[test]

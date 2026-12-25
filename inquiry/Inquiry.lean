@@ -65,6 +65,17 @@ theorem no_norm_no_stop {N : Type} (binds : N → Prop) (none_ : ∀ n, ¬ binds
 /-- **What takes away its own ground.** If a criticism can be shown only where something holds, and says that it doesn't, it can't be shown. -/
 theorem undercut (shown holds : Prop) (needs : shown → holds) (says : shown → ¬ holds) : ¬ shown := fun s => says s (needs s)
 
+/-! ## What the search asks of people -/
+
+/-- **Nobody has leave to hinder it.** If a norm binds only whom it leaves able to look for it and check it, whatever others may do, then under no norm that binds `p` may anybody do what makes `p` unable. -/
+theorem no_leave_to_hinder {N A : Type} (binds : N → P → Prop) (may : N → A → Prop) (unable : A → P → Prop) (found : ∀ n p, binds n p → ∀ a, may n a → ¬ unable a p) (n : N) (p : P) (b : binds n p) (a : A) (h : unable a p) : ¬ may n a := fun m => found n p b a m h
+
+/-- **Not yet a duty.** If some ethic that may be right asks for a thing, and another that may be right doesn't, then that it is asked hasn't been shown. -/
+theorem not_yet_a_duty {N A : Type} (mayBe : N → Prop) (asks : N → A → Prop) (a : A) (n : N) (m : mayBe n) (no : ¬ asks n a) : ¬ ∀ n, mayBe n → asks n a := fun h => no (h n m)
+
+/-- **A duty to stay alive brings back leave to take.** If one has to do whatever its staying alive takes, may do what it has to, and only taking another's bread is left, then it may take it. -/
+theorem must_live_may_take {A : Type} (must may keepsAlive : A → Prop) (live : ∀ a, keepsAlive a → must a) (can : ∀ a, must a → may a) (take : A) (only : keepsAlive take) : may take := can take (live take only)
+
 /-! ## What nobody can decide -/
 
 /-- **It may stay undecided.** Where a proposal is right in one way things may be and not in another, and what is shown fits both, no standard both spares it if it is right and rejects it if it isn't. -/

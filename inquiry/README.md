@@ -77,6 +77,19 @@ The least that forces each change:
   give up proof, and compare instead       unsettled
   change the way of searching              wrongs
 
+Must a criticism bring something better?
+  changes something by itself, whatever the proposal claims: clash, gap, false, rival, none, unsettled, wrongs
+  can be so where there is nothing better to bring:          clash, gap, false, unproved, rival, hole, none, unsettled, wrongs
+  a criticism that has shown nothing changes:                nothing
+  the same with a rival at the same standard:                set it beside the rival and compare
+
+What the ethics that may be right say of the search (6 of 16 are left):
+  hinder others by force                                     permitted by 0: forbidden by all
+  not search oneself                                         permitted by 3: not settled
+  let oneself die                                            permitted by 4: not settled
+  take another's means where nothing else keeps one alive    permitted by 4: not settled
+  of those that forbid letting oneself die, 2 of 2 permit taking another's means
+
 Kinds of criticism, where each can be so, and what it changes:
   Two premises contradict each other
     ABCDEF  reject the proposal; withdraw the argument as it stands
@@ -138,7 +151,7 @@ Kinds of criticism, where each can be so, and what it changes:
 
 They hold for whoever takes part in looking for such an ethic. They follow from the standard above, and are no commands to anybody else.
 
-1. **Say what you have shown.** Without that there is nothing to answer.
+1. **Show something, or bring a rival at the same standard.** One of the two is needed. A criticism that does neither asks for nothing.
 2. **Ask only for the change that it forces.** A gap in an argument doesn't show that its conclusion is false.
 3. **A rival comes with its own premises,** and is held to the standard that it holds the other to.
 4. **Say what is assumed.** A premise that is named as one is no error. Calling it proved is.
@@ -146,36 +159,31 @@ They hold for whoever takes part in looking for such an ethic. They follow from 
 6. **Unanswered isn't refuted, and dismissed isn't false.** What changes nothing now is kept in a list, since it may show where to look, and may be shown later.
 7. **The same goes for the defence.** "You haven't refuted it" doesn't show that a proposal is right, and gives nobody leave to force it on others.
 
-## Four ideas that didn't hold up
+## Four ideas that didn't hold up, or only in part
 
 They came up while this was made, and are here so that nobody has to try them again.
 
-- *"A criticism must bring an improvement."* This would keep a proposal that was shown to contradict itself for as long as nobody has a better one (`repair_shelters`), and for ever if there is no such ethic. Nor is it needed: whatever decides against one proposal leaves fewer, and the right one is still among them (`narrows`).
+- *"Every criticism must bring an improvement."* Half of it holds. **It holds for whatever has shown nothing:** "it seems wrong", "I don't accept that", "it could be wrong" change nothing until they bring a rival at the same standard. It doesn't hold for what has shown something, and that goes for all nine things that can be shown and not only for a contradiction: each can be so where there is no right ethic to bring instead (see the table). To ask for a repair there would keep what was shown to be wrong for as long as nobody has a better one (`repair_shelters`). Nor is it needed: what was shown names what to change, and whatever decides against one proposal leaves fewer, with the right one still among them (`narrows`).
 - *"Only an a priori criticism can refute."* It has to be decisive, and that is something else. What the proposer grants is enough, and so is a plain fact against a premise about facts.
 - *"Which criticisms are allowed depends on whether there is such an ethic."* It can't, since nobody knows that beforehand. The table shows that it needn't.
 - *"To look for the ethic can never be wrong."* That there is an ethic that forbids some ways of looking, or puts a limit on what it may cost, contradicts nothing. But it would have to be shown, and that is looking.
 
+## What the search asks of people
+
+Whoever sees that there may be an ethic for everybody: do they owe the search something? Go through the ethics that may be right, by what they permit. One more thing is supposed here, and it is a premise: *a norm binds only whom it leaves able to look for it and check it*, whatever others may do (R38 of Asteroid Ethics).
+
+- **To hinder the search by force is permitted by none of them** (`no_leave_to_hinder`). That can be said now, whatever is found later. It may be stopped as far as any use of others' bodies and means may be. A bad argument, a refusal to help, or giving up one's own search hinders nobody.
+- **That one has to search isn't shown** (`not_yet_a_duty`). Some of the ethics that may be right ask for it, and some don't. To take the possible duty for a real one is a wager, and the same wager would forbid the search as well, for an ethic that may forbid it.
+- **Nor that one has to stay alive for it.** And whoever adds that duty gets more than it asked for: if one has to stay alive, may do what one has to, and nothing but another's bread is left, one may take it (`must_live_may_take`). That is the exception for hunger again, and this time for whoever says that it is searching.
+- **Nor does understanding the idea put anybody under it**, at least for whoever holds that duties come from what one has done (R31).
+
+What may be said instead: *whoever claims any norm for everybody has a reason to keep the search open*, since it asks others to follow what they may check. And whoever wants the search to go on may agree with others to pay for it, keep its records and guard it. If nothing can ever be settled (C and F), a duty to go on until there is a result would never end; an agreement can say when it does.
+
+*Machines.* One that can look for the ethic by reasons can follow reasons. Then it is one of those the ethic would be for, and the work isn't pointless without anybody else.
+
 ## Applied to the criticisms of Asteroid Ethics
 
-Our reading, by hand. The numbers are those of [criticisms.md](../docs/criticisms.md).
-
-| Criticism | What it has shown | What that asks for | Done? |
-|---|---|---|---|
-| 1. The test already contains first possession | `gap`, against "derived" | withdraw that argument for property | yes; the other roads name their premises |
-| 2. Whoever holds nothing has nowhere to argue | `rival`: the wider R18′ | compare | yes; the author chose, at a stated price |
-| 3. From using to having a right | `gap`, now filled by named premises | nothing more | yes |
-| 4. It isn't the speaker's contradiction | `gap`, for some rules | withdraw it for those | yes |
-| 5. "Could have argued" carries the weight | `rival` to R23 | compare | yes |
-| 6. The test forbids defence until it is amended | `clash`, in the first version | reject that version | yes; repaired |
-| 7. "The only standard" | `rival` + `says-only` | stop saying "only" without its conditions | yes; to be watched in every new text |
-| 8. The law runs out where disputes begin | `hole` | nothing, unless we claim to cover all | we don't |
-| 9. Who is left out; the five cases that seem wrong | nothing by themselves; `rival` for each premise that would change them | compare, and say what each side costs | yes; the cases stay listed |
-| 10. The proofs verify the easy part | `unproved` + `says-proved`, wherever "proved" is said of a premise | correct it there | an ongoing duty |
-| 11. One author chose it all | nothing by itself | nothing; a rival that was left out would be `rival` | |
-| 12. Rights that shift with numbers | `clash` with lasting title, in an older reading | reject that reading | yes |
-| *Somebody starves beside a full store* | nothing by itself; with title that yields in want, `rival` | compare | R31 has a ground against some of it (#239), and not against all |
-
-So this doesn't clear the field. It says that nothing known rejects the model *now*, that several premises face a real rival, and that a bare "this seems wrong" needs no more than a place in the list.
+See [sorted.md](sorted.md): nothing known rejects the model now, several of its premises face a rival at the same standard, and a bare "this seems wrong" needs no more than a place in the list.
 
 ## Limits
 

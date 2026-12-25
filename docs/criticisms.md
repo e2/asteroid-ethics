@@ -18,7 +18,7 @@ correct and not fully answered. It doesn't mean that argumentation ethics is fal
 4. **"No norm binds anybody."** This is outside the project, which asks what a norm for everybody must be like *if there is one* (#213). It isn't refuted here: that it would excuse atrocities shows what it costs, and not that it is false. But three things can be said. That nobody has proved a norm doesn't show
    that there is none. By this view no wrong is done to anybody who is stopped, its holder included. And it is no ground for preferring another theory of what is right, since it tells against each alike.
 
-A small model of its own works out what each kind can achieve, from what a criticism has *shown*: [inquiry](../inquiry/README.md). By it a flaw rejects, a rival opens a choice, and a verdict that only seems wrong changes nothing until it comes with a rival.
+A small model of its own works out what each kind can achieve, from what a criticism has *shown*: [inquiry](../inquiry/README.md); the criticisms are sorted by it in [sorted.md](../inquiry/sorted.md). By it a flaw rejects, a rival opens a choice, and a verdict that only seems wrong changes nothing until it comes with a rival.
 
 The criticisms below are of the first three kinds.
 
