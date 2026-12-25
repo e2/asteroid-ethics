@@ -20421,3 +20421,45 @@ theorem search_unasked : ∃ may commands : Bool → Bool → Prop, (∀ p, Hear
 theorem another_round (left : Nat → Prop) (start : left 0) (takes : ∀ t, left t → left (t + 1)) : ∀ t, left t := fun t => Nat.rec start takes t
 
 end AE.Found
+
+/-! ## The duty to rescue, from its own premises (#214)
+
+Gewirth: whoever can save another's basic goods "at no comparable cost to himself" has to. `D s`: help is due from one that has already given `s`; each time costs one, and `B` is a comparable cost.
+* The duty is consistent (`it_holds`), with the cost counted in all.
+* Counted for each act alone it asks for everything in the end (`each_or_all`). Counted in all, it is due to one and not to the next, who is in the same need (`next_one`).
+* If everybody in need has a right to be saved, and what is owed can be done, all of it together, two that drown at once are too many (`two_drown`).
+* If whoever has a duty counts as having agreed to it, no duty whatever takes away anybody's freedom (`agreed_anyway`), so this can't be a ground for one.
+* *Who has to help?* By having a part, by a comparable cost, by whose fault: what the search for norms needs leaves the duty open, his answer and none alike (`both_pass`); if only what was done counts, those with a part have to and nobody else (`acts_decide`). -/
+
+namespace AE.Rescue
+
+/-- **It is consistent**: some help is due, and never a comparable cost in all. -/
+theorem it_holds (B : Nat) (small : 1 < B) : ∃ D : Nat → Prop, D 0 ∧ ∀ s, D s → s + 1 < B := ⟨fun s => s + 1 < B, by omega, fun _ h => h⟩
+
+/-- **Each or all**: due each time that this time costs little, it can't also stay below a comparable cost. -/
+theorem each_or_all (B : Nat) (D : Nat → Prop) (each : ∀ s, D s) : ¬ ∀ s, D s → s + 1 < B := fun all => by have := all B (each B); omega
+
+/-- **The next one**: due at first, and bounded in all, it is due to somebody and not to the next in the same need. -/
+theorem next_one (B : Nat) (D : Nat → Prop) (first : D 0) (all : ∀ s, D s → s + 1 < B) : ∃ s, D s ∧ ¬ D (s + 1) :=
+  Classical.byContradiction fun no => each_or_all B D (fun s => Nat.rec first (fun s d => Classical.byContradiction fun n => no ⟨s, d, n⟩) s) all
+
+/-- **Two that drown**: saving both can't be done, so not everybody in need can have a right to it, if what is owed can be done together. -/
+theorem two_drown {R : Type} (due saved : R → Prop) (x y : R) (notBoth : ¬ (saved x ∧ saved y)) (can : (∀ z, due z → saved z)) : ¬ (due x ∧ due y) := fun d => notBoth ⟨can x d.1, can y d.2⟩
+
+/-- **Agreed anyway**: if a duty is always agreed to, none is against anybody's will, whatever it asks. -/
+theorem agreed_anyway {A : Type} (duty agrees : A → Prop) (rational : ∀ a, duty a → agrees a) : ¬ ∃ a, duty a ∧ ¬ agrees a := fun ⟨a, d, n⟩ => n (rational a d)
+
+/-- What the search needs of a duty to help: whoever has a part owes it, and nobody without one gives up as much as is saved. The arguments: a part in it, a comparable cost, the needy one's own fault. -/
+def Search (due : Bool → Bool → Bool → Prop) : Prop := (∀ c f, due true c f) ∧ ∀ f, ¬ due false true f
+
+/-- **Both pass**: his duty to the blameless, and none without a part. -/
+theorem both_pass : ∃ his ours : Bool → Bool → Bool → Prop, Search his ∧ Search ours ∧ his false false false ∧ ¬ ours false false false :=
+  ⟨fun p c f => p = true ∨ (c = false ∧ f = false), fun p _ _ => p = true, ⟨fun _ _ => Or.inl rfl, fun _ h => by simp at h⟩, ⟨fun _ _ => rfl, fun _ h => Bool.noConfusion h⟩, Or.inr ⟨rfl, rfl⟩, fun h => Bool.noConfusion h⟩
+
+/-- **What was done decides**: if the duty turns on nothing but having a part, those with a part have it and nobody else. -/
+theorem acts_decide (due : Bool → Bool → Bool → Prop) (s : Search due) (acts : ∀ p c f c' f', due p c f → due p c' f') (p c f : Bool) : due p c f ↔ p = true := by
+  cases p with
+  | true => exact ⟨fun _ => rfl, fun _ => s.1 c f⟩
+  | false => exact ⟨fun h => absurd (acts false c f true f h) (s.2 f), fun h => Bool.noConfusion h⟩
+
+end AE.Rescue

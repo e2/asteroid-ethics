@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#213). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#214). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2579,6 +2579,40 @@ fn can_be_found() -> Check {
     Ok(cases)
 }
 
+/// The duty to rescue (#214): every rule on who has to help, by a part in it, a comparable cost and whose fault it is: what the search for norms needs leaves
+/// four, his and none among them, and with nothing but a part to count, one. And every rule by how much was given already (up to seven): due at first and never a
+/// comparable cost in all, it is due to somebody and not to the next.
+fn duty_to_help() -> Check {
+    let mut cases = 0;
+    let (mut passed, mut by_acts) = (Vec::new(), Vec::new());
+    for rule in 0..256u32 {
+        cases += 1;
+        // Bit 0: a part; bit 1: a comparable cost; bit 2: the needy one's own fault.
+        let due = |i: u32| rule >> i & 1 == 1;
+        if (0..8).any(|i| if i & 1 == 1 { !due(i) } else { i & 2 != 0 && due(i) }) {
+            continue;
+        }
+        passed.push(rule);
+        if (0..8).all(|i| due(i) == due(i & 1)) {
+            by_acts.push(rule);
+        }
+    }
+    let ours = 0b1010_1010;
+    if passed != [ours, ours | 1, ours | 1 << 4, ours | 1 | 1 << 4] || by_acts != [ours] {
+        return fail("who has to help", (passed, by_acts));
+    }
+    for bound in 2..=8u32 {
+        for rule in 0..256u32 {
+            cases += 1;
+            let due = |s: u32| s < 8 && rule >> s & 1 == 1;
+            if due(0) && (0..8).all(|s| !due(s) || s + 1 < bound) && !(0..8).any(|s| due(s) && !due(s + 1)) {
+                return fail("the next one", (bound, rule));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2863,7 +2897,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 78] = [
+    let checks: [(&str, &str, fn() -> Check); 79] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2942,6 +2976,7 @@ pub fn report() -> String {
         ("can a cap be enforced", "#211", a_cap),
         ("an equal start, then title", "#212", equal_start),
         ("a norm that can be found", "#213", can_be_found),
+        ("the duty to rescue", "#214", duty_to_help),
     ];
     for (what, result, check) in checks {
         out += &match check() {

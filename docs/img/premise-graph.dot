@@ -237,6 +237,7 @@ digraph premises {
   "#211" [fillcolor="#dddddd", color="#555555", label=<<b>#211</b><br/>Can a cap be enforced?>];
   "#212" [fillcolor="#dddddd", color="#555555", label=<<b>#212</b><br/>An equal start,<br/>then title>];
   "#213" [fillcolor="#dddddd", color="#555555", label=<<b>#213</b><br/>A norm that<br/>can be found>];
+  "#214" [fillcolor="#dddddd", color="#555555", label=<<b>#214</b><br/>The duty to rescue>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1402,6 +1403,12 @@ digraph premises {
   "R38" -> j184 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "F1" -> j184 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j184 -> "#213" [color="#2b62b5", penwidth=1.3];
+  j185 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R31" -> j185 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j185 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R35" -> j185 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R38" -> j185 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j185 -> "#214" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
