@@ -173,6 +173,7 @@ The first two are duties to leave alone. The hearing and the making good arise f
 | had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. For what was in the place, its owner's word is taken as far as others can't rule it out. If the wrongdoer has nothing, the claim is empty | #17, #115, #170 |
 | lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
 | starving, where others own all the food | take what it lives on, if nothing else keeps it alive and it has asked; it may not be stopped by force | nobody has to give or serve; it owes what it took | `stop_only`, `never_below` (#215) |
+| one of two that starve, with one loaf to spare | go for it, laying no hand on the other; once the owner has given it the loaf, keep the other off | nobody owes it the loaf; the owner may give it to either | `neither_may`, `word_settles` (#229) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |
 | passenger | stay as agreed, and after that until it can be put down where it can live | the owner: what was agreed | `put_out_only`, `who_pays` (#157) |

@@ -21001,3 +21001,35 @@ theorem rest_kept (poss : W → Prop) (had : W → R → U → Prop) (stops : U 
   exact none y u hu s
 
 end AE.Shared
+
+/-! ## Two that starve, and one loaf to spare (#229)
+
+#215 has one taker. Let two be starving, and let the owner have one loaf more than it lives on.
+* To compare what each choice takes says nothing: one of the two dies either way (`neither_faulted`).
+* By the rule of #226 force for a thing is its owner's. So neither taker may use it on the other (`neither_may`), nor the owner on either, since it lives; and it is the owner's word that settles which of them may (`word_settles`). -/
+
+namespace AE.TwoTakers
+
+/-- **The comparison is silent**: of two choices each costs another's life, and neither is at fault. -/
+theorem neither_faulted (c : Bool) : ¬ AE.Stakes.Faulted (fun c p : Bool => c = p) c := by
+  rintro ⟨c', sub, p, l, n⟩
+  exact n ((sub c' rfl).symm ▸ l)
+
+variable {R : Type}
+
+/-- Whether `x` may keep `y` from the thing by force: it is its own, and `y` wouldn't surely die of that, or `x` would without it. -/
+def Force (dies : R → Prop) (owner x y : R) : Prop := owner = x ∧ (¬ dies y ∨ dies x)
+
+/-- **Neither taker may** use force on the other, while the loaf is a third's. -/
+theorem neither_may (dies : R → Prop) (owner x y : R) (nx : owner ≠ x) (ny : owner ≠ y) : ¬ Force dies owner x y ∧ ¬ Force dies owner y x := ⟨fun f => nx f.1, fun f => ny f.1⟩
+
+/-- **The owner's word settles it**: it may stop neither by force while it surely lives; once it has given the loaf to one of them, that one may keep it from the other, and not the other way round. -/
+theorem word_settles (dies : R → Prop) (owner x y : R) (lives : ¬ dies owner) (dx : dies x) (dy : dies y) (ne : x ≠ y) : ¬ Force dies owner owner x ∧ ¬ Force dies owner owner y ∧ Force dies x x y ∧ ¬ Force dies x y x :=
+  ⟨fun f => f.2.elim (· dx) lives, fun f => f.2.elim (· dy) lives, ⟨rfl, Or.inr dx⟩, fun f => ne f.1⟩
+
+/-- **Having it doesn't settle it**: if whoever has the loaf may keep it, whichever way it came by it, then a taking changes who may, and what a forbidden act changes is to be left out. -/
+theorem having_settles (keeps : Option R → R → Prop) (byHaving : ∀ h x, keeps h x ↔ h = some x) (settles : ∀ x y, keeps (some x) y ↔ keeps none y) (x : R) : False := by
+  have h := (settles x x).1 ((byHaving _ _).2 rfl)
+  exact absurd ((byHaving _ _).1 h) (by simp)
+
+end AE.TwoTakers
