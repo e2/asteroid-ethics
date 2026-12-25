@@ -149,7 +149,7 @@ reading (R18′), which was the model's until then and which a community may sti
 
 *Who has no way to object just now* stays a robot, whatever was taken from it (`faculty_only`, #208). Its silence isn't held against it, its claim stays open, and whoever had a part in its silence owes it a hearing before anything is lost for good (`minimum`). A bystander owes nothing, and that is where a critic will press.
 
-*The starving, where others own all the food (#215).* The same comparison that keeps a castaway aboard covers it (*decided* by the author): the bread stays its owner's and has to be made good, but whoever would surely die of being stopped may not be stopped by force over goods (`stop_only`). Nobody has to give or serve. A critic can say that hunger does it and not the owner; by that measure whoever clings to a hull may be prised off (`clinging`).
+*The starving, where others own all the food (#237).* They may ask, trade and work, and may be kept from what is another's. For a day the model had an exception here (#215): whoever would surely die of being stopped couldn't be stopped. It is *withdrawn* by the author. It measured what force takes with the wrong already done, so breaking a door got its doer what asking couldn't (`got_by_wrong`), and it grew into riders on harm, work and prices (#233–#235). What force takes is now told without the forbidden act (`put_back`). A castaway washed aboard stays safe (`nothing_forbidden`), and nobody is shot over bread (`shot`).
 
 *Six guarantees, not to be confused.*
 
@@ -159,7 +159,7 @@ reading (R18′), which was the model's until then and which a community may sti
 | Leave to argue | yes, from wherever one lawfully is | everybody, always | `self_ownership`, `body_secure` (#193) |
 | A place one can reach | no; only where a community keeps one (R18′) | that community | `all_owned` (#154), `forum_secure` (#62) |
 | A hearing in time, before what can't be undone | yes, for one that can't object just now | whoever had a part in its silence, and whoever would do the act; no bystander | `minimum` (#208), `before_use` (#210) |
-| What one needs to live | no; but whoever takes it in the last need may not be stopped by a force that surely kills or maims it, as long as the owner surely has enough | nobody has to give or serve | `stop_only` (#215), `spare_only` (#224) |
+| What one needs to live | no (since #237) | nobody; a guardian owes it to its drone, and whoever holds somebody to the one it holds | `put_back` (#237), `drained` (#200) |
 | What was lost is made good | yes, the certain loss | whoever did the wrong or wilfully let it happen, as far as it has anything | `certain` (#115), `neglect_only` (#155) |
 
 The first two are duties to leave alone. The hearing and the making good arise from one's own part in something. The other two would be duties to provide, and there are none, except of makers, of guardians and of whoever has agreed.
@@ -173,11 +173,7 @@ The first two are duties to leave alone. The hearing and the making good arise f
 | had its place taken | take it back at any time, and others may help it | the taker: the place, and what was certainly lost with it | `owner_recovers` (#74), `title_stays` (#154), #115 |
 | had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. For what was in the place, its owner's word is taken as far as others can't rule it out. If the wrongdoer has nothing, the claim is empty | #17, #115, #170 |
 | lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
-| starving, or sure to lose a function of its body, where others own all that would help | take what it lives on, if nothing else keeps it alive and it has asked; it may not be stopped by force | nobody has to give or serve; it owes what it took | `stop_only`, `never_below` (#215), `short_of_death` (#233) |
-| one of two that starve, with one loaf to spare | go for it, laying no hand on the other; once the owner has given it the loaf, keep the other off | nobody owes it the loaf; the owner may give it to either | `neither_may`, `word_settles` (#229) |
-| in need for good, and able to work for what it needs | nothing more than others may: paid work it can do is a way out | nobody owes it the work | `way_out` (#234) |
-| in need for good, and unable | take what it needs, each time from somebody that surely has enough | nobody has to give or make more; it owes what it took, which may never be worth anything | `no_cap`, `not_below`, `empty_iff` (#234) |
-| starving, if a loss is told with the wrong left out | ask, and take what is given or sold | it may be kept from another's food, though not shot for it | `starving`, `none_by_wrong` (#236; which measure is open) |
+| starving, where others own all the food | ask, trade, work, and take what is given or what nobody owns | nobody owes it food (**the price**); it may be kept from another's, and not shot for it | `put_back`, `shot` (#237) |
 | one of several at a well that runs low | draw first, and keep the others off, if it surely came first; otherwise draw, laying no hand on anybody | nobody owes it water | `one_side`, `order_unknown` (#231) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |
@@ -484,7 +480,7 @@ taken by one that has plenty.
 
 **What such a claim comes to (#207).** If it is to last whatever the holder does, it is a cap: nobody may ever use what is above the bound, in need or not (`bound_iff`). If it takes what is left when need comes, it takes from whoever saved, and nothing from whoever used up all (`saver_pays`). If it binds from when somebody is in need, one in need binds everyone that has to spare, and where somebody always is, it is the cap again (`always_somebody`). None of this contradicts anything. It tells the critic what has to be defended: equal shares, and not help for one in need.
 
-**The duty to rescue (#214).** Gewirth's duty to help at no comparable cost is consistent by his own premises (`it_holds`). It is strained: counted for each act alone it takes everything, and counted in all it is due to one and not to the next in the same need (`each_or_all`, `next_one`). What the search for norms needs shuts out helping at any cost, and leaving those one has put in danger, but leaves his rule and ours alike (`both_pass`). Only R31 decides between them (`acts_decide`). The same sieve presses on title where others own all the food there is (#215, under criticism 2).
+**The duty to rescue (#214).** Gewirth's duty to help at no comparable cost is consistent by his own premises (`it_holds`). It is strained: counted for each act alone it takes everything, and counted in all it is due to one and not to the next in the same need (`each_or_all`, `next_one`). What the search for norms needs shuts out helping at any cost, and leaving those one has put in danger, but leaves his rule and ours alike (`both_pass`). Only R31 decides between them (`acts_decide`). The same sieve presses on title where others own all the food there is (#237, under criticism 2).
 
 **Kant's rival (#216).** That one will alone can't bind others is the strongest Kantian point against first possession. Held together with his view that a first possessor is wronged if disturbed before there is a state, it contradicts itself (`one_will`). He mends it: the idea of a will to be united is enough. Then a state changes nothing in who has what (`idea_binds`), and between any two that meet now his law of goods is first possession, until all agree. What stays in dispute is whether one may be forced to join a state. The ground given for it asks for one state of all or for nothing (`one_state`, `chain`, `own_state`, #217), and "whoever lives here has agreed" doesn't bind whoever would be bound if it refused (`no_way_out`). His duty to punish clashes with his own ground for force where nothing is left to stop (`both_only_if`, #218); as a second principle it is consistent and not derived.
 
@@ -495,7 +491,7 @@ taken by one that has plenty.
 **Need against surplus (#200).** For what is already held, one form of need stands as well: whoever lacks what it needs takes from somebody that can do without. It is steady (`steady`) and contradicts nothing. Its price: it drains whoever saves (`drained`); nobody surely can do without unless what it may yet need has a bound
 (`no_bound`); and it can't say why one that can spare must give and not another (`why_me`), so it ends in a levy that somebody has to set. Against need that is plain, through no fault, and faces more than anybody could ever use, there is only R31.
 
-**The strongest case for need (#232).** One water hole is left, there is enough for all if everybody drinks sparingly, nobody made the drought, and it is plain to see (Waldron 1992). There most of the replies above fail: one alone can give (`only_one`), nobody saved or wasted, and what is to spare can be measured. Others may drink here too where that takes nothing from the first, and where they would die. What is left is the case where the first would have to draw less and the others would only be worse off (`what_is_left`). Harm that no goods can answer counts as death does (*decided* by the author), so "worse off" means goods and nothing else (`only_goods_left`, #233), and there the comparison of losses finds no fault in a refusal either (`goods_too`).
+**The strongest case for need (#232).** One water hole is left, there is enough for all if everybody drinks sparingly, nobody made the drought, and it is plain to see (Waldron 1992). There most of the replies above fail: one alone can give (`only_one`), nobody saved or wasted, and what is to spare can be measured. Others may drink here too where that takes nothing from the first (`open_anyway`). What is left is the case where the first would have to draw less. Since #237 that holds also where the others die of thirst, so more hangs on R31 here than before.
 Need that comes by others' acts, by their coming or their children, is met without R31 (`others_acts`). Need by drought isn't (`drought_left`), and there R31 has nothing behind it but itself.
 
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
@@ -582,15 +578,16 @@ What people find wrong is our guess here; no survey was consulted.
 | A taker gains no right by holding on | it doesn't | for | in part. After a day, yes; after generations many would say otherwise, and then it is R21 said again | R21 |
 | **A conscious human who will never argue may be owned** (#145) | it may not | **against** | **yes, in full**, for whoever surely never will; far fewer than it seems, since silence doesn't show it (#168) | the line at arguing, R27, R30 |
 | **A castaway whose ship fails has no claim** to a place on an asteroid that is all owned (#154) | it has | **against** | **yes, in full** | R18 as against R18′, R31 |
+| **Somebody starves beside a full store, and its owner has wronged nobody** (#237) | it has | **against** | **yes, in full** | R31, and that force is measured without the forbidden act |
 | **Pain that nothing would have relieved is owed nothing, and so is a death** (#115, #119). Until #178 this held for all past pain | something is | **against** | **yes, in full**; killing outright can even cost less than maiming (`killing_cheaper`) | that only the certain loss is owed |
 | **A guardian may kill those who try to save their own lives** from a blameless danger (#163) | it may not | **against** | **yes, in full** | #162 and #163 together |
 | Nobody blameless may be killed; nobody may be left helpless (#163) | both | one for, one against | not both, since nothing meets the two (`not_both`). The author keeps the first, because a right is lost only by one's own wrong | #163 |
 | Quiet hours that rest on nobody's title are fine | they are | against | in part: most real cases rest on a title | R17 |
 
-So the project can't say that its results fit what people think wherever they are asked. It fits on the core, bodies, theft and defence, and four of its verdicts tell against it. For each the author has chosen the premise over the case, and a reader who weighs them the other way is not
+So the project can't say that its results fit what people think wherever they are asked. It fits on the core, bodies, theft and defence, and five of its verdicts tell against it. For each the author has chosen the premise over the case, and a reader who weighs them the other way is not
 making a mistake in logic. The first is the heaviest, and it bears on a decision and not on a theorem: the line could be drawn elsewhere at the price given in #144.
 
-**What would settle it.** For the four, a premise that gives the other verdict without losing the core. For the standard itself, the judgement of someone who doesn't share the project's conclusions.
+**What would settle it.** For the five, a premise that gives the other verdict without losing the core. For the standard itself, the judgement of someone who doesn't share the project's conclusions.
 
 ### 12. Rights that shift with numbers
 

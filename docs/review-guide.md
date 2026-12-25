@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1626 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1631 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the one marked only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but the one marked *not yet confirmed*, and one only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -191,14 +191,11 @@ in a way the proofs can't show:
 | What a rule says of an act turns only on what tells against it, and on whether one could object by it | #204 | With being heard it gives that every prohibition needs an answer. May something tell *for* an act too, such as that it is the only way left to object? |
 | Whoever has a part in another's having no way to object owes it a hearing before anything is lost for good, and no more on that account | #208 | It says when neglect silences. Is it enough that a hearing comes in time? Has a bystander with the only voice really no part? |
 | A norm binds only whom it leaves able to find it out and to check it, whatever others may lawfully do | #213 | It gives each its body by any norm that binds everybody, whatever anybody claims. Is it enough to be told the norm? May a norm bind some and leave the others outside it? |
-| What force takes from a starving taker is measured against what would come if it weren't used, so it may not be stopped by force if it would surely die of that and the owner loses only goods | #215 | It treats the starving one as #157 treats the castaway, and leaves title and debt as they were. Is somebody that is kept from bread killed by hunger or by whoever stops it? |
-| Whoever keeps a starving one from bread by force may be pushed aside or held, harmed only if nothing less does, and never killed | #219 | It treats hunger as nobody's doing. May somebody fight at all for what is another's? And if it may, why not as one fights for its life? |
+| What force takes from somebody is what it would have had without the forbidden act that is being stopped, so a starving taker may be kept from another's bread | #236, #237 | It replaces an exception for hunger (#215) that let a wrong get its doer a protection. Somebody may starve beside a full store. Is the baseline the right one? |
+| Only the act that is being stopped is left out, and no old wrong; and it is left out whoever does it, a child too (*not yet confirmed*) | #237 | Without the first, an old wrong would make an outlaw. Without the second, whoever sends a child is protected. Is it too hard on a child that nobody looks after? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
-| Where nobody knows whether an owner can spare its bread, the starving taker bears the doubt | #224 | A sure death is accepted to avoid a possible one. Is that right, or should chances be weighed after all? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
-| A taker may not be stopped by force either where it would surely lose a function of its body, or suffer great pain, and the owner only goods | #233 | It extends #215 beyond death. Is the line at what goods can't answer the right one? Does it ask too much of whoever keeps medicines? |
-| *Open:* what force takes from a wrongdoer is measured with its wrong done (#215, #233), or with it left out | #236 | The first lets a wrong get its doer a protection. The second lets somebody starve beside a full store. Which is right? |
 | An intuition counts if it meets four conditions | #165 | Are they fair to the critic? Were the cases chosen fairly? |
 
 **The author's decisions that cost most:** no claim for a castaway (#154), the line between a body and a good at arguing (#145), no killing of a blameless danger, even to save its victims (#163), that a seized victim may treat the seizure as deadly (#166), and that only the certain loss is owed (#115).

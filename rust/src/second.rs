@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#236). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#237). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3604,6 +3604,33 @@ fn need_together() -> Check {
     Ok(cases)
 }
 
+/// The exception for hunger dropped (#237): how long somebody lives without the act that is being stopped (`a`), with it (`w`), kept from the thing (`k`), shot (`s`), and with an
+/// old wrong of its own left out too (`o`), each up to four rounds. Leaving out the act never protects anybody in more than it would have had, whoever is put back loses
+/// nothing, the time that a shot takes counts, and whoever gains nothing by the act is as safe as by the measure before. Leaving out old wrongs too would outlaw somebody.
+fn hunger_dropped() -> Check {
+    let (mut cases, mut apart, mut outlawed) = (0, 0, 0);
+    for code in 0..5u32.pow(5) {
+        let [a, w, k, s, o] = [1, 5, 25, 125, 625].map(|p| code / p % 5);
+        if s > k || k > w || o > a {
+            continue;
+        }
+        cases += 1;
+        let loss = |without: u32, left: u32| without.saturating_sub(left);
+        if loss(a, k) > a || (a <= k && loss(a, k) != 0) || (s < a) != (loss(a, s) > 0) {
+            return fail("put back, or shot", (a, w, k, s));
+        }
+        if a == w && loss(a, k) != loss(w, k) {
+            return fail("one that gains nothing by its act", (a, w, k, s));
+        }
+        apart += u32::from(loss(a, k) == 0 && loss(w, k) > 0);
+        outlawed += u32::from(loss(a, s) > 0 && loss(o, s) == 0);
+    }
+    if apart == 0 || outlawed == 0 {
+        return fail("the starving one, and the outlaw", (apart, outlawed));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3888,7 +3915,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 101] = [
+    let checks: [(&str, &str, fn() -> Check); 102] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3990,6 +4017,7 @@ pub fn report() -> String {
         ("need that doesn't end", "#234", need_without_end),
         ("the extortionate offer", "#235", extortionate_offer),
         ("need among the rules, and two measures of loss", "#236", need_together),
+        ("the exception for hunger dropped", "#237", hunger_dropped),
     ];
     for (what, result, check) in checks {
         out += &match check() {

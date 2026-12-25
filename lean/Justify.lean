@@ -21299,3 +21299,37 @@ def CostsOther (keeps : Bool → Prop) : Prop := keeps false ∧ ¬ keeps true
 theorem place_needed : CostsOther (fun w => w = false) := by simp [CostsOther]
 
 end AE.LeftOut
+
+/-! ## The exception for hunger dropped (#237)
+
+What force takes from somebody is what it would have had *without the forbidden act that is being stopped*, less what it has once it is stopped (`loss`, in rounds of life, say).
+* Whoever is only put back where it would have been loses nothing by it (`put_back`); whoever is shot loses the time it still had (`shot`). Whoever does nothing forbidden is as safe as before (`nothing_forbidden`).
+* *That act alone* is left out. If every wrong it ever did were, somebody that lives thanks to an old one would have no life to lose, and might be killed for treading on a flower (`outlawed`).
+* *The act is left out whoever does it.* If only acts that somebody can be blamed for were, the exception would come back for whoever sends a child (`through_a_child`). -/
+
+namespace AE.Dropped
+
+/-- What force takes: `without` the forbidden act it would have had so much, and `left` is what it has once it is stopped. -/
+def loss (without left : Nat) : Nat := without - left
+
+/-- **Put back where it would have been**, it loses nothing, so whatever the other would lose is enough to stop it for. -/
+theorem put_back (without left : Nat) (back : without ≤ left) : loss without left = 0 ∧ ∀ other, loss without left ≤ other := by
+  have h : loss without left = 0 := Nat.sub_eq_zero_of_le back
+  exact ⟨h, fun _ => h ▸ Nat.zero_le _⟩
+
+/-- **Shot**, it loses the time it still had. -/
+theorem shot (without left : Nat) : 0 < loss without left ↔ left < without := by unfold loss; omega
+
+/-- **Nothing forbidden, nothing changed**: whoever does no forbidden act has without one what it has as things are. -/
+theorem nothing_forbidden (asIs without left : Nat) (none_ : without = asIs) : loss without left = asIs - left := by rw [none_]; rfl
+
+/-- **Outlawed**: with every old wrong left out too, somebody that would have died long ago without one has nothing to lose, whatever is done to it and for whatever reason. With only the act that is being stopped left out, it has. -/
+theorem outlawed (now left : Nat) (alive : left < now) : loss 0 left = 0 ∧ 0 < loss now left := by unfold loss; omega
+
+/-- What force takes if a forbidden act is left out only where its doer can be blamed for it. -/
+def byBlame (blamed : Bool) (without withAct left : Nat) : Nat := if blamed then loss without left else loss withAct left
+
+/-- **Through a child**: then whoever lives only by the taking is protected if a child does it, and not if it does it itself. -/
+theorem through_a_child (without withAct left : Nat) (back : without ≤ left) (saved : left < withAct) : byBlame true without withAct left = 0 ∧ 0 < byBlame false without withAct left := by simp [byBlame, loss]; omega
+
+end AE.Dropped

@@ -52,7 +52,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | Law | Verdict | The model |
 |---|---|---|
 | Taxation, forced labour, obligations nobody took on | same | R31, `no_tribute` (#155, #197, #217) |
-| Eminent domain, "regulation, or impairment of the use" | same in part | Title gives way in two cases: whoever stands on another's place and couldn't live if put out (#157), and the bread of whoever would surely die of being kept from it (#215). Neither passes title |
+| Eminent domain, "regulation, or impairment of the use" | same in part | Title gives way in one case: whoever stands on another's place and couldn't live if put out, unless only a forbidden act brought it out of the like danger (#157, #237). It passes no title |
 | Bans on substances and on arms; control of money | same | The model has no result on any of them by name. Whoever uses its own and stops nobody's use may not be stopped (R26, `no_tribute`). A dangerous thing falls under article 8 |
 | Intellectual property | same | #7 |
 | Reputation as property | same | Speech uses nothing of another's (#48), so to stop it needs a wrong it is part of (#180) |
@@ -67,7 +67,7 @@ Whoever wants forfeiture has to make an exception to the first, for whoever sure
 **A gap in the Principles that the model fills.** Adoption is voluntary, and yet "any law contrary to these Principles is unjust", for everybody. So something holds for those who never signed, and the
 text doesn't say why. By #213 and #217 it can't be the signature.
 
-**A gap in both.** Neither says how a tie between two first users is settled (#64). The *Principles* don't say either how much an owner may keep from somebody that starves; the model does since #224.
+**A gap in both.** Neither says how a tie between two first users is settled (#64). The *Principles* don't say either whether an owner may keep food from somebody that starves; here it may (#237).
 
 **What the Principles have and the model doesn't.** Juries, courts of appeal, security firms and registers: ways to run things, which the model leaves to agreement.
 
