@@ -236,11 +236,26 @@ Open questions are listed in [`docs/open.md`](docs/open.md). Where the model sto
 cd rust && cargo build --release
 ./target/release/ae sim --seed 7           # robots mining a shrinking asteroid, crime answered by the rules
 ./target/release/ae sim --showcase         # 4 miners, radiation glitches, threats, 8 shifts
-./target/release/ae sim --seed 7 --step    # one shift at a time: space for the next, q to the end
+./target/release/ae sim --seed 7 --step    # one shift at a time: space for the next, b for back, q to the end
+./target/release/ae sim --scenes           # a list of scenes, each showing one part of the engine
+./target/release/ae sim --scene drone-sold # one of them: a drone sold to another owner, and paid for
 ```
 
-Every frame is a state the rules allow. If a run ever breaks a claim of the model, the sim says so and
+Every frame of `ae sim` is a state the rules allow. If a run ever breaks a claim of the model, the sim says so and
 asks you to report it. That would be a real finding, and the project wants it.
+
+`ae colony` is a small roguelike world for looking at edge cases. Robots homestead, trade, argue in an open
+room, silence and hold each other, and wear out into drones and goods unless somebody mends them:
+
+```sh
+./target/release/ae colony --seed 1                  # space steps on, b back, p plays, ] goes to the next case, q quits
+./target/release/ae colony --seed 1 --log a.log      # also write the log: every act is a line you can read and edit
+./target/release/ae colony --replay a.log --until 40 # play a log again, edited or not; from turn 40 the robots go on by themselves
+./target/release/ae colony --survey 200              # 200 worlds: the hard cases, and those no rule was found for
+```
+
+The colony is apart from the engine. Its rules are written by hand from [`docs/premises.md`](docs/premises.md),
+so what it shows is a question to look into and not evidence for an answer.
 
 ## Explore it with an AI (no coding needed)
 
