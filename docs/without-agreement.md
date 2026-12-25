@@ -25,6 +25,7 @@ grounded in its agreement, and the ground is named instead.
 | A danger that has hurt nobody may be stopped on a doubt only in a way that can be undone and is made good; a person isn't held for being thought dangerous | in doubt, the loss that can be made good gives way | `stop_only`, `doubt_only_undoes` (#182, #185) |
 | Whoever uses force shows its ground; whoever holds a thing is taken for its owner until shown otherwise | R25 | #15, #156 |
 | A thing is taken back only by those among whom its owner surely is, all together; with no owner left it is open, but not to whoever brought that about | whoever acts must be sure (R25); a ban for nobody's sake is idle (R30) | `who_may_reclaim`, `killer_only` (#223) |
+| Whoever surely used a path, a pasture or a well may alone have ended what stops that use, and gets back the use and no more | title is to uses (R19, R24) | `own_enough`, `rest_kept` (#228) |
 
 ## 2. What agreement can change
 

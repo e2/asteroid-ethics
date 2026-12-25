@@ -20968,3 +20968,36 @@ theorem doing_nothing {A : Type} (lost : A → Prop) (hinder : A → A) (nothing
 theorem sure_sign {W : Type} (poss gaveUp noneLeft : W → Prop) (may : Prop) (sure : (∀ w, poss w → gaveUp w ∨ noneLeft w) → may) (safe : ∀ w, poss w → may → gaveUp w ∨ noneLeft w) : may ↔ ∀ w, poss w → gaveUp w ∨ noneLeft w := ⟨fun m w p => safe w p m, sure⟩
 
 end AE.Neglect
+
+/-! ## Land that several used (#228)
+
+A path, a pasture, a well: several had uses in it (#80), somebody has closed it, and it isn't clear who had what. `had w y u`: that in `w`, `y` had the use `u`; `stops v u`: a use `v` by another would stop `u`.
+* Those may have a use ended who together surely had something it stops (`who_may_end`). One that surely had such a use needs nobody else (`own_enough`), nor need it be told which use it was (`some_use`).
+* What is surely had goes together, so claims that are sure never collide (`sure_fit`).
+* What stops nothing that anybody may have had goes on (`rest_kept`). -/
+
+namespace AE.Shared
+
+variable {R U W : Type}
+
+/-- **Who may have a use ended**: a group may, exactly if surely one of its members had a use that it stops. -/
+theorem who_may_end (poss : W → Prop) (had : W → R → U → Prop) (stops : U → U → Prop) (may : (R → Prop) → U → Prop)
+    (sure : ∀ G v, (∀ w, poss w → ∃ y, G y ∧ ∃ u, had w y u ∧ stops v u) → may G v) (safe : ∀ G v, may G v → ∀ w, poss w → ∃ y, G y ∧ ∃ u, had w y u ∧ stops v u) (G : R → Prop) (v : U) :
+    may G v ↔ ∀ w, poss w → ∃ y, G y ∧ ∃ u, had w y u ∧ stops v u := ⟨safe G v, sure G v⟩
+
+/-- **One's own is enough**: whoever surely had a use that is stopped may have that ended alone, whatever is open about the others. -/
+theorem own_enough (poss : W → Prop) (had : W → R → U → Prop) (stops : U → U → Prop) (y : R) (u v : U) (sure : ∀ w, poss w → had w y u) (s : stops v u) : ∀ w, poss w → ∃ z, z = y ∧ ∃ u, had w z u ∧ stops v u := fun w p => ⟨y, rfl, u, sure w p, s⟩
+
+/-- **It needn't be told which**: that it surely had some use the other stops is enough, though none is sure. -/
+theorem some_use (poss : W → Prop) (had : W → R → U → Prop) (stops : U → U → Prop) (y : R) (v : U) (each : ∀ w, poss w → ∃ u, had w y u ∧ stops v u) : ∀ w, poss w → ∃ z, z = y ∧ ∃ u, had w z u ∧ stops v u := fun w p => ⟨y, rfl, each w p⟩
+
+/-- **Sure claims never collide**: if in every way things may be the uses that were had go together, so do those that are sure. -/
+theorem sure_fit (poss : W → Prop) (had : W → R → U → Prop) (stops : U → U → Prop) (fit : ∀ w, poss w → ∀ x y u v, x ≠ y → had w x u → had w y v → ¬ stops u v) (w : W) (p : poss w) (x y : R) (u v : U) (ne : x ≠ y)
+    (sx : ∀ w, poss w → had w x u) (sy : ∀ w, poss w → had w y v) : ¬ stops u v := fit w p x y u v ne (sx w p) (sy w p)
+
+/-- **The rest is kept**: a use that stops none that anybody may have had, nobody may have ended, however many they are. -/
+theorem rest_kept (poss : W → Prop) (had : W → R → U → Prop) (stops : U → U → Prop) (v : U) (w : W) (p : poss w) (none : ∀ y u, had w y u → ¬ stops v u) (G : R → Prop) : ¬ ∀ w, poss w → ∃ y, G y ∧ ∃ u, had w y u ∧ stops v u := fun h => by
+  obtain ⟨y, _, u, hu, s⟩ := h w p
+  exact none y u hu s
+
+end AE.Shared

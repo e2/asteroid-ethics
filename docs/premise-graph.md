@@ -222,6 +222,7 @@ on its own line.
 | The only one that would take it (#225) | R7″, R25, R31 |
 | Title, doubt and bread among the rules of force (#226) | R18, R20, R21, R25, R28 |
 | Neglect is no act (#227) | R5, R21, R25 |
+| Land that several used (#228) | argumentative justification, universality, R5, R17, R19, R21, R23, R25, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -478,6 +479,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #225 | result | The only one that would take it |
 | #226 | result | Title, doubt and bread among the rules of force |
 | #227 | result | Neglect is no act |
+| #228 | result | Land that several used |
 
 ## The dependencies
 
@@ -684,6 +686,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #225 | used by | R7″ + R25 + R31 | `feeds_itself`, `apart`, `takes_iff` |
 | #226 | used by | R18 + R20 + R21 + R25 + R28 | `for_goods`, `unsure_moves_nobody` |
 | #227 | used by | R5 + R21 + R25 | `time_or_never`, `doing_nothing`, `sure_sign` |
+| #228 | used by | R5 + R19 + R21 + R24 + R25 | `who_may_end`, `sure_fit`, `rest_kept` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
