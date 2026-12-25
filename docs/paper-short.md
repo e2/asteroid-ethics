@@ -136,12 +136,15 @@ own (`whole_iff`). Whoever has worked all of it meets that (`work_fills`); whoev
 **A place to stand.** Lasting title in every place might leave a newcomer none. But whoever comes was somewhere, and whoever is made has a place from its maker (`maker_supplies`). Nobody may be deprived of a place to argue that it has and doesn't part with (R18), which title already gives (`place_kept`). *The price:*
 one whose place is destroyed by nobody has no claim to another (`ruined`), since nobody owes anything over what it had no part in (`disaster`). But whoever finds itself on another's land may not be put out where it can't live (`put_out_only`), and so is still heard.
 
+**Land that was stolen once.** Most land was seized at some time, and a title that never lapses may seem to condemn whoever holds it now. That a forbidden act changes nothing has to be read with the act left out: then not even the silence of an owner that knows passes title, only its own word (`only_word`). But whoever takes a thing back must be sure that it takes it from nobody whose it is. So those may who together surely include the owner, and
+nobody else (`who_may_reclaim`); as evidence fades, fewer may (`time_narrows`). A holder that had no part in the wrong goes on until a claim is shown, since if one had to be sure before using a thing, nobody could use anything old (`all_idle`). With no owner left, it is open to all but whoever brought that about (`killer_only`). *The price:* a people that surely was robbed gets nothing if it can't show who its heirs are.
+
 ## 5. When force may be used
 
 Sections 3 and 4 say whom force may be used against and when it has to end. How much is a further question.
 
 **How much.** Nobody may be deprived of what it argues from (R18), unless every choice would deprive somebody (R20). So killing answers only a wrong that would itself deprive someone of arguing, and never one against goods (`lethal_ceiling`). Compared kind by kind, force may
-take no kind of loss that counts and that the wrong wouldn't cause (`proportion`); we count what no goods can make up for, so a thief may be held and not maimed. By the same comparison, whoever would surely die of being kept from bread may not be stopped by force where the owner loses only goods (`stop_only`). The bread stays its owner's and has to be made good, nobody has to give or serve, and an owner may keep what it lives on (`never_below`). A critic can say that hunger kills, and not the owner. But by that measure whoever clings to a hull may be prised off (`clinging`). Within that, something milder rules out what is stronger if it does as well in every way things may be, for the defender too (`sure_rules_out`).
+take no kind of loss that counts and that the wrong wouldn't cause (`proportion`); we count what no goods can make up for, so a thief may be held and not maimed. By the same comparison, whoever would surely die of being kept from bread may not be stopped by force where the owner loses only goods (`stop_only`). The bread stays its owner's and has to be made good, nobody has to give or serve, and an owner may keep what it lives on (`never_below`), which on a doubt is what the longest winter asks for that can't be ruled out (`spare_only`). A critic can say that hunger kills, and not the owner. But by that measure whoever clings to a hull may be prised off (`clinging`). Within that, something milder rules out what is stronger if it does as well in every way things may be, for the defender too (`sure_rules_out`).
 
 **An argument carried on during an attack** uses the same body. That it isn't protected as a use of its own follows, for a secure rule, from a premise title needs as well, that a forbidden act changes no permitted use (R21): the attacker can keep its arguing by
 stopping, and its victim has no such way (`attack_unshielded`).
@@ -154,7 +157,7 @@ attacker's own doing? Does the force take no kind of loss the danger wouldn't? D
 crowd may often not be shot at, and one that a fault drives may be killed by mistake.
 
 The questions of sections 3 and 4 were put to these situations and to others, 1260 in all. As first stated they clashed with the rules in 58, defence itself among them; as stated here they don't. The repairs were chosen so that the rules fit. They can
-stand together, which doesn't show that they are right.
+stand together, which doesn't show that they are right. One confusion made most of the later clashes: title says whose a thing is, and not what may be done for it (`title_clash`).
 
 **Where nobody did wrong.** To wait until a danger is sure is to wait for the harm (`sure_waits`), and to act on any doubt stops everything (`any_doubt_stops_all`). We let the doubt fall where the loss can be made good: a thing may be stopped if it may cost what can't be, in a way that can be, at the cost of whoever
 stops it (`stop_only`). On a doubt nobody made by a wrong, no person is touched for being the danger, and whatever is done can be undone (`doubt_only_undoes`). A drone nobody operates may be held, and is never killed (`drone_on_doubt`, `drone_never_killed`).
