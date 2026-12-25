@@ -239,6 +239,7 @@ on its own line.
 | One room kept open (#242) | R18, R18′, R30, R38 |
 | Left able, told without title (#243) | R18, R19, R21, R33, R38 |
 | Doubt about the norm (#244) | R25, R27, R30, R38 |
+| Claims that count while pressed (#245) | R13, R23 |
 <!-- roots:end -->
 
 ## The premises
@@ -512,6 +513,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #242 | result | One room kept open |
 | #243 | result | Left able, told without title |
 | #244 | result | Doubt about the norm |
+| #245 | result | Claims that count while pressed |
 
 ## The dependencies
 
@@ -735,6 +737,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #242 | used by | R18 + R18′ + R30 + R38 | `one_left`, `fits_both`, `plain_reading` |
 | #243 | used by | R18 + R19 + R21 + R33 + R38 | `kept_out`, `always_met` |
 | #244 | used by | R25 + R27 + R30 + R38 | `agreed`, `each_may_stop`, `one_claim` |
+| #245 | used by | R13 + R23 | `three_ways`, `said_is_title` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

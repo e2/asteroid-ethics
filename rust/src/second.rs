@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#244). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#245). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3866,6 +3866,32 @@ fn doubt_about_the_norm() -> Check {
     Ok(cases)
 }
 
+/// Claims that count while pressed (#245): every history of up to six events (put, silence, the other walks off, let go) under each rule on which of the last three end a claim, letting go
+/// among them. The rule is title for whoever has said so exactly if neither silence nor walking off ends it.
+fn while_pressed() -> Check {
+    let mut cases = 0;
+    for ends in 0..4u32 {
+        let ended = |e: u32| e == 3 || ends >> (e - 1) & 1 == 1;
+        let mut title = true;
+        for n in 0..=6u32 {
+            for code in 0..4u32.pow(n) {
+                cases += 1;
+                let (mut stands, mut kept) = (false, false);
+                for i in 0..n {
+                    let e = code / 4u32.pow(i) % 4;
+                    stands = e == 0 || stands && !ended(e);
+                    kept = e == 0 || kept && e != 3;
+                }
+                title &= stands == kept;
+            }
+        }
+        if title != (ends == 0) {
+            return fail("while pressed", ends);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4150,7 +4176,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 109] = [
+    let checks: [(&str, &str, fn() -> Check); 110] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4260,6 +4286,7 @@ pub fn report() -> String {
         ("one room kept open", "#242", one_room_kept),
         ("left able, told without title", "#243", left_able),
         ("doubt about the norm", "#244", doubt_about_the_norm),
+        ("claims that count while pressed", "#245", while_pressed),
     ];
     for (what, result, check) in checks {
         out += &match check() {

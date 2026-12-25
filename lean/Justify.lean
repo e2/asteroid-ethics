@@ -21559,3 +21559,59 @@ theorem each_may_stop (live : N → Prop) (forbids : N → A → Prop) (stop : A
 theorem one_claim (forbids : N → A → Prop) (stop : A → A) (n : N) (whole : ∀ a, forbids n a → ¬ forbids n (stop a)) (a : A) : ¬ (forbids n a ∧ forbids n (stop a)) := fun h => whole a h.1 h.2
 
 end AE.Caution
+
+/-! ## Claims that count while pressed (#245)
+
+The last rival to R23: a claim to a thing counts only while somebody is there to press it. When does a claim that was put stop being pressed?
+* If silence ends it, it ends when its owner stops to hear the answer (`listening_ends`).
+* If the other's walking off ends it, whoever is asked can end every claim (`walked_off`).
+* If neither does, the claim stands from when it was put until it is let go (`said_is_title`): title, for whoever has said so once. There is no fourth way (`three_ways`).
+* If an objection counts the same whoever raises it, anybody may press it for one that is asleep (`anybody`). -/
+
+namespace AE.Pressed
+
+/-- What happens to a claim: its owner puts it, is silent, the other walks off, or the owner lets go. Newest first. -/
+inductive Ev | press | silence | walk | drop
+
+/-- Does the claim stand, if these events end it? -/
+def Stands (ends : Ev → Prop) : List Ev → Prop
+  | [] => False
+  | .press :: _ => True
+  | e :: h => ¬ ends e ∧ Stands ends h
+
+/-- Put once, and not let go since. -/
+def Kept (h : List Ev) : Prop := ∃ since before, h = since ++ .press :: before ∧ Ev.drop ∉ since
+
+theorem listening_ends (ends : Ev → Prop) (e : ends .silence) (h : List Ev) : ¬ Stands ends (.silence :: h) := fun s => s.1 e
+
+theorem walked_off (ends : Ev → Prop) (e : ends .walk) (h : List Ev) : ¬ Stands ends (.walk :: h) := fun s => s.1 e
+
+theorem kept_cons (e : Ev) (np : e ≠ .press) (h : List Ev) : Kept (e :: h) ↔ e ≠ .drop ∧ Kept h := by
+  constructor
+  · rintro ⟨s, b, eq, nd⟩
+    cases s with
+    | nil => simp at eq; exact absurd eq.1 np
+    | cons x s =>
+      simp only [List.cons_append, List.cons.injEq] at eq
+      simp only [List.mem_cons, not_or] at nd
+      exact ⟨fun q => nd.1 (eq.1 ▸ q.symm), s, b, eq.2, nd.2⟩
+  · rintro ⟨ne, s, b, eq, nd⟩
+    exact ⟨e :: s, b, by simp [eq], by simp [nd, ne.symm]⟩
+
+/-- **Said is title**: if only letting go ends it, a claim stands exactly if it was put and hasn't been let go since. -/
+theorem said_is_title (ends : Ev → Prop) (d : ends .drop) (s : ¬ ends .silence) (w : ¬ ends .walk) : ∀ h, Stands ends h ↔ Kept h
+  | [] => ⟨False.elim, fun ⟨a, b, e, _⟩ => by cases a <;> simp at e⟩
+  | .press :: h => ⟨fun _ => ⟨[], h, rfl, by simp⟩, fun _ => trivial⟩
+  | .silence :: h => by rw [kept_cons _ (by simp), ← said_is_title ends d s w h]; simp [Stands, s]
+  | .walk :: h => by rw [kept_cons _ (by simp), ← said_is_title ends d s w h]; simp [Stands, w]
+  | .drop :: h => by rw [kept_cons _ (by simp)]; simp [Stands, d]
+
+/-- **No fourth way.** -/
+theorem three_ways (ends : Ev → Prop) (d : ends .drop) : (∀ h, ¬ Stands ends (.silence :: h)) ∨ (∀ h, ¬ Stands ends (.walk :: h)) ∨ ∀ h, Stands ends h ↔ Kept h :=
+  (Classical.em (ends .silence)).elim (fun s => .inl (listening_ends ends s)) fun s =>
+    (Classical.em (ends .walk)).elim (fun w => .inr (.inl (walked_off ends w))) fun w => .inr (.inr (said_is_title ends d s w))
+
+/-- **Anybody may press it**: if an objection counts the same whoever raises it, one raised by a bystander counts as the sleeper's own would. -/
+theorem anybody {R O : Type} (counts : O → R → Prop) (same : ∀ o x y, counts o x ↔ counts o y) (o : O) (sleeper bystander : R) (own : counts o sleeper) : counts o bystander := (same o sleeper bystander).1 own
+
+end AE.Pressed
