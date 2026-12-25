@@ -7,6 +7,18 @@ against the definitions as they stand, ranked by how much would fall with them. 
 Each entry gives the criticism, why it is valid, the best reply, and what would settle it. "Valid" means that the point is
 correct and not fully answered. It doesn't mean that argumentation ethics is false.
 
+**What a criticism has to show.** There are four kinds, and they owe different things.
+
+1. **A flaw.** A step doesn't follow, two premises clash, a word is used in two ways, or a premise already holds what is to be shown. This owes nothing more. Whoever points it out needs no theory of its own, and may hold any view or none: a proof with a gap has a gap, however bad the
+   alternatives are.
+2. **A rival.** A premise is denied, and another put in its place. This has to say which rule then passes, and what that rule permits, and it is held to the same questions as the model. [premises.md](premises.md) does this for each premise, with a rule that passes without it. "This premise can be refused"
+   is true of every premise of every theory. It counts by what the refusal costs. Rivals are compared by listing what each gives up, and one is worse only if it gives up all that the other does and more; otherwise the lists are put side by side, and the choice is named as one.
+3. **A verdict that seems wrong.** It counts if it meets the four conditions of #165, and then against the premises taken together.
+4. **"No norm binds anybody."** This is outside the project, which asks what a norm for everybody must be like *if there is one* (#213). It isn't refuted here: that it would excuse atrocities shows what it costs, and not that it is false. But three things can be said. That nobody has proved a norm doesn't show
+   that there is none. By this view no wrong is done to anybody who is stopped, its holder included. And it is no ground for preferring another theory of what is right, since it tells against each alike.
+
+The criticisms below are of the first three kinds.
+
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79); a third, from objections, needs none of the test, and rests on what counts as an answer and on a pause's not ending a use (#194, #195) |
