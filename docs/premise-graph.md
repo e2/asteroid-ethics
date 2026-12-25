@@ -241,6 +241,7 @@ on its own line.
 | Doubt about the norm (#244) | R25, R27, R30, R38 |
 | Claims that count while pressed (#245) | R13, R23 |
 | The castaway in an empty room (#246) | R18, R21, R27, R36, R38 |
+| A drone in an empty room (#247) | R8, R18, R21, R28, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -516,6 +517,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #244 | result | Doubt about the norm |
 | #245 | result | Claims that count while pressed |
 | #246 | result | The castaway in an empty room |
+| #247 | result | A drone in an empty room |
 
 ## The dependencies
 
@@ -741,6 +743,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #244 | used by | R25 + R27 + R30 + R38 | `agreed`, `each_may_stop`, `one_claim` |
 | #245 | used by | R13 + R23 | `three_ways`, `said_is_title` |
 | #246 | used by | R18 + R21 + R27 + R36 + R38 | `circle`, `mended` |
+| #247 | used by | R8 + R18 + R21 + R28 + R31 | `put_back_only`, `prevents_nothing` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1668 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1671 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -195,7 +195,7 @@ in a way the proofs can't show:
 | Only the act that is being stopped is left out, and no old wrong; and it is left out whoever does it, a child too | #237 | Without the first, an old wrong would make an outlaw. Without the second, whoever sends a child is protected. Is it too hard on a child that nobody looks after? |
 | Being able to find and check a norm "whatever others may lawfully do" (R33, R38) is told by what one is using: whoever is kept out of what it isn't using is left as able as it was | #242, #243 (*adopted for now*) | Read plainly, title wouldn't bind a castaway with nowhere to go. Are the three reasons in #243 good ones, or was the reading chosen for its result? |
 | A doubt about which norm is right is a reason for one's own conduct, and gives no leave to force others: force goes by a norm that one claims and answers for | #244 | Is this fair to whoever is killed while others doubt? Or does the model use its own unproved premises to forbid what doubt would forbid? |
-| Whoever came to another's thing by its own act and without leave may be put out if that surely leaves it no worse than if it hadn't come, also where coming in was permitted | #246 | Is it right that somebody who did nothing forbidden may be put out to die when an owner comes home? Which of the four rules in #246 would you give up instead? |
+| Whoever is at another's thing by an act without leave, its own or somebody else's, may be put out if that surely leaves it no worse than without that act, also where coming in was permitted; not by its guardian, nor if somebody there would take it | #246, #247 | Is it right that somebody who did nothing forbidden may be put out to die when an owner comes home? Which of the four rules in #246 would you give up instead? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |

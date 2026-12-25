@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#246). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#247). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3997,6 +3997,73 @@ fn later_results_together() -> Check {
     Ok(cases)
 }
 
+/// A drone in an empty room (#247): a robot or a drone inside another's room is to be put out. Whether that one is its guardian, whether it needs the room now, how it came (its own
+/// act, by force, by the owner's leave or act, by nobody's act, brought by somebody else), whether it would live outside, whether it may be left worse than without that act, and whether
+/// somebody there would take it. #246 as written clashes with the rules on drones, which is pinned here; with three repairs one rule is left, the same for both kinds.
+fn drone_in_a_room() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0, [0u32; 2]);
+    for code in 0..480u32 {
+        let (drone, guards, now, worse, taker) = (code & 1 == 1, code & 2 == 2, code & 4 == 4, code & 8 == 8, code & 16 == 16);
+        let (outside, came) = (code / 32 % 3, code / 96);
+        if (worse && outside == 0) || (guards && !drone) {
+            continue;
+        }
+        cases += 1;
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = Vec::new();
+            let (own_act, brought) = (came <= 1, came == 4);
+            if guards && outside == 0 {
+                says.push((187, true));
+            }
+            if !now && !guards {
+                says.push((113, false));
+            }
+            if now && outside == 0 {
+                says.push((157, true));
+            }
+            if outside != 0 {
+                let back = if mended { (own_act || brought) && !guards && !taker } else { own_act } && !worse && now;
+                says.push((246, back));
+                // the act is left out whoever did it
+                if !mended && brought && outside == 2 && !worse && now {
+                    says.push((237, true));
+                }
+                if taker {
+                    says.push((171, false));
+                }
+                if drone {
+                    if guards {
+                        says.push((187, false));
+                    }
+                    // to die is never to argue, and is worse than to be let alone
+                    if !mended || worse {
+                        says.push((11, false));
+                    }
+                    if !mended {
+                        says.push((181, false));
+                    }
+                }
+            }
+            let one = if outside == 0 { now || guards } else { now && !guards && (own_act || brought) && !worse && !taker };
+            let (yes, no): (Vec<_>, Vec<_>) = says.into_iter().partition(|s| s.1);
+            if mended && ((!yes.is_empty() && !one) || (!no.is_empty() && one) || (yes.is_empty() && no.is_empty())) {
+                return fail("one rule for both", (drone, guards, now, worse, taker, outside, came, yes, no));
+            }
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing[drone as usize] += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    let known = [(237, 11), (237, 171), (237, 181), (237, 187), (237, 246), (246, 11), (246, 171), (246, 181), (246, 187)];
+    if pairs != known || (cases, clashing) != (300, [6, 20]) {
+        return fail("which rules clash", (cases, pairs, clashing));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4281,7 +4348,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 111] = [
+    let checks: [(&str, &str, fn() -> Check); 112] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4393,6 +4460,7 @@ pub fn report() -> String {
         ("doubt about the norm", "#244", doubt_about_the_norm),
         ("claims that count while pressed", "#245", while_pressed),
         ("the later results together", "#246", later_results_together),
+        ("a drone in an empty room", "#247", drone_in_a_room),
     ];
     for (what, result, check) in checks {
         out += &match check() {

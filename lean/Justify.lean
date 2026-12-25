@@ -21646,3 +21646,44 @@ theorem mended {W : Type} (possible : W → Prop) (without left : W → Nat) (en
   gives_way.trans (rule.trans ⟨fun h w p => Nat.sub_eq_zero_iff_le.1 (h w p), put_back_the_same possible without left⟩)
 
 end AE.Adrift
+
+/-! ## A drone in an empty room (#247)
+
+#246 with a drone for the castaway: a child, or somebody that can't argue yet. It is put out where it can't live, and the owner needs the room.
+* If nobody puts out what it guards, nor whom nobody's act brought there, nor where that leaves one worse than without that act, nor where handing it over does as well, and an owner has its room back otherwise, one rule is left (`put_back_only`).
+* Put back where it was, it isn't kept from arguing by that: it argues one day at least where it would have without the act (`prevents_nothing`). -/
+
+namespace AE.Ward
+
+/-- What is asked of putting somebody out where it can't live. `guards`: whoever does it is its guardian; `act`: it is there by an act without leave, whoever's; `worse`: that may leave it worse than without the act; `taker`: somebody there would take it. -/
+structure Fair (f : Bool → Bool → Bool → Bool → Bool) : Prop where
+  /-- a guardian doesn't choose a lasting loss for it -/
+  guardian : ∀ a w t, f true a w t = false
+  /-- whom no act without leave brought there has done nothing to be put back from, and nobody has for it -/
+  no_act : ∀ g w t, f g false w t = false
+  /-- it isn't left worse -/
+  no_worse : ∀ g a t, f g a true t = false
+  /-- nothing milder does as well -/
+  least : ∀ g a w, f g a w true = false
+  /-- and the owner has its room back otherwise -/
+  back : f false true false false = true
+
+/-- **One rule is left**, for a drone and for a robot. -/
+theorem put_back_only (f : Bool → Bool → Bool → Bool → Bool) (h : Fair f) (g a w t : Bool) : f g a w t = (!g && a && !w && !t) := by
+  cases g
+  · cases a
+    · simpa using h.no_act false w t
+    · cases w
+      · cases t
+        · simpa using h.back
+        · simpa using h.least false true false
+      · simpa using h.no_worse false true t
+  · simpa using h.guardian a w t
+
+/-- The rule meets what is asked. -/
+theorem fair : Fair fun g a w t => !g && a && !w && !t := by constructor <;> decide
+
+/-- **It prevents nothing**: if whoever would argue one day without the act does so too when put back, being put back keeps nobody from arguing that would have. -/
+theorem prevents_nothing {W : Type} (possible without back : W → Prop) (same : ∀ w, possible w → without w → back w) : ¬ ∃ w, possible w ∧ without w ∧ ¬ back w := fun ⟨w, p, a, n⟩ => n (same w p a)
+
+end AE.Ward
