@@ -111,6 +111,7 @@ results proved in Lean, written a second time and tested over small cases
   left able, told without title                    #243        holds in all 1280 cases
   doubt about the norm                             #244        holds in all 255 cases
   claims that count while pressed                  #245        holds in all 21844 cases
+  the later results together                       #246        holds in all 240 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

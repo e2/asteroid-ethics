@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#245). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#246). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3892,6 +3892,111 @@ fn while_pressed() -> Check {
     Ok(cases)
 }
 
+/// The later results together (#246): somebody and a thing of another's, a place or bread. It wants to come in or eat, or is inside and to be put out. Whether the owner is here,
+/// would be stopped, whether it would live outside (surely, open, surely not) and whether being put out might leave it worse than if it hadn't come, whether it could repay, how it
+/// came (its own act while the owner was away, by force, by leave or birth, washed in), and whether it may argue. As written the rules clash, which is pinned here; mended, one rule is left.
+fn later_results_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0, [0u32; 2]);
+    for code in 0..192u32 {
+        let (here, stops, worse, spends, repay) = (code & 1 == 1, code & 2 == 2, code & 4 == 4, code & 8 == 8, code & 16 == 16);
+        let outside = code / 32 % 3;
+        if code >= 96 || (worse && outside == 0) {
+            continue;
+        }
+        cases += 1;
+        let now = here && stops;
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = Vec::new();
+            // use meanwhile: nothing that spoils, or stops an owner that is here
+            says.push((113, !spends && !now));
+            if stops && outside != 0 {
+                if mended {
+                    if worse {
+                        says[0].1 = false;
+                    }
+                } else {
+                    // it couldn't be put out again, so it doesn't give way; if it is forbidden and it dies without, it could
+                    says.push((157, false));
+                    if outside == 2 && !worse && !spends && !now {
+                        says.push((237, true));
+                    }
+                }
+            }
+            // a thing that its owner has only paused in using is one that it uses (R36); mended, only what would be stopped is taken
+            if !mended && !here {
+                says.push((243, false));
+            }
+            if spends {
+                says.push((245, false));
+                if !repay {
+                    says.push((239, false));
+                }
+            }
+            let one = !spends && !now && (!stops || outside == 0 || !worse);
+            let (yes, no): (Vec<_>, Vec<_>) = says.into_iter().partition(|s| s.1);
+            if mended && ((!yes.is_empty() && !one) || (!no.is_empty() && one)) {
+                return fail("coming in", (here, stops, worse, spends, repay, outside, yes, no));
+            }
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing[0] += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+        }
+    }
+    for code in 0..192u32 {
+        let (here, stops, worse, argues) = (code & 1 == 1, code & 2 == 2, code & 4 == 4, code & 8 == 8);
+        let (outside, came) = (code / 16 % 3, code / 48);
+        if worse && outside == 0 {
+            continue;
+        }
+        cases += 1;
+        let now = here && stops;
+        for mended in [false, true] {
+            let mut says: Vec<(u32, bool)> = Vec::new();
+            if !argues {
+                // what surely never will argue is a good, and the other rules are silent
+                says.push((241, true));
+            } else {
+                let dead_without = outside == 2 && !worse;
+                if !now {
+                    says.push((113, false));
+                } else if came == 0 && (!mended || !worse) {
+                    says.push((113, true));
+                }
+                let own_act = came <= 1;
+                let back = if mended { own_act && !worse } else { came == 1 && dead_without };
+                if outside != 0 && !back {
+                    says.push((157, false));
+                    if came != 1 {
+                        says.push((243, false));
+                    }
+                }
+                if now && outside == 0 {
+                    says.push((157, true));
+                }
+                if now && outside != 0 && back {
+                    says.push((237, true));
+                }
+            }
+            let one = !argues || (now && (outside == 0 || (came <= 1 && !worse)));
+            let (yes, no): (Vec<_>, Vec<_>) = says.into_iter().partition(|s| s.1);
+            if mended && ((!yes.is_empty() && !one) || (!no.is_empty() && one) || (yes.is_empty() && no.is_empty())) {
+                return fail("putting out", (here, stops, worse, argues, outside, came, yes, no));
+            }
+            if !mended && !yes.is_empty() && !no.is_empty() {
+                clashing[1] += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(113, 157), (113, 243), (237, 157), (237, 243)] || (cases, clashing) != (240, [20, 4]) {
+        return fail("which rules clash", (cases, pairs, clashing));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4176,7 +4281,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 110] = [
+    let checks: [(&str, &str, fn() -> Check); 111] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4287,6 +4392,7 @@ pub fn report() -> String {
         ("left able, told without title", "#243", left_able),
         ("doubt about the norm", "#244", doubt_about_the_norm),
         ("claims that count while pressed", "#245", while_pressed),
+        ("the later results together", "#246", later_results_together),
     ];
     for (what, result, check) in checks {
         out += &match check() {

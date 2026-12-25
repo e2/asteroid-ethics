@@ -21615,3 +21615,34 @@ theorem three_ways (ends : Ev → Prop) (d : ends .drop) : (∀ h, ¬ Stands end
 theorem anybody {R O : Type} (counts : O → R → Prop) (same : ∀ o x y, counts o x ↔ counts o y) (o : O) (sleeper bystander : R) (own : counts o sleeper) : counts o bystander := (same o sleeper bystander).1 own
 
 end AE.Pressed
+
+/-! ## The castaway in an empty room (#246)
+
+#237–#245 put on the same situations. One adrift comes into a room while its owner is away, and would die outside. The owner comes back.
+* As written the rules go round in a circle: it may come in exactly if it can be put out again (#113), and may be put out exactly if it might not have come in (#157, #237). Neither answer is left (`circle`).
+* Of the four pairs of answers each breaks just one of four rules (`each_breaks_one`), so one has to be mended.
+* The mend: whoever came by its own act and without leave may be put out if that leaves it no worse than if it hadn't come. Put back where it was, it loses nothing, whether or not it is sure that it would live there (`put_back_the_same`). So it may come in, and stay until the owner comes (`mended`). -/
+
+namespace AE.Adrift
+
+open AE.Dropped (loss)
+
+/-- **The circle**: may come in exactly if it may be put out; may be put out exactly if it might not have come in. -/
+theorem circle (enter out : Prop) (gives_way : enter ↔ out) (as_written : out ↔ ¬ enter) : False :=
+  have n : ¬ enter := fun e => as_written.1 (gives_way.1 e) e
+  n (gives_way.2 (as_written.2 n))
+
+/-- Four rules: the owner gets its room back; nothing is forbidden that stops nobody; whoever did nothing forbidden isn't put out to die; whoever would have died without its forbidden act may be put back. -/
+def rules (enter out : Bool) : List Bool := [!enter || out, !out || enter, !enter || !out, enter || out]
+
+/-- **Each pair of answers breaks one of the four**, and no more. -/
+theorem each_breaks_one (enter out : Bool) : ((rules enter out).filter (!·)).length = 1 := by cases enter <;> cases out <;> rfl
+
+/-- **Put back the same**: if in every way things may be it is put out with as much as it would have had without coming in, it loses nothing in any, however much its life is in doubt. -/
+theorem put_back_the_same {W : Type} (possible : W → Prop) (without left : W → Nat) (same : ∀ w, possible w → without w ≤ left w) : ∀ w, possible w → loss (without w) (left w) = 0 := fun w p => (AE.Dropped.put_back _ _ (same w p)).1
+
+/-- **Mended**: if it may be put out exactly where that leaves it surely no worse, it may come in exactly there, and there is no circle. -/
+theorem mended {W : Type} (possible : W → Prop) (without left : W → Nat) (enter out : Prop) (gives_way : enter ↔ out) (rule : out ↔ ∀ w, possible w → loss (without w) (left w) = 0) : enter ↔ ∀ w, possible w → without w ≤ left w :=
+  gives_way.trans (rule.trans ⟨fun h w p => Nat.sub_eq_zero_iff_le.1 (h w p), put_back_the_same possible without left⟩)
+
+end AE.Adrift
