@@ -55,6 +55,6 @@ Sixteen of the 26 in [open.md](../docs/open.md) aren't settled in full: 014, and
 The rivals in part 2 that were still owed a comparison have had one:
 
 - **Claims that count only while somebody is there to press them** (#245). Either such a claim ends when its owner listens for the answer, or when the other walks off, or it is title for whoever has said so once. The first two contradict nothing, and can't be held together with "a claim has to be open to an answer".
-- **Caution between norms** (#244). Guerrero's principle speaks of blame, and to whoever knows that it doesn't know. That is a reason for one's own conduct, for the author too. As leave to force others it would let each stop the other. This is a reading, not yet confirmed.
+- **Caution between norms** (#244). Guerrero's principle speaks of blame, and to whoever knows that it doesn't know. That is a reason for one's own conduct, for the author too. As leave to force others it would let each stop the other. This is a reading, confirmed by the author.
 
 What came nearest to part 1 was a reading of R38 (#242). It has a ground now that doesn't use title (#243), so it isn't a `clash`; it is a reading, adopted for now.
