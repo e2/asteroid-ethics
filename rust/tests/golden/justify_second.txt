@@ -84,6 +84,7 @@ results proved in Lean, written a second time and tested over small cases
   Kant on whose will binds                         #216        holds in all 5467 cases
   forced joining                                   #217        holds in all 1380 cases
   punishment for its own sake                      #218        holds in all 262 cases
+  the later results and the rules of force         #219        holds in all 1368 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

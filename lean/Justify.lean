@@ -20642,3 +20642,44 @@ theorem second_principle : ∃ right : Bool → Bool → Prop, (∀ done, right 
   ⟨fun stop done => stop = true ∨ done = true, fun _ => Or.inl rfl, fun _ => Or.inr rfl, fun h => by simp at h, Or.inr rfl⟩
 
 end AE.Punish
+
+/-! ## The later results among the rules of force (#219)
+
+#204–#218 put on the situations of #185 and #196. Three things had to be mended.
+* A norm can be found, too, by whoever can end the force on it by its own conduct (#196); then force that goes on whatever it does is excluded for any norm that binds it (`found_late`).
+* Hunger counts against the defence of goods. Counted against every defence, it would leave a part of the body open to whoever starves, and only there do the two part (`part_only`).
+* Whoever keeps a starving one from bread may be resisted, and not killed: hunger isn't its doing (`resist_only`). And not every wrong may be stopped by anybody (`unstopped`). -/
+
+namespace AE.Since
+
+open AE.Road (Open late_unheard)
+
+variable {R K C : Type}
+
+/-- **Late force**, by any norm that binds only whom it leaves able, by some lawful conduct, to find it out: excluded. -/
+theorem found_late (may : C → R → K → Prop) (lawful : C → Prop) (finds : R → (K → Prop) → Prop) (binds : R → Prop) (found : ∀ p, binds p → Open may lawful finds p) (p : R) (b : K) (body : ∀ a, finds p a → a b) (bound : binds p) : ¬ ∀ c, lawful c → ∃ y, y ≠ p ∧ may c y b :=
+  fun late => late_unheard may lawful finds p b body late (found p bound)
+
+/-- Losses: 0 goods, 2 a part of the body, 3 the body. What stopping takes from one that starves if it is stopped, if hunger always counts. -/
+def withHunger (starves : Bool) (takes : Nat) : Nat := if starves then 3 else takes
+
+/-- **Only over a part** do the two rules part: hunger counted always, or only against the defence of goods. -/
+theorem part_only (starves : Bool) (takes stake : Nat) (t : takes ≤ 3) (s : stake = 0 ∨ stake = 2 ∨ stake = 3) :
+    ((withHunger starves takes ≤ stake) ↔ (takes ≤ stake ∧ ¬ (starves = true ∧ stake = 0))) ↔ ¬ (starves = true ∧ stake = 2 ∧ takes ≤ 2) := by
+  cases starves <;> rcases s with s | s | s <;> subst s <;> simp [withHunger] <;> omega
+
+/-- **Who may be resisted, and how far**: `wrong`: what it does isn't permitted; `own`: the danger is its own doing; `kill`: the force would kill it. One rule is left. -/
+theorem resist_only (may : Bool → Bool → Bool → Prop) (rightful : ∀ o k, ¬ may false o k) (short : ∀ o, may true o false) (attacker : may true true true) (blameless : ¬ may true false true) (wrong own kill : Bool) :
+    may wrong own kill ↔ wrong = true ∧ (kill = false ∨ own = true) := by
+  cases wrong
+  · simp [rightful]
+  · cases kill
+    · simp [short]
+    · cases own
+      · simp [blameless]
+      · simp [attacker]
+
+/-- **Not every wrong may be stopped by anybody**, if some may not be stopped at all. -/
+theorem unstopped {A : Type} (wrong stop : A → Prop) (bread : A) (w : wrong bread) (n : ¬ stop bread) : ¬ ∀ a, wrong a → stop a := fun h => n (h bread w)
+
+end AE.Since

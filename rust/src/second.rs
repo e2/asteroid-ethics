@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#218). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#219). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2785,6 +2785,103 @@ fn punishing() -> Check {
     Ok(cases)
 }
 
+/// What the results since #196 say of the situations of #185: parts of a body (#206), a hearing before any use (#210), a norm that can be found (#213), bread
+/// (#215), strangers (#217) and what is over (#218). `hungry`: it takes food and dies if it is stopped, unless `fed`. As written, and `mended` as in #219.
+fn later_rules(on: u8, barred: bool, cause: u8, is: u8, stake: u8, milder: bool, clear: bool, force: u8, starved: bool, mended: bool) -> Vec<(u32, bool)> {
+    let takes = [0, 3, 2, 3][force as usize];
+    let mut says = vec![];
+    if on != 1 {
+        // repair 1: whoever can end the force by its own conduct is heard, and can find out, as in #196
+        let heard = !road_rules(on, barred, cause, is, stake, milder, clear, force, true).contains(&(193, false));
+        if !mended || !heard {
+            says.extend([(210, false), (213, false)]);
+        }
+    }
+    if on == 0 {
+        if cause == 0 && is == 0 && stake == 2 && takes <= stake && clear && !milder {
+            says.push((206, true));
+        }
+        // repair 2: that it would starve counts against the defence of goods, and not of a body
+        if starved && (stake == 0 || (stake == 2 && !mended)) {
+            says.push((215, false));
+        }
+        says.extend([(217, is == 2), (218, is == 3)].into_iter().filter(|s| s.1).map(|s| (s.0, false)));
+    }
+    says
+}
+
+/// The results since #196 among the rules of force (#219): the cases of #185, those of a taker's own doing also with one that starves if it is stopped, held fed or
+/// not; and who may resist whom, for an owner that keeps a starving one from bread, one that puts a castaway out, and one that keeps the last of its own.
+fn later_together() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing) = (0, [0u32; 4]);
+    for code in 0..3 * 2 * 3 * 4 * 3 * 2 * 2 * 4 * 3u32 {
+        let (on, barred, cause) = ((code % 3) as u8, code / 3 % 2 == 1, (code / 6 % 3) as u8);
+        let (is, stake) = ((code / 18 % 4) as u8, [0, 2, 3][(code / 72 % 3) as usize]);
+        let (milder, clear, force) = (code / 216 % 2 == 1, code / 432 % 2 == 1, (code / 864 % 4) as u8);
+        // 0: it doesn't starve; 1: it does if it is stopped; 2: it is held and fed
+        let hunger = code / 3456;
+        if (on == 0 && barred) || (on == 2 && cause != 1) || (on == 1 && force != 0) || (hunger > 0 && (on != 0 || cause != 0 || is != 0)) || (hunger == 2 && force > 1) {
+            continue;
+        }
+        cases += 1;
+        let starved = hunger == 1;
+        let split = |mended: bool| -> (Vec<u32>, Vec<u32>) {
+            let old = aided_rules(on, barred, cause, is, stake, milder, clear, force, true).into_iter().filter_map(|s| s.1.map(|v| (s.0, v)));
+            let old = old.chain(road_rules(on, barred, cause, is, stake, milder, clear, force, true));
+            // what permits a hold, or some force, asks what it takes, and to be kept from bread takes a life
+            let old = old.filter(|s| !(mended && s.1 && starved && stake == 0));
+            let says: Vec<_> = old.chain(later_rules(on, barred, cause, is, stake, milder, clear, force, starved, mended)).collect();
+            let who = |v: bool| says.iter().filter(|s| s.1 == v).map(|s| s.0).collect();
+            (who(true), who(false))
+        };
+        let (yes, no) = split(false);
+        clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+        clashing[on as usize] += (!yes.is_empty() && !no.is_empty()) as u32;
+        let takes = [0, 3, 2, 3][force as usize];
+        let (now, doubt) = (is == 0, is == 1 || is == 2);
+        let one = clear && !milder && match on {
+            0 => (now || (is == 1 && cause != 1 && force < 2)) && takes <= stake && !(force == 3 && cause == 1) && !(starved && stake == 0),
+            1 => now || (doubt && stake > 0 && !barred),
+            _ => !barred && takes < stake && (now || (doubt && takes == 0)),
+        };
+        let (yes, no) = split(true);
+        if (!yes.is_empty() && !one) || (!no.is_empty() && one) {
+            return fail("the one rule and the later results", (on, barred, cause, is, stake, milder, clear, force, hunger, yes, no, one));
+        }
+    }
+    // Who may resist: 0 an owner that keeps a starving one from bread, 1 one that puts a castaway out to die, 2 one that keeps the last of what it lives on.
+    for code in 0..3 * 2 * 2 * 4u32 {
+        let (act, milder, clear, force) = (code % 3, code / 3 % 2 == 1, code / 6 % 2 == 1, code / 12);
+        cases += 1;
+        let split = |mended: bool| -> (Vec<u32>, Vec<u32>) {
+            let mut says = vec![(171, false, milder), (174, false, !clear), (190, false, act == 2)];
+            says.push((190, true, act != 2 && force != 3 && clear && !milder));
+            // repair 3: whoever is killed has to be one whose own doing the danger is, and hunger is nobody's
+            says.push((162, true, act != 2 && force == 3 && clear && !milder && (act == 1 || !mended)));
+            says.push((163, false, act == 0 && force == 3));
+            let who = |v: bool| says.iter().filter(|s| s.2 && s.1 == v).map(|s| s.0).collect();
+            (who(true), who(false))
+        };
+        let (yes, no) = split(false);
+        clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (*a, *b))));
+        clashing[3] += (!yes.is_empty() && !no.is_empty()) as u32;
+        let one = clear && !milder && act != 2 && !(act == 0 && force == 3);
+        let (yes, no) = split(true);
+        if (!yes.is_empty() && !one) || (!no.is_empty() && one) {
+            return fail("who may resist", (act, milder, clear, force, yes, no, one));
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    let with = |a: u32, no: &[u32]| no.iter().map(move |b| (a, *b)).collect::<Vec<_>>();
+    let known = [with(146, &[210, 213]), with(160, &[210, 213, 215]), with(162, &[163, 210, 213]), with(163, &[210, 213]), with(169, &[210, 213])];
+    let known = [known.concat(), with(181, &[210, 213]), with(183, &[210, 213, 215]), with(206, &[210, 213, 215])].concat();
+    if pairs != known || (cases, clashing) != (1368, [29, 0, 7, 1]) {
+        return fail("which rules clash", (cases, clashing, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3069,7 +3166,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 83] = [
+    let checks: [(&str, &str, fn() -> Check); 84] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3153,6 +3250,7 @@ pub fn report() -> String {
         ("Kant on whose will binds", "#216", kants_state),
         ("forced joining", "#217", forced_joining),
         ("punishment for its own sake", "#218", punishing),
+        ("the later results and the rules of force", "#219", later_together),
     ];
     for (what, result, check) in checks {
         out += &match check() {
