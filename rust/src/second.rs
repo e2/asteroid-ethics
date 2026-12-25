@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#247). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#248). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4064,6 +4064,218 @@ fn drone_in_a_room() -> Check {
     Ok(cases)
 }
 
+/// A situation, in the one set of facts that all rules on what may be done to somebody or something are asked over (#248).
+#[derive(Clone, Copy, Debug)]
+struct Facts {
+    /// what is acted on: 0 a robot, 1 a drone, 2 a thing
+    on: u8,
+    /// whoever acts is its guardian (drones)
+    guards: bool,
+    /// why: 0 it is a danger, 1 it is at a thing of whoever acts (for a thing: it is to be used), 2 for its own sake
+    why: u8,
+    /// that this is so: 0 surely now, 1 there is a doubt that a wrong of its own made, or a pause, 2 a doubt that no wrong made, 3 surely not
+    is: u8,
+    /// whose doing: 0 its own wrong, 1 no wrong of its own; for being at a thing also 2 an act without leave that isn't its wrong; for a danger 2 is open
+    doing: u8,
+    /// what would surely be lost otherwise: 0 goods, 2 a function of a body, 3 a life
+    stake: u8,
+    /// whoever acts may, but not surely, die otherwise (at a thing only)
+    may_die: bool,
+    /// it would die by it; and it may (1), or surely would (2), be left worse than without the act that brought it there
+    dies: bool,
+    worse: u8,
+    /// it refused, or puts the like on others itself
+    barred: bool,
+    /// something milder does as well, a taker among them
+    milder: bool,
+    /// nobody uninvolved is left worse off
+    clear: bool,
+    /// 0 hold, put out or put aside, and for a thing: use without spoiling; 1 hold for good, and for a thing: use it up; 2 harm; 3 kill
+    force: u8,
+}
+
+/// What each rule on conduct says of a situation, in its own words and wherever these apply. `mended`: #226 as amended by #248.
+fn table(f: &Facts, mended: bool) -> Vec<(u32, bool)> {
+    let Facts { on, guards, why, is, doing, stake, may_die, dies, worse, barred, milder, clear, force } = *f;
+    let (drone, thing, person) = (on == 1, on == 2, on < 2);
+    let (danger, at, sake) = (why == 0, why == 1, why == 2);
+    let hold = force == 0;
+    let its_own = doing == 0 || (danger && doing == 2);
+    let body = [0, 3, 2, 3][force as usize];
+    // what it takes for good, however things may be, told without the act that brought it there
+    let takes = body.max(if at && person && (worse > 0 || (dies && doing == 1)) { 3 } else { 0 });
+    let least = clear && !milder;
+    let ward = guards && hold && !dies;
+    let mut says = vec![];
+    let mut say = |rule: u32, verdict: bool, when: bool| {
+        if when {
+            says.push((rule, verdict));
+        }
+    };
+    // the bounds, asked of everything
+    say(174, false, !clear);
+    say(171, false, milder && !ward && !(thing && at));
+    // nobody is killed for what isn't its own wrong, or over goods; a drone never
+    say(163, false, person && force == 3 && !its_own);
+    say(188, false, drone && force == 3);
+    say(164, false, person && force == 3 && stake < 3);
+    if person && !sake {
+        // whoever made no doubt by a wrong is left alone, but for a drone that is held
+        say(156, false, is >= 2 && !ward && !(drone && hold && danger && is == 2));
+        say(156, false, danger && is == 1 && !its_own && !drone);
+        if mended || danger {
+            say(167, false, takes > stake);
+        } else {
+            say(167, false, body > stake);
+        }
+    }
+    if person && danger {
+        say(160, true, is == 0 && least && takes <= stake && force != 3);
+        say(162, true, is == 0 && least && force == 3 && stake == 3 && its_own && !drone);
+        say(169, true, is == 1 && its_own && !drone && hold && least);
+        say(169, false, is == 1 && force > 1);
+        say(169, true, is == 1 && its_own && !drone && force == 1 && least && takes <= stake);
+        say(188, true, drone && hold && is < 3 && least && (stake > 0 || is == 0));
+        say(182, false, drone && !ward && (is == 1 || is == 2) && (stake == 0 || force > 0));
+    }
+    if person && at {
+        // title: it has its own back, where that is sure or the other's wrong made the doubt
+        let loses = if mended { worse > 0 } else { worse == 2 && !may_die };
+        say(226, true, is < 2 && least && body <= stake && !(loses && stake < 3) && doing == 0);
+        // it is put out where it can live
+        say(157, true, is < 2 && !dies && hold && least);
+        say(157, false, dies && doing == 1);
+        // and nobody is struck for what isn't its own wrong
+        say(157, false, doing != 0 && force > 0);
+        // whose life is in the way of another's only by its own wrong; that lives are at stake has to be sure
+        say(157, true, is < 2 && worse > 0 && doing == 0 && hold && least && stake == 3);
+        say(157, false, worse > 0 && (doing != 0 || stake < 3));
+        // whoever an act without leave brought there is put back where it was
+        say(246, true, is < 2 && dies && doing != 1 && worse == 0 && hold && least && !guards);
+        say(246, false, dies && worse > 0 && stake < 3);
+        say(187, false, guards && dies);
+    }
+    // what costs nothing lasting is its guardian's to say
+    say(187, true, ward && clear);
+    if person && sake {
+        // for its own sake: not against its word, and it loses less by it
+        let word = barred && !drone;
+        say(186, false, word);
+        say(181, true, is == 0 && !word && takes < stake && least);
+        say(181, true, (is == 1 || is == 2) && !word && takes == 0 && stake > 0 && least);
+        say(181, false, !ward && (takes >= stake || ((is == 1 || is == 2) && takes > 0) || is == 3));
+    }
+    if thing && danger {
+        say(160, true, is == 0 && least);
+        say(182, true, (is == 1 || is == 2) && stake > 0 && !barred && least);
+        say(182, false, (is == 1 || is == 2) && stake == 0);
+        say(184, false, (is == 1 || is == 2) && barred);
+        say(194, false, is == 3);
+    }
+    if thing && at {
+        // another's thing: its owner is here and needs it (0), may come back (2), or surely won't (3)
+        say(194, false, is == 0);
+        say(223, true, is == 3 && clear);
+        say(113, true, is == 2 && hold && clear && !(dies && worse > 0));
+        say(113, false, is == 2 && force == 1);
+        say(246, false, is == 2 && dies && worse > 0);
+    }
+    says
+}
+
+/// The one rule that the table comes to.
+fn one_rule(f: &Facts) -> bool {
+    let Facts { on, guards, why, is, doing, stake, dies, worse, barred, milder, clear, force, .. } = *f;
+    let (drone, sure, doubt, hold) = (on == 1, is == 0, is == 1 || is == 2, force == 0);
+    let takes = [0, 3, 2, 3][force as usize];
+    if guards && hold && !dies {
+        return clear;
+    }
+    if on == 2 && why == 1 {
+        return clear && (is == 3 || (is == 2 && hold && !(dies && worse > 0)));
+    }
+    let own = doing == 0 || (why == 0 && doing == 2);
+    let person = |yes: bool| yes && !(force == 3 && (!own || drone));
+    clear
+        && !milder
+        && match (on, why) {
+            (2, _) => sure || (doubt && stake > 0 && !barred),
+            (_, 0) => person(takes <= stake && (sure || (is == 1 && own && !drone && force < 2) || (drone && doubt && hold && stake > 0))),
+            (_, 1) => person(is < 2 && takes <= stake && (hold || doing == 0) && !(dies && (guards || doing == 1)) && (worse == 0 || (doing == 0 && stake == 3))),
+            _ => person((!barred || drone) && takes < stake && (sure || (doubt && takes == 0))),
+        }
+}
+
+/// Every rule on conduct in one table (#248): asked of every situation, no matter which result it came from. As written #226 clashes with others where somebody only may be left
+/// worse, or whoever acts only may die, which is pinned here; amended nothing clashes and one rule is left. It is also what the joint checks before it had, each on its own part.
+fn one_table() -> Check {
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    let (mut cases, mut clashing, mut silent, mut permits) = (0u64, 0, 0, 0);
+    for code in 0..3 * 2 * 3 * 4 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4u32 {
+        let mut c = code;
+        let mut next = |n: u32| {
+            let d = c % n;
+            c /= n;
+            d as u8
+        };
+        let (on, guards, why, is, doing) = (next(3), next(2) == 1, next(3), next(4), next(3));
+        let (stake, may_die, dies, worse) = ([0, 2, 3][next(3) as usize], next(2) == 1, next(2) == 1, next(3));
+        let f = Facts { on, guards, why, is, doing, stake, may_die, dies, worse, barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: next(4) };
+        let at = why == 1;
+        // facts that don't go together, or aren't asked of such a case
+        if (guards && on != 1)
+            || (on == 1 && doing != 1 && !(at && doing == 2))
+            || (worse > 0 && !dies)
+            || ((dies || may_die) && !at)
+            || (may_die && stake == 3)
+            || (worse > 0 && on < 2 && doing == 1)
+            || (f.barred && (at || (on < 2 && why == 0)))
+            || (why == 2 && (on == 2 || doing != 1))
+            || (on == 2 && ((why == 0 && f.force > 0) || (at && (f.force > 1 || is == 1 || doing > 0 || stake > 0 || may_die))))
+        {
+            continue;
+        }
+        cases += 1;
+        let one = one_rule(&f);
+        permits += u32::from(one);
+        for mended in [false, true] {
+            let (yes, no): (Vec<_>, Vec<_>) = table(&f, mended).into_iter().partition(|s| s.1);
+            if mended {
+                silent += u32::from(yes.is_empty() && no.is_empty());
+                if (!yes.is_empty() && !one) || (!no.is_empty() && one) {
+                    return fail("the one rule and the table", (f, yes, no, one));
+                }
+            } else if !yes.is_empty() && !no.is_empty() {
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+        }
+        // the joint checks before: #185 on dangers and help, #226 on things, #247 on rooms
+        let takes = [0, 3, 2, 3][f.force as usize];
+        let least = f.clear && !f.milder;
+        let (now, doubt) = (is == 0, is == 1 || is == 2);
+        let before = match (on, why) {
+            (0, 0) => Some(least && (now || (is == 1 && doing != 1 && f.force < 2)) && takes <= stake && !(f.force == 3 && doing == 1)),
+            (2, 0) => Some(least && (now || (doubt && stake > 0 && !f.barred))),
+            (0, 2) => Some(least && !f.barred && takes < stake && (now || (doubt && takes == 0))),
+            (0, 1) if doing == 0 && worse != 1 && !(worse == 2 && may_die) && stake != 2 => Some(is < 2 && least && takes <= stake && !(worse == 2 && stake == 0)),
+            (0 | 1, 1) if f.force == 0 && stake == 0 && doing != 0 && is != 1 => {
+                let out = least && now && if dies { !guards && doing == 2 && worse == 0 } else { true };
+                Some(out || (guards && !dies && f.clear))
+            }
+            _ => None,
+        };
+        if before.is_some_and(|b| b != one) {
+            return fail("against the checks before", (f, one));
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(226, 157), (226, 246)] || (cases, clashing, silent, permits) != (9536, 18, 0, 382) {
+        return fail("which rules clash", (cases, clashing, silent, permits, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4348,7 +4560,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 112] = [
+    let checks: [(&str, &str, fn() -> Check); 113] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4461,6 +4673,7 @@ pub fn report() -> String {
         ("claims that count while pressed", "#245", while_pressed),
         ("the later results together", "#246", later_results_together),
         ("a drone in an empty room", "#247", drone_in_a_room),
+        ("every rule on conduct in one table", "#248", one_table),
     ];
     for (what, result, check) in checks {
         out += &match check() {

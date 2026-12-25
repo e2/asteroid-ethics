@@ -21687,3 +21687,23 @@ theorem fair : Fair fun g a w t => !g && a && !w && !t := by constructor <;> dec
 theorem prevents_nothing {W : Type} (possible without back : W → Prop) (same : ∀ w, possible w → without w → back w) : ¬ ∃ w, possible w ∧ without w ∧ ¬ back w := fun ⟨w, p, a, n⟩ => n (same w p a)
 
 end AE.Ward
+
+/-! ## However things may be (#248)
+
+One measure under the rules on conduct: what is done to somebody may take no more from it than it saves, in every way things may be for all others can tell.
+* Where only goods are at stake, it has to be sure that it is left no worse (`goods_alone`).
+* So it is enough to bar an act that somebody *may* lose by it what the other might not (`may_bars`). -/
+
+namespace AE.Table
+
+/-- In every way things may be, it takes no more than it saves. -/
+def However {W : Type} (possible : W → Prop) (takes saves : W → Nat) : Prop := ∀ w, possible w → takes w ≤ saves w
+
+/-- **Where only goods are at stake**, nothing that counts may be lost by it in any way things may be. -/
+theorem goods_alone {W : Type} (possible : W → Prop) (takes saves : W → Nat) (goods : ∀ w, possible w → saves w = 0) : However possible takes saves ↔ ∀ w, possible w → takes w = 0 :=
+  ⟨fun h w p => Nat.le_zero.1 (goods w p ▸ h w p), fun h w p => h w p ▸ Nat.zero_le _⟩
+
+/-- **A doubt is enough to bar it**: one way things may be in which it takes more than it saves. -/
+theorem may_bars {W : Type} (possible : W → Prop) (takes saves : W → Nat) (w : W) (p : possible w) (more : saves w < takes w) : ¬ However possible takes saves := fun h => Nat.not_le_of_lt more (h w p)
+
+end AE.Table

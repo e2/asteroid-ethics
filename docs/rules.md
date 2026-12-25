@@ -1,0 +1,49 @@
+# The rules on conduct, in one table
+
+What may be done to somebody, or to a thing, by the model as it stands. The results behind it were proved one by one, each on its own cases. Here they are asked
+over one set of facts, and `ae justify second` checks at every run that no two of them clash (#248). The rules are transcribed by hand. That nothing clashes shows that they can
+stand together, and not that they are right: what they rest on is in [premises.md](premises.md).
+
+**A change to any rule goes here first,** and into `table` in `rust/src/second.rs`. The check then says what it clashes with.
+
+## Six questions
+
+An act that touches somebody, or somebody's thing, is permitted if the answer to each is yes.
+
+1. **Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched.
+2. **Is that sure?** Whoever acts has to be sure, unless the other made the doubt by its own wrong (#156). On a doubt that nobody made by a wrong, only what can be made good may be done, and to no robot (#182, #185).
+3. **Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237).
+4. **Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).
+5. **Is nobody uninvolved left worse off?** (#174)
+6. **To kill: is the danger its own wrong?** (#162, #163)
+
+## The table
+
+| What is done | to a robot | to a drone |
+|---|---|---|
+| **It attacks, now** | what the attack would take from others, and no more; killed only where a life is at stake (#160, #162, #164) | held, or harmed if only that saves a life or a limb; never killed (#163, #188) |
+| **An attack that may be only paused** | held until that is seen; no more (#169) | held (#188) |
+| **It is a danger by no wrong of its own, surely** | held or harmed, never killed (#163) | the same |
+| **It may be a danger** | nothing; it may be asked, and kept off what is others' (#156, #185) | held, where what is at stake can't be made good (#188) |
+| **It is at another's thing without leave, by its own wrong** | kept off or put out, if it is surely left no worse than without that act (#226, #246). If it may be left worse: only where a life is surely lost otherwise (#157) | as in the next row, since nothing a drone does is its own wrong |
+| **It is there by an act without leave that wasn't its wrong** (it came in while the owner was away, or was brought) | put out when the owner needs the thing, if surely left no worse than without that act (#246, #247) | the same, but not by its guardian (#247) |
+| **It is there by the owner's act, or by nobody's** | put out only where it can live, and never struck for being there (#157) | the same; where somebody keeps it, too (#247) |
+| **For its own sake, when it can't be asked** | not against its word; it has to lose less by it (#181, #186) | the same, and what it says is no bar |
+| **By its guardian** | – | whatever costs it nothing lasting (#187) |
+
+| What is done to a thing | |
+|---|---|
+| **It is surely about to do harm** | stopped (#160) |
+| **It may do harm** | stopped where what is at stake can't be made good, and nobody at risk agreed to it or does the like (#182, #184) |
+| **It is another's, who is away** | used, if that spoils nothing and gives way when the owner comes (#113). Not by one that may then be left worse for having come (#246) |
+| **It is another's, who needs it or would find it used up** | left alone (#194) |
+| **It surely was let go, or nobody is left whose it is** | used, and used up (#223) |
+
+## What it doesn't hold
+
+- **Who pays afterwards**: #115, #119, #155, #189.
+- **Contracts, debts and communities**: a word given may permit more (#18, #53).
+- **Guardians and what they send a drone to do**: #190 has its own check.
+- **Several at once.** One acts, on one. Two that starve (#229), a well (#231) and two castaways for one room aren't asked together.
+- **How the facts are told.** What is sure, what would have been without the act, and what counts as milder are inputs. So is what a loss is worth where two are of the same kind.
+- **Rivals.** Need, the line at acting, a room kept open: [criticisms.md](criticisms.md) and [inquiry](../inquiry/README.md).

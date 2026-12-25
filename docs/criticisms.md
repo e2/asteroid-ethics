@@ -25,7 +25,7 @@ The criticisms below are of the first three kinds.
 | # | Criticism | What it threatens | Standing |
 |---|---|---|---|
 | 1 | The test already contains first possession | the claim to *derive* property (#3, #32) | holds for the test; a second route avoids it, at the price of R17, R23 and R21 (#66, #79); a third, from objections, needs none of the test, and rests on what counts as an answer and on a pause's not ending a use (#194, #195) |
-| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away |
+| 2 | Whoever holds nothing has nowhere to argue | universality, or lasting title to all the room | answered for whoever comes with a place or gets one from its maker (#154); holds, as a price the author accepts, for one whose place nobody destroyed or that gave it away: it may use a room that stands empty, until the owner needs it (#246), and has no place that is sure or lasting |
 | 3 | From using to having a right | everything, self-ownership included | narrowed: a claim during use rests on security (R19), which for bodies has a ground (#193); title is left to 1 and 5 (#63) |
 | 4 | It isn't the speaker's contradiction | the link to Hoppe, Apel and performative contradiction | narrowed: for impartial rules argued for in every history it is each speaker's own (#161); against privilege the ground is equal standing, or that an objection counts whoever raises it (#192), and the papers now say so |
 | 5 | "Could have argued" carries the weight | self-ownership outside debate, far goods | met for bodies, by what it is to be heard (#193) and, for a sleeper, R18 or R23; for goods narrowed to one premise, that a permission holds up when contested (R23, #70) |
@@ -179,14 +179,14 @@ The first two are duties to leave alone. The hearing and the making good arise f
 | was made or born here | use the place its maker gives it | its maker: a place, and an answer for wilful neglect; if the maker is gone or has nothing, nobody | `maker_supplies` (#138), `who_pays` (#157), `neglect_only` (#155) |
 | had its place taken | take it back at any time, and others may help it | the taker: the place, and what was certainly lost with it | `owner_recovers` (#74), `title_stays` (#154), #115 |
 | had its place destroyed by somebody's wrong | claim the damage from the wrongdoer's goods | the wrongdoer: the certain loss, in goods. For what was in the place, its owner's word is taken as far as others can't rule it out. If the wrongdoer has nothing, the claim is empty | #17, #115, #170 |
-| lost its place by nobody's act | nothing more | nobody (**the price**) | `ruined` (#154), `disaster` (#155) |
+| lost its place by nobody's act | live and argue in any room that stands empty, until its owner needs it; then it may be put back, if surely no worse off than without having come (#246). No room is its own | nobody (**the price**) | `ruined` (#154), `disaster` (#155), `mended` (#246) |
 | starving, where others own all the food | ask, trade, work, and take what is given or what nobody owns | nobody owes it food (**the price**); it may be kept from another's, and not shot for it | `put_back`, `shot` (#237) |
 | one of several at a well that runs low | draw first, and keep the others off, if it surely came first; otherwise draw, laying no hand on anybody | nobody owes it water | `one_side`, `order_unknown` (#231) |
 | lost it while somebody with a part in it could tell, could have averted it and stood by | claim the damage | that one, and no bystander | `neglect_only`, `bystander` (#155) |
 | gave its place away | nothing more | nobody | #154 |
 | passenger | stay as agreed, and after that until it can be put down where it can live | the owner: what was agreed | `put_out_only`, `who_pays` (#157) |
 | castaway taken in, or a child aboard | stay until it can be put down where it can live, even if there isn't air for all | whoever took it in or made it: an answer for wilful neglect | `put_out_only`, `lifeboat`, `air` (#157) |
-| stowaway | the same, unless its breathing costs the others their lives | nobody owes it anything unless it is locked up; it owes the cost of carrying it | `carried_on`, `air` (#157) |
+| stowaway | the same if it may be worse off put out than if it hadn't come; if it surely isn't, it may be put back (#237, #246). And it may be put out where its breathing surely costs the others their lives | nobody owes it anything unless it is locked up; it owes the cost of carrying it | `carried_on`, `air` (#157) |
 | anyone, where a community keeps a room open (R18′) | argue there in its turn, and use the way to it | the community: the room and the way | `forum_secure` (#62), `way_secure` (#73) |
 
 *What a claim depends on.* A claim lasts through all of this (`outlasts`). Evidence for it may not: a stranger that has it needn't show it or keep it, since otherwise anyone could freeze another's things by making a claim (`freeze`, #170). Only what is the claimant's own comes back; the rest has to be
