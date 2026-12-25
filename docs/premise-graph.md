@@ -212,6 +212,7 @@ on its own line.
 | Bread for the starving (#215) | R18, R20, R28, R31, R33, R38 |
 | Kant on whose will binds (#216) | R25, R31, R35 |
 | May anybody be made to join a state? (#217) | R3, R5, R25, R31, R35 |
+| Punishment for its own sake (#218) | R7′, R25, R33, R35 |
 <!-- roots:end -->
 
 ## The premises
@@ -458,6 +459,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #215 | result | Bread for the starving |
 | #216 | result | Kant on whose will binds |
 | #217 | result | May anybody be made to join a state? |
+| #218 | result | Punishment for its own sake |
 
 ## The dependencies
 
@@ -654,6 +656,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #215 | used by | R18 + R20 + R28 + R31 + R33 + R38 | `stop_only`, `apart`, `clinging` |
 | #216 | used by | R25 + R31 + R35 | `one_will`, `idea_binds`, `stranger` |
 | #217 | used by | R3 + R5 + R25 + R31 + R35 | `one_state`, `chain`, `no_way_out` |
+| #218 | used by | R7′ + R25 + R33 + R35 | `nothing_left`, `both_only_if`, `second_principle` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

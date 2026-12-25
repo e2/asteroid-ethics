@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#217). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#218). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2752,6 +2752,39 @@ fn forced_joining() -> Check {
     Ok(cases)
 }
 
+/// Punishment for its own sake (#218): every rule on when force is right, by whether a wrong goes on, whether another is surely coming, and whether one was done.
+/// If force is right against what is to be stopped and against nothing else, one rule is left, and it doesn't look at what was done; add that every crime is to be
+/// punished, and none is. As a second principle beside the first it leaves one.
+fn punishing() -> Check {
+    let mut cases = 0;
+    let (mut only, mut both, mut second) = (Vec::new(), 0, Vec::new());
+    for rule in 0..256u32 {
+        cases += 1;
+        // Bit 0: goes on; bit 1: coming; bit 2: done.
+        let right = |i: u32| rule >> i & 1 == 1;
+        let stops = (0..8).all(|i| i & 3 == 0 || right(i));
+        let nothing_else = (0..8).all(|i| i & 3 != 0 || !right(i));
+        let must = (0..8).all(|i| i & 4 == 0 || right(i));
+        if stops && nothing_else {
+            only.push(rule);
+            both += u32::from(must);
+        }
+        if stops && must && !right(0) {
+            second.push(rule);
+        }
+    }
+    if only != [0b1110_1110] || both != 0 || second != [0b1111_1110] {
+        return fail("when force is right", (only, both, second));
+    }
+    for taken in 1..=6u32 {
+        cases += 1;
+        if (0..=1u32).any(|lost| lost == taken) != (taken == 1) {
+            return fail("dies once", taken);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -3036,7 +3069,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 82] = [
+    let checks: [(&str, &str, fn() -> Check); 83] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3119,6 +3152,7 @@ pub fn report() -> String {
         ("bread for the starving", "#215", starving),
         ("Kant on whose will binds", "#216", kants_state),
         ("forced joining", "#217", forced_joining),
+        ("punishment for its own sake", "#218", punishing),
     ];
     for (what, result, check) in checks {
         out += &match check() {

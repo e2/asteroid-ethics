@@ -20611,3 +20611,34 @@ theorem final_judge (judge : R) (two : ∃ y, y ≠ judge) : ¬ ∀ x y, x ≠ y
 theorem outside_judge : ∃ judge : Fin 3 → Fin 3 → Fin 3, ∀ x y, x ≠ y → judge x y ≠ x ∧ judge x y ≠ y := ⟨fun x y => 0 - x - y, by decide⟩
 
 end AE.Join
+
+/-! ## Punishment for its own sake (#218)
+
+Kant: compulsion is right as the hindering of a hindrance; every crime is to be punished, only because it was committed, and like for like.
+* Where a wrong is over and no other is to be stopped, the first leaves nothing for the second to stand on (`nothing_left`), so both hold only if every crime leaves something to stop (`both_only_if`).
+* A duty to punish whatever the number has no place for sparing the many (`spares_none`), nor a law for all for a head that can't be punished (`nobody_above`).
+* Like for like gives no measure for one that killed twice (`dies_once`).
+* Punishment as a principle of its own beside the first is consistent (`second_principle`). -/
+
+namespace AE.Punish
+
+/-- **Nothing left to hinder**: `wrong t` that some wrong this force would stop goes on in round `t`. -/
+theorem nothing_left (wrong : Nat → Prop) (now : Nat) (right : Prop) (only : right → ∃ t, now ≤ t ∧ wrong t) (over : ∀ t, now ≤ t → ¬ wrong t) : ¬ right := fun r => (only r).elim fun t h => over t h.1 h.2
+
+/-- **Both only if**: if every crime is to be punished, and force is right only against what is still to be stopped, every crime leaves something to be stopped. -/
+theorem both_only_if {C : Type} (crime right toStop : C → Prop) (must : ∀ c, crime c → right c) (only : ∀ c, right c → toStop c) : ∀ c, crime c → toStop c := fun c h => only c (must c h)
+
+/-- **It spares none**: a duty that holds for any number holds where they are many. -/
+theorem spares_none (must : Nat → Prop) (any : ∀ n, must n) : ¬ ∃ n, ¬ must n := fun ⟨n, h⟩ => h (any n)
+
+/-- **Nobody above it**: if all that did it are to be punished, so is the head of the state. -/
+theorem nobody_above {R : Type} (did punished : R → Prop) (law : ∀ r, punished r ↔ did r) (head : R) (d : did head) : punished head := (law head).2 d
+
+/-- **It dies once**: whoever took more than one life can't lose as many. -/
+theorem dies_once (taken lost : Nat) (more : 1 < taken) (one : lost ≤ 1) : lost ≠ taken := by omega
+
+/-- **A second principle**: force against what is to be stopped, and besides for what was done, contradicts nothing; it permits force where there is nothing to stop. -/
+theorem second_principle : ∃ right : Bool → Bool → Prop, (∀ done, right true done) ∧ (∀ stop, right stop true) ∧ ¬ right false false ∧ right false true :=
+  ⟨fun stop done => stop = true ∨ done = true, fun _ => Or.inl rfl, fun _ => Or.inr rfl, fun h => by simp at h, Or.inr rfl⟩
+
+end AE.Punish

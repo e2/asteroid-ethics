@@ -1174,7 +1174,7 @@ Korsgaard's Dewey Lecture, "Thinking in Good Company" (2022), is read in full, f
 
 ## Kant, *Groundwork* (1785) and *The Philosophy of Law* (1797)
 
-Read in part, in two old translations that are free to use: the *Groundwork* in T. K. Abbott's (Project Gutenberg, without pages), the four examples and what follows them; and the *Doctrine of Right* in W. Hastie's *The Philosophy of Law* (Edinburgh: T. & T. Clark, 1887; the scan at the Internet Archive), pp. 45–49, 52–53, 70–79, 89–91, 186–87, 210 and 224. Not read: the rest, punishment (pp. 194 on) among it.
+Read in part, in two old translations that are free to use: the *Groundwork* in T. K. Abbott's (Project Gutenberg, without pages), the four examples and what follows them; and the *Doctrine of Right* in W. Hastie's *The Philosophy of Law* (Edinburgh: T. & T. Clark, 1887; the scan at the Internet Archive), pp. 45–49, 52–53, 70–79, 89–91, 186–87, 194–202, 210, 224 and 243–44. Not read: the rest.
 
 | | Claim | Kind | Where it stands |
 |---|---|---|---|
@@ -1187,6 +1187,10 @@ Read in part, in two old translations that are free to use: the *Groundwork* in 
 | KT7 | Everyone with whom a dispute may arise may be compelled to enter a state (pp. 77–78), and those able may be taxed for those who can't keep themselves (pp. 186–87) | A | **discrepancy**: whoever keeps to itself hinders nobody (`stranger`), and an agreement is read into those that gave none (`agreed_anyway`, #214; `no_way_out`, #217). A duty of strangers to join leaves one state or asks for nothing (`one_state`, `own_state`) |
 | KT8 | Final title only in "a universal Union of States" (p. 224), which would in the end become impossible to govern | A | **what follows for now**: every title is provisional, so his law of goods between any two that meet is first possession until all agree (`only_all`) |
 | KT9 | *Groundwork*: a maxim fails if it can't be thought as a law, or can't be willed as one, as when somebody well off would let nobody help anybody and may need help himself | A, B | **partly**: judged by its maxim, one act gets two verdicts (`two_maxims`). The second kind of failure gives what he calls a laxer, meritorious duty; nobody may enforce it, and the model says nothing against it |
+| KT10 | A court may punish "only because the individual on whom it is inflicted has committed a Crime", never merely as a means to some good, his own or society's; "the Penal Law is a Categorical Imperative" (p. 195) | A | **discrepancy**: with KT2 it holds only if every crime leaves something to stop (`both_only_if`, #218). That nobody is punished as a means to others' safety the model says too |
+| KT11 | Like for like is the only sure measure (p. 196); whoever murdered must die, and a people on an island that breaks up has to execute the last murderer first, or be "participators in the murder" (p. 198) | A | **discrepancy**: consistent under R7′ and not selected (#24); no measure for one that killed twice (`dies_once`); whoever stands by has no part in what is over (#155) |
+| KT12 | Against Beccaria: nobody is punished "because he has willed to be punished", but for having willed a punishable act; if it rested on his promise he would be his own judge (pp. 201–202) | A | **agrees**: punishment can't rest on the wrongdoer's consent (`no_way_out`, #217) |
+| KT13 | The head of the state can't be punished (p. 194); where very many are guilty the sovereign may spare them "as a case of Necessity" (pp. 200–201) | A | **discrepancy**, with KT10 and KT3 as much as with the model (`nobody_above`, `spares_none`) |
 
 ## Not yet read
 
