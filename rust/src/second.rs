@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#211). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#212). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2503,6 +2503,45 @@ fn a_cap() -> Check {
     Ok(cases)
 }
 
+/// An equal start, then title (#212): every set of days on which things are found (eight days), every two days for the division: the same things are divided exactly
+/// if nothing was found between. And up to twelve units and six robots: everyone there on the day has its share and the next to come has none of what was divided,
+/// and for every amount taken some number of robots makes it more than a share.
+fn equal_start() -> Check {
+    let mut cases = 0;
+    for found in 0..256u32 {
+        for d in 0..8u32 {
+            for later in d..8 {
+                cases += 1;
+                let divided = |day: u32| (0..8).filter(|&t| found >> t & 1 == 1 && t <= day).collect::<Vec<u32>>();
+                let between = (d + 1..=later).any(|t| found >> t & 1 == 1);
+                if (divided(d) == divided(later)) == between {
+                    return fail("which day", (found, d, later));
+                }
+            }
+        }
+    }
+    for robots in 1..=6u32 {
+        for share in 1..=12 / robots {
+            cases += 1;
+            // Exactly enough for those there; then one more comes.
+            let mut rest = robots * share;
+            let held: Vec<u32> = (0..=robots).map(|_| { let h = rest.min(share); rest -= h; h }).collect();
+            if held[..robots as usize].iter().any(|&h| h != share) || held[robots as usize] != 0 {
+                return fail("by arrival", (robots, share));
+            }
+        }
+    }
+    for units in 0..=12u32 {
+        for take in 1..=12u32 {
+            cases += 1;
+            if !(1..=13u32).any(|robots| robots * take > units) {
+                return fail("no safe taking", (units, take));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2787,7 +2826,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 76] = [
+    let checks: [(&str, &str, fn() -> Check); 77] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -2864,6 +2903,7 @@ pub fn report() -> String {
         ("I answer whatever reaches me", "#209", what_reaches),
         ("being heard some day", "#210", heard_some_day),
         ("can a cap be enforced", "#211", a_cap),
+        ("an equal start, then title", "#212", equal_start),
     ];
     for (what, result, check) in checks {
         out += &match check() {

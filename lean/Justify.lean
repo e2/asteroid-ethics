@@ -20317,3 +20317,46 @@ theorem heads_pay (T n m : Nat) (some : 0 < T) (others : 1 < n) (made : 0 < m) :
   exact Nat.mul_lt_mul_of_pos_left (by omega) some
 
 end AE.Cap
+
+/-! ## An equal start, then title (#212)
+
+What nobody has used is divided once among those there on day `d`; after that there is title.
+* It is consistent, and everybody there has its share (`present_served`), where first possession lets the quick take all (`quick_takes_all`).
+* Of two that did nothing at all, one gets a share and one that came a day later gets none (`by_arrival`).
+* If all who will ever come are to count, no taking is surely within one's share (`no_safe_take`).
+* Two days give the same division only if nothing was found between them (`which_day`).
+* A share that nobody takes up is closed for no use of anybody; if nothing is closed idly, whatever is unused is open (`unused_open`). -/
+
+namespace AE.Start
+
+open AE.Surplus (total)
+
+/-- **Everybody there has its share**: `m` robots with `k` each, and no more is given than there is. -/
+theorem present_served (T m k : Nat) (fits : m * k ≤ T) : total m (fun _ => k) ≤ T := by
+  have g : ∀ n, total n (fun _ => k) = n * k := by
+    intro n
+    induction n with
+    | zero => simp [total]
+    | succ n ih => simp only [total, ih, Nat.succ_mul]
+  rw [g m]; exact fits
+
+/-- **The quick may take all**: by first possession, one may have everything and the other, there from the start, nothing. -/
+theorem quick_takes_all (T : Nat) : ∃ f : Nat → Nat, total 2 f = T ∧ f 1 = 0 := ⟨fun i => if i = 0 then T else 0, by simp [total], by simp⟩
+
+/-- **By arrival**: whatever a robot has done, being there on day `d` gives a share and coming a day later none. -/
+theorem by_arrival {A : Type} (d : Nat) (share : A → Nat → Prop) (rule : ∀ a t, share a t ↔ t ≤ d) (same : A) : share same d ∧ ¬ share same (d + 1) :=
+  ⟨(rule _ _).2 (Nat.le_refl d), fun h => by have := (rule _ _).1 h; omega⟩
+
+/-- **No safe taking**, if whoever will come is to count: for any amount there is a number of robots for whom it is more than a share. -/
+theorem no_safe_take (T m k : Nat) (some : 0 < k) : ∃ n, m ≤ n ∧ T < n * k :=
+  ⟨m + T + 1, by omega, by have := Nat.le_mul_of_pos_right (m + T + 1) some; omega⟩
+
+/-- **Which day?** Two days divide the same things exactly if nothing was found between them. -/
+theorem which_day (found : Nat → Prop) (d d' : Nat) (l : d ≤ d') : (∀ t, found t → (t ≤ d ↔ t ≤ d')) ↔ ∀ t, d < t → t ≤ d' → ¬ found t :=
+  ⟨fun h t a b f => by have := (h t f).2 b; omega, fun h t f => ⟨fun a => by omega, fun b => Classical.byContradiction fun c => h t (by omega) b f⟩⟩
+
+/-- **What is unused is open**, if nothing is closed that nobody uses: then a share has to be taken up to be one's own. -/
+theorem unused_open {U : Type} (closed used : U → Prop) : (∀ u, closed u → used u) ↔ ∀ u, ¬ used u → ¬ closed u :=
+  ⟨fun h u n c => n (h u c), fun h u c => Classical.byContradiction fun n => h u n c⟩
+
+end AE.Start
