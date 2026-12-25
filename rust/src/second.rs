@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#242). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#243). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3810,6 +3810,36 @@ fn one_room_kept() -> Check {
     Ok(cases)
 }
 
+/// Left able, told without title (#243): three robots that each need a seat, up to three seats, and every way they may be sitting now. Read by what each is using, some rule on who
+/// may put whom out leaves everybody able in every case; read by what each needs, one does only where there are seats for all.
+fn left_able() -> Check {
+    let (mut cases, mut short) = (0, 0);
+    for seats in 0..=3u32 {
+        for sitting in 0..8u32 {
+            if sitting.count_ones() > seats {
+                continue;
+            }
+            // the 64 rules on who may put whom out; a room with a seat free is open to whoever stands
+            let mut by_use = false;
+            for rule in 0..64u32 {
+                cases += 1;
+                let may = |x: u32, y: u32| rule >> (x * 2 + if y > x { y - 1 } else { y }) & 1 == 1;
+                by_use |= (0..3).filter(|p| sitting >> p & 1 == 1).all(|p| (0..3).all(|x| x == p || !may(x, p)));
+            }
+            // by need: some seating leaves everybody with a seat
+            let by_need = (0..8u32).any(|s| s.count_ones() <= seats && s == 7);
+            if !by_use || by_need != (seats >= 3) {
+                return fail("left able", (seats, sitting));
+            }
+            short += u32::from(!by_need);
+        }
+    }
+    if short == 0 {
+        return fail("too few seats", short);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4094,7 +4124,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 107] = [
+    let checks: [(&str, &str, fn() -> Check); 108] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4202,6 +4232,7 @@ pub fn report() -> String {
         ("title that yields in want, beside title", "#240", title_that_yields),
         ("arguing against acting", "#241", arguing_or_acting),
         ("one room kept open", "#242", one_room_kept),
+        ("left able, told without title", "#243", left_able),
     ];
     for (what, result, check) in checks {
         out += &match check() {

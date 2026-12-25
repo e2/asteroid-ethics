@@ -21505,3 +21505,31 @@ theorem fits_both : Fits True ∧ Fits False := by simp [Fits, KeptOutTakes]
 theorem plain_reading (binds takes : Prop) (r38 : binds ↔ ¬ takes) (t : takes) : ¬ binds := fun b => r38.1 b t
 
 end AE.Kept
+
+/-! ## Left able, told without title (#243)
+
+"A norm binds only whom it leaves able to find it, whatever others may lawfully do" (R38). When does what others do leave one less able? Told here by what somebody is *using*, and not by what is its own.
+* An act takes from somebody only if it takes a thing that one is using (`Takes`). To be kept out of a room, or from bread, or from another's help, that one isn't using takes nothing (`kept_out`). No word of title is needed for that.
+* So read, R38 can always be met, for everybody at once and however little there is (`always_met`). Read as "one needs it and is kept from it", it can't where there is one seat and two that need it (`one_seat`).
+* About a thing that nobody is using it says nothing, for one or the other (`idle_silent`). -/
+
+namespace AE.Able
+
+variable {R T : Type}
+
+/-- What somebody does with things: `x` takes those in `act`. It takes from `p` if one of them is in `p`'s use. -/
+def Takes (uses : R → T → Prop) (act : T → Prop) (p : R) : Prop := ∃ t, act t ∧ uses p t
+
+/-- **Kept out**: whoever only holds on to things that `p` isn't using takes nothing from `p`, whatever they are and whatever `p` needs. -/
+theorem kept_out (uses : R → T → Prop) (act : T → Prop) (p : R) (not_ : ∀ t, act t → ¬ uses p t) : ¬ Takes uses act p := fun ⟨t, a, u⟩ => not_ t a u
+
+/-- **It can always be met**: a norm that lets `x` take only what nobody else is using leaves everybody else able, all at once. -/
+theorem always_met (uses : R → T → Prop) (may : R → (T → Prop) → Prop) (norm : ∀ x act, may x act → ∀ t, act t → ∀ q, q ≠ x → ¬ uses q t) : ∀ p x act, p ≠ x → may x act → ¬ Takes uses act p := fun p x act ne m => kept_out uses act p fun t a => norm x act m t a p ne
+
+/-- **One seat**: if whoever needs a seat has to have one, no norm leaves two able where one can sit. -/
+theorem one_seat (sits : R → Prop) (one : ∀ p q, sits p → sits q → p = q) (p q : R) (ne : p ≠ q) : ¬ ∀ x, sits x := fun h => ne (one p q (h p) (h q))
+
+/-- **Idle things**: what nobody is using can be kept or taken, and takes from nobody. -/
+theorem idle_silent (uses : R → T → Prop) (t : T) (idle : ∀ p, ¬ uses p t) : ∀ p, ¬ Takes uses (fun s => s = t) p := fun p ⟨_, e, u⟩ => idle p (e ▸ u)
+
+end AE.Able
