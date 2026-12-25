@@ -236,6 +236,7 @@ on its own line.
 | A ground for looking at acts (#239) | R5, R21, R31 |
 | Title that yields in want, beside title (#240) | R13, R19, R31 |
 | Arguing against acting (#241) | R18, R25, R27, R30, F1 |
+| One room kept open (#242) | R18, R18′, R30, R38 |
 <!-- roots:end -->
 
 ## The premises
@@ -506,6 +507,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #239 | result | A ground for looking at acts |
 | #240 | result | Title that yields in want, beside title |
 | #241 | result | Arguing against acting |
+| #242 | result | One room kept open |
 
 ## The dependencies
 
@@ -726,6 +728,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #239 | used by | R5 + R21 + R31 | `must_repay`, `only_a_loan`, `excused` |
 | #240 | used by | R13 + R19 + R31 | `both_may`, `over_bread`, `without_an_act` |
 | #241 | used by | R18 + R25 + R27 + R30 + F1 | `part_only_never`, `wolf` |
+| #242 | used by | R18 + R18′ + R30 + R38 | `one_left`, `fits_both`, `plain_reading` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

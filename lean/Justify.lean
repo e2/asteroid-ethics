@@ -21474,3 +21474,34 @@ theorem wolf (protected_ killed wrong follows : R → Prop) (own : ∀ x, protec
 theorem no_leave_no_use (protected_ used gives follows : R → Prop) (leave : ∀ x, protected_ x → used x → gives x) (can : ∀ x, gives x → follows x) (x : R) (p : protected_ x) (n : ¬ follows x) : ¬ used x := fun u => n (can x (leave x p u))
 
 end AE.Line
+
+/-! ## One room kept open (#242)
+
+R18: nobody is deprived of its place. R18′: one room stays open to all.
+* With all rooms but one open to title, a taking is refused only for the last (`refused_once`), and one is always left (`one_left`), however many come.
+* Does R38 already ask for it? "A norm binds only whom it leaves able to find it, whatever others may lawfully do." One outside is kept out of rooms that are others'. If title binds it, to come in is forbidden, and keeping it out takes nothing from it. If title doesn't bind it, it may come in, and keeping it out takes a place from it. *Both agree with R38* (`fits_both`): it doesn't choose. Read without looking at what is forbidden, R38 says that title doesn't bind it (`plain_reading`). -/
+
+namespace AE.Kept
+
+/-- With `free` rooms that nobody has, one may be taken. -/
+def MayTake (free : Nat) : Prop := 1 < free
+
+/-- **One is left**, whoever takes and however often. -/
+theorem one_left (free : Nat) (m : MayTake free) : 1 ≤ free - 1 := by unfold MayTake at m; omega
+
+/-- **Refused once**: a room that nobody has may not be taken only if it is the last. -/
+theorem refused_once (free : Nat) (some_ : 0 < free) : ¬ MayTake free ↔ free = 1 := by unfold MayTake; omega
+
+/-- Whether keeping one out takes a place from it, told without its forbidden act (#237): it does if coming in isn't forbidden to it, that is, if title doesn't bind it. -/
+def KeptOutTakes (binds : Prop) : Prop := ¬ binds
+
+/-- What R38 asks: title binds it exactly if what others lawfully do takes no place from it. -/
+def Fits (binds : Prop) : Prop := binds ↔ ¬ KeptOutTakes binds
+
+/-- **R38 fits both.** -/
+theorem fits_both : Fits True ∧ Fits False := by simp [Fits, KeptOutTakes]
+
+/-- **Read plainly**: if to be kept out takes a place from it whatever title says, title doesn't bind it. -/
+theorem plain_reading (binds takes : Prop) (r38 : binds ↔ ¬ takes) (t : takes) : ¬ binds := fun b => r38.1 b t
+
+end AE.Kept

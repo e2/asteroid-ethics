@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#241). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#242). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -3774,6 +3774,42 @@ fn arguing_or_acting() -> Check {
     Ok(cases)
 }
 
+/// One room kept open (#242): one to four rooms, up to five robots that come one after another and each want a room of their own or not, and one that has lost its place. Without a
+/// room kept, it has nowhere to argue exactly if all are taken; with one, always somewhere, and the only wish refused for a free room is the last one's, however many come.
+fn one_room_kept() -> Check {
+    let (mut cases, mut nowhere) = (0, 0);
+    for rooms in 1..=4u32 {
+        for wants in 0..32u32 {
+            for kept in [false, true] {
+                cases += 1;
+                let mut free = rooms;
+                let mut refused_with = vec![];
+                for robot in 0..5 {
+                    if wants >> robot & 1 == 1 && free > 0 {
+                        if kept && free == 1 {
+                            refused_with.push(free);
+                        } else {
+                            free -= 1;
+                        }
+                    }
+                }
+                let somewhere = free > 0;
+                if kept && (!somewhere || refused_with.iter().any(|f| *f != 1)) {
+                    return fail("one room kept", (rooms, wants));
+                }
+                if !kept && somewhere != (wants.count_ones() < rooms) {
+                    return fail("all rooms open to title", (rooms, wants));
+                }
+                nowhere += u32::from(!somewhere);
+            }
+        }
+    }
+    if nowhere == 0 {
+        return fail("nowhere to argue", nowhere);
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4058,7 +4094,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 106] = [
+    let checks: [(&str, &str, fn() -> Check); 107] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4165,6 +4201,7 @@ pub fn report() -> String {
         ("a ground for looking at acts", "#239", whoever_moves_a_loss),
         ("title that yields in want, beside title", "#240", title_that_yields),
         ("arguing against acting", "#241", arguing_or_acting),
+        ("one room kept open", "#242", one_room_kept),
     ];
     for (what, result, check) in checks {
         out += &match check() {
