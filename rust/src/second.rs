@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#216). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#217). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -2689,6 +2689,69 @@ fn kants_state() -> Check {
     Ok(cases)
 }
 
+/// May anybody be made to join a state? (#217): every way to divide up to six robots into states: no two are strangers exactly if there is one state, however many
+/// each state must have at least. Every way in which up to five may meet: if those that meet have to be in one state, whoever is linked by meetings is. And
+/// whoever judges every dispute is a party to some, from two robots up, while a judge from outside for each takes three.
+fn forced_joining() -> Check {
+    let mut cases = 0;
+    for robots in 1..=6usize {
+        for code in 0..robots.pow(robots as u32) {
+            let state: Vec<usize> = (0..robots).map(|i| code / robots.pow(i as u32) % robots).collect();
+            // Each way once: states are named in the order in which they come up.
+            if (0..robots).any(|i| state[i] > state[..i].iter().map(|s| s + 1).max().unwrap_or(0)) {
+                continue;
+            }
+            cases += 1;
+            let states = state.iter().max().unwrap() + 1;
+            let strangers = state.iter().any(|a| state.iter().any(|b| a != b));
+            if strangers != (states > 1) {
+                return fail("one state", state);
+            }
+        }
+    }
+    for robots in 2..=5usize {
+        let pairs: Vec<(usize, usize)> = (0..robots).flat_map(|a| (a + 1..robots).map(move |b| (a, b))).collect();
+        for meets in 0..1u32 << pairs.len() {
+            cases += 1;
+            // Joined pair by pair, until nothing changes; and linked by a walk from the first.
+            let mut state: Vec<usize> = (0..robots).collect();
+            for _ in 0..robots {
+                for (i, &(a, b)) in pairs.iter().enumerate() {
+                    if meets >> i & 1 == 1 {
+                        let low = state[a].min(state[b]);
+                        state[a] = low;
+                        state[b] = low;
+                    }
+                }
+            }
+            let mut linked = vec![0];
+            let mut next = 0;
+            while next < linked.len() {
+                for (i, &(a, b)) in pairs.iter().enumerate() {
+                    if meets >> i & 1 == 1 {
+                        for (from, to) in [(a, b), (b, a)] {
+                            if from == linked[next] && !linked.contains(&to) {
+                                linked.push(to);
+                            }
+                        }
+                    }
+                }
+                next += 1;
+            }
+            if (0..robots).any(|x| (state[x] == state[0]) != linked.contains(&x)) {
+                return fail("chain", (robots, meets));
+            }
+        }
+        let outside = pairs.iter().all(|&(a, b)| (0..robots).any(|j| j != a && j != b));
+        let one_for_all = (0..robots).any(|j| pairs.iter().all(|&(a, b)| j != a && j != b));
+        cases += 1;
+        if one_for_all || outside != (robots > 2) {
+            return fail("judges", robots);
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -2973,7 +3036,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 81] = [
+    let checks: [(&str, &str, fn() -> Check); 82] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -3055,6 +3118,7 @@ pub fn report() -> String {
         ("the duty to rescue", "#214", duty_to_help),
         ("bread for the starving", "#215", starving),
         ("Kant on whose will binds", "#216", kants_state),
+        ("forced joining", "#217", forced_joining),
     ];
     for (what, result, check) in checks {
         out += &match check() {

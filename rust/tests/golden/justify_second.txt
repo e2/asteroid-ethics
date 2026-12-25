@@ -82,6 +82,7 @@ results proved in Lean, written a second time and tested over small cases
   the duty to rescue                               #214        holds in all 2048 cases
   bread for the starving                           #215        holds in all 890 cases
   Kant on whose will binds                         #216        holds in all 5467 cases
+  forced joining                                   #217        holds in all 1380 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

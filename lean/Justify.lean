@@ -20560,3 +20560,54 @@ theorem stranger {R : Type} (hinders force strange : R → R → Prop) (only : �
   ⟨only y x (join y x (both x y s)), only x y (join x y s)⟩
 
 end AE.Kant
+
+/-! ## May anybody be made to join a state? (#217)
+
+`same x y`: `x` and `y` are in one state.
+* What one is bound to by agreeing, one wouldn't be bound to had one refused; where it comes to the same, it isn't the agreement that binds (`no_way_out`).
+* If strangers may be made to join each other, no two states are left (`one_state`); if only those that meet, the same, along a chain of neighbours (`chain`).
+* If it is enough to be in some state, each may be its own, and all stay strangers (`own_state`); if in one with somebody else, pairs will do, and strangers are left as before (`pairs`).
+* Whoever judges every dispute is a party to some of them (`final_judge`); a judge from outside for each dispute takes three, and no state (`outside_judge`). -/
+
+namespace AE.Join
+
+/-- Bound by agreeing: bound if it said yes (`true`), and not if it said no. -/
+def ByWord (bound : Bool → Prop) : Prop := bound true ∧ ¬ bound false
+
+/-- **No way out**: whoever is bound though it refuses isn't bound by its word. -/
+theorem no_way_out (bound : Bool → Prop) (anyway : bound false) : ¬ ByWord bound := fun h => h.2 anyway
+
+variable {R : Type}
+
+/-- **One state**: that no two are strangers is that all are in one. -/
+theorem one_state (same : R → R → Prop) : (¬ ∃ x y, ¬ same x y) ↔ ∀ x y, same x y :=
+  ⟨fun h x y => Classical.byContradiction fun n => h ⟨x, y, n⟩, fun h ⟨x, y, n⟩ => n (h x y)⟩
+
+/-- Joined by a chain of robots, each of which meets the next. -/
+inductive Linked (meets : R → R → Prop) (x : R) : R → Prop
+  | here : Linked meets x x
+  | next {y z : R} : Linked meets x y → meets y z → Linked meets x z
+
+/-- **A chain**: if those that meet have to be in one state, so have all that are linked by such meetings. -/
+theorem chain (meets same : R → R → Prop) (self : ∀ x, same x x) (trans : ∀ x y z, same x y → same y z → same x z) (join : ∀ x y, meets x y → same x y) (x y : R) (l : Linked meets x y) : same x y := by
+  induction l with
+  | here => exact self x
+  | next _ m ih => exact trans _ _ _ ih (join _ _ m)
+
+/-- **Its own state**: each in one of its own, everybody is in some state, and any two are strangers. -/
+theorem own_state : ∃ state : R → R, (∀ x, ∃ s, state x = s) ∧ ∀ x y, x ≠ y → state x ≠ state y := ⟨id, fun x => ⟨x, rfl⟩, fun _ _ n => n⟩
+
+/-- **Pairs**: everybody shares a state with somebody else, and everybody has strangers. -/
+theorem pairs : ∃ state : Nat → Nat, (∀ x, ∃ y, y ≠ x ∧ state y = state x) ∧ ∀ x, ∃ y, state y ≠ state x := by
+  refine ⟨fun x => x / 2, fun x => ⟨if x % 2 = 0 then x + 1 else x - 1, ?_, ?_⟩, fun x => ⟨x + 2, ?_⟩⟩
+  · split <;> omega
+  · simp only []; split <;> omega
+  · simp only []; omega
+
+/-- **A final judge is a party**: whoever judges every dispute judges its own, as soon as there is somebody else. -/
+theorem final_judge (judge : R) (two : ∃ y, y ≠ judge) : ¬ ∀ x y, x ≠ y → judge ≠ x ∧ judge ≠ y := fun h => two.elim fun y n => (h judge y n.symm).1 rfl
+
+/-- **A judge from outside**: among three, each dispute can have a judge that is no party to it. -/
+theorem outside_judge : ∃ judge : Fin 3 → Fin 3 → Fin 3, ∀ x y, x ≠ y → judge x y ≠ x ∧ judge x y ≠ y := ⟨fun x y => 0 - x - y, by decide⟩
+
+end AE.Join
