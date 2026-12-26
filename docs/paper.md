@@ -103,14 +103,21 @@ This is the first of two arguments, and the one that asks least. paper-short.md 
    goes on whatever its target does doesn't (`late_unheard`). Where every rule leaves somebody without, it yields (`somebody_left`, #198). How much force is a question apart (section 4).
 4. **A prohibition needs an answer.** One may be heard and nothing come of it (`heard_unmoved`). But let what a rule says of an act turn only on what tells against the act, and on whether one could object by it (R37). Then a rule that forbade one thing for nothing would forbid every way of objecting (`answers_follow`, #204). So the burden is on whoever forbids. The same is asked of what is done
    to a body (`stopped_iff`, #197). *Who may refuse:* whoever lets something tell for an act as well, and permits just what is needed to object (`only_that`).
-5. **The answer that counts** is that one would stop a use begun when nothing told against it, and not let go (R35). Then first possession is the only rule (`title_only`, #194), and nobody may be seized for keeping its own or not serving (`no_tribute`). *This is where the argument for goods is exposed.* Openness doesn't choose the answer (#205). It shuts out a mere wish and "not everyone has agreed", which leave nobody
-   a way to object; it stops need at the body, and title at the castaway, who may not be put out where it can't live; and above that floor any answer passes (`floor`). The answer is close to its conclusion, and can be traded for four conditions that name neither an answer nor a first user (`four_conditions`, #199). *The rivals:* need that overrides it, which R31 leaves out, and which can't end a use that was rightly begun even without R31 (`lasts`, #273); ownership in common with places left
-   free, left out by R27; and a claim on what others have to spare, which is a cap on what anyone may use, or falls on whoever saved (`bound_iff`, `saver_pays`, #207). A cap can be kept without using anybody (`unprotected`), but one that serves everybody falls as others come, and rewards whoever makes more of them (`arrival_lowers`, `heads_pay`, #211); mended, it is title from an equal start. That rival stands: it serves whoever is there and slow, and leaves whoever comes a day after the count with nothing (`by_arrival`, #212).
-   *What the answer rests on.* Not on what every claimant has granted, which speaks of bodies and can't tell two rules on goods apart (`silent_on_goods`, #262). It does follow for whoever asks to be let alone with what it has: if no act of another's changes whose a thing is, and what nobody has is its next user's, first possession is the only rule (`let_alone_title`). What stays open even then is need at the first taking, the proviso. At its nearest to acts it says "you leave me worse off than if you had never come" (Nozick 1974: 178–182), which R31 as worded doesn't exclude. But that settles nothing (#268). Where there isn't enough for the uses of both, the owner can say the same of the stranger (`each_other`); where there is enough, the thing is open to the stranger anyway (`open_anyway`). What is left is to weigh the two losses, which is title that yields in want (§9). And a rule that treats both alike and settles every case has to come back to who had the thing before, at the latest where both stand to lose alike (`says_nothing`, `never_alike`). So need can be put before first use, and not in its place. Put there, it is a line between losses, and whoever wants it has to say why the line lies where it does (#269). Title draws none. Apart from its opposite it is the only rule by which nobody's leave ends without an act (`first_or_newcomer`, `ends_by_nobody`): so R31 stands between the two. It doesn't stand there alone once the first has rightly begun: if whoever may begin to argue from a thing may finish whatever happens (R17, R19), and the verdict doesn't turn on who argues (R23), nothing that merely happens ends a use (`no_matter_what`, #273). What is left to R31 is want that is there before anybody has begun (`need_first_meets`). Five forms of need stand; criticisms.md §7 lists them all.
+5. **The answer that counts** is that one would stop a use begun when nothing told against it, and not let go (R35). Then first possession is the only rule (`title_only`, #194), and nobody may be seized for keeping its own or not serving (`no_tribute`). *This is where the argument for goods is exposed.* Openness doesn't choose the answer (#205). It shuts out a mere wish and "not everyone has agreed", which leave nobody a way to object. It stops need at the body, and title at the castaway, who may not be put out where it can't live. Above that floor any answer passes (`floor`).
+
+   *What the answer rests on.* It is close to its conclusion. It can be traded for four conditions that name neither an answer nor a first user (`four_conditions`, #199), and it follows for whoever asks to be let alone with what it has (`let_alone_title`, #262). It doesn't follow from what every claimant has granted, which speaks of bodies and can't tell two rules on goods apart (`silent_on_goods`).
+
+   *The rivals.* Ownership in common with places left free is left out by R27. A cap on what anyone may use falls as others come, and rewards whoever makes more of them (`arrival_lowers`, `heads_pay`, #211). Mended, it is title from an equal start, and that stands: it serves whoever is there and slow, and leaves whoever comes a day after the count with nothing (`by_arrival`, #212).
+
+   *Need* is the strongest. It can be put before first use and not in its place: a rule that treats both alike and settles every case has to come back to who had the thing before (`says_nothing`, `never_alike`, #269). Once somebody has rightly begun, need can't end its use, if whoever may begin to argue from a thing may finish whatever happens (R17, R19) and the verdict doesn't turn on who argues (R23) (`lasts`, `no_matter_what`, #273). What is left is want that is there before anybody has begun: "what nobody has goes to those in want first" meets those conditions (`need_first_meets`), and only R31 or R27 stands against it. Nozick's proviso (1974: 178–182) says it so that it speaks of an act, "you leave me worse off than if you had never come", but where there isn't enough for both the owner can say the same (`each_other`, #268). Criticisms.md §7 lists the forms of need that stand.
 6. **Title lasts,** if a pause doesn't end a use (R36). Whoever ends another's claim has to be sure that the use is over (#156), and short of its user's word whatever is seen might be a pause (`only_word`, #195). If any pause ended a use, the other's first reply would end the one an argument is made from (`reply_ends`), and if replies are let pass, and other uses are treated as arguing is (R23), none does (`from_replies`, #201). *Who may refuse:*
    whoever holds that an argument can be finished elsewhere, which denies R13(b). *That answer has a price (#263).* Given every time, it lets nobody finish (`never_said`), so it must stop after some number of moves (`must_stop`). And others can't tell whether elsewhere will do: if whoever moves a speaker has to be sure of it, it may do so only by the speaker's word (`by_its_word`), and what one has in its own right and has once said is its own stays so until it lets go (`let_me_have`). That needs neither R13(b) nor R17, R23 or R36. It is said of what one has rightly: a borrower or a thief can't keep a thing by talking on (`one_rule`, #267). Others may use a thing meanwhile, if they spoil nothing and give way (#113).
 
-What nobody claims to be right isn't reached by this: whoever uses a rule and claims nothing for it contradicts nothing (`still_used`), and may be judged by the rules that others can claim. For the body there is a second route, which does reach it. That one didn't know the law is no excuse, but only where one could have known. So let a norm bind only whom it leaves able to find it out and to check it, whatever others may lawfully do (R38, #213). Then any norm that binds everybody leaves each its body, whichever norm is right (`binds_all`): to leave another's body alone is wrong by none of them, and to take it is wrong by each (`safe_either_way`). *Who may refuse:* whoever holds that a norm binds some and leaves the others outside it (`outlaw`), who then do no wrong by resisting; whoever holds that it is enough to be told; whoever holds that one is left less able by being kept from what one *needs*, and not only by losing what one is using, as we read it (`kept_out`, #243), though then no norm binds two where there is one seat (`one_seat`); and whoever holds that no norm binds anybody, and then has no complaint against being stopped. That last view is outside this paper, which asks what a norm for everybody must be like if there is one: that it would excuse any atrocity is its price and no refutation, and that no norm has been proved is no proof that there is none. Nor does the paper prove that there is such a norm, and it gives nobody a duty to look for it (`search_unasked`). *Is the silent one a gap in the argument?* Not for the question whether the model can be denied: to object is to claim, so whoever puts a rival rule for all has granted bodies in putting it (`every_critic`), and whoever claims nothing has put none (`not_a_critic`, #265). Habermas (1990: 99–102) sees the same way out and closes it by the fact that people can't leave the practice of giving reasons for long. A robot might, and we leave it open. That arguing can't be argued away (`no_standing_reason`) gives nobody a duty to argue. Put on 1260 situations with the rules of force, steps 3 to 6 as first written clashed in 58, and with four repairs in none (#196); the repairs were chosen so that the rules fit.
+What nobody claims to be right isn't reached by this: whoever uses a rule and claims nothing for it contradicts nothing (`still_used`), and may be judged by the rules that others can claim. That is no gap for the question whether the model can be denied. To object is to claim, so whoever puts a rival rule for all has granted bodies in putting it (`every_critic`), and whoever claims nothing has put none (`not_a_critic`, #265).
+
+For the body there is a second route, which does reach the silent. That one didn't know the law is no excuse, but only where one could have known. So let a norm bind only whom it leaves able to find it out and to check it, whatever others may lawfully do (R38, #213). Then any norm that binds everybody leaves each its body, whichever norm is right (`binds_all`). *Who may refuse:* whoever holds that a norm binds some and leaves the others outside it (`outlaw`), who then do no wrong by resisting; whoever holds that it is enough to be told; whoever counts being kept from what one needs as being made less able (`kept_out`, #243), though then no norm binds two where there is one seat (`one_seat`); and whoever holds that no norm binds anybody, and then has no complaint against being stopped. That there is such a norm isn't proved here, and nobody is given a duty to look for it (`search_unasked`).
+
+Put on 1260 situations with the rules of force, steps 3 to 6 as first written clashed in 58, and with four repairs in none (#196); the repairs were chosen so that the rules fit.
 
 **The two arguments** agree on the body and on first possession. They aren't independent, since both start from what arguing needs and both use openness. But they are exposed in different places: the first, for goods, in which answer counts, and the second in what a proposal is said to presuppose (R2, R17) and in the bridge from failing the test to being unjustified (section 9).
 
@@ -278,110 +285,41 @@ These results use the self-application test, the second of the two arguments (§
 
 ## 4. Force
 
-With degrees of force (nothing, restraint, threat, strike), the presupposition must say what an aggressor
-can object to. Under the reading that it can't object to force up to its own act's degree, and the reading
-that one may resist being silenced (enforceability), proportionate defence is the unique standard that
-passes the test and is enforceable, at any scale of force and for any number of robots (`window`,
-`proportionate_onlyN`). Forfeiture of all protection fails the test; no force at all is unenforceable.
-Excess force on a body (beyond the act's degree) is refuted under every duration of the exemption
-(`excess_fails_lasting`, `excess_fails_settled`). In goods the split differs: a surcharge, more than the
-damage, is refuted under R7 and R7″ and passes under R7′ (#17, #35); force after the act up to its degree turns on that duration, as follows. Kinsella's estoppel (1996b, 1997) licenses force proportionate
-to the act after it has ended; whether that is consistent turns on how long the exemption lasts. If an
-aggressor can't object to force up to its act's degree only while it acts, proportionate defence is the
-only rule that passes and is enforceable, and estoppel fails on that reading: an aggressor that restrained once and
-then stopped may object (`now_unique`, `estoppel_fails_now`). If the exemption lasts, estoppel passes
-too, and the test alone selects nothing between it and defence (`lasting_not_unique`). One claim about action does: if force
-against an act falls first on the act, and only what goes beyond it on the rest of the body (F10), then a reading passes exactly when it
-takes no more than the act (`clean_iff`), and late force and late restraint take what isn't the act (`lasting_spills`, `restraint_spills`; #94).
-That moves the premise rather than removing it: proportion is then a claim about what force takes. And where the act shares means with the
-aggressor's own dialogue, as it must if the whole body argues, one reading is still needed: what an aggression engages isn't protected while it
-engages it (`whole_body`, `except_exact`, `lasting_rival`; #107). Enforceability asks for some such reading (`enforce_opens`), and a narrower one passes too:
-necessity, only the least of what the act engages that stops it (`need_stops`, `wide_spare`; #116). We adopt the narrower (R29, #118), so the act's degree is a ceiling, not an entitlement. Most of it needs no
-premise made for defence: if a forbidden act changes no permitted use (R21, which also lets title outlast a taking), a victim with no way left but force may use some (`some_force`). The attacker keeps its arguing by stopping, so only its arguing while attacking loses
-protection (`both_iff`, `attack_unshielded`, #160). The road from objections gives the same limit in time (§9, #196). Killing follows as well, for a grave wrong that nothing less stops, since whoever does only what it may is never killed (`lethal_only`, `both_keep`, #162). How grave the wrong must be doesn't follow from this (`no_ceiling`), but from two premises already in use, that nobody is deprived of what it argues from (R18) unless every choice deprives someone (R20): killing is only for a wrong that would deprive someone of arguing, never for goods (`lethal_ceiling`, `goods`, #164). Whoever seizes another's body leaves it open where that will end, and the doubt is its own, so the victim may treat it as deadly; a thief of goods alone doesn't (`open_only`, `thing_and_body`, #166). Compared kind by kind, force may take no kind of loss that counts and that the wrong wouldn't cause, which is R7's bound where kinds come in one order (`proportion`, `up_to_degree`, #167); we count what no goods can answer, so a thief may be held and not maimed. What force takes from somebody is what it would have had without the forbidden act that is being stopped (#236, #237). So a starving one may be kept from another's bread, which puts it back where it would have been (`put_back`), and may not be shot for it, which takes the time it still had (`shot`). Only that act is left out: to leave out old wrongs too would make an outlaw of whoever lives thanks to one (`outlawed`). *Who may refuse:* whoever tells the loss with the wrong already done. Then somebody that starves may not be stopped (`starving`). That contradicts nothing, but a wrong gets its doer a protection it hadn't before (`got_by_wrong`), and an offer to sell then counts only up to the owner's loss, which is a cap on prices (`fair_only`, #235). The price of our measure is that somebody may starve beside a full store, and its owner has wronged nobody. We know no argument that shows this to be wrong without a premise about need, since what any norm for all must be like fits need and title alike (`proves_neither`, #238). For the same reason it doesn't show that need doesn't count: that is R31. Nor does killing one that has no choice (`no_choice`): a danger that has done no wrong may be held by the least that works and never killed, at the price of its victims where that isn't enough (`blameless_only`, `price`, #163). In doubt a
-defender may take up to the least known to be enough, and otherwise a milder option rules out a stronger one only if it does as well in every way things may be, for the defender too (`sure_rules_out`, `never_undefended`, #171). It is judged by what could be told at the time (`doubt_widens`, `known_narrows`).
-Before any of this comes whoever has no part in it. It made none of the doubt, so whoever acts at its cost must be sure to leave it no worse off than the attack would (`must_be_sure`, #174). A victim may then defend itself exactly where something that is clear
-of others in this way might work (`defended_iff`). The price is high: an attacker in a crowd may often not be shot at. People can agree beforehand to take such a risk for each other. The fullest case for the lasting
-exemption is Kinsella's (1992, 1996b). His argument has the form of our test, was there long before it, and agrees with it on defence, on proportion and on who may be met with force. By our
-premises its three steps on time leave both readings standing, his and ours: a change of mind admits the act was wrong, not that force
-after it is permitted; a norm's sanction can be defence and restitution, which is enforceability; and the
-exemption ends with the act, not with a moment (literature.md KE4–KE6). What would select it is the premise
-that an act states its author's view and binds it later, a ground for R7′ stated for acts; the model encodes
-R7′ as a reading (`PassesLasting`). Encoded too, the ground decides nothing alone: an act's claim that lapses
-as a dialogue does under openness, when its author lets go of what it used, gives exactly the exemption
-while it acts, and only a claim that never lapses gives the lasting one (`ae justify force`). Rothbard's "two teeth for a tooth"
-and excess force (beyond the act's degree) fail under both (`ae justify force`). So does an outlaw rule, under which a robot that has
-struck may be struck at any later time: it is estoppel at the top degree, refuted under R7 and consistent
-only under R7′ (`outlaw_fails_now`, `outlaw_lasting`). A threat may be answered with a threat, never
-a pre-emptive strike (`threat_answer`), and against a robot that has done nothing no force survives,
-whatever it could do (`capability_refuted`). A threat lasts as a mere threat until its author refuses to stand down. If whoever stands down when asked is to be safe, and nobody is to be left
-helpless, one rule is left: strike only one that is armed, was asked, didn't stand down, and can't be stopped by less (`stand_down_only`, #146). We add an exception where waiting for the answer would clearly
-cost a life (`hurry_only`, `hurry_price`, #150). A threat in words alone, to take a life later unless something is handed over, is no ground to strike (`later_isnt_now`), but we read it as an attack begun, so its author may be held while it is open that it will carry it out (`held_while_open`, #176). The danger must then be the other's own doing. If its being permitted to strike counted as danger, two that mean no harm might each strike (`fear_feeds`). Prudence agrees: in the engine, a society whose units strike
-first under uncertainty fails in every scenario (kernel.md §9.3). A wall that threatens no one is never
-an aggression. A counter-threat kept up after the threat ends is one under R7, so an armed peace that never
-stands down is just only under the lasting exemption (`ae justify force`, deterrence; `armed_peace_lasting`,
-`armed_peace_now`, every length). Read proportion as a bound over time, so that the force an aggressor
-meets, summed, is at most what it used. Then, with enforceability, proportionate defence is again unique,
-and estoppel survives only as defence deferred (`sum_unique`, `estoppel_fails_sum`). That reading is not
-forced by the test, so it narrows the duration convention without settling it. Each wrong is answered once: an act that takes in answer
-needs an earlier wrong by its target to the one it is done for, answers never come to more than the wrong (`right_iff`, `never_over`, #114), and where each side claims to answer
-the act before, the verdicts alternate, so a feud has a first wrongdoer (`feud`). Defence needs no declaration (`stop_right`); whose claim is met has to be named only where one
-acts for another (`acts_dont_tell`). What is owed is the victim's loss with the taking left out of the
-record: the thing with its growth (`fruits_return`), and a like use for as long as it was withheld (`rounds_kept`, #115). Where the loss hangs on choices never made, no amount is both never a surcharge and always
-enough (`both_iff`), and liability up to the damage permits only what is lost in every course (`certain`): a hoped-for sale adds nothing (`hoped_sale`). More than that takes the wrongdoer's consent, by handing
-the disputed part to an arbiter beforehand, since a promise to accept a verdict doesn't bind by itself (section 5). It has a reason to only as far as closing the matter is worth something to it, as when others won't deal with it meanwhile
-(`agrees_upto`, `whole_iff`, #120); an insured sum needs no verdict (`agreed_sum`). Title, uses in the meantime, claims, answers and force hold together in one
-model (#117) once one clash is settled: a debtor and its creditor can't both be secure in the same place, so the debtor gives way until the claim is used up (`debtor_waits`, `books`, `right_safe`). Liability has a ground: on every other rule either someone who did no wrong bears part of the loss or someone
-gains by it (`falls_on_doer`, `else_innocent`, `else_gain`, #124), though it takes entitlement to be to rounds of use and not only to a thing. Harm to a body can't be answered from the wrongdoer's
-body once the act is over (`no_body_answer`, #119). If liability is read to cover it, what is owed in goods is the cost of the cheapest remedy that gives back or stands in for what was lost (`owed_exists`); what nothing gives
-back has no certain price (`beyond_repair`, `no_price`), so for a death the certain loss may be nothing. With two goods, restitution in kind is required, and seizing an
-aggressor's other goods while it withholds what it took is consistent if the exemption covers its goods.
+The rules themselves are in [rules.md](rules.md), one table for everybody and every act. This section says what they rest on.
 
-While it is open whether an attack on a life is over, holding its doer is still defence (`hold_only`, #169). The doubt has to be one that the holders can't settle: if they tie someone up and go away, nobody looks, and the doubt is no longer the attacker's (`nobody_looks`,
-#173). Going away doesn't end their part in the hold, so they have to see that it is let go in time (`in_time`), and may leave it otherwise only if it attacked a life and nothing else keeps them as safe (`go_only`).
+**Proportion.** Let force come in degrees (nothing, restraint, threat, strike), and let an aggressor be unable to object to force up to its own act's degree. Let one be free to resist being silenced (enforceability). Then proportionate defence is the only standard that passes the test, at any scale of force and for any number of robots (`window`, `proportionate_onlyN`). Forfeiture of all protection fails; no force at all can't be enforced. Excess force on a body is refuted however long the exemption lasts (`excess_fails_lasting`, `excess_fails_settled`), and so is Rothbard's "two teeth for a tooth".
 
-Together these rules come to five questions (#177). Is nobody uninvolved left worse off? Is there something to stop: surely now, or, for a hold, perhaps only paused, if that doubt is of the attacker's making? Does the force take no kind of loss the danger wouldn't?
-Does nothing milder do as well? And is it not to be killed for what is surely not its own doing? Written one by one, nine pairs of the rules clashed, in 17 of 576 cases, and three repairs end that (`clear_clash`, `own_clash`, `hold_clash`); none of the questions is idle (`none_idle`).
+**Why one may resist at all.** Most of it needs no premise made for defence. If a forbidden act changes no permitted use (R21), a victim with no way left but force may use some (`some_force`). The attacker keeps its arguing by stopping, so only its arguing while attacking loses protection (`both_iff`, #160). The degree of the act is a ceiling and not an entitlement: one may take the least that stops it (R29, `need_stops`, #116, #118).
 
-Another duration ends the exemption when the aggressor settles, its victims made whole or pardoning it
-(R7‴), and after the act covers restraint only. That cap is part of the reading, not a result: the test
-doesn't select it, and uncapped, late force up to the unsettled degree passes as well (`cap_not_selected`). For attacks on a life the
-same cap has a ground without R7‴, as just said (docs/open.md, 012).
-It lies between the other two (`settled_nest`). Under it an aggressor may be held (restrained) until it settles,
-and nothing more: incapacitation passes, a later strike is refuted, and so is late force for good once it
-settles. Defence and incapacitation are both consistent, so nothing is selected (`settled_not_unique`). A
-mistaken custodian is itself an aggressor, whatever it believed, and is held to the same rule. The test alone passes
-all three durations, so without F10 an a priori model must still choose. Common ground, the answer every reading
-permits, wrongs no one where the wider reading only permits more. If the wider reading makes the answer
-owed to the victim, a premise about that reading, then unless the aggressor pays or the victim pardons,
-common ground leaves the claim standing, and every resolution leaves a wrong under some reading
-(`owed_dilemma`). A stated premise, the aggressor's risk (R15), puts that wrong on the aggressor, no further
-than restraint until settlement or liability up to the damage. Its grounds are that every reading agrees
-it aggressed and that it alone could have avoided the dispute. They show that the presumption protecting
-the possibly innocent has nothing to protect, not that the aggressor is liable to the disputed answer, so
-R15 stays a premise (premises.md #53; its cost in `ae variation mixed`). It needn't be a separate one: that a wrong changes nobody's entitlement but
-its doer's, which carries liability, gives R15 and its bound if it holds of doubts as well as losses (`kept_iff`, `widest`, #179). A weaker test over resolutions, that
-no robot innocent under every reading bears a wrong under any, forces R15's verdict exactly where an answer is
-owed, over every resolution, and leaves the rest open (`passes_iff`). Where the act itself is disputed
-there is no common aggressor, and contracts settle it for those who sign them (`covenant_never_grows`).
+**How far.**
+- *Killing* follows for a grave wrong that nothing less stops (`lethal_only`, #162), and only for a wrong that would deprive somebody of arguing, never for goods (`lethal_ceiling`, #164). Whoever seizes another's body leaves it open where that will end, and the doubt is its own (`open_only`, #166).
+- *Kinds of loss.* Force may take no kind that counts and that the wrong wouldn't cause (`proportion`, #167). A thief may be held and not maimed.
+- *Loss from what?* What force takes is what one would have had without the forbidden act that is being stopped (#236, #237). So a starving one may be kept from another's bread, which puts it back where it would have been (`put_back`), and may not be shot for it (`shot`). Whoever tells the loss with the wrong already done contradicts nothing, but lets a wrong get its doer a protection it hadn't before (`got_by_wrong`). The price of our measure is that somebody may starve beside a full store.
+- *Those with no choice.* A danger that has done no wrong may be held by the least that works and never killed, at the price of its victims where that isn't enough (`blameless_only`, `price`, #163).
+- *Others.* Whoever acts at the cost of somebody with no part in it must be sure to leave it no worse off than the attack would (`must_be_sure`, #174). So an attacker in a crowd may often not be shot at. People can agree beforehand to take such a risk for each other.
 
-Compensation for a good the aggressor destroyed comes after the act, so it is refuted if the exemption
-ends with the act (`ae justify compensation`). It doesn't need the lasting exemption, though: a liability
-reading (R7″), under which the exemption lasts for the aggressor's goods up to the damage, permits
-compensation and still refutes a surcharge in goods. On a body that reading is R7, since force restores
-nothing. Whoever holds compensation owed gives up R7, and the choice left is between liability and the
-lasting exemption. Reading an unpaid debt as an act that continues doesn't derive either: on a body it
-turns R7 into until-settlement without the cap, and with payment final the goods rule coincides with
-liability by definition, which the runs check in the code, not in the argument (premises.md #54; open
-questions 011 and 012). Whose force an aggressor can't object to is settled while it acts: anyone's,
-since otherwise an aggression on a robot that can't answer can't be stopped. After the act, whether a
-lasting exemption is against anyone (so strangers may use force after the act, up to its degree) or the victim only (Rothbard) is a
-convention (`ae justify strangers`). Dominiak, Wysocki and Wójtowicz (2023) argue for anyone from
-estoppel; the model reaches anyone while the act lasts from enforceability alone, and leaves the scope after
-it open. Their referee's worry, that the first to answer after the act exhausts what the victim could answer or forgive,
-is the summing problem: one responder at a time passes, the victim first being one such rule. An aggression's degree may count its consequences (a taking of
-sustenance that silences its victim graded as a strike) or not; a need can't count as an aggression
-(`ae justify consequences`).
+**In doubt** a defender may take up to the least known to be enough; otherwise a milder option rules out a stronger one only if it does as well in every way things may be (`sure_rules_out`, `never_undefended`, #171). It is judged by what could be told at the time (`doubt_widens`).
+
+**Threats.** A threat may be answered with a threat, never with a first strike (`threat_answer`), and against a robot that has done nothing no force survives, whatever it could do (`capability_refuted`). If whoever stands down when asked is to be safe, and nobody is to be left helpless, one rule is left: strike only one that is armed, was asked, didn't stand down, and can't be stopped by less (`stand_down_only`, #146). We add an exception where waiting for the answer would clearly cost a life (`hurry_only`, #150). A threat to take a life later is no ground to strike (`later_isnt_now`); its author may be held while it is open that it will carry it out (`held_while_open`, #176).
+
+**After the act.** Kinsella's estoppel (1992, 1996b, 1997) licenses proportionate force after the act has ended. His argument has the form of our test, was there long before it, and agrees with it on defence, on proportion and on who may be met with force. Whether it holds here turns on how long the exemption lasts, and the test alone doesn't say:
+
+| The exemption lasts | Passes besides defence | Refuted |
+|---|---|---|
+| while the aggressor acts (R7) | nothing (`now_unique`) | force after the act (`estoppel_fails_now`), compensation |
+| for its goods up to the damage (R7″) | compensation | a surcharge, force on the body after the act |
+| until it settles (R7‴) | holding it (`settled_not_unique`; the cap at restraint is part of the reading, `cap_not_selected`) | a later strike |
+| for good (R7′) | estoppel (`lasting_not_unique`), an outlaw rule (`outlaw_lasting`) | force beyond the act's degree |
+
+What would select the last is the premise that an act states its author's view and binds it later. The model takes it as a reading. One claim about action decides the other way: if force against an act falls first on the act, and only what goes beyond it on the rest of the body (F10), late force and late restraint take what isn't the act (`lasting_spills`, `restraint_spills`, #94). The road from objections gives the same limit in time (#196). Where readings differ over the answer to what each counts as an aggression, the aggressor bears it, up to restraint until settlement or liability for the damage (R15, #53, #179).
+
+**Holding.** While it is open whether an attack on a life is over, holding its doer is still defence, whatever the duration (`hold_only`, #169). The doubt must be one that the holders can't settle (`nobody_looks`), and they have to see that the hold ends in time (`in_time`, #173).
+
+**What is owed.** The victim's loss, told by leaving the taking out of the record: the thing with its growth (`fruits_return`) and a like use for as long as it was withheld (`rounds_kept`, #115). Where the loss hangs on choices never made, only what is lost in every course may be taken (`certain`); more takes the wrongdoer's consent, which it has a reason to give as far as closing the matter is worth something to it (`agrees_upto`, #120). On every other rule somebody who did no wrong bears part of the loss, or somebody gains by it (`falls_on_doer`, `else_innocent`, `else_gain`, #124). Harm to a body can't be answered from the wrongdoer's body once the act is over (`no_body_answer`, #119); what nothing gives back has no certain price (`no_price`), so for a death the certain loss may be nothing.
+
+**Do the rules fit together?** They come to five questions (#177). Is nobody uninvolved left worse off? Is there something to stop, or a doubt of the attacker's own making? Does the force take no kind of loss the danger wouldn't? Does nothing milder do as well? And is nobody killed for what is surely not its own doing? Written one by one, nine pairs of the rules clashed, in 17 of 576 cases, and three repairs end that (`clear_clash`, `own_clash`, `hold_clash`); none of the questions is idle (`none_idle`). Title, uses in the meantime, claims, answers and force hold together in one model (#117) once a debtor gives way until the claim is used up (`debtor_waits`). Each wrong is answered once (`never_over`, #114), and where each side claims to answer the act before, the verdicts alternate, so a feud has a first wrongdoer (`feud`).
+
+**Left to convention.** Whether a lasting exemption is against anyone or the victim only (Rothbard; Dominiak, Wysocki and Wójtowicz 2023 argue for anyone), and whether an aggression's degree may count its consequences (`ae justify strangers`, `ae justify consequences`; open questions 011 and 012). While the act lasts anyone may stop it, since otherwise an aggression on a robot that can't answer couldn't be stopped.
 
 ## 5. Contracts
 
@@ -550,219 +488,60 @@ Two more concern the limits of defence (kernel.md §9.6, §9.13):
 
 ## 8. Earlier replies, made exact
 
-The model doesn't only answer critics. It also builds on those who defended argumentation ethics before it, confirming
-what they argued and naming the premises their arguments rest on. Eabrasu (2009) replies to the critiques of Terrell (2000), Godefridi (2004) and
-Murphy and Callahan (2006). Each of his replies holds in the model, but each rests on a premise it doesn't
-name (literature.md):
-- against conscription, that the contradiction concerns the conditions of a claim, so absent persons are
-  covered: this holds given that counterfactual dialogues count and that dialogues don't lapse (R1, R4);
-- against "faith, not logic": the uniqueness is proved, but from R1–R3;
-- against the slave who argues: his reply turns on whether a coerced act is its author's, which the model
-  finds to be a reading (duress) and not something arguing forces (ledger #25);
-- that universality and the criterion of membership are separate questions: for beings that can argue,
-  the model needs no criterion. A norm that treats one robot worse than another in the same position is
-  refuted, because the verdict commutes with every renaming of the robots (`impartial`). Only the boundary
-  of who can argue is left, which the drone results address.
+The model builds on those who defended argumentation ethics before it, confirming what they argued and naming the premises their arguments rest on. literature.md takes each claim by itself, with its page.
 
-Where Eabrasu leaves force after the act to a separate theory, the model decides it given a reading of the
-exemption's duration (section 4). Van Dun (2009) lists the alternatives to self-ownership two arguers
-might consider (each owns itself, each the other, one both, both both, no one either) and finds only
-self-ownership "argumentatively robust"; the model makes his list exhaustive, every norm of the model's form (who may use each resource after
-each history: one robot, anyone or no one) over every history, and the conclusion a theorem. It parts with him on outlaws: forfeiting all protection fails the
-test, while proportionate force to recover what was taken is permitted for as long as it is withheld.
+**Defenders.** *Eabrasu* (2009) replies to Terrell (2000), Godefridi (2004) and Murphy and Callahan (2006). Each reply holds in the model, on a premise he doesn't name: that absent persons are covered, on R1 and R4; that the argument is logic and not faith, on R1–R3; and the slave who argues, on a reading of duress (ledger #25). His point that universality and the criterion of membership are separate questions is confirmed: a norm that treats one robot worse than another in the same position is refuted, since the verdict commutes with every renaming (`impartial`).
+*Van Dun* (2009) lists the alternatives to self-ownership two arguers might consider and finds only self-ownership "argumentatively robust". The model makes his list exhaustive and the conclusion a theorem. It parts with him on outlaws: to forfeit all protection fails the test.
 
-Slenzok (2022, 2026) gives a full recent defence, and this model owes several of its questions to it. He reads argumentation
-ethics as a theory of conflict-freedom, grounded in Apel's indefinite community of arguers. That community is what the
-model calls R1: dialogues never held count. Here R1 isn't taken from a theory of truth: for a good, it is the verdict of every
-standard that passes its own test and starts afresh; for bodies, that a dialogue prevented by force counts is part of
-the definitions. Slenzok points out that consistency alone would allow one person to own all mankind, and that
-the universal community is what forbids it (2022, p. 59). The model bears this out: one decision-maker for
-everything is refuted, for any number of robots ("sovereign", ledger #23). His ventilator example, a right to care for
-two patients with one ventilator, comes back as a result: when withholding counts as prevention, no norm survives
-(ledger #26). His reply to the slave who argues, by way of Hohfeld's correlates, holds once two further cases are
-excluded, a right that is no one's and one that is everyone's, which the model does; freeing the slave after the debate
-needs R1 and R4. Two questions he raises have answers here: joint ownership by agreement gives no title
-(ledger #28), and labour differs from first possession only as a convention about abandonment (ledger #29).
+*Slenzok* (2022, 2026) gives a full recent defence, and this model owes several of its questions to it. He grounds argumentation ethics in Apel's indefinite community of arguers, which is what the model calls R1. Consistency alone, he notes, would allow one person to own all mankind, and the universal community forbids it (2022, p. 59); the model bears this out ("sovereign", ledger #23). His ventilator example comes back as a result: when withholding counts as prevention, no norm survives (ledger #26).
+His 2026 chapter removes a circle: he defines freedom and aggression without property rights and shows separately that the libertarian ones qualify. The model has the same order. He marks one step as needing more work, that libertarian rules are the only ones free of conflict, and his route can be tested (ledger #61). For bodies it succeeds, with three robots or more. For goods three conditions complete it: a free good may be taken up, a holder may go on holding, and no claim ends by another's act, after wrongs too (`closed_differs`). With them first possession is the only law, for one good, after every history (`law_unique`). The formal notion of conflict is the model's, and he may mean another.
 
-His 2026 chapter removes a circle. Libertarians often define freedom and aggression by property rights and then
-defend those rights by freedom and non-aggression. He defines both without saying which rights they involve, and shows separately that the
-libertarian ones qualify. The model has the same order: its test mentions no property and no aggression, and
-selects among rules that include their rivals. He marks one step as needing more work, that libertarian rules are the only
-ones free of conflict. The model proves uniqueness from a different premise, what arguing uses, and not from
-conflict-freedom, which it has no need to assume. His own route can be tested as well (ledger #61). For bodies it succeeds: with three
-robots or more, any universal rule that gives each body one decider, the same after every history, is self-ownership. For goods, freedom from
-conflict isn't enough, since a law that forbids every use is universal and conflict-free. Nor does it say what follows a theft, since
-it speaks of what happens when all obey. Three conditions complete it: a free good may be taken up, a holder may go on holding,
-and no claim ends by another's act. They have to hold after wrongs too, not only while all obey: otherwise a law may close a freed
-good to everyone once any wrong has been done (`closed_differs`). Universality does no work for goods beyond opening an unclaimed good to
-all if to one. The conditions belong to freedom, which he puts beside peace among the norms of argument; the third is close to
-the Kantian independence he adopts. With them, the model's law of
-first possession, for one good, is the only one after every history (`law_unique`). The formal notion of conflict, two robots both permitted to hold
-a held good next, is the model's, and he may mean another.
+*Kinsella's* defence of estoppel against the time objection (1997), that responsibility for an act stays imputed, is the lasting exemption argued for (§4). *Dominiak* (2023) puts the contradiction in Hohfeld's terms: arguing presupposes the proponent's duty not to interfere. The duty follows only if the "ought" is moral, which is the model's bridge (§9). *Theodoro* (2026) steps from the body to external goods by uniformity (ledger #4), a premise the model names separately and traces to use (R16).
 
-Kheir (2023) states the use–ownership gap most sharply. A right to use that lapses when possession does
-(Bob moves into Alice's house while she travels) meets every condition Hoppe and Kinsella name. In the model
-that rule is one reading of letting go: losing hold, not releasing. With release (R5) and openness, a
-holder keeps a good until it lets go (§3.7, ledger #33); with losing hold, possession as title passes. So the gap is
-exactly R5. Kheir bridges it through arbitration, which he argues presupposes that future use can be
-controlled. That premise does the work openness does here, for argument in general.
+*Kheir* (2023) states the use–ownership gap most sharply: a right to use that lapses when possession does meets every condition Hoppe and Kinsella name. In the model that rule is one reading of letting go. With release (R5) and openness, a holder keeps a good until it lets go (§3.7, ledger #33), so the gap is exactly R5. He bridges it through arbitration, which he argues presupposes that future use can be controlled.
 
-**Where Gewirth and Kant part from the model.** Both were read for a contradiction that would rule them out, and neither falls to one.
-*Gewirth* agrees on the body. His duty to rescue "at no comparable cost" (1978: 217–230) is consistent (`it_holds`, ledger #214). It is strained where the cost is counted: each time anew, it takes everything in the end; in all, it is due to one and not to the next in the same need (`each_or_all`, `next_one`). Nor can he ground it in what a rational agent agrees to, since then no duty
-is against anybody's will (`agreed_anyway`). Of the 256 rules on who has to help that ask about a part in the danger, a comparable cost and whose fault it is, what openness needs leaves four, his and the model's among them (`both_pass`). R31 decides (`acts_decide`).
-*Kant* (1797) holds that one will alone binds nobody else, that a first possessor is wronged if disturbed before there is a state, and that wills are united only in one. Those can't all be true where there is no state (`one_will`, #216). He mends it by the idea of a will that is to be united, and then a state secures what each has and changes nothing in it (`idea_binds`): his law of goods is first
-possession until all agree. The two part on three things. *Joining a state* (#217): strangers can't be sure of each other, so they may be made to join. That asks for one state of all (`one_state`, `chain`), or, if any state will do, for nothing, since each may be its own (`own_state`); and whoever judges every dispute is a party to some (`final_judge`). *Taxes for the poor,* because whoever lives in
-a state has submitted to it. But what one is bound to by agreeing, one wouldn't be bound to had one refused; where it is bound whatever it says, it isn't its word that binds it (`no_way_out`), and to make leaving one's own land the price of a no is to treat the land as the state's. *Punishment* (#218): every crime is to be punished, and never as a means. Force is right, he says, as the hindering of a
-hindrance, so both hold only if every crime leaves something to stop (`both_only_if`). As a principle of its own punishment is consistent (R7′), and he states it without deriving it. For whoever claims its rule to be right, openness excludes punishing a body, as nothing its target does from then on would end the force (`late_unheard`).
+**Gewirth and Kant** were read for a contradiction that would rule them out, and neither falls to one.
+*Gewirth* agrees on the body. His duty to rescue "at no comparable cost" (1978: 217–230) is consistent (`it_holds`, ledger #214). It is strained where the cost is counted: each time anew, it takes everything in the end; in all, it is due to one and not to the next in the same need (`each_or_all`, `next_one`). Openness doesn't decide between his rule and ours (`both_pass`). R31 does (`acts_decide`).
+*Kant* (1797) holds that one will alone binds nobody else, that a first possessor is wronged if disturbed before there is a state, and that wills are united only in one. Those can't all be true where there is no state (`one_will`, #216). He mends it by the idea of a will that is to be united, and then his law of goods is first possession until all agree (`idea_binds`). The two part on joining a state, which asks for one state of all, or, if any will do, for nothing, since each may be its own (`one_state`, `own_state`, #217); on taxes for the poor, where one is bound whatever it says and so not by its word (`no_way_out`); and on punishment (#218), which is consistent as a principle of its own, and which openness excludes on a body, as nothing its target does from then on would end the force (`late_unheard`).
 
-Three recent defences each keep one normative step, each at a different premise of the model. Dominiak (2023)
-puts the contradiction in Hohfeld's terms: the act of arguing presupposes the proponent's duty not to
-interfere, the denial's content its liberty to interfere. The duty follows only if the "ought" is moral,
-which he takes from its grounds: that is the model's bridge (§9); and his step from the proponent's duty to every duty-bearer is R1's
-counterfactual clause. Theodoro (2026) rests on a duty to argue given the end of justifying, and his step
-from the body to external goods is uniformity (ledger #4), a premise the model names separately and traces to use (R16). Kinsella's own defence of estoppel against the
-time objection (1997), that responsibility for an act stays imputed, is the lasting exemption argued for;
-imputing an act and exempting its author are different things.
+**Forfeiture, put as strongly as it goes** (ledger #220). That the wrongdoer can't object, that it condemns its own act, that it agreed by its deed, that it is tried first: none of these gives force on a body after the act by itself. What is left is an exception to being heard, for wrongdoers. A rule mustn't say itself who they are, or it could name its critics (`sealed`), and on a doubt the exception reaches the innocent (`innocent_too`). With the wrong fixed beforehand and sure, it is consistent (`exception_stands`). So we don't claim that forfeiture contradicts itself. The two sides differ on one case, whoever attacked and has stopped (`one_case`). The price of ours is that the quick go unstopped (`quick_unstopped`): against them there remain a debt, a hold while the danger is open, and that others needn't deal with them (#221).
 
-**Forfeiture, put as strongly as it goes** (ledger #220). Each argument for force on a body after the act was asked what it gives by itself. *The wrongdoer can't object:* the blow then rests on a view that whoever strikes holds to be false (`false_ground`); others can object (`another_says`); and if only the target's record counts, what clears its victim clears a thug (`whoever_strikes`).
-*It condemns its act now, so it admits what it deserves:* it admits a wrong, and that force after it is right is a further step. *It agreed by its deed:* leave to use a body can be taken back (`leave_back`). *It is tried first:* if a hearing were enough, somebody that did nothing might be heard and then made to serve (`hearing_alike`). What is left is an exception to being heard, for wrongdoers. A rule
-mustn't say itself who they are, or it could name its critics (`sealed`), and on a doubt the exception reaches the innocent (`innocent_too`). With the wrong fixed beforehand and sure, it is consistent (`exception_stands`). So we don't claim that forfeiture contradicts itself. The two sides agree on whoever attacks and on whoever did nothing, and differ on whoever attacked and has stopped (`one_case`):
-one says that everybody has to be left able to object, the other everybody but wrongdoers. For the first, an objection isn't worse for who makes it. Its price is that the quick go unstopped (`quick_unstopped`). What remains against them is a debt, a hold while the danger is open, and that others needn't deal with them but on their terms (#221).
+**Old wrongs** (ledger #222, #223, #226, #230). Most land was seized at some time. Such wrongs don't lapse here: silence over a taking passes title only with the taking's help, so if a wrong settles nothing, it passes none (`only_word`). Silence lowers what is owed (`word_saves`), and time takes away proof (`stays_unshown`). Whoever takes a thing back has to be sure of not taking it from its owner, so a group may exactly if the owner is surely in it (`who_may_reclaim`), and fewer may as time goes on (`time_narrows`). A holder with no part in the wrong goes on meanwhile (`all_idle`). So the rule neither condemns the titles of today nor calls their origin right. Its price is that a people that surely was robbed gets nothing if it can't show its heirs. Waldron (1992) argues that circumstances may make a wrongful holding rightful. With the taking left out the verdict is the same (`as_a_stranger`), so the dispute is over need (§1.1), and that such claims fade, over what the taking itself brought about (`fading`, #232).
+His water hole is the best case for need we know: one source, enough for all, a drought nobody made. Most replies to need fail there (`only_one`). A loss from a drought is nobody's act, and moving it to somebody else is one, so whoever moves it has to make it good (`must_repay`, #239), and need gets at most a loan by force (`only_a_loan`). A title that yields in want from the start escapes that, once it has four additions (#240), and gives up that a use rightly begun may be finished (#273).
 
-**Old wrongs** (ledger #222, #223, #226). Most land was seized at some time. Do such wrongs lapse? Here they don't. A knowing owner's silence over a taking passes title only with the taking's help, so if a wrong settles nothing, also as part of what does, it passes none (`only_word`). A rule that counts such silence contradicts nothing else (`silence_rival`); it is this reading that excludes it. Silence lowers what is owed, by what a word would have saved
-(`word_saves`), and time takes away proof (`stays_unshown`). Whoever takes a thing back has to be sure of not taking it from its owner. So a group may, exactly if the owner is surely in it (`who_may_reclaim`): of two that may own a thing, neither may alone and both may together (`one_of_two`). As less can be told fewer may (`time_narrows`), and nobody without a holder whose own it may be (`holder_too`). A holder with no part in the wrong
-goes on meanwhile (`all_idle`). Read to the letter, the rule would close a murdered owner's land for ever, for nobody's sake. So once nobody is left whose it is, we take it to be open to all but whoever brought that about (`killer_only`). So the rule doesn't condemn the titles of today, nor call their origin right. Waldron (1992) has two arguments against such claims. One is that circumstances may make a wrongful holding rightful. That is no exception, as Waldron also says (25): with the taking left out the verdict is the same (`as_a_stranger`, #230). What it denies is that circumstances change no title, and that is the dispute over need (§1.1). The other is that a claim fades as its holder comes to live without the thing (18–19). There the taking does count, since it brought that about (`fading`, #232). Waldron's water hole is the best case for need we know: one source, enough for all, a drought nobody made. Most replies to need fail there (`only_one`). The verdicts part where the first users would have to draw less, though the others die of thirst, and there that the water stays the first users' rests on R31 alone (`drought_left`); need that comes by others' acts is met without it (`others_acts`). R31 has a ground for whoever grants that a loss lies on the one whose act brings it on another: a drought is nobody's act, and moving its loss to somebody else is one, so whoever moves it has to make it good (`must_repay`, #239). Need then gets at most a loan by force (`only_a_loan`). It doesn't reach a title that was never good in times of want. That rival stands once it has four additions (#240): without them two may have the same loaf (`both_may`) and an owner may be killed over its bread (`over_bread`). Even with them, one that wasted what it had starves beside the full store. Its price is that a people that surely was robbed gets nothing if it can't show its heirs. Nor does title say what may be done for a thing: read as
-leave to use force, it clashes with every bound on force (`title_clash`), and with the bounds first one rule is left (`for_goods`).
-
-Two recent critics land on the same places. Stayton (2025) argues a double bind: a weak universalisation
-principle makes "justification is argumentative" plausible but doesn't yield unconditional norms, and a
-strong one yields them but leaves that premise unsupported. The strong principle (every actor keeps its
-ability to argue, in every context) is R1, which the model derives among all standards for goods (ledger
-#32); the other premise is the bridge, which the model states and doesn't derive. Ashbach (2021) charges AE
-with assuming property is all-or-nothing. The model's self-ownership is narrower than the one he attacks:
-it excludes other robots and says nothing about how a robot uses its own body. So duties on one's own use,
-as in a teleological ethic, are outside the model rather than refuted, while giving a body to God or the
-community is refuted (ledger #2, #13). His temporal objection is answered for bodies given R1, and for goods
-it needs openness (ledger #33). A right split by kind of use is beyond what the model can state (D3).
-Older critics fit the same places. Frederick (2013) shows the conclusion is conditional on someone arguing
-and covers participants rather than persons; both gaps are closed by R1's counterfactual clause, a named
-premise. Brennan (2013) objects that proposing presupposes only liberties; a norm of liberties alone leaves
-each body to anyone and fails the test (ledger #2). Young's (2015) controlling shares, overridable by a
-coalition, give a body to others where the coalition acts, and are refuted for any shares (ledger #1).
-Wollen's (2022) conjoined twins, who share one heart from the same moment, are outside the model: they
-break its assumption that each robot argues with its own body (F1). Relaxed for one shared part, the test
-agrees with Wollen if each twin presupposes exclusive use: no verdict meets both, and a priority is a
-further premise. If each presupposes only use, joint use passes and the twin who would stop the heart is
-refuted, and the criterion that decides copies picks this reading: twins who argue while sharing the heart
-show that exclusive use is no condition of their arguing (ledger #60). Partial control, read as
-separation logic's fractional shares (using the heart needs a positive share, stopping or altering it the
-whole), gives the same verdicts: neither twin alone may stop it, both together may alter it as a joint act,
-and an ordinary body is the case of the whole share (`AE.Shares`). The same holds for a twin who never
-argues while sharing but could: its counterfactual dialogue needs a positive share at every round, and only
-once it can never argue again may the other alter the heart alone (`AE.SharesTime`). A good two robots with separate bodies hold at once gives the same split (#59).
+**Critics.** *Stayton* (2025) argues a double bind: a weak universalisation principle doesn't yield unconditional norms, and a strong one leaves "justification is argumentative" unsupported. The strong principle is R1, which the model derives among all standards for goods (ledger #32); the other premise is the bridge, which it states and doesn't derive.
+*Ashbach* (2021) charges the theory with assuming property is all-or-nothing. The model's self-ownership excludes other robots and says nothing about how a robot uses its own body, so duties on one's own use are outside it and not refuted, while giving a body to God or the community is refuted (ledger #2, #13). A right split by kind of use is beyond what the model can state (D3).
+*Frederick* (2013) shows that the conclusion is conditional on someone arguing and covers participants; R1's counterfactual clause closes both gaps, as a named premise. *Brennan* (2013) objects that proposing presupposes only liberties; a norm of liberties alone leaves each body to anyone and fails the test (ledger #2). *Young's* (2015) controlling shares are refuted for any shares (ledger #1).
+*Wollen's* (2022) conjoined twins, who share one heart, break the assumption that each argues with its own body (F1). Relaxed for one shared part, the test agrees with him if each twin presupposes exclusive use. The criterion that decides copies picks the other reading, that each presupposes only use: then joint use passes, and neither may stop the heart alone (ledger #60, `AE.Shares`, `AE.SharesTime`).
 
 ## 9. What is not shown
 
-- **Fit.** Whether dialogues as modelled are argumentation. The model can only show that results don't
-  depend on the details a critic targets. Which results depend on which robot-specific idealisation (resets,
-  principals, a shared record, transparent proposals) is listed in justification.md §11; the core cites none
-  of them.
-- **Who may argue.** A body is somebody's if somebody who, for all others can tell, may argue one day never argues without it (#144, #145). One known never to argue isn't covered, a human no more than an
-  animal (`never_good`); new means of arguing change that (`category_changes`). We state this as a cost. To end the ability to argue for good is to kill, the killer gets nothing by it, directly or through a
-  friend (`barred_no_gain`, `follow_only`, #148, #152), and an irreversible act nobody declared beforehand is presumed meant until shown otherwise (`fixed_holds_cleared`, #149). Whoever acts against another has to be sure, in every way things may be for all others can tell, unless the other made the doubt by its
-  own wrong (`one_standard`, #156). No degree short of that will do: where one of a group is innocent and nobody can tell which, each may pass it (`degree_fails`).
-- **Readings.** Prevention, duress, the letting-go readings, fresh start and openness are readings of the presupposition, stated as
-  premises (premises.md), and so are publicity's yielding only to security (R27) and least sufficient force (R28), the latter adopted, not
-  derived; so too that an act doesn't shield what must be taken to stop it (R29), that a rule has no idle prohibition (R30) and that it looks at acts and not at circumstances (R31). Enforceability and the exemption follow from R26 and the test only where force can be measured to the act (F10); where it
-  can't, defence rests on enforceability again, and on R28 for what force may take beyond the act (#94–#105). The model shows what follows
-  from each, not which is the concept of arguing.
-- **Verdicts many will find wrong.** An intuition about a case tells against the premises that give its verdict, taken together (`tells_against`, #165), and we hold those that help us and those that don't to one standard (criticisms.md §9). By it five verdicts count against the
-  model: that a conscious human who surely will never argue may be owned (silence doesn't show that it never will: whoever looks like someone found to argue is protected, `precedent_only`, #168), that a castaway has no claim to a place (it may use an empty one, until the owner needs it), that somebody may starve beside a full store, that a death, and pain nothing would have relieved, are owed nothing, and that a guardian may kill those who would save themselves by killing a blameless danger.
-- **Where we chose.** Four rivals have been put side by side with the model at the same standard, and in none of the four is either side refuted (#240–#245).
-  *Acting for arguing:* whoever acts is nobody's good, whether or not it will ever argue. It parts from ours only over one that surely never will (`part_only_never`). As stated a wolf may never be killed (`wolf`) and no animal used, since none can give leave (`no_leave_no_use`); mended, it has a second class of protected beings. Ours lets a conscious human who surely never will argue be owned.
-  *Title that yields in want:* it takes nothing from an owner, so it has no loss to make good. It needs an order among those in want (`both_may`, `one_may`), a rule for which owner is asked, need without fault, and that no owner is killed over bread (`over_bread`); and what an owner may do ends though nobody did anything (`without_an_act`). Ours lets somebody starve beside a full store, and so does the rival if that one wasted what it had.
-  *One room kept open:* it costs one room and refuses one taking (`one_left`, `refused_once`), and gives a castaway a voice and not a living. Ours leaves it without a place of its own, and lets it use one that stands empty. R38 agrees with both (`fits_both`), if what others do is told by what one is using.
-  *Claims that count while pressed:* section 3. Ours keeps a thing for one that is silent and may no longer want it.
-  *Whoever denies the model* is bound by it, and isn't anybody's ward for being wrong: if objectors were, no objection would count, and a wrong model would look like a right one (`none_counts`, #258).
-  *Side by side.* Undecided rivals may live apart, and whoever asks to be let alone with its norm in a domain of its own grants the like to all that ask (`asks_grants`, #252). That gives domains shut to each other without need of R31, to a commune as to an owner. It doesn't say which (`any_division`), though a domain that others' coming or grabbing changes isn't one where one is let alone. That rules out standing equal shares and bare possession, and leaves title (`kept`, #255), from one of several starts, of which only first use names no day, and each of the others has to use it until its count is done (`no_day`, #260). One robot may be such a domain by itself, since any larger least size lets one member's leaving end the others' (`least_is_one`, #256). And it doesn't reach whoever claims its norm over all. Nor does it follow from their being undecided: a border held against one that grants none is a norm forced too (`borders_too`).
-  The model takes arguing, title, no room kept and claims that last, and these are its author's choices.
-- **Doubt about the norm.** The model says which doubts about facts protect somebody, and its own premises are chosen and not proved. Guerrero (2007) holds that whoever knows that it doesn't know whether a living thing counts is to blame for killing it, unless something of moral weight compels it. That speaks to whoever holds the model, and we have no answer that makes it idle: it is a reason for one's own conduct, over animals and over a full store alike.
-  It isn't leave to force others. If doubt were enough to stop an act, some norm that may be right would forbid the stopping, and each could stop the other (`each_may_stop`, #244). So force goes by a norm that is claimed and answered for (`one_claim`). This is a reading, and it leaves whoever is spared by nobody's conscience with nothing.
-- **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9):
-  the model's (a rule forbids some proposer's means), the logical one (it can't be justified together with
-  publicity), advocacy, the actual speaker's ("self") and all proposers' at once ("every"). The model's
-  coincides with the logical one when a proposal uses exactly its proposer's means (`some_iff_logical`), and
-  advocacy is weaker, so every result holds under all three. Under "self" a refutation holds when the robot
-  its witness names is the one arguing, which keeps every result in a debate where the one wronged can speak,
-  and loses the results against privilege when only the privileged speak (`privileged_split`). Under
-  "every" only rules forbidding all proposers' means are refuted, such as slavery for all
-  (`forbid_all_refuted_every_way`).
-  The distance between "self" and the model's reading is impartiality and generality: if a rule treats whoever is in a place alike, and is argued for as holding in every history, then whatever fails anyone is contradicted by each speaker's own argument
-  in some history (`own_iff`, `two_steps`, #161). A privilege by name, or a verdict for the present only, escapes the speaker's contradiction (`named`, `stronger_now`) and is refuted by equal standing alone.
-  A critic who reads the contradiction as the speaker's alone should say
-  which results that reading drops; premises.md lists them result by result.
 - **How near it is to a priori.** a-priori.md sorts every premise by who can refuse it. Whoever claims that any norm is right for all has granted what gives each its body. For goods more is needed, each piece of which can be refused without contradiction. So the model isn't a priori as it stands: nearly for bodies, and for goods under named conditions.
-- **The argument from openness** (§1.1). Its premises are R13, R23, R35 and R37, with the standard of proof (#156). None is proved, and §1.1 says who may refuse each. It can also be started from what it is to justify a rule *to somebody* (#191, #192): to answer whatever that one can object. A rule that silences somebody can't be justified to its victim (`someone_left`), but may be to those it favours (`favoured`), unless an objection
-  counts for what it says and not for who raises it (`justified_to_nobody`). Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests that premise and doesn't prove it: that a reason can be told to everyone doesn't make it count for everyone, and an egoist who owes an answer only to what silences itself is consistent (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). For whoever claims a rule
-  to be right it isn't needed. What never argues is silenced by no rule, so speaking for others doesn't widen who is covered (`nothing_to_silence`). Being heard protects no single thing one could argue from, since whoever is put out of one room can object from another (`from_elsewhere`): that takes the count by acts (R17) or step 5.
-- **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as
-  formalised (§3.6–3.7, ledger #32–33). What they rest on isn't: the self-application test, fresh start and
-  openness. The test is one of a family, indexed by whose means a proposal must leave permitted; its
-  refutations hold under every larger set and its uniqueness results belong to the largest
-  (`refutation_monotone`, `smaller_passes_more`). (The bridge, that a justified rule passes the
-  test, is a separate premise: §9 and justification.md §9.) Openness fixes the proposer's horizon at
-  "until it lets go". So a critic of persistence now has to reject openness, which argumentation ethics
-  shares with discourse ethics (Apel, Habermas).
-- **Built-in notions.** Possession is a function of history with taking up and letting go built in (fixed by
-  three principles of control, each needed: `title_unique`; the first, homesteading, is what the test demands of a holder's dialogue, given that a dialogue stands on what its robot holds, F3 for goods arguing needs and R11 or R10 for the rest);
-  the characterisation holds over labelled events (keep, take up, release, deliver, seize) for any number of
-  goods (`characteriseS_labelled`), and the engines' own title function agrees with it on every short
-  sequence (`rust_and_lean_agree_on_transfers`). The
-  theorem is that the counted dialogues track it and the rivals track other functions or none. A norm
-  gives each resource one verdict per history, so a right split by kind of use can't be stated (Ashbach's
-  bundles). The core assumes one holder at a time (F4); a good two robots hold at once is checked
-  separately (#59), and for an organ that is part of two arguers' bodies (Wollen's twins) the criterion
-  that decides copies picks the use reading, under which stopping it is refuted (#60).
-- **Bounds.** The extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three
-  robots, one or two goods; the core is proved at every length, and so are necessity, copies, resets,
-  forced sale, who may stop an aggression, and grading by consequences. The engine's studies are bounded
-  too: three units over three rounds, and two to four units with one or two goods each for dominance.
-  Two colluding aggressors are measured only at two units and two rounds: there, two false
-  testimonies defeat a rule requiring two, and three are needed; revising findings undoes less than
-  against one aggressor (kernel.md §9.6). The evidence model alone reaches three units over four rounds.
-- **The exemption's duration.** Whether an aggressor's exemption ends with its act (R7), lasts for its goods
-  up to the damage (R7″), lasts until it settles (R7‴) or lasts (R7′): the test alone passes all. The kernel holds whoever attacked a life until the victim or its heir pardons it, or it is seen to be no danger any more. That took R7‴ (#128, #131); it follows without it, as defence while it is open whether the attack is over, and only for a life, since a hold the held can't end takes its body for good (`hold_only`, `only_for_a_life`, #169). Given F10, late force and late restraint
-  on a body fail (#94); between R7 and R7″, compensation in goods, F10 says nothing. Compensation for a destroyed good separates R7
-  from the other two; estoppel's standing depends on R7′. The results that turn on it are force and
-  compensation after the act; self-ownership, possession, the characterisation and the refutation of
-  excess force hold under every reading. premises.md ("The exemption's duration, result by result") lists
-  each result's verdict under each reading, and a test keeps that list complete.
-- **Positive duties.** A duty owed to somebody and not enforced is refuted only where to perform it crowds out its bearer's arguing (`crowding_out_refuted`), and is otherwise left open (`compatible_duty_passes`). What may be enforced is another matter (§1.1, step 5).
-- **Metaethics.** The model makes no one argue, and derives no "ought" from facts. Read as a constraint on which norms are admissible, the test plays the part that "ought implies can" plays for the
-  unless clause of Russell's (2022) barrier to deriving normative conclusions from descriptive ones; Lean checks a two-field analogue of that barrier, not her theorem. What it settles is which
-  norms can be proposed without contradicting what proposing them presupposes, and every defence of coercion
-  is such a proposal, whoever makes it. The silent coercer, who proposes nothing, is not thereby outside the
-  norms. Its act is an aggression because of its victim's dialogue, which counts even where force
-  prevented it (R1), and the norms permit stopping it (section 4). Why anyone should argue at all remains
-  outside the model (Baginski, `papers/strategic-rational-agency.md`). Avalos (2026) argues that no
-  performative contradiction can refute a norm, because no norm is a precondition of an act. The model
-  agrees: what a witness history refutes is a descriptive claim about a rule, that it guarantees its
-  proposer what proposing it uses. Rejecting the rule takes the test as a premise, a step stated and proved in that form (Lean
-  `AE.Form.refuted`, `bridge_needed`; justification.md §9). That premise follows from publicity, itself normative, that a
-  justified rule permits its own advocacy by everyone it applies to, given that proposing uses the
-  proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`).
-  Neither of these two steps is idle: without either, publicity holds and the test still fails
-  (`use_needed`, `closure_needed`). Read as logical inconsistency, refutation is the same relation, given
-  that a proposal uses exactly its proposer's means (`some_iff_logical`); read as the actual arguer's only,
-  it keeps the refutation of slavery for all and loses the results against privilege (`privileged_split`).
-  Publicity in turn is two readings, each needed:
-  argumentative justification (some proposal of a justified rule is permitted) and universality (it
-  permits every proposal if it permits one) (`publicity_iff`). The refutations need less than either: only
-  that a justified rule permits each proposer's means (`means_refutes`), which permitting every proposal
-  gives but does not follow from (`means_not_advocacy`). The model claims no
-  undeniability, so his case from private judgment doesn't reach it, and it uses no purpose of arguing.
-  His reductio, that a permission to stop arguing would make nonaggression temporary, is answered by a
-  result: protection outlasts the dialogue (§3.6–3.7, ledger #32–33) (literature.md, AV1–AV13).
+- **Fit.** Whether dialogues as modelled are argumentation. The model can only show that results don't depend on the details a critic targets. Which results depend on which robot-specific idealisation (resets, principals, a shared record, transparent proposals) is listed in justification.md §11; the core cites none of them.
+- **Who may argue.** A body is somebody's if somebody who, for all others can tell, may argue one day never argues without it (#144, #145). One known never to argue isn't covered, a human no more than an animal (`never_good`); new means of arguing change that (`category_changes`). To end the ability to argue for good is to kill, and the killer gets nothing by it (`barred_no_gain`, #148). Whoever acts against another has to be sure, in every way things may be for all others can tell, unless the other made the doubt by its own wrong (`one_standard`, #156); no degree short of that will do (`degree_fails`).
+- **Readings.** Prevention, duress, letting go, fresh start and openness are readings of the presupposition, stated as premises (premises.md). So are publicity's yielding only to security (R27), least sufficient force (R28, R29), that a rule has no idle prohibition (R30), and that it looks at acts and not at circumstances (R31). The model shows what follows from each, not which is the concept of arguing.
+- **Verdicts many will find wrong.** An intuition about a case tells against the premises that give its verdict, taken together (`tells_against`, #165), and we hold those that help us and those that don't to one standard (criticisms.md §9). Five count against the model: that a conscious human who surely will never argue may be owned (whoever looks like someone found to argue is protected, `precedent_only`, #168); that a castaway has no claim to a place (it may use an empty one until the owner needs it); that somebody may starve beside a full store; that a death, and pain nothing would have relieved, are owed nothing; and that a guardian may kill those who would save themselves by killing a blameless danger.
+- **Where we chose.** Four rivals stand beside the model at the same standard, and in none of the four is either side refuted (#240–#245).
+
+  | The rival | What it costs | What ours costs |
+  |---|---|---|
+  | whoever *acts* is nobody's good | as stated, a wolf may never be killed (`wolf`) and no animal used (`no_leave_no_use`); mended, a second class of protected beings | a conscious human who surely never will argue may be owned (`part_only_never`) |
+  | title that yields in want | an order among those in want (`one_may`), which owner is asked, need without fault, no killing over bread (`over_bread`); a use rightly begun ends though nobody did anything (`without_an_act`, #273) | somebody may starve beside a full store |
+  | one room kept open | one room, and one taking refused (`one_left`, `refused_once`); it gives a voice and not a living | a castaway has no place of its own |
+  | claims that count while pressed (§3) | whoever is silent loses what it has | a thing is kept for one that may no longer want it |
+
+  The model takes arguing, title, no room kept and claims that last, and these are its author's choices.
+- **Living with undecided rivals.** They may live apart: whoever asks to be let alone with its norm in a domain of its own grants the like to all that ask (`asks_grants`, #252), a commune as an owner. That doesn't say which domains (`any_division`), though one that others' coming or grabbing changes isn't one where one is let alone, which leaves title (`kept`, #255); and one robot may be such a domain by itself (`least_is_one`, #256). It doesn't reach whoever claims its norm over all. Nor does it follow from the norms' being undecided: a border held against one that grants none is a norm forced too (`borders_too`). Whoever denies the model is bound by it and isn't anybody's ward for being wrong: if objectors were, a wrong model would look like a right one (`none_counts`, #258).
+- **Doubt about the norm.** The premises are chosen and not proved. Guerrero (2007) holds that whoever knows that it doesn't know whether a living thing counts is to blame for killing it, unless something of moral weight compels it. We have no answer that makes that idle: it is a reason for one's own conduct, over animals and over a full store alike. It isn't leave to force others. If doubt were enough to stop an act, each could stop the other (`each_may_stop`, #244).
+- **Which contradiction.** "Performative contradiction" has five readings here (justification.md §9). The model's (a rule forbids some proposer's means) coincides with the logical one when a proposal uses exactly its proposer's means (`some_iff_logical`), and with advocacy, which is weaker, every result holds as well. If only the actual speaker's contradiction counts, a refutation holds when the one wronged is speaking, and the results against privilege are lost where only the privileged speak (`privileged_split`). If only rules forbidding all proposers' means count, slavery for all is refuted and little else (`forbid_all_refuted_every_way`). What lies between the speaker's reading and ours is impartiality and generality (`own_iff`, `two_steps`, #161): a privilege by name, or a verdict for the present only, escapes the speaker's contradiction (`named`, `stronger_now`) and is refuted by equal standing alone.
+- **The argument from openness** (§1.1). Its premises are R13, R23, R35 and R37, with the standard of proof (#156), and none is proved. It can also be started from what it is to justify a rule *to somebody* (#191, #192). A rule that silences somebody can't be justified to its victim (`someone_left`), but may be to those it favours (`favoured`), unless an objection counts for what it says and not for who raises it (`justified_to_nobody`). Korsgaard's argument that reasons are public, as meanings are (1992: 94–99), suggests that premise and doesn't prove it (`only_told`), as Geuss and Nagel object (in Korsgaard 1996: 198, 208). For whoever claims a rule to be right it isn't needed.
+- **The test, fresh start and openness.** Answerability and its persistence are derived, given the test as formalised (§3.6–3.7, ledger #32–33). What they rest on isn't. The test is one of a family, indexed by whose means a proposal must leave permitted; its refutations hold under every larger set and its uniqueness results belong to the largest (`refutation_monotone`, `smaller_passes_more`). A critic of persistence has to reject openness, which argumentation ethics shares with discourse ethics (Apel, Habermas).
+- **Built-in notions.** Possession is a function of history with taking up and letting go built in, fixed by three principles of control, each needed (`title_unique`, `characteriseS_labelled`). A norm gives each resource one verdict per history, so a right split by kind of use can't be stated. The core assumes one holder at a time (F4); a good held by two at once is checked separately (#59, #60).
+- **Bounds.** The core is proved at every length, and so are necessity, copies, resets, forced sale, who may stop an aggression, and grading by consequences. The other extensions (sections 4–6) are checked exhaustively at two to four rounds, two or three robots, one or two goods. The engine's studies are bounded too (kernel.md §9.6).
+- **The exemption's duration.** The test alone passes all four readings of §4. The results that turn on it are force and compensation after the act; self-ownership, possession, the characterisation and the refutation of excess force hold under every reading. premises.md lists each result's verdict under each reading, and a test keeps that list complete.
+- **Positive duties.** A duty owed to somebody and not enforced is refuted only where to perform it crowds out its bearer's arguing (`crowding_out_refuted`), and is otherwise left open (`compatible_duty_passes`).
+- **Metaethics.** The model makes no one argue, and derives no "ought" from facts. That something can't be avoided gives it no authority (Enoch 2006: 47–52); what is shown is which norms can't be proposed without contradicting what proposing them presupposes. The silent coercer isn't thereby outside the norms: its act is an aggression because of its victim's dialogue, which counts even where force prevented it (R1). Why anyone should argue at all is outside the model (Baginski, `papers/strategic-rational-agency.md`).
+  *The bridge.* Avalos (2026) argues that no performative contradiction can refute a norm, because no norm is a precondition of an act. The model agrees: what a witness history refutes is a descriptive claim about a rule, that it guarantees its proposer what proposing it uses. Rejecting the rule takes the test as a premise (`AE.Form.refuted`, `bridge_needed`). That premise follows from publicity, itself normative, that a justified rule permits its own advocacy by everyone it applies to, given that proposing uses the proposer's means and that a rule permitting an act permits what the act needs (`bridge_of_publicity`); neither of these is idle (`use_needed`, `closure_needed`). Publicity in turn is two readings, each needed: some proposal of a justified rule is permitted, and if one is, every one is (`publicity_iff`). The refutations need less, only that a justified rule permits each proposer's means (`means_refutes`). As a constraint on which norms are admissible, the test plays the part that "ought implies can" plays for the unless clause of Russell's (2022) barrier to deriving normative conclusions from descriptive ones; Lean checks a two-field analogue of that barrier, not her theorem. Avalos's reductio, that a permission to stop arguing would make nonaggression temporary, is answered by a result: protection outlasts the dialogue (§3.6–3.7) (literature.md, AV1–AV13).
 
 ## 10. Conclusion
 
@@ -809,6 +588,8 @@ Each entry's details, how it was read and whether they were checked against a pr
 - Gewirth, A. (1978). *Reason and Morality.* Chicago: University of Chicago Press. (read in part)
 - Gewirth, A. (1979). "The Basis and Content of Human Rights." *Georgia Law Review* 13: 1143–70. (read)
 - Nozick, R. (1974). *Anarchy, State, and Utopia.* New York: Basic Books. (read in part)
+- Enoch, D. (2006). "Agency, Shmagency: Why Normativity Won't Come from What Is Constitutive of Action."
+  *Philosophical Review* 115(2). (read; the pages cited are those of a copy that runs from p. 31)
 - Regis, E., Jr. (ed.) (1984). *Gewirth's Ethical Rationalism: Critical Essays with a Reply by Alan Gewirth.*
   University of Chicago Press. (read)
 - Guerrero, A. A. (2007). "Don't Know, Don't Kill: Moral Ignorance, Culpability, and Caution." *Philosophical Studies*
