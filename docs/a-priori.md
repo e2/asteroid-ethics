@@ -1,0 +1,103 @@
+# How much does a denier already grant?
+
+The aim is a model that whoever argues can't reject without contradicting itself. This page asks of every premise in [premises.md](premises.md) §1 how near it is to that. It adds nothing
+to the ledger, which has the reasons for and against each. A test keeps the list complete: every reading stands in exactly one table here.
+
+**The answer in short.** That another's body isn't ours to use is granted by whoever claims that *any* norm is right for all. Nothing here is granted by somebody that claims
+nothing. Title to goods takes six premises more that a denier can refuse without contradiction, and the rules on force a few of their own. So the model isn't a priori as it stands. It is an argument that is nearly there for bodies, and a list of what is
+missing for goods.
+
+Refusing a premise "without contradiction" means that we have a rule or a reading that does without it and is consistent. The last column names it. That a premise *can* be refused doesn't show that it is wrong.
+
+## 1. Granted in the act of denying
+
+Whoever says "this is wrong" uses its body and stands somewhere while it says it (F1, F3). It can't deny *that*, nor that it may go on now, if it means to be saying something. That is the whole of what the act
+itself gives, and it is about the one that speaks. The step to everybody else is the next table.
+
+## 2. Granted by whoever claims to be right
+
+Somebody that says "your model is wrong, and mine is right" makes a claim for others to find true. It then grants these. *The way out is the same for all:* to claim only that it suits oneself (`suits_me`, #202). Whoever
+takes that way hasn't said anything against the model either; and one that is under no norm has no complaint to make of what is done to it (#213).
+
+| | What it says | Why it is granted |
+|---|---|---|
+| R3 | a norm that forbids its own being put forward is refuted | it is what "to refute" means here; the denier uses it when it points to a contradiction of ours |
+| R20 | a failure counts only if some rule would succeed | ought implies can |
+| R25 | what is permitted turns on what others can tell | a norm is there to be followed; one may still say that proof is for a court |
+| R33 | everybody keeps a way to object | whoever claims to be right relies on its errors coming out (`body_from_openness`, #202); it takes that a claim is open only if the rule claimed leaves it open, a reading |
+| R38 | a norm binds only whom it leaves able to find and check it | not knowing the law is no excuse only for one that could have known it (`binds_all`, #213) |
+
+R33 or R38 alone gives everybody its body, asleep or awake. The first part of R13, that a claim stays open to criticism, belongs here as well.
+
+## 3. Refusable: goods
+
+| | What it says | What is left without it |
+|---|---|---|
+| R5 | one lets go only by dropping or giving | whoever loses hold loses title (`r5_needed`) |
+| R13 | a claim is answered with what it was made from (its second part) | a thing is open once the act is plainly over (`answer_apart`, `seen_end_passes`) |
+| R23 | arguing finds and doesn't make | a thing is one's only while one argues from it (`arguing_only_passes`). For whoever says that it has *found* the model wrong, close to table 2 |
+| R31 | acts count, and not circumstances | need counts (`always_yields`, `without_an_act`). A ground for it, for whoever grants that a loss lies on whoever moves it: #239 |
+| R35 | the answer that counts is "you would stop a use that was rightly begun" | need, or the world in common, or an equal start (#199, #212) |
+| R37 | the verdict turns only on what tells against an act | something may tell *for* an act too (`only_that`) |
+
+These six carry lasting title on the road from objections ([paper-short.md](paper-short.md)). R35 holds most of it, R31 included. Two results since take some of its weight off: whoever asks to be let alone in a domain asks for
+title (`kept`, #255), and every start that needs a count uses first use until the count is done (`no_day`, #260).
+
+The older road, from the self-application test, asks for these in their place:
+
+| | What it says | What is left without it |
+|---|---|---|
+| R12 | lapsed claims leave no trace | "the first binds, then the later one wins" (`fresh_start_needed`) |
+| R17 | proposals are counted as acts | a thing for a set time (`term_ends`) |
+| R19 | what is permitted may not be stopped | permissions without claims (`liberty_without_claim`) |
+| R21 | a forbidden act settles nothing | present possession (`settled_needed`) |
+| R27 | openness yields only to security | nobody may take up what nobody has used (`none_rival`) |
+
+## 4. Refusable: force, guardians, and what counts as using a body
+
+| | What it says | What is left without it |
+|---|---|---|
+| R7 | an attacker can't object to force up to its own act's degree, while it acts | later force, with the same consistency (`lasting_not_unique`); a reason against that is being heard (#196) |
+| R8 | an argument not yet begun may not be prevented | whoever can't argue yet has no protection by this road; doubt gives it another (#139) |
+| R9 | making a drone able to argue stays possible | a protection of drones that forbids looking after them |
+| R14 | what silences a body uses it, whatever the instrument | only a touch counts (#40) |
+| R15 | whoever made a doubt by its wrong bears it | whoever acts bears every doubt, and an attack that is paused may not be met (#156, #179) |
+| R28 | no more force than is needed | any restraint while the act lasts (`restraint_any_degree`) |
+
+## 5. These follow from others
+
+| | What it says | From |
+|---|---|---|
+| R1 | a dialogue binds later ones | the test with R12 (#32) |
+| R2 | a participant's means are its alone meanwhile | R19 with F4 (#63) |
+| R4 | dialogues don't lapse | R13 with R5 (#33) |
+| R6 | one may resist being silenced | R26 with F10, where force can be measured (#97) |
+| R7″ | whoever did wrong owes the loss | R5 with R21, read of what one is entitled to (#124) |
+| R10 | a threat to a good counts as pressure | F8, for a robot that holds for another; else a reading |
+| R11 | one rule for all goods | R16 with F9 |
+| R16 | a dialogue relies on what it uses | R17 with publicity |
+| R18 | nobody is deprived of its place to argue | for bodies R33; for places the premises of title (#154) |
+| R22 | every use is secure, argued from or not | R19, R23 and F9 (#70) |
+| R24 | a use may go on until let go | publicity, R17, R19, R21, R23 and R25 (#79) |
+| R26 | what takes nothing protected is permitted | R27 with F9 (#100) |
+| R29 | an act doesn't shield what must be taken to stop it | R21 with R19, where the attacker can still be heard (#160, #162) |
+| R30 | nothing is forbidden idly | R34, with the answers for conditions (#194) |
+| R34 | every prohibition is answered | R33 with R37 (#204) |
+| R36 | a pause ends no use | the second part of R13 with R23 (#201) |
+
+## 6. Not used by the model now
+
+| | What it says | Why not |
+|---|---|---|
+| R7′ | the exemption lasts | a rival: consistent, and not adopted |
+| R7‴ | restraint until settlement | not needed since #169 |
+| R18′ | one room is kept open to all | not asked of owners since #154; a community may adopt it |
+| R32 | an objection counts whoever makes it | not needed for bodies since #202 |
+
+## What would close the gap
+
+1. **For bodies:** an answer to one that claims nothing. It has no complaint, but why *we* may not say to it "then we may use you" rests on what *we* claim (R38), and not on anything it grants.
+2. **For goods:** a ground for R35 from table 2 alone. It would have to say why somebody's use that was begun tells against stopping it, and another's need doesn't. #239, #255 and #260 each reach part of the way, for
+   whoever grants a further thing: that a loss lies on its mover, that it wants to be let alone, or that it can't tell how many there are.
+3. **In between:** R5, R23 and R37 may be nearer to table 2 than they are put here. Each has a rival that is consistent and hardly held by anyone.
+4. **Not by calling the denier irrational:** a model whose objectors don't count can't be shown to be right (`none_counts`, #258).

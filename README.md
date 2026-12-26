@@ -315,6 +315,7 @@ tool is `ae`.
 | [`docs/principles.md`](docs/principles.md) | the Universal Principles of Liberty next to the model, article by article: what is derived, and where the two part |
 | [`docs/literature.md`](docs/literature.md) | published objections and replies, claim by claim |
 | [`docs/criticisms.md`](docs/criticisms.md) | the strongest criticisms that still stand, against the model and the approach |
+| [`docs/a-priori.md`](docs/a-priori.md) | how much a denier already grants: every premise, by who can refuse it and what is left then |
 | [`docs/rules.md`](docs/rules.md) | what may be done to whom: every rule on conduct in one table, checked together |
 | [`inquiry/`](inquiry/README.md) | a small separate model: which criticisms of a proposed ethic count, and what each can change |
 | [`docs/open.md`](docs/open.md) | open questions, and what has narrowed each |

@@ -418,3 +418,16 @@ fn rust_and_lean_agree_on_the_combined_model() {
     }
     assert_eq!(rust.lines().count(), lean.lines().count());
 }
+
+/// docs/a-priori.md sorts every reading of premises.md §1 by who has to grant it: each stands in exactly one of its tables.
+#[test]
+fn a_priori_page_lists_every_reading_once() {
+    let ids = |text: &str| -> Vec<String> { text.lines().filter_map(|l| l.strip_prefix("| R")).map(|l| format!("R{}", l.split(" | ").next().unwrap())).filter(|t| is_id(t)).collect() };
+    let ledger = read("docs/premises.md");
+    let start = ledger.find("### Readings (what arguing presupposes)").expect("the readings");
+    let end = start + ledger[start..].find("### Readings that are conventions").unwrap();
+    let (mut readings, mut listed) = (ids(&ledger[start..end]), ids(&read("docs/a-priori.md")));
+    readings.sort();
+    listed.sort();
+    assert_eq!(listed, readings, "the page and the ledger's readings differ");
+}
