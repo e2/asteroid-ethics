@@ -10,7 +10,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 ## For a Lean reviewer
 
-**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1682 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 19,700 lines, 1687 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -200,6 +200,7 @@ in a way the proofs can't show:
 | Whoever is in another's empty room first may keep out a second whose coming would or may cost it its life, though the room is neither's | #249 | Is that defending a life, or title by another name? |
 | A drone that was sent may be held though it would do to hold whoever sent it; and it may be harmed where what would stop that one is more than may be done to it | #250 | Should a drone lose an arm because its sender may not be killed for an arm? |
 | Losses aren't added up over people | #251 (*not yet confirmed*) | May many that did no wrong each lose a limb to save one limb? |
+| Whoever asks to be let alone with its norm in a domain of its own grants the like to all that ask | #252 (*not yet confirmed*) | May a commune ask for its own border and deny one to an owner? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |

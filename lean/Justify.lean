@@ -21786,3 +21786,39 @@ theorem now_or_ever (may : Nat → Nat → Prop) : ((∀ p n, may p n ↔ n ≤ 
 theorem no_matter_when {R : Type} (ok : R → Prop) (first later : List R) : (∀ x ∈ first ++ later, ok x) ↔ (∀ x ∈ first, ok x) ∧ ∀ x ∈ later, ok x := List.forall_mem_append
 
 end AE.AddUp
+
+/-! ## Rival norms side by side (#252)
+
+No norm on goods has been shown to be the only one. Does that by itself give domains apart, and so property?
+* If no undecided norm may be forced on whoever doesn't grant it, that goes for borders as well (`borders_too`).
+* Whoever asks that it be let alone with its norm in a domain of its own grants the same to every other that asks (`asks_grants`).
+* Norms that can't both be followed with one thing are followed side by side only if no thing is in both domains (`only_apart`); which domains is left open (`any_division`).
+* Whoever demands by a norm is held to it itself (`demand_commits`). -/
+
+namespace AE.Apart
+
+variable {R T N : Type}
+
+/-- **Borders too**: if a norm that is undecided may be forced only on whoever grants it, an undecided border may not be held against one that doesn't grant it. -/
+theorem borders_too (undecided : N → Prop) (grants forced : R → N → Prop) (only : ∀ r n, undecided n → forced r n → grants r n) (border : N) (u : undecided border) (r : R) (no : ¬ grants r border) : ¬ forced r border := fun f => no (only r border u f)
+
+/-- **To ask is to grant**: who claims to be let alone claims it by a rule that is the same for all (`alike`), and so for every other that asks. -/
+theorem asks_grants (asks : R → Prop) (claims : R → R → Prop) (own : ∀ r, asks r → claims r r) (alike : ∀ r p q, asks p → asks q → claims r p → claims r q) (p q : R) (a : asks p) (b : asks q) : claims p q ∧ claims q p :=
+  ⟨alike p p q a b (own p a), alike q q p b a (own q b)⟩
+
+/-- **Only apart**: if of two that follow norms which can't both be followed with one thing each follows its own wherever its domain is, no thing is in both. -/
+theorem only_apart (domain follows : R → T → Prop) (each : ∀ r t, domain r t → follows r t) (p q : R) (clash : ∀ t, ¬ (follows p t ∧ follows q t)) (t : T) : ¬ (domain p t ∧ domain q t) := fun ⟨a, b⟩ => clash t ⟨each p t a, each q t b⟩
+
+/-- **Any division will do**: with two things and two that ask, more than one division keeps them apart and gives each a domain. -/
+theorem any_division : ∃ d e : Bool → Bool → Prop, d ≠ e ∧ (∀ t, ¬ (d true t ∧ d false t)) ∧ (∀ t, ¬ (e true t ∧ e false t)) ∧ (∀ r, ∃ t, d r t) ∧ ∀ r, ∃ t, e r t := by
+  refine ⟨fun r t => r = t, fun r t => r ≠ t, fun h => ?_, ?_, ?_, fun r => ⟨r, rfl⟩, fun r => ⟨!r, by cases r <;> decide⟩⟩
+  · have := congrFun (congrFun h true) true; simp at this
+  · intro t ⟨a, b⟩; exact absurd (a.trans b.symm) (by decide)
+  · intro t ⟨a, b⟩; cases t
+    · exact b rfl
+    · exact a rfl
+
+/-- **A demand commits**: whoever demands by the norm that whoever has more gives to whoever has less owes by it as soon as there is somebody with less than it has. -/
+theorem demand_commits (has : R → Nat) (owes : R → R → Prop) (grants : R → Prop) (norm : ∀ p q, grants p → has q < has p → owes p q) (demands : R → Prop) (byIt : ∀ p, demands p → grants p) (p q : R) (d : demands p) (less : has q < has p) : owes p q := norm p q (byIt p d) less
+
+end AE.Apart

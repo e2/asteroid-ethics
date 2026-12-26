@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#251). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#252). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4579,6 +4579,41 @@ fn adding_up() -> Check {
     Ok(cases)
 }
 
+/// Rival norms side by side (#252): three robots, each of which asks to be let alone with its norm (0), claims its norm over all (1), or holds none (2); three things, each in one's
+/// domain or in several. Whoever asks can follow its norm with what it has exactly if no thing is shared with another that follows a norm; and no division is singled out.
+fn side_by_side() -> Check {
+    let (mut cases, mut one_way, mut none) = (0u64, 0, 0);
+    for code in 0..27u32 {
+        let who = [code % 3, code / 3 % 3, code / 9];
+        let asks: Vec<usize> = (0..3).filter(|i| who[*i] == 0).collect();
+        let over: Vec<usize> = (0..3).filter(|i| who[*i] == 1).collect();
+        let mut fits = 0u32;
+        for d in 0..512u32 {
+            cases += 1;
+            let has = |r: usize, t: usize| d >> (3 * r + t) & 1 == 1;
+            let follows = |r: usize, t: usize| who[r] == 1 || (who[r] == 0 && has(r, t));
+            // no thing that two norms are followed with
+            let peace = (0..3).all(|t| (0..3).filter(|r| follows(*r, t)).count() <= 1);
+            let apart = (0..3).all(|t| asks.iter().filter(|r| has(**r, t)).count() <= 1);
+            if peace != (match over.len() { 0 => apart, 1 => asks.iter().all(|r| (0..3).all(|t| !has(*r, t))), _ => false }) {
+                return fail("who can live side by side", (who, d));
+            }
+            let each_some = asks.iter().all(|r| (0..3).any(|t| has(*r, t)));
+            fits += u32::from(peace && each_some && (0..3).all(|r| who[r] != 2 || (0..3).all(|t| !has(r, t))));
+        }
+        // with two or more that ask and nobody that claims over all, many divisions do
+        if over.is_empty() && asks.len() > 1 {
+            one_way += u32::from(fits == 1);
+        } else if !over.is_empty() && !asks.is_empty() {
+            none += u32::from(fits == 0);
+        }
+    }
+    if (one_way, none) != (0, 12) {
+        return fail("divisions", (cases, one_way, none));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4863,7 +4898,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 116] = [
+    let checks: [(&str, &str, fn() -> Check); 117] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4980,6 +5015,7 @@ pub fn report() -> String {
         ("several at once", "#249", several_at_once),
         ("guardians orders in the one table", "#250", orders_in_the_table),
         ("adding up losses over people", "#251", adding_up),
+        ("rival norms side by side", "#252", side_by_side),
     ];
     for (what, result, check) in checks {
         out += &match check() {
