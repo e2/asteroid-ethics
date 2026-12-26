@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but those marked *not yet confirmed*, and two only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the two marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -201,7 +201,7 @@ in a way the proofs can't show:
 | A drone that was sent may be held though it would do to hold whoever sent it; and it may be harmed where what would stop that one is more than may be done to it | #250 | Should a drone lose an arm because its sender may not be killed for an arm? |
 | Losses aren't added up over people | #251 | May many that did no wrong each lose a limb to save one limb? |
 | Whoever asks to be let alone with its norm in a domain of its own grants the like to all that ask | #252 | May a commune ask for its own border and deny one to an owner? |
-| A step after which one surely breaks one's own norm is a breach already, and a duty goes only as far as one can | #253 (*not yet confirmed*) | Is somebody whose store burned in the wrong for not feeding whom it guards? |
+| A step after which one surely breaks one's own norm is a breach already, and a duty goes only as far as one can | #253 | Is somebody whose store burned in the wrong for not feeding whom it guards? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
