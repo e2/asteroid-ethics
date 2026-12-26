@@ -154,7 +154,7 @@ answerability, the same surviving norms (justification.md §4).
 ## 3. Core results
 
 These results use the self-application test, the second of the two arguments (§1.1). Items here are cited as §3.n. The premise ledger (premises.md §2) numbers results separately, as #n; its
-§2.1 maps one onto the other.
+§2.1 maps one onto the other. The section gives what each result says and what it costs; limits, variants and checks stand in the ledger under the numbers given.
 
 1. **Self-ownership.** Under answerability, each body is its robot's, and no other verdict survives, for
    every horizon and any number of robots (`self_ownership`, `passes`).
@@ -165,74 +165,51 @@ These results use the self-application test, the second of the two arguments (§
 3. **Possession.** Given `reliance`, the good is its first peaceful holder's until it lets it go, and only
    that verdict survives (`counts_iff`, `verdict`). `reliance` is forced for the goods arguing needs: a
    critic who rejects it for room or sustenance can be deprived of them mid-argument, and its standard
-   fails the test (`no_reliance_fails`). If title lasts in every room, a robot that has no place when all are
-   taken may argue in none (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place from its maker. So we read universality as asking that nobody be
-   *deprived* of a place to argue (R18), which the other conditions already give: a place stays its owner's alone until it parts with it (`place_kept`, `all_owned`, #154). The price is that
-   one whose place is destroyed by nobody has no claim to another (`ruined`). It may use a room that stands empty until the owner needs it, but no room is its own (`mended`, #246). A community that won't pay it can keep a room open to all, by turns or shared (R18′). One is enough, and first possession holds in
-   the others (`forum_secure`, `forum_elsewhere`; ledger #62). Who goes first there must come from outside, by lottery or arrival: a rule that treats robots alike can't choose (`impartial_bars`). For what arguing
-   uses up, a reserve serves everyone, if it is at most one unit short of the number of robots (`reserve_iff`, #65), and with too little for all no rule can be faulted for leaving someone out (R20, #64).
-   There is also a route to title that doesn't start from the test, whose wording already gives the first holder tenure. If what nobody
-   has used is open, a permitted use is its user's alone (R19) and may go on (R24), a forbidden act changes nothing (R21), and letting go frees the good (R5), then
-   first possession is the only rule (`settled_unique`, #66). Without R24 a rule that gives a thing to its finder for a set time passes as well (`term_ends`, #78).
-   R24 follows if proposals count as acts (R17): an act takes as long as it takes, and a set time cuts off the longer ones (`acts_iff`, `term_cuts`, #79). It doesn't exclude a thing's being its user's only until
-   an act is over (`per_act_unique`, #83). That rule fails where others can't tell that an act is over, if permissions may turn only on what they can tell (R25, `unseen_title`, #84);
-   where the end is plain it stands unless an open claim keeps its means (R13(b) with R23: `open_claims_title`, #85). Here security covers every permitted use, argued from or not (R22). For bodies that much
-   follows from the need to object to what is done to one (`silent_body_protected`). For goods it doesn't: once a room is open to all, no one
-   needs another to object from (`forum_frees`, #68), so title to goods rests on use, not need. There is a further ground (#125): if what others can see of a use always fits one that is only paused (F11), a rule that lets begun uses be finished
-   can never open the thing before it is let go (`pause_fixed`, `lasts`). That holds as long as the user could, so far as others can tell, come back to it (`able_iff`, #134): not for one gone for good, nor for a use whose end was plain to all from the start.
-   What extends security to them is that arguing finds out what a rule permits and doesn't change it (R23): whatever is secure while its user argues is
-   secure while the user is silent or asleep (`blind_secures`, #70). It is enough that a permission to take what
-   someone uses still holds when that robot contests it (`withstands_secures`). The rival, that arguing is an activity protected only while it lasts, is one way to make
-   Murphy and Callahan's objection precise. For goods it is consistent (`arguing_only_passes`); for bodies it lets a robot be kept from ever arguing (`never_starts`), against R18.
-   For goods too it has to say what ends a claim that was put. If its owner's silence does, it ends when the owner listens for the answer (`listening_ends`); if the other's walking off does, whoever is asked can end every claim (`walked_off`); and if neither does, it is title for whoever has said so once (`said_is_title`). There is no fourth way (`three_ways`, #245). The shortest reply is "then tell me before you take it": if a leave survives being told, and whoever is told may answer, there is no leave against the silent (`no_secret_leave`, #276).
-   In one model with bodies, rooms, arguing, gifts, recovery, force against a wrong and the open room, eleven such conditions are consistent, fix who may use each body
-   and each room outside the open one, and none follows from the others (`fixed`, `independent`, #71). Where rooms are short, a case whose hearing would free one
-   goes first, by R18′ and R20 (`freeing_first`, #72), and the way to an open room has to be open as well (`way_secure`, #73). Without an open room the other ten hold together with title everywhere (`all_owned`).
-   No wider right to pass follows from need: two such rights collide even on unowned land (`at_will_collides`, #77). One can follow from
-   earlier use: if first use gives title to the use made and not to the whole thing, a path walked before the land was taken stays open to those who walked it
-   (`never_closed`, #80), as Hoppe (2011) says of a village's path.
-   *How much one use takes.* A use bars exactly what would stop it: security (R19) refuses that much and publicity yielding only to security (R27) refuses no more (`bars_fixed`, #112). So the wish
-   that others stay out bars nothing. A thing that holds several users gives title to a place in it (`whole_refuses`, #109), and a robot alone in it owns the whole exactly when every use by another
-   would stop one of its own (`whole_iff`). Working every place in turn meets that (`work_fills`); a corner used is a corner owned (`corner`); a ring keeps out whoever must cross it and gives no
-   title to its inside (`ring_shuts`, `inside_open`). The goods of the core, with one user at a time, are things any use of which fills them. Between its acts the owner may refuse whatever others can't rule out would stop it on its return, and nothing else (`gap_fixed`, #113): if it may come at any
-   moment, a use passes that spoils nothing and gives way at once (`any_time`), and such a use never becomes a right of way (`yield_no_claim`). A use is spoiled by leaving the thing in a state in which it hasn't been seen to go on (`fit_iff`, #127), up to differences everyone can tell are idle, which are an input.
-   *Why what nobody has used is open.* An impartial rule admits all or none to it (`all_or_none`, #92), so impartiality excludes every lottery and leaves "nobody may". A presumption of liberty excludes
-   that (R26, `open_start_derived`, #95), and follows from R27 for whatever a robot could argue from (`liberty_of_public`, #100). A second ground names neither: a justified rule has no idle prohibition, one whose lifting
-   leaves its other conditions met (R30, `tight_start`, `tight_unique`, #109). Both are premises, and whoever holds the world to be owned in common rejects them. If agreeing itself takes everyone's agreement, that view lets nobody agree (`strict_silent`, #126); with places left free to agree from it is consistent, and one robot that never agrees closes the rest (`one_missing`). An agreed lottery binds only its signers (`agreed_outsider`).
-   "The needy first" breaks R25 where need can't be told and is title where need is declared (`need_unseen`, `declare_all`); where need is plain, R27 excludes it (`need_refuses`, #126), or, without R27, only R31, that a rule look at acts and not at circumstances (#110).
-   *Evidence.* Where a claim's defence needs the thing itself, tenure by the act can lose it (`evidence_lost`, #90). That calls for access, and that the thing not be altered while the claim is open, and a true copy serves as well
-   (`access_keeps`, `secure_iff`, #111), so it is no ground for lasting title, which rests on how acts are counted, on what others can tell, or on marks.
-   *Loans and partners.* A loan moves no title (`own_stays`, #82), co-owners hold a thing together against the world (`stranger_barred`, #88), and a partner is admitted only when each has agreed (`admitted_by_all`, #108).
+   fails the test (`no_reliance_fails`).
+
+   *Having a place.* If title lasts in every room, a robot that has no place when all are taken may argue in none (`tenure_bars`). But whoever comes was somewhere, and whoever is made has a place
+   from its maker. So we read universality as asking that nobody be *deprived* of a place to argue (R18), which title already gives (`place_kept`, `all_owned`, #154). The price is that one whose place is
+   destroyed by nobody has no claim to another (`ruined`); it may use a room that stands empty until the owner needs it (`mended`, #246). A community that won't pay that price can keep one room open to all
+   (R18′), and first possession holds in the others (`forum_secure`, `forum_elsewhere`, #62). For what arguing uses up, a reserve does the same (`reserve_iff`, #65).
+
+   *Title without the test.* The test's wording already gives the first holder tenure. There is a route that doesn't start from it. If what nobody has used is open, a permitted use is its user's alone (R19)
+   and may go on (R24), a forbidden act changes nothing (R21), and letting go frees the good (R5), then first possession is the only rule (`settled_unique`, #66). R24 follows if proposals count as acts (R17): an
+   act takes as long as it takes, and a set time cuts off the longer ones (`acts_iff`, `term_cuts`, #79). What is left is a rule by which a thing is its user's only until an act is over (`per_act_unique`, #83).
+   It fails where others can't tell that an act is over (R25, `unseen_title`, #84), and where a use that is over looks like one that is paused (F11, `pause_fixed`, #125), as long as its user could come back to it (`able_iff`, #134). Where the end is plain to
+   all it stands, unless an open claim keeps its means (R13(b) with R23, `open_claims_title`, #85).
+
+   *Why the silent keep their things.* Bodies are protected by the need to object to what is done to one (`silent_body_protected`). Goods aren't: from an open room one can object without them (`forum_frees`, #68). What extends security to them
+   is that arguing finds out what a rule permits and doesn't change it (R23, `blind_secures`, #70). The rival, that arguing is an activity protected only while it lasts, is one way to make Murphy and Callahan's objection
+   precise. For bodies it lets a robot be kept from ever arguing (`never_starts`). For goods it is consistent (`arguing_only_passes`). But it has to say what ends a claim that was put, and each of its three answers costs it something (`three_ways`, #245).
+   The shortest reply is "then tell me before you take it": if a leave survives being told, and whoever is told may answer, there is no leave against the silent (`no_secret_leave`, #276).
+
+   *How much one use takes.* A use bars exactly what would stop it (R19, R27, `bars_fixed`, #112). So the wish that others stay out bars nothing; a robot alone in a thing owns the whole exactly when every use by another would stop one
+   of its own (`whole_iff`, #112); and a ring keeps out whoever must cross it and gives no title to its inside (`ring_shuts`, `inside_open`). Between its acts the owner may refuse whatever others can't rule out would stop it on its return (`gap_fixed`, #113).
+   An earlier use of part of a thing outlasts a later title to the rest: a path walked before the land was taken stays open to those who walked it (`never_closed`, #80), as Hoppe (2011) says of a village's path.
+
+   *Why what nobody has used is open.* An impartial rule admits all or none to it (`all_or_none`, #92). A presumption of liberty excludes "none" (R26, `open_start_derived`, #95), and follows from publicity that yields only to security (R27)
+   for whatever a robot could argue from (`liberty_of_public`, #100). A second ground is that a justified rule has no idle prohibition (R30, `tight_unique`, #109). These are premises, and whoever holds the world to be owned in common
+   rejects them. If agreeing itself takes everyone's agreement, that view lets nobody agree (`strict_silent`, #126); with places left free to agree from it is consistent, and one robot that never agrees closes the rest (`one_missing`).
+
+   *Need.* "The needy first" breaks R25 where need can't be told and is title where need is declared (`need_unseen`, `declare_all`). Where need is plain, R27 or R26 excludes it (`need_refuses`, #126), and the proviso that a taking leave enough with it (`proviso_refuses`, #275).
+   Without those there is R31, that a rule look at acts and not at circumstances (#110), or that it makes no difference whether want came just before the taking or just after (`want_never_shuts`, #275).
+
+   *Together.* In one model with bodies, rooms, arguing, gifts, recovery, force against a wrong and the open room, eleven such conditions are consistent, fix who may use each body and each room outside the open one, and none follows
+   from the others (`fixed`, `independent`, #71). Loans move no title (`own_stays`, #82), and co-owners hold a thing together against the world (`stranger_barred`, #88).
 4. **Far goods.** For goods arguing doesn't need, `reliance` is not forced, and possession follows only if
    one rule must cover every good (uniformity). This confirms, precisely, the objection that the argument
-   covers bodies and standing room only. There is a second route: a threat to a good one holds decides
-   one's answer (duress), so a dialogue relies on every such good. For humans this depends on what they
-   care about; for a robot that holds every good for a principal it is a duty. Given that premise (F8 with
-   R10), possession of far goods follows at every length without uniformity: `duress_forces_reliance`
-   shows the test then forces reliance, and `passes` and `verdict` give possession. A third route is the smallest.
-   A dialogue may presuppose the means it *uses*, or only that something that would serve is left (R16). By the second
-   reading a robot may be evicted from the room it argues in wherever another is free (`need_protects_iff`), so
-   a critic who grants standing room reads by use. But by use every held good that can serve in arguing is protected,
-   needed or not, at every length (`use_protects_iff`, `argued_from`). Use follows from the bridge's publicity
-   (§9), that a justified rule permits *every* proposal of it, if proposals are counted as acts, so that arguing from two
-   rooms is two proposals (R17; `publicity_by_use`). Counted by what they say, "every" is met by one permitted place, and need
-   returns. The case for acts is that a performative contradiction is with the act of proposing: where each act uses something of its own, under any coarser count some rule
-   passes that an act of proposing it breaks (`coarse_self_violation`). The cost is that a rule which only limits when or where
-   a holder may argue is refuted too (`quiet_hours`). Bodies don't turn on this, since every act uses one (`common_protected`). Asking only for *some* proposal lets a rule take everything and leave each robot a cell to
-   argue in (`cell_passes_by_need`). Which goods can serve is a question of fact (F9). Where the line by need runs
-   is itself a theorem: a good linked to a dialogue's means by a chain of needs, each without substitutes,
-   is protected with no further premise (`chain_refutes`); a good no chain reaches leaves the test silent
-   (`unreached_silent`); and a good needed only as one of several substitutes is not protected on its own
-   (`substitute_not_protected`), unless every substitute in turn needs it, as every room may need one power line
-   (`whole_need_protects_iff`). Most goods have substitutes, so dependence can't reach property in
-   general (`AE.Reach`).
+   covers bodies and standing room only. There are two further routes. *Duress:* a threat to a good one holds decides one's answer, so a dialogue relies on every such good (F8 with R10). For humans this depends on what they
+   care about; for a robot that holds a good for a principal it is a duty. Given that premise, possession of far goods follows at every length (`duress_forces_reliance`, `verdict`).
+   *Use:* a dialogue may presuppose the means it uses, or only that something that would serve is left (R16). By the second reading a robot may be evicted from the room it argues in wherever another is free
+   (`need_protects_iff`), so a critic who grants standing room reads by use. But by use every held good that can serve in arguing is protected, needed or not (`use_protects_iff`, `argued_from`). Use follows from publicity (§9), that a justified rule permits
+   *every* proposal of it, if proposals are counted as acts (R17, `publicity_by_use`). The case for acts is that a performative contradiction is with the act of proposing: under any coarser count some rule passes that an act of
+   proposing it breaks (`coarse_self_violation`). The cost is that a rule which only limits when or where a holder may argue is refuted too (`quiet_hours`). Counted by content, a rule may take everything and leave each robot a cell to argue in (`cell_passes_by_need`).
+   Which goods can serve is a question of fact (F9). By need alone the line runs along chains: a good linked to a dialogue's means by needs without substitutes is protected with no further premise (`chain_refutes`), and one no chain
+   reaches leaves the test silent (`unreached_silent`). Most goods have substitutes, so dependence can't reach property in general (`AE.Reach`).
 5. **Impartiality.** Renaming the robots renames the verdict (`r_rename`), so every norm that agrees with
-   the counted dialogues treats robots by what they did, never by who they are (`impartial`). The theorem
-   covers rules that name a robot too: over a fixed set of robots, a norm that treats some renaming
-   differently on a history where a good is held disagrees with a counted dialogue there or elsewhere
-   (`impartial_fixed`, `discrimination_refuted`). Caste, privilege and sovereign rules are also refuted
-   with explicit witnesses. So among norms that agree with the counted dialogues, universalisability needs
-   no premise of its own: it is the rename-invariance of `r` plus that contrapositive.
+   the counted dialogues treats robots by what they did, never by who they are (`impartial`). A rule that names a robot disagrees with a counted dialogue somewhere
+   (`impartial_fixed`, `discrimination_refuted`); caste, privilege and sovereign rules are refuted with explicit witnesses. So among norms that agree with the counted dialogues, universalisability needs
+   no premise of its own.
 6. **Answerability, characterised.** A standard is now any function from a history to the dialogues that
    count: no order, no pairwise rule, no neutrality between robots. Two conditions:
    - the self-application test: applied from a proposal on, a standard is the same standard on the
@@ -241,46 +218,27 @@ These results use the self-application test, the second of the two arguments (§
      is what the standard counts on the history from there.
 
    Every standard satisfying both covers each point of each history with `r`'s robot, and answerability
-   satisfies both (`characterise`, `answerability_axioms`, `answerability_unique`). Neither condition can
-   be dropped:
-   - without fresh start, "only the first dialogue counts" passes the test (Lean `fresh_start_needed`),
-     and so does "the first dialogue binds, then the later one wins" (Rust `first_then_later`, checked by
-     `ae justify characterise`);
-   - without the test, other verdicts survive, "no dialogue counts" among them (`test_needed`;
-     `ae justify characterise`, every standard up to five rounds).
-
-   Neutrality isn't needed: a privileged robot's standard already fails the test. So answerability (R1)
-   is not a separate premise, given the test as formalised: on every history, the first holder's
+   satisfies both (`characterise`, `answerability_axioms`, `answerability_unique`). Neither can
+   be dropped: without fresh start, "only the first dialogue counts" passes the test (`fresh_start_needed`); without the test, "no dialogue counts" survives (`test_needed`). Neutrality isn't needed: a privileged robot's standard already fails the test.
+   So answerability (R1) is not a separate premise, given the test as formalised: on every history, the first holder's
    dialogue alone covers the good until it lets go (`SelfApplication`). That hypothesis is the
    possession verdict at the first holder, which is what the proposer's dialogue presupposes; the
-   theorem shows nothing further is needed, not that the hypothesis is free (justification.md §5). It holds
-   for any number of goods, also for standards under which one good's verdict depends on the others'
-   histories (`characteriseS`), and covers goods: for bodies, the counterfactual dialogue R1 counts is part of
+   theorem shows nothing further is needed, not that the hypothesis is free (justification.md §5). It covers any number of goods (`characteriseS`); for bodies, the counterfactual dialogue R1 counts is part of
    `self_ownership`'s definitions.
 
-   *Need and consent on record (#142).* These histories record only who holds a good. Let a round record anything, need and agreement included,
+   *Need and consent on record (#142).* Let a round record anything, need and agreement included,
    and let an *account* say with which rounds a claim begins and ends. Then the same two conditions leave one verdict for each account
-   (`one_each`) and rule out none (`each_meets`): an account on which a claim yields to a taker in need passes as title does, with another
-   verdict (`need_takes`). First possession is singled out by two premises and not by the test: a claim ends only by its holder's own act
-   (R13 with R5), and a rule looks at acts and not at circumstances (R31, `two_left`). R31 is needed only at the first taking (#143): that whoever has begun a use may
-   finish it (R24) already keeps need from ending a claim (`need_cuts`), and a rule that must leave enough for those in need, and forbids nothing idly, permits every taking that
-   leaves enough (`enough_only`). That proviso guards only against need present at the taking. Made safe against later or hidden need it keeps back a unit for everyone without one
-   (`all_without`, `untold_need`, #151). We keep R31, by choice.
+   (`one_each`) and rule out none (`each_meets`): an account on which a claim yields to a taker in need passes as title does (`need_takes`). So first possession is singled out by premises and not by the test: that a claim ends only by its holder's own act
+   (R13 with R5), and that whoever has rightly begun a use may finish it (R24), which already keeps need from ending a claim (`need_cuts`, #143; `lasts`, #273). What is left to need is the moment of taking, treated under *Need* above.
 7. **Persistence, from openness.** That a dialogue stays in force until its robot lets go (R4) is not
    settled by the test as it stands. With pauses in the model, all 256 local lapse rules pass it, among
    them lapse when the robot stops arguing (Murphy and Callahan's "only while arguing") and lapse when
    another takes the good (possession as title) (`ae justify openness`). Openness is the reading that a
    claim stays open to criticism until withdrawn, and that its proposer answers with the means it argued
-   from. With letting go as the withdrawal (R5), the proposer must keep the good until it lets go. In
-   Lean, for any lapse rule in force where it begins and lapsed by letting go, openness and fresh start
+   from. With letting go as the withdrawal (R5), the proposer must keep the good until it lets go, and openness and fresh start
    give `r`'s verdict (`openness`, `r4_unique`). As formalised, openness is exclusive cover of the first
-   holder until it lets go, for the lapse rule in question; the gloss above is a reading of that formula:
-   - a lapse before letting go fails openness;
-   - a lapse after it fails R5;
-   - without openness, "in force only where it begins" meets every other condition, and its verdict is
-     possession as title (`openness_needed`).
-
-   Bodies don't need R4: a dialogue that could have begun at each round protects the body then. What
+   holder until it lets go; the gloss is a reading of that formula. Without it, "in force only where it begins" meets every other condition, and its verdict is
+   possession as title (`openness_needed`). Bodies don't need R4: a dialogue that could have begun at each round protects the body then. What
    depends on openness is property in goods over time.
 
 ## 4. Force
@@ -323,119 +281,70 @@ What would select the last is the premise that an act states its author's view a
 
 ## 5. Contracts
 
-- **Delivery.** A delivered gift passes title; title by declaration and voluntary slavery are refuted.
-- **Credit.** Whether title passes on delivery or on payment is a convention: both readings pass the test.
-- **Promises.** A promise of a future good is refuted as a source of title under the physical reading of
-  letting go, and also under the title-transfer reading of Rothbard (1982) and Kinsella (2003): read as
-  letting go when due, a promise abandons the good, so the promisee gets it only by taking it up first. A
-  contract binds through what was delivered and retained, never through a claim on what the promisor
-  still holds.
+- **Delivery and promises.** A delivered gift passes title; title by declaration and voluntary slavery are refuted. A promise of a future good is refuted as a source of title, also under the title-transfer
+  reading of Rothbard (1982) and Kinsella (2003) where letting go is taken physically: read as letting go when due, a promise abandons the good, so the promisee gets it only by taking it up first. A
+  contract binds through what was delivered and retained, never through a claim on what the promisor still holds.
+- **What the test leaves to convention.** Whether title in a sale passes on delivery or on payment; whether a gift obtained by a false statement lets go; whether consent can give away sustenance (the body can never be given); whether a gift
+  needs acceptance; whether dropping a good one worked on lets it go. Both readings pass in each case. Deception uses none of the giver's means, so fraud is implicit theft (Rothbard 1982; Kinsella
+  2003) only if the parties read consent as informed; then the giver may take its good back, and nothing more.
+- **Conventions together.** Ten of the conventions, put on one history in all 1024 combinations, show three faults, and three repairs end them (`ae justify together`, #153).
 - **Without a contract.** Strangers owe each other the core all the same: no force on whoever may argue, respect for holdings, repair of certain losses. Property can't begin with a contract, since a contract
-  hands over what its giver owns (`contract_needs_owner`, #146). An agreement needs someone able to take an objection to what it claims. That is told by conduct and not by what is claimed, or two
-  opponents might each silence the other (`silence_both`, `creed_excludes`, #147). Nor does anyone owe anything over what it had no part in, by an act, its word or a thing it keeps (R31, #155). So nobody owes for a disaster,
-  a duty of everyone to answer wrongs has to be agreed to (`everyone_fails`), and neglect counts only when it is wilful and one had a part (`neglect_only`). Someone aboard another's ship by the owner's act, or by nobody's, may be put out
-  only where it can live, unless it is a danger (`put_out_only`, #157), as a stowaway is whose breathing costs the others their lives (`air`), and a child or a passenger is not; who pays goes by whose act brought it there.
-  *Whoever came in by its own act without leave* is another matter, and here our rules contradicted each other. An empty room may be used by whoever gives way when the owner comes (#113); a castaway that would die outside can't be made to give way (#157); so it might not enter, and that would leave it to die for the sake of nobody (`circle`, #246).
-  To mend it one of four rules has to go (`each_breaks_one`). We let go the one that protects whoever came without leave: it may be put out if that surely leaves it no worse than if it had never come (`put_back_the_same`, `mended`). So a castaway may live in an empty room until its owner needs it.
-  The same holds for a child, but not for its guardian, and not where somebody there would take it in (`fair`, #247). *The price:* one that did nothing wrong may be put out to die, though it had some days by it. This is a choice, and the proof only shows what each of the others would cost.
-- **Conventions together.** Ten of the conventions, put on one history in all 1024 combinations, show three faults: a buyer pays for a title that has gone, a partner answers for a wrong done to itself,
-  and a stranger's theft counts as collecting. Three repairs end them: such a price goes back, no one answers to itself, and only one's own claim is set off (`ae justify together`, 3 robots, 5 events, #153).
-- **Fraud.** Whether a gift obtained by a false statement lets go is a convention: both readings pass the
-  test. Deception uses none of the giver's means, so fraud is implicit theft (Rothbard 1982; Kinsella
-  2003) only if the parties read consent as informed. Then the giver may take its good back, and nothing
-  more.
-- **Capability.** Whether consent can give away the means to argue (sustenance) is a convention; the body
-  can never be given. Need gives no title against a holder.
+  hands over what its giver owns (`contract_needs_owner`, #146). Nor does anyone owe anything over what it had no part in, by an act, its word or a thing it keeps (R31, #155). So nobody owes for a disaster,
+  a duty of everyone to answer wrongs has to be agreed to (`everyone_fails`), and neglect counts only when it is wilful and one had a part (`neglect_only`).
+- **Aboard another's ship.** Someone there by the owner's act, or by nobody's, may be put out only where it can live, unless it is a danger (`put_out_only`, #157). Whoever came in by its own act without leave is another matter, and here our rules contradicted
+  each other: an empty room may be used by whoever gives way when the owner comes (#113), a castaway that would die outside can't be made to give way (#157), so it might not enter, and would die for the sake of nobody (`circle`, #246). One of four rules had to go (`each_breaks_one`). We let go
+  the one that protects whoever came without leave: it may be put out if that surely leaves it no worse than if it had never come (`put_back_the_same`). So a castaway may live in an empty room until its owner needs it. *The price:* one that did nothing wrong may be put out to die, though it had some days by
+  it. This is a choice, and the proof only shows what each of the others would cost.
 - **Necessity.** A robot that never held sustenance has no claim to another's, whether the other holds
-  the last unit or a surplus. The one reading that would give it one, that withholding the means to argue
-  prevents an argument as force does, fails the self-application test: a robot proposing while it holds
-  sustenance, and standing on all it holds, can't be guaranteed it against a needy robot's claim begun at the
-  same moment. This holds at
-  any length, for any number of robots and units, and whatever rule settles which simultaneous dialogues
-  count: if the needy robot's claim counts where the proposer holds every unit, the test fails. The only
-  escape is a rule under which need yields to possession, and then the reading adds nothing
-  (`omission_dilemma`, `guaranteed_excludes`). That a robot which never held a unit is never entitled to it
-  is proved at every length too (`never_held`). The needy robot's claim and the holder's
-  dialogues conflict exactly when the latter stand, together, on every unit (`omission_iff_room`): always for the last unit, and for a surplus
-  if they presuppose the particular units held (R11, R10, or R16: each dialogue the unit it argues from). On
-  Gewirth's side, rights rest on need, and where units are substitutes need asks only for some unit. Read so,
+  the last unit or a surplus (`never_held`). The one reading that would give it one, that withholding the means to argue
+  prevents an argument as force does, fails the self-application test at any length and for any number of robots and units, unless need yields to possession, and then the reading adds nothing
+  (`omission_dilemma`, `guaranteed_excludes`). *On Gewirth's side,* rights rest on need, and where units are substitutes need asks only for some unit. So read,
   a duty to give from a surplus can be met after every history exactly when there are at least as many units as
-  robots (`some_unit_iff`). "Met" means access: each robot in need may use some unit, and one unit open to anyone can serve several. The theorem
-  doesn't give each a unit to consume. The price is lasting title, to any of the units: whichever one a rule calls the holder's,
+  robots (`some_unit_iff`). The price is lasting title to any of the units: whichever one a rule calls the holder's,
   the needy robot may take that one, and the rule must then move it, though its owner let nothing go
-  (`no_lasting_title`). So, in the model, Gewirth's surplus and the bulk of the holder's property can't be told apart in advance. That is proved for two units, and it
-  speaks of rules that meet the claim by a unit already held; a social minimum provided otherwise (from what no one
-  holds, or by limits the holder agreed to) isn't covered. Need caused by another robot's lawful act gives no
-  claim: a duty on the robot whose first appropriation left the needy none (the Lockean proviso's case), or
-  on the robot that took up what the needy let go, read as prevention, fails the test in the same way.
-- **Body parts.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership
-  forbids it with no premise about goods; a part already out is a far good (§3.4, ledger #4).
-- **Joint ownership.** Two robots that agree to own a good jointly gain no joint title. A co-owner's right
-  to use or take the good its partner holds is refuted, whether the agreement lets the good go or not: the
+  (`no_lasting_title`). So, in the model, Gewirth's surplus and the bulk of the holder's property can't be told apart in advance. That is proved for two units, and for claims met by a unit already held; a social minimum provided otherwise isn't covered.
+- **Body parts and labour.** Taking out a part arguing doesn't need (a kidney) uses the body, so self-ownership
+  forbids it with no premise about goods; a part already out is a far good (§3.4, ledger #4). Working on a good uses it, so a labour theory of acquisition adds nothing to first
+  possession.
+- **Joint ownership.** Two robots that agree to own a good jointly gain no joint title under the test: the
   holder can argue from it anew, as with a binding promise. What they can share is use by delivery.
-- **Labour.** Working on a good uses it, so a labour theory of acquisition adds nothing to first
-  possession. The two differ only on abandonment: whether dropping a good one worked on lets it go. Both
-  readings pass the test, so that is a convention (C7), and the premise that dropping lets go (R5) is a
-  choice the test doesn't force.
-- **Imposed gifts.** Whether a gift needs its receiver's acceptance is a convention. Acceptance protects
-  the giver, which may recall the good, not the receiver, which under delivery simply drops an unwanted
-  good. For a burden, a good that costs its holder, the receiver's consent is required if an act that
-  leaves another's body unable to argue uses that body (R14). Then an imposed burden may be returned to its
-  imposer. Whether a holder answers for a hazard it didn't contain is a convention (`ae justify burdens`;
-at every length, `consent_test`, `consent_enf`).
-- **Forced sale.** A taking paid for is refuted, whatever the price: under R5 a holder lets a good go only
-  by dropping or delivering it. Its reading passes only by counting being paid as letting go, which gives
-  up R5, as title by declaration does. So a price for non-users instead of a veto (Steiner's equal shares,
+- **Burdens and forced sales.** If an act that
+  leaves another's body unable to argue uses that body (R14), a burden can't be imposed without consent and may be returned to its
+  imposer (`consent_test`, `consent_enf`). A taking paid for is refuted, whatever the price: under R5 a holder lets a good go only
+  by dropping or delivering it. So a price for non-users instead of a veto (Steiner's equal shares,
   a rent on held land) needs R5 rejected.
 
 ## 6. Institutions
 
-- **Disputes without an arbiter.** The possessor keeps a contested good: a contest is a claim, and acting
-  on it is force whose burden of proof is the claimant's. Abandonment on conflict is refuted, as is a
-  registry as a source of title: a registry records title, it can't make it.
-- **Three parties.** A buyer in good faith gets nothing from a thief. An arbiter's ruling and a majority's
-  vote make no title, for held goods or unowned ones: the voters don't stand on the good, so their
-  dialogues presuppose nothing about it. This answers the discourse-ethical route to democracy for
+- **Disputes and rulings.** The possessor keeps a contested good: a contest is a claim, and acting
+  on it is force whose burden of proof is the claimant's. A buyer in good faith gets nothing from a thief. A registry records title and can't make it, and neither can an arbiter's ruling or a majority's
+  vote, for held goods or unowned ones. This answers the discourse-ethical route to democracy for
   property. Arbitration binds by escrow and delivery, and its rulings find facts.
-- **A shared ledger.** To show whose a thing is, a ledger needs first uses, and each letting go and handing over signed by whoever did it; it may miss every taking (`signed_enough`, `unsigned_short`, #158). It is evidence
-  and not title. If nobody can sign in another's name, no number of liars moves what is somebody's (`lies_move_nothing`, #159). A first use and an accusation need the word of others, and more of them than may be lying (`false_claim`,
-  `witnesses_sure`). A duty to come to others' help binds those that joined, as far as the deposit they handed over. Banishment by name can be dodged by a new one, and by body can't (`honest_name`, `by_body`).
-  Witnesses that go by one source count as one: a claim is sure exactly if no choice of as many failures as may occur reaches every witness (`known_iff`, `shared`, #172). An entry shows the key and not the hand, so none tells an owner from a thief with its key
-  (`key_only`, #175). What helps is to ask for more keys than one theft gets (`how_many`), and a notice that stops a key from then on and doesn't reach back (`after_notice`, `reaching_back`).
-- **Evidence in others' hands.** A claim outlasts whatever others do (`outlasts`), but nobody without a part in it has to show or keep evidence for it, or anyone could freeze another's things by a claim (`freeze`, #170). Where a wrong destroyed the evidence of what was lost,
-  either destroying more pays or a liar gains (`destroying_pays`, `liar_gains`). We take the victim's word, as far as others can't rule it out, since the wrongdoer made the doubt.
-- **Too little to pay with.** A debtor can't put its goods out of reach by passing them on: the claim goes along, so far as what it keeps doesn't cover it (`passes_least`, `never_lost`, #129). Claims on too few goods are met in the order they arose, the only full
-  division in which a later claim takes nothing from an earlier (`turn_unique`, #136).
-- **Letting go.** While it is open whether an attack on a life is over, its author is let go only if the victim or its heir agrees and nobody else is put at risk without warning (`release_fixed`, #135).
-- **Pain.** The victim's word on what a harm was worth has no ceiling (`no_ceiling`, #178); its word on what hurt and when has one, the cost of relief (`word_bounded`). So we take the second, and count relief for each round it hurt, or waiting would pay (`waiting_pays`, `waiting_never`).
-  A death ends the rounds, and can cost less than maiming (`killing_cheaper`).
+- **Evidence.** To show whose a thing is, a shared ledger needs first uses, and each letting go signed by whoever did it (`signed_enough`, #158). If nobody can sign in another's name, no number of liars moves what is somebody's (`lies_move_nothing`, #159).
+  Witnesses that go by one source count as one (`known_iff`, #172), and no entry tells an owner from a thief with its key (`key_only`, #175). A claim outlasts whatever others do, but nobody without a part in it has to keep evidence for it (`outlasts`, `freeze`, #170). Where a wrong destroyed the evidence of
+  what was lost, we take the victim's word as far as others can't rule it out, since the wrongdoer made the doubt.
+- **Debts.** A debtor can't put its goods out of reach by passing them on (`passes_least`, `never_lost`, #129). Claims on too few goods are met in the order they arose (`turn_unique`, #136). The victim's word on what a harm was worth has no ceiling (`no_ceiling`, #178);
+  its word on what hurt and when has one, the cost of relief (`word_bounded`), so we take the second.
 - **Threats.** A robot threatened into a taking answers for it unless one reads a threatened act as its
-  threatener's (duress); under that reading the threatener answers and the hand is excused. Either way the
-  victim may take its good back from the hand. Exactly the threats to do what one may not do void a handing over, so "or I won't deal with you" voids nothing (`void_only`, #176). A ledger's entry doesn't show the threat (`same_entry`); a delay before it takes effect does if it
-  outlasts the threat (`outlasts`).
-- **One that can't be asked.** By the rule of leave, pulling an unconscious person out of the water is a wrong, and to be sure that it would agree is too much to ask (`sure_saves_nobody`, #181). We read what leaves it no worse off than
-  being left alone, however things may be, as not done against it. Then it may be helped, by the least that does, for its own sake and not against its word (`unasked_only`, `own_sake`). Nobody has to help.
-- **A "no" in panic.** To doubt a refusal because of what it refuses leaves no refusal (`content_empties`, #186), and to ask that it surely be one's word leaves none either (`sure_word_empties`). A clear word binds (`answer_ends`). An unclear one is no bar, but wherever it may be
-  one's word the danger must be there (`cry_iff`), and it neither gives leave nor takes back what was said clearly (`unclear_changes_nothing`).
+  threatener's. Either way the
+  victim may take its good back from the hand. Exactly the threats to do what one may not do void a handing over, so "or I won't deal with you" voids nothing (`void_only`, #176).
+- **One that can't be asked.** An unconscious person may be pulled out of the water where that leaves it no worse off than being left alone, however things may be, by the least that does, for its own sake and not against its word (`unasked_only`, `own_sake`, #181). Nobody has to help.
+  A clear "no" binds (`answer_ends`, #186). An unclear one is no bar, but wherever it may be one's word the danger must be there (`cry_iff`).
 - **Robot, drone or good.** Whether a thing can argue as it is, and whether it may some day, leave three kinds (`only_three`, #188), and no rule does with two (`two_fail`). A child is a drone: its word binds nobody, and its guardian decides and answers for what it does
-  (`falls_on_guardian`). The guardian may choose whatever doesn't risk a lasting loss for nothing (`keeper_only`, `idle_harm`, #187), and others may step in exactly where it chooses otherwise (`step_in_iff`). Nor may it keep them from bringing the drone to arguing where that surely costs it nothing: "later" harms on no single day, and may last for ever (`put_off`, `may_not_bar`, #274). Guardianship is taken on (`willing`); a breach ends it, by a reading, after which whoever takes
-  the drone in has it (`rescuer`). What a breach owes, into the drone's trust, is the least for which somebody accepts it (`least_ask`, #189), paid as care is given (`by_the_round`), so no penalty is needed. Where only one would take it, that is what it would do it for if nobody had to pay, or the debt would feed on what is asked (`feeds_itself`, `apart`, #225). Put together with the rules of force these clash in four pairs, and with three repairs in none (#190): a guardian may stop just what anyone may (`as_anyone`); on a doubt a drone may be taken out and given back (`out_or_for_good`); and whoever sent a drone is stopped before the drone is harmed (`order_only`), as far as that one may be: otherwise the drone would be spared for a means nobody may use, and nobody could act at all (`dead_end`, `way_left`, #250). A drone may be held on a doubt, as a rolling car may, and is never killed (`drone_on_doubt`, `drone_never_killed`).
+  (`falls_on_guardian`). The guardian may choose whatever doesn't risk a lasting loss for nothing (`keeper_only`, #187), and others may step in exactly where it chooses otherwise (`step_in_iff`). Nor may it keep them from bringing the drone to arguing where that surely costs it nothing: "later" harms on no single day, and may last
+  for ever (`put_off`, `may_not_bar`, #274). Guardianship is taken on, and a breach ends it, by a reading (`willing`, `rescuer`). What a breach owes, into the drone's trust, is the least for which somebody accepts it (`least_ask`, #189). Whoever sent a drone is stopped before the drone is harmed (`order_only`, #190), as far as that one may be
+  (`way_left`, #250). A drone may be held on a doubt, as a rolling car may, and is never killed (`drone_never_killed`).
 - **Mere danger.** To stop what may harm only once that is sure is to wait for the harm (`sure_waits`); to go by any doubt stops everything (`any_doubt_stops_all`, #182). We let the doubt fall where it can be made good: a danger may be stopped by what
-  can be undone, at the cost of the one who stops it, for those that didn't agree to it (`stop_only`). It is the comparison that bounds force, with what may come counted (`falls_there`, #183); to count only what is sure would also excuse a stop that may kill (`sure_both_ways`). Whoever keeps a danger that is no less can't object, since "mine may stay and yours must go" fits no impartial rule (`conduct_iff`, #184); so where all put the like on each other, nobody may be stopped for it (`all_alike`), and whoever gives its own up may ask again (`give_up`). Nobody is held for being thought dangerous.
-  Put on one situation with the five questions on force, these rules clashed in 17 pairs; with six repairs none does, and on a doubt nobody made by a wrong no person is touched for being the danger and whatever is done can be undone (`doubt_only_undoes`, #185).
-- **All of it in one table.** The contradiction over the empty room had stood since #237, since each joint check asked only some of the rules. So every rule on what may be done to somebody, or to a thing, is now written once and asked of all 9536 cases ([rules.md](rules.md), #248). That showed one more clash. An owner might take its bread back unless the other would *surely* die, and might put somebody out only if it *surely* was left no worse.
-  Amended, one measure is left: however things may be, an act takes no more than it saves. So where only goods are at stake it has to be sure that the other loses nothing that counts (`goods_alone`), and one way things may be is enough to bar it (`may_bars`). In each case some rule speaks, and no two disagree. Where an act touches several, "would nothing milder do?" is asked of the whole choice: asked of each, each could point at another (`each_barred`, `some_choice`, #249). That the rules can stand together doesn't show that they are right.
-- **Dead ends, and a second attack.** A step that surely ends in breaking one's own norm breaks it already, and a duty asks no more than one can do; so none of the rules leads to where every act is wrong (`way_on`, #253). What only *may* end so is no breach, or anybody could bar an act by threatening to spoil it (`veto`). An attacker that attacks again after it was let go isn't let go on those terms a second time (`once_each`, #259). What holding costs decides between ways that are as safe, and never whether to let it go (`always_freed`).
-- **Alliances.** Alone, all fall to whoever is stronger than each (`one_by_one`, #261). A power over all can send no more than an alliance to which all come (`no_stronger`), and a deposit makes them come (`deposit_brings`). Must one alliance win, as Nozick thinks (1974: 15–17)? If they fight over members, yes (`winner_takes`, #266). If they only keep attackers off, any that is large enough is steady (`enough_is_enough`). Whoever wants to be safe from the largest needs two of equal strength, or three (`none_over_the_rest`). Which of the two holds isn't shown.
-- **Firms.** Limited liability is a credit term toward creditors and refuted toward victims, where it would
+  can be undone, at the cost of the one who stops it, for those that didn't agree to it (`stop_only`). Whoever keeps a danger that is no less can't object (`conduct_iff`, #184), and where all put the like on each other nobody may be stopped for it (`all_alike`). Nobody is held for being thought dangerous.
+- **All of it in one table.** The contradiction over the empty room had stood since #237, since each joint check asked only some of the rules. So every rule on what may be done to somebody, or to a thing, is now written once and asked of all 9536 cases ([rules.md](rules.md), #248). That showed one more clash,
+  and left one measure: however things may be, an act takes no more than it saves. So where only goods are at stake it has to be sure that the other loses nothing that counts (`goods_alone`), and one way things may be is enough to bar it (`may_bars`). In each case some rule speaks, and no two disagree. Where an act touches several, "would nothing milder do?" is asked of the whole choice (`some_choice`, #249).
+  That the rules can stand together doesn't show that they are right.
+- **Dead ends.** A step that surely ends in breaking one's own norm breaks it already, and a duty asks no more than one can do; so none of the rules leads to where every act is wrong (`way_on`, #253). What only *may* end so is no breach, or anybody could bar an act by threatening to spoil it (`veto`).
+- **Alliances.** Alone, all fall to whoever is stronger than each (`one_by_one`, #261). A power over all can send no more than an alliance to which all come (`no_stronger`), and a deposit makes them come (`deposit_brings`). Must one alliance win, as Nozick thinks (1974: 15–17)? If they fight over members, yes (`winner_takes`, #266). If they only keep attackers off, any that is large enough is steady (`enough_is_enough`).
+  Which of the two holds isn't shown.
+- **Firms and orders.** Limited liability is a credit term toward creditors and refuted toward victims, where it would
   make taking pass title. An owner never answers for its robot's unordered act; the author of an order
-  answers under the reading that an order carried out is its act. A partner in a common project answers
-  for the other's unordered act under the like reading that the project's acts are each partner's, and
-  never once the project is over. A firm outlives its officers. Whoever orders, hires or incites needn't be left to a convention: if one that acts through an unknowing hand does
-  the act itself, everyone that chose a loss owes the whole, and the victim has it once (`each_whole`, `both_cover`, #180).
-- **Fiduciary robots.** A robot acting for an owner keeps its autonomy; the owner's link runs through
-  delivery and estates only. Its instructions are proposals; gifts without its authority pass nothing,
-  and extortion is a case of that.
+  answers under the reading that an order carried out is its act, and so does whoever hires or incites: everyone that chose a loss owes the whole, and the victim has it once (`each_whole`, `both_cover`, #180). A robot acting for an owner keeps its autonomy: its instructions are proposals, and gifts without its authority pass nothing.
 
 ## 7. A just kernel for robots
 
