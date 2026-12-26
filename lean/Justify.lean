@@ -22015,3 +22015,34 @@ theorem each_the_other (holds : R → M → Prop) (ward_by : R → R → Prop) (
 theorem both_stand (holds objects : R → M → Prop) (loyal : ∀ r m, holds r m → ¬ objects r m) (m : M) (all : ∀ r, holds r m) : ¬ ∃ r, objects r m := fun ⟨r, o⟩ => loyal r m (all r) o
 
 end AE.Denies
+
+/-! ## When it attacks again (#259)
+
+Terms: under what conditions one that attacked a life was let go. If terms under which it attacked again don't clear it a second time, each terms fail once at most, and the attacks are no more than the terms there are (`once_each`).
+Costs: to hold costs something each round, and to ward something once.
+* From some round on the ward costs less (`ward_pays`).
+* If whoever is held were freed as soon as the cost is more than what the danger is counted for, everyone would be, whatever it is counted for (`always_freed`). -/
+
+namespace AE.Again
+
+/-- **Once each**: a list of failed terms with none used twice, drawn from `all`, is no longer than `all`. -/
+theorem once_each {T : Type} [BEq T] [LawfulBEq T] : ∀ (failed all : List T), failed.Nodup → (∀ t ∈ failed, t ∈ all) → failed.length ≤ all.length
+  | [], _, _, _ => Nat.zero_le _
+  | a :: l, all, n, s => by
+    have ⟨out, rest⟩ := List.nodup_cons.mp n
+    have ma : a ∈ all := s a List.mem_cons_self
+    have h := once_each l (all.erase a) rest fun t m => (List.mem_erase_of_ne (fun (e : t = a) => out (e ▸ m))).mpr (s t (List.mem_cons_of_mem a m))
+    have e := List.length_erase_of_mem ma
+    have pos : 0 < all.length := List.length_pos_of_mem ma
+    simp only [List.length_cons]; omega
+
+/-- **The ward pays** from some round on, however much it costs. -/
+theorem ward_pays (each once : Nat) (some_ : 0 < each) : ∃ n, once < each * n := ⟨once + 1, Nat.lt_of_lt_of_le (Nat.lt_succ_self once) (Nat.le_mul_of_pos_left (once + 1) some_)⟩
+
+/-- **Always freed**: a rule that frees whoever costs more than its danger is counted for frees everybody some day. -/
+theorem always_freed {R : Type} (danger : R → Nat) (each : Nat) (some_ : 0 < each) (freed : R → Nat → Prop) (rule : ∀ r n, danger r < each * n → freed r n) (r : R) : ∃ n, freed r n := let ⟨n, h⟩ := ward_pays each (danger r) some_; ⟨n, rule r n h⟩
+
+/-- **The cost is one's and the risk another's**: if a life may not be put at risk unasked, no cost to the one that holds makes it right. -/
+theorem no_cost_does {R : Type} (free_ : Nat → Prop) (risked asked : R → Prop) (rule : ∀ c, free_ c → ∀ r, risked r → asked r) (r : R) (k : risked r) (n : ¬ asked r) (cost : Nat) : ¬ free_ cost := fun f => n (rule cost f r k)
+
+end AE.Again

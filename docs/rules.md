@@ -70,6 +70,10 @@ It isn't put out where it can't live if holding whoever sent it would do. It may
 
 A robot may go, with what is its own, wherever nothing above permits it to be held. That it doesn't grant a norm is no reason to hold it, and none to let it go. A debt holds nobody. A drone goes where its guardian takes it.
 
+## Letting go (#203, #259)
+
+Whoever is held for an attack on a life goes free once every fault that fits is tried or warded, or if its victim or the heir and all in danger agree. Terms under which it attacked again don't do a second time. That holding is dear is a reason to look for a ward, and none to put others at risk. A thief is held until it gives the thing back, and others may ask for a deposit or not deal with it.
+
 ## Duties to do something (#253)
 
 Most of the rules only forbid, and whoever keeps still keeps them. Three ask one to act: to leave what is another's, to look after whom one guards, and to pay what one owes.

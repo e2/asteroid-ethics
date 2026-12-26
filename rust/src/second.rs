@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#258). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#259). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4949,6 +4949,47 @@ fn deniers() -> Check {
     Ok(cases)
 }
 
+/// When it attacks again (#259): a fault that shows under some of three conditions, and terms that ward some of them. It is let go on the same terms again; on any terms not tried yet, in the worst
+/// order; or on terms that ward every condition it has attacked under. Then what holding and warding cost.
+fn again() -> Check {
+    let mut cases = 0u64;
+    let (mut same, mut worst, mut learned) = (0u32, 0u32, 0u32);
+    for (fires, first) in (0..8u32).flat_map(|f| (0..8u32).map(move |t| (f, t))) {
+        cases += 1;
+        let attacks = |terms: u32| fires & !terms != 0;
+        // the same terms, eight times over
+        same = same.max((0..8).filter(|_| attacks(first)).count() as u32);
+        // new ones each time: as many attacks as there are terms that fail
+        let failing = (0..8).filter(|t| attacks(*t)).count() as u32;
+        worst = worst.max(failing);
+        if attacks(first) != (failing > 0 && fires & !first != 0) || failing >= 8 {
+            return fail("some terms hold", (fires, first));
+        }
+        // what it attacked under is warded from then on
+        let (mut terms, mut n) = (first, 0);
+        while attacks(terms) {
+            terms |= 1 << (fires & !terms).trailing_zeros();
+            n += 1;
+        }
+        learned = learned.max(n);
+        // and all wards at once: none
+        if attacks(7) {
+            return fail("all warded", fires);
+        }
+    }
+    // holding costs `each` a round and a ward `once`: from which round on the ward is cheaper, and when a danger counted as `worth` would be let go
+    for (each, once, worth) in (1..5u32).flat_map(|e| (0..12u32).flat_map(move |o| (0..40u32).map(move |w| (e, o, w)))) {
+        cases += 1;
+        if (0..=once + 1).all(|n| each * n <= once) || (0..=worth + 1).all(|n| each * n <= worth) {
+            return fail("some round", (each, once, worth));
+        }
+    }
+    if (same, worst, learned) != (8, 7, 3) {
+        return fail("again", (cases, same, worst, learned));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5233,7 +5274,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 123] = [
+    let checks: [(&str, &str, fn() -> Check); 124] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5357,6 +5398,7 @@ pub fn report() -> String {
         ("one robot as a domain", "#256", one_alone),
         ("leave to go, among the rules", "#257", leave_to_go),
         ("whoever denies the model", "#258", deniers),
+        ("when it attacks again", "#259", again),
     ];
     for (what, result, check) in checks {
         out += &match check() {
