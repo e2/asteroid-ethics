@@ -103,7 +103,7 @@ This is the first of two arguments, and the one that asks least. paper-short.md 
    goes on whatever its target does doesn't (`late_unheard`). Where every rule leaves somebody without, it yields (`somebody_left`, #198). How much force is a question apart (section 4).
 4. **A prohibition needs an answer.** One may be heard and nothing come of it (`heard_unmoved`). But let what a rule says of an act turn only on what tells against the act, and on whether one could object by it (R37). Then a rule that forbade one thing for nothing would forbid every way of objecting (`answers_follow`, #204). So the burden is on whoever forbids. The same is asked of what is done
    to a body (`stopped_iff`, #197). *Who may refuse:* whoever lets something tell for an act as well, and permits just what is needed to object (`only_that`).
-5. **The answer that counts** is that one would stop a use begun when nothing told against it, and not let go (R35). Then first possession is the only rule (`title_only`, #194), and nobody may be seized for keeping its own or not serving (`no_tribute`). *This is where the argument for goods is exposed.* Openness doesn't choose the answer (#205). It shuts out a mere wish and "not everyone has agreed", which leave nobody a way to object. It stops need at the body, and title at the castaway, who may not be put out where it can't live. Above that floor any answer passes (`floor`).
+5. **The answer that counts** is that one would stop a use begun when nothing told against it, and not let go (R35). Then first possession is the only rule (`title_only`, #194), and nobody may be seized for keeping its own or not serving (`no_tribute`). That answers Friedman's rule (1988) that we owe others all our time but for defending the rule. If objecting is exempt too, it binds only whoever says that it is done objecting (`only_the_willing`, #278); if one is to object while one serves, only this step excludes it. *This is where the argument for goods is exposed.* Openness doesn't choose the answer (#205). It shuts out a mere wish and "not everyone has agreed", which leave nobody a way to object. It stops need at the body, and title at the castaway, who may not be put out where it can't live. Above that floor any answer passes (`floor`).
 
    *What the answer rests on.* It is close to its conclusion. It can be traded for four conditions that name neither an answer nor a first user (`four_conditions`, #199), and it follows for whoever asks to be let alone with what it has (`let_alone_title`, #262). It doesn't follow from what every claimant has granted, which speaks of bodies and can't tell two rules on goods apart (`silent_on_goods`).
 
@@ -511,6 +511,7 @@ Each entry's details, how it was read and whether they were checked against a pr
   of Libertarian Studies* 27(1): 19–37. (read)
 - Dominiak, Ł., Wysocki, I., and Wójtowicz, S. (2023). "Dialogical Estoppel, Erga Omnes Rights, and the
   Libertarian Theory of Punishment and Self-Defense." *Journal of Libertarian Studies* 27(1): 38–61. (read)
+- Friedman, D. (1988). "The Trouble with Hoppe." *Liberty* 2(2): 44.
 - Frederick, D. (2013). "Hoppe's Derivation of Self-Ownership from Argumentation: Analysis and Critique."
   *Reason Papers* 35(1): 92–106.
 - Brennan, J. (2013). "Hoppe's Argumentation Ethics Argument Refuted in Under 60 Seconds." *Bleeding Heart

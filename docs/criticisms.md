@@ -454,6 +454,8 @@ doer that, and later force doesn't (`defence_open`, `late_unheard`). One questio
 So is what conduct may be asked for: "pay tribute or be seized" leaves a way to be heard as well, by paying. What excludes it is that one may keep what is one's own, and that comes from other premises (#155, #162, #194).
 Asked of seizing as well as of using, #194's question excludes it: whoever stops nobody's rightful use may not be stopped (`no_tribute`, #197). That holds only as long as need isn't taken for an answer, which is R31.
 
+**All one's time, but for the defence of the rule (#278).** Friedman's rule (1988) can be argued for without breaking it. As he puts it, whoever objects may be stopped, and then nobody can claim it to be right. If objecting is exempt as well, others can't tell when somebody has finished, and only one that says so can be made to serve (`only_the_willing`). "Object while you serve" is tribute once more, and *it stands* against all but R34 and R35.
+
 **A hold that nothing could end.** #169 holds whoever attacked a life while it is open whether the attack is over, and one that nothing could clear is held for good. Then no conduct of its own ends the force, and by #196 it can't be heard (`late_unheard`). Nearly always there is a way: to give up what the attack needs where others can see it, or to take a guard (`gives_up`, #198), and whoever could and won't is held by its own choice.
 Where nothing would show it, every rule that goes by what is seen holds it whatever it does or lets go somebody whose attack goes on (`somebody_left`). There #196 yields, as R18 does by R20. A critic may say that the attack's victim is wronged by the attacker and not by the rule, and that the held one must then go free.
 

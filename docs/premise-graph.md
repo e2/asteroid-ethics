@@ -272,6 +272,7 @@ on its own line.
 | When the want came (#275) | R17, R19, R21, R23, R25, R26, R27, R31, F9 |
 | Leave that ends when it is told (#276) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, R36, F9 |
 | Why arguing should protect (#277) | R13, R25, R30, R33, R38, F1 |
+| All one's time (#278) | R15, R25, R33, R34, R35, R38, F1, F4 |
 <!-- roots:end -->
 
 ## The premises
@@ -578,6 +579,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #275 | result | When the want came |
 | #276 | result | Leave that ends when it is told |
 | #277 | result | Why arguing should protect |
+| #278 | result | All one's time |
 
 ## The dependencies
 
@@ -834,6 +836,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #275 | used by | R17 + R19 + R21 + R23 + R25 + R26 + R27 + R31 + F9 | `want_never_shuts`, `however_many`, `when_it_came`, `falls_into_want`, `acts_alone`, `always_counts`, `proviso_refuses` |
 | #276 | used by | R17 + R18 + R19 + R23 + R24 + R25 + R36 | `weak_form`, `no_secret_leave`, `only_by_surprise`, `weak_is_enough` |
 | #277 | used by | R13 + R25 + R30 + R33 + R38 + F1 | `only_line`, `rank_turns`, `no_right_over`, `beyond_them`, `once` |
+| #278 | used by | R15 + R25 + R33 + R34 + R35 + R38 + F1 + F4 | `heard_iff`, `exempt_forever`, `only_the_willing`, `nobody_served` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

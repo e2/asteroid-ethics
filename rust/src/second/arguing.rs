@@ -967,3 +967,43 @@ pub(super) fn why_arguing() -> Check {
     }
     Ok(cases)
 }
+
+/// All one's time, but for the defence of the rule (#278). Every choice of what somebody can do (each act serves, defends the rule, objects to it, any of these at once, or none) with nothing exempt, the defence, or the defence and objecting;
+/// then every run of three robots over three rounds in which each serves, defends, objects or gets something out of what others do.
+pub(super) fn all_ones_time() -> Check {
+    let mut cases = 0u64;
+    for can in 0u32..256 {
+        for exempt in [0u32, 2, 6] {
+            cases += 1;
+            let heard = (0..8).any(|c| can >> c & 1 == 1 && c & 4 != 0 && c & (1 | exempt) != 0);
+            // by hand: an act that objects and serves; with the defence exempt, one that objects in defending; with objecting exempt, any
+            let by_hand = match exempt {
+                0 => can & (1 << 5 | 1 << 7) != 0,
+                2 => can & (1 << 5 | 1 << 6 | 1 << 7) != 0,
+                _ => can & 0b1111_0000 != 0,
+            };
+            if heard != by_hand {
+                return fail("heard under a duty to serve", (can, exempt));
+            }
+        }
+    }
+    let (mut literal, mut idle_literal, mut wide, mut idle_wide) = (0, 0, 0, 0);
+    for run in 0u32..1 << 18 {
+        cases += 1;
+        let acts = || (0..9).map(|i| run >> (2 * i) & 3); // 0 serves, 1 defends, 2 objects, 3 gets something
+        let nobody_serves = acts().all(|a| a != 0);
+        if acts().all(|a| a <= 1) {
+            literal += 1;
+            idle_literal += nobody_serves as u32;
+        }
+        if acts().all(|a| a <= 2) {
+            wide += 1;
+            idle_wide += nobody_serves as u32;
+        }
+    }
+    // whoever keeps the rule never gets anything; and all may keep it with nobody ever serving
+    if (literal, idle_literal, wide, idle_wide) != (512, 1, 19683, 512) {
+        return fail("runs that keep the rule", (literal, idle_literal, wide, idle_wide));
+    }
+    Ok(cases)
+}

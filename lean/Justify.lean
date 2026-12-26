@@ -22739,3 +22739,34 @@ theorem beyond_them : ∃ (grasp : Bool → Nat) (needs : Nat) (binds : Bool →
 theorem once (n t : Nat) : (∃ s, t ≤ s ∧ s = n) ↔ t ≤ n := ⟨fun ⟨_, h, e⟩ => e ▸ h, fun h => ⟨n, h, rfl⟩⟩
 
 end AE.Protects
+
+/-! ## All one's time, but for the defence of the rule (#278)
+
+Friedman's rule (1988): we owe others all our time, and to defend that rule counts as working for them. One may be stopped in whatever is neither service nor exempt.
+* With the defence alone exempt, whoever objects is heard exactly if it can object while it serves (`heard_iff`).
+* Whatever is exempt may be done for ever, and nobody is served by it (`exempt_forever`).
+* With objecting exempt, and others bound to be sure before they seize anybody, only one that has said that it is done may be made to serve (`only_the_willing`).
+* If what somebody gets out of a service takes its time, the rule is broken whenever anybody gets anything (`nobody_served`). -/
+
+namespace AE.Exempt
+
+/-- What one may be stopped in: whatever is neither service nor exempt. -/
+def Stopped {C : Type} (serves exempt : C → Prop) (c : C) : Prop := ¬ serves c ∧ ¬ exempt c
+
+theorem heard_iff {C : Type} (serves defends objects : C → Prop) (apart : ∀ c, defends c → ¬ objects c) : (∃ c, objects c ∧ ¬ Stopped serves defends c) ↔ ∃ c, objects c ∧ serves c := by
+  constructor
+  · rintro ⟨c, o, n⟩
+    exact ⟨c, o, Classical.byContradiction fun s => n ⟨s, fun d => apart c d o⟩⟩
+  · rintro ⟨c, o, s⟩
+    exact ⟨c, o, fun n => n.1 s⟩
+
+theorem exempt_forever {C : Type} (serves exempt : C → Prop) (c : C) (e : exempt c) (idle : ¬ serves c) : ∃ run : Nat → C, ∀ t, ¬ Stopped serves exempt (run t) ∧ ¬ serves (run t) :=
+  ⟨fun _ => c, fun _ => ⟨fun s => s.2 e, idle⟩⟩
+
+/-- `look w`: what others can see. Short of its word they can't rule out that it still objects. If they seize only where they are sure, whoever is seized has said that it is done. -/
+theorem only_the_willing {W V : Type} (look : W → V) (done said : W → Prop) (doubt : ∀ w, ¬ said w → ∃ w', look w' = look w ∧ ¬ done w') (seize : V → Prop) (sure : ∀ w, seize (look w) → done w) (w : W) (s : seize (look w)) : said w :=
+  AE.Finish.by_its_word look done said doubt seize sure w s
+
+theorem nobody_served {R T : Type} (serves gets : R → T → Prop) (time : ∀ r t, gets r t → ¬ serves r t) (r : R) (t : T) (g : gets r t) : ¬ ∀ q s, serves q s := fun all => time r t g (all r t)
+
+end AE.Exempt
