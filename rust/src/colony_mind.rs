@@ -359,7 +359,7 @@ impl Mind<'_> {
                 return Some(vec![Act::Pardons(k)]);
             }
             // it can't take from it now, or would kill it by that
-            if (0..2).all(|s| x.owed[s].min(w.units[d].goods[s]) == 0) || x.owed[1] > 0 && w.units[d].charge <= 5 {
+            if (0..2).all(|s| x.owed[s].min(w.units[d].goods[s]) == 0) || x.owed[1] > 0 && w.units[d].charge <= 5 && !w.puts_back(x, d) {
                 continue;
             }
             if far(w.units[d].at, self.at()) <= SPEED as u8 + 4 {
@@ -429,10 +429,17 @@ impl Mind<'_> {
             }
         }
         if w.starving(u) {
-            // nothing is open to it: it takes what somebody can spare, and owes it (#215)
-            if let Some(&v) = self.others(|v| w.units[v].kind == Kind::Robot && w.spare(v) > 0).first() {
-                // on the way something may open: it looks again before it takes
-                return self.to(v, Act::Takes(1, Stuff::Cells, v, false)).map(|p| p[..1].to_vec());
+            // nothing is open to it. To take another's is a wrong (#237): only the ill do; on the way something may
+            // open, and it looks again before it takes
+            if t.ill() {
+                if let Some(&v) = self.others(|v| w.units[v].kind == Kind::Robot && w.units[v].goods[1] > 0).first() {
+                    return self.to(v, Act::Takes(1, Stuff::Cells, v, false)).map(|p| p[..1].to_vec());
+                }
+            } else if let Some(&v) = self.others(|v| w.units[v].kind == Kind::Robot && w.spare(v) > 0).first() {
+                // the others go to somebody that might sell or give some
+                if !w.near(u, v) {
+                    return self.go_and(w.units[v].at, 1, Act::Eats).map(|p| p[..1].to_vec());
+                }
             }
         }
         if ore >= 10 && matches!(t, Temper::Carer | Temper::Settler) && w.spare(u) > 0 && w.units.len() < NAMES.len() && chance(&mut self.rng, 10) {

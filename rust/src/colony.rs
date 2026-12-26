@@ -21,10 +21,12 @@ pub const H: u8 = 14;
 /// How far a unit goes in a turn, and how far it sees.
 pub const SPEED: u32 = 8;
 pub const SIGHT: u8 = 7;
-/// Charge from one cell, the most a unit stores, and the longest dearth with a precedent (#224), in turns.
+/// Charge from one cell, the most a unit stores, and the longest dearth a careful robot keeps cells for, in turns.
 pub const CELL: i32 = 12;
 pub const FULL: i32 = 30;
 pub const DEARTH: i32 = 24;
+/// With this little charge and no cell, one is about to run down.
+pub const LOW: i32 = 5;
 /// Below the first a robot has lost the faculty to argue; at 0 it is gone for good.
 pub const FACULTY: i32 = 25;
 /// Below this a robot that wears turns on others; repaired past the second it is itself again.
@@ -197,7 +199,7 @@ pub struct Wrong {
     pub owed: [u32; 2],
     pub seen: BTreeSet<Id>,
     pub mistake: bool,
-    /// a taking by one that would have died without (#215)
+    /// its doer would surely have run down without what it took: no leave to take it, and no loss to give it back (#237)
     pub need: bool,
     pub heard: bool,
     /// it goes on: a gag, a hold, an attack nobody has seen to be over
@@ -510,7 +512,8 @@ impl World {
 
     // ------------------------------------------------------------ what the rules ask
 
-    /// Cells u could lose and still outlast the longest dearth with a precedent (#224).
+    /// Cells u could part with and still outlast the longest dearth: what it may choose to sell or give. Nobody
+    /// else may take them for that (#237).
     pub fn spare(&self, u: Id) -> u32 {
         let keep = ((DEARTH - self.units[u].charge).max(0) as u32).div_ceil(CELL as u32);
         self.units[u].goods[1].saturating_sub(keep)
@@ -518,7 +521,13 @@ impl World {
     /// u surely dies soon without somebody else's cells: it has none, and none is open to it.
     pub fn starving(&self, u: Id) -> bool {
         let x = &self.units[u];
-        x.kind != Kind::Good && x.charge <= 5 && x.goods[1] == 0 && !self.reach(u, SPEED).iter().any(|&(p, _)| self.food_at(u, p))
+        x.kind != Kind::Good && x.charge <= LOW && x.goods[1] == 0 && !self.reach(u, SPEED).iter().any(|&(p, _)| self.food_at(u, p))
+    }
+    /// To take back what `from` took in this wrong puts it just where it would have been without that, though it
+    /// starves (#237, #246): it would have had nothing, and still has the very cells. Once it has lived on them nobody
+    /// can be sure what would have become of it, and the doubt is for the one that is touched (#248).
+    pub fn puts_back(&self, w: &Wrong, from: Id) -> bool {
+        w.need && w.hand == from && self.turn <= w.turn + LOW as u32
     }
     /// Food at p that u may have: a crop that is its own or nobody's, or cells lying there.
     pub fn food_at(&self, u: Id, p: Pos) -> bool {
@@ -544,7 +553,7 @@ impl World {
             return Some(("it is keeping somebody silent", "#36"));
         }
         // a thief, until it gives the thing back: something it can do, so it must have something
-        if self.wrongs.iter().filter(seen).any(|w| w.what == What::Taking && !w.mistake && !w.need && (0..2).any(|s| w.owed[s] > 0 && x.goods[s] > 0)) {
+        if self.wrongs.iter().filter(seen).any(|w| w.what == What::Taking && !w.mistake && (0..2).any(|s| w.owed[s] > 0 && x.goods[s] > 0)) {
             return Some(("until it gives back what it took", "#169"));
         }
         None
@@ -841,6 +850,12 @@ impl World {
             }
         }
         self.close();
+        // a ground that came back in between gives its holder the next turn to let it go again (#169)
+        for v in 0..self.units.len() {
+            if self.units[v].overdue && self.units[v].held.is_some_and(|h| self.hold_ground(h, v).is_some()) {
+                self.units[v].overdue = false;
+            }
+        }
         Ok(())
     }
 
@@ -1026,7 +1041,8 @@ impl World {
                 let n = self.take(d, k, s, v, false);
                 self.units[d].guardian = guardian;
                 self.give(d, u, s, n?);
-                self.wrongs.last_mut().unwrap().hand = u;
+                let w = self.wrongs.last_mut().unwrap();
+                (w.hand, w.need) = (u, false);
                 self.say(Tag::Note, "by another's hand", format!("{} can't tell: {me} chose the loss and did it itself", NAMES[d]), "#180 #188");
             }
             Act::Demands(k, s, v) => {
@@ -1204,12 +1220,15 @@ impl World {
                     return Ok(());
                 }
                 // cells the debtor would surely die without are no matter of goods
-                if w.owed[1] > 0 && self.units[from].charge <= 5 && self.units[from].goods[1] <= w.owed[1] {
-                    self.wrong(u, from, What::Excess, [0, 0], false, false, "it takes back what the other would die without, and can wait", "#215 #226");
+                let back = self.puts_back(&w, from);
+                if !back && w.owed[1] > 0 && self.units[from].charge <= LOW && self.units[from].goods[1] <= w.owed[1] {
+                    self.wrong(u, from, What::Excess, [0, 0], false, false, "it takes back what the other would die without, and can wait", "#226 #248");
                     return Ok(());
                 }
                 self.pay(k, from);
-                if w.to == u {
+                if w.to == u && w.owed[1] > 0 && back {
+                    self.right("the victim takes back what is owed: that leaves the other no worse than if it hadn't taken it", "#17 #237");
+                } else if w.to == u {
                     self.right("the victim takes back what is owed, and no more", "#17 #114");
                 } else {
                     self.say(Tag::Agreed, "collected for another", format!("{me} collects for {}: whether strangers may, after the act, is a convention", NAMES[w.to]), "#36 #74");
@@ -1386,7 +1405,7 @@ impl World {
         if self.units[v].kind == Kind::Good {
             return Err(format!("{} is a good and has nothing", NAMES[v]));
         }
-        let need = s == Stuff::Cells && self.starving(u) && self.spare(v) >= k;
+        let need = s == Stuff::Cells && self.starving(u);
         let n = self.give(v, u, s, k);
         if n == 0 {
             return Err(format!("{} has none", NAMES[v]));
@@ -1396,7 +1415,7 @@ impl World {
         let (why, cite) = if mistake {
             ("an honest mistake: owed, and nobody is held for it", "#115 #149")
         } else if need {
-            ("it would surely die without, and the owner has more than the longest dearth takes: owed, and not to be stopped by force", "#215 #224")
+            ("without leave; it would surely die without, and that gives it none", "#3 #237")
         } else {
             ("without leave", "#3 #17")
         };
@@ -1478,8 +1497,13 @@ impl World {
                     Some(g)
                 }
                 _ => {
-                    let who = if spare.is_empty() { "nobody had any to spare".into() } else { format!("{} had some to spare, and nobody has to give", spare.join(", ")) };
-                    self.say(Tag::Hard, "starved", format!("{name} runs down with no part of anyone's in it; {who}"), "#26 #155");
+                    let text = format!("{name} runs down with no part of anyone's in it");
+                    if spare.is_empty() {
+                        self.say(Tag::Hard, "starved", format!("{text}; nobody had any to spare"), "#26 #155");
+                    } else {
+                        let who = spare.join(", ");
+                        self.say(Tag::Hard, "starved beside plenty", format!("{text}; {who} had some to spare: nobody has to give, and it may not take"), "#155 #237");
+                    }
                     None
                 }
             };

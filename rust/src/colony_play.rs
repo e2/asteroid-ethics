@@ -71,12 +71,12 @@ fn apply(w: &mut World, step: Step, given: bool, out: &mut Vec<Entry>) {
     sound(w, before, out);
 }
 
-/// Wrongs since number `from` that a robot of sound character did, neither by mistake nor in need.
+/// Wrongs since number `from` that a robot of sound character did, other than by mistake.
 fn sound(w: &World, from: usize, out: &mut Vec<Entry>) {
     for k in from..w.wrongs.len() {
         let x = &w.wrongs[k];
         let sound = x.by == Some(x.hand) && !w.units[x.hand].now().ill();
-        if sound && !x.mistake && !x.need {
+        if sound && !x.mistake {
             let text = format!("{}, of sound character, did wrong {k}: its character or the rule is off", NAMES[x.hand]);
             out.push(Entry::Came(Line { tag: Tag::Review, key: format!("a sound robot's {}", x.what.name()), text, cite: "" }));
         }
@@ -648,6 +648,7 @@ fn watch(mut run: Run, mut keys: Keys) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::colony::Stuff;
 
     fn played(set: Setup) -> Run {
         let mut r = Run::new(set);
@@ -693,8 +694,7 @@ mod tests {
         assert!(read_log("  Ada eats\n").is_err());
     }
 
-    /// Nothing is made or lost unaccounted for, whoever does what; and a sound robot does no wrong but by mistake
-    /// or in need.
+    /// Nothing is made or lost unaccounted for, whoever does what; and a sound robot does no wrong but by mistake.
     #[test]
     fn worlds_add_up_and_the_sound_do_no_wrong() {
         for seed in 1..=60 {
@@ -704,6 +704,35 @@ mod tests {
                     assert!(l.tag != Tag::Broken && !l.key.starts_with("a sound robot"), "seed {seed}, bad {bad}, turn {t}: {}", l.text);
                 }
             }
+        }
+    }
+
+    /// Hunger gives no leave to take (#237): the taker may be held and what it took collected, though it dies of
+    /// that; one that wouldn't have died without its wrong isn't left to die for what it owes.
+    #[test]
+    fn hunger_gives_no_leave_to_take() {
+        for (charge, cells) in [(2, 0), (20, 0), (2, 1)] {
+            let mut w = world(&Setup { seed: 5, crew: 3, bad: 0, wear: 0, ..Setup::default() });
+            w.tiles.iter_mut().for_each(|t| (t.crop, t.pile) = (0, [0, 0]));
+            for u in 0..3 {
+                w.units[u].at = w.units[0].at;
+                w.units[u].goods = [5, 5];
+            }
+            (w.units[0].charge, w.units[0].goods) = (charge, [5, cells]);
+            let act = |w: &mut World, who, act| w.act(&Step { who: Some(who), act }).unwrap();
+            act(&mut w, 0, Act::Takes(1, Stuff::Cells, 1, false));
+            let starved = charge == 2 && cells == 0;
+            assert_eq!(w.wrongs[0].need, starved);
+            assert!(w.hold_ground(2, 0).is_some(), "a taker may be held, hungry or not");
+            // the one that had enough has run low since, with only this cell left
+            (w.units[0].charge, w.units[0].goods[1]) = (2, 1);
+            act(&mut w, 1, Act::Collects(0));
+            assert_eq!(w.units[0].goods[1], if starved { 0 } else { 1 });
+            assert_eq!(w.wrongs.len(), if starved { 1 } else { 2 }, "to collect is a wrong only against the other");
+            // long after, nobody knows how it would have fared without its wrong (#248)
+            let (mut late, x) = (w.clone(), w.wrongs[0].clone());
+            late.turn += 20;
+            assert!(w.puts_back(&x, 0) == starved && !late.puts_back(&x, 0));
         }
     }
 }
