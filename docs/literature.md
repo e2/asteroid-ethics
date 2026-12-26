@@ -523,6 +523,23 @@ His bridge is a narrower act, arbitration, which he argues presupposes that futu
 What it adds: the clearest statement of the objection that R5 answers. Kheir's way out (arbitration) supplies
 a premise equivalent to openness, the one the model already names.
 
+## Tologist, "Can we cross from Use to Ownership with Reliance Interest?" (2024)
+
+A reply to Kheir on Medium, 13 August 2024; 14 pages in print, read in full in the copy the author saved. Friendly to Kheir and to Kinsella, and doubtful of any a priori ground for property. Rows are VT1–VT8.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| VT1 | That a rule can be checked by all doesn't make it a priori: an arbiter could use one that holds at first sight only, such as weighing costs | 6 | A | **agreed, against Kheir**. Publicity (R25) shuts out what others can't tell and chooses nothing among the rest |
+| VT2 | Whoever says that a rule must hold for all truth-seekers brings "a controversial premise", though one may accept it; and it leaves open what the rule is about | 7 | A | **agreed as to its reach**: impartiality alone leaves many rules (#23, #269). That it is claimed for all is granted by whoever claims it |
+| VT3 | "Favour the first user" doesn't say what use is: is a dam on the river use of the water, or of its flow? What Kheir calls use is a claim | 8–9 | A | **right about Kheir**. Here what counts as taking up is named a convention (C7), and what a use needs is a matter for proof (#127). A flow that somebody counts on isn't had by counting on it |
+| VT4 | One can't use what doesn't exist yet. If the future use of my palm seed is mine, my neighbour's tree that shades it wrongs me, and nothing says for how long | 9 | B | **doesn't reach the model, and shows why it shouldn't go Kheir's way**: title here is to the thing taken up and not to what is expected of it. It lasts since a claim stays open until it is let go (R13 with R5, #33), and not since the future is used now |
+| VT5 | A public register is as open to all as a fence. So why should declarations not count? | 8, 10 | B | **agreed: openness to all doesn't exclude them.** What excludes title by word is that a use somebody has begun would end by another's saying so (R5, #33), or that first use is asked for (R35). Where nobody uses the thing, whether a mark is enough is a convention |
+| VT6 | Thirty feet above my land, or thirty thousand? No theory of property says how much a taking reaches, occupancy and use neither | 10 | A | **agreed: how far a taking reaches is settled by marks and use, not by the model.** It hits every rule that lets anybody have a thing, and so prefers none ([common.md](../inquiry/common.md)) |
+| VT7 | Block's defence, that any ethical theory has its hard cases, cuts both ways: if the argument is a priori, hard cases tell as much as easy ones | 11 | B | **both are right.** That others have hard cases too answers "so take another". It doesn't answer "so it isn't proved" ([common.md](../inquiry/common.md)). A hard case shows something about a premise once a rival gives the other verdict at the same standard |
+| VT8 | There is a good case for plain rules from what courts can find out; then "what do the presuppositional arguments give us?" | 11–12 | D | **they say whom it may be held against.** A case from good results reaches whoever wants these results. Ours reaches whoever claims a rule to be right for all, and no further |
+
+What it adds: nothing had to be withdrawn. He finds in Kheir's repair the same weak place as KH1 does in Hoppe: "use" is stretched until it means "claim". The model doesn't stretch it, and pays with named premises. His list of what an exhaustive list has to show (13 n. 2) is a fair test, and is met in [common.md](../inquiry/common.md) by asking yes or no.
+
 ## Fuenmayor and Benzmüller, "Formalisation and Evaluation of Alan Gewirth's Proof for the Principle of Generic Consistency in Isabelle/HOL" (2018)
 
 Isabelle/HOL theory, 13 pp. (*Archive of Formal Proofs*, October 2018, `GewirthPGCProof`; verified, with a
@@ -1272,6 +1289,21 @@ Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second
 | HT2 | Goods are scarce as bodies are, so a rule for bodies must contain the rule for all goods | 160 | D | **a step is missing**: there is an answer about a thing that there isn't about a body, "elsewhere" (#201, #263) |
 | HT3 | Without earlier and later nobody could first say something and somebody then reply; so whoever argues must grant that the first comer goes before the late one | 170–171 | D | **supported, with a different reason**: his reaches the body. For things, if beginning went before finishing nobody would finish (`never_said`, #263) |
 
+**Nozick's chapter 10, "A Framework for Utopia",** read on 26 December 2026 for rival norms side by side (#252, #255, #256): pp. 297–304 and 307–334. He leaves "the moral arguments for individual liberty" out of it on purpose (309 n.).
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| NZ7 | Utopia is "a framework for utopias": people join to live out their own vision "but where no one can impose his own utopian vision upon others" | 312 | A | **the picture of #252**. He gets there from how much people differ, and we from what is granted by whoever asks to be let alone (`asks_grants`). His reason says that the framework is good for them; ours says whom it may be held against |
+| NZ8 | It is common ground "sooner or later", since each utopian thinks that people would come to choose its own pattern | 318–319 | B | **a reason and no ground**: it binds as long as each expects to win people over. Whoever stops expecting it has no reason left, and is bound here all the same if it asked for a domain |
+| NZ9 | "Imperialistic" utopians, who would force everybody into one pattern, will oppose it: "you can't satisfy everybody" | 319–320 | A | **the same limit as #252 (4)**: whoever claims its norm over all hasn't asked to be let alone. He passes over it with a joke; it is the case that needs title, or an answer |
+| NZ10 | A community may refuse to let members opt out of sharing, and a nation may not. The difference: face to face one can't avoid what offends, and a community can own its land together | 321–323 | B | **half**: the land carries it, and being face to face doesn't. Whoever owns the ground says on what terms one is there (#247, #256). That a sight offends is no force. On public streets he does "not see my way clearly"; here shared land goes by those who have it (#228) |
+| NZ11 | Somebody has to keep communities from seizing one another and to secure the right to leave; how to control such an authority he leaves to others | 329–330 | A | **the gap that #261, #266 and #271 work on**: alliances with deposits can do it if they put them down, and nobody gets a right over all by it |
+| NZ12 | Open: what somebody who leaves may take along, what it owes for its schooling, and how children are to learn that there are other ways to live | 330 | A | **the first two have an answer here:** its body and what is its own (#256), and what it agreed to. **On children we ask for less:** nothing irreversible (#187, #188), and to be kept from knowing of other places isn't that. Whoever wants to tell them may |
+| NZ13 | A free system "will allow him to sell himself into slavery", though "some things individuals may choose for themselves, no one may choose for another" | 331 | A | **differs**: a body is never let go (R5; by R33 and R38), so such a word binds nobody |
+| NZ14 | Nobody can design the best society beforehand; try many, and let people leave what doesn't suit | 312–318 | B | **near to [inquiry](../inquiry/README.md)**: a reason for whoever wants to find out. That it is wise to let others try doesn't show that they have a right to |
+
+What it adds: no result had to be withdrawn. He has the same picture and rests it on what it is good for. The framework is "equivalent to the minimal state" for him, reached by a second line of argument that "starts (and stands)" apart from the first (333). By #252 (5) that is more than the picture gives by itself: that rival norms live side by side says that domains are shut to one another, and not who has what.
+
 What they add: the open point of #262 is Nozick's and Otsuka's quarrel with Locke, and none of the pages read here gives a reason to go by need that isn't about how somebody ends up. That is what R31 leaves out, so it is where the choice lies.
 
 ## Habermas, *Moral Consciousness and Communicative Action* (1990)
@@ -1394,13 +1426,17 @@ Hoppe. To read:
 His case against (U), that it grounds validity in interests and seeks to guarantee convergence, agrees
 with HB5's verdict but adds nothing to the model, which runs no consequence test.
 
-**Wanted most (26 December 2026),** for the results of #251–#263. Not read here, and nothing is cited from them:
-- *An equal start:* Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so it can't be searched); Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
-- *Rival norms side by side, and leaving (#252, #256):* Kukathas (2003) has been read since, KU1–KU9; Beran, "A Liberal Theory of Secession" (1984); Buchanan, *Secession* (1991).
-- *Alliances (#261):* Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
-- *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Otsuka, "Skepticism about Saving the Greater Number" (2004); Parfit, "Justifiability to Each Person" (2003).
+**To be downloaded by hand (26 December 2026).** Not read here, and nothing is cited from them. Those in bold bear on a question that is open now.
 
-In hand and still to read: Nozick, the rest of Part I and chapter 10; Otsuka (2003), chapters 2 and 5–7; Hume, *Treatise* 3.2.1–3; Locke, chapters 7–9; Hoppe (1989), chapters 1–6 and 8–10; part of *The Theory of Communicative Action*, volume 1 (over half its pages have no text to search). Of Habermas (1990), all but the pages of HB6–HB9.
+- *Rival norms side by side, and leaving (#252, #256):* **Beran, "A Liberal Theory of Secession" (*Political Studies*, 1984)**; Buchanan, *Secession* (1991).
+- *An equal start:* **Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so a copy that can be searched)**; Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
+- *Alliances (#261, #266, #271):* **Schelling, *The Strategy of Conflict* (1960); Williamson, "Credible Commitments: Using Hostages to Support Exchange" (*American Economic Review*, 1983)**; Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
+- *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Otsuka, "Skepticism about Saving the Greater Number" (2004); Parfit, "Justifiability to Each Person" (2003).
+- *What morals are ([common.md](../inquiry/common.md)):* **Cowie, "Companions in Guilt Arguments" (*Philosophy Compass*, 2018); Enoch, "Agency, Shmagency" (*Philosophical Review*, 2006)**; Mackie, *Ethics* (1977), chapter 1; Street, "A Darwinian Dilemma for Realist Theories of Value" (*Philosophical Studies*, 2006); Cuneo, *The Normative Web* (2007); Streumer, "Can We Believe the Error Theory?" (*Journal of Philosophy*, 2013); Joyce, *The Myth of Morality* (2001); Miller, *Contemporary Metaethics* (2nd ed., 2013), as a map.
+- *Drones and guardians (#187, #272):* Feinberg, "The Child's Right to an Open Future" (1980); Archard, *Children: Rights and Childhood*.
+- *Discourse:* Habermas, *The Theory of Communicative Action*, volume 1, in a copy with text (over half the pages in hand have none).
+
+In hand and still to read: Nozick, the rest of Part I; Otsuka (2003), chapters 2 and 5–7; Hume, *Treatise* 3.2.1–3; Locke, chapters 7–9; Hoppe (1989), chapters 1–6 and 8–10; Kukathas, chapters 2, 5 and 6; of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 
