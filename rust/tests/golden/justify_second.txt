@@ -135,6 +135,7 @@ results proved in Lean, written a second time and tested over small cases
   #257 to #266 among the rules on conduct          #267        holds in all 96 cases
   what a loss is told from                         #268        holds in all 10344 cases
   need first and then title, beside title          #269        holds in all 66064 cases
+  can R5, R23 and R37 be refused?                  #270        holds in all 65672 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

@@ -838,3 +838,47 @@ pub(super) fn standing() -> Check {
     // a rule for each set of places
     if impartial == 8 && spares { Ok(cases) } else { fail("impartial rules", (impartial, spares)) }
 }
+
+/// Can R5, R23 and R37 be refused? (#270). Every rule on what ends a title, among six events; every state of one thing under title and under "while its user argues"; and every rule
+/// that goes by what tells for an act and what tells against it, two grounds of each.
+pub(super) fn can_be_refused() -> Check {
+    let mut cases = 0u64;
+    // its holder drops it, gives it, lends it; another takes it by a wrong; a flood carries it off; nothing happens for long
+    let left: Vec<u32> = (0..64u32).filter(|ends| ends >> 3 & 1 == 0 && ends >> 4 & 3 == 0).collect();
+    cases += 64;
+    // R21 shuts out the taking and R31 what nobody did: what is left says only which of its holder's own acts lets go
+    if left.len() != 8 || left.iter().any(|ends| ends & !7 != 0) {
+        return fail("what ends a title", left);
+    }
+    for (user, argues, y) in (0..3u32).flat_map(|u| (0..8u32).flat_map(move |a| (0..3u32).map(move |y| (u, a, y)))) {
+        cases += 1;
+        let title = y == user;
+        let rival = y == user || argues >> user & 1 == 0;
+        if title != rival && argues >> user & 1 == 1 {
+            return fail("they differ though the user argues", (user, argues, y));
+        }
+    }
+    // an act has some of two grounds for it and some of two against it: sixteen sorts, and a rule forbids some of them
+    let (mut by_reasons, mut idle_shut, mut answered) = (0, 0, 0);
+    for forbids in 0..1u32 << 16 {
+        cases += 1;
+        let no = |f: u32, a: u32| forbids >> (f * 4 + a) & 1 == 1;
+        // what tells for an act doesn't tell against it, nor what tells against it for it
+        let fair = (0..4).all(|f| (0..4).all(|a| (0..2).all(|g| (!no(f | 1 << g, a) || no(f, a)) && (!no(f, a) || no(f, a | 1 << g)))));
+        if !fair {
+            continue;
+        }
+        by_reasons += 1;
+        if no(0, 0) {
+            idle_shut += 1;
+        } else if (0..4).any(|f| no(f, 0)) {
+            return fail("forbidden though nothing tells against it", forbids);
+        } else {
+            answered += 1;
+        }
+    }
+    if idle_shut == 0 || answered == 0 || idle_shut + answered != by_reasons {
+        return fail("idle acts", (by_reasons, idle_shut, answered));
+    }
+    Ok(cases)
+}

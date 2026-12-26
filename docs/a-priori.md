@@ -33,12 +33,12 @@ R33 or R38 alone gives everybody its body, asleep or awake. The first part of R1
 
 | | What it says | What is left without it |
 |---|---|---|
-| R5 | one lets go only by dropping or giving | whoever loses hold loses title (`r5_needed`) |
+| R5 | one lets go only by dropping or giving | whoever loses hold loses title (`r5_needed`), against R21 and R31; or walking off is letting go, against neither (`only_an_act`, #270) |
 | R13 | a claim is answered with what it was made from (its second part) | a thing is open once the act is plainly over (`answer_apart`, `seen_end_passes`). For whoever grants that one must be sure before it sends a speaker elsewhere, it follows (`by_its_word`, #263) |
-| R23 | arguing finds and doesn't make | a thing is one's only while one argues from it (`arguing_only_passes`). For whoever says that it has *found* the model wrong, close to table 2. Whoever has said once that a thing is its own doesn't need it (`three_ways`, #245) |
+| R23 | arguing finds and doesn't make | a thing is one's only while one argues from it (`arguing_only_passes`). For whoever says that it has *found* the model wrong, close to table 2. Whoever has said once that a thing is its own doesn't need it (`three_ways`, #245). It differs from title only where the user is silent (`differ_in_silence`, #270) |
 | R31 | acts count, and not circumstances | need counts (`always_yields`, `without_an_act`). A ground for it, for whoever grants that a loss lies on whoever moves it: #239 |
 | R35 | the answer that counts is "you would stop a use that was rightly begun" | need, or the world in common, or an equal start (#199, #212). For whoever asks to be let alone with what it has it follows, but for need at the first taking (`let_alone_title`, #262) |
-| R37 | the verdict turns only on what tells against an act | something may tell *for* an act too (`only_that`) |
+| R37 | the verdict turns only on what tells against an act | something may tell *for* an act too (`only_that`). If that is to forbid what nothing tells against, it forbids every idle act (`one_idle_act`, #270) |
 
 These six carry lasting title on the road from objections ([paper-short.md](paper-short.md)). R35 holds most of it, R31 included. Two results since take some of its weight off: whoever asks to be let alone in a domain asks for
 title (`kept`, #255), and every start that needs a count uses first use until the count is done (`no_day`, #260).
@@ -101,5 +101,6 @@ The older road, from the self-application test, asks for these in their place:
 2. **For goods:** R35 can't be had from table 2 alone: title, bare possession and need all meet what is granted there (#262). It follows for whoever asks to be let alone with what it has. The step from "let me finish", which
    whoever argues asks, to "let me have" is made by #263, for every thing one has said so of: it takes that whoever sends a speaker elsewhere is sure that elsewhere will do, and neither R13's second part nor R17, R23 or R36. *What is left* is need, against somebody who has
    and at the first taking. Against it there is only R31, with the ground of #239. And whoever names a number of times that a speaker may be moved stays consistent.
-3. **In between:** R5, R23 and R37 may be nearer to table 2 than they are put here. Each has a rival that is consistent and hardly held by anyone.
+3. **In between,** less than it seemed (#270). Of *R5* R21 and R31 carry all but one question, whether walking off is letting go. Of *R23* what is left concerns only somebody who is silent. Of *R37* whoever does one idle thing and calls it permitted grants half: nothing is forbidden that nothing
+   tells against. The other half, that nothing told for an act outweighs what is against it, is the dispute with need again. So the three open no new front. But R31 carries more than one saw, and it is the premise to look at first.
 4. **Not by calling the denier irrational:** a model whose objectors don't count can't be shown to be right (`none_counts`, #258).

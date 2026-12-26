@@ -264,6 +264,7 @@ on its own line.
 | #257–#266 among the rules (#267) | R5, R13, R15, R19, R21, R25 |
 | What a loss is told from (#268) | R25, R31, R35 |
 | Need first and then title, beside title (#269) | R31, R35 |
+| Can R5, R23 and R37 be refused? (#270) | R5, R21, R23, R31, R37 |
 <!-- roots:end -->
 
 ## The premises
@@ -562,6 +563,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #267 | result | #257–#266 among the rules |
 | #268 | result | What a loss is told from |
 | #269 | result | Need first and then title, beside title |
+| #270 | result | Can R5, R23 and R37 be refused? |
 
 ## The dependencies
 
@@ -810,6 +812,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #267 | used by | R5 + R13 + R15 + R19 + R21 + R25 | `one_rule`, `by_leave_yields`, `not_its_to_give` |
 | #268 | used by | R25 + R31 + R35 | `each_other`, `each_of_all`, `none_where_enough`, `says_nothing`, `never_alike` |
 | #269 | used by | R31 + R35 | `first_or_newcomer`, `ends_by_nobody`, `between`, `go_round` |
+| #270 | used by | R5 + R21 + R23 + R31 + R37 | `only_an_act`, `same_while_argued`, `differ_in_silence`, `idle_alike`, `one_idle_act` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

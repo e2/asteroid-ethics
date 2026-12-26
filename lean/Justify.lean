@@ -22396,3 +22396,45 @@ theorem go_round {R X : Type} (keeps : X → X → Bool) (a b c : R) (x y z : X)
   · exact ⟨_, bc yz⟩
 
 end AE.NeedFirst
+
+/-! ## Can R5, R23 and R37 be refused? (#270)
+
+*R5* (one lets go only by one's own act). `ends h e`: after `h`, the event `e` ends the title. An event is somebody's act, forbidden or not, or nobody's.
+* If no forbidden act ends a title (R21) and nothing ends it that nobody did (R31), what ends it is its holder's act, or one that was permitted to another (`only_an_act`).
+
+*R23* (arguing finds and doesn't make). Under the rival a thing is its user's while the user argues.
+* Of a user that argues the rival says what title says (`same_while_argued`). So where they differ, the one it bears on isn't arguing (`differ_in_silence`).
+
+*R37* (only what tells against an act tells). `for_ x` and `against x`: what tells for and against `x`.
+* Let what has the same grounds fare the same. Then all that is idle, with nothing for or against it, is forbidden, or none of it is (`idle_alike`).
+* If besides what tells *for* an act doesn't tell against it, and one idle act is permitted, then everything is permitted that nothing tells against (`one_idle_act`). -/
+
+namespace AE.Refuse
+
+theorem only_an_act {R : Type} (holder : R) (ends : Option (R × Bool) → Prop) (settled : ∀ x, x ≠ holder → ¬ ends (some (x, false))) (acts : ¬ ends none) (e : Option (R × Bool)) (h : ends e) :
+    ∃ x ok, e = some (x, ok) ∧ (x = holder ∨ ok = true) := by
+  match e, h with
+  | none, h => exact absurd h acts
+  | some (x, true), _ => exact ⟨x, true, rfl, .inr rfl⟩
+  | some (x, false), h => exact ⟨x, false, rfl, .inl (Classical.byContradiction fun n => settled x n h)⟩
+
+/-- The rival: whoever uses the thing may go on, and others may take it if the user isn't arguing. -/
+def WhileArgued {R : Type} (user : R) (argues : R → Prop) (y : R) : Prop := y = user ∨ ¬ argues user
+
+theorem same_while_argued {R : Type} (user : R) (argues : R → Prop) (a : argues user) (y : R) : WhileArgued user argues y ↔ y = user := ⟨fun h => h.elim id fun n => absurd a n, .inl⟩
+
+theorem differ_in_silence {R : Type} (user : R) (argues : R → Prop) (y : R) (d : ¬ (WhileArgued user argues y ↔ y = user)) : ¬ argues user := fun a => d (same_while_argued user argues a y)
+
+theorem idle_alike {X G : Type} (for_ against : X → G → Prop) (forbids : X → Prop) (alike : ∀ x y, (∀ g, for_ x g ↔ for_ y g) → (∀ g, against x g ↔ against y g) → forbids x → forbids y) :
+    (∀ x, (∀ g, ¬ for_ x g) → (∀ g, ¬ against x g) → forbids x) ∨ (∀ x, (∀ g, ¬ for_ x g) → (∀ g, ¬ against x g) → ¬ forbids x) := by
+  rcases Classical.em (∃ x, (∀ g, ¬ for_ x g) ∧ (∀ g, ¬ against x g) ∧ forbids x) with ⟨x, f, a, h⟩ | n
+  · exact .inl fun y f' a' => alike x y (fun g => ⟨fun k => absurd k (f g), fun k => absurd k (f' g)⟩) (fun g => ⟨fun k => absurd k (a g), fun k => absurd k (a' g)⟩) h
+  · exact .inr fun x f a h => n ⟨x, f, a, h⟩
+
+/-- `forbids f a`: what is forbidden is told by what tells for an act and what tells against it, and by nothing else. -/
+theorem one_idle_act {G : Type} (forbids : (G → Prop) → (G → Prop) → Prop) (helps : ∀ f a, forbids f a → forbids (fun _ => False) a) (idle : ¬ forbids (fun _ => False) (fun _ => False)) (f a : G → Prop) (h : forbids f a) : ∃ g, a g :=
+  Classical.byContradiction fun n => idle (by
+    have e : a = fun _ => False := funext fun g => propext ⟨fun k => n ⟨g, k⟩, False.elim⟩
+    exact e ▸ helps f a h)
+
+end AE.Refuse
