@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#250). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#251). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4538,6 +4538,47 @@ fn orders_in_the_table() -> Check {
     Ok(cases)
 }
 
+/// Adding up losses over people (#251): up to five dangers that attack or did no wrong, sent or not, against up to three that are threatened, each with a limb or a life at stake. #249 asks
+/// of each; the rivals bar what takes more in all than it saves: counting everybody, whoever did no wrong, or whoever did none and wasn't sent.
+fn adding_up() -> Check {
+    let mut cases = 0u64;
+    let (mut gang, mut sent_more, mut left) = (0, 0, 0);
+    for n in 1..6usize {
+        for code in 0..3u32.pow(n as u32) {
+            // 0 an attacker, 1 a drone that was sent, 2 a danger by nobody's wrong
+            let kinds: Vec<u32> = (0..n as u32).map(|i| code / 3u32.pow(i) % 3).collect();
+            let count = |of: &[u32]| kinds.iter().filter(|k| of.contains(k)).count();
+            for saved in 1..4usize {
+                cases += 1;
+                // all are needed, each threatens the like of what stopping it takes, and nothing milder does: #249 permits it
+                let sums = [count(&[0, 1, 2]) <= saved, count(&[1, 2]) <= saved, count(&[2]) <= saved];
+                if (sums[0] && !sums[1]) || (sums[1] && !sums[2]) {
+                    return fail("each rival is milder than the one before", (kinds, saved));
+                }
+                gang += u32::from(!sums[0] && count(&[0]) == n);
+                sent_more += u32::from(!sums[1] && count(&[2]) == 0);
+                left += u32::from(!sums[2]);
+            }
+        }
+    }
+    // one that is threatened again and again, by one or two at a time
+    for code in 0..243u32 {
+        let waves: Vec<u32> = (0..5).map(|i| code / 3u32.pow(i) % 3).collect();
+        cases += 1;
+        let total: u32 = waves.iter().sum();
+        let forgets = waves.iter().all(|w| *w <= 1);
+        let remembers = total <= 1;
+        // forgetting, the same number passes in one order of coming and not in another; remembering, nobody is saved twice
+        if (total == 2 && forgets == waves.contains(&2)) || (total >= 2 && remembers) {
+            return fail("now or ever", waves);
+        }
+    }
+    if (gang, sent_more, left) != (9, 71, 245) {
+        return fail("what the sums cost", (cases, gang, sent_more, left));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4822,7 +4863,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 115] = [
+    let checks: [(&str, &str, fn() -> Check); 116] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -4938,6 +4979,7 @@ pub fn report() -> String {
         ("every rule on conduct in one table", "#248", one_table),
         ("several at once", "#249", several_at_once),
         ("guardians orders in the one table", "#250", orders_in_the_table),
+        ("adding up losses over people", "#251", adding_up),
     ];
     for (what, result, check) in checks {
         out += &match check() {

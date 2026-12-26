@@ -21762,3 +21762,27 @@ theorem way_left (would table : M → Prop) (s d : M) (w : would d) (t : table d
   · exact ⟨d, w, t, fun _ => .inl h⟩
 
 end AE.Orders
+
+/-! ## Adding up losses over people (#251)
+
+#249 asks of each that is touched what it would lose, and adds nothing up. The rival bars an act that takes more in all than it saves.
+* Whatever is at stake, enough helpers can then not be stopped (`enough_helpers`), and if unlike losses add up, enough small ones outweigh a life (`small_ones`).
+* It has to say whether what was done before counts: if not, the same losses are permitted one after another and not at once; if so, whoever was saved once may not be saved again (`now_or_ever`). Asked of each by itself it never matters when (`no_matter_when`). -/
+
+namespace AE.AddUp
+
+/-- **Enough helpers**: whatever is saved, there is a number of those to be touched from which on none may be. -/
+theorem enough_helpers (saved each : Nat) (e : 0 < each) : ∃ n, ∀ m, n ≤ m → ¬ m * each ≤ saved :=
+  ⟨saved + 1, fun m h l => Nat.not_succ_le_self saved (Nat.le_trans h (Nat.le_trans (Nat.le_mul_of_pos_right m e) l))⟩
+
+/-- **Enough small ones** outweigh any loss, if unlike losses are added up. -/
+theorem small_ones (life small : Nat) (s : 0 < small) : ∃ n, life < n * small := ⟨life + 1, Nat.le_mul_of_pos_right (life + 1) s⟩
+
+/-- **Now or ever**: `may p n`, `n` may be touched for one, after `p` were. A sum that forgets lets one after another be touched, and not two at once; one that remembers lets one be, and then never again. -/
+theorem now_or_ever (may : Nat → Nat → Prop) : ((∀ p n, may p n ↔ n ≤ 1) → (∀ p, may p 1) ∧ ¬ may 0 2) ∧ ((∀ p n, may p n ↔ p + n ≤ 1) → may 0 1 ∧ ∀ p, 0 < p → ¬ may p 1) :=
+  ⟨fun h => ⟨fun p => (h p 1).2 (Nat.le_refl 1), fun m => absurd ((h 0 2).1 m) (by decide)⟩, fun h => ⟨(h 0 1).2 (by decide), fun p q m => by have := (h p 1).1 m; omega⟩⟩
+
+/-- **When doesn't matter** if each is asked by itself: some and then others are permitted exactly if all are at once. -/
+theorem no_matter_when {R : Type} (ok : R → Prop) (first later : List R) : (∀ x ∈ first ++ later, ok x) ↔ (∀ x ∈ first, ok x) ∧ ∀ x ∈ later, ok x := List.forall_mem_append
+
+end AE.AddUp

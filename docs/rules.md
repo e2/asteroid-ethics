@@ -53,7 +53,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | is a third's bread | nothing (#229) |
 | any of these but the first, when nobody surely came first | nothing |
 
-**One act that touches several.** The table has to permit it for each. Nobody is touched that could be left out, and nobody that did no wrong where one that did would do instead, by what may be done to that one. A drone may be held all the same (#250). Of the choices left, whoever acts may take any. Losses aren't added up over people: each is asked what it would lose, against what is saved.
+**One act that touches several.** The table has to permit it for each. Nobody is touched that could be left out, and nobody that did no wrong where one that did would do instead, by what may be done to that one. A drone may be held all the same (#250). Of the choices left, whoever acts may take any. Losses aren't added up over people: each is asked what it would lose, against what is saved. The rival that adds them up is consistent, and set beside this in #251.
 
 ## A drone that was sent (#250)
 
