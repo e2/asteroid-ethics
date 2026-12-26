@@ -133,6 +133,7 @@ results proved in Lean, written a second time and tested over small cases
   whoever claims nothing                           #265        holds in all 192 cases
   must one alliance win                            #266        holds in all 4543 cases
   #257 to #266 among the rules on conduct          #267        holds in all 96 cases
+  what a loss is told from                         #268        holds in all 10344 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

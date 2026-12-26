@@ -262,6 +262,7 @@ on its own line.
 | Whoever claims nothing (#265) | R13, R25, R33, R38 |
 | Must one alliance win? (#266) | R5, R31 |
 | #257–#266 among the rules (#267) | R5, R13, R15, R19, R21, R25 |
+| What a loss is told from (#268) | R25, R31, R35 |
 <!-- roots:end -->
 
 ## The premises
@@ -558,6 +559,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #265 | result | Whoever claims nothing |
 | #266 | result | Must one alliance win? |
 | #267 | result | #257–#266 among the rules |
+| #268 | result | What a loss is told from |
 
 ## The dependencies
 
@@ -804,6 +806,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #265 | used by | R13 + R25 + R33 + R38 | `every_critic`, `not_a_critic`, `while_stronger`, `no_word_given` |
 | #266 | used by | R5 + R31 | `winner_takes`, `enough_is_enough`, `none_over_the_rest`, `two_must_match`, `three_have_room` |
 | #267 | used by | R5 + R13 + R15 + R19 + R21 + R25 | `one_rule`, `by_leave_yields`, `not_its_to_give` |
+| #268 | used by | R25 + R31 + R35 | `each_other`, `each_of_all`, `none_where_enough`, `says_nothing`, `never_alike` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

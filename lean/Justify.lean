@@ -22317,3 +22317,34 @@ theorem not_its_to_give (o r : R) (may : R → Prop) (said over : Prop) (rule : 
   fun m => ((rule r).1 m).elim n fun h => h.elim s v
 
 end AE.Whose
+
+/-! ## What a loss is told from (#268)
+
+"You leave me worse off than if you had never come." Who can say that?
+* Two draw on one thing. The one that gives way is worse off for the other's being there exactly if the other, giving way, would be too (`each_other`), and so with any number (`each_of_all`): exactly if there isn't enough for all their uses.
+* Where there is enough, no use leaves another worse off (`none_where_enough`).
+* A rule that treats the two alike decides nothing between two that are alike in what it reads (`says_nothing`): who can say it, or how much each stands to lose. They are never alike in who had the use before (`never_alike`). -/
+
+namespace AE.Loss
+
+/-- **Each other**: `w` there is, `a` and `b` what each would draw if it were alone. What `b` leaves `a` is less than `a`, exactly if what `a` leaves `b` is less than `b`. -/
+theorem each_other (w a b : Nat) (ha : a ≤ w) (hb : b ≤ w) : w - b < a ↔ w - a < b := by omega
+
+/-- **Each of all**: `s` is what all together would draw and `x` one's own part of it. Served after the others, it is worse off exactly if there isn't enough for all, whichever one it is. -/
+theorem each_of_all (w s x : Nat) (part : x ≤ s) (rest : s - x ≤ w) : w - (s - x) < x ↔ w < s := by omega
+
+/-- Where there is enough for both, neither use leaves the other worse off. -/
+theorem none_where_enough (w a b : Nat) (enough : a + b ≤ w) : a ≤ w - b ∧ b ≤ w - a := by omega
+
+/-- **It says nothing**: `picks x y` is for whom a rule decides when the one is as `x` and the other as `y`: the first (`some true`), the second, or neither. If it treats them alike, then between two that are alike in what it reads it decides for neither. -/
+theorem says_nothing {X : Type} (picks : X → X → Option Bool) (alike : ∀ x y, picks y x = (picks x y).map not) (x : X) : picks x x = none := by
+  have h := alike x x
+  cases e : picks x x with
+  | none => rfl
+  | some b => rw [e] at h; cases b <;> simp at h
+
+/-- **Never alike**: if just one of the two had the use before, they differ in that. -/
+theorem never_alike {R : Type} [DecidableEq R] (a b had : R) (ne : a ≠ b) (one : had = a ∨ had = b) : decide (had = a) ≠ decide (had = b) := by
+  rcases one with e | e <;> subst e <;> simp [ne, Ne.symm ne]
+
+end AE.Loss

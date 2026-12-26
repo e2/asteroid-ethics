@@ -517,7 +517,7 @@ Need that comes by others' acts, by their coming or their children, is met witho
 
 Neither list holds all that is in the other, so this is a choice, and the author's is title.
 
-**Need read off an act (#264).** Nozick's proviso doesn't speak of lack: *you leave me worse off than if you had never come*. R31 as worded doesn't exclude it. Its weak place is another: with two owners neither can be told so (`neither_alone`), so it gives a stranger a claim against one that has all and none against two that have half each.
+**Need read off an act (#264, #268).** Nozick's proviso doesn't speak of lack: *you leave me worse off than if you had never come*. R31 as worded doesn't exclude it. But it settles nothing. If there isn't enough for the uses of both, the owner can say the same of the stranger (`each_other`). If there is enough, the thing is open to the stranger already (`open_anyway`, #232). And with two owners neither can be told so (`neither_alone`). What it has left is that one loss is graver than the other, and that is title that yields in want, above. *A ground for title comes with it, as far as it goes:* a rule that treats both alike and settles every case has to come back to who had the thing before, at the latest where both stand to lose alike (`says_nothing`, `never_alike`). So need can be put before first use, and not in its place.
 
 **Every form of need, and what is left of it.**
 
@@ -532,9 +532,9 @@ Neither list holds all that is in the other, so this is a choice, and the author
 | a condition on taking: leave enough | *stands* at the taking; says nothing of who comes later (`later_short`, #143, #151) |
 | a condition on title from the start | *stands* with four additions, and whoever wasted what it had still starves (#240) |
 | an equal start | *stands* once everyone is counted, and gives nothing to who comes a day later (`by_arrival`, `no_day`, #212, #260) |
-| worse off than if you had never come | *stands* against an owner that alone has all (`only_alone`, #264) |
+| worse off than if you had never come | said by both or by neither (`each_other`, #268); what is left of it is the condition on title from the start |
 
-Six stand. None of them can be added to another without its costs, and each is consistent, so this list doesn't refute need. It says what a defender has to pick.
+Five stand. None of them can be added to another without its costs, and each is consistent, so this list doesn't refute need. It says what a defender has to pick.
 
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.

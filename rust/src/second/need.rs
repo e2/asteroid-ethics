@@ -556,3 +556,48 @@ pub(super) fn if_you_had_never_come() -> Check {
     }
     Ok(cases)
 }
+
+/// What a loss is told from (#268). Up to four would each draw something from one well. Whoever is served last: is it worse off than if the others had never come? And which rules that treat two alike settle
+/// who has to give way: by who can say so, by what each stands to lose, by who drew there before, or by the last two together?
+pub(super) fn told_from_what() -> Check {
+    let mut cases = 0u64;
+    for well in 1..=8u32 {
+        for n in 2..=4u32 {
+            for code in 0..well.pow(n) {
+                let draws: Vec<u32> = (0..n).map(|i| code / well.pow(i) % well + 1).collect();
+                let all: u32 = draws.iter().sum();
+                cases += 1;
+                let worse = draws.iter().filter(|x| well.saturating_sub(all - **x) < **x).count() as u32;
+                // everybody can say it, or nobody can
+                if worse != if all > well { n } else { 0 } {
+                    return fail("worse off than if they had never come", (well, draws));
+                }
+            }
+        }
+    }
+    // what is known of two in a conflict: (what each stands to lose, 0 to 2; whether the first had it before). Both can say "but for you"
+    let conflicts: Vec<(u32, u32, u32)> = (0..18).map(|c| (c % 3, c / 3 % 3, c / 9)).collect();
+    // a rule reads some of it, and for each thing it can read it picks the first or the second, or nobody
+    let mut settle = vec![];
+    for (stakes, before) in [(false, false), (true, false), (false, true), (true, true)] {
+        let read = |(x, y, b): (u32, u32, u32)| (if stakes { (x, y) } else { (0, 0) }, if before { b } else { 0 });
+        let swapped = |(x, y, b): (u32, u32, u32)| read((y, x, 1 - b));
+        // treated alike, what it says of a case is the opposite of what it says of the case swapped: so one free choice for each such pair, and none where the two look the same
+        let mut pairs = std::collections::BTreeSet::new();
+        let mut stuck = 0;
+        for c in &conflicts {
+            cases += 1;
+            let (k, l) = (read(*c), swapped(*c));
+            if k == l {
+                stuck += 1;
+            }
+            pairs.insert(k.min(l));
+        }
+        settle.push(if stuck > 0 { (stuck, 0u32) } else { (0, 1 << pairs.len()) });
+    }
+    // by who can say it: no case is settled. By what is at stake: not the six where it is alike. By who was there: two rules, the first or the newcomer. By both: 512, that all come back to who was there where the stakes are alike
+    if settle != [(18, 0), (6, 0), (0, 2), (0, 512)] {
+        return fail("what settles a conflict", settle);
+    }
+    Ok(cases)
+}
