@@ -278,6 +278,7 @@ digraph premises {
   "#252" [fillcolor="#dddddd", color="#555555", label=<<b>#252</b><br/>Rival norms<br/>side by side>];
   "#253" [fillcolor="#dddddd", color="#555555", label=<<b>#253</b><br/>Acts that lead<br/>to a dead end>];
   "#254" [fillcolor="#dddddd", color="#555555", label=<<b>#254</b><br/>By the other's own norm,<br/>or where it has none>];
+  "#255" [fillcolor="#dddddd", color="#555555", label=<<b>#255</b><br/>Which division<br/>could rivals accept>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1704,6 +1705,11 @@ digraph premises {
   "R31" -> j225 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R38" -> j225 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j225 -> "#254" [color="#2b62b5", penwidth=1.3];
+  j226 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R25" -> j226 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j226 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R35" -> j226 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j226 -> "#255" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

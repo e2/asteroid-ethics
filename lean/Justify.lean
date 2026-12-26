@@ -21884,3 +21884,56 @@ theorem each_from_the_other (holds : R → N → Prop) (take : R → R → Prop)
 theorem open_to_all (holds : R → N → Prop) (able : R → Prop) (needs : ∀ r n, holds r n → able r) (take : R → R → Prop) (open_ : ∀ p q, (¬ ∃ n, holds q n) → take p q) (child : R) (c : ¬ able child) (p : R) : take p child := open_ p child fun ⟨n, h⟩ => c (needs child n h)
 
 end AE.Holds
+
+/-! ## Which division could rivals accept? (#255)
+
+Whoever asks to be let alone in a domain asks for one that another's mere coming, or laying hands on it, doesn't change. A history is a list of who had a thing, the oldest first.
+* By first use nothing that comes later changes whose it is (`first_stays`), nor by what was so on some day (`day_stays`). By who has it now, one grab does (`last_changes`).
+* A rule that no other's act changes is title: one has the thing until one's own act ends it (`kept`).
+* Where all is in use and valued alike, the only division that leaves nobody worse off than today is today's (`none_worse`); where something is free, any split of that will do (`some_free`). -/
+
+namespace AE.Division
+
+variable {R : Type}
+
+/-- **First use stays**, whatever comes later. -/
+theorem first_stays (h later : List R) (used : h ≠ []) : (h ++ later).head? = h.head? := by
+  cases h with
+  | nil => exact absurd rfl used
+  | cons a t => rfl
+
+/-- **What was so on a day stays** as well, once the day is past. -/
+theorem day_stays (h later : List R) (day : Nat) (past : day ≤ h.length) : (h ++ later).take day = h.take day := List.take_append_of_le_length past
+
+/-- **Who has it now**: one grab, and it is another's. -/
+theorem last_changes (h : List R) (p q : R) (other : p ≠ q) : (h ++ [p]).getLast? = some p ∧ (h ++ [p] ++ [q]).getLast? ≠ some p := by
+  constructor
+  · simp
+  · simp only [List.getLast?_append, List.getLast?_singleton, Option.some_or]
+    exact fun e => other (Option.some.inj e).symm
+
+/-- **Kept**: if no act of another's changes whose a thing is, it stays its holder's until that one acts. -/
+theorem kept {S A : Type} (whose : S → Option R) (by_ : A → R) (step : S → A → S) (alone : ∀ s a r, whose s = some r → by_ a ≠ r → whose (step s a) = some r) (r : R) :
+    ∀ (acts : List A) (s : S), whose s = some r → (∀ a ∈ acts, by_ a ≠ r) → whose (acts.foldl step s) = some r
+  | [], _, h, _ => h
+  | a :: t, s, h, n => kept whose by_ step alone r t (step s a) (alone s a r h (n a (List.mem_cons_self))) fun b m => n b (List.mem_cons_of_mem a m)
+
+/-- **None worse**: each pair is what one has today and what it would get. If all is in use already, nobody loses only where nothing changes. -/
+theorem none_worse : ∀ (l : List (Nat × Nat)), (∀ p ∈ l, p.1 ≤ p.2) → (l.map Prod.fst).sum = (l.map Prod.snd).sum → ∀ p ∈ l, p.1 = p.2
+  | [], _, _, p, m => absurd m List.not_mem_nil
+  | a :: t, w, e, p, m => by
+    have le : ∀ l : List (Nat × Nat), (∀ p ∈ l, p.1 ≤ p.2) → (l.map Prod.fst).sum ≤ (l.map Prod.snd).sum := by
+      intro l; induction l with
+      | nil => intro _; exact Nat.le_refl _
+      | cons b u ih => intro v; simp only [List.map_cons, List.sum_cons]; exact Nat.add_le_add (v b List.mem_cons_self) (ih fun q k => v q (List.mem_cons_of_mem b k))
+    have h1 := w a List.mem_cons_self
+    have h2 := le t fun q k => w q (List.mem_cons_of_mem a k)
+    simp only [List.map_cons, List.sum_cons] at e
+    cases m with
+    | head => omega
+    | tail _ k => exact none_worse t (fun q j => w q (List.mem_cons_of_mem a j)) (by omega) p k
+
+/-- **Something free**: any split of what nobody has yet leaves both no worse than without one. -/
+theorem some_free (p q free x : Nat) (some_ : x ≤ free) : p ≤ p + x ∧ q ≤ q + (free - x) ∧ p + x + (q + (free - x)) = p + q + free := by omega
+
+end AE.Division

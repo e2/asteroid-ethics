@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#254). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#255). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4721,6 +4721,84 @@ fn by_its_own_norm() -> Check {
     Ok(cases)
 }
 
+/// Which division could rivals accept? (#255) Every history of five events with three robots and two things: one comes, or lays hands on a thing. Six rules on who has what, asked whether anybody's
+/// domain gets smaller by what another does. Then what two could both agree to, from what each has today.
+fn a_division() -> Check {
+    const DAY: usize = 3;
+    let mut cases = 0u64;
+    // first use; who has it now; what each had on the day; equal shares, for ever; equal shares of the day; and who has nothing by first use, and by the shares of the day
+    let mut lost = [0u64; 5];
+    let (mut bare_first, mut bare_day) = (0u64, 0u64);
+    for code in 0..9u32.pow(5) {
+        let events: Vec<u32> = (0..5).map(|i| code / 9u32.pow(i) % 9).collect();
+        let mut here = [false; 3];
+        // only who has come takes something, and nobody comes twice
+        let real = events.iter().all(|e| {
+            let (r, kind) = ((e / 3) as usize, e % 3);
+            let fits = here[r] == (kind != 0);
+            here[r] = true;
+            fits
+        });
+        if !real {
+            continue;
+        }
+        cases += 1;
+        // what each robot has after `n` events, by each rule, in halves of a thing
+        let has = |n: usize, rule: usize| -> [u32; 3] {
+            let hands = |thing: u32, upto: usize| events[..upto].iter().filter(move |e| *e % 3 == thing + 1).map(|e| (e / 3) as usize);
+            let count = |upto: usize| (0..3).filter(|r| events[..upto].contains(&(r * 3))).count() as u32;
+            let mut out = [0; 3];
+            match rule {
+                0 | 1 | 2 => {
+                    for thing in 0..2 {
+                        let whose = match rule { 0 => hands(thing, n).next(), 1 => hands(thing, n).last(), _ => hands(thing, n.min(DAY)).last() };
+                        if let Some(r) = whose { out[r] += 6 }
+                    }
+                }
+                _ => {
+                    let upto = if rule == 3 { n } else { n.min(DAY) };
+                    for r in 0..3 {
+                        if events[..upto].contains(&(r as u32 * 3)) { out[r] = 12 / count(upto).max(1) }
+                    }
+                }
+            }
+            out
+        };
+        for rule in 0..5 {
+            // rules with a day are asked from the day on
+            for n in if rule == 2 || rule == 4 { DAY } else { 0 }..5 {
+                let (before, after) = (has(n, rule), has(n + 1, rule));
+                lost[rule] += (0..3).filter(|r| events[n] / 3 != *r as u32 && after[*r] < before[*r]).count() as u64;
+            }
+        }
+        bare_first += (0..3).filter(|r| here[*r] && has(5, 0)[*r] == 0).count() as u64;
+        bare_day += (0..3).filter(|r| here[*r] && has(5, 4)[*r] == 0).count() as u64;
+    }
+    if lost[0] != 0 || lost[2] != 0 || lost[4] != 0 || lost[1] == 0 || lost[3] == 0 {
+        return fail("whose domain shrinks", lost);
+    }
+    // two of them, today's holdings and what is free, all valued alike: what both may agree to
+    let (mut only_today, mut swaps) = (0, 0);
+    for (p, q, free) in (0..5u32).flat_map(|p| (0..5u32).flat_map(move |q| (0..4u32).map(move |f| (p, q, f)))) {
+        cases += 1;
+        let fine = (0..=p + q + free).filter(|x| *x >= p && p + q + free - x >= q).count() as u32;
+        if fine != free + 1 {
+            return fail("what both may agree to", (p, q, free));
+        }
+        only_today += u32::from(fine == 1);
+    }
+    // two kinds of thing, one of each apiece, and what each counts them for: nothing is free, and still both may gain
+    for v in 0..3u32.pow(4) {
+        cases += 1;
+        let worth = |r: u32, kind: u32| v / 3u32.pow(r * 2 + kind) % 3;
+        swaps += u32::from(worth(0, 1) > worth(0, 0) && worth(1, 0) > worth(1, 1));
+    }
+    if (bare_first, bare_day, only_today, swaps) != (1512, 552, 25, 9) {
+        return fail("divisions", (cases, lost, bare_first, bare_day, only_today, swaps));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5005,7 +5083,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 119] = [
+    let checks: [(&str, &str, fn() -> Check); 120] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5125,6 +5203,7 @@ pub fn report() -> String {
         ("rival norms side by side", "#252", side_by_side),
         ("acts that lead to a dead end", "#253", dead_ends),
         ("by the other's own norm, or none", "#254", by_its_own_norm),
+        ("which division rivals could accept", "#255", a_division),
     ];
     for (what, result, check) in checks {
         out += &match check() {
