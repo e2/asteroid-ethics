@@ -139,6 +139,7 @@ results proved in Lean, written a second time and tested over small cases
   do alliances settle or fight?                    #271        holds in all 2401 cases
   whoever can argue only in part                   #272        holds in all 237 cases
   what need can't end                              #273        holds in all 186620 cases
+  later is never                                   #274        holds in all 18658 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

@@ -425,3 +425,46 @@ pub(super) fn only_in_part() -> Check {
     }
     Ok(cases)
 }
+
+/// Later is never (#274). Every course of up to ten days on which a guardian does or doesn't give its drone what it takes to argue; and every choice of up to six means, some of them barring somebody that would do it for nothing.
+pub(super) fn later_is_never() -> Check {
+    let mut cases = 0u64;
+    for days in 1..=10u32 {
+        for course in 0..1u32 << days {
+            for seen in 0..days {
+                cases += 1;
+                // whatever was seen so far, some course that agrees with it lets the drone argue
+                let so_far = course & ((1 << seen) - 1);
+                if !(0..1u32 << days).any(|c| c & ((1 << seen) - 1) == so_far && c != 0) {
+                    return fail("a stretch of days settled it", (days, course, seen));
+                }
+            }
+        }
+    }
+    let (mut all, mut barred) = (0, 0);
+    for has in 0..=6i32 {
+        for others in 0..=3i32 {
+            // the day falls by one for each unit that is spent, and by what others would do for nothing unless they are kept off
+            let day = |spent: i32, bar: bool| 20 - spent - if bar { 0 } else { others };
+            let ways: Vec<(i32, bool)> = (0..=has).flat_map(|s| [(s, false), (s, true)]).collect();
+            let soonest = ways.iter().map(|w| day(w.0, w.1)).min().unwrap();
+            for w in &ways {
+                cases += 1;
+                if day(w.0, w.1) == soonest && w.0 != has {
+                    return fail("the soonest without everything", (has, others, *w));
+                }
+                all += (day(w.0, w.1) == soonest) as u32;
+                // later for nothing: another way is sooner and costs the guardian no more
+                let idle = ways.iter().any(|v| day(v.0, v.1) < day(w.0, w.1) && v.0 <= w.0);
+                if idle != (w.1 && others > 0) {
+                    return fail("later for nothing", (has, others, *w));
+                }
+                barred += idle as u32;
+            }
+        }
+    }
+    if all == 0 || barred == 0 {
+        return fail("later", (all, barred));
+    }
+    Ok(cases)
+}

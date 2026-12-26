@@ -22578,3 +22578,30 @@ theorem reads_want (x y : R) (ne : y ≠ x) : needFirst (fun _ => False) [] x �
   · exact k y (List.mem_singleton.2 rfl)
 
 end AE.Begun
+
+/-! ## Later is never (#274)
+
+A guardian decides each day whether its drone gets what it takes to argue. `c t`: on day `t` it does.
+* However long it has waited, it may still come: no first stretch of days settles that it never will (`still_open`). So a rule that looks at what each day costs for good finds nothing, and yet a drone may be put off for ever (`put_off`).
+* Whoever judges by the days so far, and never calls it a breach when it isn't surely one, never calls it one (`no_day_shows`).
+* "As soon as it can be" asks for everything its guardian has, if more always makes it sooner (`takes_all`).
+* If keeping others from bringing it on spares the guardian nothing, and it may not make it later for nothing, it may not keep them from it (`may_not_bar`). -/
+
+namespace AE.Later
+
+def Agree (c c' : Nat → Prop) (n : Nat) : Prop := ∀ t, t < n → (c t ↔ c' t)
+
+theorem still_open (c : Nat → Prop) (n : Nat) : ∃ c', Agree c c' n ∧ ∃ t, c' t :=
+  ⟨fun t => c t ∨ t = n, fun _ lt => ⟨.inl, fun h => h.resolve_right (Nat.ne_of_lt lt)⟩, n, .inr rfl⟩
+
+theorem put_off : ∃ c : Nat → Prop, (∀ n, ∃ c', Agree c c' n ∧ ∃ t, c' t) ∧ ∀ t, ¬ c t := ⟨fun _ => False, fun n => still_open _ n, fun _ h => h⟩
+
+theorem no_day_shows (breach : (Nat → Prop) → Nat → Prop) (sure : ∀ c n, breach c n → ∀ c', Agree c c' n → ∀ t, ¬ c' t) (c : Nat → Prop) (n : Nat) : ¬ breach c n := fun h =>
+  let ⟨c', a, t, y⟩ := still_open c n; sure c n h c' a t y
+
+theorem takes_all (day : Nat → Nat) (has : Nat) (sooner : ∀ s, s < has → day (s + 1) < day s) (s : Nat) (le : s ≤ has) (soonest : ∀ s', s' ≤ has → day s ≤ day s') : s = has :=
+  Classical.byContradiction fun n => have lt := Nat.lt_of_le_of_ne le n; absurd (soonest (s + 1) lt) (Nat.not_le.2 (sooner s lt))
+
+theorem may_not_bar {A : Type} (day cost : A → Nat) (may : A → Prop) (forNothing : ∀ a b, day b < day a → cost b ≤ cost a → ¬ may a) (bar allow : A) (later : day allow < day bar) (free : cost allow ≤ cost bar) : ¬ may bar := forNothing bar allow later free
+
+end AE.Later

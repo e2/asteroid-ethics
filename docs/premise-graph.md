@@ -268,6 +268,7 @@ on its own line.
 | Do alliances settle or fight? (#271) | R5, R31 |
 | Whoever can argue only in part (#272) | R18, R31 |
 | What need can't end (#273) | argumentative justification, universality, R17, R19, R21, R23, R25, R31, R36, F9 |
+| Later is never (#274) | R8, R9, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -570,6 +571,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #271 | result | Do alliances settle or fight? |
 | #272 | result | Whoever can argue only in part |
 | #273 | result | What need can't end |
+| #274 | result | Later is never |
 
 ## The dependencies
 
@@ -822,6 +824,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #271 | used by | R5 + R31 | `both_steady`, `better_to_hold`, `swapped`, `pledged`, `both_words` |
 | #272 | used by | R18 + R31 | `a_line`, `adults_too`, `who_contests`, `by_leave` |
 | #273 | used by | R17 + R19 + R23 + R24 + R31 + R36 + F9 | `lasts`, `no_matter_what`, `yielding_cuts`, `need_first_meets`, `reads_want` |
+| #274 | used by | R8 + R9 + R31 | `still_open`, `put_off`, `no_day_shows`, `takes_all`, `may_not_bar` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
