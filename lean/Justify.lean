@@ -22496,3 +22496,85 @@ theorem who_contests {P Q : Type} (canArgue objects : P → Q → Prop) (takes :
 theorem by_leave {A : Type} (leaves permitted : A → Prop) (own : ∀ a, permitted a ↔ leaves a) (a : A) (over : ¬ leaves a) : ¬ permitted a := fun h => over ((own a).1 h)
 
 end AE.Degree
+
+/-! ## What need can't end (#273)
+
+The record holds what robots do and what merely happens: a drought, somebody's coming to be in want. `L A h y`: after `h`, while the robots in `A` argue, `y` may use the thing.
+* Let whoever may begin to argue from a thing carry on to the end, whatever happens meanwhile (`Finishes`: publicity by acts, R17, with security, R19), and let the verdict not turn on who is arguing (R23).
+  Then *every* use that was rightly begun lasts until its user lets go (`lasts`), and nothing that merely happens in between makes a difference (`no_matter_what`). R31 isn't used.
+* So a rule by which a use yields once somebody is in want denies one of these (`yielding_cuts`).
+* What happened *before* a use begins may still count: "a thing nobody has goes to whoever is in want, and then it is title" meets both (`need_first_meets`), and does look at want (`reads_want`). There R31 is needed. -/
+
+namespace AE.Begun
+
+inductive E (R C : Type)
+  | use (x : R)
+  | quit (x : R)
+  | happens (c : C)
+  deriving DecidableEq
+
+variable {R C : Type}
+
+abbrev Law (R C : Type) := (R → Prop) → List (E R C) → R → Prop
+
+def Finishes (L : Law R C) : Prop := ∀ (A : R → Prop) h x, A x → L A h x → ∀ l, E.quit x ∉ l → ∀ y, L A (l ++ .use x :: h) y ↔ y = x
+
+def Blind (L : Law R C) : Prop := ∀ (A B : R → Prop) h y, L A h y ↔ L B h y
+
+theorem lasts (L : Law R C) (f : Finishes L) (b : Blind L) (A : R → Prop) (h : List (E R C)) (x : R) (may : L A h x) (l : List (E R C)) (q : E.quit x ∉ l) (y : R) : L A (l ++ .use x :: h) y ↔ y = x :=
+  (b A (fun _ => True) _ y).trans (f _ h x trivial ((b A _ h x).1 may) l q y)
+
+theorem no_matter_what (L : Law R C) (f : Finishes L) (b : Blind L) (A : R → Prop) (h : List (E R C)) (x : R) (may : L A h x) (l l' : List (E R C)) (q : E.quit x ∉ l) (q' : E.quit x ∉ l') (y : R) :
+    L A (l ++ .use x :: h) y ↔ L A (l' ++ .use x :: h) y := (lasts L f b A h x may l q y).trans (lasts L f b A h x may l' q' y).symm
+
+theorem yielding_cuts (L : Law R C) (b : Blind L) (A : R → Prop) (h : List (E R C)) (x : R) (may : L A h x) (want : C) (yields : ¬ L A (.happens want :: .use x :: h) x) : ¬ Finishes L :=
+  fun f => yields ((lasts L f b A h x may [.happens want] (by simp) x).2 rfl)
+
+variable [DecidableEq R]
+
+open Classical in
+/-- Whose the thing is; `happens z` says that `z` has come to be in want. While nobody has it, those in want may begin, or anybody if there are none. -/
+noncomputable def holder : List (E R R) → Option R
+  | [] => none
+  | .use x :: h => match holder h with
+    | some z => some z
+    | none => if .happens x ∈ h ∨ ∀ z, E.happens z ∉ h then some x else none
+  | .quit x :: h => if holder h = some x then none else holder h
+  | .happens _ :: h => holder h
+
+def needFirst : Law R R := fun _ h y => match holder h with
+  | some z => y = z
+  | none => .happens y ∈ h ∨ ∀ z, E.happens z ∉ h
+
+theorem holder_stays (x : R) (h : List (E R R)) (o : holder h = some x) : ∀ l : List (E R R), E.quit x ∉ l → holder (l ++ h) = some x := by
+  intro l
+  induction l with
+  | nil => intro _; exact o
+  | cons e l ih =>
+    intro q
+    have i := ih fun k => q (List.mem_cons_of_mem _ k)
+    cases e with
+    | use z => simp [holder, i]
+    | happens z => simp [holder, i]
+    | quit z =>
+      have ne : x ≠ z := fun k => q (by rw [k]; exact List.mem_cons_self ..)
+      simp [holder, i, ne]
+
+theorem need_first_meets : Finishes (needFirst (R := R)) ∧ Blind (needFirst (R := R)) := by
+  refine ⟨fun A h x _ may l q y => ?_, fun _ _ _ _ => Iff.rfl⟩
+  have o : holder (.use x :: h) = some x := by
+    simp only [needFirst] at may
+    cases e : holder h with
+    | some z => rw [e] at may; simp [holder, e, may]
+    | none => rw [e] at may; simp only [holder, e]; exact ite_eq_left may
+  simp [needFirst, holder_stays x _ o l q]
+
+theorem reads_want (x y : R) (ne : y ≠ x) : needFirst (fun _ => False) [] x ∧ ¬ needFirst (fun _ => False) [.happens y] x := by
+  refine ⟨by simp [needFirst, holder], ?_⟩
+  intro k
+  simp only [needFirst, holder] at k
+  rcases k with k | k
+  · exact ne (E.happens.inj (List.mem_singleton.1 k)).symm
+  · exact k y (List.mem_singleton.2 rfl)
+
+end AE.Begun

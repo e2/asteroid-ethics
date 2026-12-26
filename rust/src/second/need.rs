@@ -649,3 +649,74 @@ pub(super) fn need_then_title() -> Check {
     }
     Ok(cases)
 }
+
+/// What need can't end (#273). Two robots, a record of what they do and of who comes to be in want, of up to five entries, and whoever is arguing. Five rules: title (0); a thing nobody has goes to those in want, then
+/// title (1); a use yields to one in want (2); the same, but not while its user argues (3); a set time of two entries (4). Which let everyone finish that began to argue, and which look at who argues?
+pub(super) fn need_cant_end() -> Check {
+    const USE: u8 = 0; // 0, 1: robot 0, 1 uses it; 2, 3: lets go; 4, 5: comes to be in want
+    fn allowed(rule: u8, argues: u8, h: &[u8]) -> u8 {
+        let (mut holder, mut want, mut since) = (None::<u8>, 0u8, 0);
+        let open = |holder: Option<u8>, want: u8, since: i32| -> u8 {
+            let start = if rule == 1 && want != 0 { want } else { 3 };
+            match holder {
+                None => start,
+                Some(_) if rule == 4 && since >= 2 => 3,
+                Some(z) if want >> (1 - z) & 1 == 1 && want >> z & 1 == 0 && (rule == 2 || (rule == 3 && argues >> z & 1 == 0)) => 1 << (1 - z),
+                Some(z) => 1 << z,
+            }
+        };
+        for e in h {
+            since += (*e < 4) as i32; // a set time counts what is done
+            let who = e % 2;
+            match e / 2 {
+                USE if open(holder, want, since) >> who & 1 == 1 => {
+                    if holder != Some(who) || (rule == 4 && since >= 2) {
+                        since = 0;
+                    }
+                    holder = Some(who);
+                }
+                1 if holder == Some(who) => holder = None,
+                2 => want |= 1 << who,
+                _ => {}
+            }
+        }
+        open(holder, want, since + 1)
+    }
+    let mut cases = 0u64;
+    let mut records: Vec<Vec<u8>> = vec![vec![]];
+    let mut from = 0;
+    for _ in 0..5 {
+        let to = records.len();
+        for i in from..to {
+            for e in 0..6 {
+                let mut h = records[i].clone();
+                h.push(e);
+                records.push(h);
+            }
+        }
+        from = to;
+    }
+    let (mut finishes, mut blind, mut wants) = ([true; 5], [true; 5], [false; 5]);
+    for rule in 0..5u8 {
+        for h in &records {
+            for argues in 0..4u8 {
+                cases += 1;
+                blind[rule as usize] &= allowed(rule, argues, h) == allowed(rule, 0, h);
+                // wherever somebody that argues rightly began and hasn't let go, the thing is its alone
+                for i in 0..h.len() {
+                    let x = h[i];
+                    if x < 2 && argues >> x & 1 == 1 && allowed(rule, argues, &h[..i]) >> x & 1 == 1 && !h[i + 1..].contains(&(x + 2)) {
+                        finishes[rule as usize] &= allowed(rule, argues, h) == 1 << x;
+                    }
+                }
+            }
+            let without: Vec<u8> = h.iter().copied().filter(|e| *e < 4).collect();
+            wants[rule as usize] |= allowed(rule, 0, h) != allowed(rule, 0, &without);
+        }
+    }
+    // only the first two do both, and the second still looks at want: before anybody has begun
+    if finishes != [true, true, false, true, false] || blind != [true, true, true, false, true] || wants != [false, true, true, true, false] {
+        return fail("what need can end", (finishes, blind, wants));
+    }
+    Ok(cases)
+}
