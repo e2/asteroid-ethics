@@ -22153,3 +22153,52 @@ theorem let_alone_title [DecidableEq R] (p q : List (Act R) → Option R) (hp : 
       · rw [hp.alone h r a e c, hq.alone h r a f c]
 
 end AE.Asked
+
+/-! ## "Say it elsewhere" (#263)
+
+Whoever argues asks to be let finish. To somebody that argues from a thing its rival says: finish elsewhere.
+* If one may be moved whenever another place is left, one may be moved in every round, and nothing gets said that takes longer than a move (`never_said`).
+* So a rule under which something is sure to get said stops the moving at some number (`must_stop`), and whoever has been moved that often keeps its place (`kept_at_last`).
+* Whether another place will do others can't tell. Whoever has to be sure of it may go only by the speaker's own word (`by_its_word`).
+* Then a claim put from a thing keeps it until the speaker says that it is done with it (`let_me_have`). -/
+
+namespace AE.Finish
+
+/-- A run, newest round first: in each the speaker was moved, or got to speak. `may k`: one that has been moved `k` times may be moved again. -/
+def Allowed (may : Nat → Prop) : List Bool → Prop
+  | [] => True
+  | true :: h => may (h.count true) ∧ Allowed may h
+  | false :: h => Allowed may h
+
+/-- **Moved for ever**: if moving is always allowed, there is an allowed run of every length in which nothing gets said. -/
+theorem never_said (may : Nat → Prop) (always : ∀ k, may k) : ∀ n, Allowed may (List.replicate n true) ∧ (List.replicate n true).count false = 0
+  | 0 => ⟨trivial, rfl⟩
+  | n + 1 => ⟨⟨always _, (never_said may always n).1⟩, by simp [List.count_replicate]⟩
+
+/-- **It has to stop somewhere**: if after some number of rounds something is sure to have been said, there is a number of moves after which one may not be moved. -/
+theorem must_stop (may : Nat → Prop) (n : Nat) (heard : ∀ h, Allowed may h → h.length = n → 0 < h.count false) : ∃ k, ¬ may k :=
+  Classical.byContradiction fun c => by
+    have a : ∀ k, may k := fun k => Classical.byContradiction fun m => c ⟨k, m⟩
+    have := heard _ (never_said may a n).1 (by simp)
+    rw [(never_said may a n).2] at this
+    exact Nat.lt_irrefl 0 this
+
+/-- **Kept at last**: if nobody moved `k` times may be moved again, nobody is moved more than `k` times. -/
+theorem kept_at_last (may : Nat → Prop) (k : Nat) (stop : ¬ may k) : ∀ h, Allowed may h → h.count true ≤ k
+  | [], _ => Nat.zero_le _
+  | false :: h, a => by simpa using kept_at_last may k stop h a
+  | true :: h, a => by
+    have i := kept_at_last may k stop h a.2
+    have ne : h.count true ≠ k := fun e => stop (e ▸ a.1)
+    simp only [List.count_cons_self]
+    omega
+
+/-- **By its own word**: if, short of the speaker's word, others can't rule out that another place won't do, a sign that is never wrong shows only with that word. -/
+theorem by_its_word {W V : Type} (look : W → V) (willDo said : W → Prop) (doubt : ∀ w, ¬ said w → ∃ w', look w' = look w ∧ ¬ willDo w') (sign : V → Prop) (sure : ∀ w, sign (look w) → willDo w) (w : W) (s : sign (look w)) : said w :=
+  AE.Over.only_word look willDo said doubt sign sure w s
+
+/-- **From "let me finish" to "let me have"**: if a claim put from a thing ends only by the speaker's own word, the thing is its own from when it said so until it lets go. -/
+theorem let_me_have (ends : AE.Pressed.Ev → Prop) (word : ∀ e, ends e ↔ e = .drop) (h : List AE.Pressed.Ev) : AE.Pressed.Stands ends h ↔ AE.Pressed.Kept h :=
+  AE.Pressed.said_is_title ends ((word _).2 rfl) (fun e => by cases (word _).1 e) (fun e => by cases (word _).1 e) h
+
+end AE.Finish

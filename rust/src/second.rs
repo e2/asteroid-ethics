@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#262). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#263). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -5116,6 +5116,70 @@ fn which_answer() -> Check {
     Ok(cases)
 }
 
+/// "Say it elsewhere" (#263). A speaker may be moved from what it argues from: always, or up to some number of times. Does it get to say anything? Who can tell that another place will do?
+/// And if a newcomer's "let me begin" goes before "let me finish", does anybody finish?
+fn say_it_elsewhere() -> Check {
+    let mut cases = 0u64;
+    // ten rounds, in each of which somebody wants the speaker moved or not; a move costs the round
+    for limit in [None, Some(0), Some(1), Some(2), Some(3), Some(4), Some(5)] {
+        let (mut least, mut most) = (10, 0);
+        for wants in 0..1024u32 {
+            cases += 1;
+            let mut moved = 0;
+            for t in 0..10 {
+                if wants >> t & 1 == 1 && limit.is_none_or(|k| moved < k) {
+                    moved += 1;
+                }
+            }
+            least = least.min(10 - moved);
+            most = most.max(moved);
+        }
+        if (least, most) != limit.map_or((0, 10), |k| (10 - k, k)) {
+            return fail("moved", (limit, least, most));
+        }
+    }
+    // what is so: how many other places are free, whether one of them will do, whether the speaker has said that one will. Others see the first and the last
+    let worlds: Vec<(u8, bool, bool)> = (0..4).flat_map(|f| [(f, false, false), (f, true, false), (f, true, true)]).filter(|w| w.0 > 0 || !w.1).collect();
+    let mut safe = 0;
+    for sign in 0..256u32 {
+        let shows = |w: &(u8, bool, bool)| sign >> (w.0 * 2 + u8::from(w.2)) & 1 == 1;
+        cases += worlds.len() as u64;
+        let sure = worlds.iter().all(|w| !shows(w) || w.1);
+        if sure && worlds.iter().any(|w| shows(w) && !w.2) {
+            return fail("a sign short of the word is sure", sign);
+        }
+        safe += u32::from(sure);
+    }
+    // eight rounds, a newcomer in each or not; an argument takes `long` rounds from the same thing
+    let mut nobody = 0;
+    for comes in 0..256u32 {
+        for long in 1..=4u32 {
+            for begin_first in [false, true] {
+                cases += 1;
+                let (mut said, mut done) = (0, 0);
+                for t in 0..8 {
+                    if begin_first && comes >> t & 1 == 1 {
+                        said = 0;
+                    }
+                    said += 1;
+                    if said == long {
+                        done += 1;
+                        said = 0;
+                    }
+                }
+                if !begin_first && done != 8 / long {
+                    return fail("finishing goes first, and somebody is cut off", (comes, long));
+                }
+                nobody += u32::from(done == 0);
+            }
+        }
+    }
+    if safe != 16 || nobody == 0 {
+        return fail("elsewhere", (safe, nobody));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5400,7 +5464,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 127] = [
+    let checks: [(&str, &str, fn() -> Check); 128] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5528,6 +5592,7 @@ pub fn report() -> String {
         ("before the count", "#260", before_the_count),
         ("alliances one may leave", "#261", allies),
         ("what the answer that counts rests on", "#262", which_answer),
+        ("say it elsewhere: from let me finish to let me have", "#263", say_it_elsewhere),
     ];
     for (what, result, check) in checks {
         out += &match check() {

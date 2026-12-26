@@ -257,6 +257,7 @@ on its own line.
 | Before the count (#260) | R20, R25, R34, R36, F1, F3 |
 | Alliances one may leave (#261) | R5, R31 |
 | What the answer that counts rests on (#262) | R19, R25, R31, R33, R35, R38 |
+| "Say it elsewhere" (#263) | R13, R15, R19, R21, R25, R33, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -548,6 +549,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #260 | result | Before the count |
 | #261 | result | Alliances one may leave |
 | #262 | result | What the answer that counts rests on |
+| #263 | result | "Say it elsewhere" |
 
 ## The dependencies
 
@@ -789,6 +791,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #260 | used by | R20 + R25 + R34 + R36 + F1 + F3 | `no_day`, `one_more`, `left_out`, `still_before` |
 | #261 | used by | R5 + R31 | `one_by_one`, `no_stronger`, `stays_home`, `deposit_brings`, `over_the_leaver` |
 | #262 | used by | R19 + R25 + R31 + R33 + R35 + R38 | `silent_on_goods`, `let_alone_title` |
+| #263 | used by | R13 + R15 + R19 + R21 + R25 + R33 + F9 | `never_said`, `must_stop`, `kept_at_last`, `by_its_word`, `let_me_have` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

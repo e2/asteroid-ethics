@@ -128,6 +128,7 @@ results proved in Lean, written a second time and tested over small cases
   before the count                                 #260        holds in all 444 cases
   alliances one may leave                          #261        holds in all 320 cases
   what the answer that counts rests on             #262        holds in all 420 cases
+  say it elsewhere: from let me finish to let me have #263        holds in all 11776 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

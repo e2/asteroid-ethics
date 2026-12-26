@@ -1229,6 +1229,29 @@ Read in part, in two old translations that are free to use: the *Groundwork* in 
 
 What it adds: the adding side has the same trouble with cycles as the other, and the reason for asking each is the reason for asking that a rule hold for each.
 
+## First use, before and after Hoppe: Locke, Hume, Nozick, Otsuka (2003), Hoppe (1989, chapter 7)
+
+Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second Treatise*, §§25–32; Hume, *Treatise* 3.2.3, from "Occupation" on, with its notes; Nozick, *Anarchy, State, and Utopia*, pp. 174–182; Otsuka, *Libertarianism without Inequality*, pp. 22–25; Hoppe, *A Theory of Socialism and Capitalism*, pp. 158–160 and 168–171. Page numbers are those printed in the copies read; for Hume, whose edition has other pages than the standard one, the section.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| LK1 | If one needed everybody's consent to take what is common, "man had starved, notwithstanding the plenty God had given him" | §28 | D | **agrees**: `unagreed_silences`, and for a count that isn't complete #260 |
+| LK2 | One's labour, mixed with a thing, makes it one's own, "at least where there is enough, and as good, left in common for others" | §27 | D | **not used**: the model asks who used it first and not what is mixed in. The proviso is what #262 leaves open |
+| HU1 | To derive title from labour takes "a needless circuit": we join labour to a thing "but in a figurative sense" | 3.2.3, note on occupation | A | **agrees**, and doesn't touch the model, for the reason at LK2 |
+| HU2 | The rule goes by first possession because people won't "leave property in suspence, even for the shortest time"; any other choice opens the door to disorder | 3.2.3 | B | **a rival ground**: a convention that ends disputes. #260 has the same thought, without the convention: while nothing better is settled, what was begun goes on |
+| HU3 | Often nobody can say when possession begins or ends, nor how far it goes | 3.2.3 | A | **granted, and used**: whoever ends another's use has to be sure (#156, #195). How far one use goes is told by what it would stop (#80), and the edge stays vague |
+| NZ1 | Mixing what I own with what I don't own may as well lose the one as gain the other: tomato juice in the sea | 174–175 | A | **doesn't reach the model**, as LK2 |
+| NZ2 | No title arises if it leaves others, no longer free to use the thing, worse off than they would have been; whoever compensates may take | 178 | A | **the rival left open in #262**: a taking that tells against need. The model has R31 against it, and nothing stronger |
+| NZ3 | If a strict proviso fails now, it failed for the last one who took, and so back to the first: nobody could ever have taken | 176 | B | **agrees** with what #260 says of starts that wait: nothing could be used. He means it for the strict form alone, and keeps the weaker one |
+| NZ4 | The proviso goes along with the title: whoever has the only water hole left, by no fault of its own, may not charge what it likes, nor may the owner of an island send a castaway back into the sea | 180 | C | **the model differs on both**: an owner may ask what it likes for its water (R31), and one that came in without leave may be put out if that surely leaves it no worse than if it had never come in (#246). He says that the proviso belongs to title itself and doesn't override it, which is the form a rival should take |
+| OK1 | Nozick's proviso is too weak: one may take all the land and hire the others at what they would have had without it | 23 | A | **has a point for the rival**: between provisos the model doesn't choose; it says of each what it takes (#212) |
+| OK2 | One may take if and only if enough is left for everybody else to take "an equally advantageous share" | 24 | A | **consistent; as an equal start** (#212). It takes a count of who will come, and until it is complete first use holds (`no_day`, #260) |
+| HT1 | That others may not use one's body is presupposed "as long as there is argumentation" | 158–159 | D | **the body, by another road**: #192, #202 without that limit |
+| HT2 | Goods are scarce as bodies are, so a rule for bodies must contain the rule for all goods | 160 | D | **a step is missing**: there is an answer about a thing that there isn't about a body, "elsewhere" (#201, #263) |
+| HT3 | Without earlier and later nobody could first say something and somebody then reply; so whoever argues must grant that the first comer goes before the late one | 170–171 | D | **supported, with a different reason**: his reaches the body. For things, if beginning went before finishing nobody would finish (`never_said`, #263) |
+
+What they add: the open point of #262 is Nozick's and Otsuka's quarrel with Locke, and none of the pages read here gives a reason to go by need that isn't about how somebody ends up. That is what R31 leaves out, so it is where the choice lies.
+
 ## Not yet read
 
 Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comment; "The Reasons We Can Share" (*Social Philosophy and Policy* 10(1), 1993), where her reply (p. 222) sends the reader for public reasons; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
@@ -1317,13 +1340,13 @@ Hoppe. To read:
 His case against (U), that it grounds validity in interests and seeks to guarantee convergence, agrees
 with HB5's verdict but adds nothing to the model, which runs no consequence test.
 
-**Wanted most (26 December 2026),** for the results of #251–#262. None of these is read here, and nothing is cited from them.
-- *An equal start and the proviso (#212, #255, #260, #262):* Steiner, *An Essay on Rights* (1994); Otsuka, *Libertarianism without Inequality* (2003); Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000); Cohen, *Self-Ownership,
-  Freedom, and Equality* (1995); Locke, *Second Treatise*, chapter 5; Nozick, *Anarchy, State, and Utopia* (1974), chapter 7.
-- *Rival norms side by side, and leaving (#252, #256):* Nozick, chapter 10; Kukathas, *The Liberal Archipelago* (2003); Beran, "A Liberal Theory of Secession" (1984); Buchanan, *Secession* (1991).
-- *Alliances and a power over all (#261):* Nozick, Part I; Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
+**Wanted most (26 December 2026),** for the results of #251–#263. Not read here, and nothing is cited from them:
+- *An equal start:* Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so it can't be searched); Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
+- *Rival norms side by side, and leaving (#252, #256):* Kukathas, *The Liberal Archipelago* (2003); Beran, "A Liberal Theory of Secession" (1984); Buchanan, *Secession* (1991).
+- *Alliances (#261):* Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
 - *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Otsuka, "Skepticism about Saving the Greater Number" (2004); Parfit, "Justifiability to Each Person" (2003).
-- *First possession as a convention:* Hume, *Treatise*, book 3, part 2.
+
+In hand and still to read: Nozick, Part I and chapter 10; Otsuka (2003), chapters 2 and 5–7; Hume, *Treatise* 3.2.1–3; Locke, chapters 7–9; Hoppe (1989), chapters 1–6 and 8–10; part of *The Theory of Communicative Action*, volume 1 (over half its pages have no text to search). Of Habermas (1990) only the first pages are in hand, which stop before the essay on discourse ethics.
 
 ## Adding a source
 

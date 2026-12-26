@@ -286,6 +286,7 @@ digraph premises {
   "#260" [fillcolor="#dddddd", color="#555555", label=<<b>#260</b><br/>Before the count>];
   "#261" [fillcolor="#dddddd", color="#555555", label=<<b>#261</b><br/>Alliances<br/>one may leave>];
   "#262" [fillcolor="#dddddd", color="#555555", label=<<b>#262</b><br/>What the answer that<br/>counts rests on>];
+  "#263" [fillcolor="#dddddd", color="#555555", label=<<b>#263</b><br/>"Say it elsewhere">];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1765,6 +1766,15 @@ digraph premises {
   "R35" -> j233 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R38" -> j233 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j233 -> "#262" [color="#2b62b5", penwidth=1.3];
+  j234 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R13" -> j234 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R15" -> j234 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R19" -> j234 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R21" -> j234 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j234 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R33" -> j234 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "F9" -> j234 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j234 -> "#263" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

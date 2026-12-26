@@ -4,7 +4,7 @@ The aim is a model that whoever argues can't reject without contradicting itself
 to the ledger, which has the reasons for and against each. A test keeps the list complete: every reading stands in exactly one table here.
 
 **The answer in short.** That another's body isn't ours to use is granted by whoever claims that *any* norm is right for all. Nothing here is granted by somebody that claims
-nothing. Title to goods takes six premises more that a denier can refuse without contradiction, and the rules on force a few of their own. So the model isn't a priori as it stands. It is an argument that is nearly there for bodies, and a list of what is
+nothing. Title to goods takes six premises more that a denier can refuse without contradiction, and the rules on force a few of their own. For what one has said is its own there is a shorter road (#263): it asks chiefly that whoever sends a speaker elsewhere be sure that elsewhere will do, and it leaves need open. So the model isn't a priori as it stands. It is an argument that is nearly there for bodies, and a list of what is
 missing for goods.
 
 Refusing a premise "without contradiction" means that we have a rule or a reading that does without it and is consistent. The last column names it. That a premise *can* be refused doesn't show that it is wrong.
@@ -34,8 +34,8 @@ R33 or R38 alone gives everybody its body, asleep or awake. The first part of R1
 | | What it says | What is left without it |
 |---|---|---|
 | R5 | one lets go only by dropping or giving | whoever loses hold loses title (`r5_needed`) |
-| R13 | a claim is answered with what it was made from (its second part) | a thing is open once the act is plainly over (`answer_apart`, `seen_end_passes`) |
-| R23 | arguing finds and doesn't make | a thing is one's only while one argues from it (`arguing_only_passes`). For whoever says that it has *found* the model wrong, close to table 2 |
+| R13 | a claim is answered with what it was made from (its second part) | a thing is open once the act is plainly over (`answer_apart`, `seen_end_passes`). For whoever grants that one must be sure before it sends a speaker elsewhere, it follows (`by_its_word`, #263) |
+| R23 | arguing finds and doesn't make | a thing is one's only while one argues from it (`arguing_only_passes`). For whoever says that it has *found* the model wrong, close to table 2. Whoever has said once that a thing is its own doesn't need it (`three_ways`, #245) |
 | R31 | acts count, and not circumstances | need counts (`always_yields`, `without_an_act`). A ground for it, for whoever grants that a loss lies on whoever moves it: #239 |
 | R35 | the answer that counts is "you would stop a use that was rightly begun" | need, or the world in common, or an equal start (#199, #212). For whoever asks to be let alone with what it has it follows, but for need at the first taking (`let_alone_title`, #262) |
 | R37 | the verdict turns only on what tells against an act | something may tell *for* an act too (`only_that`) |
@@ -97,7 +97,8 @@ The older road, from the self-application test, asks for these in their place:
 ## What would close the gap
 
 1. **For bodies:** an answer to one that claims nothing. It has no complaint, but why *we* may not say to it "then we may use you" rests on what *we* claim (R38), and not on anything it grants.
-2. **For goods:** R35 can't be had from table 2 alone: title, bare possession and need all meet what is granted there (#262). It follows for whoever asks to be let alone with what it has. So two things are missing: a step from "let me finish", which
-   whoever argues asks, to "let me have"; and an answer to the proviso, that a thing nobody has used is kept for one in need. Against that there is only R31, with the ground of #239.
+2. **For goods:** R35 can't be had from table 2 alone: title, bare possession and need all meet what is granted there (#262). It follows for whoever asks to be let alone with what it has. The step from "let me finish", which
+   whoever argues asks, to "let me have" is made by #263, for every thing one has said so of: it takes that whoever sends a speaker elsewhere is sure that elsewhere will do, and neither R13's second part nor R17, R23 or R36. *What is left* is need, against somebody who has
+   and at the first taking. Against it there is only R31, with the ground of #239. And whoever names a number of times that a speaker may be moved stays consistent.
 3. **In between:** R5, R23 and R37 may be nearer to table 2 than they are put here. Each has a rival that is consistent and hardly held by anyone.
 4. **Not by calling the denier irrational:** a model whose objectors don't count can't be shown to be right (`none_counts`, #258).
