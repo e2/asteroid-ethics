@@ -390,3 +390,38 @@ pub(super) fn precedent() -> Check {
     }
     Ok(cases)
 }
+
+/// Whoever can argue only in part (#272). Five degrees of the faculty and three questions (its own body, its word in a contract, answering for a wrong): every rule by degrees that never takes a yes away for more of it.
+/// And eight sorts of robots by which of three subjects they can argue about: whom does "a say on what one can argue about" leave without a say?
+pub(super) fn only_in_part() -> Check {
+    let mut cases = 0u64;
+    let rising: Vec<u32> = (0..32u32).filter(|yes| (0..4).all(|d| yes >> d & 1 == 0 || yes >> (d + 1) & 1 == 1)).collect();
+    // each is a line: at some degree the yes begins, or it never does
+    if rising.len() != 6 || rising.iter().any(|yes| *yes != 0 && (0..5).any(|d| (yes >> d & 1 == 1) != (d >= yes.trailing_zeros()))) {
+        return fail("lines", rising);
+    }
+    let (mut one, mut torn) = (0, 0);
+    for code in 0..6usize.pow(3) {
+        cases += 1;
+        let [body, word, answers] = [rising[code % 6], rising[code / 6 % 6], rising[code / 36]];
+        one += (body == word && word == answers) as u32;
+        // somewhere a word binds and nobody answers for breaking it, or one answers for what it had no say in
+        torn += (word != answers) as u32;
+    }
+    // of 216 rules six have one line for all three; whenever the word and the answering have different lines, somebody falls between
+    if (one, torn) != (6, 180) {
+        return fail("lines for three questions", (one, torn));
+    }
+    let mut without = 0;
+    for can in 1..8u32 {
+        for subject in 0..3 {
+            cases += 1;
+            without += (can >> subject & 1 == 0) as u32;
+        }
+    }
+    // of the seven sorts that can argue about something, six lack a say somewhere
+    if without != 9 {
+        return fail("a say by subject", without);
+    }
+    Ok(cases)
+}

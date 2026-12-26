@@ -22461,3 +22461,38 @@ theorem pledged (g l m v w : Int) (first : g < v - w) (back : l < m + (v - w)) :
 theorem both_words (g l m d : Int) (first : g < d) : g - d < 0 ∧ (-m - d < -l - d ↔ l < m) := by omega
 
 end AE.Settle
+
+/-! ## Whoever can argue only in part (#272)
+
+Rights in proportion to a faculty (Gewirth): does that give a fourth kind between robot and drone?
+* Whether one's word counts on some question is yes or no. If more of the faculty never takes a yes away, the yes begins somewhere (`a_line`). So degrees of a right are lines, one for each question.
+* If a word counts only on what one can argue about, it goes by the same rule for everybody: an adult has no say on what it can't argue about (`adults_too`).
+* Whoever puts an objection to being held unable has argued about that (`who_contests`).
+* What a guardian lets a drone decide is decided by its guardian's leave, and ends with it (`by_leave`). -/
+
+namespace AE.Degree
+
+theorem a_line (yes : Nat → Prop) (more : ∀ d, yes d → yes (d + 1)) : (∀ d, ¬ yes d) ∨ ∃ n, ∀ d, yes d ↔ n ≤ d := by
+  rcases Classical.em (∃ d, yes d) with ⟨k, h⟩ | n
+  · refine .inr ?_
+    have up : ∀ a j, yes a → yes (a + j) := fun a j ha => by
+      induction j with
+      | zero => exact ha
+      | succ j ih => exact more _ ih
+    induction k with
+    | zero => exact ⟨0, fun d => ⟨fun _ => Nat.zero_le d, fun _ => by have := up 0 d h; rwa [Nat.zero_add] at this⟩⟩
+    | succ k ih =>
+      rcases Classical.em (yes k) with y | y
+      · exact ih y
+      · refine ⟨k + 1, fun d => ⟨fun yd => ?_, fun le => ?_⟩⟩
+        · exact Nat.lt_of_not_le fun le => y (by have := up d (k - d) yd; rwa [Nat.add_sub_cancel' le] at this)
+        · have := up (k + 1) (d - (k + 1)) h; rwa [Nat.add_sub_cancel' le] at this
+  · exact .inl fun d h => n ⟨d, h⟩
+
+theorem adults_too {P Q : Type} (canArgue says : P → Q → Prop) (rule : ∀ p q, says p q ↔ canArgue p q) (adult : P) (q : Q) (n : ¬ canArgue adult q) : ¬ says adult q := fun h => n ((rule adult q).1 h)
+
+theorem who_contests {P Q : Type} (canArgue objects : P → Q → Prop) (takes : ∀ p q, objects p q → canArgue p q) (standing : Q) (p : P) (o : objects p standing) : ∃ q, canArgue p q := ⟨standing, takes p standing o⟩
+
+theorem by_leave {A : Type} (leaves permitted : A → Prop) (own : ∀ a, permitted a ↔ leaves a) (a : A) (over : ¬ leaves a) : ¬ permitted a := fun h => over ((own a).1 h)
+
+end AE.Degree

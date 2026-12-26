@@ -266,6 +266,7 @@ on its own line.
 | Need first and then title, beside title (#269) | R31, R35 |
 | Can R5, R23 and R37 be refused? (#270) | R5, R21, R23, R31, R37 |
 | Do alliances settle or fight? (#271) | R5, R31 |
+| Whoever can argue only in part (#272) | R18, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -566,6 +567,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #269 | result | Need first and then title, beside title |
 | #270 | result | Can R5, R23 and R37 be refused? |
 | #271 | result | Do alliances settle or fight? |
+| #272 | result | Whoever can argue only in part |
 
 ## The dependencies
 
@@ -816,6 +818,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #269 | used by | R31 + R35 | `first_or_newcomer`, `ends_by_nobody`, `between`, `go_round` |
 | #270 | used by | R5 + R21 + R23 + R31 + R37 | `only_an_act`, `same_while_argued`, `differ_in_silence`, `idle_alike`, `one_idle_act` |
 | #271 | used by | R5 + R31 | `both_steady`, `better_to_hold`, `swapped`, `pledged`, `both_words` |
+| #272 | used by | R18 + R31 | `a_line`, `adults_too`, `who_contests`, `by_leave` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
