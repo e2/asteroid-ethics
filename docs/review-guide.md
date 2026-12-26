@@ -65,7 +65,7 @@ prose, the results built on it say something else too:
   of `AE.Exec.passesAll`, every standard at 1–4 rounds. Does the transcription read faithfully against the
   Rust where these checks don't reach, such as which dialogues count history by history?
 - Many results since #100 have one shape: some conditions leave exactly one rule (`stand_down_only`, `one_standard`, `lethal_only`, `open_only`, `hold_only`). Such a theorem is short, and its weight lies in the conditions. Is any condition the conclusion
-  said again? Is any pair of them in conflict, so that no rule meets them (the brute-force twins in `rust/src/second.rs` check that one does)?
+  said again? Is any pair of them in conflict, so that no rule meets them (the brute-force twins in `rust/src/second/` check that one does)?
 - `AE.Form` is deliberately shallow (justification.md §9): its use is to make the shape of the normative
   step exact. Does it overclaim its relation to Russell (2022)?
 

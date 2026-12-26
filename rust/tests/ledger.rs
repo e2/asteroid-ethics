@@ -157,11 +157,8 @@ fn documents_cite_only_what_exists() {
     let dir = format!("{}/..", env!("CARGO_MANIFEST_DIR"));
     let mut code = read("lean/Justify.lean") + &read("lean/axioms.sh") + &read("reproduce.sh");
     for sub in ["rust/src", "rust/tests"] {
-        for e in std::fs::read_dir(format!("{dir}/{sub}")).unwrap() {
-            let p = e.unwrap().path();
-            if p.extension().is_some_and(|x| x == "rs") {
-                code += &std::fs::read_to_string(p).unwrap();
-            }
+        for p in sources(&format!("{dir}/{sub}")) {
+            code += &std::fs::read_to_string(p).unwrap();
         }
     }
     let words: BTreeSet<String> = code.split(|c: char| !(c.is_alphanumeric() || c == '_' || c == '\'')).map(str::to_string).collect();
@@ -291,14 +288,28 @@ fn results_name_the_premises_their_theorems_assume() {
     assert!(bad.is_empty(), "{}", bad.join("\n"));
 }
 
+/// Every Rust file under a folder, those in its subfolders too.
+fn sources(dir: &str) -> Vec<std::path::PathBuf> {
+    let mut out = vec![];
+    for e in std::fs::read_dir(dir).unwrap() {
+        let p = e.unwrap().path();
+        if p.is_dir() {
+            out.extend(sources(p.to_str().unwrap()));
+        } else if p.extension().is_some_and(|x| x == "rs") {
+            out.push(p);
+        }
+    }
+    out
+}
+
 /// The simulators (`ae sim`, `ae colony`) are for showing, not proving: no module but `main` uses them (the colony
 /// borrows the sim's screen), and the evidence of
 /// docs/premises.md and docs/assurance.md never cites them (rust/README.md, "What carries a claim").
 #[test]
 fn no_claim_rests_on_the_simulator() {
-    let dir = format!("{}/src", env!("CARGO_MANIFEST_DIR"));
-    for e in std::fs::read_dir(&dir).unwrap() {
-        let p = e.unwrap().path();
+    let files = sources(&format!("{}/src", env!("CARGO_MANIFEST_DIR")));
+    assert!(files.iter().any(|p| p.ends_with("second/tables.rs")), "the folders in src aren't searched");
+    for p in files {
         let name = p.file_name().unwrap().to_string_lossy().to_string();
         if name == "sim.rs" || name == "main.rs" || name == "lib.rs" || name.starts_with("colony") {
             continue;

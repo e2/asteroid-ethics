@@ -4,7 +4,7 @@ What may be done to somebody, or to a thing, by the model as it stands. The resu
 over one set of facts, and `ae justify second` checks at every run that no two of them clash (#248). The rules are transcribed by hand. That nothing clashes shows that they can
 stand together, and not that they are right: what they rest on is in [premises.md](premises.md).
 
-**A change to any rule goes here first,** and into `table` in `rust/src/second.rs`. The check then says what it clashes with.
+**A change to any rule goes here first,** and into `table` in `rust/src/second/tables.rs`. The check then says what it clashes with.
 
 ## Six questions
 
