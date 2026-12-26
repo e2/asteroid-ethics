@@ -4,55 +4,26 @@
 
 **Can you prove, like a theorem, that stealing is wrong? This project tries, and shows its work.**
 
-## The claim in 30 seconds
+Robots on an asteroid have to settle who owns what, and all they have is argument. Which rules could they argue for
+without tripping over their own argument? This project builds that question into a small model, and a computer checks
+the answers. You need no philosophy and no programming to follow the idea and the results.
 
-> **To argue that someone may take your body or your things, you must use your own body and things to
-> argue, and ask to be answered with words rather than force. A rule that denies this to someone can't be
-> argued for by the one it is used against.**
+## Contents
 
-So the theory rests on **equal standing in argument**: everyone a rule binds may argue for it or against it.
-That is a little different from Hoppe's charge that the speaker contradicts *itself*. A master who argues for
-slavery contradicts nothing just then; the rule fails the slave. But if a rule has to treat whoever is in a
-place alike, the master's own argument would contradict it with their places exchanged, and that is proved
-(`own_iff`, #161). There is a second road that doesn't start from equal standing. The slave's objection, that it may not even
-object, can be raised by anyone, the master too. If an objection counts for what it says and not for who raises it, then slavery can't be
-justified to the master either: a rule that lets somebody be silenced is justified to nobody (`justified_to_nobody`, #192). Or, without that premise: whoever claims that a rule is right makes a claim open to criticism, and if anyone may have an objection nobody else has, it is open only if everyone is heard (`everyone_needed`, #202). This gives each its body (#193), an attacker too once it stops: until then it may be resisted, since stopping is a way to be heard (#196). Asked of a prohibition, "why may I not use this?" leads on to first possession of goods, but not to how long a claim lasts (#194): that takes one reading more, that a pause doesn't end a use (#195). Where the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
-
-From that, a computer-checked model derives, under premises it lists openly:
-
-- **You own your body.** No one may enslave you, and you can't sell yourself into slavery either.
-- **What you first take up is yours** until you let it go or give it away. (For things beyond what arguing
-  itself uses, this needs one more premise, and the model names it.)
-- **No magic titles.** A majority's vote, a tax collector's taking, a forced sale at a "fair" price, or
-  someone else's need doesn't make your property theirs.
-- **Self-defence, yes, but proportionate and while the attack lasts.** No pre-emptive strikes, and on
-  every reading but one, no taking back more than was taken.
-- **No intellectual property.** A copy takes nothing from the one who has the original.
-
-If that sounds like libertarianism, it is: the project formalises Hans-Hermann Hoppe's *argumentation
-ethics*. But it is not a pamphlet. It rules against famous libertarians where the logic goes against them,
-and it says exactly where the argument stops.
-
-**Sent here to settle an argument?** What you can fairly say: *under its stated premises, a
-machine-checked model shows that rules permitting slavery, taking by majority vote or forced sale
-can't be argued for by everyone they bind;* and, in the model's terms, *a tax collected without the holder's
-consent makes no title, whether the collector claims it, a majority votes for it, or it is paid back in
-services* (`ae justify parties`, `ae justify sale`).
-What you can't say: that it proves libertarianism to someone who
-rejects its one bridging premise (roughly, *a rule that not everyone it binds could argue for, without
-breaking it, isn't justified*), or that whoever defends such a rule contradicts themselves, or that it settles any particular tax law or policy. The premise is stated, not hidden;
-anyone who rejects it can say which line they reject.
-
-## Who this is for
-
-| If you are… | Start with |
+| If you want… | Go to |
 |---|---|
-| deciding whether you agree, in a hurry | the claim above, then [what it found](#what-it-found) |
-| a libertarian wondering whether this is serious | [Is it serious?](#is-it-serious) |
-| a philosopher or ethicist | [For philosophers](#for-philosophers) |
-| a programmer, an AI enthusiast, a simulation builder | [For builders](#for-builders-and-ai-users) |
-| a writer or journalist | [The story](#the-story) |
-| here for the robots | [Watch it run](#watch-it-run) |
+| the idea, in plain words | [The big idea](#the-big-idea-in-one-minute) and [the claim](#the-claim-in-30-seconds) |
+| the results | [What it found](#what-it-found) |
+| the limits | [What it does *not* show](#what-it-does-not-show) |
+| to settle an argument | [What you can fairly say](#what-you-can-fairly-say) |
+| to know whether it is serious, as a libertarian or a sceptic | [Is it serious?](#is-it-serious) |
+| the philosophy | [For philosophers](#for-philosophers) |
+| the code, or AI agents | [For builders](#for-builders-and-ai-users) |
+| something to write about | [The story](#the-story) |
+| to see the robots | [Watch it run](#watch-it-run) |
+| to ask your own questions | [Explore it with an AI](#explore-it-with-an-ai-no-coding-needed) |
+| to check it yourself | [Run the checks](#run-the-checks) |
+| a particular document | [Map](#map) |
 
 ## The big idea, in one minute
 
@@ -79,24 +50,33 @@ What about the punch, the thief, the debt, next week?
 **This project stops debating in prose.** It rebuilds the argument as a precise model, small enough for
 a computer to check completely, and asks it every one of those questions.
 
+## The claim in 30 seconds
+
+> **To argue that someone may take your body or your things, you must use your own body and things to
+> argue, and ask to be answered with words rather than force. A rule that denies this to someone can't be
+> argued for by the one it is used against.**
+
+From that, and from premises it lists openly, the model derives:
+
+- **You own your body.** Nobody may enslave you.
+- **What you take up first is yours**, until you let it go or give it away. (This needs one more premise than your body does.)
+- **Nobody's vote, tax or need makes your things theirs.**
+- **You may defend yourself**, in proportion and while the attack lasts.
+
+If that sounds like libertarianism, it is: the project formalises Hans-Hermann Hoppe's *argumentation ethics*. But it
+isn't a pamphlet. It rules against famous libertarians where the logic goes against them, and it says exactly where
+the argument stops.
+
 ## What it found
 
 The short version: **more than the critics said, less than the fans hoped, and exactly where the line
 runs.**
 
-- **You own your body.** This follows, for any number of robots and any length of history, under
-  answerability, the one standard of fair argument tried that passes its own test. Each rival fails it:
-  "the latest argument wins", "only arguments actually held count", "the means are shared" and "a
-  privileged robot's word counts". For a good the result is stronger: any standard at all that passes the
-  test and starts afresh once its dialogues have lapsed gives answerability's verdict (proved for one
-  good). What the test asks is itself a premise: that arguing leaves the proposer its means alone, and,
-  for bodies, that an argument force prevented still counts. The model also checks "might makes right" and "the majority decides"
-  separately and refutes them.
-- **Owning other things needs one more assumption.** Standing room and the fuel you run on come with
-  arguing. How a good is taken up and let go is part of the model (D2), not derived; what is derived is
-  that the dialogues that count agree with it. Everything else needs one extra premise, and the critics were right about that. The model
-  names it exactly. It also finds where the gap closes: among robots that hold their goods for owners,
-  ownership follows from their duty to those owners.
+- **You own your body.** Of the standards of fair argument that were tried, one passes its own test, and it gives each
+  robot its body, for any number of robots and any length of history. Rivals such as "the latest argument wins", "might
+  makes right" and "the majority decides" fail it.
+- **Owning other things needs one more assumption.** Standing room and the fuel you run on come with arguing. Everything
+  else needs an extra premise. The critics were right about that, and the model names the premise exactly.
 - **Discrimination fails.** A rule that treats robot A better than robot B in the same situation
   contradicts itself somewhere. Renaming the robots renames the verdict, and that is proved.
 - **Self-defence: yes, proportionate, and right away.** A robot may use as much force as it takes to stop
@@ -105,6 +85,7 @@ runs.**
   what force takes, does.
 - **No magic titles.** A majority's vote, an arbiter's ruling, a forced sale at a fair price, or simple
   need doesn't make another's fuel cell yours. Neither does buying it in good faith from the thief.
+- **No intellectual property.** A copy takes nothing from the one who has the original.
 - **You can't sell yourself into slavery.** A robot that argues presupposes its body is its own while
   the argument lasts, so a rule that lets it give the body away for good contradicts its own dialogue.
 
@@ -114,6 +95,19 @@ Where this goes against famous libertarians, see [Is it serious?](#is-it-serious
 
 *Two miners read one rule differently (how long a thief answers for its act). Each acting on its own
 reading, they feud to the end. Keeping to what both readings permit, nobody fights.* (`ae sim --mixed`)
+
+## What you can fairly say
+
+You can say: *under its stated premises, a
+machine-checked model shows that rules permitting slavery, taking by majority vote or forced sale
+can't be argued for by everyone they bind;* and, in the model's terms, *a tax collected without the holder's
+consent makes no title, whether the collector claims it, a majority votes for it, or it is paid back in
+services* (`ae justify parties`, `ae justify sale`).
+
+You can't say: that it proves libertarianism to someone who
+rejects its one bridging premise (roughly, *a rule that not everyone it binds could argue for, without
+breaking it, isn't justified*), or that whoever defends such a rule contradicts themselves, or that it settles any particular tax law or policy. The premise is stated, not hidden;
+anyone who rejects it can say which line they reject.
 
 ## Is it serious?
 
@@ -155,6 +149,27 @@ is B's while the argument goes on. The rule "the gift sticks" contradicts B's ow
 
 ## For philosophers
 
+**What the argument rests on.** Equal standing in argument: everyone a rule binds may argue for it or against it.
+That is a little different from Hoppe's charge that the speaker contradicts *itself*. A master who argues for
+slavery contradicts nothing just then; the rule fails the slave. But if a rule has to treat whoever is in a
+place alike, the master's own argument would contradict it with their places exchanged, and that is proved
+(`own_iff`, #161). There is a second road that doesn't start from equal standing. The slave's objection, that it may not even
+object, can be raised by anyone, the master too. If an objection counts for what it says and not for who raises it, then slavery can't be
+justified to the master either: a rule that lets somebody be silenced is justified to nobody (`justified_to_nobody`, #192). Or, without that premise: whoever claims that a rule is right makes a claim open to criticism, and if anyone may have an objection nobody else has, it is open only if everyone is heard (`everyone_needed`, #202). This gives each its body (#193), an attacker too once it stops: until then it may be resisted, since stopping is a way to be heard (#196). Asked of a prohibition, "why may I not use this?" leads on to first possession of goods, but not to how long a claim lasts (#194): that takes one reading more, that a pause doesn't end a use (#195). Where the two readings part, docs/paper.md ("Which contradiction") lists what each keeps.
+
+- **What the body result says exactly.** That each robot owns its body follows, for any number of robots and any length of history, under
+  answerability, the one standard of fair argument tried that passes its own test. Each rival fails it:
+  "the latest argument wins", "only arguments actually held count", "the means are shared" and "a
+  privileged robot's word counts". For a good the result is stronger: any standard at all that passes the
+  test and starts afresh once its dialogues have lapsed gives answerability's verdict (proved for one
+  good). What the test asks is itself a premise: that arguing leaves the proposer its means alone, and,
+  for bodies, that an argument force prevented still counts. The model also checks "might makes right" and "the majority decides"
+  separately and refutes them.
+- **And the one on goods.** Standing room and the fuel you run on come with
+  arguing. How a good is taken up and let go is part of the model (D2), not derived; what is derived is
+  that the dialogues that count agree with it. Everything else needs one extra premise, and the critics were right about that. The model
+  names it exactly. It also finds where the gap closes: among robots that hold their goods for owners,
+  ownership follows from their duty to those owners.
 - **Hume's law is respected, not dodged.** The model's refutations are facts about rules. The step from
   "fails the test" to "is unjustified" rests on *publicity*: a justified rule permits its own
   advocacy by everyone it binds. With two non-normative steps (proposing uses the proposer's means; a rule
