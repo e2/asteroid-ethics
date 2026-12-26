@@ -147,7 +147,7 @@ an outside view:
    alternatives" the right model of how arguing depends on goods, or does it understate dependence (a
    good that is cheaper, nearer, or already in hand)?
 
-**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each but those marked *not yet confirmed*, and two only for now. None is derived, they have had no outside check, and each could be wrong
+**Readings the tool proposed.** The model was drafted with an AI model. The author made the decisions the ledger marks *Decided*. The following were proposed by the tool while proving things, and the author has since confirmed each, the two marked only for now. None is derived, they have had no outside check, and each could be wrong
 in a way the proofs can't show:
 
 | Reading | Result | What to ask |
@@ -205,7 +205,7 @@ in a way the proofs can't show:
 | Whoever asks to be let alone in a domain asks for one that others' coming, or laying hands on it, doesn't change | #255 | Does an egalitarian who wants shares to follow the number of heads ask to be let alone? |
 | Whoever holds an attacker may let it go for cost only where it can't go on, or those in danger agree | #259 | May a killer go free because its cell is dear? |
 | Until a count is surely complete, what holds before it goes on: a use that was begun | #260 | Is a rough count of all mankind good enough for equal shares? |
-| Whoever sends a speaker elsewhere has to be sure that elsewhere will do | #263 (*not yet confirmed*) | Isn't it enough that some place is left to it? |
+| Whoever sends a speaker elsewhere has to be sure that elsewhere will do | #263 | Isn't it enough that some place is left to it? |
 | A forbidden act settles nothing also in this sense: the verdict is the same with it left out of the record | #222 | It shuts out title by an owner's silence. Should what everybody relied on for a century count for nothing? |
 | Once nobody is left whose a thing is, it is open to all but whoever brought that about | #223 | Without this, land whose owner was murdered would stay closed for ever. Is it ad hoc? |
 | What is owed for a drone's next guardian is what somebody would do it for if nobody had to pay, and not what the only taker asks | #225 | It may leave a drone without a guardian that could have been paid for. Who should bear that? |
