@@ -66,6 +66,13 @@ It isn't put out where it can't live if holding whoever sent it would do. It may
 
 **Who may resist.** What the tables permit nobody may stop, and what they don't anybody may, by these same tables. Being a guardian changes nothing in that.
 
+## Duties to do something (#253)
+
+Most of the rules only forbid, and whoever keeps still keeps them. Three ask one to act: to leave what is another's, to look after whom one guards, and to pay what one owes.
+
+1. Each goes as far as one can. What can't be paid stays owed.
+2. Whoever takes on what it surely can't keep breaks it by taking it on, and not only later. That it *may* fail isn't enough.
+
 ## What it doesn't hold
 
 - **Who pays afterwards**: #115, #119, #155, #189.

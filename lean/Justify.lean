@@ -21822,3 +21822,45 @@ theorem any_division : ∃ d e : Bool → Bool → Prop, d ≠ e ∧ (∀ t, ¬ 
 theorem demand_commits (has : R → Nat) (owes : R → R → Prop) (grants : R → Prop) (norm : ∀ p q, grants p → has q < has p → owes p q) (demands : R → Prop) (byIt : ∀ p, demands p → grants p) (p q : R) (d : demands p) (less : has q < has p) : owes p q := norm p q (byIt p d) less
 
 end AE.Apart
+
+/-! ## Acts that lead to a dead end (#253)
+
+The author's proposal: whoever does what surely ends in its breaking its own norm breaks it then already. A course of moves, some one's own and some others'; `ok`: what one's own norm permits.
+* From wherever a breach isn't yet sure there is a permitted act that keeps it so (`way_on`): a norm read ahead in this way never leaves its holder without one.
+* A norm that always leaves one some permitted act never brings it there (`always_one`), and one that only forbids leaves one to keep still (`still`). So it can happen only by a norm that asks one to act, and more than it can.
+* If somebody else can still turn it aside, the breach isn't sure (`turned_aside`). If the mere chance that others bring one to it were enough, others could close every act (`veto`). -/
+
+namespace AE.Ahead
+
+variable {S : Type}
+
+/-- From here a breach of one's own norm is sure, whatever anybody does. -/
+inductive Doomed (own : S → Prop) (move ok : S → S → Prop) : S → Prop
+  | mine (s : S) (o : own s) (all : ∀ t, move s t → ok s t → Doomed own move ok t) : Doomed own move ok s
+  | others (s : S) (o : ¬ own s) (some_ : ∃ t, move s t) (all : ∀ t, move s t → Doomed own move ok t) : Doomed own move ok s
+
+/-- **A way on**: as long as a breach isn't sure, one has a permitted act after which it still isn't. -/
+theorem way_on (own : S → Prop) (move ok : S → S → Prop) (s : S) (o : own s) (n : ¬ Doomed own move ok s) : ∃ t, move s t ∧ ok s t ∧ ¬ Doomed own move ok t :=
+  Classical.byContradiction fun h => n (.mine s o fun t m k => Classical.byContradiction fun d => h ⟨t, m, k, d⟩)
+
+/-- **Always one**: if one's norm leaves it a permitted act wherever it has to act, a breach is nowhere sure. -/
+theorem always_one (own : S → Prop) (move ok : S → S → Prop) (leaves : ∀ s, own s → ∃ t, move s t ∧ ok s t) (s : S) : ¬ Doomed own move ok s := by
+  intro d
+  induction d with
+  | mine s o _ ih => exact let ⟨t, m, k⟩ := leaves s o; ih t m k
+  | others s _ e _ ih => exact let ⟨t, m⟩ := e; ih t m
+
+/-- **Whoever may keep still** never gets to where a breach is sure. -/
+theorem still (own : S → Prop) (move ok : S → S → Prop) (rest : ∀ s, own s → move s s ∧ ok s s) (s : S) : ¬ Doomed own move ok s := always_one own move ok (fun s o => ⟨s, rest s o⟩) s
+
+/-- **Turned aside**: where another can still do something after which the breach isn't sure, it isn't sure now. -/
+theorem turned_aside (own : S → Prop) (move ok : S → S → Prop) (s t : S) (o : ¬ own s) (m : move s t) (n : ¬ Doomed own move ok t) : ¬ Doomed own move ok s := by
+  intro d
+  cases d with
+  | mine _ o' _ => exact o o'
+  | others _ _ _ all => exact n (all t m)
+
+/-- **A veto for whoever threatens**: if an act is barred as soon as others could make a breach of it, and they could of each, nothing may be done. -/
+theorem veto {A O : Type} (breach : A → O → Prop) (may : A → Prop) (bars : ∀ a, (∃ o, breach a o) → ¬ may a) (threat : ∀ a, ∃ o, breach a o) (a : A) : ¬ may a := bars a (threat a)
+
+end AE.Ahead

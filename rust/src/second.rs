@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#252). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#253). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4614,6 +4614,78 @@ fn side_by_side() -> Check {
     Ok(cases)
 }
 
+/// Whoever has to act from here breaks its own norm sooner or later: `sure`, whatever others do; otherwise, if others want it. `moves` and `ok` by state, as sets of states.
+fn doomed(own: &[bool], moves: &[u32], ok: &[u32], sure: bool) -> u32 {
+    let mut bad = 0u32;
+    loop {
+        let next = (0..own.len()).filter(|s| {
+            let (can, may) = (moves[*s], moves[*s] & ok[*s]);
+            if own[*s] { may & !bad == 0 } else if sure { can != 0 && can & !bad == 0 } else { can & bad != 0 }
+        }).map(|s| 1 << s).sum::<u32>() | bad;
+        if next == bad {
+            return bad;
+        }
+        bad = next;
+    }
+}
+
+/// Acts that lead to a dead end (#253): every course among three states, whoever moves in each; then duties to leave, to feed and to pay, taken on or not, with a loss that may come in between.
+fn dead_ends() -> Check {
+    let mut cases = 0u64;
+    let (mut surely, mut only_if) = (0u64, 0u64);
+    for code in 0..27u32.pow(3) * 8 {
+        let own: Vec<bool> = (0..3).map(|s| code >> s & 1 == 1).collect();
+        // each step: impossible, possible, or possible and permitted
+        let step = |s: u32, t: u32| code / 8 / 3u32.pow(3 * s + t) % 3;
+        let set = |least: u32| -> Vec<u32> { (0..3).map(|s| (0..3).filter(|t| step(s, *t) >= least).map(|t| 1 << t).sum()).collect() };
+        let (moves, ok) = (set(1), set(2));
+        cases += 1;
+        let (sure, open) = (doomed(&own, &moves, &ok, true), doomed(&own, &moves, &ok, false));
+        if sure & !open != 0 {
+            return fail("what is sure can happen", code);
+        }
+        for s in 0..3 {
+            if own[s] && sure >> s & 1 == 0 && moves[s] & ok[s] & !sure == 0 {
+                return fail("no way on", (code, s));
+            }
+        }
+        // who may keep still never gets there
+        if (0..3).all(|s| !own[s] || ok[s] >> s & 1 == 1) && (0..3).any(|s| own[s] && sure >> s & 1 == 1) {
+            return fail("keeping still", code);
+        }
+        surely += u64::from(sure.count_ones());
+        only_if += u64::from((open & !sure).count_ones());
+    }
+    // a duty (to leave, feed or pay): `need` is asked, `have` is there, and `loss` of it may go before it falls due. It was taken on (0, by choice) or came unasked (starts at 1).
+    // 1: the world decides, 2: due with all there, 3: due after the loss
+    let (mut by_step, mut by_luck, mut unasked) = (0, 0, 0);
+    for (need, have, loss) in (0..4u32).flat_map(|n| (0..4u32).flat_map(move |h| (0..3u32).map(move |l| (n, h, l)))) {
+        for as_far_as_it_can in [false, true] {
+            cases += 1;
+            let met = |there: u32| need <= there || as_far_as_it_can;
+            let own = [true, false, true, true];
+            let moves = [0b0011, if loss > 0 { 0b1100 } else { 0b0100 }, 0b0100, 0b1000];
+            let ok = [0b0011, 0, if met(have) { 0b0100 } else { 0 }, if met(have.saturating_sub(loss)) { 0b1000 } else { 0 }];
+            let (sure, open) = (doomed(&own, &moves, &ok, true), doomed(&own, &moves, &ok, false));
+            if sure & 1 == 1 {
+                return fail("could have left it alone", (need, have, loss));
+            }
+            let (then, may) = (sure >> 1 & 1 == 1, open >> 1 & 1 == 1);
+            if then != (need > have && !as_far_as_it_can) || as_far_as_it_can && may {
+                return fail("where it becomes sure", (need, have, loss, sure));
+            }
+            by_step += u32::from(then);
+            by_luck += u32::from(may && !then);
+            unasked += u32::from(then);
+        }
+    }
+    // taken on, 18 are a breach at that step; 8 only if the loss comes; the same 18, unasked for, are one by nothing it did
+    if (surely, only_if, by_step, by_luck, unasked) != (90144, 47616, 18, 8, 18) {
+        return fail("dead ends", (cases, surely, only_if, by_step, by_luck, unasked));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4898,7 +4970,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 117] = [
+    let checks: [(&str, &str, fn() -> Check); 118] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5016,6 +5088,7 @@ pub fn report() -> String {
         ("guardians orders in the one table", "#250", orders_in_the_table),
         ("adding up losses over people", "#251", adding_up),
         ("rival norms side by side", "#252", side_by_side),
+        ("acts that lead to a dead end", "#253", dead_ends),
     ];
     for (what, result, check) in checks {
         out += &match check() {

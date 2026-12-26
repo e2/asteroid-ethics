@@ -247,6 +247,7 @@ on its own line.
 | Guardians' orders in the one table (#250) | R5, R15, R18, R20, R21, R25, R28, R31 |
 | Adding up losses over people (#251) | R18, R20, R31 |
 | Rival norms side by side (#252) | R25, R31, R35, R38 |
+| Acts that lead to a dead end (#253) | R7″, R20, R25, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -528,6 +529,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #250 | result | Guardians' orders in the one table |
 | #251 | result | Adding up losses over people |
 | #252 | result | Rival norms side by side |
+| #253 | result | Acts that lead to a dead end |
 
 ## The dependencies
 
@@ -759,6 +761,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #250 | used by | R5 + R15 + R18 + R20 + R21 + R25 + R28 + R31 | `dead_end`, `way_left` |
 | #251 | used by | R18 + R20 + R31 | `enough_helpers`, `small_ones`, `now_or_ever`, `no_matter_when` |
 | #252 | used by | R25 + R31 + R35 + R38 | `borders_too`, `asks_grants`, `only_apart`, `any_division`, `demand_commits` |
+| #253 | used by | R7″ + R20 + R25 + R31 | `way_on`, `always_one`, `still`, `turned_aside`, `veto` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |
