@@ -1,7 +1,7 @@
 # The criticisms of Asteroid Ethics, sorted by Inquiry
 
 What each has *shown*, by the [names Inquiry uses](README.md), and so what it asks for. Sorted by hand on 25 December 2026; the numbers are those of [criticisms.md](../docs/criticisms.md), [open.md](../docs/open.md) and [premises.md](../docs/premises.md).
-Whoever thinks that one is in the wrong place has to say what it has shown.
+Whoever thinks that one is in the wrong place has to say what it has shown. Which of them hit every alternative as well is sorted in [common.md](common.md).
 
 ## 1. Would reject the model as it stands
 

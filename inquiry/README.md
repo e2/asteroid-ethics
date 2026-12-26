@@ -23,6 +23,7 @@ cargo run --release                          # the whole table below
 cargo run --release -- list                  # what a criticism may have shown
 cargo run --release -- check rival says-only # what has to change once that is shown
 cargo run --release -- exchange              # a criticism over time: naming a weak spot, looking, answering, mending
+cargo run --release -- common                # which criticisms hit every alternative alike
 lean Inquiry.lean                            # the proofs; prints nothing if they hold
 ```
 
@@ -147,6 +148,8 @@ Kinds of criticism, where each can be so, and what it changes:
             it denies what raising it supposes: a thing and its contrary aren't both so
 ```
 
+**What if it hits every alternative too?** Then it is no reason to prefer another, and may still be true: see [common.md](common.md). With "there is none" counted as one of them, nothing can decide against them all (`not_all_decided`).
+
 **What it says about the truth.** Most kinds of criticism can be so in all six worlds. So which ones count doesn't depend on whether there is such an ethic, and nobody has to know that first. Two kinds do depend on it, "there is none" and "it can't be settled", and these need a proof.
 
 ## Norms for criticising
@@ -205,7 +208,7 @@ on who may use what, so one is needed. (That a planner lacks the prices to recko
 
 ## Applied to the criticisms of Asteroid Ethics
 
-See [sorted.md](sorted.md): nothing known rejects the model now, several of its premises face a rival at the same standard, and a bare "this seems wrong" needs no more than a place in the list.
+See [sorted.md](sorted.md), and [common.md](common.md) for which of them hit others as well: nothing known rejects the model now, several of its premises face a rival at the same standard, and a bare "this seems wrong" needs no more than a place in the list.
 
 ## Limits
 

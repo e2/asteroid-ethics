@@ -127,4 +127,40 @@ theorem each_unfit {Q T : Type} (denies : Q → T → Prop) (unfit : Q → Prop)
 theorem undecided (right : W → P → Prop) (shown : W → Prop) (rejects : (W → Prop) → P → Prop) (p : P) (w w' : W) (r : right w p) (n : ¬ right w' p) (s : shown w) (s' : shown w') :
     ¬ ∀ v, shown v → (rejects shown p ↔ ¬ right v p) := fun h => (h w s).1 ((h w' s').2 n) r
 
+/-! ## Criticisms that hit every alternative (common.md) -/
+
+/-- **None is left out, so not all can go.** If the alternatives are listed so that in every way things may be one of them is right ("there is none" being one of the list), nothing that may be so decides against them all. -/
+theorem not_all_decided (may : W → Prop) (right : W → P → Prop) (shown : W → Prop) (listed : ∀ w, may w → ∃ p, right w p) (w : W) (m : may w) (s : shown w) :
+    ¬ ∀ p, Decides may right shown p := fun h => let ⟨p, r⟩ := listed w m; h p w m s r
+
+/-- **All but one.** What decides against every alternative but one shows that this one is right, "there is none" as well as any other. -/
+theorem all_but_one (may : W → Prop) (right : W → P → Prop) (shown : W → Prop) (listed : ∀ w, may w → ∃ p, right w p) (q : P) (others : ∀ p, p ≠ q → Decides may right shown p) :
+    ∀ w, may w → shown w → right w q := fun w m s =>
+  let ⟨p, r⟩ := listed w m
+  Classical.byContradiction fun n => others p (fun e => n (e ▸ r)) w m s r
+
+/-- **What hits all prefers none.** Whether everything that hits `p` hits `q` as well is the same question with the common criticisms left out. -/
+theorem common_cancels (hits : C → P → Prop) (p q : P) : (∀ c, hits c p → hits c q) ↔ ∀ c, (¬ ∀ r, hits c r) → hits c p → hits c q :=
+  ⟨fun h c _ => h c, fun h c x => Classical.byCases (fun all : ∀ r, hits c r => all q) fun n => h c n x⟩
+
+/-- `Under reason b k`: from `k` one comes to `b` by asking for reasons. -/
+inductive Under {K : Type} (reason : K → K → Prop) : K → K → Prop
+  | here (k : K) : Under reason k k
+  | next {b r k : K} : Under reason b r → reason r k → Under reason b k
+
+/-- **Every claim comes to an end somewhere.** If reasons don't go round or back without end, whoever keeps asking comes to a claim that has none given for it: below "there is no ethic" as well as below any ethic. -/
+theorem comes_to_an_end {K : Type} (reason : K → K → Prop) (ends : WellFounded reason) (k : K) : ∃ b, Under reason b k ∧ ∀ r, ¬ reason r b :=
+  ends.induction (C := fun k => ∃ b, Under reason b k ∧ ∀ r, ¬ reason r b) k fun x ih => by
+    rcases Classical.em (∃ r, reason r x) with ⟨r, h⟩ | n
+    · obtain ⟨b, u, last⟩ := ih r h
+      exact ⟨b, .next u h, last⟩
+    · exact ⟨x, .here x, fun r h => n ⟨r, h⟩⟩
+
+/-- **One goes without.** Two want a thing that only one can have: under any rule, and under none, somebody goes without. -/
+theorem one_goes_without (gets : Bool → Prop) (one : ¬ (gets true ∧ gets false)) : ∃ q, ¬ gets q :=
+  Classical.byCases (fun h : gets true => ⟨false, fun k => one ⟨h, k⟩⟩) fun h => ⟨true, h⟩
+
+/-- **One or the other.** The first has the thing and doesn't need it; the second needs it to live. However it ends, the one dies beside what another could spare, or the other loses what it had though nobody did anything. -/
+theorem one_or_the_other (firstKeeps dies loses : Prop) (keeps : firstKeeps → dies) (yields : ¬ firstKeeps → loses) : dies ∨ loses := (Classical.em firstKeeps).imp keeps yields
+
 end Inquiry
