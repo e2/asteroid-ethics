@@ -9,7 +9,17 @@ prospective purposive agent, so it must grant the same rights to every such agen
 Consistency (PGC). Beyleveld (1991) defends the argument against its objections, and calls its method
 *dialectically necessary*: each step is what an agent must accept from within its own standpoint, not an
 assertion about the world. (The steps below are checked against Beyleveld's chs. 2 and 3, literature
-BE1–BE13, and against Gewirth's article of 1979, GE1–GE8, and his replies to critics of 1984, RG1–RG15; *Reason and Morality* itself is read in part, RM1–RM16, not yet the full derivation.)
+BE1–BE13, and against Gewirth's article of 1979, GE1–GE8, and his replies to critics of 1984, RG1–RG15; *Reason and Morality*, RM1–RM26, is read in full for the derivation, chs. 2 and 3.)
+
+**The derivation, and where it can be refused.** In his own text (1978: 48–135) it goes: *(1)* I act for a purpose, so it seems good to me. *(2)* So my freedom and well-being, without which I can't act, are necessary goods to me. *(3)* So others ought at least not to interfere,
+and I have a right to that. *(4)* My reason for it is that I am an agent, so every agent has the right. *(5)* So I ought to respect it in others. Steps 1 and 2 report what an agent wants, and step 4 is only that a sufficient reason suffices for everybody it fits. Whether it is all proved
+hangs on step 3. He has three arguments for it:
+- *To deny the right is to accept interference* (80, RM18). But whoever says that no "ought" binds others hasn't said that it is content to be hindered. It may resist with all it has.
+- *Whoever ought to act ought to be free to* (91–95, RM2). Kept to one criterion that follows, and he keeps it to one: it "would be conducive to my prudential purposes" that others hold back (94). So it would for a bank robber (92). It tells others nothing they have a reason to heed (RM21).
+- *A demand without a reason is a gunman's* (104, RM22). True, and an amoralist can answer that it makes just such demands.
+
+So the step from *I need it* to *it is due to me* is where the norm enters. He says himself that the principle can't be "completely severed" from what an agent must accept (158, RM8). **The model has nothing better for an agent that claims nothing.** It starts one step later, from somebody that already claims a rule to be right.
+Whoever does has made the claim that step 3 has to win from the amoralist, and whoever doesn't has denied nothing (#265). That is a smaller result than his, on firmer ground. *Goods:* his argument reaches only what every act needs, and he says that nobody has to claim a motorcycle (82). So it gives no title to any one thing, and first use can't be got from it.
 
 **A machine-checked Gewirth.** Fuenmayor and Benzmüller (2018) formalise the argument in Isabelle/HOL. They
 use a dyadic deontic logic (Carmo and Jones), with Kaplan's contexts standing for an agent's standpoint, so
