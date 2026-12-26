@@ -81,8 +81,8 @@ runs.**
   contradicts itself somewhere. Renaming the robots renames the verdict, and that is proved.
 - **Self-defence: yes, proportionate, and right away.** A robot may use as much force as it takes to stop
   the attack, as far as it can tell, and no more than the attacker used where force can be measured out. Extra force on a body is refuted however long you wait. "An eye for an eye, next
-  week" holds only on one reading of the argument. The test alone doesn't rule that reading out; one further claim, about
-  what force takes, does.
+  week" is consistent on one reading of the argument, which Kinsella defends, and not on another. The test alone doesn't choose. One further claim, about
+  what force takes, does, and we make it ([more on this](#is-it-serious)).
 - **No magic titles.** A majority's vote, an arbiter's ruling, a forced sale at a fair price, or simple
   need doesn't make another's fuel cell yours. Neither does buying it in good faith from the thief.
 - **No intellectual property.** A copy takes nothing from the one who has the original.
@@ -118,12 +118,21 @@ more) are read with page numbers. Every defence is matched with the result that 
 objection is filed against the premise it attacks and answered by a result, a concession or an open
 question ([`docs/literature.md`](docs/literature.md)).
 
-It also **takes sides against its own team.** Rothbard let criminals be enslaved: refuted. Kinsella's
-"estoppel" (an aggressor can't complain about being hit back later) holds only on a reading nothing
-selects. Taking back more than was taken (a surcharge) is refuted on every reading of how long an aggressor
-stays answerable but one, the one under which it never stops. Limited liability is fine toward creditors, and not toward victims.
-And it concedes what the critics got right: owning things beyond what arguing uses needs one more premise,
-and the model names it.
+It also **checks its own side as closely as the critics.** Rothbard let criminals be enslaved: refuted. Taking back more
+than was taken (a surcharge) is refuted on every reading of how long an aggressor stays answerable but one, the one
+under which it never stops. Limited liability is fine toward creditors, and not toward victims. And it concedes what
+the critics got right: owning things beyond what arguing uses needs one more premise, and the model names it.
+
+**Kinsella's estoppel, and where we part.** Whoever starts force can't consistently object to force in proportion to it.
+That is Stephan Kinsella's argument (1992, 1996, 1997), and it carries this kind of reasoning from who owns
+what to what may be done about a wrong. It works as the test here does: a claim is out if it contradicts what its speaker can't help
+granting. Most of what the model says of force agrees with him: the victim may defend itself, in proportion and no further;
+only whoever started force may be met with it; doubts that a wrongdoer made fall on the wrongdoer; whoever orders a wrong
+answers for it. *One case is left:* force on the body of somebody who attacked and has since stopped. He holds that it stays
+open to the victim, and argues for that with care. **The model finds no contradiction in his view**, and the
+test alone doesn't choose between it and ours. We decide the other way on premises of our own, which are named and can be
+refused: that force falls first on the act it stops, or that everybody has to be left able to object, wrongdoers too. Whoever
+refuses them can keep his answer ([where each argument stands](docs/literature.md#kinsella)).
 
 ### How hard has it been checked?
 
