@@ -72,7 +72,7 @@ prose, the results built on it say something else too:
 ## For a philosophy reviewer
 
 **Reading order.**
-1. [paper.md](paper.md): the argument, its premises and its results, in about 18,800 words.
+1. [paper.md](paper.md): the argument, its premises and its results, in about 19,500 words.
 2. [premises.md](premises.md): every premise, named. R1–R38 are readings of what arguing presupposes; C1–C15
    conventions; F1–F11 facts; D1–D5 modelling choices. Each result says which it uses.
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
