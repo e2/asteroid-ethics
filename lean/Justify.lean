@@ -21937,3 +21937,33 @@ theorem none_worse : ∀ (l : List (Nat × Nat)), (∀ p ∈ l, p.1 ≤ p.2) →
 theorem some_free (p q free x : Nat) (some_ : x ≤ free) : p ≤ p + x ∧ q ≤ q + (free - x) ∧ p + x + (q + (free - x)) = p + q + free := by omega
 
 end AE.Division
+
+/-! ## One robot as a domain (#256)
+
+A least size `k` for a domain, more than one: in a group of just that size each one's staying is what keeps the others' domain.
+* If nobody's domain ends by what another does (#255), the least size is one (`least_is_one`).
+* If any part that doesn't grant the whole's norm may go, so may one by itself (`down_to_one`).
+* Whoever goes takes what is its own, and nobody else then has less (`takes_its_own`); what is held together stays with those that hold it (`joint_stays`).
+* If whoever might do harm may be kept in, so may whoever keeps it in (`keeper_too`). -/
+
+namespace AE.Alone
+
+variable {R T : Type}
+
+/-- **The least size is one.** A group has a domain from `k` on; if one's leaving never ends the domain of those it leaves, `k` is at most one. -/
+theorem least_is_one (k : Nat) (stays : ∀ n, k ≤ n → 2 ≤ n → k ≤ n - 1) : k ≤ 1 :=
+  Classical.byContradiction fun h => by have := stays k (Nat.le_refl k) (by omega); omega
+
+/-- **Down to one**: the ground for letting a part go, that none of it grants the whole's norm, doesn't ask how many they are. -/
+theorem down_to_one (grants : R → Prop) (may_go : (R → Prop) → Prop) (ground : ∀ part : R → Prop, (∀ r, part r → ¬ grants r) → may_go part) (r : R) (no : ¬ grants r) : may_go (· = r) := ground _ fun _ e => e ▸ no
+
+/-- **It takes its own**: if a thing has one holder at most, what one takes that is its own is nothing another has. -/
+theorem takes_its_own (has : R → T → Prop) (one : ∀ p q t, has p t → has q t → p = q) (r q : R) (other : q ≠ r) (t : T) (h : has q t) : ¬ has r t := fun k => other (one q r t h k)
+
+/-- **What is held together stays**: who may take only what nobody else then loses doesn't take what another has a share in. -/
+theorem joint_stays (share : R → T → Prop) (r q : R) (other : q ≠ r) (takes : T → Prop) (spares : ∀ t, takes t → ∀ p, p ≠ r → ¬ share p t) (t : T) (h : share q t) : ¬ takes t := fun k => spares t k q other h
+
+/-- **The keeper too**: a rule that lets whoever might do harm be kept in reaches the one that keeps it, if that might do harm as well. -/
+theorem keeper_too (might : R → Prop) (kept_in : R → Prop) (rule : ∀ r, might r → kept_in r) (keeper : R) (m : might keeper) : kept_in keeper := rule keeper m
+
+end AE.Alone

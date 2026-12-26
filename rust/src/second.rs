@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#255). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#256). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4799,6 +4799,58 @@ fn a_division() -> Check {
     Ok(cases)
 }
 
+/// One robot as a domain (#256). Every way up to six robots lie in groups, every least size for a domain, and one that leaves; then every way three things are held (by one, or by two together) and
+/// one goes with what is its own; then whether one right to keep all in, or none, does more harm at worst.
+fn one_alone() -> Check {
+    let mut cases = 0u64;
+    let mut ended = [0u64; 7];
+    for n in 1..=6u32 {
+        for code in 0..n.pow(n) {
+            let group = |r: u32| code / n.pow(r) % n;
+            // each division once: a group is named by its first member
+            if (0..n).any(|r| group(r) > r || group(group(r)) != group(r)) {
+                continue;
+            }
+            for (k, leaver) in (1..=6u32).flat_map(|k| (0..n).map(move |l| (k, l))) {
+                cases += 1;
+                let size = (0..n).filter(|r| group(*r) == group(leaver)).count() as u32;
+                // the others had a domain, and one leaves
+                ended[k as usize] += u64::from(size > 1 && size >= k && size - 1 < k);
+            }
+        }
+    }
+    if ended[1] != 0 || (2..=6).any(|k| ended[k] == 0) {
+        return fail("a least size", ended);
+    }
+    // a thing is one robot's (1, 2, 4), or held by two or three together; the first one goes
+    let (mut nothing, mut whole) = (0, 0);
+    for code in 0..7u32.pow(3) {
+        cases += 1;
+        let held: Vec<u32> = (0..3).map(|t| code / 7u32.pow(t) % 7 + 1).collect();
+        let taken: Vec<bool> = held.iter().map(|h| *h == 1).collect();
+        if (0..3).any(|t| taken[t] && held[t] & 6 != 0) {
+            return fail("another's share", code);
+        }
+        nothing += u32::from(!taken.contains(&true));
+        whole += u32::from(taken.iter().all(|t| *t));
+    }
+    // at worst: `bad` of `n` domains go bad. With a right over all, one of them may hold it, and reaches everybody; without, each reaches its own, and others only if the rest can't hold it off
+    let (mut apart_better, mut same) = (0, 0);
+    for (n, bad, holds_off) in (2..=6u32).flat_map(|n| (1..n).flat_map(move |b| [false, true].map(move |h| (n, b, h)))) {
+        cases += 1;
+        let (over_all, apart) = (n, if holds_off { bad } else { n });
+        if apart > over_all {
+            return fail("worse apart", (n, bad));
+        }
+        apart_better += u32::from(apart < over_all);
+        same += u32::from(apart == over_all);
+    }
+    if (nothing, whole, apart_better, same) != (216, 1, 15, 15) {
+        return fail("alone", (cases, ended, nothing, whole, apart_better, same));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5083,7 +5135,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 120] = [
+    let checks: [(&str, &str, fn() -> Check); 121] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5204,6 +5256,7 @@ pub fn report() -> String {
         ("acts that lead to a dead end", "#253", dead_ends),
         ("by the other's own norm, or none", "#254", by_its_own_norm),
         ("which division rivals could accept", "#255", a_division),
+        ("one robot as a domain", "#256", one_alone),
     ];
     for (what, result, check) in checks {
         out += &match check() {
