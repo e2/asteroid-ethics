@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#264). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#265). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -5219,6 +5219,49 @@ fn if_you_had_never_come() -> Check {
     Ok(cases)
 }
 
+/// Whoever claims nothing (#265). Somebody may claim that a fact is so, that a rule suits it, that it binds some, that it binds all, or that none binds anybody. Which objections to a model can it put,
+/// and what has it granted by putting them?
+fn claims_nothing() -> Check {
+    let mut cases = 0u64;
+    let (fact, me, some, all, none) = (1u8, 2u8, 4u8, 8u8, 16u8);
+    let mut without = vec![];
+    for says in 0..32u8 {
+        // objections: "your proof has a gap", "you may not do this to me", "you may not do this to them", "another rule is right for all", "nothing is right"
+        let needs = [fact, me | some | all, some | all, all, none];
+        // "this suits me ill" says nothing against anybody's act: of a rule that suits it only itself is told
+        let puts: Vec<bool> = needs.iter().enumerate().map(|(i, n)| says & if i == 1 { some | all } else { *n } != 0).collect();
+        let grants_bodies = says & all != 0;
+        cases += needs.len() as u64;
+        if says == 0 && puts.iter().any(|p| *p) {
+            return fail("an objection without a claim", says);
+        }
+        // whoever puts a rival rule for all has granted bodies
+        if puts[3] && !grants_bodies {
+            return fail("a rival rule", says);
+        }
+        for (i, _) in puts.iter().enumerate().filter(|(_, p)| **p && !grants_bodies) {
+            without.push(i);
+        }
+    }
+    without.sort();
+    without.dedup();
+    // what can be put without granting them: a gap in the proof, a rule for some, and that nothing is right
+    if without != vec![0, 1, 2, 4] {
+        return fail("who objects and grants nothing", without);
+    }
+    // a word that is kept while it pays: over four rounds what the other can count on is what pays, said or not
+    for pays in 0..16u32 {
+        for said in [false, true] {
+            cases += 1;
+            let kept: u32 = (0..4).filter(|t| pays >> t & 1 == 1).map(|t| 1 << t).sum();
+            if kept != pays {
+                return fail("a word that is kept while it pays", (pays, said));
+            }
+        }
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5503,7 +5546,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 129] = [
+    let checks: [(&str, &str, fn() -> Check); 130] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5633,6 +5676,7 @@ pub fn report() -> String {
         ("what the answer that counts rests on", "#262", which_answer),
         ("say it elsewhere: from let me finish to let me have", "#263", say_it_elsewhere),
         ("worse off than if you had never come", "#264", if_you_had_never_come),
+        ("whoever claims nothing", "#265", claims_nothing),
     ];
     for (what, result, check) in checks {
         out += &match check() {

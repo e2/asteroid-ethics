@@ -22240,3 +22240,30 @@ theorem two_measures (out withoutMe withoutYou : Nat) : (withoutMe ≤ out ∧ �
   and_congr_right fun _ => Nat.not_le
 
 end AE.Without
+
+/-! ## Whoever claims nothing (#265)
+
+The way out that is left for bodies: to claim nothing at all.
+* What everybody who claims grants is granted by everybody who objects, since to object is to claim (`every_critic`). So whoever claims nothing isn't a critic that was left unanswered.
+* What it can give others as a reason is what it will do to them, and that lasts as long as it is the stronger (`while_stronger`).
+* It can't be relied on: whoever may drop its word whenever that pays gives its word to nobody (`no_word_given`). -/
+
+namespace AE.Silent
+
+/-- **Every critic**: if whoever claims grants `g`, and to object is to claim, whoever objects grants it. -/
+theorem every_critic {R O : Type} (objects : R → O → Prop) (claims grants : R → Prop) (toObject : ∀ r o, objects r o → claims r) (toClaim : ∀ r, claims r → grants r) (r : R) (o : O) (h : objects r o) : grants r :=
+  toClaim r (toObject r o h)
+
+/-- Who doesn't grant it hasn't objected. -/
+theorem not_a_critic {R O : Type} (objects : R → O → Prop) (claims grants : R → Prop) (toObject : ∀ r o, objects r o → claims r) (toClaim : ∀ r, claims r → grants r) (r : R) (n : ¬ grants r) (o : O) : ¬ objects r o :=
+  fun h => n (every_critic objects claims grants toObject toClaim r o h)
+
+/-- **While it is the stronger**: if the only reason it gives is its strength, the reason is gone once it has none to spare. -/
+theorem while_stronger (reason : Nat → Nat → Prop) (threat : ∀ mine yours, reason mine yours → yours < mine) (mine yours : Nat) (h : mine ≤ yours) : ¬ reason mine yours :=
+  fun r => Nat.not_lt.2 h (threat mine yours r)
+
+/-- **No word given**: a word that holds only while keeping it pays tells no more than what pays. -/
+theorem no_word_given {W : Type} (keeps pays said : W → Prop) (only : ∀ w, keeps w ↔ pays w) (w v : W) (same : pays w ↔ pays v) (_ : said w) (_ : ¬ said v) : keeps w ↔ keeps v :=
+  (only w).trans (same.trans (only v).symm)
+
+end AE.Silent

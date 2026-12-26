@@ -619,6 +619,9 @@ and 226–230, the duty to rescue; 239–241, property; 248; 299–308, the mini
 | RM14 | Is large-scale help owed by anyone in particular? Some say by no one, so it is beyond duty; he says by the most fortunate, who can give at no comparable cost | 334–335 | A | **his answer to Singer** (RG3), given before the question was put: the largest holder. As a rule that fixes the unit it is refuted ("given", `ae justify surplus`) |
 | RM15 | Everyone has the duty to prevent basic harm, but enforcement needs public rules and officials, since random individuals would give neither stability nor uniform sanctions. Consent to the criminal law is "rational and necessary", not optional | 299–303 | A | **half agrees**: anyone may stop an aggression, up to its degree, while it lasts (#5, #36). That officials alone may do it is a privilege, refuted unless the rest agree by acts (#23, kernel.md §11) |
 | RM16 | Violence is at most a last resort, "signalizing the breakdown of rational communication and argument and hence of the PGC in its primary application" | 215 | B | **agrees**, from his side: argument is where his principle first applies |
+| RM17 | In claiming a right the agent sets forth its necessary goods "not merely as valuable or desirable" but as what it "ought to have as his due" | 65–66 | A | **where the norm comes in**: wanting has become claiming. That whoever acts does this, "implicit or dispositional", is what an amoralist denies |
+| RM18 | An agent that denies its right would have to accept that others *may* interfere, and can't also hold its freedom to be a necessary good | 80 | A | **the step that carries it all, and it can be refused**: from "no 'ought' binds them" it doesn't follow that it is content with being hindered. Whoever claims nothing says just that (#265). Ours starts later, from the claim that a rule is right |
+| RM19 | Whatever the agent gives as the sufficient reason for its right-claim gives the right to everyone for whom the reason holds | 104–105 | (method) | **agrees**: the same step as from "let me be" to "let all be that ask" (`asks_grants`, #252) |
 
 What it adds: the two accounts differ at a place Gewirth names. He claims rights only to what agency needs (RM3),
 which is the reading by need; the model protects what a proposal uses (R16). From his reading property needs a ground of its
@@ -1252,6 +1255,19 @@ Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second
 
 What they add: the open point of #262 is Nozick's and Otsuka's quarrel with Locke, and none of the pages read here gives a reason to go by need that isn't about how somebody ends up. That is what R31 leaves out, so it is where the choice lies.
 
+## Habermas, *Moral Consciousness and Communicative Action* (1990)
+
+Trans. C. Lenhardt and S. W. Nicholsen. Read on 26 December 2026 for #265: pp. 85–86 and 98–102 of "Discourse Ethics". HB1–HB5 are from an account of his work and not from the book.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| HB6 | Whoever argues has recognised freedom of opinion only "as a participant in a process of argumentation"; that doesn't bind it "in his capacity as an actor as well" | 85–86 | A | **the gap #202 is about**: ours starts from the claim that a rule is right, which is made of acts outside the argument too. It holds of Hoppe's step as it stands (HT1) |
+| HB7 | Such arguments tell only against one "who does his proponent the favor of entering into an argumentation"; a consistent skeptic won't | 99 | A | **agreed** (#265); it then hasn't denied anything (`not_a_critic`) |
+| HB8 | Refusing to argue is "an empty gesture": short of suicide or serious mental illness nobody can leave communicative practice. He rests this on a "factual observation" | 100–102 | B | **not used**: it is a fact about humans, and a robot could live by threats (#265) |
+| HB9 | Gewirth's concept of action gives necessary goods, not a *right* to them | 101 | A | **agrees** with GE3 and RM17 |
+
+What it adds: he sees the way out, and closes it with a fact about how people live. The model leaves it open and says where it leads.
+
 ## Not yet read
 
 Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comment; "The Reasons We Can Share" (*Social Philosophy and Policy* 10(1), 1993), where her reply (p. 222) sends the reader for public reasons; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
@@ -1282,7 +1298,7 @@ justification.md §9 and Lean `AE.Form`, which checks a two-field analogue (fact
   Frederick (2013, read: FR1–FR6); Dominiak, "The Blockian Proviso and the Rationality of Property Rights" (2017; the 2019 paper is read: DM1–DM7);
   Eabrasu (2012); Hoppe, "On the Ethics of Argumentation" (2016b); Lorenzen (1969) on conflict-avoidance.
 
-On dialectical necessity: the rest of Gewirth, *Reason and Morality* (1978, read in part: RM1–RM16), above all the full derivation
+On dialectical necessity: the rest of Gewirth, *Reason and Morality* (1978, read in part: RM1–RM19), above all the full derivation
 (chapters 2 and 3); the rest of Beyleveld's 66 objections, first 35
 (a prudential "ought" on others), 42–45 (superior agents), 50 (Scheuermann) and 54 (equal powerlessness);
 Beyleveld and Pattinson on precautionary reasoning about agency. Pilon, "Ordering Rights
@@ -1346,7 +1362,7 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 - *Alliances (#261):* Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
 - *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Otsuka, "Skepticism about Saving the Greater Number" (2004); Parfit, "Justifiability to Each Person" (2003).
 
-In hand and still to read: Nozick, Part I and chapter 10; Otsuka (2003), chapters 2 and 5–7; Hume, *Treatise* 3.2.1–3; Locke, chapters 7–9; Hoppe (1989), chapters 1–6 and 8–10; part of *The Theory of Communicative Action*, volume 1 (over half its pages have no text to search). Of Habermas (1990) only the first pages are in hand, which stop before the essay on discourse ethics.
+In hand and still to read: Nozick, Part I and chapter 10; Otsuka (2003), chapters 2 and 5–7; Hume, *Treatise* 3.2.1–3; Locke, chapters 7–9; Hoppe (1989), chapters 1–6 and 8–10; part of *The Theory of Communicative Action*, volume 1 (over half its pages have no text to search). Of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 

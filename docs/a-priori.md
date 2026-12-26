@@ -1,6 +1,6 @@
 # How much does a denier already grant?
 
-The aim is a model that whoever argues can't reject without contradicting itself. This page asks of every premise in [premises.md](premises.md) §1 how near it is to that. It adds nothing
+The aim is a model that whoever argues can't reject without contradicting itself: nobody can put a rival norm for all without having granted it. (That nobody can *live* without granting it isn't the aim, and is false, #265.) This page asks of every premise in [premises.md](premises.md) §1 how near it is to that. It adds nothing
 to the ledger, which has the reasons for and against each. A test keeps the list complete: every reading stands in exactly one table here.
 
 **The answer in short.** That another's body isn't ours to use is granted by whoever claims that *any* norm is right for all. Nothing here is granted by somebody that claims
@@ -96,7 +96,8 @@ The older road, from the self-application test, asks for these in their place:
 
 ## What would close the gap
 
-1. **For bodies:** an answer to one that claims nothing. It has no complaint, but why *we* may not say to it "then we may use you" rests on what *we* claim (R38), and not on anything it grants.
+1. **For bodies:** nothing against whoever puts a rival rule for all: it has granted them in putting it (`every_critic`, #265). One that claims nothing hasn't denied anything. Three can object and grant nothing here: whoever finds a gap in a proof, whoever claims
+   a rule for some only, and whoever says that nothing is right.
 2. **For goods:** R35 can't be had from table 2 alone: title, bare possession and need all meet what is granted there (#262). It follows for whoever asks to be let alone with what it has. The step from "let me finish", which
    whoever argues asks, to "let me have" is made by #263, for every thing one has said so of: it takes that whoever sends a speaker elsewhere is sure that elsewhere will do, and neither R13's second part nor R17, R23 or R36. *What is left* is need, against somebody who has
    and at the first taking. Against it there is only R31, with the ground of #239. And whoever names a number of times that a speaker may be moved stays consistent.
