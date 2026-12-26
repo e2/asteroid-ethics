@@ -78,7 +78,7 @@ prose, the results built on it say something else too:
 3. [justification.md](justification.md), an index of eleven parts: §1 (the claim and its form), §4 (the self-application test), §9
    (the logical form, and the bridge from passing the test to being justified) and §10 (the test among rival
    accounts of performative contradiction).
-4. [literature.md](literature.md): 586 claims from 58 sources, each with its page and where the model
+4. [literature.md](literature.md): 586 claims from 54 sources, each with its page and where the model
    stands on it: answered, conceded, a reading, a convention, or outside the model (kind E).
 5. [criticisms.md](criticisms.md): the strongest criticisms that still stand.
 6. [open.md](open.md): what is unresolved, by the project's own account.
