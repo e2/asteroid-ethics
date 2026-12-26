@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#253). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#254). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4686,6 +4686,41 @@ fn dead_ends() -> Check {
     Ok(cases)
 }
 
+/// By the other's own norm, or where it has none (#254): a taker in want or not, and an owner that holds title, need, both or nothing, says so or not, and may be a drone. "Take by the owner's
+/// own norm" is its leave; "take where nobody can complain" is asked whom it exposes.
+fn by_its_own_norm() -> Check {
+    let mut cases = 0u64;
+    let (mut by_leave, mut torn, mut both_ways, mut drones, mut silent) = (0, 0, 0, 0, 0);
+    for code in 0..4 * 4 * 2 * 2 * 3 * 3u32 {
+        let (taker, owner) = (code % 4, code / 4 % 4);
+        let (robot, says) = (code / 16 % 2 == 1, code / 32 % 2 == 1);
+        let (has, owners) = (code / 64 % 3, code / 192);
+        if !robot && owner != 0 {
+            continue;
+        }
+        cases += 1;
+        let (title, need) = (owner & 1 == 1, owner & 2 == 2);
+        let asked = need && owners > 1 && has == 0;
+        if asked && !title {
+            by_leave += 1;
+            if !robot {
+                return fail("a drone gives no leave", code);
+            }
+        }
+        // holding both it has to give and may refuse: nothing follows until it says which goes first
+        torn += u32::from(asked && title);
+        let no_complaint = owner == 0;
+        both_ways += u32::from(no_complaint && robot && taker == 0);
+        drones += u32::from(no_complaint && !robot);
+        // one that holds a norm and hasn't said so looks like one that holds none
+        silent += u32::from(!no_complaint && !says);
+    }
+    if (by_leave, torn, both_ways, drones, silent) != (8, 8, 18, 72, 108) {
+        return fail("whose norm", (cases, by_leave, torn, both_ways, drones, silent));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -4970,7 +5005,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 118] = [
+    let checks: [(&str, &str, fn() -> Check); 119] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5089,6 +5124,7 @@ pub fn report() -> String {
         ("adding up losses over people", "#251", adding_up),
         ("rival norms side by side", "#252", side_by_side),
         ("acts that lead to a dead end", "#253", dead_ends),
+        ("by the other's own norm, or none", "#254", by_its_own_norm),
     ];
     for (what, result, check) in checks {
         out += &match check() {

@@ -248,6 +248,7 @@ on its own line.
 | Adding up losses over people (#251) | R18, R20, R31 |
 | Rival norms side by side (#252) | R25, R31, R35, R38 |
 | Acts that lead to a dead end (#253) | R7″, R20, R25, R31 |
+| By the other's own norm, or where it has none (#254) | argumentative justification, universality, R17, R19, R21, R23, R25, R31, R38, F9 |
 <!-- roots:end -->
 
 ## The premises
@@ -530,6 +531,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #251 | result | Adding up losses over people |
 | #252 | result | Rival norms side by side |
 | #253 | result | Acts that lead to a dead end |
+| #254 | result | By the other's own norm, or where it has none |
 
 ## The dependencies
 
@@ -762,6 +764,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #251 | used by | R18 + R20 + R31 | `enough_helpers`, `small_ones`, `now_or_ever`, `no_matter_when` |
 | #252 | used by | R25 + R31 + R35 + R38 | `borders_too`, `asks_grants`, `only_apart`, `any_division`, `demand_commits` |
 | #253 | used by | R7″ + R20 + R25 + R31 | `way_on`, `always_one`, `still`, `turned_aside`, `veto` |
+| #254 | used by | R24 + R25 + R31 + R38 | `by_its_own`, `each_from_the_other`, `open_to_all` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

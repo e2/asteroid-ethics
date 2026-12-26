@@ -21864,3 +21864,23 @@ theorem turned_aside (own : S → Prop) (move ok : S → S → Prop) (s t : S) (
 theorem veto {A O : Type} (breach : A → O → Prop) (may : A → Prop) (bars : ∀ a, (∃ o, breach a o) → ¬ may a) (threat : ∀ a, ∃ o, breach a o) (a : A) : ¬ may a := bars a (threat a)
 
 end AE.Ahead
+
+/-! ## By the other's own norm, or where it has none (#254)
+
+* Whoever holds a norm by which it has to give can't object to that by a norm it holds, as long as what it holds fits together (`by_its_own`), and only as long as it holds it.
+* That the other has no complaint gives nobody a right: with "may take where nobody can complain by a norm of its own", of two that hold none each may take from the other (`each_from_the_other`), and whoever can't hold one yet is open to all (`open_to_all`). -/
+
+namespace AE.Holds
+
+variable {R N : Type}
+
+/-- **By its own norm**: who holds that it has to give, and nothing that contradicts it, holds nothing by which it may refuse. -/
+theorem by_its_own (holds : R → N → Prop) (gives refuses : N → R → Prop) (fit : ∀ r n m, holds r n → holds r m → gives n r → ¬ refuses m r) (r : R) (n : N) (h : holds r n) (g : gives n r) : ¬ ∃ m, holds r m ∧ refuses m r := fun ⟨m, k, x⟩ => fit r n m h k g x
+
+/-- **Each from the other**: if whatever nobody can object to by a norm of its own were a right to take, two that hold none would each have it against the other. -/
+theorem each_from_the_other (holds : R → N → Prop) (take : R → R → Prop) (open_ : ∀ p q, (¬ ∃ n, holds q n) → take p q) (p q : R) (np : ¬ ∃ n, holds p n) (nq : ¬ ∃ n, holds q n) : take p q ∧ take q p := ⟨open_ p q nq, open_ q p np⟩
+
+/-- **Open to all**: and whoever can't hold a norm yet, or whose silence is taken for holding none, could be taken from by everybody. -/
+theorem open_to_all (holds : R → N → Prop) (able : R → Prop) (needs : ∀ r n, holds r n → able r) (take : R → R → Prop) (open_ : ∀ p q, (¬ ∃ n, holds q n) → take p q) (child : R) (c : ¬ able child) (p : R) : take p child := open_ p child fun ⟨n, h⟩ => c (needs child n h)
+
+end AE.Holds
