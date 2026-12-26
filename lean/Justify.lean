@@ -22702,3 +22702,40 @@ theorem weak_is_enough {R C : Type} (L : Law R C) (f : Finishes L) (A : R → Pr
   fun k => ne ((f _ h x (.inr rfl) (own may) l q y).1 (weak k))
 
 end AE.Told
+
+/-! ## Why arguing should protect (#277)
+
+Nozick asks what it is about a being that sets limits to what may be done to it, and finds that being able to bind oneself doesn't show it (1974: 48-49).
+* Whoever claims a rule to be right relies on its errors coming out. The one line that lets every objection out and forbids nothing idly is arguing (`only_line`).
+* A line by rank agrees with it as long as all are of one rank, and turns on whoever draws it when a higher one comes (`rank_turns`).
+* A norm that lets one be used doesn't bind that one, so there is no right over anybody (`no_right_over`), and a norm beyond somebody's grasp doesn't bind it either. Such a norm can be consistent (`beyond_them`).
+* One that can argue once is protected until then (`once`). -/
+
+namespace AE.Protects
+
+theorem only_line {R O : Type} (o : O) (argues line : R → Prop) :
+    ((∀ has : R → O → Prop, (∀ r x, has r x → argues r) → AE.Correct.Comes has line) ∧ ∀ r, line r → argues r) ↔ ∀ r, line r ↔ argues r := by
+  constructor
+  · rintro ⟨out, idle⟩ r
+    refine ⟨idle r, fun a => ?_⟩
+    obtain ⟨s, hs, e⟩ := out (fun p _ => p = r) (fun p _ e => e ▸ a) o ⟨r, rfl⟩
+    exact e ▸ hs
+  · exact fun h => ⟨fun has fit x ⟨r, k⟩ => ⟨r, (h r).2 (fit r x k), k⟩, fun r => (h r).1⟩
+
+/-- `may m n`: whoever is of rank `m` may use one of rank `n`. -/
+theorem rank_turns (may : Nat → Nat → Prop) (by_rank : ∀ m n, may m n ↔ n < m) (mine : Nat) : ¬ may mine mine ∧ may (mine + 1) mine :=
+  ⟨fun h => Nat.lt_irrefl _ ((by_rank _ _).1 h), (by_rank _ _).2 (Nat.lt_succ_self _)⟩
+
+/-- `may a b`: the norm lets `a` use the body of `b`. If it binds only whom it leaves its body (R38, #213), whomever it lets be used does nothing that it forbids, resisting included. -/
+theorem no_right_over {R Act : Type} (may : R → R → Prop) (binds : R → Prop) (leaves : ∀ b, binds b → ∀ a, a ≠ b → ¬ may a b) (forbids : R → Act → Prop) (a b : R) (ne : a ≠ b) (m : may a b) : ¬ binds b ∧ ∀ x, ¬ (binds b ∧ forbids b x) :=
+  ⟨fun k => leaves b k a ne m, fun _ k => leaves b k.1 a ne m⟩
+
+/-- **Beyond them**: a norm that only the higher can check, that binds it alone and lets it use the lower, keeps to all that R38 asks. -/
+theorem beyond_them : ∃ (grasp : Bool → Nat) (needs : Nat) (binds : Bool → Prop) (may : Bool → Bool → Prop),
+    (∀ b, binds b → needs ≤ grasp b) ∧ (∀ b, binds b → ∀ a, a ≠ b → ¬ may a b) ∧ binds true ∧ grasp false < needs ∧ may true false :=
+  ⟨fun b => if b then 1 else 0, 1, fun b => b = true, fun a b => a = true ∧ b = false, (by intro b h; subst h; decide), (by rintro b h a _ ⟨_, k⟩; subst h; cases k), rfl, by decide, rfl, rfl⟩
+
+/-- Whoever argues in round `n` and never else may yet argue exactly up to it. -/
+theorem once (n t : Nat) : (∃ s, t ≤ s ∧ s = n) ↔ t ≤ n := ⟨fun ⟨_, h, e⟩ => e ▸ h, fun h => ⟨n, h, rfl⟩⟩
+
+end AE.Protects

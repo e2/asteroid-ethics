@@ -910,3 +910,60 @@ pub(super) fn leave_untold() -> Check {
     }
     Ok(cases)
 }
+
+/// Why arguing should protect (#277). Three robots, who of them can argue, where the line is drawn, and who has which of two objections; then every norm for three robots of ranks 0 to 2: whom it binds, who may use whose body, and how
+/// high one has to be to check it.
+pub(super) fn why_arguing() -> Check {
+    let mut cases = 0u64;
+    for argues in 0u32..8 {
+        for line in 0u32..8 {
+            let mut out = true;
+            for has in 0u32..64 {
+                cases += 1;
+                let holders = |o: u32| (0..3).filter(|r| has >> (2 * r + o) & 1 == 1).fold(0u32, |a, r| a | 1 << r);
+                if (0..2).any(|o| holders(o) & !argues != 0) {
+                    continue; // only whoever argues has an objection
+                }
+                out &= (0..2).all(|o| holders(o) == 0 || holders(o) & line != 0);
+            }
+            if (out && line & !argues == 0) != (line == argues) {
+                return fail("another line does as well", (argues, line));
+            }
+        }
+    }
+    let (mut for_all, mut beyond) = (0, 0);
+    for ranks in 0u32..27 {
+        let rank = |r: u32| ranks / 3u32.pow(r) % 3;
+        for needs in 0..3 {
+            for binds in 0u32..8 {
+                for may in 0u32..512 {
+                    if (0..3).any(|r| may >> (4 * r) & 1 == 1) {
+                        continue; // one's own body isn't in question
+                    }
+                    cases += 1;
+                    let uses = |a: u32, b: u32| may >> (3 * a + b) & 1 == 1;
+                    let used = |b: u32| (0..3).any(|a| uses(a, b));
+                    let bound = |r: u32| binds >> r & 1 == 1;
+                    if (0..3).any(|r| bound(r) && (used(r) || rank(r) < needs)) {
+                        continue; // it binds only whom it leaves able to find and check it
+                    }
+                    if binds == 7 {
+                        for_all += 1;
+                        if may != 0 || (0..3).any(|r| rank(r) < needs) {
+                            return fail("a norm for all lets somebody be used", (ranks, needs, may));
+                        }
+                    }
+                    // the higher bound, the lower used by it and unable to check
+                    if (0..3).any(|a| bound(a) && (0..3).any(|b| uses(a, b) && rank(b) < needs)) {
+                        beyond += 1;
+                    }
+                }
+            }
+        }
+    }
+    // for all: 27 + 8 + 1 choices of ranks and of what it takes, and nobody used in any
+    if for_all != 36 || beyond == 0 {
+        return fail("norms for all", (for_all, beyond));
+    }
+    Ok(cases)
+}
