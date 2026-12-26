@@ -515,6 +515,25 @@ Need that comes by others' acts, by their coming or their children, is met witho
 
 Neither list holds all that is in the other, so this is a choice, and the author's is title.
 
+**Need read off an act (#264).** Nozick's proviso doesn't speak of lack: *you leave me worse off than if you had never come*. R31 as worded doesn't exclude it. Its weak place is another: with two owners neither can be told so (`neither_alone`), so it gives a stranger a claim against one that has all and none against two that have half each.
+
+**Every form of need, and what is left of it.**
+
+| Need as | What becomes of it |
+|---|---|
+| the only answer | where two need a thing it is shut to both (`need_shuts`, #199) |
+| a second answer beside title | nobody may use the thing (`both_shut`, #199) |
+| an answer that overrides | everybody takes from everybody (`always_yields`, #199) |
+| a claim that starts when one is in need, against who can spare | *stands*, if somebody sets who pays; drains whoever saves (`drained`, `why_me`, #200) |
+| a levy | whoever moves a loss owes it back, so a loan (`must_repay`, #239) |
+| a loan by force that surely is repaid | *stands*; the owner loses its say (`only_a_loan`, #239) |
+| a condition on taking: leave enough | *stands* at the taking; says nothing of who comes later (`later_short`, #143, #151) |
+| a condition on title from the start | *stands* with four additions, and whoever wasted what it had still starves (#240) |
+| an equal start | *stands* once everyone is counted, and gives nothing to who comes a day later (`by_arrival`, `no_day`, #212, #260) |
+| worse off than if you had never come | *stands* against an owner that alone has all (`only_alone`, #264) |
+
+Six stand. None of them can be added to another without its costs, and each is consistent, so this list doesn't refute need. It says what a defender has to pick.
+
 **What would settle it.** A ground for R31 at that point. An egalitarian who asks for equal shares, and not for enough, has to be met elsewhere (`equal_shares_cut`). Until then, say "the only
 verdict on this account of claims", and name the account.
 

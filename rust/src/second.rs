@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#263). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#264). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -5180,6 +5180,45 @@ fn say_it_elsewhere() -> Check {
     Ok(cases)
 }
 
+/// Worse off than if you had never come (#264). Up to four came one after another and each took one or two of what nobody had; then a stranger comes, who dies without one.
+/// Is there one of them without whom it would have had something? And if several are asked at once?
+fn if_you_had_never_come() -> Check {
+    let (mut cases, mut nobody, mut one, mut together) = (0u64, 0, 0, 0);
+    for n in 1..=4u32 {
+        for wants in 0..1u32 << n {
+            for things in 1..=8u32 {
+                let left = |there: u32| (0..n).filter(|i| there >> i & 1 == 1).fold(things, |l, i| l.saturating_sub(1 + (wants >> i & 1)));
+                let all = (1 << n) - 1;
+                cases += 1;
+                if left(all) > 0 {
+                    continue;
+                }
+                // sets without whom something would be left, least ones only
+                let blame: Vec<u32> = (1..=all).filter(|s| left(all & !s) > 0).collect();
+                let least = blame.iter().map(|s| s.count_ones()).min().unwrap();
+                if least == 1 { one += 1 } else { nobody += 1 }
+                // whoever is alone can always be told so, and all together always can
+                if !blame.contains(&all) || (n == 1 && least != 1) {
+                    return fail("somebody took it", (n, wants, things));
+                }
+                together += u32::from(blame.iter().filter(|s| s.count_ones() == least).count() > 1);
+            }
+        }
+    }
+    // one thing, everybody wanting one: one that came is to blame only if no other came
+    for n in 1..=6u32 {
+        cases += 1;
+        let blamed = (0..n).filter(|i| (0..n).filter(|j| j != i).count() == 0).count();
+        if (blamed == 1) != (n == 1) {
+            return fail("only alone", n);
+        }
+    }
+    if nobody == 0 || one == 0 || together == 0 {
+        return fail("never come", (nobody, one, together));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5464,7 +5503,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 128] = [
+    let checks: [(&str, &str, fn() -> Check); 129] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5593,6 +5632,7 @@ pub fn report() -> String {
         ("alliances one may leave", "#261", allies),
         ("what the answer that counts rests on", "#262", which_answer),
         ("say it elsewhere: from let me finish to let me have", "#263", say_it_elsewhere),
+        ("worse off than if you had never come", "#264", if_you_had_never_come),
     ];
     for (what, result, check) in checks {
         out += &match check() {

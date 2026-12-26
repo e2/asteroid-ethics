@@ -22202,3 +22202,41 @@ theorem let_me_have (ends : AE.Pressed.Ev → Prop) (word : ∀ e, ends e ↔ e 
   AE.Pressed.said_is_title ends ((word _).2 rfl) (fun e => by cases (word _).1 e) (fun e => by cases (word _).1 e) h
 
 end AE.Finish
+
+/-! ## Worse off than if you had never come (#264)
+
+Need at its nearest to acts: not "I lack it", but "by keeping me off you leave me worse than if you had never come".
+* If every closing of a thing to somebody told against a use, no use would be open (`always_shut`).
+* A rule that reads only what was done can't tell the harmless closing from the deadly one, if they differ only in what the other lacks (`by_acts_alone`).
+* Where two took what one stranger would have used, neither one's absence would have left it anything (`neither_alone`), though the absence of both would. Somebody can be singled out exactly if it is the only one there (`only_alone`).
+* "No worse than if I hadn't come" and "no worse than if you hadn't come" part exactly between the two (`two_measures`). -/
+
+namespace AE.Without
+
+/-- **Always shut**: if a use that closes a thing to somebody isn't open, and every use closes its thing to somebody, no use is open. -/
+theorem always_shut {R U : Type} (isOpen : U → Prop) (closes : U → R → Prop) (tells : ∀ u r, closes u r → ¬ isOpen u) (rival : ∀ u, ∃ r, closes u r) (u : U) : ¬ isOpen u :=
+  let ⟨r, c⟩ := rival u; tells u r c
+
+/-- **By acts alone**: a verdict that is a function of what was done is the same whatever anybody lacks. -/
+theorem by_acts_alone {A L : Type} (verdict : A → L → Prop) (acts : ∃ f : A → Prop, ∀ a l, verdict a l ↔ f a) (a : A) (l k : L) : verdict a l ↔ verdict a k :=
+  let ⟨_, h⟩ := acts; (h a l).trans (h a k).symm
+
+/-- Something is left for a stranger if nobody that takes is there. -/
+def Left {R : Type} (here : R → Prop) : Prop := ∀ r, ¬ here r
+
+/-- The same, had `r` never come. -/
+def without {R : Type} (here : R → Prop) (r : R) : R → Prop := fun x => here x ∧ x ≠ r
+
+/-- **Neither alone**: with two there, no single one's absence leaves the stranger anything. -/
+theorem neither_alone {R : Type} (here : R → Prop) (a b : R) (ha : here a) (hb : here b) (ne : a ≠ b) (r : R) : ¬ Left (without here r) := fun l =>
+  (Classical.em (a = r)).elim (fun e => l b ⟨hb, fun f => ne (e.trans f.symm)⟩) fun n => l a ⟨ha, n⟩
+
+/-- **Only one alone** can be told that the stranger would have had it but for that one. -/
+theorem only_alone {R : Type} (here : R → Prop) (r : R) : Left (without here r) ↔ ∀ x, here x → x = r :=
+  ⟨fun l x hx => Classical.byContradiction fun n => l x ⟨hx, n⟩, fun a x hx => hx.2 (a x hx.1)⟩
+
+/-- **Two measures**: to put a newcomer out leaves it with `out`. By its own coming that is no worse, and by the owner's it is, exactly if `out` lies between. -/
+theorem two_measures (out withoutMe withoutYou : Nat) : (withoutMe ≤ out ∧ ¬ withoutYou ≤ out) ↔ (withoutMe ≤ out ∧ out < withoutYou) :=
+  and_congr_right fun _ => Nat.not_le
+
+end AE.Without
