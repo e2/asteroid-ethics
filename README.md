@@ -310,6 +310,7 @@ tool is `ae`.
 | [`docs/paper-short.md`](docs/paper-short.md) | the short version for submission (about 7,700 words with its references): what a rule must answer, the body, goods, when force may be used |
 | [`docs/explainer/index.html`](docs/explainer/index.html) | an interactive page on the self-application test: write a history of two robots and a good, and see which standards keep the proposer its good; it checks every history up to five rounds. Illustration only, not evidence |
 | [`docs/premises.md`](docs/premises.md) | every result, what it assumes, its evidence, the criticisms it answers |
+| [`docs/roots.md`](docs/roots.md) | the small graph: seven conclusions, each joined straight to the premises it rests on |
 | [`docs/premise-graph.md`](docs/premise-graph.md) | the premises as a graph: which are roots, and what rests on what |
 | [`docs/without-agreement.md`](docs/without-agreement.md) | what holds between strangers without a word, what agreement can change, and what it can't |
 | [`docs/principles.md`](docs/principles.md) | the Universal Principles of Liberty next to the model, article by article: what is derived, and where the two part |

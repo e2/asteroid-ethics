@@ -1,7 +1,7 @@
 # The premises as a graph
 
 What rests on what, and where the argument bottoms out. [premises.md](premises.md) defines each premise; this page shows
-only how they hang together.
+only how they hang together. For a picture one can take in at a glance, with seven conclusions and only their roots, see [roots.md](roots.md).
 
 ![The premises and what depends on what](img/premise-graph.svg)
 

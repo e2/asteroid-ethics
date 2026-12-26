@@ -1,5 +1,6 @@
 //! docs/premise-graph.md against the ledger, and its picture and roots table against its own tables.
-//! UPDATE_GRAPH=1 rewrites the roots table, docs/img/premise-graph.dot and (with Graphviz) the SVG.
+//! docs/roots.md is the small one: a few conclusions, each joined straight to its roots.
+//! UPDATE_GRAPH=1 rewrites the roots tables, the two .dot files in docs/img and (with Graphviz) the SVGs.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -155,6 +156,101 @@ fn dot(nodes: &Nodes, deps: &[Dep]) -> String {
         }
     }
     o + "}\n"
+}
+
+/// The conclusions of the small graph, in the order they are read, with a colour for the lines into each.
+const CONCLUSIONS: [(&str, &str, &str); 7] = [
+    ("#193", "Each body is its robot's", "#2b62b5"),
+    ("#194", "First use gives a thing its owner", "#b4530a"),
+    ("#263", "What one has said is its own stays so", "#23803c"),
+    ("#195", "Title lasts through pauses", "#7a3fa0"),
+    ("#197", "No tribute, no forced service", "#c0262d"),
+    ("#198", "An attacker may be held, and no longer than the doubt lasts", "#0f7f86"),
+    ("#124", "Whoever did the wrong owes the loss", "#555555"),
+];
+
+/// A root somebody could refuse: a normative premise or a reading. The rest are facts, logic and definitions.
+fn refusable(kind: &str) -> bool {
+    kind == "normative" || kind == "reading"
+}
+
+/// Of a conclusion, the roots one could refuse and the others, each in the order of the table of premises.
+fn split_roots(id: &str, nodes: &Nodes, deps: &[Dep]) -> (Vec<String>, Vec<String>) {
+    let all = roots(id, deps, &[]);
+    assert_eq!(all.len(), 1, "{id} has alternatives: the small graph can't draw them");
+    let of = |want: bool| nodes.iter().filter(|n| all[0].contains(&n.0) && refusable(&n.1) == want).map(|n| n.0.clone()).collect();
+    (of(true), of(false))
+}
+
+fn small_table(nodes: &Nodes, deps: &[Dep]) -> String {
+    let short: BTreeMap<&str, &str> = nodes.iter().map(|n| (n.0.as_str(), n.2.as_str())).collect();
+    let mut o = String::from("| Conclusion | Rests on | and on these facts and definitions |\n|---|---|---|\n");
+    let mut used: BTreeMap<String, u32> = BTreeMap::new();
+    for (id, says, _) in CONCLUSIONS {
+        let (a, b) = split_roots(id, nodes, deps);
+        a.iter().for_each(|r| *used.entry(r.clone()).or_default() += 1);
+        o += &format!("| {says} ({id}) | {} | {} |\n", a.join(", "), if b.is_empty() { "none".to_string() } else { b.join(", ") });
+    }
+    o += "\n| Premise | What it says | Conclusions it carries here |\n|---|---|---|\n";
+    let mut rows: Vec<(u32, &String)> = nodes.iter().filter_map(|n| used.get(&n.0).map(|k| (*k, &n.0))).collect();
+    rows.sort_by_key(|r| std::cmp::Reverse(r.0)); // stable: the order of the premises otherwise
+    for (k, id) in rows {
+        o += &format!("| {id} | {} | {k} |\n", short[id.as_str()]);
+    }
+    o
+}
+
+fn wrap(s: &str, width: usize) -> String {
+    let (mut out, mut line) = (String::new(), 0);
+    for w in s.split(' ') {
+        if line > 0 && line + w.len() > width {
+            out += "<br/>";
+            line = 0;
+        } else if line > 0 {
+            out += " ";
+        }
+        out += w;
+        line += w.len() + 1;
+    }
+    out
+}
+
+fn small_dot(nodes: &Nodes, deps: &[Dep]) -> String {
+    let mut o = String::from("// Generated from docs/premise-graph.md by rust/tests/premise_graph.rs\ndigraph roots {\n  rankdir=LR; bgcolor=\"white\"; nodesep=0.16; ranksep=3.2;\n  node [fontname=\"Helvetica\", fontsize=13, shape=box, style=filled, margin=\"0.12,0.07\"];\n  edge [arrowsize=0.7, penwidth=1.6];\n");
+    let all: Vec<(&str, &str, &str, Vec<String>)> = CONCLUSIONS.iter().map(|(id, says, c)| (*id, *says, *c, split_roots(id, nodes, deps).0)).collect();
+    for (id, kind, short) in nodes.iter().filter(|n| all.iter().any(|c| c.3.contains(&n.0))) {
+        let fill = if kind == "normative" { "#f6c9b8" } else { "#fbe6a2" };
+        o += &format!("  \"{id}\" [fillcolor=\"{fill}\", penwidth=2, label=<<b>{id}</b><br/>{}>];\n", wrap(short, 34));
+    }
+    for (id, says, colour, from) in &all {
+        o += &format!("  \"{id}\" [fillcolor=\"#ffffff\", color=\"{colour}\", penwidth=2.4, label=<<b>{}</b><br/><font point-size=\"10\">{id}</font>>];\n", wrap(says, 30));
+        for f in from {
+            o += &format!("  \"{f}\" -> \"{id}\" [color=\"{colour}\"];\n");
+        }
+    }
+    o + "}\n"
+}
+
+#[test]
+fn the_small_graph_matches_the_tables() {
+    let (nodes, deps) = load(&read("docs/premise-graph.md"));
+    let doc = read("docs/roots.md");
+    let (b, e) = ("<!-- roots:begin (generated) -->\n", "<!-- roots:end -->");
+    let (i, j) = (doc.find(b).unwrap() + b.len(), doc.find(e).unwrap());
+    let (want, graph) = (small_table(&nodes, &deps), small_dot(&nodes, &deps));
+    if std::env::var_os("UPDATE_GRAPH").is_some() {
+        std::fs::write(path("docs/roots.md"), format!("{}{want}{}", &doc[..i], &doc[j..])).unwrap();
+        std::fs::write(path("docs/img/roots.dot"), &graph).unwrap();
+        let ok = std::process::Command::new("dot").args(["-Tsvg", "-o", &path("docs/img/roots.svg"), &path("docs/img/roots.dot")]).status();
+        assert!(ok.expect("Graphviz's dot is needed").success());
+        return;
+    }
+    assert_eq!(&doc[i..j], want, "docs/roots.md is stale: run with UPDATE_GRAPH=1");
+    assert_eq!(read("docs/img/roots.dot"), graph, "the small picture is stale: run with UPDATE_GRAPH=1");
+    let svg = read("docs/img/roots.svg");
+    for (id, _, _) in CONCLUSIONS {
+        assert!(svg.contains(id), "the small SVG lacks {id}: run with UPDATE_GRAPH=1");
+    }
 }
 
 /// R, C and F ids in a text, `R1–R5` spelled out.
