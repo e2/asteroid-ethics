@@ -252,6 +252,7 @@ on its own line.
 | Which division could rivals accept (#255) | R25, R31, R35 |
 | One robot as a domain (#256) | R5, R25, R31, R35, R38 |
 | Leave to go among the rules on conduct (#257) | R5, R25, R28, R31, R35 |
+| Whoever denies the model (#258) | R3, R13, R25, R33, R38 |
 <!-- roots:end -->
 
 ## The premises
@@ -538,6 +539,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #255 | result | Which division could rivals accept |
 | #256 | result | One robot as a domain |
 | #257 | result | Leave to go among the rules on conduct |
+| #258 | result | Whoever denies the model |
 
 ## The dependencies
 
@@ -774,6 +776,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #255 | used by | R25 + R31 + R35 | `first_stays`, `day_stays`, `last_changes`, `kept`, `none_worse`, `some_free` |
 | #256 | used by | R5 + R25 + R31 + R35 + R38 | `least_is_one`, `down_to_one`, `takes_its_own`, `joint_stays`, `keeper_too` |
 | #257 | used by | R5 + R25 + R28 + R31 + R35 | `drone_goes`, `attacker_goes`, `no_more` |
+| #258 | used by | R3 + R13 + R25 + R33 + R38 | `denier_argues`, `all_wards`, `none_counts`, `each_the_other`, `both_stand` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

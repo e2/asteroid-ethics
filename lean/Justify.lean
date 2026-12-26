@@ -21986,3 +21986,32 @@ theorem attacker_goes (grants attacks held : R → Prop) (defence : ∀ r, attac
 theorem no_more (ground held goes : R → Prop) (table : ∀ r, held r ↔ ground r) (leave : ∀ r, goes r ↔ ¬ ground r) (r : R) : ¬ (goes r ∧ held r) := fun ⟨g, h⟩ => (leave r).mp g ((table r).mp h)
 
 end AE.Six
+
+/-! ## Whoever denies the model (#258)
+
+*The author's proposal:* a model that is a priori is implied by arguing, so whoever argues and doesn't accept it is irrational, and may be put under guardianship.
+* The charge can only be made to stick on somebody that argues, and guardians are for those that can't (`denier_argues`).
+* If a contradiction were enough, and everybody has some, nobody would be left to be a guardian (`all_wards`).
+* If whoever objects to a model no longer counts, no objection to it ever counts, whether it is right or wrong (`none_counts`), and a rival may say the same of it (`each_the_other`).
+* That a model stands once everybody holds it doesn't pick one out (`both_stand`). -/
+
+namespace AE.Denies
+
+variable {R M : Type}
+
+/-- **Whoever denies it argues**, and so is nobody's ward: to contradict what arguing implies one has to argue. -/
+theorem denier_argues (argues contradicts ward : R → Prop) (by_arguing : ∀ r, contradicts r → argues r) (cant : ∀ r, ward r → ¬ argues r) (r : R) (c : contradicts r) : ¬ ward r := fun w => cant r w (by_arguing r c)
+
+/-- **All wards**: if any contradiction made a ward, and nobody is free of them, there would be no guardian. -/
+theorem all_wards (contradicts ward guardian : R → Prop) (rule : ∀ r, contradicts r → ward r) (free : ∀ r, guardian r → ¬ ward r) (slips : ∀ r, contradicts r) : ¬ ∃ r, guardian r := fun ⟨r, g⟩ => free r g (rule r (slips r))
+
+/-- **None counts**: a model whose objectors no longer count has no objection that counts, whatever the objections are. -/
+theorem none_counts (objects : R → M → Prop) (counts : R → Prop) (m : M) (rule : ∀ r, objects r m → ¬ counts r) : ¬ ∃ r, objects r m ∧ counts r := fun ⟨r, o, c⟩ => rule r o c
+
+/-- **Each the other**: of two that hold different models and go by this rule, each would be the other's ward. -/
+theorem each_the_other (holds : R → M → Prop) (ward_by : R → R → Prop) (rule : ∀ p q m, holds p m → ¬ holds q m → ward_by p q) (p q : R) (m n : M) (hp : holds p m) (hq : holds q n) (np : ¬ holds p n) (nq : ¬ holds q m) : ward_by p q ∧ ward_by q p := ⟨rule p q m hp nq, rule q p n hq np⟩
+
+/-- **Both stand**: "if all hold it, nobody objects to it" is true of every model that its holders don't object to. -/
+theorem both_stand (holds objects : R → M → Prop) (loyal : ∀ r m, holds r m → ¬ objects r m) (m : M) (all : ∀ r, holds r m) : ¬ ∃ r, objects r m := fun ⟨r, o⟩ => loyal r m (all r) o
+
+end AE.Denies

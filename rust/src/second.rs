@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#257). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#258). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4912,6 +4912,43 @@ fn leave_to_go() -> Check {
     Ok(cases)
 }
 
+/// Whoever denies the model (#258): three robots, each able to argue or not, and holding one of three models or none. Who is whose ward if denying one's model makes one a ward, and if only being unable to
+/// argue does?
+fn deniers() -> Check {
+    let (mut cases, mut each_other, mut no_critic, mut unheard) = (0u64, 0, 0, 0);
+    for code in 0..8 * 4u32.pow(3) {
+        let able = |r: u32| code >> r & 1 == 1;
+        let holds = |r: u32| if able(r) { code / 8 / 4u32.pow(r) % 4 } else { 0 };
+        if (0..3).any(|r| !able(r) && code / 8 / 4u32.pow(r) % 4 != 0) {
+            continue;
+        }
+        cases += 1;
+        let by_creed = |p: u32, q: u32| p != q && holds(p) != 0 && holds(q) != holds(p);
+        let by_conduct = |p: u32, q: u32| p != q && able(p) && !able(q);
+        for (p, q) in (0..3).flat_map(|p| (0..3).map(move |q| (p, q))) {
+            if by_conduct(p, q) && by_conduct(q, p) {
+                return fail("each the other's ward, by conduct", code);
+            }
+            // whoever is a ward by its creed could argue, so the charge was made of somebody that isn't one
+            unheard += u32::from(by_creed(p, q) && able(q));
+        }
+        each_other += u32::from((0..3).any(|p| (0..p).any(|q| by_creed(p, q) && by_creed(q, p))));
+        // for every model that is held, nobody that objects to it counts with its holders
+        for m in 1..4 {
+            let held = (0..3).any(|p| holds(p) == m);
+            let heard = (0..3).any(|q| able(q) && holds(q) != m && !(0..3).any(|p| holds(p) == m && by_creed(p, q)));
+            if held && heard {
+                return fail("an objector that counts", (code, m));
+            }
+            no_critic += u32::from(held);
+        }
+    }
+    if (each_other, unheard, no_critic) != (60, 270, 183) {
+        return fail("deniers", (cases, each_other, unheard, no_critic));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5196,7 +5233,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 122] = [
+    let checks: [(&str, &str, fn() -> Check); 123] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5319,6 +5356,7 @@ pub fn report() -> String {
         ("which division rivals could accept", "#255", a_division),
         ("one robot as a domain", "#256", one_alone),
         ("leave to go, among the rules", "#257", leave_to_go),
+        ("whoever denies the model", "#258", deniers),
     ];
     for (what, result, check) in checks {
         out += &match check() {
