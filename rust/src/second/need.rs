@@ -720,3 +720,73 @@ pub(super) fn need_cant_end() -> Check {
     }
     Ok(cases)
 }
+
+/// When the want came (#275). One thing and two robots. A rule says who may take what nobody has, by who is in want, and whether a user keeps it, by who is in want: 4096 rules, each on every record of up to four
+/// entries (uses, letting go, coming to be in want). Of those that let whoever began finish and leave the thing to all while nobody is in want, how many don't care whether the want came before or after the taking?
+pub(super) fn when_want_came() -> Check {
+    // events: 0, 1 robot uses; 2, 3 lets go; 4, 5 comes to be in want. A state: who has it (2: nobody), who is in want
+    type State = (u8, u8);
+    fn may(open: u32, keep: u8, (has, want): State) -> u8 {
+        if has == 2 {
+            return (open >> (2 * want) & 3) as u8;
+        }
+        let own = want >> has & 1;
+        let other = want >> (1 - has) & 1;
+        if keep >> (2 * own + other) & 1 == 1 { 1 << has } else { 1 << (1 - has) }
+    }
+    fn step(open: u32, keep: u8, (has, want): State, e: u8) -> State {
+        let who = e % 2;
+        match e / 2 {
+            0 if may(open, keep, (has, want)) >> who & 1 == 1 => (who, want),
+            1 if has == who => (2, want),
+            2 => (has, want | 1 << who),
+            _ => (has, want),
+        }
+    }
+    let mut records: Vec<Vec<u8>> = vec![vec![]];
+    let mut from = 0;
+    for _ in 0..4 {
+        let to = records.len();
+        for i in from..to {
+            for e in 0..6 {
+                let mut h = records[i].clone();
+                h.push(e);
+                records.push(h);
+            }
+        }
+        from = to;
+    }
+    let (mut cases, mut finishing, mut same_too, mut shuts) = (0u64, 0, Vec::new(), 0);
+    for open in 0..256u32 {
+        for keep in 0..16u8 {
+            let (mut finishes, mut same) = (true, true);
+            for h in &records {
+                cases += 1;
+                let s = h.iter().fold((2, 0), |s, e| step(open, keep, s, *e));
+                finishes &= s.0 == 2 || may(open, keep, s) == 1 << s.0;
+                for x in 0..2 {
+                    for c in 4..6 {
+                        let before = step(open, keep, step(open, keep, s, c), x);
+                        let after = step(open, keep, step(open, keep, s, x), c);
+                        same &= may(open, keep, before) >> x & 1 == may(open, keep, after) >> x & 1;
+                    }
+                }
+            }
+            if finishes && same {
+                // want never takes away the leave to begin
+                shuts += (0..4u8).any(|w| (0..2).any(|c| may(open, keep, (2, w)) & !may(open, keep, (2, w | 1 << c)) != 0)) as u32;
+            }
+            if finishes && open & 3 == 3 {
+                finishing += 1;
+                if same {
+                    same_too.push((open, keep));
+                }
+            }
+        }
+    }
+    // one is left, and it is title
+    if finishing != 64 || same_too != [(255, 15)] || shuts != 0 {
+        return fail("when the want came", (finishing, same_too, shuts));
+    }
+    Ok(cases)
+}

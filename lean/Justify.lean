@@ -22605,3 +22605,72 @@ theorem takes_all (day : Nat → Nat) (has : Nat) (sooner : ∀ s, s < has → d
 theorem may_not_bar {A : Type} (day cost : A → Nat) (may : A → Prop) (forNothing : ∀ a b, day b < day a → cost b ≤ cost a → ¬ may a) (bar allow : A) (later : day allow < day bar) (free : cost allow ≤ cost bar) : ¬ may bar := forNothing bar allow later free
 
 end AE.Later
+
+/-! ## When the want came (#275)
+
+What #273 leaves to need: a thing nobody has goes to those in want first. Such a rule asks *when* somebody came to be in want, before the taking or after it.
+* Let whoever rightly begins be let finish (`Finishes`), let the verdict not turn on who argues (`Blind`), and let a taking without leave settle nothing (R21). If it makes no difference whether the want came before or after the taking, want never shuts anybody out,
+  at the first taking either (`want_never_shuts`, `however_many`). R31 isn't used.
+* "Need first, then title" does turn on it (`when_it_came`), and refuses one that has no want until it has (`falls_into_want`).
+* The condition is less than R31: whatever looks at acts alone meets it (`acts_alone`), and so does a rule by which want always counts (`always_counts`).
+* The proviso proper, that a taking leaves enough for those in want, refuses a thing nobody uses as soon as it refuses anything (`proviso_refuses`): R26 and R27 exclude it as they do "the needy first" (#126). -/
+
+namespace AE.Before
+open AE.Begun
+
+variable {R C : Type}
+
+theorem want_never_shuts (L : Law R C) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
+    (same : ∀ A h x c, L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x) (A : R → Prop) (h : List (E R C)) (x : R) (c : C) (may : L A h x) : L A (.happens c :: h) x := by
+  by_cases k : L A (.happens c :: h) x
+  · exact k
+  · exact (wrong _ _ _ k x).1 ((same A h x c).2 ((lasts L f b A h x may [.happens c] (by simp) x).2 rfl))
+
+theorem however_many (L : Law R C) (f : Finishes L) (b : Blind L) (wrong : ∀ A h x, ¬ L A h x → ∀ y, L A (.use x :: h) y ↔ L A h y)
+    (same : ∀ A h x c, L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x) (A : R → Prop) (h : List (E R C)) (x : R) (may : L A h x) :
+    ∀ cs : List C, L A (cs.map .happens ++ h) x := by
+  intro cs
+  induction cs with
+  | nil => exact may
+  | cons c cs ih => exact want_never_shuts L f b wrong same A _ x c ih
+
+variable [DecidableEq R]
+
+theorem when_it_came (A : R → Prop) (x y : R) (ne : y ≠ x) : needFirst A [.happens y, .use x] x ∧ ¬ needFirst A [.use x, .happens y] x := by
+  have no : ¬ (E.happens x ∈ [E.happens (R := R) y] ∨ ∀ z, E.happens (R := R) z ∉ [E.happens y]) := by
+    intro k
+    rcases k with k | k
+    · exact ne (E.happens.inj (List.mem_singleton.1 k)).symm
+    · exact k y (List.mem_singleton.2 rfl)
+  constructor
+  · simp [needFirst, Begun.holder]
+  · intro k
+    have o : Begun.holder [E.use x, E.happens y] = none := by simp only [Begun.holder]; exact ite_eq_right no
+    simp only [needFirst, o] at k
+    rcases k with k | k
+    · simp at k; exact ne k.symm
+    · exact k y (by simp)
+
+theorem falls_into_want (A : R → Prop) (x y : R) (ne : y ≠ x) : ¬ needFirst A [.happens y] x ∧ needFirst A [.happens x, .happens y] x :=
+  ⟨fun k => (reads_want x y ne).2 k, by simp [needFirst, Begun.holder]⟩
+
+omit [DecidableEq R] in
+theorem acts_alone (L : Law R C) (blind : ∀ A h h' x, h.filter (fun e => match e with | .happens _ => false | _ => true) = h'.filter (fun e => match e with | .happens _ => false | _ => true) → (L A h x ↔ L A h' x))
+    (A : R → Prop) (h : List (E R C)) (x : R) (c : C) : L A (.use x :: .happens c :: h) x ↔ L A (.happens c :: .use x :: h) x := blind _ _ _ _ (by simp)
+
+/-- Whoever is in want may use the thing, and everybody may while nobody is. -/
+def wantCounts (_ : R → Prop) (h : List (E R R)) (x : R) : Prop := .happens x ∈ h ∨ ∀ z, .happens z ∉ h
+
+omit [DecidableEq R] in
+theorem always_counts (A : R → Prop) (h : List (E R R)) (x y : R) (ne : y ≠ x) :
+    (∀ c, wantCounts A (.use x :: .happens c :: h) x ↔ wantCounts A (.happens c :: .use x :: h) x) ∧ wantCounts A [] x ∧ ¬ wantCounts A [.happens y] x := by
+  refine ⟨fun c => by simp [wantCounts], by simp [wantCounts], ?_⟩
+  rintro (k | k)
+  · exact ne (E.happens.inj (List.mem_singleton.1 k)).symm
+  · exact k y (List.mem_singleton.2 rfl)
+
+omit [DecidableEq R] in
+theorem proviso_refuses (plenty : R → Prop) (x : R) (p : plenty x) (n k : Nat) (short : n ≤ k) : ¬ AE.Commons.Liberty (R := R) [] (fun y => plenty y → AE.Enough.enough n k) :=
+  fun l => absurd (l rfl x p) (Nat.not_lt.2 short)
+
+end AE.Before
