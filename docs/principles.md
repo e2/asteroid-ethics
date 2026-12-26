@@ -19,7 +19,7 @@ leaves it to those who agree on it. "Derives" always means: given the premises t
 | Consent may be given by conduct, and presumed where one looks after another's affairs | same in part | Help without a word is right where it takes less than it saves and wasn't refused (#181). That isn't consent, so nothing is presumed. Living somewhere or keeping silent isn't consent (#69, #217) |
 | Aggression includes the "credible threat" of it | same in part | A threat voids what is handed over under it (`void_only`, #176). Force against it waits for an attack, and one asks first if there is time (#146) |
 | Aggression includes "fraudulent takings" | agreement | Whether a gift got by a lie passes is a convention (C8, #30) |
-| Guardians act for whoever can't yet, in its interest, and answer for it | same | Restraint and care, and no risk of a lasting loss for nothing (#11, #187, #188). Whoever sees a breach may step in; no arbiter is needed for that |
+| Guardians act for whoever can't yet, in its interest, and answer for it | same | Restraint and care, and no risk of a lasting loss for nothing (#11, #187, #188); nor may a guardian bar others who would bring it to arguing at no cost to the guardian (#274). Whoever sees a breach may step in; no arbiter is needed for that |
 
 ## The thirteen articles
 

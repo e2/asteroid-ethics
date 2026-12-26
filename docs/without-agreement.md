@@ -11,7 +11,7 @@ grounded in its agreement, and the ground is named instead.
 | What holds | Ground | Shown by |
 |---|---|---|
 | Nobody uses another's body, needed parts or not, asleep or awake, voice or no voice | a rule claimed to be right leaves everybody able to object (R33); a norm binds only whom it leaves able to find it out (R38) | `body_from_openness`, `binds_all`, `no_part_alone`, `faculty_only` (#202, #206, #208, #213) |
-| Whoever may argue some day is not to be ended; a child or anybody who can't argue yet has a guardian, who may do nothing that risks a lasting loss for nothing | doubt protects (#139, #168) | #145, #187, #188 |
+| Whoever may argue some day is not to be ended; a child or anybody who can't argue yet has a guardian, who may do nothing that risks a lasting loss for nothing, nor keep others from bringing it to arguing where that costs the guardian nothing | doubt protects (#139, #168) | #145, #187, #188 |
 | What nobody has used is open to whoever uses it, and stays its user's until it lets go | that a rightful use would be stopped is the answer that counts (R35, so R31); a pause ends no use (R36) | `title_only`, `from_replies` (#194, #201) |
 | Nobody owes anything for what it had no part in: no tax, no service, no rescue | R31 | `no_tribute`, `acts_decide` (#155, #197, #214) |
 | Before a strike, ask; an attack may be stopped while it goes on, by the least that surely does, and with no loss that counts beyond what the attack would cause | #146, R18, R20, R28 | `stand_down_only`, `proportion`, `sure_rules_out` (#146, #167, #171) |

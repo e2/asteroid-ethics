@@ -56,7 +56,7 @@ Words the project uses in a narrow sense, how to read a witness, and which comma
   | may be destroyed | never, but in defence (#162) | never (#163) | by its owner |
   | held on a mere doubt | no (#185) | yes | yes |
 - **Guardian** (#188): whoever made a drone, took it in or accepted it. A duty taken on, and no title.
-- **Breach** (#187, #188): a guardian's leaving its drone, or doing to it what risks a lasting loss for nothing.
+- **Breach** (#187, #188): a guardian's leaving its drone, or doing to it what risks a lasting loss for nothing. To keep others from bringing it to arguing, where that surely costs the guardian nothing, is a wrong too (#274): they may go past it, and it stays guardian.
 - **Drone's trust** (#189): what is held for a drone until it can argue: what is owed for lasting harm to it, and what a guardian that broke its duty owes for a new one, paid out by the round to whoever keeps it.
 - **Lasting loss** (#187): one that can't be made good: life, a part of the body that nothing gives back, or some of the ability to argue one day.
 - **Title**, **custody**, **trust** (#148): an agent's right to a good; the care of one that may argue some day (#11); goods an agent holds for such a one.

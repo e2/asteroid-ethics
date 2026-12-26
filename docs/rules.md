@@ -29,7 +29,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **It is there by an act without leave that wasn't its wrong** (it came in while the owner was away, or was brought) | put out when the owner needs the thing, if surely left no worse than without that act (#246, #247) | the same, but not by its guardian (#247) |
 | **It is there by the owner's act, or by nobody's** | put out only where it can live, and never struck for being there (#157) | the same; where somebody keeps it, too (#247) |
 | **For its own sake, when it can't be asked** | not against its word; it has to lose less by it (#181, #186) | the same, and what it says is no bar |
-| **By its guardian** | – | whatever costs it nothing lasting (#187) |
+| **By its guardian** | – | whatever costs it nothing lasting (#187); it may not keep others from bringing it to arguing where that surely costs the guardian nothing (#274) |
 
 | What is done to a thing | |
 |---|---|
