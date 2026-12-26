@@ -37,6 +37,7 @@ An act that touches somebody, or somebody's thing, is permitted if the answer to
 | **It may do harm** | stopped where what is at stake can't be made good, and nobody at risk agreed to it or does the like (#182, #184) |
 | **It is another's, who is away** | used, if that spoils nothing and gives way when the owner comes (#113). Not by one that may then be left worse for having come (#246) |
 | **It is another's, who needs it or would find it used up** | left alone (#194) |
+| **Somebody argues from it, in its own right** | left to it until it, or its guardian, says that it is done; unless its use is surely over, or taking it is what stops its attack (#263, #267) |
 | **It surely was let go, or nobody is left whose it is** | used, and used up (#223) |
 
 *The hardest verdicts, said plainly.* One that starves may be kept from another's bread, since being kept from it leaves it no worse than without the taking (#237). One adrift may use an empty room, and may be put out to die when the owner needs it, though it did nothing wrong (#246). So may a child that nobody guards and nobody there will take (#247).

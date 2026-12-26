@@ -22294,3 +22294,26 @@ theorem two_must_match (a b : Nat) (ha : 2 * a ≤ a + b) (hb : 2 * b ≤ a + b)
 theorem three_have_room : ∃ a b c : Nat, a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ 2 * a ≤ a + b + c ∧ 2 * b ≤ a + b + c ∧ 2 * c ≤ a + b + c := ⟨2, 3, 4, by decide⟩
 
 end AE.OneLeft
+
+/-! ## #257–#266 among the rules (#267)
+
+"A speaker may be moved only by its own word" (#263), put beside the rules on whose a thing is.
+* If whoever has a thing in its own right may have it back, and anyone else needs that one's word or has to be sure that it is over, one rule is left (`one_rule`).
+* So a speaker that has it by leave, or for the meantime, can't keep the owner off by going on speaking (`by_leave_yields`), and its word gives nobody else the thing (`not_its_to_give`). -/
+
+namespace AE.Whose
+
+variable {R : Type}
+
+/-- **One rule**: for a thing of `o`'s. -/
+theorem one_rule (o : R) (may : R → Prop) (said over : Prop) (own : may o) (others : ∀ r, r ≠ o → (may r ↔ said ∨ over)) (r : R) : may r ↔ r = o ∨ said ∨ over :=
+  (Classical.em (r = o)).elim (fun e => ⟨fun _ => .inl e, fun _ => e ▸ own⟩) fun n => (others r n).trans ⟨.inr, fun h => h.elim (fun e => absurd e n) id⟩
+
+/-- The speaker isn't in the rule at all, so its going on speaking keeps no owner off. -/
+theorem by_leave_yields (o speaker : R) (may : R → Prop) (said over : Prop) (rule : ∀ r, may r ↔ r = o ∨ said ∨ over) (_ : speaker ≠ o) : may o := (rule o).2 (.inl rfl)
+
+/-- Without the owner's word, and while it isn't surely over, nobody else may, whatever the speaker says. -/
+theorem not_its_to_give (o r : R) (may : R → Prop) (said over : Prop) (rule : ∀ r, may r ↔ r = o ∨ said ∨ over) (n : r ≠ o) (s : ¬ said) (v : ¬ over) : ¬ may r :=
+  fun m => ((rule r).1 m).elim n fun h => h.elim s v
+
+end AE.Whose

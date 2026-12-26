@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#266). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#267). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -5317,6 +5317,65 @@ fn must_one_win() -> Check {
     Ok(cases)
 }
 
+/// #257–#266 among the rules (#267). Somebody argues from a thing: its owner, a borrower whose leave is over, one that used it meanwhile, one that came in without leave, a thief, a drone, an attacker in its own
+/// house, or a first user before any count. Another wants it moved. Each rule says yes, no or nothing; do any two part?
+fn rules_on_moving() -> Check {
+    let mut cases = 0u64;
+    let (mut clashes, mut left) = (std::collections::BTreeMap::new(), 0u32);
+    for who in 0..8u8 {
+        // the other: whose the thing is (or the attacker's victim), one that would like it, one in want, one that divides the world anew
+        for other in 0..4u8 {
+            let by_leave = (1..=4).contains(&who);
+            if other == 0 && !by_leave && who != 6 {
+                continue;
+            }
+            for facts in 0..16u8 {
+                // it has said it is done; its guardian has; whoever had it surely never comes back; put out, it is surely no worse off than if it had never come
+                let (said, guardian, gone, no_worse) = (facts & 1 > 0, facts & 2 > 0, facts & 4 > 0, facts & 8 > 0);
+                if (guardian && who != 5) || (gone && (by_leave || who == 6)) || (no_worse && who != 3) {
+                    continue;
+                }
+                cases += 1;
+                let word = if who == 5 { guardian } else { said };
+                let as_written = Some(said);
+                let mended = if by_leave || gone || (who == 6 && other == 0) { None } else { Some(word) };
+                let old = [
+                    // title: back to whose it is from a borrower, one that used it meanwhile and a thief; to nobody else by their word
+                    if !by_leave { None } else if other > 0 { Some(false) } else if who == 3 { None } else { Some(true) },
+                    // without leave (#246)
+                    (who == 3 && other == 0).then_some(no_worse),
+                    // a drone's word decides nothing (#188)
+                    (who == 5 && !gone).then_some(guardian),
+                    // an attacker may be moved as far as stopping it takes
+                    (who == 6 && other == 0).then_some(true),
+                    // want gives no title against whoever has the thing (#26, #237)
+                    (other == 2 && !gone && !word).then_some(false),
+                    // no new division before the count (#260)
+                    (other == 3 && !gone && !word).then_some(false),
+                    // whoever is sure may go by it (#156)
+                    gone.then_some(true),
+                ];
+                for (i, v) in old.iter().enumerate() {
+                    if v.is_some() && *v != as_written {
+                        *clashes.entry(i).or_insert(0u32) += 1;
+                    }
+                    if v.is_some() && mended.is_some() && *v != mended {
+                        return fail("mended", (who, other, facts, i));
+                    }
+                    if old[..i].iter().any(|w| w.is_some() && v.is_some() && w != v) {
+                        return fail("older rules", (who, other, facts, i));
+                    }
+                }
+                left += u32::from(mended.is_none() && old.iter().all(|v| v.is_none()));
+            }
+        }
+    }
+    if clashes.keys().copied().collect::<Vec<_>>() != [0, 1, 2, 3, 4, 5, 6] || left != 0 {
+        return fail("moving", (clashes, left));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5601,7 +5660,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 131] = [
+    let checks: [(&str, &str, fn() -> Check); 132] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5733,6 +5792,7 @@ pub fn report() -> String {
         ("worse off than if you had never come", "#264", if_you_had_never_come),
         ("whoever claims nothing", "#265", claims_nothing),
         ("must one alliance win", "#266", must_one_win),
+        ("#257 to #266 among the rules on conduct", "#267", rules_on_moving),
     ];
     for (what, result, check) in checks {
         out += &match check() {
