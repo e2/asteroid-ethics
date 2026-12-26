@@ -22438,3 +22438,26 @@ theorem one_idle_act {G : Type} (forbids : (G → Prop) → (G → Prop) → Pro
     exact e ▸ helps f a h)
 
 end AE.Refuse
+
+/-! ## Do alliances settle or fight? (#271)
+
+Two sides strike or hold. Whoever strikes one that holds gains `g`, and the one struck loses `l`; if both strike each loses `m`; if both hold, nothing changes. Each has put down `d`, which it loses if it strikes.
+* Without a deposit both ways may be steady: neither gains by striking first, nor by holding while it is struck (`both_steady`).
+* If the deposit is more than striking first gains, and than holding under attack costs beyond fighting back, holding is better whatever the other does (`better_to_hold`).
+* If each keeps the other's deposit, and the striker keeps what it has, equal deposits change nothing (`swapped`). A pledge that is worth more to its owner than to who keeps it does (`pledged`).
+* If the deposits come back only by the word of both, striking first still doesn't pay, but once struck one loses the deposit either way (`both_words`). -/
+
+namespace AE.Settle
+
+theorem both_steady (g l m : Int) (first : g ≤ 0) (struck : m ≤ l) : g ≤ 0 ∧ -l ≤ -m := ⟨first, by omega⟩
+
+theorem better_to_hold (g l m d : Int) (first : g < d) (back : l < m + d) : g - d < 0 ∧ -m - d < -l := by omega
+
+theorem swapped (g l m d : Int) : g - d + d = g ∧ -m - d + d = -m ∧ -l + 0 = -l := by omega
+
+/-- `v`: what a pledge is worth to its owner, `w` to whoever keeps it. -/
+theorem pledged (g l m v w : Int) (first : g < v - w) (back : l < m + (v - w)) : g - v + w < 0 ∧ -m - v + w < -l := by omega
+
+theorem both_words (g l m d : Int) (first : g < d) : g - d < 0 ∧ (-m - d < -l - d ↔ l < m) := by omega
+
+end AE.Settle

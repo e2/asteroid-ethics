@@ -875,3 +875,43 @@ pub(super) fn paused() -> Check {
     }
     Ok(cases)
 }
+
+/// Do alliances settle or fight? (#271). Two alike, each strikes or holds: every gain from striking first, loss when struck and loss when both strike up to six, and every deposit up to six, that is
+/// lost to a third, kept by the other side, or given back only by the word of both. Which outcomes are steady?
+pub(super) fn settle_or_fight() -> Check {
+    let mut cases = 0u64;
+    let (mut both, mut turned, mut swapped) = (0, 0, 0);
+    for code in 0..7i32.pow(3) {
+        let (g, l, m) = (code % 7 - 2, code / 7 % 7, code / 49);
+        // [a strikes][b strikes]: what a has from it
+        let pay = |own: i32, kept: i32, stuck: i32| [[0, -l - stuck], [g - own + kept, -m - own + kept]];
+        let steady = |p: [[i32; 2]; 2]| (p[0][0] >= p[1][0], p[1][1] >= p[0][1]); // both hold; both strike
+        let bare = steady(pay(0, 0, 0));
+        for d in 0..=6 {
+            cases += 1;
+            let third = steady(pay(d, 0, 0));
+            let each_others = steady(pay(d, d, 0));
+            let both_words = steady(pay(d, 0, d));
+            if each_others != bare {
+                return fail("equal deposits kept by each other", (g, l, m, d));
+            }
+            swapped += 1;
+            if g < d && l < m + d && third != (true, false) {
+                return fail("holding should be the only steady way", (g, l, m, d));
+            }
+            if g < d && (!both_words.0 || both_words.1 != (m <= l)) {
+                return fail("by the word of both", (g, l, m, d));
+            }
+            if d == 0 && bare == (true, true) {
+                both += 1;
+            }
+            if bare.1 && third == (true, false) {
+                turned += 1;
+            }
+        }
+    }
+    if both == 0 || turned == 0 || swapped != cases {
+        return fail("settle or fight", (both, turned, swapped));
+    }
+    Ok(cases)
+}
