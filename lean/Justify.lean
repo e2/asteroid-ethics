@@ -21967,3 +21967,22 @@ theorem joint_stays (share : R → T → Prop) (r q : R) (other : q ≠ r) (take
 theorem keeper_too (might : R → Prop) (kept_in : R → Prop) (rule : ∀ r, might r → kept_in r) (keeper : R) (m : might keeper) : kept_in keeper := rule keeper m
 
 end AE.Alone
+
+/-! ## Leave to go, among the rules on conduct (#257)
+
+"Whoever doesn't grant a norm may not be held to it" (#252, #256), as written, frees whoever can't grant one (`drone_goes`) and whoever attacks and grants nothing (`attacker_goes`). Read as "nobody is held without a ground of the table", it adds no verdict to the table and clashes with none (`no_more`). -/
+
+namespace AE.Six
+
+variable {R : Type}
+
+/-- **A drone would go**: it can't grant a norm yet, so none could be used to keep it with its guardian. -/
+theorem drone_goes (grants able held : R → Prop) (needs : ∀ r, grants r → able r) (rule : ∀ r, held r → grants r) (child : R) (c : ¬ able child) : ¬ held child := fun h => c (needs child (rule child h))
+
+/-- **An attacker would go**: defence and that rule can't both be had against one that grants nothing. -/
+theorem attacker_goes (grants attacks held : R → Prop) (defence : ∀ r, attacks r → held r) (rule : ∀ r, held r → grants r) (r : R) (a : attacks r) (n : ¬ grants r) : False := n (rule r (defence r a))
+
+/-- **No more than the table**: whoever may be held exactly where some ground is given may go exactly where none is. -/
+theorem no_more (ground held goes : R → Prop) (table : ∀ r, held r ↔ ground r) (leave : ∀ r, goes r ↔ ¬ ground r) (r : R) : ¬ (goes r ∧ held r) := fun ⟨g, h⟩ => (leave r).mp g ((table r).mp h)
+
+end AE.Six

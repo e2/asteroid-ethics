@@ -280,6 +280,7 @@ digraph premises {
   "#254" [fillcolor="#dddddd", color="#555555", label=<<b>#254</b><br/>By the other's own norm,<br/>or where it has none>];
   "#255" [fillcolor="#dddddd", color="#555555", label=<<b>#255</b><br/>Which division<br/>could rivals accept>];
   "#256" [fillcolor="#dddddd", color="#555555", label=<<b>#256</b><br/>One robot as a domain>];
+  "#257" [fillcolor="#dddddd", color="#555555", label=<<b>#257</b><br/>Leave to go among<br/>the rules on conduct>];
   j0 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#111111", color="#111111"];
   "argumentative justification" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
   "universality" -> j0 [color="#111111", penwidth=1.6, arrowhead=none];
@@ -1718,6 +1719,13 @@ digraph premises {
   "R35" -> j227 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   "R38" -> j227 [color="#2b62b5", penwidth=1.3, arrowhead=none];
   j227 -> "#256" [color="#2b62b5", penwidth=1.3];
+  j228 [shape=circle, label="", width=0.1, height=0.1, fixedsize=true, fillcolor="#2b62b5", color="#2b62b5"];
+  "R5" -> j228 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R25" -> j228 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R28" -> j228 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R31" -> j228 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  "R35" -> j228 [color="#2b62b5", penwidth=1.3, arrowhead=none];
+  j228 -> "#257" [color="#2b62b5", penwidth=1.3];
   "R18′" -> "R18" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "holders only" -> "R18′" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];
   "R7′" -> "R7" [color="#c0262d", style=dotted, penwidth=1.8, dir=both];

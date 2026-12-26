@@ -66,6 +66,10 @@ It isn't put out where it can't live if holding whoever sent it would do. It may
 
 **Who may resist.** What the tables permit nobody may stop, and what they don't anybody may, by these same tables. Being a guardian changes nothing in that.
 
+## Leaving (#256, #257)
+
+A robot may go, with what is its own, wherever nothing above permits it to be held. That it doesn't grant a norm is no reason to hold it, and none to let it go. A debt holds nobody. A drone goes where its guardian takes it.
+
 ## Duties to do something (#253)
 
 Most of the rules only forbid, and whoever keeps still keeps them. Three ask one to act: to leave what is another's, to look after whom one guards, and to pay what one owes.

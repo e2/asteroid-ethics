@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#256). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#257). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4851,6 +4851,67 @@ fn one_alone() -> Check {
     Ok(cases)
 }
 
+/// Leave to go among the rules on conduct (#257): #251-#256 beside the table of #248. A robot or a drone, that grants the norm it lives under or not, stays, goes with what is its own, goes with what is
+/// held together, or is at another's thing (by its own wrong, or by leave of the owner's norm, #254); it may be a danger, and may owe. May it be held? As written, and with the leave to go read as
+/// "no hold without a ground of the table".
+fn leave_to_go() -> Check {
+    let (mut cases, mut clashing) = (0u64, 0);
+    let mut clashes: std::collections::BTreeSet<(u32, u32)> = Default::default();
+    for code in 0..2 * 2 * 5 * 3 * 2 * 2u32 {
+        let (drone, grants) = (code % 2 == 1, code / 2 % 2 == 1);
+        let (act, danger) = (code / 4 % 5, code / 20 % 3);
+        let (owes, guards) = (code / 60 % 2 == 1, code / 120 == 1);
+        // a drone grants nothing, owes nothing and takes nothing on; only a drone has a guardian
+        if drone && (grants || owes || act == 4) || guards && !drone {
+            continue;
+        }
+        cases += 1;
+        let base = Facts { on: u8::from(drone), guards, why: 0, is: 0, doing: u8::from(drone), stake: 3, may_die: false, dies: false, worse: 0, barred: false, milder: false, clear: true, force: 0 };
+        let mut says: Vec<(u32, bool)> = vec![];
+        if danger > 0 {
+            says.push((248, one_rule(&Facts { is: 2 - danger as u8, ..base })));
+        }
+        if act == 2 || act == 3 {
+            // what is another's, or held together, it is kept off
+            says.push((248, one_rule(&Facts { why: 1, stake: 0, ..base })));
+        }
+        if guards {
+            says.push((188, true));
+        }
+        if act == 4 && danger == 0 {
+            says.push((254, false));
+        }
+        if owes && act < 2 && danger == 0 {
+            // a debt is met from goods, and not by holding
+            says.push((18, false));
+        }
+        let ground = says.iter().any(|s| s.1);
+        let mended = [says.clone(), if ground { vec![] } else { vec![(256, false)] }].concat();
+        // as written: who doesn't grant the norm isn't held to it, whoever it is and whatever it does
+        if !grants {
+            says.push((256, false));
+        }
+        for (list, written) in [(&says, true), (&mended, false)] {
+            let (yes, no): (Vec<(u32, bool)>, Vec<(u32, bool)>) = list.iter().copied().partition(|s| s.1);
+            if !yes.is_empty() && !no.is_empty() {
+                if !written {
+                    return fail("clash when mended", (code, yes, no));
+                }
+                clashing += 1;
+                clashes.extend(yes.iter().flat_map(|a| no.iter().map(move |b| (a.0, b.0))));
+            }
+        }
+        if mended.is_empty() {
+            return fail("nothing said", code);
+        }
+    }
+    let pairs: Vec<_> = clashes.into_iter().collect();
+    if pairs != [(188, 256), (248, 256)] || (cases, clashing) != (84, 46) {
+        return fail("which rules clash", (cases, clashing, pairs));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5135,7 +5196,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 121] = [
+    let checks: [(&str, &str, fn() -> Check); 122] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5257,6 +5318,7 @@ pub fn report() -> String {
         ("by the other's own norm, or none", "#254", by_its_own_norm),
         ("which division rivals could accept", "#255", a_division),
         ("one robot as a domain", "#256", one_alone),
+        ("leave to go, among the rules", "#257", leave_to_go),
     ];
     for (what, result, check) in checks {
         out += &match check() {
