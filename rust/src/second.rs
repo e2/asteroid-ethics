@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#260). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#261). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -5030,6 +5030,49 @@ fn before_the_count() -> Check {
     Ok(cases)
 }
 
+/// Alliances one may leave (#261). Up to six domains of one unit each, an attacker of `a`, what coming costs, and a deposit that is lost by staying away. Which sets of comers are steady, that is, nobody
+/// in or out of them does better by changing alone? A domain that falls loses five.
+fn allies() -> Check {
+    const WORTH: i32 = 5;
+    let mut cases = 0u64;
+    // over all: held in every steady set, in some, in none; and by standing alone
+    let (mut always, mut some, mut never, mut too_big, mut alone) = ([0, 0], [0, 0], [0, 0], 0, 0);
+    for (n, a) in (2..=6i32).flat_map(|n| (1..=8i32).map(move |a| (n, a))) {
+        for (cost, deposit) in (1..=2i32).flat_map(|c| (0..=3i32).map(move |d| (c, d))) {
+            cases += 1;
+            let pays = |comers: i32, comes: bool| (if comers >= a { WORTH } else { 0 }) - if comes { cost } else { deposit };
+            // by how many come: all are alike
+            let steady: Vec<i32> = (0..=n).filter(|k| (*k == 0 || pays(*k, true) >= pays(*k - 1, false)) && (*k == n || pays(*k, false) >= pays(*k + 1, true))).collect();
+            if steady.is_empty() {
+                return fail("none is steady", (n, a, cost, deposit));
+            }
+            let held = steady.iter().filter(|k| **k >= a).count();
+            let kind = usize::from(deposit > cost);
+            if a > n {
+                too_big += 1;
+                if held > 0 {
+                    return fail("too big", (n, a));
+                }
+            } else if held == steady.len() {
+                always[kind] += 1;
+            } else if held > 0 {
+                some[kind] += 1;
+            } else {
+                never[kind] += 1;
+            }
+            // with a deposit above the cost all come, and nothing else is steady
+            if kind == 1 && steady != [n] {
+                return fail("with a deposit", (n, a, cost, deposit, steady));
+            }
+        }
+        alone += u32::from(a == 1);
+    }
+    if (always, some, never, too_big, alone) != ([25, 60], [75, 0], [0, 0], 160, 5) {
+        return fail("alliances", (cases, always, some, never, too_big, alone));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5314,7 +5357,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 125] = [
+    let checks: [(&str, &str, fn() -> Check); 126] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5440,6 +5483,7 @@ pub fn report() -> String {
         ("whoever denies the model", "#258", deniers),
         ("when it attacks again", "#259", again),
         ("before the count", "#260", before_the_count),
+        ("alliances one may leave", "#261", allies),
     ];
     for (what, result, check) in checks {
         out += &match check() {

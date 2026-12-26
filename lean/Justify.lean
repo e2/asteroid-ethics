@@ -22072,3 +22072,31 @@ theorem left_out (there known has : R → Prop) (count : ∀ r, has r → known 
 theorem still_before {W : Type} (may_be : W → Prop) (missing : W → R → Prop) (done : Prop) (sure : done → ∀ w, may_be w → ∀ r, ¬ missing w r) (w : W) (k : may_be w) (r : R) (m : missing w r) : ¬ done := fun d => sure d w k r m
 
 end AE.Before
+
+/-! ## Alliances one may leave (#261)
+
+Each domain has one unit of strength, an attacker has `a`.
+* If each stands alone and `a` is more than one, any number of them fall one after the other (`one_by_one`).
+* A power that may make all come has no more to send than an alliance to which all come (`no_stronger`).
+* Where the others are enough without one, it does better to stay at home (`stays_home`), unless a deposit is lost that is worth more than coming costs (`deposit_brings`).
+* An alliance strong enough to hold off two is stronger than one that leaves it (`over_the_leaver`). -/
+
+namespace AE.Allies
+
+/-- **One by one**: an attacker stronger than each, and not weakened by the ones it beat, takes them all. -/
+theorem one_by_one (strength : Nat → Nat) (a : Nat) (weak : ∀ i, strength i < a) (falls : Nat → Prop) (alone : ∀ i, (∀ j, j < i → falls j) → strength i < a → falls i) (i : Nat) : falls i :=
+  Nat.strongRecOn (motive := falls) i fun i ih => alone i ih (weak i)
+
+/-- **No stronger**: whoever is made to come is one of those that could have come. -/
+theorem no_stronger (l : List Nat) (comes : Nat → Bool) : (l.filter comes).length ≤ l.length := List.length_filter_le comes l
+
+/-- **Stays at home**: where the domain is held whether one comes or not, coming only costs. -/
+theorem stays_home (worth cost : Nat) (some_ : 0 < cost) (enough : cost ≤ worth) : worth - cost < worth := by omega
+
+/-- **The deposit brings it**: what is lost by staying away is more than what coming costs. -/
+theorem deposit_brings (worth cost deposit : Nat) (more : cost < deposit) (has : deposit ≤ worth) : worth - deposit < worth - cost := by omega
+
+/-- **Over the one that leaves**: what is left of an alliance of three or more is stronger than it. -/
+theorem over_the_leaver (members : Nat) (some_ : 3 ≤ members) : 1 < members - 1 := by omega
+
+end AE.Allies
