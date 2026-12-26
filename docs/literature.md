@@ -1214,6 +1214,21 @@ Read in part, in two old translations that are free to use: the *Groundwork* in 
 | KT12 | Against Beccaria: nobody is punished "because he has willed to be punished", but for having willed a punishable act; if it rested on his promise he would be his own judge (pp. 201–202) | A | **agrees**: punishment can't rest on the wrongdoer's consent (`no_way_out`, #217) |
 | KT13 | The head of the state can't be punished (p. 194); where very many are guilty the sovereign may spare them "as a case of Necessity" (pp. 200–201) | A | **discrepancy**, with KT10 and KT3 as much as with the model (`nobody_above`, `spares_none`) |
 
+## Otsuka, "Saving Lives, Moral Theory, and the Claims of Individuals" (2006)
+
+*Philosophy & Public Affairs* 34(2): 109–135. Read in full on 26 December 2026, for #251. It asks whom to save when not all can be saved, and tests answers by whether they fit our judgments of cases. The model has no duty to save (R31), and asks what an act may do to those it touches; so what carries over is how claims may be weighed. Rows are OT1–OT6.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| OT1 | A theory that admits only the claims of single persons can't explain why the greater number should be saved, against "moral fixed points" | 110, 118–126 | A | **doesn't reach the model**: it has no such duty to explain, and doesn't take judgments of cases as fixed (#251) |
+| OT2 | Taurek's equal chances don't ignore the third person: to toss a coin gives everyone "the highest possible equal chance" | 111–118 | A | **agrees**: not to add up isn't to pass anyone over; #249 asks of each |
+| OT3 | Adding up can't explain why no number of mild headaches outweighs one torment, nor can infinite values mend it; a function made to fit would be "gerrymandered rather than explanatory" | 127–128 | A | **agrees**: `small_ones` (#251); the rival has to keep to like losses, and that is put in |
+| OT4 | To say that some claims "collectively override" others may only restate the verdict it should explain | 132–133 | A | **agrees**: the same limit, said of a rule by consent |
+| OT5 | Whoever asks that a rule be justified to each, so that the many can't override one, has the same reason not to let claims be added up: else "that very same tyranny" comes in "through the back door" | 129–130 | A | **the best support for #251 so far**: the model asks what may be done to somebody (R18, R20) for that reason |
+| OT6 | The method of fitting principles to cases, which he prefers, has to show that it leads to no "choice-defeating cycle" itself | 134, n. 43 | A | **so it isn't an objection to one side alone**; #249 always leaves a choice (`some_choice`) |
+
+What it adds: the adding side has the same trouble with cycles as the other, and the reason for asking each is the reason for asking that a rule hold for each.
+
 ## Not yet read
 
 Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comment; "The Reasons We Can Share" (*Social Philosophy and Policy* 10(1), 1993), where her reply (p. 222) sends the reader for public reasons; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
