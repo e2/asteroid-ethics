@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#259). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#260). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -4990,6 +4990,46 @@ fn again() -> Check {
     Ok(cases)
 }
 
+/// Before the count (#260). A count takes three rounds of undisturbed use of some place, while another wants it: nothing may be used before the day, everything by anybody, or a use that has begun goes on.
+/// Then a world with up to six robots, some of them not known to those that count: how much of what somebody rightly took has to go back when one that was there turns up, and by first use.
+fn before_the_count() -> Check {
+    let mut cases = 0u64;
+    let mut done = [0u32; 3];
+    for wants in 0..64u32 {
+        for rule in 0..3 {
+            cases += 1;
+            // each round the one that counts goes on, unless it may not, or another comes and may take the place
+            let mut run = 0;
+            let mut best = 0;
+            for round in 0..6 {
+                let disturbed = wants >> round & 1 == 1;
+                run = match rule { 0 => 0, 1 if disturbed => 0, _ => run + 1 };
+                best = best.max(run);
+            }
+            done[rule] += u32::from(best >= 3);
+        }
+    }
+    if done[0] != 0 || done[2] != 64 || done[1] >= 64 {
+        return fail("who can count", done);
+    }
+    let (mut goes_back, mut left_out, mut fine, mut by_first) = (0, 0, 0, 0);
+    for (there, known, total) in (1..7u32).flat_map(|t| (1..=t).flat_map(move |k| (1..13u32).map(move |u| (t, k, u)))) {
+        cases += 1;
+        let (taken, right) = (total / known, total / there);
+        // the unknown get nothing, or what was shared out has to be shared again
+        goes_back += u32::from(taken > right);
+        left_out += u32::from(there > known && right > 0);
+        fine += u32::from(there == known);
+        // by first use each thing is one's that used it, however many there are: only an earlier user of the same thing could ask
+        let users: Vec<u32> = (0..total).map(|t| t % known).collect();
+        by_first += u32::from(users.iter().any(|u| *u >= known));
+    }
+    if (done[1], goes_back, left_out, fine, by_first) != (20, 143, 125, 72, 0) {
+        return fail("the count", (cases, done, goes_back, left_out, fine, by_first));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5274,7 +5314,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 124] = [
+    let checks: [(&str, &str, fn() -> Check); 125] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5399,6 +5439,7 @@ pub fn report() -> String {
         ("leave to go, among the rules", "#257", leave_to_go),
         ("whoever denies the model", "#258", deniers),
         ("when it attacks again", "#259", again),
+        ("before the count", "#260", before_the_count),
     ];
     for (what, result, check) in checks {
         out += &match check() {

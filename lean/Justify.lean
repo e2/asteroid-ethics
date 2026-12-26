@@ -22046,3 +22046,29 @@ theorem always_freed {R : Type} (danger : R → Nat) (each : Nat) (some_ : 0 < e
 theorem no_cost_does {R : Type} (free_ : Nat → Prop) (risked asked : R → Prop) (rule : ∀ c, free_ c → ∀ r, risked r → asked r) (r : R) (k : risked r) (n : ¬ asked r) (cost : Nat) : ¬ free_ cost := fun f => n (rule cost f r k)
 
 end AE.Again
+
+/-! ## Before the count (#260)
+
+A start with a day, equal shares or any other, has to be counted, by somebody, at some time.
+* If nothing may be used until the day, no day ever comes by what is permitted (`no_day`).
+* Whoever was there and isn't known makes each share too large (`one_more`), and a count of those that are known leaves it out against the rule of the count itself (`left_out`).
+* So long as somebody might be uncounted, a rule that waits for the count goes on waiting (`still_before`). -/
+
+namespace AE.Before
+
+variable {R : Type}
+
+/-- **No day**: to count is to act, before the day is there; if nothing may be used till then, nobody may count. -/
+theorem no_day (may counts : Nat → Prop) (day : Nat) (uses : ∀ t, counts t → may t) (shut : ∀ t, t ≤ day → ¬ may t) : ¬ ∃ t, t ≤ day ∧ counts t := fun ⟨t, b, c⟩ => shut t b (uses t c)
+
+/-- **One more**: a share that is just right for `n` is too large as soon as one more was there. -/
+theorem one_more (share n total : Nat) (some_ : 0 < share) (right : share * n = total) : total < share * (n + 1) := by
+  rw [Nat.mul_add, Nat.mul_one, right]; omega
+
+/-- **Left out**: "a share to each that was there", counted over those that are known, isn't followed if somebody was there unknown. -/
+theorem left_out (there known has : R → Prop) (count : ∀ r, has r → known r) (q : R) (t : there q) (u : ¬ known q) : ¬ ∀ r, there r → has r := fun all => u (count q (all q t))
+
+/-- **Still before**: if the count is done only when surely nobody is missing, and somebody may be missing in some way things may be, it isn't done. -/
+theorem still_before {W : Type} (may_be : W → Prop) (missing : W → R → Prop) (done : Prop) (sure : done → ∀ w, may_be w → ∀ r, ¬ missing w r) (w : W) (k : may_be w) (r : R) (m : missing w r) : ¬ done := fun d => sure d w k r m
+
+end AE.Before

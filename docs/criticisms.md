@@ -495,6 +495,8 @@ taken by one that has plenty.
 
 **An equal start, then title (#212).** This rival stands, and it does better than first possession by whoever is there and slow (`present_served`, `quick_takes_all`). But it has to say who counts. Those there on the day: then whoever comes a day later has nothing, whatever it did (`by_arrival`), so being first decides after all. All who will ever come: then no taking is safe (`no_safe_take`). All so far: then it is the cap that falls. And while things are still being found, no act marks the day (`which_day`). So it doesn't do without chance or precedence, and R31 stays the choice between the two.
 
+**Before any count (#260).** An equal start has to be counted by somebody, and until then something may be used, or nobody could count (`no_day`), and a use that was begun goes on, or the count could be stopped. That is first use, and the egalitarian uses it too. It lasts until the count is surely complete (`still_before`), which in a world with unknown others it never is. In a closed world, where all are known, the equal start stands as before.
+
 **Need against surplus (#200).** For what is already held, one form of need stands as well: whoever lacks what it needs takes from somebody that can do without. It is steady (`steady`) and contradicts nothing. Its price: it drains whoever saves (`drained`); nobody surely can do without unless what it may yet need has a bound
 (`no_bound`); and it can't say why one that can spare must give and not another (`why_me`), so it ends in a levy that somebody has to set. Against need that is plain, through no fault, and faces more than anybody could ever use, there is only R31.
 
