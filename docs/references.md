@@ -60,6 +60,7 @@ another author's report, named).
 | Korsgaard1996 | Korsgaard, C. M., with G. A. Cohen, R. Geuss, T. Nagel and B. Williams (1996). *The Sources of Normativity.* Ed. O. O'Neill. Cambridge: Cambridge University Press. | part | a copy of the book; the pages are listed in literature.md |
 | Locke1689 | Locke, J. (1689). *Second Treatise of Government.* | part (§§25–32) | checked against the Project Gutenberg text |
 | Korsgaard2022 | Korsgaard, C. M. (2022). "Thinking in Good Company." The John Dewey Lecture, Eastern Division of the American Philosophical Association, 13 January 2022. | full | the author's typescript, 27 pages |
+| Kukathas2003 | Kukathas, C. (2003). *The Liberal Archipelago: A Theory of Diversity and Freedom.* Oxford: Oxford University Press. | part (the pages listed in literature.md, KU1–KU9) | checked 2026-12-26 against the title page of a scan of the 2007 paperback |
 | MC2006 | Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of Libertarian Studies* 20(2): 53–64. | full | checked against Avalos 2026's and Kinsella's bibliographies, not the PDF |
 | Nagin2013 | Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. | via NIJ (2016) | checked 2026-12-17 against a library catalogue; NIJ gives 199–264 |
 | Nozick1974 | Nozick, R. (1974). *Anarchy, State, and Utopia.* New York: Basic Books; Oxford: Blackwell. | part (pp. 15–17, 108–109, 174–182) | checked against a PDF of the Blackwell edition |

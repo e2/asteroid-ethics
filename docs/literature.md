@@ -1287,6 +1287,25 @@ Trans. C. Lenhardt and S. W. Nicholsen. Read on 26 December 2026 for #265: pp. 8
 
 What it adds: he sees the way out, and closes it with a fact about how people live. The model leaves it open and says where it leads.
 
+## Kukathas, *The Liberal Archipelago* (2003)
+
+Oxford University Press; a scan of the paperback (2007) with searchable text. Read for rival norms side by side and for leaving (#252, #255, #256): pp. 22–25, 28–29, 36–39, 95–97, 103–117, 131–133, 136–137, 140–147, 264–268. Not read: chapters 2, 5 and 6 and the rest of 3 and 4, on
+human nature, culture, nations and equality between groups. Society is pictured as islands in "a sea of mutual toleration" (22), with no authority over them all. Rows are KU1–KU9.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| KU1 | Where consciences differ and neither may do violence to the other, "the only way in which differing consciences can act is to go their separate ways" | 115–116 | A | **the same place by another road**. Here it is who asks to be let alone that grants it to all that ask (`asks_grants`, #252). His premise is about conscience and ours about asking, and his reaches somebody that holds a norm and asks for nothing |
+| KU2 | Who has to leave, and who keeps the property, are "essentially separate questions"; the terms of parting "cannot be settled as a matter of fundamental right because what is fundamentally right is what is in dispute" | 37, 116 | A | **he names the gap that #252 found**: domains apart don't say who has what (`any_division`). #255 goes one step on: whoever asks for a domain asks for one that others' acts don't change (`kept`), so after the start it is title, and only the start stays open |
+| KU3 | A group's authority rests on "the acquiescence of its members"; they have an "inalienable right to leave", even if that destroys it, together or alone | 96–97 | A | **agreed** (`least_is_one`, `down_to_one`, #256). We don't rest a rule's authority on acquiescence, since silence agrees to nothing (`no_way_out`, #217) |
+| KU4 | Leaving may cost very much, and one is free to leave all the same: cost bears on the decision and not on the freedom. Hutterites "must leave with nothing". But there has to be somewhere to go, "other associations which will accept them" | 25, 107–112 | A | **agreed that a cost is no force**, and that the price is real (#256, *the price*). *Differs where there is nowhere to go:* he makes that a condition of a liberal society and doesn't say who has to meet it. Here nobody is owed an island (#154), staying then agrees to nothing, and nobody may be put out to die (#157) |
+| KU5 | Fatima, who never chose her village's life and never thought of leaving, is free: "a free society ... is not a society of choosers" | 113 | A | **outside**: we ask whether somebody is held, and not whether it is free. It isn't held. That it never chose means that it agreed to nothing (#256) |
+| KU6 | Barry's objection, that this leaves children to their parents' cruelty: the norms of the communities around restrain them, and a state that may step in won't stop at what is needed. He grants that some groups will uphold harm to children | 140–147 | C | **differs, and it is the main difference.** Here a domain is over things and not over those in it (#256): a drone has the same protection on every island (#187, #188), and anyone may stop an attack on it (#36). So the line that Barry says can't be drawn is at irreversible harm. *His worry is met in part:* it is a floor and no authority, and it gives nobody leave to raise the child better |
+| KU7 | No standard of justice stands over the islands; and freedom of conscience includes "the right to reject freedom of conscience as a value" | 116–117, 266 | B | **not quite, by his own text**: that nobody may be kept from leaving binds every island, also one that denies it. It is what `borders_too` says (#252): whoever forces nothing undecided on anybody can't keep a border either, so something has to hold for all. In the model that is the body (R38), and he has it as the right to leave |
+| KU8 | "The decentralization of tyranny is to be preferred", since absolute power corrupts absolutely | 137 | A | **agreed as a reason to keep one's leave to go**, and no proof of a right: apart never does worse at the worst, and better if the rest can hold off the one that went bad (#256) |
+| KU9 | The sphere between communities is like a commons, "unowned but governed by norms" that grow from dealing with one another, and more than a balance of power | 131–133 | A | **close** to what is left to conventions (C1–C15, [without-agreement.md](without-agreement.md)). He draws no line between what holds without agreement and what grows from it, which is where KU7 pinches |
+
+What it adds: no result had to be withdrawn. He gets to rival norms side by side from conscience alone, without property, and says plainly that he has no answer to who keeps what. That is the question #255 takes up. The difference that matters is on children: he trusts a common floor less than he fears the islands without one.
+
 ## Not yet read
 
 Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comment; "The Reasons We Can Share" (*Social Philosophy and Policy* 10(1), 1993), where her reply (p. 222) sends the reader for public reasons; *Self-Constitution*; and *Fellow Creatures* (2018), on animals, which bears on criticism 9. Enoch, "Agency, Shmagency" (*Philosophical Review* 115(2), 2006: 169–98)
@@ -1377,7 +1396,7 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 
 **Wanted most (26 December 2026),** for the results of #251–#263. Not read here, and nothing is cited from them:
 - *An equal start:* Steiner, *An Essay on Rights* (1994; in hand as a scan without text, so it can't be searched); Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000; only the table of contents is in hand); Cohen, *Self-Ownership, Freedom, and Equality* (1995).
-- *Rival norms side by side, and leaving (#252, #256):* Kukathas, *The Liberal Archipelago* (2003); Beran, "A Liberal Theory of Secession" (1984); Buchanan, *Secession* (1991).
+- *Rival norms side by side, and leaving (#252, #256):* Kukathas (2003) has been read since, KU1–KU9; Beran, "A Liberal Theory of Secession" (1984); Buchanan, *Secession* (1991).
 - *Alliances (#261):* Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
 - *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Otsuka, "Skepticism about Saving the Greater Number" (2004); Parfit, "Justifiability to Each Person" (2003).
 
