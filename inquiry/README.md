@@ -161,7 +161,7 @@ They hold for whoever takes part in looking for such an ethic. They follow from 
 6. **Don't ask others to stop looking** unless you have shown that there is nothing to find. You may ask them to look *in another way*, if theirs wrongs somebody.
 7. **Unanswered isn't refuted, and dismissed isn't false.** What changes nothing now is kept in a list, since it may show where to look, and may be shown later.
 8. **The same goes for the defence.** "You haven't refuted it" doesn't show that a proposal is right, and gives nobody leave to force it on others. To call a proposal certain, basic or finished blocks the search as much as to say that nothing can be found; of the four ways in which Peirce says that inquiry is blocked, three are a proposer's ([literature](literature.md)).
-9. **A named weak spot frees nobody until a flaw is shown.** It asks for an answer, once. Whoever has others wait for its search has to search, and may take the suspicion back at any time ([exchange.md](exchange.md); the waiting is a proposal).
+9. **A named weak spot frees nobody until a flaw is shown.** It asks for an answer, once. Whoever has others wait for its search has to search, and may take the suspicion back at any time ([exchange.md](exchange.md); the waiting is a proposal, confirmed by the author). An answer counts for all who ask, not only for the one that got it.
 
 ## Four ideas that didn't hold up, or only in part
 

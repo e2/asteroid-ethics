@@ -136,6 +136,27 @@ fn ends() -> Vec<[u64; 2]> {
     n
 }
 
+/// For whom does an answer count?
+const ANSWERED: [(&str, fn(&[(usize, usize)], (usize, usize)) -> bool); 3] = [
+    ("only for the asking it was given to", |_, _| false),
+    ("for the critic that asked", |before, now| before.contains(&now)),
+    ("for everybody", |before, now| before.iter().any(|b| b.1 == now.1)),
+];
+const ASKINGS: usize = 6;
+const PLACES: usize = 2;
+
+/// The most waits that `critics` can bring about by naming `PLACES` spots, in turns and again and again, if every question is answered at once.
+fn most_waits(answered: fn(&[(usize, usize)], (usize, usize)) -> bool, critics: usize) -> usize {
+    let kinds = critics * PLACES;
+    (0..kinds.pow(ASKINGS as u32))
+        .map(|code| {
+            let asked: Vec<(usize, usize)> = (0..ASKINGS as u32).map(|i| code / kinds.pow(i) % kinds).map(|k| (k / PLACES, k % PLACES)).collect();
+            (0..ASKINGS).filter(|i| !answered(&asked[..*i], asked[*i])).count()
+        })
+        .max()
+        .unwrap()
+}
+
 pub fn report() -> String {
     let mut all = 0u64;
     points(&mut |_| all += 1);
@@ -149,6 +170,7 @@ pub fn report() -> String {
     table("When is one no longer held to what rests on the spot?", &["frees from sound", "holds to flawed", "turns on a word"], RELEASE.iter().zip(releases()).map(|(r, n)| (r.0, n.to_vec())).collect());
     table("When must wait what can't be undone?", &["nobody looks", "was answered", "flaw, unanswered", "flaw, a premise"], WAIT.iter().zip(waits()).map(|(r, n)| (r.0, n.to_vec())).collect());
     table("What ends the critic's task?", &["nothing can", "critic can't"], ENDS.iter().zip(ends()).map(|(r, n)| (r.0, n.to_vec())).collect());
+    table("How often can critics make all wait? (2 spots, named 6 times, each answered at once)", &["1 critic", "2 critics", "3 critics"], ANSWERED.iter().map(|a| (a.0, (1..4).map(|c| most_waits(a.1, c) as u64).collect())).collect());
     o
 }
 
@@ -183,6 +205,13 @@ mod tests {
     fn the_task_needs_a_way_out() {
         let e = ends();
         assert!(e[0][0] > 0 && e[1][0] == 0 && e[1][1] > 0 && e[2] == [0; 2]);
+    }
+
+    #[test]
+    fn taking_turns_gains_nothing_if_an_answer_counts_for_all() {
+        for c in 1..4 {
+            assert_eq!(ANSWERED.map(|a| most_waits(a.1, c)), [ASKINGS, ASKINGS.min(c * PLACES), PLACES]);
+        }
     }
 
     #[test]

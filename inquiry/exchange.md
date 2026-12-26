@@ -1,6 +1,6 @@
 # A criticism over time
 
-[README.md](README.md) asks what a criticism changes once something is *shown*. Here somebody names a weak spot, looks into it, and finds something or doesn't, while the other side answers, mends, or only talks. What is everybody held to meanwhile? Most of the rules compared here are the author's proposals (26 December 2026).
+[README.md](README.md) asks what a criticism changes once something is *shown*. Here somebody names a weak spot, looks into it, and finds something or doesn't, while the other side answers, mends, or only talks. What is everybody held to meanwhile? Most of the rules compared here are the author's proposals (26 December 2026). What it means that *no* proposal is decisive, and whether rivals should then live apart, is taken up in [#252](../docs/premises.md).
 
 **The answer in short.**
 
@@ -38,6 +38,12 @@ What ends the critic's task?
   only a finding                                     6412             6412
   a finding or an answer                                0             6412
   either, or taking it back                             0                0
+
+How often can critics make all wait? (2 spots, named 6 times, each answered at once)
+                                                 1 critic        2 critics        3 critics
+  only for the asking it was given to                   6                6                6
+  for the critic that asked                             2                4                6
+  for everybody                                         2                2                2
 ```
 
 `cargo run --release -- exchange` prints this.
@@ -66,6 +72,11 @@ What ends the critic's task?
 
 **11. Since all this may change at a moment's notice,** it is prudent to do what is right whichever way an open question goes, and to put off what can't be undone. As a counsel that holds always. As something that others may ask, it holds only as in 3.
 
+**12. Several critics.** Can they make everybody wait for ever by taking turns? If each may ask for its own answer, a crowd can: with every critic more there is more waiting. So *an answer counts for everybody,* and not only for whoever asked. That follows from the README: a reason is the same whoever gives or gets it. Then there are at most as many waits as there are spots, however many ask. *An answer may bring new spots,* since a proof has steps. It is the defender that decides how many: "that is a premise" brings none.
+If the defender *doesn't* answer, critics may hand the search on to each other, and all wait as long as one of them really looks. That is no abuse, since one word would end it. Nor may a new critic be sent off because others asked before: whoever *shows* a flaw is heard at any time.
+
+**13. May one answer by silence?** Not by the rule that is left. Godden and Walton say of a question what is said here: that it has to be answered, that the answer may be short, and that it then falls to the questioner to show that it won't do ([literature](literature.md)). The waiting is more than they say.
+
 ## So everybody is under some norm of the search
 
 | Who | Held to |
@@ -84,6 +95,6 @@ What ends the critic's task?
 
 ## Limits
 
-- One spot at a time, one critic, one defender, six moves. That an answer is a good one, and that somebody really looks, are inputs; whether it really looks may be hard to tell from outside.
-- That waiting is owed at all is a *proposal*: it rests on weighing what can't be undone against what can, which the README doesn't suppose. *Not yet confirmed.* Whoever drops it keeps points 1, 2 and 6–10.
+- One spot at a time, one defender, six moves; several critics only in how often they can make all wait. That an answer is a good one, and that somebody really looks, are inputs; whether it really looks may be hard to tell from outside.
+- That waiting is owed at all is a *proposal*: it rests on weighing what can't be undone against what can, which the README doesn't suppose. *Confirmed* (the author, 26 December 2026). Whoever drops it keeps points 1, 2 and 6–10.
 - How long an honest search may take isn't settled. The defender can end the waiting by answering, and whoever has no answer to a definite question has a reason to wait.
