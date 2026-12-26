@@ -22674,3 +22674,31 @@ theorem proviso_refuses (plenty : R → Prop) (x : R) (p : plenty x) (n k : Nat)
   fun l => absurd (l rfl x p) (Nat.not_lt.2 short)
 
 end AE.Before
+
+/-! ## Leave that ends when it is told (#276)
+
+How much of R23 does #273 need, and is there something behind it? `P s`: another may take what `x` uses while `x` is silent, has been told, or contests it.
+* Only the weaker form is needed: that leave to take what somebody uses doesn't end because that one contests it (`weak_is_enough`).
+* That follows if one may say beforehand what one is about to do, and the other, once told, may answer (`weak_form`). With what #273 grants to whoever argues, there is then no leave at all (`no_secret_leave`).
+* So whoever refuses it has a leave that ends by being told, or one that is told and shuts its ears (`only_by_surprise`). -/
+
+namespace AE.Told
+open AE.Begun
+
+inductive S | silent | told | contests
+
+theorem weak_form (P : S → Prop) (announced : P .silent → P .told) (answered : P .told → P .contests) (may : P .silent) : P .contests := answered (announced may)
+
+theorem no_secret_leave (P : S → Prop) (announced : P .silent → P .told) (answered : P .told → P .contests) (finish : ¬ P .contests) : ¬ P .silent ∧ ¬ P .told :=
+  ⟨fun k => finish (weak_form P announced answered k), fun k => finish (answered k)⟩
+
+theorem only_by_surprise (P : S → Prop) (finish : ¬ P .contests) (_may : P .silent) : ¬ P .told ∨ (P .told ∧ ¬ P .contests) := by
+  by_cases k : P .told
+  · exact .inr ⟨k, finish⟩
+  · exact .inl k
+
+theorem weak_is_enough {R C : Type} (L : Law R C) (f : Finishes L) (A : R → Prop) (h : List (E R C)) (x y : R) (l : List (E R C)) (q : E.quit x ∉ l) (ne : y ≠ x)
+    (own : L A h x → L (fun z => A z ∨ z = x) h x) (weak : L A (l ++ .use x :: h) y → L (fun z => A z ∨ z = x) (l ++ .use x :: h) y) (may : L A h x) : ¬ L A (l ++ .use x :: h) y :=
+  fun k => ne ((f _ h x (.inr rfl) (own may) l q y).1 (weak k))
+
+end AE.Told

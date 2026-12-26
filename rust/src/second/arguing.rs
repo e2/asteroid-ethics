@@ -882,3 +882,31 @@ pub(super) fn can_be_refused() -> Check {
     }
     Ok(cases)
 }
+
+/// Leave that ends when it is told (#276). A rule says whether another may take what somebody uses, by how that one is (asleep, awake and silent, told of it and quiet, contesting it) and by which of the two is in want: 65536
+/// rules. All that let whoever contests go on are taken. How many still give leave if one may say first what one is about to do, and the other may answer?
+pub(super) fn leave_untold() -> Check {
+    let (mut cases, mut finishing, mut open, mut surprise, mut deaf) = (0u64, 0, 0, 0, 0);
+    for rule in 0..=u16::MAX {
+        cases += 1;
+        let may = |state: u16, want: u16| rule >> (4 * state + want) & 1 == 1;
+        if (0..4).any(|w| may(3, w)) {
+            continue;
+        }
+        finishing += 1;
+        // what may be done to one asleep or silent may be done once it has been told; what may be done to one told, once it answers
+        let announced = (0..4).all(|w| (!may(0, w) || may(2, w)) && (!may(1, w) || may(2, w)));
+        let answered = (0..4).all(|w| !may(2, w) || may(3, w));
+        let gives = (0..3).any(|s| (0..4).any(|w| may(s, w)));
+        match (announced && answered, gives) {
+            (true, true) => open += 1,
+            (false, true) if !announced => surprise += 1,
+            (false, true) => deaf += 1,
+            _ => {}
+        }
+    }
+    if finishing != 4096 || open != 0 || surprise + deaf != 4095 || surprise == 0 || deaf == 0 {
+        return fail("leave that is told", (finishing, open, surprise, deaf));
+    }
+    Ok(cases)
+}
