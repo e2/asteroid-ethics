@@ -55,7 +55,7 @@ Search log:
 model, and "discrepancy" means that the two differ, not that the author objects to AE. By the text read:
 - *defending or developing AE*: Hoppe, Kinsella, Van Dun, Eabrasu (2009), Block, Slenzok, Dominiak (2019, on title only; 2023), Theodoro,
   Kalinov, Graf, Gamrot (2025, on title only), and Kheir, who criticises one step and repairs it;
-- *objecting to it*: Murphy and Callahan, Long, Brennan, Frederick, Young, Ashbach, Stayton, Avalos, Juruś;
+- *objecting to it*: Murphy and Callahan, Long, Brennan, Frederick, Friedman (1988), Young, Ashbach, Stayton, Avalos, Juruś;
 - *neither, but next to it*: Kant, Gewirth, Beyleveld, Pilon, Habermas, Forst, Simmons, Nine, Friedman (1994), Wollen, Armoutidis, the formalisations.
 
 Where a source speaks of punishment, its claim is restated in the model's terms (glossary.md): **late
@@ -1025,6 +1025,31 @@ organ used by two wills at once is exactly what that excludes. A good held by tw
 bodies is modelled (#59), and the shared organ is classified (#60): Wollen is right under the exclusive
 reading, and under the use reading the twin who would stop the heart is refuted.
 
+## Friedman, "The Trouble with Hoppe" (1988)
+
+*Liberty* 2(2) (November 1988): 44, in the symposium "Breakthrough or Buncombe?" on Hoppe's article of
+September. Read in full on 2026-12-26, with Hoppe's reply (pp. 53–54), in the scan on Hoppe's site
+(hanshoppe.com/wp-content/uploads/publications/liberty_symposium.pdf). It is one page. Friedman puts the
+argument as two premises, (1) a proposition that can't be believed consistently with defending it by argument is
+false, and (2) arguing about truth takes "absolute self-ownership" and homesteaded property, and holds that
+both are false. MC12 and T6 answer it as others report it. Rows are DT1–DT7.
+
+| | Claim | p. | Kind | Where it stands |
+|---|---|---|---|---|
+| DT1 | Premise 1 is false. Believing "One should never argue about what people should do" is inconsistent with defending it by argument, "but that tells us nothing at all about whether it is true or false"; somebody who didn't believe it might even prove it | 44 | E | **conceded for truth**: failing the test doesn't make a rule false, and nothing normative follows from it alone (`bridge_needed`). The model says "unjustified", and only with the bridge, a premise. His example is the kind of rule the bridge is about: it forbids its own advocacy (`fails_forbids_advocacy`), and whoever holds that such a rule may still be justified denies publicity (justification.md §9) |
+| DT2 | Premise 2 is false. If it were literally true nobody would ever have argued, "since there are no completely libertarian societies in which to do so"; every society that lasted a generation is a counterexample | 44 | A | **conceded as he reads it, and not used**: arguing takes control of one's body, not a society that respects it. Histories record control and norms entitlement (D2), so a robot whose body is taken still has it as its own (#1, MC12). Hoppe's reply draws the same line: he claims that such a state of affairs can't be *justified*, not that it can't exist (p. 53) |
+| DT3 | An ethic on which people own half their waking hours and owe the rest to others: eight hours a day "is enough time for quite an extensive philosophical argument" | 44 | A | **conceded that one could argue under it; the rule is refuted**. A split by time is a candidate (D3, AS1), and it fails on the dialogue that could have begun in the owed hours (R1, #1). For bodies that clause is part of the definitions, not derived. On the road from objections the ground is another: an objection heard after the shift comes too late for the shift (`too_late`, #210). Whoever holds that a time of service can be paid for like the use of a thing can still refuse this |
+| DT4 | An ethic on which we owe others all our time, "but defending that ethic classifies as working for others" | 44 | A/C | **reading**, and the sharpest of the three, since it permits its own advocacy. The core can't express it: it splits the body by kind of use (AS1). As he states it, only the defence is exempt, so whoever objects may be stopped, against R33. Exempt objecting too and being heard no longer excludes it, as with tribute (`tribute_open`). What does is that not serving stops nobody's use (`no_tribute`, #197), given R34 and R35; let need count as an answer and the duty may return (`need_returns`) |
+| DT5 | An ethic with no rights at all: everyone may coerce everyone, and many defend themselves well enough to argue. This "comes close to describing the world we now live in" | 44 | A | **agreed as a description, refuted as a rule**: "might makes right" and the rule that permits everything to everybody both fail the test (#1, #2). Publicity alone lets the second pass (`liberty_without_claim`); what excludes it is security (R19), or that being heard isn't left to luck (`by_luck`, #193). Both are premises, and he may deny them |
+| DT6 | Extending premise 2 to property, and to one theory of how it is acquired, is "almost pure assertion, unleavened by argument"; many other systems would keep some people alive to argue | 44 | B | **conceded in part**: from arguing alone the model gets the body and the goods a dialogue needs (#1, #3), and any other good takes a further premise, R10, R11, or R16 with F9 (#4). That other systems keep people alive is granted, and isn't what the test asks (DT7) |
+| DT7 | Hoppe skips from "your ethic must allow you to live" to "your ethic must do the best possible job of letting people live" to his own form of libertarianism | 44 | B | **agreed, and not used**: no result rests on what keeps people alive, and survival doesn't select the rules: a community survives under a refuted rule and can fail under one that passes the test (#22) |
+
+What it adds: no result had to be withdrawn. In one page, and in 1988, it has two points the model concedes: that the
+contradiction doesn't show a proposition false (DT1), and that property beyond what arguing needs doesn't follow from arguing (DT6).
+Its counterexamples show that people can argue without being free. That defeats premise 2 as he words it, and
+not a test of rules. DT4 is the one that bears on the model's own premises. Hoppe's reply answers DT2; it doesn't take up the half
+day, the exempt defence or the example against premise 1.
+
 ## Friedman, "A Positive Account of Property Rights" (1994)
 
 *Social Philosophy & Policy* 11(2). Read in full in the author's final draft on his site, which lacks the
@@ -1387,7 +1412,7 @@ Korsgaard: lectures I–III of *The Sources of Normativity* and Williams's comme
 and "Shmagency Revisited" (2011); Ferrero, "Constitutivism and the Inescapability of Agency" (2009); Silverstein, "The Shmagency Question" (2015).
 
 Next to read and encode:
-- Friedman, Yeager, Steele, Rasmussen and Rothbard in *Liberty* (November 1988), with Hoppe's replies;
+- the rest of the symposium in *Liberty* (November 1988), Yeager, Steele, Rasmussen and Rothbard among them, with Hoppe's replies to them (Friedman's part is read: DT1–DT7);
 - Gordon, "The Hoppeian Way" (*Mises Daily*, 2006);
 - Terrell (2000) and Godefridi (2004), known here only through Eabrasu;
 - Slenzok (2024): chapter I §§1 and 3 (the a priori of action, Hoppe's apriorism assessed);
