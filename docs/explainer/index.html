@@ -61,6 +61,11 @@ tr.sep td:first-child{border-top:1px solid var(--rule);border-radius:0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
 .row button{min-height:40px;font-size:15px;padding:6px 12px}
 .big{font-family:Unbounded,sans-serif;font-size:clamp(26px,4vw,40px);color:var(--fail);line-height:1}
+.prem{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.prem button{font-size:14px;text-align:left;max-width:100%}
+.prem button[aria-pressed=true]{background:transparent;color:var(--fail);border-color:var(--fail);text-decoration:line-through}
+#ends{display:grid;gap:8px}
+#ends .row{grid-template-columns:minmax(0,1fr) auto}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 code{font-size:14px;overflow-wrap:anywhere}
 a{color:inherit}
@@ -108,6 +113,19 @@ a{color:inherit}
  </section>
 
  <section class="band">
+  <div class="wrap">
+   <h2>Refuse a premise, and see what falls</h2>
+   <p>The test above is one of two arguments. The other asks what may be objected to a rule, and gets further, to force and to debts. Each of
+   its conclusions rests on premises that can be refused. Strike out the ones you don't accept.</p>
+   <div class="prem" id="prem" role="group" aria-label="Premises: press one to refuse it"></div>
+   <p id="count" role="status" style="color:var(--mute)"></p>
+   <div id="ends"></div>
+   <p style="color:var(--mute);font-size:14px;margin-top:10px">That a conclusion falls here means that this proof of it is gone. Another may still reach it: the body and first
+   possession also follow by the test above, from other premises. Facts and definitions aren't listed.</p>
+  </div>
+ </section>
+
+ <section class="band" style="background:var(--panel);border-block:1px solid var(--rule)">
   <div class="wrap cols">
    <div>
     <h3>Why the rivals fail</h3>
@@ -302,6 +320,25 @@ function drawAll(){
       (w ? `<button type="button" data-w="${esc(w.e.join(","))}">Show it</button>` : `<span></span>`)+`</div>`;
   }).join("");
 }
+
+/* roots:begin (generated) */const PREMISES=[["R5","Letting go"],["R6","Enforceability"],["R13","Openness to criticism, and answering with the same means"],["R15","The aggressor's risk"],["R18","Nobody deprived of a place to argue"],["R19","Security: no one may stop a permitted proposal"],["R20","Feasibility: no blame where no rule succeeds"],["R21","Settled until changed: a forbidden act settles nothing"],["R23","Arguing finds what is permitted, it doesn't make it"],["R25","What others can tell: permissions change only by that"],["R28","Least sufficient force where force can't be measured to the act"],["R32","An objection counts for what it says"],["R33","Being heard, whatever others may do"],["R34","Every prohibition is answered"],["R35","The answer that counts"],["R36","A pause doesn't end a use"]],ENDS=[["Each body is its robot's",["R23", "R32", "R33"]],["First use gives a thing its owner",["R5", "R34", "R35"]],["What one has said is its own stays so",["R13", "R15", "R19", "R21", "R25", "R33"]],["Title lasts through pauses",["R5", "R6", "R15", "R18", "R25", "R36"]],["No tribute, no forced service",["R5", "R33", "R34", "R35"]],["An attacker may be held, and no longer than the doubt lasts",["R15", "R18", "R20", "R25", "R28", "R33"]],["Whoever did the wrong owes the loss",["R5", "R21"]]];/* roots:end */
+const refused = new Set();
+function drawEnds(){
+  document.querySelectorAll("#prem button").forEach(b=>b.setAttribute("aria-pressed", String(refused.has(b.dataset.p))));
+  const lost = ENDS.map(([,from])=>from.filter(p=>refused.has(p)));
+  const n = lost.filter(l=>!l.length).length;
+  document.getElementById("count").textContent = refused.size ? `${n} of ${ENDS.length} conclusions still stand.` : `Nothing refused: all ${ENDS.length} stand.`;
+  document.getElementById("ends").innerHTML = ENDS.map(([says,from],i)=>
+    `<div class="row"><div><b>${esc(says)}</b><br><span style="color:var(--mute)">rests on ${esc(from.join(", "))}</span></div>`+
+    `<span class="v ${lost[i].length?"fail":"pass"}">${lost[i].length?`falls without ${esc(lost[i].join(", "))}`:"stands"}</span></div>`).join("");
+}
+document.getElementById("prem").innerHTML = PREMISES.map(([id,says])=>`<button type="button" data-p="${esc(id)}"><b>${esc(id)}</b> ${esc(says)}</button>`).join("");
+document.getElementById("prem").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b) return;
+  if (!refused.delete(b.dataset.p)) refused.add(b.dataset.p);
+  drawEnds();
+});
+drawEnds();
 
 document.getElementById("presets").innerHTML = PRESETS.map(([n])=>`<button type="button">${esc(n)}</button>`).join("");
 document.getElementById("presets").addEventListener("click", e=>{

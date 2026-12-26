@@ -1,6 +1,7 @@
 //! docs/premise-graph.md against the ledger, and its picture and roots table against its own tables.
 //! docs/roots.md is the small one: a few conclusions, each joined straight to its roots.
-//! UPDATE_GRAPH=1 rewrites the roots tables, the two .dot files in docs/img and (with Graphviz) the SVGs.
+//! The explainer page draws on the same.
+//! UPDATE_GRAPH=1 rewrites the roots tables, the explainer's premises, the two .dot files in docs/img and (with Graphviz) the SVGs.
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -231,6 +232,14 @@ fn small_dot(nodes: &Nodes, deps: &[Dep]) -> String {
     o + "}\n"
 }
 
+/// The same for the explainer page, as one line of script: the premises with what they say, and each conclusion with the ones it rests on.
+fn small_script(nodes: &Nodes, deps: &[Dep]) -> String {
+    let all: Vec<(&str, Vec<String>)> = CONCLUSIONS.iter().map(|(id, says, _)| (*says, split_roots(id, nodes, deps).0)).collect();
+    let premises: Vec<String> = nodes.iter().filter(|n| all.iter().any(|c| c.1.contains(&n.0))).map(|n| format!("[{:?},{:?}]", n.0, n.2)).collect();
+    let ends: Vec<String> = all.iter().map(|(says, from)| format!("[{says:?},{from:?}]")).collect();
+    format!("const PREMISES=[{}],ENDS=[{}];", premises.join(","), ends.join(","))
+}
+
 #[test]
 fn the_small_graph_matches_the_tables() {
     let (nodes, deps) = load(&read("docs/premise-graph.md"));
@@ -238,7 +247,11 @@ fn the_small_graph_matches_the_tables() {
     let (b, e) = ("<!-- roots:begin (generated) -->\n", "<!-- roots:end -->");
     let (i, j) = (doc.find(b).unwrap() + b.len(), doc.find(e).unwrap());
     let (want, graph) = (small_table(&nodes, &deps), small_dot(&nodes, &deps));
+    let (page, script) = (read("docs/explainer/index.html"), small_script(&nodes, &deps));
+    let (pb, pe) = ("/* roots:begin (generated) */", "/* roots:end */");
+    let (k, l) = (page.find(pb).unwrap() + pb.len(), page.find(pe).unwrap());
     if std::env::var_os("UPDATE_GRAPH").is_some() {
+        std::fs::write(path("docs/explainer/index.html"), format!("{}{script}{}", &page[..k], &page[l..])).unwrap();
         std::fs::write(path("docs/roots.md"), format!("{}{want}{}", &doc[..i], &doc[j..])).unwrap();
         std::fs::write(path("docs/img/roots.dot"), &graph).unwrap();
         let ok = std::process::Command::new("dot").args(["-Tsvg", "-o", &path("docs/img/roots.svg"), &path("docs/img/roots.dot")]).status();
@@ -247,6 +260,7 @@ fn the_small_graph_matches_the_tables() {
     }
     assert_eq!(&doc[i..j], want, "docs/roots.md is stale: run with UPDATE_GRAPH=1");
     assert_eq!(read("docs/img/roots.dot"), graph, "the small picture is stale: run with UPDATE_GRAPH=1");
+    assert_eq!(&page[k..l], script, "the explainer's premises are stale: run with UPDATE_GRAPH=1");
     let svg = read("docs/img/roots.svg");
     for (id, _, _) in CONCLUSIONS {
         assert!(svg.contains(id), "the small SVG lacks {id}: run with UPDATE_GRAPH=1");
