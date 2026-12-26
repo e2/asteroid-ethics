@@ -22348,3 +22348,51 @@ theorem never_alike {R : Type} [DecidableEq R] (a b had : R) (ne : a ≠ b) (one
   rcases one with e | e <;> subst e <;> simp [ne, Ne.symm ne]
 
 end AE.Loss
+
+/-! ## Need first, then title, beside title (#269)
+
+Two want one thing, and it was in use by one of them first. `keeps x y`: the first keeps it when it stands to lose `x` and the newcomer `y`.
+* A rule that treats the two alike, always decides, and doesn't turn on what they stand to lose is title, or its opposite (`first_or_newcomer`). R31 is enough for that.
+* Any other rule ends the first one's leave, or gives it back, when only one of the two comes to stand to lose something else (`ends_by_nobody`).
+* If more to lose never tells against one, and the first keeps the thing where both would lose alike, then the rule parts from title only where the newcomer loses more (`between`).
+* If it keeps one against the next and that one against a third, but not the first against the third, three go round (`go_round`). -/
+
+namespace AE.NeedFirst
+
+/-- **First or newcomer**: each of the two is known by what it stands to lose and by whether it was first. `picks` says for whom the rule decides, or for neither. -/
+theorem first_or_newcomer {X : Type} (picks : X × Bool → X × Bool → Option Bool) (alike : ∀ p q, picks q p = (picks p q).map not) (settles : ∀ x y, picks (x, true) (y, false) ≠ none)
+    (acts : ∀ x y x' y', picks (x, true) (y, false) = picks (x', true) (y', false)) :
+    (∀ x y, picks (x, true) (y, false) = some true ∧ picks (y, false) (x, true) = some false) ∨ (∀ x y, picks (x, true) (y, false) = some false ∧ picks (y, false) (x, true) = some true) := by
+  rcases Classical.em (∃ x y, picks (x, true) (y, false) = some true) with ⟨a, b, h⟩ | h
+  · refine .inl fun x y => ?_
+    have e := (acts x y a b).trans h
+    exact ⟨e, by rw [alike, e]; rfl⟩
+  · refine .inr fun x y => ?_
+    have e : picks (x, true) (y, false) = some false := by
+      cases k : picks (x, true) (y, false) with
+      | none => exact absurd k (settles x y)
+      | some b => cases b with
+        | false => rfl
+        | true => exact absurd ⟨x, y, k⟩ h
+    exact ⟨e, by rw [alike, e]; rfl⟩
+
+/-- **Ends by nobody's act**: if the first keeps the thing in one case and not in another, then there are two cases that differ only in what one of the two stands to lose, and the verdict differs. -/
+theorem ends_by_nobody {X : Type} (keeps : X → X → Bool) (a b c d : X) (yes : keeps a b = true) (no : keeps c d = false) :
+    (∃ x y y', keeps x y = true ∧ keeps x y' = false) ∨ (∃ x x' y, keeps x y = true ∧ keeps x' y = false) := by
+  cases h : keeps a d with
+  | false => exact .inl ⟨a, b, d, yes, h⟩
+  | true => exact .inr ⟨a, c, d, h, no⟩
+
+/-- **Between title and need**: such a rule parts from title only where the newcomer stands to lose more. -/
+theorem between (keeps : Nat → Nat → Bool) (more : ∀ x x' y, x ≤ x' → keeps x y = true → keeps x' y = true) (even : ∀ x, keeps x x = true) (x y : Nat) (no : keeps x y = false) : x < y :=
+  Nat.lt_of_not_le fun h => by rw [more y x y h (even y)] at no; cases no
+
+/-- **They go round**: `a`, `b` and `c` came one after another and stand to lose `x`, `y` and `z`; the earlier one goes before the later exactly if it keeps the thing. Then each has another before it. -/
+theorem go_round {R X : Type} (keeps : X → X → Bool) (a b c : R) (x y z : X) (before : R → R → Prop) (ab : keeps x y = true → before a b) (bc : keeps y z = true → before b c) (ca : keeps x z = false → before c a)
+    (xy : keeps x y = true) (yz : keeps y z = true) (xz : keeps x z = false) (r : R) (one : r = a ∨ r = b ∨ r = c) : ∃ s, before s r := by
+  rcases one with e | e | e <;> subst e
+  · exact ⟨_, ca xz⟩
+  · exact ⟨_, ab xy⟩
+  · exact ⟨_, bc yz⟩
+
+end AE.NeedFirst

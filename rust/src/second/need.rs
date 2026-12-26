@@ -601,3 +601,51 @@ pub(super) fn told_from_what() -> Check {
     }
     Ok(cases)
 }
+
+/// Need first, then title, beside title (#269). Two want one thing, and what each stands to lose comes in two, three or four grades: every rule that says for each pair whether the first keeps the thing.
+/// How many don't turn on the grades; how many never hold more to lose against one and let the first keep it where both would lose alike; and how many of those never send three round in a ring?
+pub(super) fn need_then_title() -> Check {
+    let mut cases = 0u64;
+    let mut found = vec![];
+    for n in 2..=4usize {
+        let (mut blind, mut fair, mut straight) = (0, 0, 0);
+        for rule in 0..1u32 << (n * n) {
+            cases += 1;
+            let keeps = |x: usize, y: usize| rule >> (x * n + y) & 1 == 1;
+            // somewhere the verdict turns though only one of the two came to stand to lose something else
+            let turns = (0..n).any(|x| (0..n).any(|y| (0..n).any(|z| keeps(x, y) != keeps(x, z) || keeps(y, x) != keeps(z, x))));
+            if !turns {
+                blind += 1;
+            }
+            let more = (1..n).all(|x| (0..n).all(|y| (!keeps(x - 1, y) || keeps(x, y)) && (!keeps(y, x) || keeps(y, x - 1))));
+            if !more || !(0..n).all(|x| keeps(x, x)) {
+                continue;
+            }
+            fair += 1;
+            if (0..n).any(|x| (0..n).any(|y| !keeps(x, y) && y <= x)) {
+                return fail("parts from title where the newcomer doesn't lose more", (n, rule));
+            }
+            // three, one after another: is there always one that goes before both others?
+            let ring = (0..n * n * n).any(|c| {
+                let s = [c % n, c / n % n, c / n / n];
+                let goes = |i: usize, j: usize| if i < j { keeps(s[i], s[j]) } else { !keeps(s[j], s[i]) };
+                !(0..3).any(|i| (0..3).all(|j| i == j || goes(i, j)))
+            });
+            if ring {
+                continue;
+            }
+            straight += 1;
+            // what is left is lines between neighbouring grades: a newcomer goes first exactly if a line lies between the two
+            let line: Vec<bool> = (1..n).map(|g| !keeps(g - 1, g)).collect();
+            if (0..n).any(|x| (0..n).any(|y| keeps(x, y) == (x < y && line[x..y].iter().any(|l| *l)))) {
+                return fail("lines", (n, rule));
+            }
+        }
+        found.push((blind, fair, straight));
+    }
+    // title and its opposite; 2, 5, 14; and one rule for each choice of lines: 2, 4, 8, title being the one without any
+    if found != [(2, 2, 2), (2, 5, 4), (2, 14, 8)] {
+        return fail("need first", found);
+    }
+    Ok(cases)
+}
