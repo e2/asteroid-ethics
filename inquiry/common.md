@@ -69,7 +69,7 @@ The literature has a name for that move, *companions in guilt*. Some nihilists a
 
 **In what way nihilism is special.** It isn't exempt from criticism. It is special in what follows if it is right: then the search ends, and *nothing* follows about what to do, not even that one should stop (`no_norm_no_stop`). It gives nobody leave, since leave would be a norm too.
 
-**Where Asteroid Ethics stands.** At E, and with an "if": it says what is granted by somebody that claims a rule to be right for all. So what is aimed at E is aimed at it: *no ought from is*, *why should I care*, and *I needn't be one who argues*. It doesn't refute whoever claims nothing, and says so ([a-priori.md](../docs/a-priori.md)). These three are the ones to answer; the first three in the table aren't special to it.
+**Where Asteroid Ethics stands.** At E, and with an "if": it says what is granted by somebody that claims a rule to be right for all. So what is aimed at E is aimed at it: *no ought from is*, *why should I care*, and *I needn't be one who argues*. It doesn't refute whoever claims nothing, and says so ([a-priori.md](../docs/a-priori.md)). *So it can live with an error theory.* Joyce's argument is against an "ought" that holds for one whatever it wants, and he has no quarrel with rules that one may take up or leave (2001: 42–44). With its "if" the model is on the side he leaves alone. *And Enoch is right of it:* that something can't be avoided gives it no authority (2006: 47–52). What the model shows is what can't be denied by whoever takes part. These three are the ones to answer; the first three in the table aren't special to it.
 
 ## What the second part shows
 
