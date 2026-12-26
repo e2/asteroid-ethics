@@ -1234,7 +1234,7 @@ What it adds: the adding side has the same trouble with cycles as the other, and
 
 ## First use, before and after Hoppe: Locke, Hume, Nozick, Otsuka (2003), Hoppe (1989, chapter 7)
 
-Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second Treatise*, §§25–32; Hume, *Treatise* 3.2.3, from "Occupation" on, with its notes; Nozick, *Anarchy, State, and Utopia*, pp. 174–182; Otsuka, *Libertarianism without Inequality*, pp. 22–25; Hoppe, *A Theory of Socialism and Capitalism*, pp. 158–160 and 168–171. Page numbers are those printed in the copies read; for Hume, whose edition has other pages than the standard one, the section.
+Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second Treatise*, §§25–32; Hume, *Treatise* 3.2.3, from "Occupation" on, with its notes; Nozick, *Anarchy, State, and Utopia*, pp. 174–182, and for #266 pp. 15–17 and 108–109; Otsuka, *Libertarianism without Inequality*, pp. 22–25; Hoppe, *A Theory of Socialism and Capitalism*, pp. 158–160 and 168–171. Page numbers are those printed in the copies read; for Hume, whose edition has other pages than the standard one, the section.
 
 | | Claim | p. | Kind | Where it stands |
 |---|---|---|---|---|
@@ -1247,6 +1247,8 @@ Read on 26 December 2026 for #262 and #263, only the pages named: Locke, *Second
 | NZ2 | No title arises if it leaves others, no longer free to use the thing, worse off than they would have been; whoever compensates may take | 178 | A | **the rival left open in #262**: a taking that tells against need. The model has R31 against it, and nothing stronger |
 | NZ3 | If a strict proviso fails now, it failed for the last one who took, and so back to the first: nobody could ever have taken | 176 | B | **agrees** with what #260 says of starts that wait: nothing could be used. He means it for the strict form alone, and keeps the weaker one |
 | NZ4 | The proviso goes along with the title: whoever has the only water hole left, by no fault of its own, may not charge what it likes, nor may the owner of an island send a castaway back into the sea | 180 | C | **the model differs on both**: an owner may ask what it likes for its water (R31), and one that came in without leave may be put out if that surely leaves it no worse than if it had never come in (#246). He says that the proviso belongs to title itself and doesn't override it, which is the form a rival should take |
+| NZ5 | "Maximal competing protective services cannot coexist", since they come into violent conflict; whether one wins, or each its own area, or they agree on courts, almost all in a place are under one system | 15–17 | B | **if they fight over members, yes; if they only keep attackers off, no** (`winner_takes`, `enough_is_enough`, #266). An agreed court isn't a power over all |
+| NZ6 | The dominant association claims no right that others lack, and still it alone "will act freely" on its own view of which procedures are fair: a monopoly in fact | 108–109 | B | **granted, if there is one that is dominant** (#266). It gives no right (#217) |
 | OK1 | Nozick's proviso is too weak: one may take all the land and hire the others at what they would have had without it | 23 | A | **has a point for the rival**: between provisos the model doesn't choose; it says of each what it takes (#212) |
 | OK2 | One may take if and only if enough is left for everybody else to take "an equally advantageous share" | 24 | A | **consistent; as an equal start** (#212). It takes a count of who will come, and until it is complete first use holds (`no_day`, #260) |
 | HT1 | That others may not use one's body is presupposed "as long as there is argumentation" | 158–159 | D | **the body, by another road**: #192, #202 without that limit |
@@ -1362,7 +1364,7 @@ with HB5's verdict but adds nothing to the model, which runs no consequence test
 - *Alliances (#261):* Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
 - *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Otsuka, "Skepticism about Saving the Greater Number" (2004); Parfit, "Justifiability to Each Person" (2003).
 
-In hand and still to read: Nozick, Part I and chapter 10; Otsuka (2003), chapters 2 and 5–7; Hume, *Treatise* 3.2.1–3; Locke, chapters 7–9; Hoppe (1989), chapters 1–6 and 8–10; part of *The Theory of Communicative Action*, volume 1 (over half its pages have no text to search). Of Habermas (1990), all but the pages of HB6–HB9.
+In hand and still to read: Nozick, the rest of Part I and chapter 10; Otsuka (2003), chapters 2 and 5–7; Hume, *Treatise* 3.2.1–3; Locke, chapters 7–9; Hoppe (1989), chapters 1–6 and 8–10; part of *The Theory of Communicative Action*, volume 1 (over half its pages have no text to search). Of Habermas (1990), all but the pages of HB6–HB9.
 
 ## Adding a source
 

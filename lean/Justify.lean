@@ -22267,3 +22267,30 @@ theorem no_word_given {W : Type} (keeps pays said : W → Prop) (only : ∀ w, k
   (only w).trans (same.trans (only v).symm)
 
 end AE.Silent
+
+/-! ## Must one alliance win? (#266)
+
+Nozick: protection is worth what it is against the others' protection, so all go to the strongest, and one is left.
+* If what an alliance gives grows with its size, two can't both be steady (`winner_takes`).
+* If it gives safety from an attacker, and is large enough for that, nobody gains by changing (`enough_is_enough`).
+* If none is larger than the others together, the others can stand up to any one (`none_over_the_rest`). With just two that takes equal ones (`two_must_match`), with three it leaves room (`three_have_room`). -/
+
+namespace AE.OneLeft
+
+/-- **The winner takes all**: where a larger alliance always gives more, somebody in the one that isn't larger gains by going over. -/
+theorem winner_takes (worth : Nat → Nat) (grows : ∀ a b, a < b → worth a < worth b) (a b : Nat) (h : a ≤ b) : worth a < worth (b + 1) := grows a (b + 1) (Nat.lt_succ_of_le h)
+
+/-- What safety from an attacker of strength `k` is worth: all or nothing. -/
+def safe (k n : Nat) : Nat := if k ≤ n then 1 else 0
+
+/-- **Enough is enough**: in an alliance that is large enough nobody gains by going to another, whatever its size. -/
+theorem enough_is_enough (k a b : Nat) (h : k ≤ a) : ¬ safe k a < safe k (b + 1) := by unfold safe; split <;> split <;> omega
+
+/-- **None over the rest**: if none has more than the others together, the others can hold any one of them. -/
+theorem none_over_the_rest (size total : Nat) (h : 2 * size ≤ total) : size ≤ total - size := by omega
+
+theorem two_must_match (a b : Nat) (ha : 2 * a ≤ a + b) (hb : 2 * b ≤ a + b) : a = b := by omega
+
+theorem three_have_room : ∃ a b c : Nat, a ≠ b ∧ b ≠ c ∧ a ≠ c ∧ 2 * a ≤ a + b + c ∧ 2 * b ≤ a + b + c ∧ 2 * c ≤ a + b + c := ⟨2, 3, 4, by decide⟩
+
+end AE.OneLeft

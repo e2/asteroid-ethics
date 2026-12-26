@@ -260,6 +260,7 @@ on its own line.
 | "Say it elsewhere" (#263) | R13, R15, R19, R21, R25, R33, F9 |
 | Worse off than if you had never come (#264) | R25, R31, R35 |
 | Whoever claims nothing (#265) | R13, R25, R33, R38 |
+| Must one alliance win? (#266) | R5, R31 |
 <!-- roots:end -->
 
 ## The premises
@@ -554,6 +555,7 @@ Kinds are those of premises.md's independence table. Whether a premise is a root
 | #263 | result | "Say it elsewhere" |
 | #264 | result | Worse off than if you had never come |
 | #265 | result | Whoever claims nothing |
+| #266 | result | Must one alliance win? |
 
 ## The dependencies
 
@@ -798,6 +800,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #263 | used by | R13 + R15 + R19 + R21 + R25 + R33 + F9 | `never_said`, `must_stop`, `kept_at_last`, `by_its_word`, `let_me_have` |
 | #264 | used by | R25 + R31 + R35 | `always_shut`, `by_acts_alone`, `neither_alone`, `only_alone`, `two_measures` |
 | #265 | used by | R13 + R25 + R33 + R38 | `every_critic`, `not_a_critic`, `while_stronger`, `no_word_given` |
+| #266 | used by | R5 + R31 | `winner_takes`, `enough_is_enough`, `none_over_the_rest`, `two_must_match`, `three_have_room` |
 | R18 | rival | R18′ | provide a place, or take none away (#154) |
 | R18′ | rival | holders only | two readings of whom universality covers |
 | R7 | rival | R7′ | `lasting_not_unique` |

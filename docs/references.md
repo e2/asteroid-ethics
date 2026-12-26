@@ -62,7 +62,7 @@ another author's report, named).
 | Korsgaard2022 | Korsgaard, C. M. (2022). "Thinking in Good Company." The John Dewey Lecture, Eastern Division of the American Philosophical Association, 13 January 2022. | full | the author's typescript, 27 pages |
 | MC2006 | Murphy, R. P., and Callahan, G. (2006). "Hans-Hermann Hoppe's Argumentation Ethic: A Critique." *Journal of Libertarian Studies* 20(2): 53–64. | full | checked against Avalos 2026's and Kinsella's bibliographies, not the PDF |
 | Nagin2013 | Nagin, D. S. (2013). "Deterrence in the Twenty-First Century." *Crime and Justice* 42(1): 199–263. | via NIJ (2016) | checked 2026-12-17 against a library catalogue; NIJ gives 199–264 |
-| Nozick1974 | Nozick, R. (1974). *Anarchy, State, and Utopia.* New York: Basic Books; Oxford: Blackwell. | part (pp. 174–182) | checked against a PDF of the Blackwell edition |
+| Nozick1974 | Nozick, R. (1974). *Anarchy, State, and Utopia.* New York: Basic Books; Oxford: Blackwell. | part (pp. 15–17, 108–109, 174–182) | checked against a PDF of the Blackwell edition |
 | Nine2008 | Nine, C. (2008). "Superseding historic injustice and territorial rights." *Critical Review of International Social and Political Philosophy* 11(1): 79–87. doi:10.1080/13698230701880513. | full | checked against the PDF |
 | Paakkunainen2018 | Paakkunainen, H. (2018). "Doing Away with the 'Shmagency' Objection to Constitutivism." *Manuscrito* 41(4). doi:10.1590/0100-6045.2018.V41N4.HP. | part | from the journal's page through a reading tool, 2026-12-24; pages not checked |
 | Otsuka2006 | Otsuka, M. (2006). "Saving Lives, Moral Theory, and the Claims of Individuals." *Philosophy & Public Affairs* 34(2): 109–135. | full | checked against the PDF |

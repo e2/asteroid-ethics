@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#265). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#266). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -5262,6 +5262,61 @@ fn claims_nothing() -> Check {
     Ok(cases)
 }
 
+/// Must one alliance win (#266)? Up to twelve domains in three alliances. Each may go over to another. It looks at size, at safety from an attacker, or at safety from the attacker and from the largest alliance.
+fn must_one_win() -> Check {
+    let mut cases = 0u64;
+    let (mut several, mut apart, mut fell) = (0, 0, 0);
+    for n in 2..=12u32 {
+        for a in 0..=n {
+            for b in 0..=n - a {
+                let s = [a, b, n - a - b];
+                let steady = |worth: &dyn Fn([u32; 3], usize) -> u32| {
+                    (0..3).filter(|i| s[*i] > 0).all(|i| {
+                        (0..3).filter(|j| *j != i).all(|j| {
+                            let mut t = s;
+                            t[i] -= 1;
+                            t[j] += 1;
+                            worth(t, j) <= worth(s, i)
+                        })
+                    })
+                };
+                cases += 1;
+                // by size: only one is left
+                if steady(&|t, i| t[i]) != (s.iter().filter(|x| **x > 0).count() == 1) {
+                    return fail("by size", s);
+                }
+                for k in 1..=n {
+                    cases += 1;
+                    let safe = |t: [u32; 3], i: usize| u32::from(t[i] >= k);
+                    let all_safe = (0..3).all(|i| s[i] == 0 || s[i] >= k);
+                    if all_safe && !steady(&safe) {
+                        return fail("enough is enough", (s, k));
+                    }
+                    several += u32::from(all_safe && s.iter().filter(|x| **x > 0).count() > 1);
+                    // safe from the others too: none has more than the rest together
+                    apart += u32::from(all_safe && s.iter().all(|x| 2 * x <= n));
+                    // an attacker that grows by whatever falls: the first alliance it can't beat stops it, if there is one
+                    let mut strength = k;
+                    let mut order = s;
+                    order.sort();
+                    for x in order.into_iter().filter(|x| *x > 0) {
+                        if x >= strength {
+                            break;
+                        }
+                        strength += x;
+                    }
+                    // it has got every one of them, though all together would have held it
+                    fell += u32::from(strength == k + n && n >= k);
+                }
+            }
+        }
+    }
+    if several == 0 || apart == 0 || fell == 0 {
+        return fail("one wins", (several, apart, fell));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5546,7 +5601,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 130] = [
+    let checks: [(&str, &str, fn() -> Check); 131] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5677,6 +5732,7 @@ pub fn report() -> String {
         ("say it elsewhere: from let me finish to let me have", "#263", say_it_elsewhere),
         ("worse off than if you had never come", "#264", if_you_had_never_come),
         ("whoever claims nothing", "#265", claims_nothing),
+        ("must one alliance win", "#266", must_one_win),
     ];
     for (what, result, check) in checks {
         out += &match check() {
