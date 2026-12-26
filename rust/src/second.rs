@@ -1,5 +1,5 @@
 //! Results that were proved in Lean only, written a second time from their descriptions and tested by brute force over
-//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#261). As in wrongs.rs, agreement shows that two
+//! small cases (`ae justify second`; ../docs/premises.md #107–#112, #122–#164 and #166–#262). As in wrongs.rs, agreement shows that two
 //! ways of writing a definition match, not that the definition is the right one.
 
 use rustc_hash::FxHashSet;
@@ -5073,6 +5073,49 @@ fn allies() -> Check {
     Ok(cases)
 }
 
+/// What the answer that counts rests on (#262). Three answers, who used it first, who has it in its hands and who alone is in need, in every order and with any left out: the first that tells the two
+/// apart decides. Which of these fifteen rules meet what whoever claims to be right has granted, and which leave a user let alone?
+fn which_answer() -> Check {
+    let mut cases = 0u64;
+    let mut orders: Vec<Vec<u8>> = vec![];
+    for a in 0..3u8 {
+        orders.push(vec![a]);
+        for b in (0..3u8).filter(|b| *b != a) {
+            orders.push(vec![a, b]);
+            orders.push(vec![a, b, 3 - a - b]);
+        }
+    }
+    // a situation: who used it first and hasn't let go, who has it in its hands (nobody without somebody's use before), and who is in need, each 0 nobody, 1, 2 (need also 3, both)
+    let decides = |order: &[u8], s: (u8, u8, u8)| order.iter().find_map(|a| [s.0, s.1, s.2 % 3][*a as usize].checked_sub(1)).map_or(0, |r| r + 1);
+    let real = |s: (u8, u8, u8)| s.0 != 0 || s.1 == 0;
+    let all: Vec<(u8, u8, u8)> = (0..36u8).map(|c| (c % 3, c / 3 % 3, c / 9)).filter(|s| real(*s)).collect();
+    let swap = |r: u8| match r { 1 => 2, 2 => 1, r => r };
+    let (mut granted, mut alone, mut kinds) = (0, vec![], std::collections::BTreeSet::new());
+    for order in &orders {
+        let mut fits = true;
+        let mut kept = true;
+        for s in &all {
+            cases += 1;
+            // alike for both, one at most has it, and nobody's body is asked for: told from what all can see
+            fits &= decides(order, (swap(s.0), swap(s.1), swap(s.2))) == swap(decides(order, *s));
+            // whoever it is, no taking and no need of another's changes it, once it has rightly begun
+            if s.0 != 0 && decides(order, (s.0, s.0, 0)) == s.0 {
+                kept &= decides(order, *s) == s.0;
+            }
+        }
+        granted += u32::from(fits);
+        if kept && decides(order, (1, 1, 0)) == 1 {
+            alone.push(order.clone());
+            // what these still differ in: a thing that nobody has used while one is in need
+            kinds.insert(decides(order, (0, 0, 1)));
+        }
+    }
+    if granted != 15 || alone.iter().any(|o| o[0] != 0) || (alone.len(), kinds.len()) != (5, 2) {
+        return fail("which answer", (cases, granted, alone, kinds));
+    }
+    Ok(cases)
+}
+
 /// Who gives way (#160): four ways of acting, two of them the victim's and two the attacker's; every relation "this stops that" and every set of
 /// permitted ways. A secure set that keeps both their use exists just where each has a way that leaves the other's alone, and where all the victim has
 /// stops one of the attacker's, no secure set that keeps the victim's use permits that one.
@@ -5357,7 +5400,7 @@ fn elsewhere() -> Check {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 126] = [
+    let checks: [(&str, &str, fn() -> Check); 127] = [
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
         ("a thing that holds so many users", "#109", crowd),
@@ -5484,6 +5527,7 @@ pub fn report() -> String {
         ("when it attacks again", "#259", again),
         ("before the count", "#260", before_the_count),
         ("alliances one may leave", "#261", allies),
+        ("what the answer that counts rests on", "#262", which_answer),
     ];
     for (what, result, check) in checks {
         out += &match check() {

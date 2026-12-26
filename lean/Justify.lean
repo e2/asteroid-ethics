@@ -22100,3 +22100,56 @@ theorem deposit_brings (worth cost deposit : Nat) (more : cost < deposit) (has :
 theorem over_the_leaver (members : Nat) (some_ : 3 ≤ members) : 1 < members - 1 := by omega
 
 end AE.Allies
+
+/-! ## What the answer that counts rests on (#262)
+
+R35, that only the stopping of a rightly begun use tells against an act.
+* What bodies are owed says nothing on goods: conditions that read only what is done to bodies can't tell two rules on goods apart (`silent_on_goods`).
+* Whoever asks to be let alone, under a rule by which what nobody has is its first user's, has asked for title, and for no other rule (`let_alone_title`). -/
+
+namespace AE.Asked
+
+variable {R : Type}
+
+/-- **Silent on goods**: a condition that reads only the part on bodies holds of a rule whatever its part on goods is. -/
+theorem silent_on_goods {B G : Type} (condition : B × G → Prop) (reads : ∀ b g k, condition (b, g) → condition (b, k)) (b : B) (g k : G) : condition (b, g) ↔ condition (b, k) := ⟨reads b g k, reads b k g⟩
+
+/-- Somebody uses a thing, or lets it go. -/
+inductive Act (R : Type)
+  | use (r : R)
+  | drop (r : R)
+
+/-- Whose act it is. -/
+def Act.by_ : Act R → R
+  | .use r => r
+  | .drop r => r
+
+/-- A rule on whose the thing is after a history, the latest act first: at first nobody's; what nobody has is its next user's; no act of another's changes whose it is; its own use keeps it and its letting go ends it. -/
+structure LetAlone (whose : List (Act R) → Option R) : Prop where
+  start : whose [] = none
+  opens : ∀ h r, whose h = none → whose (.use r :: h) = some r
+  idle : ∀ h r, whose h = none → whose (.drop r :: h) = none
+  alone : ∀ h r a, whose h = some r → a.by_ ≠ r → whose (a :: h) = some r
+  keeps : ∀ h r, whose h = some r → whose (.use r :: h) = some r
+  lets : ∀ h r, whose h = some r → whose (.drop r :: h) = none
+
+/-- **Let alone is title**: any two rules that meet these are the same rule. -/
+theorem let_alone_title [DecidableEq R] (p q : List (Act R) → Option R) (hp : LetAlone p) (hq : LetAlone q) : ∀ h, p h = q h
+  | [] => hp.start.trans hq.start.symm
+  | a :: h => by
+    have ih := let_alone_title p q hp hq h
+    cases e : p h with
+    | none =>
+      have f : q h = none := ih ▸ e
+      cases a with
+      | use r => rw [hp.opens h r e, hq.opens h r f]
+      | drop r => rw [hp.idle h r e, hq.idle h r f]
+    | some r =>
+      have f : q h = some r := ih ▸ e
+      by_cases c : a.by_ = r
+      · cases a with
+        | use s => have c : s = r := c; subst c; rw [hp.keeps h s e, hq.keeps h s f]
+        | drop s => have c : s = r := c; subst c; rw [hp.lets h s e, hq.lets h s f]
+      · rw [hp.alone h r a e c, hq.alone h r a f c]
+
+end AE.Asked

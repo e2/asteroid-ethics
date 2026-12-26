@@ -1317,6 +1317,14 @@ Hoppe. To read:
 His case against (U), that it grounds validity in interests and seeks to guarantee convergence, agrees
 with HB5's verdict but adds nothing to the model, which runs no consequence test.
 
+**Wanted most (26 December 2026),** for the results of #251–#262. None of these is read here, and nothing is cited from them.
+- *An equal start and the proviso (#212, #255, #260, #262):* Steiner, *An Essay on Rights* (1994); Otsuka, *Libertarianism without Inequality* (2003); Vallentyne and Steiner (eds.), *Left-Libertarianism and Its Critics* (2000); Cohen, *Self-Ownership,
+  Freedom, and Equality* (1995); Locke, *Second Treatise*, chapter 5; Nozick, *Anarchy, State, and Utopia* (1974), chapter 7.
+- *Rival norms side by side, and leaving (#252, #256):* Nozick, chapter 10; Kukathas, *The Liberal Archipelago* (2003); Beran, "A Liberal Theory of Secession" (1984); Buchanan, *Secession* (1991).
+- *Alliances and a power over all (#261):* Nozick, Part I; Olson, *The Logic of Collective Action* (1965); de Jasay, *Social Contract, Free Ride* (1989).
+- *Adding up (#251):* Taurek, "Should the Numbers Count?" (1977); Otsuka, "Skepticism about Saving the Greater Number" (2004); Parfit, "Justifiability to Each Person" (2003).
+- *First possession as a convention:* Hume, *Treatise*, book 3, part 2.
+
 ## Adding a source
 
 1. Read the text; quote nothing you haven't read.

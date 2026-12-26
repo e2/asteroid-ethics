@@ -37,7 +37,7 @@ R33 or R38 alone gives everybody its body, asleep or awake. The first part of R1
 | R13 | a claim is answered with what it was made from (its second part) | a thing is open once the act is plainly over (`answer_apart`, `seen_end_passes`) |
 | R23 | arguing finds and doesn't make | a thing is one's only while one argues from it (`arguing_only_passes`). For whoever says that it has *found* the model wrong, close to table 2 |
 | R31 | acts count, and not circumstances | need counts (`always_yields`, `without_an_act`). A ground for it, for whoever grants that a loss lies on whoever moves it: #239 |
-| R35 | the answer that counts is "you would stop a use that was rightly begun" | need, or the world in common, or an equal start (#199, #212) |
+| R35 | the answer that counts is "you would stop a use that was rightly begun" | need, or the world in common, or an equal start (#199, #212). For whoever asks to be let alone with what it has it follows, but for need at the first taking (`let_alone_title`, #262) |
 | R37 | the verdict turns only on what tells against an act | something may tell *for* an act too (`only_that`) |
 
 These six carry lasting title on the road from objections ([paper-short.md](paper-short.md)). R35 holds most of it, R31 included. Two results since take some of its weight off: whoever asks to be let alone in a domain asks for
@@ -97,7 +97,7 @@ The older road, from the self-application test, asks for these in their place:
 ## What would close the gap
 
 1. **For bodies:** an answer to one that claims nothing. It has no complaint, but why *we* may not say to it "then we may use you" rests on what *we* claim (R38), and not on anything it grants.
-2. **For goods:** a ground for R35 from table 2 alone. It would have to say why somebody's use that was begun tells against stopping it, and another's need doesn't. #239, #255 and #260 each reach part of the way, for
-   whoever grants a further thing: that a loss lies on its mover, that it wants to be let alone, or that it can't tell how many there are.
+2. **For goods:** R35 can't be had from table 2 alone: title, bare possession and need all meet what is granted there (#262). It follows for whoever asks to be let alone with what it has. So two things are missing: a step from "let me finish", which
+   whoever argues asks, to "let me have"; and an answer to the proviso, that a thing nobody has used is kept for one in need. Against that there is only R31, with the ground of #239.
 3. **In between:** R5, R23 and R37 may be nearer to table 2 than they are put here. Each has a rival that is consistent and hardly held by anyone.
 4. **Not by calling the denier irrational:** a model whose objectors don't count can't be shown to be right (`none_counts`, #258).
