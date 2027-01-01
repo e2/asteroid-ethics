@@ -13,7 +13,7 @@ From "I may speak now" to "this is mine, all of it, and I may sell it" there are
 | 5 | **I may finish what I began,** whatever happens. | R17, R19 (#79, #273) | what counts as finished | a set time for each use (#78) |
 | 6 | **It stays mine between uses.** | R25 with R36, R18, R15, R5, R6 (#195); or both parts of R13 with R23 (#85); or, of what one has argued from, that whoever sends me elsewhere has to be sure that elsewhere will do (#263) | that others keep off what I don't need clear | "the use is plainly over" |
 | 7 | **To have begun first is what counts,** and not who needs it more. | R37 (#283); or R35 (#194, #262); or R31 (#110) | how much of it | let having begun tell for a use, and only against want that came later (#287, #321) |
-| 8 | **You may not use it at all.** | that each use of yours would stop one of mine: R19, R27 (#112) | the corners I don't use, or an idle moment that costs me nothing (#113) | – ; *this is a fact about the thing, and often isn't so* |
+| 8 | **You may not use it at all.** | that each use of yours would stop one of mine: R19, R27 (#112) | the corners I never used (#112) | – ; *this is a fact about the thing, and often isn't so* |
 | 9 | **I may lend it and have it back.** | R5, R24 (#82) | that I may part with it for good | – |
 | 10 | **I may give or sell it, and then it is yours.** | R5, that it was handed over by my act and freely (#20, #356); that what it was for came (#367) | when a sale on credit passes, against a later buyer (C1, C8) | a promise passes it on its day (C2, #375) |
 | 11 | **Whoever takes or breaks it owes me.** | R5, R21 (#124), and that a claim reaches goods (R7″, #129) | the debtor's last (#326), and what can't be known (#115) | loss lies where it falls |
@@ -41,7 +41,7 @@ An outside review (28 December 2026) asks for rules that let a speaker finish an
 | another place, when it is sure that it will do | yes, and only the speaker can tell | `by_its_word`, #263 |
 | a true copy that the speaker has | yes, and then the thing isn't needed for its claim | `copy_enough`, #111 |
 | both use it, where neither use stops the other | yes; then neither has the whole | #80, #112 |
-| others use it in between, spoil nothing and give way | yes | #113, #195 |
+| others use it in between by its owner's leave, and give way | yes | #563, #195 |
 | a set time | only what is shorter than that | `term_ends`, #78 |
 | the thing for the length of the act | yes, if others can tell when the act is over | #84, #85, #195 |
 | what can be divided, by shares | those that come later find nothing, or nobody may begin | #212, #260 |
