@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 29 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 37 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 

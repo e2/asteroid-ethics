@@ -658,7 +658,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R20, R25, R31],
         lean: &["way_on", "always_one", "still", "turned_aside", "veto"],
         shown: "(`AE.Ahead`, any states and moves); E `ae justify second` (every course over three states, and a duty taken on or not with a loss in between: 157560 cases)",
-        see: &[154, 157, 164, 188, 197, 231, 252],
+        see: &[154, 156, 157, 164, 188, 197, 231, 252],
         also: "criticism 1; ought implies can",
         full: "251-300",
         ..NONE

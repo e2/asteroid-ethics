@@ -1152,4 +1152,17 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 581,
+        title: "Do they really follow?",
+        says: "#578 said of 135 decisions that they follow from the premises alone. That was read, and not tried. Here each rival has to break something: a premise that the decision stands on, or a result on its way down. **135 was too many.** 48 need a choice as well, and five of them *are* one, as their own texts say. 108 are left that follow from premises or from three results, and each of their 155 rivals has a named answer. **And those three are choices that nobody had counted.** The greatest is #156, be sure or leave alone whoever did no wrong: 35 decisions hang on it. Whoever acts on what is likely contradicts nothing.",
+        standing: ToReview,
+        shown: "E `ae justify second` (108 decisions, 155 rivals); the chains by `ae records check`",
+        see: &[115, 152, 156, 284, 290, 397, 411, 507, 535, 563, 564],
+        also: "what would make the model a priori",
+        amends: &[578],
+        stand: &[579],
+        full: "301-350",
+        ..NONE
+    },
 ];

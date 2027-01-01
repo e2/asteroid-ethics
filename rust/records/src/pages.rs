@@ -203,10 +203,12 @@ fn grounds_page(old: &str) -> std::result::Result<String, String> {
         format!("| Follows from the premises alone | {clear} | only as far as the premises are |"),
         format!("| Follows, once some other choice is made | {on_choices} | as far as that choice is, and the premises |"),
         format!("| **A choice of its own** | **{own}** | **yes** |"),
+        format!("| *Not counted above:* choices in results that nobody had called decisions | {} | yes |", grounds::HIDDEN.len()),
     ])?;
     let mut choices: Vec<(usize, &str, &str)> = found.iter().filter_map(|(of, g, _)| if let Own(other) = g { Some((found.iter().filter(|f| f.2.choices.contains(of)).count(), *of, *other)) } else { None }).collect();
+    choices.extend(grounds::HIDDEN.iter().map(|(of, other)| (found.iter().filter(|f| f.2.choices.contains(of)).count(), *of, *other)));
     choices.sort_by_key(|c| std::cmp::Reverse(c.0));
-    let short = |of: &str| decisions::ALL.iter().find(|d| d.of == of).map_or("", |d| d.short);
+    let short = |of: &str| decisions::ALL.iter().find(|d| d.of == of).map(|d| d.short).or_else(|| results::ALL.iter().flat_map(|p| p.iter()).find(|r| r.n.to_string() == of).map(|r| r.title)).unwrap_or("");
     let page = with_table(&page, "## The choices", "| Decision |", &choices.iter().map(|(n, of, other)| format!("| #{of} | {} | {other} | {n} |", short(of))).collect::<Vec<_>>())?;
     let mut premises: Vec<(usize, Id)> = Id::EACH.iter().map(|p| (found.iter().filter(|f| f.2.premises.contains(p)).count(), *p)).filter(|p| p.0 > 0).collect();
     premises.sort_by_key(|p| std::cmp::Reverse(p.0));

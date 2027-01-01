@@ -6,7 +6,7 @@
 //! To add one: a line in `decided`, then `ae records write` prints docs/decisions-as-code.md again. A decision that no row fits goes into `ELSEWHERE`, with the reason.
 
 use super::*;
-use ae_records::one::{rule_of, ALIKE, ONE};
+use ae_records::{one::{rule_of, ALIKE, ONE}, Id};
 use std::collections::{BTreeMap, BTreeSet};
 
 macro_rules! facts {
@@ -754,4 +754,210 @@ pub(super) fn read() -> Result<(Vec<String>, u64), String> {
         page.push(format!("| {of} | {asks} | {name} | {apart} of {of_all} |"));
     }
     Ok((page, cases))
+}
+
+/// What a rule breaks that goes against somebody, told from a premise alone: the premise, what it says, and when a verdict breaks it, by the kind, what is asked and what the verdict is.
+type Broken = (&'static str, &'static str, fn(Kind, Asked, bool) -> bool);
+
+/// What one did, or has taken on. To see something, or to be able to do it, is no act.
+const PART: &[F] = &[F::did, F::wrong, F::going, F::keeps, F::agreed, F::let_go, F::showed];
+
+fn none_of(on: Asked, these: &[F]) -> bool {
+    these.iter().any(|&f| on(f).is_some()) && !these.iter().any(|&f| on(f) == Some(true))
+}
+
+/// The scenario in which everything that is asked tells against it.
+fn all_against(on: Asked) -> bool {
+    let yes = [F::did, F::wrong, F::going, F::meant, F::saw, F::could, F::avert, F::sure, F::over, F::o_grave, F::o_first, F::keeps, F::undo, F::spare];
+    let no = [F::less, F::shown, F::third, F::o_agreed, F::o_part, F::o_knew, F::let_in, F::can_pay, F::grave];
+    yes.iter().all(|&f| on(f) != Some(false)) && no.iter().all(|&f| on(f) != Some(true))
+}
+
+const BROKEN: &[Broken] = &[
+    ("R31", "nobody owes, or is made to act, over what it had no part in", |k, on, v| v && matches!(k, Kind::Owes | Kind::Made) && none_of(on, PART)),
+    ("R31", "nobody is touched, or loses its say, that did nothing", |k, on, v| v && matches!(k, Kind::Force | Kind::Say) && none_of(on, PART)),
+    ("R5", "a thing goes by letting go, or for a wrong", |k, on, v| v && k == Kind::Goes && on(F::let_go) == Some(false) && !PART.iter().any(|&f| on(f) == Some(true))),
+    ("R31", "another's want takes nothing from one that did nothing", |k, on, v| v && k == Kind::Goes && (on(F::o_grave) == Some(true) || on(F::o_wants) == Some(true)) && none_of(on, PART)),
+    ("R19", "nothing beyond what stops it", |k, on, v| v && k == Kind::Force && on(F::less) == Some(true)),
+    ("R19", "a wrong that goes on may be stopped", |k, on, v| !v && k == Kind::Force && (on(F::going).is_some() || on(F::wrong).is_some() || on(F::did).is_some()) && all_against(on)),
+    ("R21", "what one did doesn't leave the loss with another", |k, on, v| !v && k == Kind::Owes && all_against(on)),
+    ("R19", "what is over isn't stopped", |k, on, v| v && k == Kind::Force && (on(F::going) == Some(false) || on(F::shown) == Some(true))),
+    ("R21", "what another did takes nothing away", |_, on, v| v && on(F::third) == Some(true) && !PART.iter().any(|&f| on(f) == Some(true))),
+];
+
+/// What shuts a rival that no sentence of `BROKEN` does.
+#[derive(Clone, Copy)]
+enum Shuts { P(Id), N(u32) }
+use Shuts::*;
+
+const ANSWERED: &[(&str, &str, Shuts, &str)] = &[
+    ("131", "only one that killed", N(130), "no ground that there is stops at those that killed"),
+    ("146", "never", P(Id::R19), "whoever is about to strike could be stopped by nobody"),
+    ("150", "never unasked", P(Id::R19), "here to wait is surely to die of it"),
+    ("151", "if it can spare it", P(Id::R31), "another's want is nothing that it did"),
+    ("151", "in any case", P(Id::R31), "another's want is nothing that it did"),
+    ("157", "whenever its leave is over", P(Id::R33), "it would be left with no way to be heard"),
+    ("157", "never where it can't live", P(Id::R33), "the owner would go without for what it had no part in"),
+    ("162", "for any wrong that nothing less stops", P(Id::R7), "that is more than the act itself would take"),
+    ("170", "always", N(155), "it had no part, so it owes no proof"),
+    ("170", "never", P(Id::R25), "what nobody innocent would do does tell"),
+    ("171", "never where a milder one might do", N(156), "the doubt is of the attacker's making"),
+    ("179", "only what is sure counts", N(124), "then the loss lies with one that did nothing"),
+    ("180", "only the hand that did it", N(124), "where the hand has nothing, the loss lies with one that did nothing"),
+    ("184", "whatever the other keeps", P(Id::R3), "it objects to what it does itself"),
+    ("192", "only whom a rule touches may object to it", P(Id::R23), "whether an objection holds doesn't turn on who says it"),
+    ("193", "that somebody else may speak for it is enough", P(Id::R33), "what only it could say is said by nobody"),
+    ("194", "any use that goes on counts, a thief's as well", P(Id::R35), "it was begun when something told against it"),
+    ("202", "one that may object is enough", P(Id::R13), "what only another has to say never comes out"),
+    ("204", "what tells for an act counts as well", P(Id::R37), "that is the premise"),
+    ("223", "whoever may be the owner", N(156), "the one that it is taken from may be the owner"),
+    ("223", "nobody", P(Id::R27), "it is kept from its owner for nothing"),
+    ("225", "whatever it asks, as nobody else will do it", N(115), "then a debt is as high as somebody says"),
+    ("253", "if it is only likely", N(156), "it did no wrong, and nobody is sure"),
+    ("255", "equal shares, counted on some day", P(Id::R31), "who comes later changes whose it is by coming"),
+    ("260", "nothing is used until all are counted", P(Id::R33), "till then nobody has a way to live, or to count"),
+    ("274", "after so long it is a good", P(Id::R8), "it may still come to argue"),
+    ("282", "whatever was begun is finished", P(Id::R21), "then a wrong gives it the use"),
+    ("282", "leave holds till one has finished", P(Id::R21), "then it has more than it was given"),
+    ("283", "to begin takes more than to go on", P(Id::R37), "the same tells against both"),
+    ("286", "whoever could easily have saved it has killed it", P(Id::R31), "it did nothing"),
+    ("289", "whom nature robbed may go to its neighbours", P(Id::R31), "they had no part in it"),
+    ("300", "every effect", P(Id::R33), "nobody could speak to a stranger"),
+    ("315", "a chance that is gone shuts it", P(Id::R37), "then the last one is shut to both that want it, and for nobody"),
+    ("322", "somewhere else will do", P(Id::R25), "nobody else can tell that"),
+    ("325", "a loss tells if it is a use and a grave one as well", P(Id::R39), "that is the premise"),
+    ("326", "to the last, for any debt", P(Id::R33), "it would be left with no way to be heard"),
+    ("326", "never the last", P(Id::R21), "the one that it wronged would go without for it"),
+    ("335", "what was shown once is shown for good", P(Id::R25), "how things are now others can't tell by it"),
+    ("341", "whenever its leave is over", P(Id::R33), "it would be left with no way to be heard"),
+    ("341", "never", P(Id::R33), "the owner would go without for what it had no part in"),
+    ("347 (4)", "whoever came first, or a lot", N(563), "that no claim decides it leaves it to whoever has the ship"),
+    ("348", "whether or not the debtor can pay", P(Id::R37), "while the debtor can pay, its creditor loses nothing by the gift"),
+    ("348", "it follows any gift", P(Id::R37), "its last was never within reach, so nothing is lost by its going"),
+    ("348", "none", N(132), "then to give is a way out of every debt"),
+    ("349", "not by hand nor by machine", N(155), "then whoever once gave has to go on giving"),
+    ("349", "all may be taken", P(Id::R33), "a hand that takes what is there ends it"),
+    ("352 (1)", "whether or not the debtor can pay", P(Id::R31), "the friend had no part in the debt"),
+    ("352 (1)", "at once", P(Id::R33), "it would be left with no way to be heard"),
+    ("353 (2)", "it is its own again", N(348), "the gift answered for the debt all along"),
+    ("353 (2)", "unless it bought it back", N(348), "what it paid for it is out of reach instead"),
+    ("371 (2)", "only one that could have paid", N(455), "neither had a part in it, so it is its first owner's"),
+    ("371 (2)", "like one in good faith", N(455), "neither had a part in it, so it is its first owner's"),
+    ("371 (3)", "only what the debtor has", N(129), "then to lend is a way out of every debt"),
+    ("375 (1)", "whatever is handed over passes", N(155), "it would owe for what it had no part in"),
+    ("377 (1)", "it has the whole, like any partner that is left", P(Id::R21), "then it has something by its wrong"),
+    ("377 (2)", "whoever ended somebody", P(Id::R19), "to stop an attack was permitted"),
+    ("378", "it pays afterwards", P(Id::R19), "what may be stopped may be stopped in time"),
+    ("382", "never", P(Id::R37), "where the older claim loses nothing, nothing tells against it"),
+    ("382", "always", N(136), "there the older claim does lose"),
+    ("406 (4)", "the thing is its owner's", P(Id::R33), "one would go without for what only the other had a part in"),
+    ("406 (4)", "whoever is in stays", P(Id::R5), "where neither is told apart by that, the owner let nothing go"),
+    ("416", "only for the other's life", P(Id::R31), "the bread is a third one's, whatever the other may lose"),
+    ("436", "to one that can give it back", N(563), "nobody can rule out that its owner begins a use"),
+    ("436", "to whoever comes", N(563), "nobody can rule out that its owner begins a use"),
+    ("445", "only if it meant to keep it back", P(Id::R25), "what it meant others can't tell"),
+    ("455", "whoever gave up its own stays", P(Id::R21), "then a thief's sale takes it from its owner"),
+    ("455", "it stays where it would die", P(Id::R5), "the owner would die as well, and let nothing go"),
+    ("456", "it keeps the place it lives in", P(Id::R33), "the other would go without for what only it had a part in"),
+    ("459", "if it could tell", P(Id::R21), "then a wrongdoer's sale ends a claim"),
+    ("459", "never", P(Id::R21), "then a wrongdoer's sale ends a claim"),
+    ("462", "leave comes first", P(Id::R33), "the guest would go without for what only the owner had a part in"),
+    ("463", "whoever has begun stays", N(455), "then a wrongdoer's sale ends a claim"),
+    ("465", "whoever shuts an idle room wrongs the one outside", N(563), "nobody can rule out that its owner begins a use"),
+    ("467", "whoever was favoured gives way", N(389), "what a third did doesn't tell the two apart"),
+    ("469", "if that one can go again, or it surely needs it no more", N(563), "nobody can rule out that its owner begins a use"),
+    ("469", "if it had no part in its want", N(563), "nobody can rule out that its owner begins a use"),
+    ("471", "it is told like one that a wave threw in", P(Id::R31), "it came by its own act"),
+    ("472", "a seat for it elsewhere opens the room to it", N(563), "nobody can rule out that its owner begins a use"),
+    ("475", "so many years are enough", N(222), "to do nothing lets nothing go"),
+    ("475", "or its silence", N(222), "to do nothing lets nothing go"),
+    ("476", "never", P(Id::R5), "what it offered to whoever comes it let go of so far"),
+    ("479", "whenever its owner asks", P(Id::R5), "it gave it for so many days"),
+    ("483", "to the one that could live", P(Id::R31), "what one lacks is nothing that the other did"),
+    ("483", "never without its word", P(Id::R33), "then whoever says no has its way with both"),
+    ("484", "whatever it owes", P(Id::R33), "it would be left with no way to be heard"),
+    ("486", "for and against an act are weighed by two rules", P(Id::R39), "one measure for a use that ends and a chance that is gone"),
+    ("488", "whoever is likelier to lose more", N(156), "it did no wrong, and nobody is sure"),
+    ("490", "what was let go is still shut to the others", P(Id::R5), "then to let go is no letting go"),
+    ("495", "never", P(Id::R21), "then a taker need only refuse"),
+    ("496", "an act begins with the errand that it is a part of", P(Id::R21), "then whoever set out early may drive everybody off its path"),
+    ("508", "nobody does, they take turns", P(Id::R21), "then whoever pours has half the use of the other's"),
+    ("508", "whoever joined them, though they can be parted", P(Id::R37), "to part them takes nothing from anybody"),
+    ("511", "always", P(Id::R31), "the owner had no part in the joining"),
+    ("512", "whoever has the ground has all above it", P(Id::R27), "a use that stops nobody's would be shut"),
+    ("512", "nobody did it, so nobody may", P(Id::R19), "a use that was first could be stopped"),
+    ("513", "one builds on one's own what one likes", P(Id::R19), "a use that was first could be stopped"),
+    ("513", "whoever loses light may object", P(Id::R27), "a use that stops nobody's first one would be shut"),
+    ("524", "a creditor may go to the debtor's friend at once", N(132), "nothing of its claim is out of reach yet"),
+    ("532", "whatever a sign has warned of", N(156), "it may strike one that did no wrong"),
+    ("533", "a coat goes back at once, as a loaf does", N(341), "a hand that takes it ends that one's life"),
+    ("543", "what strikes both is borne by both", P(Id::R31), "what befell another is nothing that it did"),
+    ("547", "if both did it, neither has it", P(Id::R37), "what tells against both tells neither apart"),
+    ("563", "open while its owner isn't there", N(113), "nobody can rule out that its owner begins a use"),
+    ("563", "its no has to have a reason", N(113), "nobody can rule out that its owner begins a use"),
+];
+
+/// Do they follow? (#581) Each decision that is said to follow from premises alone: every rival of it has to break something, a sentence of `BROKEN` that ours keeps, or what `ANSWERED` names. That has to be a premise that the decision stands on, or one that is granted, or a result on its way down.
+pub(super) fn rivals_are_shut() -> Check {
+    use ae_records::grounds::{bottom, stands, Ground::By, Stands, ALL, HIDDEN};
+    let all = decided();
+    let (mut cases, mut bad, mut n, mut asked) = (0u64, vec![], [0u32; 4], BTreeSet::new());
+    // what is named for a rival has to be there; each answer is tried on every other decision too, to see that not just anything will do
+    let fits = |by: Shuts, rival: &str, b: &ae_records::grounds::Bottom, named: Option<&BTreeSet<&str>>| {
+        let there = match by { P(p) => stands(p) == Stands::Granted || b.premises.contains(&p), N(k) => b.results.contains(&k) };
+        [there, named.is_none_or(|n| n.contains(rival))]
+    };
+    let mut elsewhere = [0u32; 4];
+    for (of, _) in ALL.iter().filter(|g| matches!(g.1, By(_))) {
+        let b = bottom(of);
+        let clear = b.choices.iter().all(|c| HIDDEN.iter().any(|h| h.0 == *c));
+        let coded: Vec<&Decided> = all.iter().filter(|d| d.of.strip_prefix('#') == Some(*of)).collect();
+        let by_hand: Vec<_> = ANSWERED.iter().filter(|a| a.0 == *of).collect();
+        if !clear && by_hand.is_empty() {
+            continue;
+        }
+        n[0] += 1;
+        let mut named = BTreeSet::new();
+        for d in &coded {
+            let ws = worlds(d.facts);
+            let breaks = |r: Rule| -> BTreeSet<&str> {
+                let at = |s: &&Broken| ws.iter().any(|(k, w)| (s.2)(d.kind, &|f: F| d.facts.iter().position(|&g| g == f).map(|i| k >> i & 1 == 1), r(w)));
+                BROKEN.iter().filter(at).map(|s| s.1).collect()
+            };
+            let ours = breaks(d.ours);
+            for (name, rival) in &d.rivals {
+                cases += ws.len() as u64;
+                named.insert(*name);
+                if !breaks(*rival).is_subset(&ours) {
+                    n[1] += 1;
+                } else if by_hand.iter().any(|a| a.1 == *name) {
+                    n[2] += 1;
+                } else {
+                    bad.push(format!("#{of}: what shuts \"{name}\"?"));
+                }
+            }
+        }
+        if coded.is_empty() {
+            if by_hand.is_empty() {
+                bad.push(format!("#{of}: name a rival of it, and what shuts it"));
+            }
+            n[3] += by_hand.len() as u32;
+        }
+        for a in ANSWERED.iter().filter(|a| a.0 != *of) {
+            let [there, rival] = fits(a.2, a.1, &b, Some(&named));
+            elsewhere[usize::from(there) + 2 * usize::from(rival)] += 1;
+        }
+        for a in &by_hand {
+            asked.insert((a.0, a.1));
+            if fits(a.2, a.1, &b, (!coded.is_empty()).then_some(&named)) != [true, true] {
+                bad.push(format!("#{of}: \"{}\" isn't a rival of it, or it doesn't stand on what shuts that", a.1));
+            }
+        }
+    }
+    bad.extend(ANSWERED.iter().filter(|a| !asked.contains(&(a.0, a.1))).map(|a| format!("#{}: answered in `ANSWERED`, and follows from nothing", a.0)));
+    if !bad.is_empty() {
+        return Err(format!("{}: {}", bad.len(), bad.join("\n")));
+    }
+    counts(format!("{n:?} {elsewhere:?}"), "[108, 51, 73, 31] [5714, 5351, 15, 48]")?;
+    Ok(cases)
 }

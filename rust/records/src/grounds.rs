@@ -36,7 +36,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("160", By(&[])),
     ("162", By(&[160])),
     ("163", Own("whoever is in danger may save itself, also from one that did no wrong")),
-    ("166", By(&[156])),
+    ("166", By(&[156, 162])),
     ("167", Own("other losses count, or fewer: pain of any size, or none (a number, #577)")),
     ("168", Own("how alike two cases have to be is for each to say")),
     ("169", By(&[156])),
@@ -81,7 +81,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("249", By(&[248])),
     ("250", By(&[248, 188])),
     ("251", Own("the losses of many count for more than the loss of one")),
-    ("253", By(&[157, 164])),
+    ("253", By(&[156, 157, 164])),
     ("255", By(&[])),
     ("259", By(&[168])),
     ("260", By(&[])),
@@ -89,7 +89,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("274", By(&[])),
     ("282", By(&[])),
     ("283", By(&[])),
-    ("284", By(&[193])),
+    ("284", Own("whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere")),
     ("285", By(&[284])),
     ("286", By(&[])),
     ("289", By(&[155])),
@@ -114,22 +114,22 @@ pub const ALL: &[(&str, Ground)] = &[
     ("340", By(&[195])),
     ("341", By(&[157, 286])),
     ("346 (3)", By(&[182, 372])),
-    ("346 (6)", By(&[])),
-    ("347 (4)", By(&[])),
+    ("346 (6)", By(&[563])),
+    ("347 (4)", By(&[563])),
     ("348", By(&[132])),
     ("349", By(&[155, 180])),
     ("352 (1)", By(&[326, 341])),
     ("353 (2)", By(&[348])),
     ("356", By(&[358, 365])),
     ("358 (5)", By(&[365])),
-    ("360", By(&[124])),
+    ("360", By(&[124, 290])),
     ("363 (4)", By(&[208])),
     ("365", Own("only what was said binds; or what one meant")),
     ("367", By(&[365])),
     ("368", By(&[365, 367])),
     ("370 (2)", By(&[290])),
     ("370 (3)", By(&[290])),
-    ("371 (2)", By(&[157])),
+    ("371 (2)", By(&[157, 455])),
     ("371 (3)", By(&[129])),
     ("372", By(&[149, 156])),
     ("375 (1)", By(&[155])),
@@ -143,8 +143,8 @@ pub const ALL: &[(&str, Ground)] = &[
     ("383", By(&[365])),
     ("387", By(&[314])),
     ("392", By(&[])),
-    ("397", By(&[119])),
-    ("399", By(&[115, 152])),
+    ("397", Own("nothing is owed for what nobody is left to lack")),
+    ("399", By(&[115, 152, 397])),
     ("402", By(&[154])),
     ("405 (2)", Own("only what is certain is owed: if its victim may have died anyway, the care ends")),
     ("405 (4)", Own("whoever takes up a claim has all of it, and not each round as it collects it")),
@@ -153,39 +153,39 @@ pub const ALL: &[(&str, Ground)] = &[
     ("408", Own("a voice stays with whoever can't wait for another, also when the loan is over")),
     ("409", By(&[407])),
     ("410", By(&[407])),
-    ("411", By(&[291])),
+    ("411", Own("whoever was careless had a part in it, and goes")),
     ("412", By(&[])),
-    ("413", By(&[157])),
+    ("413", By(&[157, 290])),
     ("414", By(&[188])),
     ("415", By(&[182, 363, 370])),
     ("416", By(&[36, 237])),
     ("417", By(&[345, 360])),
     ("418", By(&[119, 185, 188])),
     ("419", By(&[290, 375])),
-    ("420", By(&[])),
+    ("420", By(&[290])),
     ("421", By(&[290])),
-    ("422", By(&[155])),
+    ("422", By(&[155, 188])),
     ("423", By(&[421])),
     ("424", By(&[365])),
     ("425", By(&[279])),
-    ("426", By(&[300])),
-    ("427", By(&[422])),
+    ("426", By(&[297, 300])),
+    ("427", By(&[188, 422])),
     ("428", By(&[421])),
     ("429", By(&[290])),
-    ("430", By(&[420])),
+    ("430", By(&[188, 290, 420])),
     ("431", By(&[182])),
-    ("432", By(&[171])),
+    ("432", By(&[171, 188])),
     ("433", By(&[156, 358])),
-    ("434", By(&[155])),
-    ("436", By(&[113])),
+    ("434", By(&[155, 188])),
+    ("436", By(&[113, 563])),
     ("437", By(&[187])),
-    ("438", By(&[113])),
+    ("438", By(&[113, 563])),
     ("439", By(&[115])),
     ("440", By(&[290])),
     ("441", By(&[203])),
     ("442", By(&[410])),
     ("443", By(&[429])),
-    ("444", By(&[156])),
+    ("444", By(&[156, 168])),
     ("445", By(&[149])),
     ("446", By(&[370])),
     ("447", By(&[297])),
@@ -193,24 +193,24 @@ pub const ALL: &[(&str, Ground)] = &[
     ("456", By(&[337])),
     ("458", By(&[411])),
     ("459", By(&[])),
-    ("460", By(&[])),
-    ("461", By(&[337])),
+    ("460", By(&[188])),
+    ("461", By(&[337, 411])),
     ("462", By(&[])),
     ("463", By(&[455])),
     ("464", By(&[447])),
-    ("465", By(&[466])),
-    ("466", By(&[])),
+    ("465", By(&[466, 563])),
+    ("466", By(&[563])),
     ("467", By(&[389])),
-    ("468", By(&[115])),
-    ("469", By(&[113, 341])),
+    ("468", By(&[115, 297])),
+    ("469", By(&[113, 341, 563])),
     ("470", By(&[296])),
     ("471", By(&[462, 469])),
-    ("472", By(&[113, 469])),
-    ("473", By(&[])),
-    ("474", By(&[18, 113])),
-    ("475", By(&[134, 222])),
-    ("476", By(&[])),
-    ("477", By(&[6])),
+    ("472", By(&[113, 469, 563])),
+    ("473", By(&[498])),
+    ("474", By(&[18, 113, 563])),
+    ("475", By(&[134, 222, 563])),
+    ("476", By(&[563])),
+    ("477", By(&[6, 176])),
     ("478", By(&[370])),
     ("479", By(&[474])),
     ("480", By(&[163, 461])),
@@ -220,7 +220,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("485", Own("one may have found something without being able to tell if it were otherwise")),
     ("486", By(&[])),
     ("488", By(&[156])),
-    ("489", By(&[])),
+    ("489", By(&[365])),
     ("490", By(&[])),
     ("492", By(&[])),
     ("493", Own("rules need consent as acts do; or neither does")),
@@ -232,7 +232,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("500", By(&[498])),
     ("501", Own("whoever goes on feeling or remembering is the same, whatever else was handed on")),
     ("502", By(&[498, 500])),
-    ("507", By(&[169])),
+    ("507", Own("whoever did a wrong may be made to act, so as to undo it")),
     ("508", By(&[])),
     ("509", Own("whoever does it again has shown that it doesn't hold back, and loses its standing")),
     ("510", By(&[370, 509])),
@@ -245,10 +245,10 @@ pub const ALL: &[(&str, Ground)] = &[
     ("527", By(&[185, 372])),
     ("529", By(&[181, 208, 292])),
     ("530", By(&[170, 181, 185])),
-    ("531", By(&[508])),
+    ("531", By(&[508, 535])),
     ("532", By(&[156, 349])),
     ("533", By(&[341])),
-    ("535", By(&[531])),
+    ("535", Own("whoever wakes remembering all of it is the same one, and has moved")),
     ("536", By(&[145, 155])),
     ("537", By(&[18, 356])),
     ("538", By(&[361, 433, 440])),
@@ -308,6 +308,13 @@ pub fn stands(p: Id) -> Stands {
     }
 }
 
+/// Choices that stand in a result which nobody had called a decision (#581), each with what somebody holds that refuses it.
+pub const HIDDEN: &[(&str, &str)] = &[
+    ("115", "what was likely lost is owed for, as far as it was likely"),
+    ("152", "a bar holds for the next that has the thing, and no further"),
+    ("156", "to act on what is likely is enough, also against one that did no wrong"),
+];
+
 /// What a decision comes down to.
 #[derive(Default, Clone, PartialEq, Eq, Debug)]
 pub struct Bottom {
@@ -315,6 +322,8 @@ pub struct Bottom {
     pub premises: BTreeSet<Id>,
     /// The choices of their own, itself among them.
     pub choices: BTreeSet<&'static str>,
+    /// The results on the way down.
+    pub results: BTreeSet<u32>,
 }
 
 fn take_apart(p: Id, into: &mut BTreeSet<Id>) {
@@ -359,7 +368,9 @@ pub fn bottom(of: &str) -> Bottom {
         for (name, g) in of_result(k) {
             todo.extend(go(name, g, &mut b));
         }
+        b.choices.extend(HIDDEN.iter().filter(|h| h.0 == k.to_string()).map(|h| h.0));
     }
+    b.results = seen;
     b
 }
 
@@ -399,6 +410,8 @@ pub fn faults() -> Vec<String> {
             }
         }
     }
+    bad.extend(HIDDEN.iter().filter(|h| ALL.iter().any(|g| g.0.split(' ').next() == Some(h.0))).map(|h| format!("grounds.rs: #{} is a decision, and has its ground there", h.0)));
+    bad.extend(HIDDEN.iter().filter(|h| !ALL.iter().any(|g| bottom(g.0).choices.contains(h.0))).map(|h| format!("grounds.rs: nothing hangs on #{}", h.0)));
     bad
 }
 
