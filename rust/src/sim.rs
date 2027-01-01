@@ -968,11 +968,15 @@ fn play(ctx: &Ctx, h: usize, seed: u64, pick: Pick, book: Book) -> Play {
     }
     let how = settlements(ctx, &s, &fin);
     b.settlements(&s, how);
+    // the ore goes back once it is settled who gives it; and the last frame, which stays on the screen, shows the end
+    b.ps = fin;
     let items = b.ore.repay(ctx, &fin);
     b.settled(items);
-    b.ps = fin;
     if b.snaps.len() == start {
         b.log.pop();
+    }
+    if let Some(last) = b.snaps.last_mut() {
+        last.s = fin;
     }
     Play { snaps: b.snaps, log: b.log, end: conclusion(ctx, &fin), steps: (s0, steps) }
 }
@@ -2300,6 +2304,31 @@ mod tests {
         let seed = seed_of(&ctx, sc, sc.h, Pick::Outcomes, book).unwrap_or_else(|| panic!("no run of the scene {} mentions \"{}\"", sc.name, sc.want));
         let r = play(&ctx, sc.h, seed, Pick::Outcomes, book);
         (ctx, seed, r)
+    }
+
+    /// The last frame is the one that stays on the screen: it shows how things are once all is settled, so that nobody still owes what it paid back or was pardoned. What is still owed then stays in it.
+    #[test]
+    fn the_last_frame_shows_the_end() {
+        let (mut cleared, mut still_owed) = (0, 0);
+        let mut look = |ctx: &Ctx, r: &Play| {
+            let before = r.steps.1.last().map_or(r.steps.0, |st| st.4);
+            let fin = settle(ctx, &before);
+            let last = r.snaps.last().unwrap().s;
+            assert!(last == fin, "the last frame isn't the end");
+            cleared += usize::from((before.owed, before.wrong) != (fin.owed, fin.wrong));
+            still_owed += usize::from(fin.owed != [0; 2]);
+        };
+        for sc in &SCENES {
+            let (ctx, _, r) = scene_run(sc);
+            look(&ctx, &r);
+        }
+        let book = Book { rogues_mine: false, compensate: true };
+        for args in ["", "--nd 2 --classes 1", "--without J3", "--without K7", "--without K2"] {
+            let args: Vec<String> = args.split_whitespace().map(String::from).collect();
+            let ctx = Ctx::new(Params::parse(&args).0);
+            (1..60).for_each(|seed| look(&ctx, &play(&ctx, 3, seed, Pick::Outcomes, book)));
+        }
+        assert!(cleared > 0 && still_owed > 0, "cleared {cleared}, still owed {still_owed}");
     }
 
     /// Every scene shows what it says, and only the worlds that break the default rules look like findings.
