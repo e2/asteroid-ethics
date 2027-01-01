@@ -5,6 +5,7 @@
 //! - `result.rs`, `results/`: the results, a file for each hundred.
 //! - `texts.rs`: which results the full texts in docs/results/ name.
 //! - `decision.rs`, `decisions.rs`: the decisions, with their rivals in words. Their rules as code are in ../justify/src/second/decided.rs.
+//! - `grounds.rs`: what each decision follows from, or that it is a choice of its own, and which refusable premises are at the bottom.
 //! - `claims.rs`: what supports each claim of the papers and the README, for docs/assurance.md.
 //! - `criticisms.rs`, `questions.rs`: what is said against the model, and what it doesn't decide yet, with how each stands.
 //! - `literature.rs`: what others have published, claim by claim. `papers_read.rs`: what our papers said of each result that was changed.
@@ -19,6 +20,7 @@ pub mod claims;
 pub mod criticisms;
 pub mod decision;
 pub mod decisions;
+pub mod grounds;
 pub mod literature;
 pub mod one;
 pub mod pages;

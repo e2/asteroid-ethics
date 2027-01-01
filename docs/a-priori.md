@@ -99,6 +99,8 @@ The older road, from the self-application test, asks for these in their place:
 
 ## What would close the gap
 
+*Which decisions stand on which premise, and which 29 stand on nothing but themselves, is counted in [grounds.md](grounds.md) (#578).*
+
 1. **For bodies:** nothing against whoever puts a rival rule for all: it has granted them in putting it (`every_critic`, #265). One that claims nothing hasn't denied anything. Three can object and grant nothing here: whoever finds a gap in a proof, whoever claims
    a rule for some only, and whoever says that nothing is right.
 2. **For goods:** R35 can't be had from table 2 alone: title, bare possession and need all meet what is granted there (#262). It follows for whoever asks to be let alone with what it has. The step from "let me finish", which

@@ -84,6 +84,7 @@ pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<Strin
     let mut bad = vec![];
     bad.extend(unclaimed());
     bad.extend(elsewhere());
+    bad.extend(crate::grounds::faults());
     let last = results().count() as u32;
     for (i, r) in results().enumerate() {
         let n = r.n;

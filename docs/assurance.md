@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-473 results have a theorem, 503 have a count over cases, and 402 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+473 results have a theorem, 504 have a count over cases, and 402 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -120,6 +120,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | that what might save its holder may not be taken from it agrees with the table of things exactly where it is said against one that has neither the use of the thing nor a claim on it (#575) | – | `ae justify second`: 266 cases and 35 stores | that of some stores a part was left is a fact, put in by hand | R5, R25, R33, R37, #242, #448, #455, #573 |
 | if nobody can tell how much an owner cares, whoever has to be sure that the other loses less takes only what somebody will die without, and what couldn't have saved its owner (#576) | – | `ae justify second`: 28 cases | that how much somebody cares can't be told is said by hand | R25, R33, R37, #156, #488, #573 |
 | if nothing there is to go by would differ were the right limit another, whoever never names a wrong one names none, and finds no case past it; a verdict that stays the same however its scale is stretched counts from the first bit on, or never (#577) | `no_limit_is_found`, `no_case_is_past_it`, `one_more_tells`, `from_the_first_or_never` | `ae justify second`: 15 rules, 132300 cases | that nothing would differ is #324’s, for what arguing grants; that to find asks for more than to say is #485’s reading | R25, R33, #324, #485 |
+| of the 287 decisions in use 29 are choices that somebody can refuse and contradict nothing; the others are wording, conventions, or follow from premises and those 29 (#578) | – | [grounds.md](grounds.md), printed from the records, where a test looks for circles and for grounds that nobody names | that a decision follows was read, and not proved | none |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

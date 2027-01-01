@@ -1110,4 +1110,15 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 578,
+        title: "What the decisions stand on",
+        says: "*The author asked:* how are decisions required, if the model is meant to be a priori? Strictly they aren't, but where arguing leaves a tie. So each of the 287 in use was asked what it is. 38 say how something is told, and 2 are conventions. 135 follow from the premises alone, and 83 once another choice is made. **29 are choices of their own:** somebody can hold something else and contradict nothing. *This corrects docs/decisions.md,* which said that nothing is left to decide by itself. Most hangs on #290, #365 and #167. Under all of them lie 17 premises that can be refused.",
+        standing: ToReview,
+        shown: "read by hand; the chains by `ae records check`, printed in docs/grounds.md",
+        see: &[145, 167, 182, 290, 297, 365, 384, 400, 401, 405, 498, 515],
+        also: "what would make the model a priori",
+        full: "301-350",
+        ..NONE
+    },
 ];

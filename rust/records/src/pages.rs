@@ -1,6 +1,6 @@
 //! How the pages are printed. Each table stands in a page under a header that is found by its words; what is around it is written by hand and stays as it is.
 
-use crate::{claims::{self, Claim}, criticisms, decisions, literature, papers_read, premises, questions, results, Decision, Id, Kind, Premise, Result, Standing};
+use crate::{claims::{self, Claim}, criticisms, decision::{Use, Weight}, decisions, grounds, literature, papers_read, premises, questions, results, Decision, Id, Kind, Premise, Result, Standing};
 
 fn list(ns: &[u32]) -> String {
     ns.iter().map(|n| format!("#{n}")).collect::<Vec<_>>().join(", ")
@@ -116,11 +116,12 @@ fn assurance_page(old: &str) -> std::result::Result<String, String> {
 
 /// The pages that are printed from here, each with what makes the new one from the old.
 type Print = fn(&str) -> std::result::Result<String, String>;
-pub const PAGES: [(&str, Print); 8] = [
+pub const PAGES: [(&str, Print); 9] = [
     ("docs/premises.md", premises_page),
     ("docs/assurance.md", assurance_page),
     ("docs/decisions.md", decisions_page),
     ("docs/reread.md", reread_page),
+    ("docs/grounds.md", grounds_page),
     ("docs/criticisms.md", criticisms_page),
     ("docs/open.md", questions_page),
     ("docs/papers-checked.md", papers_page),
@@ -188,6 +189,34 @@ fn premises_page(old: &str) -> std::result::Result<String, String> {
 
 fn decisions_page(old: &str) -> std::result::Result<String, String> {
     with_table(old, "# Decisions", "| Result |", &decisions::ALL.iter().filter(|d| !d.says.is_empty()).map(decision_row).collect::<Vec<_>>())
+}
+
+fn grounds_page(old: &str) -> std::result::Result<String, String> {
+    use grounds::Ground::*;
+    let found: Vec<_> = grounds::ALL.iter().map(|(of, g)| (*of, g, grounds::bottom(of))).collect();
+    let of_weight = |w: Weight| decisions::ALL.iter().filter(|d| d.is == Use::InUse && d.weight == w).count();
+    let own = found.iter().filter(|f| matches!(f.1, Own(_))).count();
+    let (clear, on_choices) = (found.iter().filter(|f| matches!(f.1, By(_)) && f.2.choices.is_empty()).count(), found.iter().filter(|f| matches!(f.1, By(_)) && !f.2.choices.is_empty()).count());
+    let page = with_table(old, "# What", "| Decisions in use |", &[
+        format!("| How something is worded, asked or proved | {} | no |", of_weight(Weight::Telling)),
+        format!("| A convention: several answers pass, and people may agree on any | {} | no |", of_weight(Weight::Convention)),
+        format!("| Follows from the premises alone | {clear} | only as far as the premises are |"),
+        format!("| Follows, once some other choice is made | {on_choices} | as far as that choice is, and the premises |"),
+        format!("| **A choice of its own** | **{own}** | **yes** |"),
+    ])?;
+    let mut choices: Vec<(usize, &str, &str)> = found.iter().filter_map(|(of, g, _)| if let Own(other) = g { Some((found.iter().filter(|f| f.2.choices.contains(of)).count(), *of, *other)) } else { None }).collect();
+    choices.sort_by_key(|c| std::cmp::Reverse(c.0));
+    let short = |of: &str| decisions::ALL.iter().find(|d| d.of == of).map_or("", |d| d.short);
+    let page = with_table(&page, "## The choices", "| Decision |", &choices.iter().map(|(n, of, other)| format!("| #{of} | {} | {other} | {n} |", short(of))).collect::<Vec<_>>())?;
+    let mut premises: Vec<(usize, Id)> = Id::EACH.iter().map(|p| (found.iter().filter(|f| f.2.premises.contains(p)).count(), *p)).filter(|p| p.0 > 0).collect();
+    premises.sort_by_key(|p| std::cmp::Reverse(p.0));
+    let named = |p: Id| premises::ALL.iter().find(|q| q.id == p).and_then(|q| q.says.split("**").nth(1)).unwrap_or("").trim_end_matches('.').to_string();
+    let page = with_table(&page, "## The premises", "| Premise |", &premises.iter().map(|(n, p)| format!("| {}, {} | {n} |", p.printed(), named(*p).to_lowercase())).collect::<Vec<_>>())?;
+    let all = |v: Vec<String>| if v.is_empty() { "–".to_string() } else { v.join(", ") };
+    with_table(&page, "## Every decision", "| Decision |", &found.iter().map(|(of, g, b)| {
+        let by = match g { Own(_) => "*a choice of its own*".to_string(), By(older) => all(older.iter().map(|n| format!("#{n}")).collect()) };
+        format!("| #{of}, {} | {by} | {} | {} |", short(of), all(b.choices.iter().map(|c| format!("#{c}")).collect()), all(b.premises.iter().map(|p| p.printed().to_string()).collect()))
+    }).collect::<Vec<_>>())
 }
 
 fn reread_page(old: &str) -> std::result::Result<String, String> {
