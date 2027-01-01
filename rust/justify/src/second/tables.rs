@@ -14607,3 +14607,52 @@ pub(super) fn a_number_cant_be_found() -> Check {
     counts(format!("{} stretches, {needs:?}, {never_wrong:?}", stretches.len()), "21 stretches, [7, 8], [0]")?;
     Ok(cases)
 }
+
+/// The bar of #577, for everybody (#579). First: a rule "from the k-th step on", or never, on a scale of six steps, stretched onto one of eight. Into how many different rules is each turned? A rule that is turned into another has nothing that speaks for it alone.
+/// Then our own: how many choices, and how many premises under them, somebody can refuse and contradict nothing, and how many decisions stand on neither but on what finding is (#485).
+pub(super) fn the_same_bar() -> Check {
+    let (mut cases, mut turned) = (0u64, vec![]);
+    let stretches: Vec<Vec<usize>> = (0..1u32 << 7).filter(|m| m.count_ones() == 5).map(|m| std::iter::once(0).chain((1..8).filter(|i| m >> (i - 1) & 1 == 1)).collect()).collect();
+    for from in 1..=8usize {
+        let said = |x: usize| x >= from;
+        let all: std::collections::BTreeSet<Vec<bool>> = stretches.iter().map(|f| f.iter().map(|&x| said(x)).collect()).collect();
+        cases += stretches.len() as u64;
+        turned.push(all.len());
+    }
+    let (mut choices, mut premises, mut found) = (std::collections::BTreeSet::new(), std::collections::BTreeSet::new(), vec![]);
+    for (of, _) in ae_records::grounds::ALL {
+        cases += 1;
+        let b = ae_records::grounds::bottom(of);
+        if b.premises.is_empty() && b.choices.iter().all(|c| *c == "485") {
+            found.push(*of);
+        }
+        choices.extend(b.choices);
+        premises.extend(b.premises);
+    }
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 29 17 [\"485\", \"539\"]")?;
+    Ok(cases)
+}
+
+/// Likelier than you (#580). Others came to the loss or didn't, and are told by two traits, one to three in each of the four classes. I have the first trait and you, whose thing it is, the second.
+/// Five ways to say that it is likelier for me: by the first trait, by the second, by both, by all three of these, and only if all in my class came to it and none in yours. For each: how often it takes, and how often it does so where you may be the one that loses, and I not.
+pub(super) fn likelier_than_you() -> Check {
+    const CELLS: [(u32, u32); 9] = [(0, 1), (1, 1), (0, 2), (1, 2), (2, 2), (0, 3), (1, 3), (2, 3), (3, 3)];
+    let (mut cases, mut n, mut parted) = (0u64, [[0u32; 2]; 5], 0u32);
+    for c in 0..9usize.pow(4) {
+        cases += 1;
+        // the classes: neither, the first, the second, both
+        let cell: Vec<(u32, u32)> = (0..4).map(|i| CELLS[c / 9usize.pow(i) % 9]).collect();
+        let sum = |a: usize, b: usize| (cell[a].0 + cell[b].0, cell[a].1 + cell[b].1);
+        let more = |a: (u32, u32), b: (u32, u32)| a.0 * b.1 > b.0 * a.1;
+        let (first, second, both) = (more(sum(1, 3), sum(0, 2)), more(sum(0, 1), sum(2, 3)), more(cell[1], cell[2]));
+        parted += u32::from(first != second);
+        let sure = cell[1].0 == cell[1].1 && cell[2].0 == 0;
+        let you_may_and_i_not = cell[2].0 > 0 && cell[1].0 < cell[1].1;
+        for (takes, n) in [first, second, both, first && second && both, sure].into_iter().zip(&mut n) {
+            n[0] += u32::from(takes);
+            n[1] += u32::from(takes && you_may_and_i_not);
+        }
+    }
+    counts(format!("{cases}, parted {parted}, {n:?}"), "6561, parted 3156, [[2974, 658], [2974, 658], [2430, 243], [1324, 67], [729, 0]]")?;
+    Ok(cases)
+}

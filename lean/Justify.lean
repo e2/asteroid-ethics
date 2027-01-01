@@ -27392,3 +27392,37 @@ theorem from_the_first_or_never (p : Nat → Prop) (stretched : ∀ f : Nat → 
   exact (one a ha).symm.trans (one b hb)
 
 end AE.NoNumber
+
+/-! ## The same bar for everybody (#579)
+
+#577 attacked. What does it take to have found one rule, and not another that somebody puts beside it? -/
+
+namespace AE.SameBar
+
+/-- **A ground for both is a ground for neither**: if whatever speaks for a rule speaks for the one it is turned into as well, nothing speaks for it alone. So much holds without any account of what it is to have found something. -/
+theorem speaks_for_both {G R : Type} (speaks : G → R → Prop) (turned : R → R) (kept : ∀ g r, speaks g r → speaks g (turned r)) (r : R) (other : turned r ≠ r) : ¬ ∃ g, speaks g r ∧ ∀ q, q ≠ r → ¬ speaks g q :=
+  fun ⟨g, s, alone⟩ => alone _ other (kept g r s)
+
+/-- **Not only numbers**: of any two rules, if what there is to go by is the same whichever is right, nobody who never names a wrong one names the first. -/
+theorem nor_any_other {E R : Type} (seen : R → E) (a b : R) (ne : a ≠ b) (same : seen a = seen b) (says : E → R → Prop) (finds : ∀ right r, says (seen right) r → r = right) : ¬ says (seen a) a :=
+  fun h => ne (finds b a (same ▸ h))
+
+end AE.SameBar
+
+/-! ## Likelier than you (#580)
+
+Two may come to the same loss, and one thing would save one of them. "It is likelier to befall me, so it is mine." Likelier among whom? -/
+
+namespace AE.Likelier
+
+/-- **The class turns it**: I work in the mine and you are old. Among those that work there more fall ill, and among the old more fall ill. By the one class it is likelier for me, and by the other for you. (`ill`, `of`: how many fell ill, of how many, among those that do or don't work there, and are or aren't old.) -/
+theorem class_turns_it : ∃ ill of : Bool → Bool → Nat, (∀ m o, ill m o ≤ of m o ∧ 0 < of m o) ∧
+    (ill false true + ill false false) * (of true true + of true false) < (ill true true + ill true false) * (of false true + of false false) ∧
+    (ill true false + ill false false) * (of true true + of false true) < (ill true true + ill false true) * (of true false + of false false) :=
+  ⟨fun m o => if m || o then 1 else 0, fun _ _ => 1, by decide, by decide, by decide⟩
+
+/-- **To be sure of it is to be sure of both**: whoever takes only if it is worse off than the other in every way that things may be takes only where it surely is lost without the thing and the other surely isn't. -/
+theorem sure_of_both {W : Type} (possible : W → Prop) (mine yours : W → Prop) (worse : ∀ w, possible w → mine w ∧ ¬ yours w) : (∀ w, possible w → mine w) ∧ ∀ w, possible w → ¬ yours w :=
+  ⟨fun w p => (worse w p).1, fun w p => (worse w p).2⟩
+
+end AE.Likelier
