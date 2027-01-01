@@ -27357,3 +27357,38 @@ theorem good_to_you_alone (serves : R → U → Prop) (me : R) (has : U → Prop
   fun ⟨v, l, h, s⟩ => ⟨v, l, h, fun e => no (e ▸ s), s⟩
 
 end AE.SpareOne
+
+/-! ## A number can't be found (#577)
+
+"After so many days it is anybody's." "So many are enough for you." "So probable is probable enough." Arguing leaves every number open (`AE.MarkedMinimum.any_number_will_do`). By #485 one has found something only if one would have said otherwise had it been otherwise. -/
+
+namespace AE.NoNumber
+
+/-- **A limit that could as well be another isn't found.** `seen l`: what there is to go by if `l` is the right limit. If that is the same whichever it is, whoever never names a wrong one names none. -/
+theorem no_limit_is_found {E : Type} (seen : Nat → E) (same : ∀ a b, seen a = seen b) (says : E → Nat → Prop) (finds : ∀ right l, says (seen right) l → l = right) (right l : Nat) : ¬ says (seen right) l := fun h => by
+  have a := finds right l h
+  have b := finds (right + 1) l (same right (right + 1) ▸ h)
+  omega
+
+/-- **"But a thousand years are surely enough."** Nor is any single case found to be past the limit, as the limit might lie beyond it. -/
+theorem no_case_is_past_it {E : Type} (seen : Nat → E) (same : ∀ a b, seen a = seen b) (says : E → Nat → Prop) (finds : ∀ right n, says (seen right) n → right ≤ n) (right n : Nat) : ¬ says (seen right) n := fun h => by
+  have b := finds (n + 1) n (same right (n + 1) ▸ h)
+  omega
+
+/-- **Somewhere one more makes the difference**: a rule that says no of nothing and yes of `n` says no of some amount and yes of one more. -/
+theorem one_more_tells (p : Nat → Prop) (none_ : ¬ p 0) : ∀ n, p n → ∃ k, k < n ∧ ¬ p k ∧ p (k + 1)
+  | 0, h => absurd h none_
+  | n + 1, h => (Classical.em (p n)).elim
+      (fun y => let ⟨k, l, a, b⟩ := one_more_tells p none_ n y; ⟨k, by omega, a, b⟩)
+      (fun no => ⟨n, by omega, no, h⟩)
+
+/-- **What is left without a number**: if a verdict stays the same however the scale is stretched, every amount but none at all is told alike. So it counts from the first bit on, or never, or always. -/
+theorem from_the_first_or_never (p : Nat → Prop) (stretched : ∀ f : Nat → Nat, f 0 = 0 → (∀ a b, a < b → f a < f b) → ∀ n, p n ↔ p (f n)) (a b : Nat) (ha : 0 < a) (hb : 0 < b) : p a ↔ p b := by
+  have one : ∀ c, 0 < c → (p 1 ↔ p c) := fun c hc => by
+    have h := stretched (fun n => if n = 0 then 0 else n + (c - 1)) (by simp) (fun x y l => by
+      by_cases x0 : x = 0 <;> by_cases y0 : y = 0 <;> simp [x0, y0] <;> omega) 1
+    have e : (if (1 : Nat) = 0 then 0 else 1 + (c - 1)) = c := by rw [ite_eq_right (by decide)]; omega
+    exact e ▸ h
+  exact (one a ha).symm.trans (one b hb)
+
+end AE.NoNumber

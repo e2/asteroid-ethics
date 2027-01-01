@@ -1094,4 +1094,20 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 577,
+        title: "A number can't be found",
+        says: r#""After so many days it is anybody's." "So many are enough." "So probable is probable enough." *How many?* Arguing leaves every number open (#324). One has found something only if one would have said otherwise had it been otherwise (#485). Here nothing would differ were it one more. **So nobody can have found such a rule right.** Without a number a loss counts from the first bit on, or never, or from where a fact puts it; or like is compared with like. Of 15 rules 8 need a number, *and one of them is ours:* how great is "great pain" (#167)? Whoever agrees on a number is bound by it, and nobody else."#,
+        standing: ToReview,
+        rests: &[R25, R33],
+        on: &[324, 485],
+        lean: &["no_limit_is_found", "no_case_is_past_it", "one_more_tells", "from_the_first_or_never"],
+        shown: "(`AE.NoNumber`, any number); E `ae justify second` (15 rules, 21 ways to stretch a scale: 132300 cases)",
+        see: &[81, 156, 167, 195, 217, 391, 470, 573, 576],
+        also: "criticism 7; whoever would limit title by time or amount; heaps",
+        amends: &[324],
+        stand: &[325, 326, 327, 328, 395],
+        full: "301-350",
+        ..NONE
+    },
 ];

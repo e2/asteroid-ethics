@@ -579,7 +579,7 @@ Where nothing would show it, every rule that goes by what is seen holds it whate
 
 **Where it stands (#576).** Of all that could stand beside title, need is what is left, and two critics hold it.
 *The sure one* has one kind of case: somebody will die without a thing that surely couldn't have saved its owner, or anybody that may come into its care. There title has only P3 to say.
-*The one that guesses* acts against somebody that did nothing on what is probable. Where a life may hang on it, that goes against being heard (#573); elsewhere it contradicts nothing, and has to add up what some lose against what others gain.
+*The one that guesses* acts against somebody that did nothing on what is probable. Where a life may hang on it, that goes against being heard (#573); elsewhere it contradicts nothing, and has to add up what some lose against what others gain. *How probable is enough, and how much of one loss makes up for another, are numbers, and nobody can have found those (#577).* So it is left with like against like: the same loss for both, and likelier for one. Nor can a limit to title in time or amount be found, or a reserve for so long.
 All the rest of title follows from being heard, from like grounds, from being sure, and from the fact that stores have been lost. *It rests on an old reading as well:* whoever is refused what it wasn't using isn't silenced (#242, criticism 2).
 
 **The criticism.** Uniqueness is proved among functions from a *history of holding* to the dialogues that count. Need, consent, intention,

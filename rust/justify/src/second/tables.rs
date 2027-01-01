@@ -14547,3 +14547,63 @@ pub(super) fn keeps_nobody_alive() -> Check {
     counts(format!("{cases} {n:?}"), "28 [[[3, 0, 0], [0, 0, 0]], [[6, 3, 1], [8, 4, 3]]]")?;
     Ok(cases)
 }
+
+/// A rule on two amounts and a fact that lies somewhere on the same scale, such as the day on which one would die. `unlike`: the two amounts are of different kinds, so each has a scale of its own.
+struct Measured {
+    name: &'static str,
+    passes: fn(mine: usize, yours: usize, fact: usize) -> bool,
+    unlike: bool,
+    /// whether it needs a number, as the check finds it
+    number: bool,
+}
+
+const fn measured(name: &'static str, passes: fn(usize, usize, usize) -> bool, unlike: bool, number: bool) -> Measured {
+    Measured { name, passes, unlike, number }
+}
+
+const MEASURED: [Measured; 15] = [
+    measured("title: however long it lies idle, until let go", |_, _, _| false, false, false),
+    measured("any loss counts (#470)", |mine, _, _| mine > 0, false, false),
+    measured("from the day that was named (#479)", |mine, _, day| mine >= day, false, false),
+    measured("idle for so long, and it is anybody's (#81)", |idle, _, _| idle >= 3, false, true),
+    measured("nobody may have more than so many (#324)", |mine, _, _| mine > 3, false, true),
+    measured("a reserve for so long, and the rest is open (#391)", |lasts, _, _| lasts > 2, false, true),
+    measured("so probable is enough (#156)", |chance, _, _| chance >= 4, false, true),
+    measured("so small a chance doesn't count (#573)", |chance, _, _| chance <= 1, false, true),
+    measured("whoever has more than twice as much gives", |mine, yours, _| mine > 2 * yours, false, true),
+    measured("a life at some risk against a limb for sure: what weighs more", |risk, limb, _| limb > risk, true, true),
+    measured("great pain counts (#167, ours)", |pain, _, _| pain >= 3, false, true),
+    measured("who would die of it, and the other surely not (#576)", |mine, yours, dies| yours >= dies && mine < dies, false, false),
+    measured("who would need it sooner (#391)", |mine, yours, _| yours < mine, false, false),
+    measured("who is more likely to die of it", |mine, yours, _| yours > mine, false, false),
+    measured("who has less, until both have the same", |mine, yours, _| mine > yours, false, false),
+];
+
+/// Which rules need a number (#577). A scale of six steps, 0 among them, is stretched onto one of eight in every way that keeps the order and leaves nothing at nothing; facts are stretched along, and of two unlike amounts each by itself. A rule whose verdict changes by that goes by how many steps there are, and no fact says how many.
+/// Then finding: a limit from 1 to 6, of which nothing seen says which it is. Of the seven ways to answer (one limit, or none named) one never names a wrong one.
+pub(super) fn a_number_cant_be_found() -> Check {
+    let (mut cases, mut wrong, mut needs) = (0u64, vec![], [0u32; 2]);
+    let stretches: Vec<Vec<usize>> = (0..1u32 << 7).filter(|m| m.count_ones() == 5).map(|m| std::iter::once(0).chain((1..8).filter(|i| m >> (i - 1) & 1 == 1)).collect()).collect();
+    for r in &MEASURED {
+        let mut changes = false;
+        for f in &stretches {
+            for g in if r.unlike { &stretches[..] } else { std::slice::from_ref(f) } {
+                for (mine, yours, fact) in (0..6 * 6 * 5).map(|c| (c % 6, c / 6 % 6, c / 36 + 1)) {
+                    cases += 1;
+                    changes |= (r.passes)(mine, yours, fact) != (r.passes)(f[mine], g[yours], f[fact]);
+                }
+            }
+        }
+        needs[usize::from(changes)] += 1;
+        if changes != r.number {
+            wrong.push(r.name);
+        }
+    }
+    if !wrong.is_empty() {
+        return Err(format!("told otherwise than listed: {wrong:?}"));
+    }
+    // 0: names none; else the limit it names, whatever is right, since it sees nothing that would tell
+    let never_wrong: Vec<usize> = (0..7).filter(|&names| (1..7).all(|right| names == 0 || names == right)).collect();
+    counts(format!("{} stretches, {needs:?}, {never_wrong:?}", stretches.len()), "21 stretches, [7, 8], [0]")?;
+    Ok(cases)
+}

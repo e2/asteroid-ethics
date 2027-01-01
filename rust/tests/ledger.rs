@@ -633,6 +633,9 @@ fn simplify_counts_match_the_ledger() {
         counted.push((count(&held, false), count(&held, true)));
     }
     assert_eq!(said, counted, "docs/simplify.md, table 1");
+    // the sentence that the page opens with: the twelve are the first three rows
+    let opening = format!("Twelve carry {} of the {} results", counted[2].1, results.len());
+    assert!(read("docs/simplify.md").contains(&opening), "docs/simplify.md should open with \"{opening}\"");
 }
 
 /// The small model cites only results that use none but its own premises, or what follows from them, and only theorems that there are.
