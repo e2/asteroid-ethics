@@ -57,6 +57,26 @@ impl Gone {
     pub(super) const ALL: [Gone; 7] = [Gone::HasIt, Gone::Died, Gone::LeftIt, Gone::HandedOver, Gone::LentIt, Gone::Robbed, Gone::TakenOnADoubt];
 }
 
+/// What whoever has it now took on: it didn't know of the danger; it knew, and plainly couldn't stand for it (#566); or it knew and could.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub(super) enum Next { DidntKnow, HasNothing, Good }
+
+impl Next {
+    pub(super) fn frees(self) -> bool {
+        match self {
+            Next::Good => true,
+            Next::DidntKnow | Next::HasNothing => false,
+        }
+    }
+}
+
+impl From<bool> for Next {
+    /// for the checks that ask only whether it knew
+    fn from(knew: bool) -> Next {
+        if knew { Next::Good } else { Next::DidntKnow }
+    }
+}
+
 /// A word whose values can be gone through by their place in the list, for the checks that go through all cases.
 pub(super) trait Word: Copy + 'static {
     const EACH: &'static [Self];

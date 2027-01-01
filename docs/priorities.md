@@ -9,16 +9,16 @@
 | | Question | answers first in | otherwise than decided | If so | From |
 |---|---|---|---|---|---|
 | 1 | Would it be made to act? | 16 | 0 | nobody is made to serve | #355, #361 |
-| 2 | Would it lose its life or its voice, and the other wouldn't? | 110 | 1 | then it stays | #341 |
+| 2 | Would it lose its life or its voice, and the other wouldn't? | 118 | 1 | then it stays | #341 |
 | 3 | Did it let go of it, or agree? | 125 | 2 | then it is bound by that | R5, #195 |
-| 4 | Did the other bring it on itself: agree, know, or choose the last step? | 194 | 42 | then the other bears it | #498, #431, #440 |
+| 4 | Did the other bring it on itself: agree, know, or choose the last step? | 194 | 39 | then the other bears it | #498, #431, #440 |
 | 5 | Does something milder do, or is it shown to be over? | 83 | 2 | then no more than that, or nothing | #557, #160, #339 |
-| 6 | Is there somebody who answers for it first, and can? | 63 | 5 | then that one is asked | #370, #500; #502, #524 |
+| 6 | Is there somebody who answers for it first, and can? | 71 | 8 | then that one is asked | #370, #500; #502, #524 |
 | 7 | Did it have every part in it that is asked about? | 126 | 5 | then it goes against it | #155, R31 |
-| 8 | Did it have none? | 76 | 0 | then it doesn't | R31 |
+| 8 | Did it have none? | 77 | 0 | then it doesn't | R31 |
 | 9 | Is that on which it turns in doubt, by nobody's wrong? | 35 | 1 | then it is left alone | #156, R25 |
 
-They speak in 828 of 1534 scenarios. In the others the case turns on something finer, and the decisions are 432 for it and 274 against it.
+They speak in 845 of 1558 scenarios. In the others the case turns on something finer, and the decisions are 437 for it and 276 against it.
 
 ## Does the order matter?
 
@@ -35,7 +35,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 | 3 before 9 | 12 | 0 |
 | 4 before 7 | 13 | 0 |
 | 5 before 7 | 8 | 0 |
-| 6 before 7 | 0 | 2 |
+| 6 before 7 | 0 | 3 |
 
 **In every such case but two the earlier one wins.** The two are #311: a robot says yes to its maker's orders, since its maker locked that in. So question 3 is to be read as: did it let go, or agree, *by a word of its own?* In particular:
 
@@ -52,12 +52,13 @@ Two questions may both have an answer, and not the same one. How often do our de
 | #135 | 4 | 1 | holding ends only if it is shown to be over *and* its victim lets it go, since others may be in danger |
 | #135 | 5 | 1 | holding ends only if it is shown to be over *and* its victim lets it go, since others may be in danger |
 | #146 | 7 | 3 | whoever only has a weapon, and hasn't been asked or hasn't said no, has begun nothing |
-| #157 | 4 | 7 | whoever has somewhere to go loses nothing for good, so what the other brought on doesn't matter, and the room goes back |
+| #157 | 4 | 4 | whoever has somewhere to go loses nothing for good, so what the other brought on doesn't matter, and the room goes back |
 | #166 | 9 | 1 | its own wrong made the doubt, and the row doesn't say so |
 | #186 | 5 | 1 | what is shown there is that the *no* is its own word, and not that a danger is over |
 | #284 | 7 | 1 | it had a part in the other's being there, and a body answers for nothing (#145) |
 | #285 | 2 | 1 | it would die of it, and it is in the body of one that says no (#284) |
 | #311 | 3 | 2 | it says yes since its maker locked that in, so the yes isn't its own |
+| #360 | 6 | 1 | the debtor answers first there, and the row asks it beside whether it can |
 | #406 (4) | 4 | 10 | the same, of whoever can do without the thing; and where both had a part in it, neither counts (#547) |
 | #407 | 4 | 8 | the same: whoever can wait gives the part back (#408) |
 | #410 | 4 | 16 | the same, of a guest that can live elsewhere |
@@ -65,6 +66,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 | #428 | 6 | 2 | the same, of one that is helpless |
 | #467 | 6 | 1 | the wrongdoer favoured one of two victims, and answers for nothing by that |
 | #481 | 7 | 1 | the wrong is over, so what it did is no part in what is asked |
+| #570 | 6 | 2 | what was given by one that had the wrong in view goes back, though whoever has it did nothing |
 
 *None of the nine decisions is wrong for that.* In four the row's few words leave out what the question asks (#146, #166, #186, #481), and in two the word stands for something else (#311, #467). In two somebody's body is at stake, which goes before the questions (#284, #285). #135 has two grounds for one hold. **Two more showed a gap in question 7** (#348, #352): the one that answers first may have nothing to give. The search over three facts came to the same (#502). Since #524 the program asks that too, and the two are gone from the list. *Four more came with #550* (#157, #406, #407, #410): question five doesn't ask whether anything is lost for good, and where nothing is, it doesn't matter who brought it on.
 

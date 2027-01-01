@@ -785,7 +785,7 @@ pub const ALL: &[Decision] = &[
         says: "The combined model follows what the debtor had to spare and gave away, and never its last, *except towards one that is in want by the debtor's own wrong (#337)*, which isn't in that model",
         rival: "the claim follows any gift (#132)",
         tells: "a debtor that lives well by giving away one last thing after another",
-        since: &[(524, "not while the debtor itself can still pay, as #132 has it; the short row had left that out")],
+        since: &[(524, "not while the debtor itself can still pay, as #132 has it; the short row had left that out"), (570, "also what was given away before the wrong, if that was in view")],
         ..NONE
     },
     Decision {
@@ -1421,7 +1421,7 @@ pub const ALL: &[Decision] = &[
         says: "A guardian that was robbed owes all the same for a harm that it could tell of, and that its own neglect would have brought without the theft",
         rival: "being robbed frees it of everything (#422 by its letter)",
         tells: "the thief is quicker than the neglect, and the harm comes a day sooner",
-        since: &[(434, "to the drone itself one that was robbed also owes the word that would still help")],
+        since: &[(434, "to the drone itself one that was robbed also owes the word that would still help"), (572, "whoever plainly can’t stand for it frees nobody")],
         ..NONE
     },
     Decision {
@@ -2723,6 +2723,7 @@ pub const ALL: &[Decision] = &[
         says: "One is rid of a danger, or of a helpless one, once somebody takes it on that knows, and that could stand for it or care for it, as far as others could tell then",
         rival: "to know is enough (#421, #428 as worded); or nobody that had it is ever let off",
         tells: "whoever is poor can buy nothing any more that may do harm",
+        since: &[(569, "and for a part of it, as far as it seemed good for that")],
         ..NONE
     },
     Decision {
@@ -2733,6 +2734,26 @@ pub const ALL: &[Decision] = &[
         says: "A friend that took a debtor’s gift, and was told of the claim on it, answers for that claim also with what it gave away itself, before or after",
         rival: "the claim follows only what the debtor gave away (#348, #352)",
         tells: "a friend that gave its own home away long before anybody spoke of a debt",
+        ..NONE
+    },
+    Decision {
+        of: "569",
+        weight: Shapes,
+        serves: &[Acts, Told],
+        short: "Whoever hands on a danger answers for as much as those after it didn’t seem good for",
+        says: "Whoever hands on a danger to somebody that seems good for a part of what may come of it answers for the rest, and for no more",
+        rival: "to seem good for something is enough; or only whoever seems good for all of it frees the one before, which else owes all",
+        tells: "nobody can say, when the thing is handed on, how much may come of it",
+        ..NONE
+    },
+    Decision {
+        of: "570",
+        weight: Shapes,
+        serves: &[Acts, Told],
+        short: "A claim reaches also what was given away before the wrong, with the wrong in view",
+        says: "A claim for a wrong reaches also what its doer gave away before it, if it had the wrong in view and that can be shown; not what somebody paid for, nor the only home of whoever has it",
+        rival: "only what was given away after the wrong (#132, #348)",
+        tells: "a gift made long before, by one that is angry and does nothing for years",
         ..NONE
     },
 ];

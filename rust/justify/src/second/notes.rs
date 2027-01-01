@@ -23,6 +23,7 @@ pub(super) const UNASKED: &[(Kind, F, F, &str)] = &[
     (Force, F::going, F::o_agreed, "the same, for as long as one can still say no (#493)"),
     (Goes, F::saw, F::says_no, "to refuse counts for one's body, whatever one saw (#284); for a thing it changes nothing"),
     (Goes, F::saw, F::o_agreed, "whoever agreed bears it (#431), so it doesn't go; #499 (1)"),
+    (Owes, F::avert, F::can_pay, "whoever can no longer avert it owes nothing for that, whoever could pay (#155)"),
     (Owes, F::avert, F::third, "#370 (3): it owes only if it helped the wrong on"),
     (Owes, F::avert, F::o_knew, "#440 and #445, which ask it as \"could have told\""),
     (Goes, F::over, F::first, "can't both be: to whom it was given, that one wasn't first"),
@@ -44,6 +45,9 @@ pub(super) const UNASKED: &[(Kind, F, F, &str)] = &[
     (Goes, F::o_first, F::o_agreed, "goes by what it agreed to (#82, #431)"),
     (Force, F::o_grave, F::shown, "one that others can tell is no danger is a bystander (#174, #206)"),
     (Force, F::o_grave, F::o_agreed, "the same (#493)"),
+    (Owes, F::wrong, F::can_pay, "a wrong is answered by its doer, whoever else could pay"),
+    (Owes, F::saw, F::can_pay, "whoever saw it coming and had no part owes nothing, whoever could pay"),
+    (Owes, F::did, F::can_pay, "whoever did it answers first, and that somebody else can pay helps it only if that one took it on (#566)"),
 ];
 
 /// What follows if a question of `priorities.rs` has an answer, and where that comes from; in their order.
@@ -74,6 +78,8 @@ pub(super) const OTHERWISE: &[(&str, usize, &str)] = &[
     ("#406 (4)", 4, "the same, of whoever can do without the thing; and where both had a part in it, neither counts (#547)"),
     ("#407", 4, "the same: whoever can wait gives the part back (#408)"),
     ("#410", 4, "the same, of a guest that can live elsewhere"),
+    ("#570", 6, "what was given by one that had the wrong in view goes back, though whoever has it did nothing"),
+    ("#360", 6, "the debtor answers first there, and the row asks it beside whether it can"),
     ("#421", 6, "somebody can pay there, and none has taken the danger on"),
     ("#428", 6, "the same, of one that is helpless"),
     ("#467", 6, "the wrongdoer favoured one of two victims, and answers for nothing by that"),

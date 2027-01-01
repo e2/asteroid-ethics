@@ -9845,16 +9845,17 @@ pub(super) fn been_told() -> Check {
 }
 
 /// Does whoever had it before owe for the harm it does? For everything by which one may have come to be without it, in one place, so that none can be left out (#430). A drone or a thing; what
-/// that one could tell; whether the one that has it now knew when it got it; and whether this harm would have come `anyway`, had it stayed where it was.
-fn first_answers(drone: bool, gone: Gone, knew: Knew, next_knew: bool, anyway: bool) -> bool {
+/// that one could tell; whether the one that has it now took it on so that it frees the first (#566); and whether this harm would have come `anyway`, had it stayed where it was.
+fn first_answers(drone: bool, gone: Gone, knew: Knew, next: impl Into<Next>, anyway: bool) -> bool {
+    let next_frees = next.into().frees();
     match gone {
         Gone::HasIt | Gone::LeftIt => drone || knew.could_tell(),
         Gone::Died => false,
-        Gone::LentIt => drone || (knew.could_tell() && !next_knew),
-        Gone::HandedOver => knew.could_tell() && !next_knew,
+        Gone::LentIt => drone || (knew.could_tell() && !next_frees),
+        Gone::HandedOver => knew.could_tell() && !next_frees,
         // a wrong changes nobody's standing but its doer's: as if it had never been robbed, but for what it answers for without a fault (#422)
         Gone::Robbed => knew.could_tell() && anyway,
-        Gone::TakenOnADoubt => knew == Knew::Saw && !next_knew,
+        Gone::TakenOnADoubt => knew == Knew::Saw && !next_frees,
     }
 }
 
@@ -12849,7 +12850,7 @@ pub(super) fn careless() -> Check {
         n[0] += u32::from(turns);
         (0..2).for_each(|i| n[1 + i] += times[i]);
     }
-    counts(format!("{found:?} {kinds:?}"), "[[0, 0, 0, 1], [1, 0, 0, 0], [0, 6, 4, 0], [0, 0, 1, 0], [0, 0, 0, 0]] {Goes: [1, 1, 0], Owes: [11, 23, 0], Say: [0, 0, 0]}")?;
+    counts(format!("{found:?} {kinds:?}"), "[[0, 0, 0, 1], [1, 0, 0, 0], [0, 6, 4, 0], [0, 0, 1, 0], [0, 0, 0, 0]] {Goes: [1, 1, 0], Owes: [11, 25, 0], Say: [0, 0, 0]}")?;
     Ok(cases)
 }
 
@@ -14202,5 +14203,179 @@ pub(super) fn gifts_among_friends() -> Check {
         }
     }
     counts(format!("{found:?}"), "[[[10, 1, 6], [20, 0, 0]], [[10, 0, 6], [20, 0, 0]]]")?;
+    Ok(cases)
+}
+
+/// Why it can't be proposed (#568). Every rule on four cases, each with and without a word that changes no ground: 256. Counted: those by which the word always frees; those that go by the grounds alone (R37); those that do both, which is the one that never binds; and those that tell two cases apart by nothing but the word.
+pub(super) fn a_word_changes_nothing() -> Check {
+    let mut n = [0u32; 4];
+    for rule in 0..256u32 {
+        let binds = |ground: u32, word: u32| rule >> (ground * 2 + word) & 1 == 1;
+        let frees = (0..4).all(|g| !binds(g, 1));
+        let alike = (0..4).all(|g| binds(g, 0) == binds(g, 1));
+        for (k, is) in [frees, alike, frees && alike, frees && !alike].into_iter().enumerate() {
+            n[k] += u32::from(is);
+        }
+    }
+    counts(format!("{n:?}"), "[16, 16, 1, 15]")?;
+    Ok(256)
+}
+
+/// Good for a part (#569). A harm of one to three, and up to three hands that took the danger on and knew. Each seemed good for so much, and has that much when it is asked, or has lost it.
+/// Whoever had it before is freed by one that seemed good for something; only by one that seemed good for all, and else owes all; or it owes what those after it didn't seem good for.
+/// Counted: that the harmed one goes short though one that could pay gave the thing to some that plainly couldn't pay all; and that one is asked for what those after it seemed good for.
+pub(super) fn good_for_a_part() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 2]; 3]);
+    for harm in 1..4u32 {
+        for hands in 1..4u32 {
+            for code in 0..8u32.pow(hands) {
+                cases += 1;
+                let hand: Vec<(u32, u32)> = (0..hands).map(|i| code / 8u32.pow(i) % 8).map(|c| (c % 4, if c < 4 { c % 4 } else { 0 })).collect();
+                let last = hand.len() - 1;
+                for (rule, f) in faults.iter_mut().enumerate() {
+                    let owes = |i: usize| {
+                        let after: u32 = hand[i + 1..].iter().map(|h| h.0).sum();
+                        match rule {
+                            _ if i == last => harm,
+                            0 => if after > 0 { 0 } else { harm },
+                            1 => if after >= harm { 0 } else { harm },
+                            _ => harm.saturating_sub(after),
+                        }
+                    };
+                    // the last is asked first
+                    let mut open = harm;
+                    for i in (0..=last).rev() {
+                        let asked = owes(i).min(open);
+                        let after: u32 = hand[i + 1..].iter().map(|h| h.0).sum();
+                        f[1] += u32::from(asked.min(hand[i].1) > harm.saturating_sub(after) && i < last);
+                        open -= asked.min(hand[i].1);
+                    }
+                    // what each would have been good for, had the thing stayed with it, less what those after it seemed good for
+                    let least = (0..last).map(|i| hand[i].1.min(harm.saturating_sub(hand[i + 1..].iter().map(|h| h.0).sum()))).max().unwrap_or(0);
+                    f[0] += u32::from(harm - open < least);
+                }
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "1752 [[146, 0], [0, 71], [0, 0]]")?;
+    Ok(cases)
+}
+
+/// Given away before the wrong (#570). A robot gives something away, and does a wrong, before that or after; if after, it had the wrong in view or hadn't. Whoever has the thing paid for it or didn't, and lives in it or doesn't.
+/// May the claim reach it? Only if it was given after the wrong (#132, #348); any gift; or also if it was given before, with the wrong in view; or whatever it once had.
+/// Counted: that the wrongdoer chose both, and by that keeps from its victim what would have been there; that it is reached though nobody had a wrong in view; and that one is reached that paid, or that lives there.
+pub(super) fn given_before() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 3]; 4]);
+    for (after, view, paid, lives) in (0..16u32).map(|c| (c & 1 > 0, c & 2 > 0, c & 4 > 0, c & 8 > 0)) {
+        if after && view {
+            continue;
+        }
+        cases += 1;
+        let spared = paid || lives;
+        for (reaches, f) in [after && !spared, !spared, (after || view) && !spared, true].into_iter().zip(&mut faults) {
+            f[0] += u32::from((after || view) && !spared && !reaches);
+            f[1] += u32::from(reaches && !after && !view);
+            f[2] += u32::from(reaches && spared);
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "12 [[1, 0, 0], [0, 1, 0], [0, 0, 0], [0, 4, 9]]")?;
+    Ok(cases)
+}
+
+/// Who can turn what the nine tables ask (#572): the table, the input, who would turn it and how, the result that answers, and why. Every input that docs/terms.md names is here once, and no other.
+const TURNED: &[(&str, &str, u32, &str)] = &[
+    ("conduct", "on", 284, "a robot is a robot: nobody is made a drone or a thing by a word"),
+    ("conduct", "guards", 428, "a drone goes to another only if that one takes it on, and could care for it"),
+    ("conduct", "why", 372, "whoever says that it is in danger has to show it"),
+    ("conduct", "is", 156, "a doubt that one made by one's own wrong is one's own to bear"),
+    ("conduct", "doing", 372, "what one did is told by what is shown, and not by what one says"),
+    ("conduct", "stake", 473, "whoever chose its want doesn't lay it on another"),
+    ("conduct", "may_die", 473, "the same, of what only may be"),
+    ("conduct", "dies", 570, "it stays, and the home that it gave away for that can be had"),
+    ("conduct", "worse", 570, "the same"),
+    ("conduct", "told_to_go", 341, "what it comes to counts, and not how it is called"),
+    ("conduct", "barred", 184, "one can't object to what one puts on others; to refuse help is one's own to say"),
+    ("conduct", "milder", 474, "somebody that only says that it would do the milder thing isn't there"),
+    ("conduct", "clear", 370, "a friend that stands before the attacker helps it, and isn't uninvolved; one that is forced there has it from the attacker"),
+    ("conduct", "force", 341, "what it comes to counts, and not how it is called"),
+    ("two at once", "thing", 416, "whose it is isn't changed by who wants it"),
+    ("two at once", "first", 314, "a word is no beginning"),
+    ("two at once", "word", 376, "it is the owner's to give"),
+    ("two at once", "cost", 473, "whoever chose its want doesn't lay it on another"),
+    ("two at once", "sure", 372, "what one is sure of has to be shown"),
+    ("two at once", "force", 341, "what it comes to counts"),
+    ("guardians", "danger", 372, "others go by what is shown"),
+    ("guardians", "sent", 180, "whoever sends another to do it has done it"),
+    ("guardians", "breach", 432, "once it cares again, the drone goes back"),
+    ("guardians", "does", 341, "what it comes to counts"),
+    ("guardians", "act", 341, "what it comes to counts"),
+    ("rooms", "guards", 428, "a drone goes to another only if that one takes it on, and could care for it"),
+    ("rooms", "came", 372, "how one came is told by what is shown"),
+    ("rooms", "dies", 570, "it stays, and the home that it gave away for that can be had"),
+    ("rooms", "worse", 570, "the same"),
+    ("rooms", "now", 563, "an owner may begin a use at any time, and needs no reason; nobody is put out to die for it (#341)"),
+    ("rooms", "taker", 474, "a promise is no seat"),
+    ("things", "whose", 314, "a word gives nobody title"),
+    ("things", "how", 372, "how one came by it is told by what is shown"),
+    ("things", "kind", 533, "what keeps somebody alive is told as a place is, whatever it is called"),
+    ("things", "act", 563, "what has an owner is used by its leave, for much or for little"),
+    ("things", "debt", 439, "a wrong stays one, announced or not"),
+    ("things", "last", 567, "the claim follows what it gave away"),
+    ("things", "givers_last", 570, "the claim follows what was given away with the wrong in view"),
+    ("things", "want", 473, "whoever chose its want doesn't lay it on another"),
+    ("things", "busy", 563, "turns nothing any more"),
+    ("things", "spoils", 563, "turns nothing any more"),
+    ("deals", "let_go", 433, "a thing passes only if its owner showed that it does"),
+    ("deals", "owners", 376, "it takes the word of all whose it is"),
+    ("deals", "last", 473, "it is asked when the thing is handed over, and not after its giver has parted with the rest"),
+    ("deals", "free", 433, "a threat counts that the other could tell of"),
+    ("harms", "kind", 284, "nobody is made a thing by a word"),
+    ("harms", "held_by", 566, "only one that can stand for it frees whoever had it"),
+    ("neglect", "is", 428, "one answers until somebody takes it on rightly, and could care for it"),
+    ("neglect", "could", 412, "it knew what it was told or shown"),
+    ("neglect", "victim", 431, "a sign binds only those that come later, and had the choice"),
+    ("neglect", "others", 474, "that others would come has to be so, and a promise of theirs isn't that"),
+    ("who pays", "is", 430, "one answers for what one's act had a part in, wherever the thing has gone"),
+    ("who pays", "knew", 412, "it knew what it was told or shown"),
+    ("who pays", "other", 370, "another's wrong frees only one that didn't see it coming"),
+    ("who pays", "victim", 431, "a sign binds only those that come later, and had the choice"),
+];
+
+/// The tables, input by input (#572). Every input of the nine tables is read in `TURNED`. Then the two tables that are asked most: what nobody else has to do with turns nothing. And whoever has the danger now and plainly can't stand for it frees nobody, in every case of the table on who had it before.
+pub(super) fn who_turns_the_tables() -> Check {
+    let page = include_str!("../../../../docs/terms.md").split("## Which table asks what").nth(1).unwrap_or("");
+    let mut named: std::collections::BTreeSet<(String, String)> = Default::default();
+    for row in page.lines().skip_while(|l| !l.starts_with("|---")).skip(1).take_while(|l| l.starts_with("| ")) {
+        for part in row.split(" | ").nth(1).unwrap_or("").split("; ") {
+            let table = part.split(" `").next().unwrap_or("").trim().to_string();
+            named.extend(part.split('`').skip(1).step_by(2).map(|i| (table.clone(), i.to_string())));
+        }
+    }
+    let read: std::collections::BTreeSet<(String, String)> = TURNED.iter().map(|t| (t.0.to_string(), t.1.to_string())).collect();
+    if read != named || read.len() != TURNED.len() {
+        return fail("inputs that only one of `TURNED` and docs/terms.md has", read.symmetric_difference(&named).collect::<Vec<_>>());
+    }
+    if let Some(t) = TURNED.iter().find(|t| !ae_records::results().any(|r| r.n == t.2)) {
+        return fail("not in the ledger", t);
+    }
+    let mut cases = TURNED.len() as u64;
+    let mut turn = [0u32; 2];
+    for t in every_thing() {
+        cases += 2;
+        turn[0] += u32::from(may_have(&Thing { busy: !t.busy, ..t }) != may_have(&t));
+        turn[1] += u32::from(may_have(&Thing { spoils: !t.spoils, ..t }) != may_have(&t));
+    }
+    let mut freed = 0u32;
+    for gone in Gone::ALL {
+        for (knew, drone, anyway) in (0..12usize).map(|c| (Knew::ALL[c % 3], c / 3 % 2 == 1, c / 6 == 1)) {
+            cases += 1;
+            let owes = |next: Next| first_answers(drone, gone, knew, next, anyway);
+            if owes(Next::DidntKnow) != owes(Next::HasNothing) {
+                return fail("a next one that has nothing frees as if it could pay", (gone, knew, drone, anyway));
+            }
+            freed += u32::from(owes(Next::HasNothing) && !owes(Next::Good));
+        }
+    }
+    counts(format!("{turn:?} {freed}"), "[0, 0] 16")?;
     Ok(cases)
 }

@@ -77,6 +77,7 @@ const OTHER_WAY: &[(&str, F, &str)] = &[
     ("#460", F::keeps, "to have the drone in hand is to have begun, and no wrong"),
     ("#467", F::keeps, "to have the home in hand is to have begun"),
     ("#478", F::o_paid, "whoever threatened has paid the victim already, so nothing is left to pay"),
+    ("#570", F::third, "the somebody else is the giver, and it saw its own wrong coming"),
 ];
 
 fn number(s: &str) -> &str {
@@ -362,6 +363,6 @@ pub(super) fn mirror_images() -> Check {
         }
     }
     let by: Vec<String> = by.iter().map(|(p, l)| format!("{p:?} {}", l.len())).collect();
-    counts(format!("{cases} {settled:?} {mirrored} {} {by:?}", asked.len()), "423 [160, 80, 16, 32, 16, 16] 16 18 [\"Heard 15\", \"Own 4\", \"Acts 9\", \"Told 1\", \"Least 1\"]")?;
+    counts(format!("{cases} {settled:?} {mirrored} {} {by:?}", asked.len()), "429 [160, 80, 16, 32, 16, 16] 16 19 [\"Heard 16\", \"Own 5\", \"Acts 9\", \"Told 1\", \"Least 1\"]")?;
     Ok(cases)
 }

@@ -6,10 +6,10 @@
 
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
-| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 58 | 45 |
-| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 61 | 70 |
-| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 127 | 116 |
-| **Told** | Only what others can tell counts. | R25 | 85 | 39 |
+| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 58 | 46 |
+| **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 61 | 71 |
+| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 129 | 117 |
+| **Told** | Only what others can tell counts. | R25 | 87 | 39 |
 | **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R17, R19, R27, R30, R26 | 40 | 23 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 20 | 0 |
 
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-294 decisions: 284 in use, 10 not. Of those in use 172 have a row of their own beside their rivals and a check, 5 a row, 106 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+296 decisions: 286 in use, 10 not. Of those in use 173 have a row of their own beside their rivals and a check, 5 a row, 107 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -42,7 +42,7 @@
 
 ## Which of them matter
 
-244 shape the model, 2 are conventions, and 38 say how something is told.
+246 shape the model, 2 are conventions, and 38 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -52,7 +52,7 @@
 
 ## Do they all pull one way?
 
-Each fact that a decision can turn on belongs to one priority, and tells one way there: that it had a part tells against it, that something milder does tells for it. **In all coded decisions a fact tells the other way only 11 times,** and each time it is the word that means something else there, and not the decision that is at odds with the rest. The program stops at any other.
+Each fact that a decision can turn on belongs to one priority, and tells one way there: that it had a part tells against it, that something milder does tells for it. **In all coded decisions a fact tells the other way only 12 times,** and each time it is the word that means something else there, and not the decision that is at odds with the rest. The program stops at any other.
 
 | Decision | The fact | What it means there |
 |---|---|---|
@@ -67,8 +67,9 @@ Each fact that a decision can turn on belongs to one priority, and tells one way
 | #460 | it has the thing in hand | to have the drone in hand is to have begun, and no wrong |
 | #467 | it has the thing in hand | to have the home in hand is to have begun |
 | #478 | the other paid, or gave up its own, in good faith | whoever threatened has paid the victim already, so nothing is left to pay |
+| #570 | somebody else answers for it, or caused it | the somebody else is the giver, and it saw its own wrong coming |
 
-*The rivals:* 29 rivals turn a fact round, or bring in one that belongs to no priority; 149 leave out all that some priority says there; 107 do neither.
+*The rivals:* 29 rivals turn a fact round, or bring in one that belongs to no priority; 151 leave out all that some priority says there; 107 do neither.
 
 *What this can't show.* The priorities were drawn from the decisions, so that they fit is no evidence that they are right. What it shows is that no decision needs a priority of its own, and that none turns one round.
 
@@ -86,9 +87,9 @@ In one decision a fact of the first tells against it, and one of the second for 
 | Own | Own | #181, #431, #479 | – | #282 |
 | Own | Acts | #511 | #311 | #157, #407, #410 |
 | Own | Least | – | #146, #512, #513 | #410 |
-| Acts | Heard | – | #367 | #157, #167, #326, #507 (1), #352 (1), #406 (4), #411 |
-| Acts | Own | #368, #379, #462, #495 | #297, #499 (1), #363 (4), #415 | #502 (4), #367, #406 (4), #431, #461, #473 |
-| Acts | Acts | #460 | #31, #498, #500, #348, #352 (1), #360, #418, #419, #424, #429, #440, #445, #473, #478 | #157, #502 (3), #406 (4), #415, #421, #428, #464 |
+| Acts | Heard | – | #367, #570 | #157, #167, #326, #507 (1), #352 (1), #406 (4), #411 |
+| Acts | Own | #368, #379, #462, #495 | #297, #499 (1), #363 (4), #415, #570 | #502 (4), #367, #406 (4), #431, #461, #473, #570 |
+| Acts | Acts | #460 | #31, #498, #500, #348, #352 (1), #418, #419, #424, #429, #440, #445, #473, #478 | #157, #502 (3), #360, #406 (4), #415, #421, #428, #464 |
 | Acts | Told | – | #149, #166, #169, #173, #346 (3), #372, #399, #405 (2) | – |
 | Acts | Least | – | #146, #150, #160, #162, #163, #169, #508, #510, #446, #480 | – |
 | Told | Heard | – | – | #507 (1) |
@@ -407,3 +408,5 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #563 | What has an owner others use by its leave, and its no needs no reason; there is no third kind beside what is owned and what nobody has | Own, Told |
 | #566 | Whoever hands on a danger is freed only by one that could stand for it, as far as others could tell | Acts, Told |
 | #567 | A friend that took a debtor’s gift, and was told of the claim, answers also with what it gave away | Acts, Told |
+| #569 | Whoever hands on a danger answers for as much as those after it didn’t seem good for | Acts, Told |
+| #570 | A claim reaches also what was given away before the wrong, with the wrong in view | Acts, Told |

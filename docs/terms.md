@@ -16,6 +16,7 @@ A test (`every_fact_is_asked_or_excused`) checks that every value below is one t
 | `Victim` | `NoPart`, `KnewAndCame`, `LetItGrow`, `LeftUnguarded`, `CouldGiveIn`, `WentOnKnowing` | —; *volenti non fit injuria*, and coming to the nuisance; failure to mitigate; contributory fault; —; *sciens non est volens* | to have known of a danger isn't yet to have agreed to it: whoever agreed, or came when it was there, bears it, and whoever went on as before doesn't (#431) |
 | `HeldBy` | `Nobody`, `Kept`, `Neglected` | custody; breach of a duty of care | to have a thing, and to have been careless with it |
 | `Gone` | `HasIt`, `Died`, `LeftIt`, `HandedOver`, `LentIt`, `Robbed`, `TakenOnADoubt` | possession; abandonment; transfer; bailment; conversion; seizure | how one comes to be without a thing, by whose act, and whether for good |
+| `Next` | `DidntKnow`, `HasNothing`, `Good` | —; judgment-proof; assumption of an obligation | whether the one that took a danger on knew of it, and could stand for it (#566) |
 | `On` | `Robot`, `Drone`, `Thing` | (ours, #188) | what is acted on |
 | `Why` | `Danger`, `AtOnesThing`, `ForItsSake` | defence; recovery of property; necessity, or acting for another without its order (*negotiorum gestio*) | on which ground anything is done to it |
 | `Is` | `Surely`, `DoubtByWrong`, `Doubt`, `SurelyNot` | standard and burden of proof | how sure it is, and who has to bear that it isn't |

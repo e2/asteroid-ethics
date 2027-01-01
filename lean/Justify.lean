@@ -27266,3 +27266,68 @@ theorem binds_nobody (bound : S → A → Prop) (free : S → A → Prop) (round
   ⟨fun s => (round s).choose, fun s => (round s).choose_spec⟩
 
 end AE.OwnersSay
+
+/-!
+## Stepped round, and what follows from that (#566 to #569)
+-/
+namespace AE.SameGround
+variable {S G : Type}
+
+/-- **What changes no ground changes no verdict** (R37), so a rule that one can always get out of by an act that changes none (a sign, a word) lays nothing on anybody: it isn't that rule at all, but the one that never binds. -/
+theorem never_binds (ground : S → G) (bound : S → Prop) (like : ∀ s t, ground s = ground t → (bound s ↔ bound t)) (act : S → S) (idle : ∀ s, ground (act s) = ground s) (round : ∀ s, ¬ bound (act s)) (s : S) : ¬ bound s :=
+  fun b => round s ((like _ _ (idle s)).2 b)
+
+/-- **And whoever keeps the burden keeps it against the sign.** If such a rule binds anybody at all, then the sign doesn't free that one. So one of two is left: nobody is bound, or a word changes nothing. -/
+theorem word_frees_nobody (ground : S → G) (bound : S → Prop) (like : ∀ s t, ground s = ground t → (bound s ↔ bound t)) (act : S → S) (idle : ∀ s, ground (act s) = ground s) (s : S) (b : bound s) : bound (act s) :=
+  (like _ _ (idle s)).2 b
+
+/-- **One free of it and one bound, and nothing between them but the word:** that is what the premise rules out. -/
+theorem told_apart_by_a_word (ground : S → G) (bound : S → Prop) (act : S → S) (idle : ∀ s, ground (act s) = ground s) (s : S) (b : bound s) (free : ¬ bound (act s)) : ¬ ∀ s t, ground s = ground t → (bound s ↔ bound t) :=
+  fun like => free (word_frees_nobody ground bound like act idle s b)
+
+end AE.SameGround
+
+namespace AE.HandedOn
+
+/-- **Who still answers for a danger** (#566). After one come the hands that took it on and knew; each seemed good for it or not. If whoever has it answers, if a hand that plainly can't stand for it changes nothing, and if one that seemed good for it frees those before, one rule is left: one answers as long as none of the later hands seemed good for it. However many there are. -/
+theorem answers_iff (owes : List Bool → Prop) (has : owes []) (nothing : ∀ l, owes (l ++ [false]) ↔ owes l) (good : ∀ l, ¬ owes (l ++ [true])) (l : List Bool) : owes l ↔ ∀ g ∈ l, g = false := by
+  have step : ∀ r : List Bool, owes r.reverse ↔ ∀ g ∈ r, g = false := by
+    intro r
+    induction r with
+    | nil => simpa using has
+    | cons g r ih =>
+      rw [List.reverse_cons]
+      cases g with
+      | false => rw [nothing, ih]; simp
+      | true => exact ⟨fun o => absurd o (good _), fun h => by simpa using h true (by simp)⟩
+  have := step l.reverse
+  simpa using this
+
+/-- **For how much** (#569). What the later hands seemed good for, and the harm. If one answers for what those after it didn't seem good for, then between them they answer for all of it: nothing of it is left to whoever was harmed by the handing on. -/
+theorem nothing_lost (harm seemed : Nat) : harm ≤ seemed + (harm - seemed) := by omega
+
+/-- And one that gave it to somebody that seemed good for all of it is asked for nothing. -/
+theorem freed_of_all (harm seemed : Nat) (enough : harm ≤ seemed) : harm - seemed = 0 := by omega
+
+end AE.HandedOn
+
+namespace AE.Gifts
+
+/-- **No gifts get round a claim for nothing** (#567). `n` homes answer for a claim: those that the debtor had, and those that a friend gave away that took one of them and was told. Before, one robot had two of them (else there was nothing to collect). If afterwards only such robots have one as had one before, then somebody has two, and one of these can be had. For any number of robots, homes and gifts. -/
+theorem one_to_spare {R : Type} {n : Nat} (before after : Fin n → R) (a b : Fin n) (ne : a ≠ b) (two : before a = before b) (nobody_new : ∀ i, ∃ j, before j = after i) : ∃ i j, i ≠ j ∧ after i = after j := by
+  refine Classical.byContradiction fun none => ?_
+  have inj : ∀ i j, after i = after j → i = j := fun i j e => Classical.byContradiction fun d => none ⟨i, j, d, e⟩
+  have pick : ∀ i, ∃ j, j ≠ b ∧ before j = after i := fun i =>
+    let ⟨j, h⟩ := nobody_new i
+    if e : j = b then ⟨a, ne, by rw [two, ← e]; exact h⟩ else ⟨j, e, h⟩
+  have lt := AE.inj_lt (fun i => (pick i).choose) (fun i j e => inj i j (by
+    rw [← (pick i).choose_spec.2, ← (pick j).choose_spec.2]; exact congrArg before e)) b (fun i => (pick i).choose_spec.1)
+  exact Nat.lt_irrefl _ lt
+
+/-- **So whoever leaves the creditor with nothing has housed somebody:** if no two of these homes are in one hand any more, one of them houses a robot that had none of them. -/
+theorem houses_somebody {R : Type} {n : Nat} (before after : Fin n → R) (a b : Fin n) (ne : a ≠ b) (two : before a = before b) (out_of_reach : ∀ i j, i ≠ j → after i ≠ after j) : ∃ i, ∀ j, before j ≠ after i :=
+  Classical.byContradiction fun none =>
+    let ⟨i, j, d, e⟩ := one_to_spare before after a b ne two (fun i => Classical.byContradiction fun h => none ⟨i, fun j e => h ⟨j, e⟩⟩)
+    out_of_reach i j d e
+
+end AE.Gifts

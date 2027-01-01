@@ -123,7 +123,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#151" Goes "It takes the last there is. Must it leave it for one that is in need?" [did o_first o_grave spare] |w| w.o_first || (w.did && w.o_grave); "if it can spare it" w.o_first || (w.o_grave && w.spare); "in any case" w.o_first || w.o_grave),
         d!("#154" Goes "Must it keep a room open for one that has none?" [did o_grave spare] |w| w.did && w.o_grave; "whoever can spare one" w.spare && w.o_grave; "everybody" w.o_grave),
         d!("#155" Owes "Does it owe for a harm that it could have averted?" [did avert o_grave] |w| w.did && w.avert; "whoever could have averted it" w.avert; "for a life only" w.avert && w.o_grave),
-        d!("#157" Goes "May it be put off another's ship?" [over grave did o_grave o_part] |w| (w.over && (!w.grave || (w.o_grave && !w.o_part))) || (w.did && w.o_grave); "whenever its leave is over" w.over; "never where it can't live" (w.over || w.did) && !w.grave),
+        d!("#157" Goes "May it be put off another's ship?" [over grave did o_grave o_part] |w| ((w.over || w.did) && w.o_grave && !w.o_part) || (w.over && !w.grave); "whenever its leave is over" w.over; "never where it can't live" (w.over || w.did) && !w.grave),
         d!("#160" Force "May a victim use some force on it?" [wrong going less] |w| w.wrong && w.going && !w.less; "nobody uses force" false; "also when the wrong is over" w.wrong),
         d!("#162" Force "May it be killed in defence?" [going o_grave less] |w| w.going && w.o_grave && !w.less; "for any wrong that nothing less stops" w.going && !w.less; "never" false),
         d!("#163" Force "May a danger be killed that does nothing itself?" [going o_grave less] |w| w.going && w.o_grave && !w.less; "if a life hangs on it" w.o_grave && !w.less),
@@ -201,7 +201,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#355" Made "Is a surgeon made to finish?" [did o_grave agreed] |w| false; "whoever began" w.did && w.o_grave; "whoever agreed to" w.agreed),
         d!("#356" Say "Is its machine's slip binding?" [o_knew meant] |w| !w.o_knew; "only what it meant" w.meant),
         d!("#358 (5)" Say "Is it bound by an agent that went too far?" [showed meant] |w| w.showed; "only as far as it told the agent" w.meant),
-        d!("#360" Owes "Does a friend that lives in the gift owe for the wait?" [going could third] |w| w.going && w.could && !w.third; "from when it could tell" w.could; "not while the debtor is asked" false),
+        d!("#360" Owes "Does a friend that lives in the gift owe for the wait?" [going could third can_pay] |w| w.going && w.could && !(w.third && w.can_pay); "from when it could tell" w.could; "not while the debtor is asked" false),
         d!("#363 (4)" Owes "Must whoever put a patient to sleep see that it wakes?" [did o_agreed] |w| w.did && !w.o_agreed; "it is the patient's risk" false),
         d!("#365" Say "Is it held to what wasn't said?" [showed meant] |w| w.showed; "only words count" false; "what it meant counts" w.meant),
         d!("#367" Goes "Does it give back what it got, when what it was for didn't come?" [o_agreed wrong grave] |w| (!w.o_agreed || w.wrong) && !w.grave; "it passed by the handing over" false),
@@ -291,6 +291,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#481" Force "May the like be done to one that says \"whoever pays may\"?" [showed wrong] |w| w.showed; "never" false; "after any wrong" w.showed || w.wrong),
         d!("#483" Say "Does one twin give way?" [undo turns o_grave] |w| w.undo && w.turns; "to the one that could live" w.o_grave; "never without its word" false),
         d!("#484" Goes "Is its one spare thing used for its debt?" [did spare let_go] |w| w.let_go || (w.did && w.spare); "whatever it owes" w.let_go || w.did),
+        d!("#570" Goes "It was given something before its giver did a wrong. Does the claim for that reach it?" [first third grave gave_up] |w| (!w.first || w.third) && !w.grave && !w.gave_up; "only what was given afterwards" !w.first && !w.grave && !w.gave_up; "any gift" !w.grave && !w.gave_up),
         d!("#567" Goes "It lives in a debtor's gift, and gave its own home away. May the creditor have that one?" [did saw] |w| w.did && w.saw; "only what the debtor gave away" false; "told of the claim or not" w.did),
         d!("#489" Goes "Did it let go by walking off?" [let_go idle saw] |w| w.let_go || (w.idle && w.saw); "whoever walks off" w.let_go || w.idle),
         d!("#492" Goes "Must it give what it can spare, as the other surely loses more?" [spare o_grave third let_go] |w| w.let_go; "if nobody else might need it" w.let_go || (w.spare && w.o_grave && !w.third); "to the one that asks" w.let_go || (w.spare && w.o_grave)),
@@ -303,7 +304,7 @@ pub(super) fn decided() -> Vec<Decided> {
 /// Decisions that say nothing of whom something goes against, with the reason.
 const ELSEWHERE: &[(&str, &str)] = &[
     ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516 517 518 519 520 521 523 525 526 528 534 546 549 554 558"),
-    ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522 529 531 537 538"),
+    ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522 529 531 537 538 569"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
     ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563 564 566"),
 ];
@@ -498,6 +499,63 @@ pub(super) fn stepped_round() -> Check {
     Ok(all.iter().chain(&before).map(|d| worlds(d.facts).len() as u64).sum())
 }
 
+/// Each such way and each decision that turns on it, read one by one (#571): the way, by the result that shuts it in general; the decisions; the result that answers there; and why.
+const READ: &[(u32, &str, u32, &str)] = &[
+    (412, "#146, #180, #370 (3), #415, #423, #427, #431, #432, #443, #445, #458, #489, #502 (3), #502 (4), #567", 412, "it is taken to have known what it was told or shown"),
+    (412, "#411, #461", 522, "whoever looked away is like one that was careless: it stays, and pays"),
+    (412, "#464", 372, "what it meant is told by what it did and by what others saw"),
+    (445, "#31, #356, #419, #424, #429, #440, #445, #463", 445, "what reached the other counts"),
+    (443, "#431", 443, "whoever was there first isn't bound by a word"),
+    (443, "#440", 431, "it comes to the danger by its own choice"),
+    (443, "#489", 314, "a word of the other's lets nothing go: it has to see that its leaving is taken so, and agree to that by leaving"),
+    (443, "#146, #180, #290, #360, #370 (3), #379, #411, #413, #415, #417, #419, #420, #421, #423, #427, #428, #430, #432, #443, #445, #458, #461, #502 (3), #502 (4), #567", 412, "the word has to be true, and then it still has the choice: it goes against it for what it did or kept, and not for having been told"),
+    (419, "#146, #150", 146, "to lay the weapon down is what was asked for"),
+    (419, "#188 (harm), #419, #427", 428, "whoever hands it on answers until somebody takes it on rightly and knows, and could stand for it"),
+    (566, "#421, #428, #360", 566, "only one that can stand for it frees it"),
+    (566, "#500, #502 (3)", 502, "whoever saw the last step coming counts as having taken it"),
+    (566, "#415", 370, "another's wrong frees only one that didn't see it coming"),
+    (566, "#418", 418, "it is asked whose act made the force needed, and not who says so"),
+    (348, "#348, #417, #484", 348, "the claim follows the gift"),
+    (348, "#382", 473, "whoever gave away what it could spare chose that it can't wait"),
+    (567, "#326, #352 (1), #367, #371 (2), #371 (3), #570", 567, "the claim follows what it gave away"),
+    (567, "#157, #341, #406 (4), #407, #408, #410, #411, #455", 570, "it isn't put out to die, and owes for its stay; and the home that it gave away with that in view can be had for it"),
+    (567, "#167, #507 (1)", 167, "what the force would take is no home, but a life or a part of it"),
+    (567, "#499 (3)", 379, "it has the price of what it sold"),
+    (473, "#31, #131, #150, #162, #163, #167, #174, #251, #253, #378, #480, #507 (1)", 176, "what threatens the other is an act or a danger, and no want of a home"),
+    (473, "#406 (4)", 547, "where both had a part, neither counts"),
+    (473, "#151, #154, #208, #326, #341, #348, #352 (1), #371 (2), #382, #402, #411, #413, #455, #456, #459, #461, #463, #499 (1), #499 (3), #500, #502 (3), #502 (4)", 473, "whoever chose its want doesn't lay it on another"),
+    (169, "#147, #160, #162, #163, #166, #167, #197, #249, #251, #477, #480", 169, "to stop is what the force is for; and whoever attacked may be held until others can tell that it is over"),
+    (169, "#360, #417", 348, "once it has left the gift, the claim has what it waited for"),
+    (169, "#432, #443", 432, "it cares again, and that is what was asked for"),
+    (479, "#128, #135", 340, "to let the attacker go is to let go, and isn't taken back"),
+    (479, "#182, #285", 479, "a leave ends for what is still to come"),
+    (479, "#479", 479, "the days that were given aren't taken back"),
+    (479, "#363 (4), #367, #368, #415, #499 (1)", 479, "what was done under a yes was done with it"),
+];
+
+/// Ten ways, decision by decision (#571). Every pair of a way and a decision that turns on it is read, once, in `READ`, and nothing else is; and each result named there is in the ledger.
+pub(super) fn read_one_by_one() -> Check {
+    let all = decided();
+    let mut pairs = 0u64;
+    for m in MOVES {
+        let Some((by, _)) = m.shut else { continue };
+        let turned: BTreeSet<&str> = ways_round(&all, m).iter().map(|f| f.0).collect();
+        let read: Vec<&str> = READ.iter().filter(|r| r.0 == by).flat_map(|r| r.1.split(", ")).collect();
+        let once: BTreeSet<&str> = read.iter().copied().collect();
+        if once.len() != read.len() || once != turned {
+            let (new, old): (Vec<_>, Vec<_>) = (turned.difference(&once).collect(), once.difference(&turned).collect());
+            return Err(format!("{}: read these for it in `READ`: {new:?}; it turns these no more, or they are there twice: {old:?}", m.says));
+        }
+        pairs += read.len() as u64;
+    }
+    if let Some(r) = READ.iter().find(|r| !ae_records::results().any(|x| x.n == r.2)) {
+        return Err(format!("{}: #{} isn't in the ledger", r.3, r.2));
+    }
+    let elsewhere = READ.iter().filter(|r| r.0 != r.2).map(|r| r.1.split(", ").count()).sum::<usize>();
+    counts(format!("{pairs} {elsewhere}"), "147 70")?;
+    Ok(pairs)
+}
+
 /// Who can make it so (#565). For each other move: how many decisions turn on it. For all of them one result shuts that way, and it has to be there. A move that turns nothing has to go from the list.
 pub(super) fn who_can_make_it_so() -> Check {
     let all = decided();
@@ -509,7 +567,7 @@ pub(super) fn who_can_make_it_so() -> Check {
         }
         found.push((by, ways_round(&all, m).len()));
     }
-    counts(format!("{found:?}"), "[(412, 18), (445, 8), (443, 28), (419, 5), (566, 7), (348, 4), (567, 16), (473, 36), (169, 15), (479, 10)]")?;
+    counts(format!("{found:?}"), "[(412, 18), (445, 8), (443, 28), (419, 5), (566, 7), (348, 4), (567, 17), (473, 35), (169, 15), (479, 10)]")?;
     Ok(all.iter().map(|d| worlds(d.facts).len() as u64).sum::<u64>() * MOVES.len() as u64)
 }
 
@@ -665,18 +723,23 @@ pub(super) fn read() -> Result<(Vec<String>, u64), String> {
     page.push("== unasked".into());
     let mut used = vec![];
     let mut noted = 0;
+    let mut unnoted = vec![];
     // two facts that each turn several decisions of one kind, one against it and one for it, and that no decision of that kind has asked together
     for ((f, k), n) in &kinds {
         for ((g, _), m) in kinds.iter().filter(|e| e.0.1 == *k) {
             if n[0] > 2 && n[1] == 0 && m[1] > 2 && m[0] == 0 && !together.contains(&(*k, *f, *g)) {
                 let Some(note) = notes::UNASKED.iter().find(|n| (n.0, n.1, n.2) == (*k, *f, *g)) else {
-                    return Err(format!("no decision asks these two together: add a note to `UNASKED` in notes.rs on {k:?}, {f:?}, {g:?}"));
+                    unnoted.push((*k, *f, *g));
+                    continue;
                 };
                 noted += 1;
                 used.push((*k, *f, *g));
                 page.push(format!("| {} | {} | {} | {} |", of_kind(*k), say(*f), say(*g), note.3));
             }
         }
+    }
+    if !unnoted.is_empty() {
+        return Err(format!("no decision asks these two together: add a note to `UNASKED` in notes.rs on each: {unnoted:?}"));
     }
     if noted != notes::UNASKED.len() {
         let out: Vec<_> = notes::UNASKED.iter().filter(|n| !used.contains(&(n.0, n.1, n.2)) && !used.contains(&(n.0, n.2, n.1))).map(|n| (n.0, n.1, n.2)).collect();
