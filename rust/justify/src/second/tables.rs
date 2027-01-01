@@ -12849,7 +12849,7 @@ pub(super) fn careless() -> Check {
         n[0] += u32::from(turns);
         (0..2).for_each(|i| n[1 + i] += times[i]);
     }
-    counts(format!("{found:?} {kinds:?}"), "[[0, 0, 0, 1], [1, 0, 0, 0], [0, 6, 4, 0], [0, 0, 1, 0], [0, 0, 0, 0]] {Goes: [1, 1, 0], Owes: [11, 15, 0], Say: [0, 0, 0]}")?;
+    counts(format!("{found:?} {kinds:?}"), "[[0, 0, 0, 1], [1, 0, 0, 0], [0, 6, 4, 0], [0, 0, 1, 0], [0, 0, 0, 0]] {Goes: [1, 1, 0], Owes: [11, 23, 0], Say: [0, 0, 0]}")?;
     Ok(cases)
 }
 
@@ -14112,5 +14112,95 @@ pub(super) fn when_the_word_ends() -> Check {
         }
     }
     counts(format!("{cases} {faults:?}"), "24 [[0, 6, 0, 0], [0, 2, 0, 0], [2, 2, 6, 0], [6, 0, 0, 0], [0, 0, 0, 6], [0, 0, 0, 0]]")?;
+    Ok(cases)
+}
+
+/// A danger goes to a friend that has nothing (#566). Up to four hands, each of which knows of the danger and takes it on rightly. Each can stand for what comes of it; or can't, as others could tell when it took the thing; or can't, and nobody could tell. Then somebody is harmed.
+/// Who owes: by #421 the last hand; or everybody that ever had it; or the last, and those before it back to the first after whom the thing went to one that could stand for it, as far as others could tell.
+/// Counted: that nobody can pay, though somebody that could gave it to one that couldn't, as others could tell; that one is asked that gave it to one that seemed to be good for it; and that one is rid of what it owes by giving the thing to a friend with nothing.
+pub(super) fn to_one_with_nothing() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 3]; 3]);
+    for hands in 1..5u32 {
+        for code in 0..3u32.pow(hands) {
+            cases += 1;
+            // 0 can, 1 can't and it shows, 2 can't and nobody could tell
+            let purse: Vec<u32> = (0..hands).map(|i| code / 3u32.pow(i) % 3).collect();
+            let last = purse.len() - 1;
+            let owes = |rule: usize, purse: &[u32], i: usize| match rule {
+                0 => i == purse.len() - 1,
+                1 => true,
+                _ => purse[i + 1..].iter().all(|p| *p == 1),
+            };
+            let longer: Vec<u32> = purse.iter().copied().chain([1]).collect();
+            for (rule, f) in faults.iter_mut().enumerate() {
+                let paid = (0..=last).any(|i| owes(rule, &purse, i) && purse[i] == 0);
+                f[0] += u32::from(!paid && (0..last).any(|i| purse[i] == 0 && purse[i + 1..].iter().all(|p| *p == 1)));
+                f[1] += u32::from((0..last).any(|i| owes(rule, &purse, i) && purse[i + 1..].iter().any(|p| *p != 1)));
+                // the last hand finds one more friend, with nothing
+                f[2] += u32::from(!owes(rule, &longer, last));
+            }
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "120 [[18, 0, 120], [0, 108, 0], [0, 0, 0]]")?;
+    Ok(cases)
+}
+
+/// Two or three together against a creditor (#567). A debtor and two friends have up to four homes between them, and give them to each other as they like, in up to three steps. What may the creditor have, by the table of things (#352)? It is owed a home, for a wrong; or it has none itself, by that very wrong.
+/// The claim follows what the debtor gave away (#348); or also what a friend gave away, before or after, that has taken the debtor's gift and was told of the claim.
+/// Counted: the starts from which the creditor may have a home; those from which some gifts leave it none, though no more of the three are housed than before; and those from which they leave it none and house one that had none.
+pub(super) fn gifts_among_friends() -> Check {
+    /// a home: who has it, and through whose hands it went before
+    type Home = (usize, Vec<usize>);
+    let open = |homes: &[Home], debt: Debt, told: bool| {
+        // whoever had something of the debtor's, and was told, answers with what it gave away
+        let mut answers = vec![0usize];
+        while let Some(more) = homes.iter().find(|h| told && !answers.contains(&h.0) && h.1.iter().any(|g| answers.contains(g))) {
+            answers.push(more.0);
+        }
+        homes.iter().any(|(who, past)| {
+            let last = homes.iter().filter(|h| h.0 == *who).count() == 1;
+            let follows = *who > 0 && past.iter().any(|g| answers.contains(g));
+            let how = if follows { How::Gift } else { How::InOwnRight };
+            may_have(&Thing { whose: Whose::Holders, how, kind: Sort::Place, act: Act::Have, debt: if follows || *who == 0 { debt } else { Debt::Nothing }, last, givers_last: false, want: debt == Debt::InWantByIt, spoils: false, busy: true })
+        })
+    };
+    let housed = |homes: &[Home]| (0..3).filter(|r| homes.iter().any(|h| h.0 == *r)).count();
+    let (mut cases, mut found) = (0u64, [[[0u32; 3]; 2]; 2]);
+    for (told, by_debt) in [false, true].into_iter().zip(&mut found) {
+        for (debt, n) in [Debt::ForAWrong, Debt::InWantByIt].into_iter().zip(by_debt) {
+            for code in 0..125usize {
+                let has = [code % 5, code / 5 % 5, code / 25];
+                let start: Vec<Home> = (0..3).flat_map(|who| vec![(who, vec![]); has[who]]).collect();
+                if start.len() > 4 || !open(&start, debt, told) {
+                    continue;
+                }
+                n[0] += 1;
+                let (mut now, mut for_nothing, mut houses) = (vec![start.clone()], false, false);
+                for _ in 0..3 {
+                    let mut next = vec![];
+                    for homes in &now {
+                        for (h, to) in (0..homes.len()).flat_map(|h| (0..3).map(move |to| (h, to))).filter(|(h, to)| homes[*h].0 != *to) {
+                            let mut after = homes.clone();
+                            let from = after[h].0;
+                            after[h].1.push(from);
+                            after[h].0 = to;
+                            next.push(after);
+                        }
+                    }
+                    for homes in &next {
+                        cases += 1;
+                        if !open(homes, debt, told) {
+                            for_nothing |= housed(homes) <= housed(&start);
+                            houses |= housed(homes) > housed(&start);
+                        }
+                    }
+                    now = next;
+                }
+                n[1] += u32::from(for_nothing);
+                n[2] += u32::from(houses);
+            }
+        }
+    }
+    counts(format!("{found:?}"), "[[[10, 1, 6], [20, 0, 0]], [[10, 0, 6], [20, 0, 0]]]")?;
     Ok(cases)
 }

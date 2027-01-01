@@ -818,7 +818,7 @@ pub const ALL: &[Decision] = &[
         says: "A debtor's gift that somebody lives in, or speaks with, isn't taken from it so that it dies or is silenced; the claim stands and waits. The debtor owes for the wait first (#360); a creditor also reaches what its debtor could have back (#371); and some older questions come before this table (#373) *Amended by #409: also of a home that somebody got in good faith and gave up its own for*",
         rival: "the claim is collected at once (#129)",
         tells: "that debtors come to house the homeless so as to escape their creditors",
-        since: &[(436, "what may be wanted again is open only to one that can give it back"), (455, "also a voice"), (456, "a home answers as a loaf does, towards one in want by that wrong"), (524, "nor while the debtor itself can still pay"), (533, "whatever keeps somebody alive while it does nothing is told as a place is"), (563, "the table says now that what isn’t in use is its owner’s too; this stands")],
+        since: &[(436, "what may be wanted again is open only to one that can give it back"), (455, "also a voice"), (456, "a home answers as a loaf does, towards one in want by that wrong"), (524, "nor while the debtor itself can still pay"), (533, "whatever keeps somebody alive while it does nothing is told as a place is"), (563, "the table says now that what isn’t in use is its owner’s too; this stands"), (567, "a friend that was told answers also with what it gave away")],
         ..NONE
     },
     Decision {
@@ -871,6 +871,7 @@ pub const ALL: &[Decision] = &[
         says: "While somebody lives in a debtor's gift, the debtor owes for the wait first, and the friend for what is missing since it was told. *Told* takes in what it would have been told had it asked (#370) *Only while the claim has to wait (#417)*",
         rival: "the friend owes all of it from when it was told (#352 as first written)",
         tells: "a friend that asked for the house so as to help the debtor",
+        since: &[(567, "and with what it gave away itself")],
         ..NONE
     },
     Decision {
@@ -1305,6 +1306,7 @@ pub const ALL: &[Decision] = &[
         says: "Whoever hands on a danger that it could tell of owes, unless the other knew. Whoever holds another's drone for a while owes beside its guardian, if it could tell and avert the harm *If it was robbed of it: #420* *Through several hands: #421* *Not a guardian that was robbed: #422* *Nor one whose drone was taken out on a doubt: #427*",
         rival: "only who keeps it now owes, or its guardian (#289, #414 as worded)",
         tells: "the first says it in words that the other surely won't understand",
+        since: &[(566, "nor is it freed by telling one that can’t stand for it")],
         ..NONE
     },
     Decision {
@@ -1325,6 +1327,7 @@ pub const ALL: &[Decision] = &[
         says: "Whoever could tell of a danger, or stole it, owes for it until somebody takes it on rightly and knows of it. Whose it is doesn't matter for that *Of two dangers it is asked of the one that did the harm (#424)*",
         rival: "only the last two hands count (#419 as worded); or nobody that had it is ever let off",
         tells: "the one that knew took it on so as to destroy it, and didn't get to that",
+        since: &[(566, "and, as far as others could tell, can stand for it")],
         ..NONE
     },
     Decision {
@@ -1396,7 +1399,7 @@ pub const ALL: &[Decision] = &[
         says: "Whoever could tell what a helpless one needs, and handed it on in silence or left it, answers for that until somebody takes it on rightly and knows",
         rival: "only whoever has it now (#361 as worded)",
         tells: "it said so to somebody that forgets",
-        since: &[(434, "one that was robbed answers only for what it would have neglected too, or could still have said")],
+        since: &[(434, "one that was robbed answers only for what it would have neglected too, or could still have said"), (566, "and can care for it, as far as others could tell")],
         ..NONE
     },
     Decision {
@@ -2710,6 +2713,26 @@ pub const ALL: &[Decision] = &[
         says: "*Decided by the author, 1 January 2027.* What has an owner, one or several, others use only by leave, whether or not it is in use. Its \"no\" needs no reason. To call a thing public gives nobody title",
         rival: "what isn't in use is open to whoever spoils nothing and gives way, unless a sign names a need (#113, #387)",
         tells: "an act that no use of anything could mind",
+        ..NONE
+    },
+    Decision {
+        of: "566",
+        weight: Shapes,
+        serves: &[Acts, Told],
+        short: "Whoever hands on a danger is freed only by one that could stand for it, as far as others could tell",
+        says: "One is rid of a danger, or of a helpless one, once somebody takes it on that knows, and that could stand for it or care for it, as far as others could tell then",
+        rival: "to know is enough (#421, #428 as worded); or nobody that had it is ever let off",
+        tells: "whoever is poor can buy nothing any more that may do harm",
+        ..NONE
+    },
+    Decision {
+        of: "567",
+        weight: Shapes,
+        serves: &[Acts, Told],
+        short: "A friend that took a debtor’s gift, and was told of the claim, answers also with what it gave away",
+        says: "A friend that took a debtor’s gift, and was told of the claim on it, answers for that claim also with what it gave away itself, before or after",
+        rival: "the claim follows only what the debtor gave away (#348, #352)",
+        tells: "a friend that gave its own home away long before anybody spoke of a debt",
         ..NONE
     },
 ];

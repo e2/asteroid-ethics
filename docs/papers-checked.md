@@ -324,3 +324,8 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #474 | #563 | *corrected:* the same |
 | #521 | #563 | not named there |
 | #560 | #563 | not named there |
+| #419 | #566 | not named there |
+| #421 | #566 | not named there |
+| #428 | #566 | not named there |
+| #352 | #567 | not named there |
+| #360 | #567 | not named there |

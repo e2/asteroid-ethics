@@ -21,7 +21,7 @@ pub const ONE: &[One] = &[
     One { says: "What one's act does to another counts only if it stops a use that the other had.", of: &["#300", "#426"] },
     One { says: "A warning frees of what the other could tell from it, and of no more.", of: &["#429", "#424"] },
     One { says: "A wrong falls on its doer, with all that it surely cost, announced or not, and on nobody else.", of: &["#295", "#439", "#499 (2)"] },
-    One { says: "Whoever could tell of something and hands it on in silence answers for it until somebody takes it on rightly and knows.", of: &["#421", "#428"] },
+    One { says: "Whoever could tell of something and hands it on in silence answers for it until somebody takes it on rightly and knows, and could stand for it as far as others could tell.", of: &["#421", "#428"] },
     One { says: "Nobody owes for what it couldn't avert.", of: &["#308", "#434"] },
     One { says: "Whoever has surely struck may be held until it is shown that it needn't be.", of: &["#149", "#346 (3)"] },
     One { says: "Only one that is itself about to end a life or a voice may be killed, whether or not it means it, and only if nothing less stops it. (A bystander that would surely die anyway is #174.)", of: &["#162", "#163", "#480"] },

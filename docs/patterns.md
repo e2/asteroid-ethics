@@ -57,6 +57,8 @@ A review of 29 December 2026, after #430. 80 results have corrected older ones, 
 
 **Tests that can fail (F).** A fault should be told without calling the rule that is tested. In #422, #427 and #429 two of the counts still go by the ground of the rule; their texts say so.
 
+**Who can make it so? (H, since 1 January 2027.)** One more cause, found after the count above: *a fact was put in as if it were given, and one of the two sides can set it.* #113, #387, #438 and #466 went wrong by that (#563), and #352, #360 and #421 where a friend helps (#566, #567). The program now has a list of such ways, and asks every coded decision (#564, #565).
+
 **What it couldn't have shown.** That "harm" was the wrong word in #426, or that an exception needs a ground (#359). For that somebody has to ask what a sentence means. A good name helps there more than a test.
 
 ## What names from the literature would have told us

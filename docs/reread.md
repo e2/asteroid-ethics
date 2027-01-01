@@ -79,9 +79,12 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #413 | #550 | a guest that couldn't go may stay: only till its leave is over, if its host would die otherwise. What it owes stands as it is there (#559) |
 | #415 | #440 | whoever comes to a danger that it knew bears it: also if it could have asked, and the keeper hadn't seen the danger either |
 | #417 | #484 | 2, the creditor takes the thing: its use until the debt is made up, if it is worth more than the debt |
+| #417 | #567 | a debtor's friend owes for the wait while a claim has to wait for it: and answers for it with what it gave away |
 | #420 | #522 | the careless keeper is one that would have been told had it asked: only if it was shown that there was something to ask |
 | #423 | #456 | nobody is put out to die for a debt: but for the one whose wrong made the other's want, and whoever was given the home after that wrong |
 | #423 | #484 | the creditor may have the house: its use until the debt is made up, if it is worth more than the debt |
+| #423 | #566 | the friend that gives the house on is freed by one that was told: and that could stand for the wait |
+| #423 | #567 | whoever gave the house on in silence owes for the wait: and whoever gave its own away answers with that |
 | #429 | #522 | "could tell" takes in what one would have been told had one asked: only if it was shown that there was something to ask |
 | #431 | #440 | one that came later, and knew, bears it: also if it could have asked, and the keeper hadn't seen the danger either |
 | #440 | #522 | a keeper answers for what it would have been told of had it asked, and so does whoever comes: only if it was shown that there was something to ask |

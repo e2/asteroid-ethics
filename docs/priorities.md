@@ -13,12 +13,12 @@
 | 3 | Did it let go of it, or agree? | 125 | 2 | then it is bound by that | R5, #195 |
 | 4 | Did the other bring it on itself: agree, know, or choose the last step? | 194 | 42 | then the other bears it | #498, #431, #440 |
 | 5 | Does something milder do, or is it shown to be over? | 83 | 2 | then no more than that, or nothing | #557, #160, #339 |
-| 6 | Is there somebody who answers for it first, and can? | 55 | 1 | then that one is asked | #370, #500; #502, #524 |
-| 7 | Did it have every part in it that is asked about? | 125 | 5 | then it goes against it | #155, R31 |
-| 8 | Did it have none? | 74 | 0 | then it doesn't | R31 |
+| 6 | Is there somebody who answers for it first, and can? | 63 | 5 | then that one is asked | #370, #500; #502, #524 |
+| 7 | Did it have every part in it that is asked about? | 126 | 5 | then it goes against it | #155, R31 |
+| 8 | Did it have none? | 76 | 0 | then it doesn't | R31 |
 | 9 | Is that on which it turns in doubt, by nobody's wrong? | 35 | 1 | then it is left alone | #156, R25 |
 
-They speak in 817 of 1514 scenarios. In the others the case turns on something finer, and the decisions are 427 for it and 270 against it.
+They speak in 828 of 1534 scenarios. In the others the case turns on something finer, and the decisions are 432 for it and 274 against it.
 
 ## Does the order matter?
 
@@ -35,6 +35,7 @@ Two questions may both have an answer, and not the same one. How often do our de
 | 3 before 9 | 12 | 0 |
 | 4 before 7 | 13 | 0 |
 | 5 before 7 | 8 | 0 |
+| 6 before 7 | 0 | 2 |
 
 **In every such case but two the earlier one wins.** The two are #311: a robot says yes to its maker's orders, since its maker locked that in. So question 3 is to be read as: did it let go, or agree, *by a word of its own?* In particular:
 
@@ -60,6 +61,8 @@ Two questions may both have an answer, and not the same one. How often do our de
 | #406 (4) | 4 | 10 | the same, of whoever can do without the thing; and where both had a part in it, neither counts (#547) |
 | #407 | 4 | 8 | the same: whoever can wait gives the part back (#408) |
 | #410 | 4 | 16 | the same, of a guest that can live elsewhere |
+| #421 | 6 | 2 | somebody can pay there, and none has taken the danger on |
+| #428 | 6 | 2 | the same, of one that is helpless |
 | #467 | 6 | 1 | the wrongdoer favoured one of two victims, and answers for nothing by that |
 | #481 | 7 | 1 | the wrong is over, so what it did is no part in what is asked |
 

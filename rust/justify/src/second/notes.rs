@@ -74,6 +74,8 @@ pub(super) const OTHERWISE: &[(&str, usize, &str)] = &[
     ("#406 (4)", 4, "the same, of whoever can do without the thing; and where both had a part in it, neither counts (#547)"),
     ("#407", 4, "the same: whoever can wait gives the part back (#408)"),
     ("#410", 4, "the same, of a guest that can live elsewhere"),
+    ("#421", 6, "somebody can pay there, and none has taken the danger on"),
+    ("#428", 6, "the same, of one that is helpless"),
     ("#467", 6, "the wrongdoer favoured one of two victims, and answers for nothing by that"),
     ("#481", 7, "the wrong is over, so what it did is no part in what is asked"),
 ];

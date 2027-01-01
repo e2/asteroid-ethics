@@ -904,4 +904,54 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 565,
+        title: "Who can make it so",
+        says: "#564 tried two ways to get round a rule. Here are fourteen: a word, a \"no\", looking away, a friend that takes the thing, the blame or the other home, and what the other side may do to lay something on one. **Ten of them cost little and would get somebody out, and each is shut by one result for all decisions.** The 17 that turn on what somebody saw or meant are shut by #412: one knew what one was told or shown, whether or not one listened. *Two ways stood open,* both with a friend: #566 and #567. Every new decision is asked all fourteen.",
+        standing: ToReview,
+        rests: &[R25, R31, R37],
+        on: &[412, 564],
+        shown: "E `ae justify second` (fourteen ways, every coded decision)",
+        see: &[169, 348, 419, 443, 445, 473, 479, 499, 522, 562],
+        also: "criticism 8",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 566,
+        title: "To one with nothing",
+        says: "By #421 one is rid of a danger once somebody takes it on that knows of it. *So give it to a friend that knows, and has nothing.* Whoever is harmed by it then gets nothing, and the friend has nothing to lose. Anybody can do that, at no cost: by #564 such a rule binds nobody. **Only somebody that could stand for it, as far as others could tell then, frees the one before.** If that one turns out later to have nothing, whoever gave it the thing isn't asked: it couldn't tell. The same holds of a helpless one that is given to somebody that can't care for it (#428).",
+        standing: ToReview,
+        rests: &[R21, R25, R31],
+        on: &[370, 421, 564],
+        shown: "E `ae justify second` (up to four hands, each that can pay, can't, or can't and nobody could tell: 120 cases, three rules)",
+        see: &[155, 360, 502, 522, 524],
+        also: "limited liability; change of debtor without the creditor's word",
+        amends: &[419, 421, 428],
+        stand: &[420, 422, 424, 427, 429, 430, 434, 458, 565],
+        gloss: &[
+            (423, "the friend that gives the house on is freed by one that was told: and that could stand for the wait"),
+        ],
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 567,
+        title: "Gifts among friends",
+        says: "A debtor gives its spare home to a friend, and the friend gives its own to a third. Each of the three has a home as before, and by #352 the creditor gets none: whoever lives in the gift has no other. *That costs them nothing.* **So a friend that took the gift and was told of the claim answers for it also with what it gave away,** before or after. Then no gifts among the three get round the claim, unless they house somebody that had no home. That price was known (#352), and the claim stands. Against a victim that has no home by that wrong no gift helps at all.",
+        standing: ToReview,
+        rests: &[R21, R25, R31, R33],
+        on: &[348, 352, 360, 564],
+        shown: "E `ae justify second` (three robots, up to four homes, every three gifts; asked of the table of things)",
+        see: &[456, 484, 502],
+        also: "fraudulent conveyance",
+        amends: &[352, 360],
+        stand: &[346, 353, 354, 356, 358, 359, 368, 370, 371, 373, 378, 385, 400, 402, 403, 407, 408, 409, 416, 421, 436, 456, 469, 504, 506, 518, 524, 533, 566],
+        gloss: &[
+            (417, "a debtor's friend owes for the wait while a claim has to wait for it: and answers for it with what it gave away"),
+            (423, "whoever gave the house on in silence owes for the wait: and whoever gave its own away answers with that"),
+        ],
+        full: "301-350",
+        ..NONE
+    },
 ];

@@ -239,14 +239,14 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#418" Owes "Does it owe a drone that it had to stop?" [did third] |w| w.did && !w.third; "nobody does" false),
         d!("#419" Owes "Does whoever hands on a danger owe?" [did could o_knew keeps] |w| (w.did || w.keeps) && w.could && !w.o_knew; "only who keeps it now" w.keeps),
         d!("#420" Owes "Does whoever was robbed of a dangerous thing owe?" [did could saw] |w| w.did && w.could; "never" false; "whoever saw it coming" w.saw),
-        d!("#421" Owes "Does whoever had a danger on its way owe?" [could third keeps] |w| w.could && !w.third; "only the last hands" w.keeps; "nobody is ever let off" w.could),
+        d!("#421" Owes "Does whoever had a danger on its way owe?" [could third can_pay keeps] |w| w.could && !(w.third && w.can_pay); "whoever knows of it may take it, also if it has nothing" w.could && !w.third; "only the last hands" w.keeps; "nobody is ever let off" w.could),
         d!("#422" Owes "Does a guardian owe that was robbed of its drone?" [did could] |w| w.did; "in any case" true; "if it left the door open" w.did || w.could),
         d!("#423" Owes "Does it owe that gave the house on in silence?" [saw did keeps] |w| w.saw && w.did; "only who has it now" w.keeps),
         d!("#424" Owes "Does it owe, having warned of another danger?" [did o_knew showed] |w| w.did && !w.o_knew; "any warning is enough" w.did && !w.o_knew && !w.showed),
         d!("#425" Goes "Has it had its turn?" [let_go agreed o_wants] |w| w.let_go || w.agreed; "whoever has waited longest is next" w.let_go || w.agreed || w.o_wants),
         d!("#426" Owes "Does an owner owe one that finds every place taken?" [did o_first o_grave] |w| w.did && w.o_first; "each owner does" w.did && (w.o_first || w.o_grave)),
         d!("#427" Owes "Does a guardian owe while others hold its drone on a doubt?" [did saw keeps] |w| w.did || w.saw || w.keeps; "in any case" true),
-        d!("#428" Owes "Does it answer for a helpless one that it handed on?" [could third keeps] |w| w.could && !w.third; "only who has it now" w.keeps),
+        d!("#428" Owes "Does it answer for a helpless one that it handed on?" [could third can_pay keeps] |w| w.could && !(w.third && w.can_pay); "whoever knows of it may take it, also if it has nothing" w.could && !w.third; "only who has it now" w.keeps),
         d!("#429" Owes "Does \"at your own risk\" free it?" [did o_knew showed] |w| w.did && !w.o_knew; "any word does" w.did && !w.showed),
         d!("#430" Owes "Does a robbed guardian owe for what its neglect would have brought anyway?" [did could] |w| w.did && w.could; "being robbed frees it" false),
         d!("#431" Owes "Does one bear its loss that knew of the danger?" [agreed saw first] |w| w.agreed || (w.saw && !w.first); "knowing is enough" w.agreed || w.saw; "only its word" w.agreed),
@@ -291,6 +291,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#481" Force "May the like be done to one that says \"whoever pays may\"?" [showed wrong] |w| w.showed; "never" false; "after any wrong" w.showed || w.wrong),
         d!("#483" Say "Does one twin give way?" [undo turns o_grave] |w| w.undo && w.turns; "to the one that could live" w.o_grave; "never without its word" false),
         d!("#484" Goes "Is its one spare thing used for its debt?" [did spare let_go] |w| w.let_go || (w.did && w.spare); "whatever it owes" w.let_go || w.did),
+        d!("#567" Goes "It lives in a debtor's gift, and gave its own home away. May the creditor have that one?" [did saw] |w| w.did && w.saw; "only what the debtor gave away" false; "told of the claim or not" w.did),
         d!("#489" Goes "Did it let go by walking off?" [let_go idle saw] |w| w.let_go || (w.idle && w.saw); "whoever walks off" w.let_go || w.idle),
         d!("#492" Goes "Must it give what it can spare, as the other surely loses more?" [spare o_grave third let_go] |w| w.let_go; "if nobody else might need it" w.let_go || (w.spare && w.o_grave && !w.third); "to the one that asks" w.let_go || (w.spare && w.o_grave)),
         d!("#493" Goes "May its thing be taken without its consent?" [says_no spare o_wants] |w| !w.says_no; "if the other loses more" !w.says_no || (w.spare && w.o_wants)),
@@ -304,7 +305,7 @@ const ELSEWHERE: &[(&str, &str)] = &[
     ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516 517 518 519 520 521 523 525 526 528 534 546 549 554 558"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522 529 531 537 538"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
-    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563 564"),
+    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563 564 566"),
 ];
 
 pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {
@@ -413,12 +414,42 @@ pub fn rules_side_by_side() -> Result<String, String> {
     if new.is_empty() { Ok(out) } else { Err(new.join("\n")) }
 }
 
-/// What one can bring about by itself, at once and at no cost: a word, a sign, or to begin some use. With each, what it is turned to. Not to let go, to agree or to give something up: by that one gives away what one has.
-const FREE: [(F, bool, &str); 2] = [(F::showed, true, "it says so, or puts up a sign"), (F::idle, false, "it begins some use, whatever use")];
+/// What somebody can do so that a fact is another: by itself, or with a friend. `by_it`: it does so to get out of what goes against it; else the other does so to lay something on it.
+/// With nothing in `shut` it costs nothing, and a decision that turns on it is no rule (#564). Else the number of the result that shuts this way for all decisions, and how.
+pub(super) struct Move {
+    says: &'static str,
+    by_it: bool,
+    turns: &'static [(F, bool)],
+    shut: Option<(u32, &'static str)>,
+}
+
+/// Not among them: to let go, to agree, or to pay. By that one gives away what one has.
+const MOVES: &[Move] = &[
+    Move { says: "it says so, or puts up a sign", by_it: true, turns: &[(F::showed, true)], shut: None },
+    Move { says: "it begins some use, whatever use", by_it: true, turns: &[(F::idle, false)], shut: None },
+    Move { says: "it says no", by_it: true, turns: &[(F::says_no, true)], shut: None },
+    Move { says: "the other says that it is in want", by_it: false, turns: &[(F::o_wants, true)], shut: None },
+    Move { says: "it looks away, or says that it saw nothing and meant nothing", by_it: true, turns: &[(F::saw, false), (F::meant, false)], shut: Some((412, "it knew what it was told or shown, whether or not it listened")) },
+    Move { says: "the other looks away, or says that it knew nothing", by_it: false, turns: &[(F::o_knew, false)], shut: Some((445, "what reached the other counts, and not what it took in")) },
+    Move { says: "the other tells it of a danger", by_it: false, turns: &[(F::saw, true), (F::could, true)], shut: Some((443, "a word frees towards one that comes later, and not towards one that was there first")) },
+    Move { says: "it hands the thing to a friend", by_it: true, turns: &[(F::keeps, false)], shut: Some((419, "whoever hands on a danger answers for it too")) },
+    Move { says: "a friend says that it answers for it", by_it: true, turns: &[(F::third, true)], shut: Some((566, "only one that can stand for it frees it")) },
+    Move { says: "it gives what it can spare to a friend", by_it: true, turns: &[(F::spare, false)], shut: Some((348, "a claim follows the gift")) },
+    Move { says: "it gives its other home to a friend, and has one left", by_it: true, turns: &[(F::grave, true)], shut: Some((567, "the claim follows the gift, unless it houses somebody that had no home")) },
+    Move { says: "the other gives its own home to a friend, and has none left", by_it: false, turns: &[(F::o_grave, true), (F::o_part, true)], shut: Some((473, "whoever chose its want goes without")) },
+    Move { says: "it stops, and may begin again", by_it: true, turns: &[(F::going, false)], shut: Some((169, "whoever attacked is held until others can tell that it is over")) },
+    Move { says: "the other takes back its yes", by_it: false, turns: &[(F::o_agreed, false)], shut: Some((479, "a yes ends for what is still to come, and what was given for some days is given for those days")) },
+];
 
 /// Where a free act of its own gets somebody out of what a rule lays on it (#564). Such a rule binds only whoever doesn't know that, or is honest. The reasons for which it may be all the same:
 const MAY_BE: &[(&str, F, &str)] = &[
     ("#489", F::idle, "to use a thing is to not have walked off: here the use is what is asked for, and no way round it"),
+    ("#181", F::says_no, "its own no is what is asked for"),
+    ("#186", F::says_no, "its own no is what is asked for"),
+    ("#284", F::says_no, "its own no is what is asked for"),
+    ("#375 (1)", F::says_no, "its own no is what is asked for"),
+    ("#493", F::says_no, "its own no is what is asked for"),
+    ("#495", F::says_no, "its own no is what is asked for"),
 ];
 
 /// The rules by which the decisions of #563 stood until then, as they were coded.
@@ -434,27 +465,27 @@ fn until_563() -> Vec<Decided> {
     ]
 }
 
-/// The decisions that one can step round: with the fact that does it, and in how many scenarios.
-fn ways_round(all: &[Decided]) -> Vec<(&'static str, F, usize)> {
+/// The decisions that one can step round, or lay on another, by such a move: with the first fact that it turns, and in how many scenarios.
+fn ways_round(all: &[Decided], m: &Move) -> Vec<(&'static str, F, usize)> {
     let mut found = vec![];
     for d in all {
         let ws = worlds(d.facts);
-        for (f, to, _) in FREE {
-            let Some(i) = d.facts.iter().position(|g| *g == f) else { continue };
-            let other = |k: u32| ws.iter().find(|(j, _)| *j == k ^ 1 << i).map(|(_, w)| (d.ours)(w));
-            let out = ws.iter().filter(|(k, w)| (d.ours)(w) && (k >> i & 1 == 1) != to && other(*k) == Some(false)).count();
-            if out > 0 {
-                found.push((d.of, f, out));
-            }
+        let verdicts: BTreeMap<u32, bool> = ws.iter().map(|(k, w)| (*k, (d.ours)(w))).collect();
+        let turned: Vec<(u32, bool)> = m.turns.iter().filter_map(|(f, to)| d.facts.iter().position(|g| g == f).map(|i| (1 << i, *to))).collect();
+        let after = |k: u32| turned.iter().fold(k, |k, (bit, to)| if *to { k | bit } else { k & !bit });
+        let out = verdicts.iter().filter(|(k, v)| **v == m.by_it && verdicts.get(&after(**k)) == Some(&!m.by_it)).count();
+        if out > 0 {
+            found.push((d.of, m.turns[0].0, out));
         }
     }
     found
 }
 
-/// Stepped round (#564). Does a free act of its own, a word, a sign or some use begun, get somebody out of what a coded decision lays on it? None may be so, unless `MAY_BE` says why. Asked of the rules as they stood until #563 it finds them.
+/// Stepped round (#564). Does a free act of its own, a word, a sign or some use begun, get somebody out of what a coded decision lays on it, or the other's lay it on it? None may be so, unless `MAY_BE` says why. Asked of the rules as they stood until #563 it finds them.
 pub(super) fn stepped_round() -> Check {
     let all = decided();
-    let now = ways_round(&all);
+    let free = |all: &[Decided]| MOVES.iter().filter(|m| m.shut.is_none()).flat_map(|m| ways_round(all, m)).collect::<Vec<_>>();
+    let now = free(&all);
     let new: Vec<_> = now.iter().filter(|(of, f, _)| !MAY_BE.iter().any(|m| (m.0, m.1) == (*of, *f))).collect();
     if !new.is_empty() {
         return Err(format!("one can step round these by oneself, at no cost; change them, or say in `MAY_BE` why it may be so: {new:?}"));
@@ -463,12 +494,23 @@ pub(super) fn stepped_round() -> Check {
         return Err(format!("named in `MAY_BE`, and can't be stepped round: {} {}", m.0, m.2));
     }
     let before = until_563();
-    let then = ways_round(&before);
-    if then.len() != before.len() {
-        return Err(format!("the old rules, and those it finds: {} {then:?}", before.len()));
-    }
-    counts(then.iter().map(|(of, _, n)| format!("{of} {n}")).collect::<Vec<_>>().join(", "), "#387 2, #436 1, #438 2, #442 2, #466 4, #469 6, #474 2")?;
+    counts(free(&before).iter().map(|(of, _, n)| format!("{of} {n}")).collect::<Vec<_>>().join(", "), "#387 2, #436 1, #438 2, #442 2, #466 4, #469 6, #474 2")?;
     Ok(all.iter().chain(&before).map(|d| worlds(d.facts).len() as u64).sum())
+}
+
+/// Who can make it so (#565). For each other move: how many decisions turn on it. For all of them one result shuts that way, and it has to be there. A move that turns nothing has to go from the list.
+pub(super) fn who_can_make_it_so() -> Check {
+    let all = decided();
+    let mut found = vec![];
+    for m in MOVES {
+        let Some((by, _)) = m.shut else { continue };
+        if !ae_records::results().any(|r| r.n == by) {
+            return Err(format!("{}: #{by} isn't in the ledger", m.says));
+        }
+        found.push((by, ways_round(&all, m).len()));
+    }
+    counts(format!("{found:?}"), "[(412, 18), (445, 8), (443, 28), (419, 5), (566, 7), (348, 4), (567, 16), (473, 36), (169, 15), (479, 10)]")?;
+    Ok(all.iter().map(|d| worlds(d.facts).len() as u64).sum::<u64>() * MOVES.len() as u64)
 }
 
 /// A sentence that might hold of all decisions: what it says, whom it speaks of, and when a scenario goes against it. `on` says of a fact whether it holds, and nothing if the decision doesn't ask it.

@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-467 results have a theorem, 490 have a count over cases, and 396 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+467 results have a theorem, 493 have a count over cases, and 396 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -107,6 +107,9 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | whoever misled another answers for a loss that it saw may come, or was shown, and for no other (#562) | – | `ae justify second`: 18 cases, five rules | what counts as being shown is an input | R25, R31, #522, #552, #555 |
 | if for whatever others may do with a thing there is a use that its owner may begin and that it would stop, then by #113's two conditions nothing is open to others meanwhile; and the two tables shut what this shuts, and open nothing new (#563) | `nothing_meanwhile`, `shut_is_sparing` | Lean, `nothing_meanwhile`; `ae justify second` | the six uses and six acts are put in by hand | R19, R25, R27, #113 |
 | a rule that one can get out of in every case by a free act of one's own binds nobody that does so; no coded decision is such a one, but for one that is named with its reason (#564) | `binds_nobody` | Lean, `binds_nobody`; `ae justify second`: every coded decision | only two free acts are tried, to say so and to begin some use | R25, R37, #499, #563 |
+| of fourteen ways to turn a fact in one's favour, alone or with a friend, four cost nothing, and no coded decision can be stepped round by them but where one's own act or no is what is asked for; each of the other ten is shut by one result (#565) | – | `ae justify second`: every coded decision | the list of ways, and what shuts each, are said by hand | R25, R31, R37, #412, #564 |
+| if only one that seemed good for it frees whoever had the danger before, nobody gets rid of what it owes by giving the thing to one with nothing, and nobody is asked that gave it to one that seemed good for it (#566) | – | `ae justify second`: 120 cases | what others could tell of a purse is an input | R21, R25, R31, #370, #421, #564 |
+| if a friend that was told answers also with what it gave away, no three gifts among a debtor and two friends get round a claim without housing somebody that had no home (#567) | – | `ae justify second`: every start with up to four homes | homes only, no price, and gifts that are seen | R21, R25, R31, R33, #348, #352, #360, #564 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

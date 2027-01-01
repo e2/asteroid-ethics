@@ -328,4 +328,9 @@ pub const ALL: &[(u32, &[u32], Found)] = &[
     (474, &[563], Corrected("the same")),
     (521, &[563], NotNamed),
     (560, &[563], NotNamed),
+    (419, &[566], NotNamed),
+    (421, &[566], NotNamed),
+    (428, &[566], NotNamed),
+    (352, &[567], NotNamed),
+    (360, &[567], NotNamed),
 ];
