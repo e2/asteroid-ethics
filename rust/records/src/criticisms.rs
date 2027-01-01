@@ -58,7 +58,7 @@ pub const HOLD: &[Criticism] = &[
         n: 7,
         says: r#""The only standard" means the only one of this form"#,
         threatens: "every uniqueness claim",
-        stands: "now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); need reaches only what its user can surely spare, and there it stands (#391): arguing yields to it, or the moment at which somebody began decides (#320, #321); a last loaf it leaves where it is",
+        stands: "now exact: one verdict for each account of when claims begin and end; the premises, not the test, choose the account (#142); need stands only where somebody will die without a thing that surely couldn't have saved its owner (#573, #576), or by acting on what is probable; a last loaf it leaves where it is",
     },
     Criticism {
         n: 8,

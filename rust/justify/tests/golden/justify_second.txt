@@ -439,6 +439,8 @@ results proved in Lean, written a second time and tested over small cases
   sure of a spare one                              #573        holds in all 1060 cases
   behind a sign                                    #574        holds in all 6 cases
   two at a time                                    #572        holds in all 523584 cases
+  the granary attacked                             #575        holds in all 301 cases
+  what keeps nobody alive                          #576        holds in all 28 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

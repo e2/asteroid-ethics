@@ -14486,3 +14486,64 @@ pub(super) fn two_at_a_time() -> Check {
     counts(format!("{} {} {in_hand:?}", things.len(), conduct.len()), "22 63 [12, 12, 473, 50]")?;
     Ok((premises::OF_THINGS.iter().product::<u32>() + premises::OF_CONDUCT.iter().product::<u32>()).into())
 }
+
+/// #573 attacked (#575). First: "nobody may take what might save whoever holds it and did no wrong", asked of every case in the table of things. How often does the table let it be taken all the same, by whom: whose it is, or who has a claim on it for a wrong?
+/// And if it is said only of one that has neither? Then: three ways in which a store is lost. Some of it is left, the unit that is asked for among it; a number of units is lost; all that is in it goes, or nothing.
+/// Of the cases of `sure_of_a_spare_one` in which the unit could have helped its owner: in how many is it surely to spare, by each?
+pub(super) fn the_granary_attacked() -> Check {
+    let (mut cases, mut against) = (0u64, [0u32; 3]);
+    for t in every_thing() {
+        let did_no_wrong = matches!(t.how, How::InOwnRight | How::GoodFaith | How::ByTheOwner | How::Gift);
+        if !did_no_wrong || t.act != Act::Have {
+            continue;
+        }
+        cases += 1;
+        let (its_own, claims) = (t.whose == Whose::Askers, t.debt > Debt::Nothing);
+        if may_have(&t) {
+            against[if its_own { 0 } else if claims { 1 } else { 2 }] += 1;
+        }
+    }
+    let mut spare = [0u32; 3];
+    let mut stores = 0u32;
+    for (store, days, fed) in (0..6 * 4 * 3u32).map(|c| (c % 6 + 1, c / 6 % 4 + 1, c / 24)) {
+        let needs = days.saturating_sub(fed);
+        if store <= needs || needs == 0 {
+            continue;
+        }
+        stores += 1;
+        // the loss comes before the first day on which it is hungry; `left(k)`: what it has then, with the unit and without it
+        let ways: [Vec<(u32, u32)>; 3] = [
+            (0..store).map(|k| (k + 1, k)).collect(),
+            (0..=store).map(|k| (store - k, (store - 1).saturating_sub(k))).collect(),
+            vec![(store, store - 1), (0, 0)],
+        ];
+        for (n, way) in spare.iter_mut().zip(&ways) {
+            *n += u32::from(!way.iter().any(|(with, without)| *with >= needs && *without < needs));
+        }
+    }
+    cases += u64::from(stores);
+    counts(format!("{cases} {against:?} of {stores} stores {spare:?}"), "301 [44, 68, 0] of 35 stores [0, 0, 35]")?;
+    Ok(cases)
+}
+
+/// What keeps nobody alive (#576). Losses in four degrees, the greatest is never to be heard again. Others can tell what the one that asks loses. Of a thing's owner they can tell only whether the thing might save it; how much it cares nobody can tell.
+/// Two critics: one takes if the other surely loses more, and one if it probably does. Counted for a thing that might save its owner and one that couldn't: the ways things may be in which each takes, those where it does so for less than a life, and those in which the owner loses as much or more.
+pub(super) fn keeps_nobody_alive() -> Check {
+    let (mut cases, mut n) = (0u64, [[[0u32; 3]; 2]; 2]);
+    for (could_save, asks, loses) in (0..32u32).map(|c| (c / 16 == 1, c % 4, c / 4 % 4)) {
+        let most = if could_save { 3 } else { 2 };
+        if loses > most {
+            continue;
+        }
+        cases += 1;
+        for (takes, n) in [asks > most, 2 * asks > most].into_iter().zip(&mut n) {
+            if takes {
+                for (k, is) in [true, asks < 3, loses >= asks].into_iter().enumerate() {
+                    n[usize::from(could_save)][k] += u32::from(is);
+                }
+            }
+        }
+    }
+    counts(format!("{cases} {n:?}"), "28 [[[3, 0, 0], [0, 0, 0]], [[6, 3, 1], [8, 4, 3]]]")?;
+    Ok(cases)
+}

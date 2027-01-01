@@ -217,7 +217,7 @@ Not finished. Here is the honest dashboard.
 What stands behind it:
 
 - **2439 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
-- **574 results, each listing its assumptions.**
+- **576 results, each listing its assumptions.**
 - **869 published claims** checked, from 83 sources (fans, critics and neighbours).
 - Small worlds only. The checker counts every history of a tiny asteroid. Bigger ones, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).

@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-472 results have a theorem, 500 have a count over cases, and 401 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+472 results have a theorem, 502 have a count over cases, and 401 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -117,6 +117,8 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | every input of the nine tables is read once: who can turn it, and what answers; a next hand that can't stand for a danger frees nobody in the table on who had it before (#572) | – | `ae justify second`: 54 inputs | the reading is by hand | R21, R25, R31, R37, #430, #565, #566 |
 | if each of somebody's things may be the only one left to it, and what serves another serves it as well, then no act that leaves its hearing to no luck takes one of them, however many it has (#573) | `saves_me_too`, `no_store_is_enough`, `good_to_you_alone` | Lean, `saves_me_too`, `no_store_is_enough`; `ae justify second`: 1060 cases | that stores have burned to the last unit is a fact about the world, put in by hand | R25, R33, R37, #168, #193, #206, #393 |
 | if a danger holds ground that nobody has only as far as it uses it when nobody comes, a sign beside a trap shuts nothing, and a quarry that was there first goes on (#574) | – | `ae justify second`: 6 cases | that a trap uses no ground until somebody comes is said by hand | R19, R21, R25, #80, #112, #314, #431, #532 |
+| that what might save its holder may not be taken from it agrees with the table of things exactly where it is said against one that has neither the use of the thing nor a claim on it (#575) | – | `ae justify second`: 266 cases and 35 stores | that of some stores a part was left is a fact, put in by hand | R5, R25, R33, R37, #242, #448, #455, #573 |
+| if nobody can tell how much an owner cares, whoever has to be sure that the other loses less takes only what somebody will die without, and what couldn't have saved its owner (#576) | – | `ae justify second`: 28 cases | that how much somebody cares can't be told is said by hand | R25, R33, R37, #156, #488, #573 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |
