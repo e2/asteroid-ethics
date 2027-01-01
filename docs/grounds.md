@@ -24,7 +24,7 @@
 | #251 | Losses are asked of each by itself, and not added up over people | the losses of many count for more than the loss of one | 37 |
 | #145 | Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good | something else than arguing counts as well, such as feeling | 16 |
 | #297 | An act has a part in a harm if with some of the others it is what brings it | whoever could be left out without a difference had no part | 12 |
-| #167 | Force takes no kind of loss that counts and that the wrong wouldn't cause | other losses count, or fewer: pain of any size, or none (a number, #577) | 11 |
+| #167 | Force takes no kind of loss that counts and that the wrong wouldn't cause | other losses count, or fewer: pain of any kind, or none | 11 |
 | #182 | A doubt that nobody made by a wrong falls where the loss can be made good | where nobody did a wrong, the doubt lies where it fell | 10 |
 | #498 | Of two that each chose a part, the one goes that chose the last step | what was done first weighs as much as the last step; or whoever did wrong goes | 10 |
 | #168 | A doubt whether somebody can argue counts if one that looked so turned out to | how alike two cases have to be is for each to say | 7 |

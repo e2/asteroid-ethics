@@ -349,4 +349,6 @@ pub const ALL: &[(u32, &[u32], Found)] = &[
     (581, &[582], NotNamed),
     (581, &[583], NotNamed),
     (581, &[584], NotNamed),
+    (167, &[585], NotNamed),
+    (577, &[585], NotNamed),
 ];

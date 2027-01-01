@@ -20,6 +20,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #170 | #377 | #111 holds of what nobody owns: once somebody has begun to look |
 | #178 | #405 | as far as it is certain that the victim would have lived: until it would surely be gone |
 | #181 | #563 | a use of goods that spoils nothing was free already: not without leave; but one that can't be asked may still be helped, by what surely leaves it no worse off |
+| #182 | #585 | for "great pain" read pain in which one can't speak, or that one can't end by letting go of what isn't one's own |
 | #188 | #536 | a machine nobody could make argue is a good: so is an empty one that would argue only by a mind that is put into it |
 | #188 | #542 | whoever may argue some day is a drone: if what has to be added for that couldn't argue without it |
 | #195 | #563 | others may use a thing meanwhile: by its owner's leave |

@@ -37,7 +37,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("162", By(&[160])),
     ("163", Own("whoever is in danger may save itself, also from one that did no wrong")),
     ("166", By(&[156, 162])),
-    ("167", Own("other losses count, or fewer: pain of any size, or none (a number, #577)")),
+    ("167", Own("other losses count, or fewer: pain of any kind, or none")),
     ("168", Own("how alike two cases have to be is for each to say")),
     ("169", By(&[156])),
     ("170", By(&[155, 156])),

@@ -7699,7 +7699,7 @@ pub(super) fn great_stores() -> Check {
 pub const SIX: [&str; 6] = [
     "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186). And what is done has to stop it by itself: no robot is made to act by force, not even whoever did the wrong (#355, #507).",
     "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181), and by its guardian also in ways that cost it less than it may lose (#437). *Whoever was seen to strike* may be held until it is shown that it had to, since that it struck is sure, and so may both of two that fight (#346, #372).",
-    "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, great pain (#167). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).",
+    "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, pain in which one can't speak or that one can't end by letting go (#167, #585). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).",
     "**Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).",
     "**Is nobody uninvolved left worse off?** (#174)",
     "**Where it takes most, is that for a wrong of its own?** Only a danger that does wrong is killed, and never a drone (#162, #163, #188). At another's thing, only one that is there by its own wrong is struck, held for good, or left worse than without the act that brought it there; and one that is there by the owner's leave isn't put out where it may die (#157). Where two would die and there is room for only one, one that knowingly chose the last step that left it so is put out however it came in, and isn't struck for that; and whoever acts puts nobody out for such a step of its own (#498).",
@@ -14745,4 +14745,30 @@ pub(super) fn only_words() -> Check {
     }
     counts(format!("{one} {without:?} {breaks:?} {parts:?}"), "1 [3, 3, 7, 2] [[], [2], [0, 1], [3]] [0, 2]")?;
     Ok((1 << 12) + 54)
+}
+
+/// Which pain counts (#585). Force against somebody that only takes a thing hurts it, by one to six. It can't speak in it, or can; it can end it by letting go of what isn't its own, or can't; and it is hurt to make it do something, or not. Every rule that goes by these three.
+/// Asked of it: a hold that hurts while one pulls may be had (#185); what takes the voice counts, for a time too (#167); what one can't end counts (#185); to be used counts (#167).
+/// Then four rules: how many cases each tells otherwise; and in how many ways of stretching the scale each says something else than before.
+pub(super) fn which_pain() -> Check {
+    let on = |case: u32, i: u32| case >> i & 1 == 1; // 0: can't speak in it; 1: can't end it; 2: to make it act
+    let counted = |rule: u32, case: u32| rule >> case & 1 == 1;
+    let asked: [Asks; 4] = [
+        &|r| !counted(r, 0),
+        &|r| (0..8).filter(|&c| on(c, 0)).all(|c| counted(r, c)),
+        &|r| (0..8).filter(|&c| on(c, 1)).all(|c| counted(r, c)),
+        &|r| (0..8).filter(|&c| on(c, 2)).all(|c| counted(r, c)),
+    ];
+    let (one, without) = left_by(1 << 8, &asked);
+    type Says = fn(u32, usize) -> bool;
+    let ours: Says = |case, _| case != 0;
+    let rules: [Says; 4] = [ours, |_, _| true, |_, _| false, |_, hurts| hurts >= 4];
+    // six steps onto eight, in order
+    let stretches: Vec<Vec<usize>> = (0..1u32 << 8).filter(|m| m.count_ones() == 6).map(|m| (0..8).filter(|i| m >> i & 1 == 1).map(|i| i as usize + 1).collect()).collect();
+    let told: Vec<(u32, usize)> = rules.iter().map(|says| {
+        let other = (0..8).flat_map(|c| (1..=6).map(move |h| (c, h))).filter(|&(c, h)| says(c, h) != ours(c, h)).count() as u32;
+        (other, stretches.iter().filter(|f| (0..8).any(|c| (1..=6).any(|h| says(c, h) != says(c, f[h - 1])))).count())
+    }).collect();
+    counts(format!("{one} {without:?} {told:?}"), "1 [2, 2, 2, 2] [(0, 0), (6, 0), (42, 0), (24, 18)]")?;
+    Ok((1 << 8) + 4 * 48 * (1 + stretches.len() as u64))
 }

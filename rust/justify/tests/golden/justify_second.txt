@@ -448,6 +448,7 @@ results proved in Lean, written a second time and tested over small cases
   sure, or maybe                                   #582        holds in all 524 cases
   shown that one should ask                        #583        holds in all 4144 cases
   only words                                       #584        holds in all 4150 cases
+  which pain counts                                #585        holds in all 5824 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

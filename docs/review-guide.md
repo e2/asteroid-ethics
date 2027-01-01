@@ -12,7 +12,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 **Start with [`lean/Small.lean`](../lean/Small.lean).** It has the core of the project in some 460 lines, by itself: the body, goods, force. Every premise is a hypothesis or one of six short definitions, and each stands under the sentence it is meant to say. Three questions are enough for a first review, and they are at its head: *does each premise say what its sentence says; is any so strong that it is the conclusion over again; can they all be met at once?* The third isn't idle. Writing this file showed that two theorems in the big one had premises that contradicted each other (#490). They are mended, and **the theorems beyond `Small.lean` haven't been gone through for that.** What follows is about the big file.
 
-**Setup.** `lean/Justify.lean` is one file (about 25,600 lines, 2454 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 25,600 lines, 2456 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)
@@ -155,7 +155,7 @@ in a way the proofs can't show:
 |---|---|---|
 | "A forbidden act changes nothing" speaks of uses, and removing whoever is in the way is a way of using one's own | #160 | Is this R29 under another name? |
 | Who does only what it may keeps its permission, though it is lost for good if it does otherwise | #162 | Is a permission kept if one can lose it for good? |
-| The losses that count are those no goods can answer: the ability to argue, lasting harm to the body, great pain | #164, #167 | Why these? A thief that is never found leaves only an empty claim |
+| The losses that count are those no goods can answer: the ability to argue, lasting harm to the body, pain in which one can't speak or that one can't end | #164, #167, #585 | Why these? A thief that is never found leaves only an empty claim |
 | A doubt whether one will ever argue counts if somebody that looked so turned out to argue, and a difference between two cases counts only if it is known to rule arguing out | #168 | Is that the right measure of how alike two cases must be? *By these words the first of a new kind wasn't protected; since #435 (adopted by Claude, reviewed December 2026) it is, till every known way of arguing was tried on it (#441)* |
 | A hold with no end in the held's own hands takes its body for good | #169 | Does "it could show that it is over" give a real way out? |
 | Impartiality is a premise, and with it the contradiction is each speaker's own | #161 | Is it Hoppe's first filter, or more than he grants? |

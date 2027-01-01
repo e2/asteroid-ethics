@@ -1211,4 +1211,21 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 585,
+        title: "Which pain counts",
+        says: "#167 says what may not be done to somebody that only takes a thing: take its voice, a part of its body, or cause it great pain. *How great?* #577 found that nobody can have found that, and called it a number of ours. **It needs none. Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own.** A hold that hurts while the thief pulls may be had: it ends when it lets go, as the hold itself does (#185). Loss of voice counts already, and so does being used. *So \"great pain\" goes.* Of the rules with a number 7 are left, and none is ours.",
+        standing: ToReview,
+        rests: &[R17, R19, R33],
+        on: &[167, 185],
+        lean: &["however_much", "a_hold_may_hurt"],
+        shown: "(`AE.WhichPain`, any pains); E `ae justify second` (all 256 rules on eight cases; four rules under 28 stretches)",
+        see: &[119, 178, 355, 507, 525, 578],
+        also: "criticism 6; torture; proportionality",
+        amends: &[167, 577],
+        stand: &[164, 169, 171, 173, 174, 177, 178, 181, 185, 186, 187, 190, 196, 197, 203, 210, 215, 226, 233, 248, 250, 251, 259, 269, 287, 298, 346, 364, 384, 401, 402, 404, 406, 480, 509, 516, 557, 558, 575, 578, 579, 580, 582],
+        gloss: &[(182, "for \"great pain\" read pain in which one can't speak, or that one can't end by letting go of what isn't one's own")],
+        full: "301-350",
+        ..NONE
+    },
 ];

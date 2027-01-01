@@ -27480,3 +27480,19 @@ theorem parts_only_there {C : Type} (said could_tell : C → Prop) (words_tell :
    fun ⟨t, n⟩ h => n (h.2 t)⟩
 
 end AE.OnlyWords
+
+/-! ## Which pain counts (#585)
+
+#167 had "great pain" among the losses that no force may put on somebody for a thing. How great? -/
+
+namespace AE.WhichPain
+
+/-- **No measure is needed**: if pain counts where one can't speak in it, or can't end it by letting go of what isn't one's own, the verdict is the same of any two pains that are alike in these, however much either hurts. -/
+theorem however_much {P : Type} (hurts : P → Nat) (silences ends : P → Prop) (counts : P → Prop) (told : ∀ p, counts p ↔ silences p ∨ ¬ ends p) (p q : P) (s : silences p ↔ silences q) (e : ends p ↔ ends q) (_ : hurts p < hurts q) : counts p ↔ counts q := by
+  rw [told, told, s, e]
+
+/-- **A hold that hurts while one pulls isn't counted**, if one can say that one lets go, and it ends with that. -/
+theorem a_hold_may_hurt {P : Type} (silences ends counts : P → Prop) (told : ∀ p, counts p ↔ silences p ∨ ¬ ends p) (p : P) (s : ¬ silences p) (e : ends p) : ¬ counts p :=
+  fun h => ((told p).1 h).elim s (fun n => n e)
+
+end AE.WhichPain
