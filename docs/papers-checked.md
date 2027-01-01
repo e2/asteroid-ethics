@@ -342,3 +342,6 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #577 | #579, #580 | not named there |
 | #576 | #580 | not named there |
 | #578 | #581 | not named there |
+| #581 | #582 | not named there |
+| #581 | #583 | not named there |
+| #581 | #584 | not named there |

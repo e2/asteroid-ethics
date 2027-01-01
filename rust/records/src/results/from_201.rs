@@ -1118,7 +1118,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R20, R25, R31, C12],
         lean: &["dull_goes_free", "told_can_tell", "more_than_one_can", "every_part", "capped_may_ruin"],
         shown: "(`AE.Foresight`, any robots, acts and dangers); E `ae justify second` (three measures of what is owed on every way to act and to learn; up to six dangers: 63 cases)",
-        see: &[115, 123, 147, 149, 155, 156, 180, 182, 188, 286, 289],
+        see: &[115, 123, 147, 149, 155, 156, 180, 182, 188, 286, 289, 583],
         also: "negligence and foreseeability (question 008); strict liability; remoteness of damage",
         full: "251-300",
         ..NONE

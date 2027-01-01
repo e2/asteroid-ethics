@@ -27426,3 +27426,57 @@ theorem sure_of_both {W : Type} (possible : W → Prop) (mine yours : W → Prop
   ⟨fun w p => (worse w p).1, fun w p => (worse w p).2⟩
 
 end AE.Likelier
+
+/-! ## Sure, or maybe (#582)
+
+Somebody did no wrong, and there may be a ground to act against it. How likely does that have to be? -/
+
+namespace AE.SureOrMaybe
+
+/-- **Between "surely not" and "surely" nothing tells one likelihood from another**, if whatever turns one into the other changes no verdict. So without a number a rule can ask only whether it is sure, or whether it may be. -/
+theorem nothing_between {L : Type} (between : L → Prop) (acts : L → Prop) (stretched : ∀ a b, between a → between b → ∃ f : L → L, f a = b ∧ ∀ x, acts x ↔ acts (f x)) (a b : L) (ha : between a) (hb : between b) : acts a ↔ acts b :=
+  let ⟨_, e, h⟩ := stretched a b ha hb
+  e ▸ h a
+
+/-- **"It may be" reaches everybody**: if of each there is some way things may be in which the ground is there, whoever acts wherever it may be may act against each. -/
+theorem maybe_reaches_all {R W : Type} (possible : W → Prop) (ground : R → W → Prop) (any_ : ∀ r, ∃ w, possible w ∧ ground r w) (acts : R → Prop) (maybe : ∀ r, (∃ w, possible w ∧ ground r w) → acts r) : ∀ r, acts r :=
+  fun r => maybe r (any_ r)
+
+/-- **"Likelier than not" adds up over people**: of `n` cases that look alike, in `k` the ground is there. To act in all is to be wrong in fewer of them than not to act exactly if that is more than half. -/
+theorem half_adds_up (n k : Nat) (h : k ≤ n) : n - k < k ↔ n < 2 * k := by omega
+
+end AE.SureOrMaybe
+
+/-! ## Shown that one should ask (#583)
+
+A harm comes of what somebody keeps or let go on, by way of nature. Who answers for it? -/
+
+namespace AE.ShownToAsk
+
+/-- **What was shown counts as seen**: if others have to treat alike what looks alike to them, and whoever was shown the danger and saw it answers, whoever was shown it and says that it didn't look answers too. -/
+theorem shown_is_seen {A S : Type} (shown : A → S) (saw answers : A → Prop) (alike : ∀ a b, shown a = shown b → (answers a ↔ answers b)) (seers : ∀ a, saw a → answers a) (a b : A) (same : shown a = shown b) (b_saw : saw b) : answers a :=
+  (alike a b same).2 (seers b b_saw)
+
+/-- **What begins by nobody's act is no debt**: if what one owes changes only by an act of which others can tell then what tells against it, and there is none from some day on, one that owed nothing on that day owes nothing later, whatever comes. -/
+theorem nothing_later (owes telling : Nat → Prop) (by_acts : ∀ t, ¬ telling t → (owes (t + 1) ↔ owes t)) (day : Nat) (none_ : ∀ t, day ≤ t → ¬ telling t) (free : ¬ owes day) : ∀ k, ¬ owes (day + k)
+  | 0 => free
+  | k + 1 => fun h => nothing_later owes telling by_acts day none_ free k ((by_acts (day + k) (none_ _ (Nat.le_add_right _ _))).1 h)
+
+end AE.ShownToAsk
+
+/-! ## Only words (#584)
+
+"What wasn't put in words doesn't count." Where both know that rule, and where one doesn't. -/
+
+namespace AE.OnlyWords
+
+/-- **Whoever goes by words alone goes by what was shown, where both know it**: if to leave something unsaid then shows that one doesn't insist on it, the two rules say the same there. -/
+theorem same_where_both_know {C : Type} (both_know said could_tell : C → Prop) (means : ∀ c, both_know c → (could_tell c ↔ said c)) (c : C) (k : both_know c) : said c ↔ could_tell c :=
+  (means c k).symm
+
+/-- **Where it isn't known it lets one keep what it could tell wasn't given**: the two part only over a term that both could tell, and that wasn't put in words. -/
+theorem parts_only_there {C : Type} (said could_tell : C → Prop) (words_tell : ∀ c, said c → could_tell c) (c : C) : ¬ (said c ↔ could_tell c) ↔ could_tell c ∧ ¬ said c :=
+  ⟨fun h => (Classical.em (said c)).elim (fun s => absurd ⟨fun _ => words_tell c s, fun _ => s⟩ h) (fun n => (Classical.em (could_tell c)).elim (fun t => ⟨t, n⟩) (fun t => absurd ⟨fun s => absurd s n, fun x => absurd x t⟩ h)),
+   fun ⟨t, n⟩ h => n (h.2 t)⟩
+
+end AE.OnlyWords

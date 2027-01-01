@@ -158,7 +158,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R21, R25, R31, R33],
         lean: &["said_or_shown"],
         shown: "(`AE.NotAsking`, any rule on what was said, heard, seen and shown); E `ae justify second` (every rule on nine states: 512, and 81 pairs of states)",
-        see: &[156, 188, 276, 290, 291, 335, 344, 361, 371, 372, 410, 411],
+        see: &[156, 188, 276, 290, 291, 335, 344, 361, 371, 372, 410, 411, 583],
         also: "criticism 2; wilful blindness",
         amends: &[411],
         full: "301-350",

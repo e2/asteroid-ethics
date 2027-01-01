@@ -895,6 +895,39 @@ const ANSWERED: &[(&str, &str, Shuts, &str)] = &[
     ("547", "if both did it, neither has it", P(Id::R37), "what tells against both tells neither apart"),
     ("563", "open while its owner isn't there", N(113), "nobody can rule out that its owner begins a use"),
     ("563", "its no has to have a reason", N(113), "nobody can rule out that its owner begins a use"),
+    ("290", "only for what it saw", N(583), "what it took in others can't tell"),
+    ("290", "for all that came of it", N(583), "it would come to owe by nobody's act"),
+    ("370 (2)", "of any loss", P(Id::R31), "that another would do wrong is nothing that it did"),
+    ("379", "the claim goes along with the thing", P(Id::R31), "whoever bought it gave up its own, and had no part"),
+    ("379", "whoever paid keeps it", P(Id::R21), "then to sell to whoever knows is a way out"),
+    ("413", "every guest", P(Id::R31), "that it couldn't go is nothing that it did"),
+    ("419", "only who keeps it now", P(Id::R21), "then to hand a danger on in silence is a way out"),
+    ("421", "whoever knows of it may take it, also if it has nothing", P(Id::R21), "then to hand it to one that has nothing is a way out"),
+    ("421", "only the last hands", P(Id::R21), "then to hand a danger on in silence is a way out"),
+    ("421", "nobody is ever let off", P(Id::R31), "whoever took it on and knew does the rest"),
+    ("423", "only who has it now", P(Id::R21), "then to hand it on in silence is a way out"),
+    ("428", "whoever knows of it may take it, also if it has nothing", P(Id::R21), "then to hand it to one that has nothing is a way out"),
+    ("428", "only who has it now", P(Id::R21), "then to hand it on in silence is a way out"),
+    ("440", "only what it saw", P(Id::R25), "what it took in others can't tell"),
+    ("440", "whatever it could tell", P(Id::R21), "then whoever saw the danger and kept silent is rid of it"),
+    ("443", "if it heeds each single word", P(Id::R25), "that it never looks was said to it, and others can tell that"),
+    ("446", "whatever it cost", P(Id::R31), "the dearer way was the owner's own act"),
+    ("478", "it is excused", P(Id::R21), "the loss would stay with one that had no part"),
+    ("356", "only what it meant", P(Id::R25), "what it meant others can't tell"),
+    ("365", "only words count", N(584), "two ways to show the same are told apart by their form"),
+    ("367", "it passed by the handing over", N(365), "both could tell what it was handed over for"),
+    ("368", "it passes over both", N(365), "what it was shown wasn't so"),
+    ("381", "not till it is handed over", P(Id::R21), "then a thief's having it decides whose it is"),
+    ("383", "never", N(365), "it let the thing be seen as sold"),
+    ("383", "whoever paid keeps it", P(Id::R21), "then a liar's sale takes it from its owner"),
+    ("433", "what it meant decides", P(Id::R25), "what it meant others can't tell"),
+    ("433", "unless it made clear that it didn't", P(Id::R5), "nothing that it did let it go"),
+    ("481", "never", P(Id::R3), "it objects to what it says that all may do"),
+    ("481", "after any wrong", P(Id::R5), "a wrong says nothing of what others may do"),
+    ("489", "whoever walks off", N(365), "nothing showed that it lets it go"),
+    ("537", "what was only promised is owed as well", N(18), "a bare word passes nothing"),
+    ("538", "whoever looks on and says nothing has let it go", N(433), "to say nothing shows nothing of the kind"),
+    ("550", "whoever was let in stays", N(455), "once the word has run out the thing is its owner's"),
 ];
 
 /// Do they follow? (#581) Each decision that is said to follow from premises alone: every rival of it has to break something, a sentence of `BROKEN` that ours keeps, or what `ANSWERED` names. That has to be a premise that the decision stands on, or one that is granted, or a result on its way down.
@@ -910,7 +943,8 @@ pub(super) fn rivals_are_shut() -> Check {
     let mut elsewhere = [0u32; 4];
     for (of, _) in ALL.iter().filter(|g| matches!(g.1, By(_))) {
         let b = bottom(of);
-        let clear = b.choices.iter().all(|c| HIDDEN.iter().any(|h| h.0 == *c));
+        // #251 is what the standard of proof comes down to (#582)
+        let clear = b.choices.iter().all(|c| *c == "251" || HIDDEN.iter().any(|h| h.0 == *c));
         let coded: Vec<&Decided> = all.iter().filter(|d| d.of.strip_prefix('#') == Some(*of)).collect();
         let by_hand: Vec<_> = ANSWERED.iter().filter(|a| a.0 == *of).collect();
         if !clear && by_hand.is_empty() {
@@ -958,6 +992,6 @@ pub(super) fn rivals_are_shut() -> Check {
     if !bad.is_empty() {
         return Err(format!("{}: {}", bad.len(), bad.join("\n")));
     }
-    counts(format!("{n:?} {elsewhere:?}"), "[108, 51, 73, 31] [5714, 5351, 15, 48]")?;
+    counts(format!("{n:?} {elsewhere:?}"), "[139, 63, 103, 34] [8697, 10098, 26, 85]")?;
     Ok(cases)
 }

@@ -93,7 +93,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("285", By(&[284])),
     ("286", By(&[])),
     ("289", By(&[155])),
-    ("290", Own("whoever didn't see a harm coming owes nothing, looked or not")),
+    ("290", By(&[583])),
     ("292", Own("what I speak with is my body, whoever lent it")),
     ("295", By(&[])),
     ("297", Own("whoever could be left out without a difference had no part")),
@@ -124,7 +124,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("358 (5)", By(&[365])),
     ("360", By(&[124, 290])),
     ("363 (4)", By(&[208])),
-    ("365", Own("only what was said binds; or what one meant")),
+    ("365", By(&[584])),
     ("367", By(&[365])),
     ("368", By(&[365, 367])),
     ("370 (2)", By(&[290])),
@@ -312,8 +312,10 @@ pub fn stands(p: Id) -> Stands {
 pub const HIDDEN: &[(&str, &str)] = &[
     ("115", "what was likely lost is owed for, as far as it was likely"),
     ("152", "a bar holds for the next that has the thing, and no further"),
-    ("156", "to act on what is likely is enough, also against one that did no wrong"),
 ];
+
+/// Results that had a choice in them, or that nobody had called decisions, and what it was traced to since.
+pub const TRACED: &[(u32, &[u32])] = &[(156, &[582])];
 
 /// What a decision comes down to.
 #[derive(Default, Clone, PartialEq, Eq, Debug)]
@@ -365,6 +367,7 @@ pub fn bottom(of: &str) -> Bottom {
             r.rests.iter().for_each(|&p| take_apart(p, &mut b.premises));
             todo.extend(r.on);
         }
+        todo.extend(TRACED.iter().filter(|t| t.0 == k).flat_map(|t| t.1));
         for (name, g) in of_result(k) {
             todo.extend(go(name, g, &mut b));
         }

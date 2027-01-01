@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 37 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 34 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14655,4 +14655,94 @@ pub(super) fn likelier_than_you() -> Check {
     }
     counts(format!("{cases}, parted {parted}, {n:?}"), "6561, parted 3156, [[2974, 658], [2974, 658], [2430, 243], [1324, 67], [729, 0]]")?;
     Ok(cases)
+}
+
+/// What is asked of a rule, by its number.
+type Asks<'a> = &'a dyn Fn(u32) -> bool;
+
+/// How many of the rules meet all the conditions, and how many more are left if one of them is left out.
+fn left_by(rules: u32, conditions: &[Asks]) -> (u32, Vec<u32>) {
+    let (mut all, mut without) = (0, vec![0u32; conditions.len()]);
+    for rule in 0..rules {
+        let fails: Vec<usize> = conditions.iter().enumerate().filter(|(_, c)| !c(rule)).map(|(i, _)| i).collect();
+        match fails[..] {
+            [] => { all += 1; without.iter_mut().for_each(|n| *n += 1); }
+            [one] => without[one] += 1,
+            _ => {}
+        }
+    }
+    (all, without)
+}
+
+/// Sure, or maybe (#582). Somebody did no wrong, and there may be a ground to act against it, on a scale of likelihood from "surely not" (0) over five steps to "surely" (6). Every rule on when to act.
+/// Asked of it: that it needs no number, so that a stretch of the scale that keeps both ends changes nothing; that nobody is acted against where the ground surely isn't there; that what surely is there may be stopped; and that not everybody may be acted against, of whom it may be.
+/// Then the rules "from so likely on", over every number of cases up to eight that look alike and every number of them in which the ground is there: which of them is wrong in the fewest, added up over all?
+pub(super) fn sure_or_maybe() -> Check {
+    let acts = |rule: u32, l: u32| rule >> l & 1 == 1;
+    let (one, without) = left_by(1 << 7, &[&|r| (2..6).all(|l| acts(r, l) == acts(r, 1)), &|r| !acts(r, 0), &|r| acts(r, 6), &|r| !(1..6).all(|l| acts(r, l))]);
+    let mut wrong = vec![0u32; 9];
+    for (n, k) in (1..=8u32).flat_map(|n| (0..=n).map(move |k| (n, k))) {
+        // the rule "from i/8 on": act in all n if k of them are at least that
+        for (i, w) in wrong.iter_mut().enumerate() {
+            *w += if 8 * k >= i as u32 * n { n - k } else { k };
+        }
+    }
+    let least = *wrong.iter().min().unwrap_or(&0);
+    let best: Vec<usize> = (0..9).filter(|&i| wrong[i] == least).collect();
+    counts(format!("{one} {without:?} {best:?} {} {least}", wrong[8]), "1 [31, 2, 2, 2] [4] 84 50")?;
+    Ok((1 << 7) + 44 * 9)
+}
+
+/// Shown that one should ask (#583). A harm came of what somebody did with its own hand, or by way of nature from what it did on its own or kept. Before that nothing was shown to it, or a sign that there was something to ask, or the danger itself; and it took that in, or says that it didn't. Every rule on when it owes.
+/// Asked of it: that what it took in, which others can't tell, makes no difference; that whoever was shown the danger, took it in and went on owes; that a sign taken in counts as the danger, as it would have been told; that whoever owes nothing when it acted comes to owe nothing by what is nobody's act; and that what its own hand took is owed.
+/// Then four rules: how many of these each breaks.
+pub(super) fn shown_to_ask() -> Check {
+    // the way: 0 its own hand, 1 nature; shown: 0 nothing, 1 a sign, 2 the danger; took: whether it took it in
+    let owes = |rule: u32, way: u32, shown: u32, took: u32| rule >> (way * 6 + shown * 2 + took) & 1 == 1;
+    let asked: [Asks; 5] = [
+        &|r| (0..2).all(|way| (0..3).all(|s| owes(r, way, s, 0) == owes(r, way, s, 1))),
+        &|r| owes(r, 1, 2, 1),
+        &|r| owes(r, 1, 1, 1) == owes(r, 1, 2, 1),
+        &|r| !owes(r, 1, 0, 0) && !owes(r, 1, 0, 1),
+        &|r| (0..6).all(|i| owes(r, 0, i / 2, i % 2)),
+    ];
+    let (one, without) = left_by(1 << 12, &asked);
+    let rule = |f: &dyn Fn(u32, u32, u32) -> bool| (0..12).filter(|&i| f(i / 6, i / 2 % 3, i % 2)).fold(0u32, |r, i| r | 1 << i);
+    let breaks: Vec<Vec<usize>> = [
+        rule(&|way, shown, _| way == 0 || shown > 0),            // ours
+        rule(&|way, shown, took| way == 0 || shown > 0 && took == 1), // only for what it saw
+        rule(&|_, _, _| true),                                   // for all that came of it
+        rule(&|way, _, _| way == 0),                             // never by way of nature
+    ].iter().map(|&r| (0..5).filter(|&i| !asked[i](r)).collect()).collect();
+    counts(format!("{one} {without:?} {breaks:?}"), "1 [4, 2, 2, 2, 8] [[], [0], [3], [1]]")?;
+    Ok((1 << 12) + 48)
+}
+
+/// Only words (#584). Something is handed over, and its giver holds that it was so far and no further. It put that in words, or showed it by a sign, or said nothing; the other could tell it, or couldn't; and the giver meant it, or didn't. Every rule on whether the other is held to it.
+/// Asked of it: that nobody is held to what it couldn't tell; that what the giver meant beyond that makes no difference; that two ways to show the same count the same; and that one can give a thing so far and no further at all.
+/// Then four rules, by what they break; and, over the ways to show it where both know that only words count, in how many "only words" and ours part, and in how many where the other doesn't know it.
+pub(super) fn only_words() -> Check {
+    let held = |rule: u32, way: u32, tell: u32, meant: u32| rule >> (way * 4 + tell * 2 + meant) & 1 == 1;
+    let asked: [Asks; 4] = [
+        &|r| (0..3).all(|way| !held(r, way, 0, 0) && !held(r, way, 0, 1)),
+        &|r| (0..3).all(|way| (0..2).all(|t| held(r, way, t, 0) == held(r, way, t, 1))),
+        &|r| (0..4).all(|i| (1..3).all(|way| held(r, way, i / 2, i % 2) == held(r, 0, i / 2, i % 2))),
+        &|r| (0..12).any(|i| held(r, i / 4, i / 2 % 2, i % 2)),
+    ];
+    let (one, without) = left_by(1 << 12, &asked);
+    let rule = |f: &dyn Fn(u32, u32, u32) -> bool| (0..12).filter(|&i| f(i / 4, i / 2 % 2, i % 2)).fold(0u32, |r, i| r | 1 << i);
+    let breaks: Vec<Vec<usize>> = [
+        rule(&|_, tell, _| tell == 1),               // ours
+        rule(&|way, tell, _| way == 0 && tell == 1), // only words
+        rule(&|_, _, meant| meant == 1),             // what it meant
+        rule(&|_, _, _| false),                      // whatever is handed over is handed over for good
+    ].iter().map(|&r| (0..4).filter(|&i| !asked[i](r)).collect()).collect();
+    // what the other can tell by a way: where both know that only words count, a sign or silence shows that one doesn't insist
+    let mut parts = [0u32; 2];
+    for (way, known) in (0..3u32).flat_map(|w| [(w, true), (w, false)]) {
+        let could_tell = way == 0 || !known;
+        parts[usize::from(!known)] += u32::from(could_tell != (way == 0));
+    }
+    counts(format!("{one} {without:?} {breaks:?} {parts:?}"), "1 [3, 3, 7, 2] [[], [2], [0, 1], [3]] [0, 2]")?;
+    Ok((1 << 12) + 54)
 }
