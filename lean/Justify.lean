@@ -27331,3 +27331,29 @@ theorem houses_somebody {R : Type} {n : Nat} (before after : Fin n → R) (a b :
     out_of_reach i j d e
 
 end AE.Gifts
+
+/-! ## To be sure of a spare one (#573)
+
+Somebody has more than it will ever need, and another would die without a unit. Stores have burned down to the last loaf. Then the unit that is asked for may be the one that is left.
+`left`: what is left of its things on some course that can't be ruled out. Being heard, whatever others may lawfully do (P1), isn't to hang on luck: what may be taken is never what it would have lived by. -/
+
+namespace AE.SpareOne
+variable {R U : Type}
+
+/-- **What would save you might save me**: if each of my things may be the last that is left, and what serves you serves me, no act is permitted that takes from me what you need. -/
+theorem saves_me_too (serves : R → U → Prop) (me you : R) (alike : ∀ u, serves you u → serves me u) (has : U → Prop) (possible : (U → Prop) → Prop) (burns : ∀ u, has u → possible fun v => v = u)
+    (may : U → Prop) (heard : ∀ u, may u → ∀ left, possible left → (∃ v, left v ∧ has v ∧ serves me v) → ∃ v, left v ∧ has v ∧ v ≠ u ∧ serves me v) (u : U) (h : has u) (s : serves you u) : ¬ may u := fun m =>
+  let ⟨_, l, _, n, _⟩ := heard u m _ (burns u h) ⟨u, rfl, h, alike u s⟩
+  n l
+
+/-- **However great the store**: it isn't the number that tells, as long as it can't be ruled out that only this one is left. -/
+theorem no_store_is_enough (n : Nat) (possible : (Nat → Prop) → Prop) (burns : ∀ u, u < n → possible fun v => v = u) (may : Nat → Prop)
+    (heard : ∀ u, may u → ∀ left, possible left → (∃ v, left v ∧ v < n) → ∃ v, left v ∧ v < n ∧ v ≠ u) (u : Nat) (h : u < n) : ¬ may u := fun m =>
+  let ⟨_, l, _, k⟩ := heard u m _ (burns u h) ⟨u, rfl, h⟩
+  k l
+
+/-- **What is good to you alone stays in question**: if it never would have served me, being heard says nothing for my keeping it, whatever burns. -/
+theorem good_to_you_alone (serves : R → U → Prop) (me : R) (has : U → Prop) (u : U) (no : ¬ serves me u) (left : U → Prop) : (∃ v, left v ∧ has v ∧ serves me v) → ∃ v, left v ∧ has v ∧ v ≠ u ∧ serves me v :=
+  fun ⟨v, l, h, s⟩ => ⟨v, l, h, fun e => no (e ▸ s), s⟩
+
+end AE.SpareOne

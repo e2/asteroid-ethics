@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2436 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2439 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-471 results have a theorem, 498 have a count over cases, and 400 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+472 results have a theorem, 500 have a count over cases, and 401 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -115,6 +115,8 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | if a claim reaches what was given away with the wrong in view, a wrongdoer can't put anything out of reach by the order of two acts that it chose both (#570) | – | `ae justify second`: 12 cases | the counts say nearly what the rule says | R21, R25, R31, #348, #458, #502 |
 | every pair of a cheap way and a coded decision that turns on it is read once, with the result that answers it (#571) | – | `ae justify second`: 147 pairs | the reading is by hand | R25, R31, R37, #565 |
 | every input of the nine tables is read once: who can turn it, and what answers; a next hand that can't stand for a danger frees nobody in the table on who had it before (#572) | – | `ae justify second`: 54 inputs | the reading is by hand | R21, R25, R31, R37, #430, #565, #566 |
+| if each of somebody's things may be the only one left to it, and what serves another serves it as well, then no act that leaves its hearing to no luck takes one of them, however many it has (#573) | `saves_me_too`, `no_store_is_enough`, `good_to_you_alone` | Lean, `saves_me_too`, `no_store_is_enough`; `ae justify second`: 1060 cases | that stores have burned to the last unit is a fact about the world, put in by hand | R25, R33, R37, #168, #193, #206, #393 |
+| if a danger holds ground that nobody has only as far as it uses it when nobody comes, a sign beside a trap shuts nothing, and a quarry that was there first goes on (#574) | – | `ae justify second`: 6 cases | that a trap uses no ground until somebody comes is said by hand | R19, R21, R25, #80, #112, #314, #431, #532 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

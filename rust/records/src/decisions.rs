@@ -1432,6 +1432,7 @@ pub const ALL: &[Decision] = &[
         says: "Whoever knew of a danger bears the loss only if it agreed to it, or came when it was there already",
         rival: "knowing is enough (#361, #370 as worded); or only a word of agreement counts",
         tells: "one that was there first, stayed away for a year, and comes back",
+        since: &[(574, "a trap on ground that nobody has shuts nothing")],
         ..NONE
     },
     Decision {
@@ -2037,7 +2038,7 @@ pub const ALL: &[Decision] = &[
         says: "Whoever takes because it loses more has to be sure of it, so weighing reaches only what its holder surely needs less",
         rival: "whoever is likely to lose less gives way, as others can follow that too",
         tells: "medicine that will most likely never be needed by its owner, and a stranger losing an eye",
-        since: &[(492, "others that might be given the thing count as well; the ground in doubt is being sure, and P3 only for what can surely be spared")],
+        since: &[(492, "others that might be given the thing count as well; the ground in doubt is being sure, and P3 only for what can surely be spared"), (573, "where a life may hang on it, to act unsure goes against P1")],
         ..NONE
     },
     Decision {
@@ -2754,6 +2755,16 @@ pub const ALL: &[Decision] = &[
         says: "A claim for a wrong reaches also what its doer gave away before it, if it had the wrong in view and that can be shown; not what somebody paid for, nor the only home of whoever has it",
         rival: "only what was given away after the wrong (#132, #348)",
         tells: "a gift made long before, by one that is angry and does nothing for years",
+        ..NONE
+    },
+    Decision {
+        of: "574",
+        weight: Shapes,
+        serves: &[Own, Acts],
+        short: "A danger holds ground that nobody has only as far as it uses it when nobody comes",
+        says: "Whoever puts a danger on ground that nobody has bears what it does to those that come, sign or no sign, unless the danger uses that ground also when nobody comes; and anybody may clear it away",
+        rival: "whoever comes later, and has read the sign, bears it (#431); or the keeper always does",
+        tells: "a machine that throws a stone across a field every hour does use it, if nobody had it before",
         ..NONE
     },
 ];

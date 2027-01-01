@@ -106,4 +106,5 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #515 | #550 | a guest is put out for its host's life if it saw that coming, and stays if it didn't: this is so while its leave runs; after that it goes |
 | #518 | #533 | a last loaf goes back to whom the giver owed: not what keeps it alive while it does nothing, as the coat it has on |
 | #518 | #552 | a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it |
+| #528 | #573 | what a critic has to know besides: that the rest of the store will surely last |
 | #533 | #550 | one whose leave had only run out isn't put out even then: it is, if the owner would die otherwise and didn't bring it to this |

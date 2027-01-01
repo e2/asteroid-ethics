@@ -14379,3 +14379,110 @@ pub(super) fn who_turns_the_tables() -> Check {
     counts(format!("{turn:?} {freed}"), "[0, 0] 16")?;
     Ok(cases)
 }
+
+/// To be sure of a spare one (#573). Somebody has a store of one to six units, lives one to four days more, has eaten for none to two of them, and needs a unit on each other day. The units keep one to five days.
+/// Its store lasts, or it may burn on any day, down to any number of units, as stores have. One unit is taken, and does no good to anybody but the taker, or would do the holder good as well.
+/// Is it surely to spare: does its holder live without it on every course that can't be ruled out, if it would have lived with it? Then what two rules that take do: to take what is surely to spare; to take what is to spare on more courses than not.
+/// Counted: the cases in which it is surely to spare, by whether the store may burn; and of those where it may, why it is; then the courses on which each rule has the holder die of the taking, and by how many cases.
+pub(super) fn sure_of_a_spare_one() -> Check {
+    let (mut cases, mut spare, mut why, mut dies, mut dying_cases) = (0u64, [0u32; 2], [0u32; 3], [0u32; 2], [0u32; 2]);
+    let lives = |mut store: u32, days: u32, fed: u32, keeps: u32, burns: Option<(u32, u32)>, apart: u32| {
+        // `apart` of the units isn't where the fire is: the one that is asked for
+        for day in 0..days {
+            if let Some((_, left)) = burns.filter(|b| b.0 == day) {
+                store = store.min(left + apart);
+            }
+            if day >= fed {
+                if store == 0 || day >= keeps {
+                    return false;
+                }
+                store -= 1;
+            }
+        }
+        true
+    };
+    for c in 0..6 * 4 * 3 * 5 * 2 * 2u32 {
+        let (store, days, fed, keeps, burns, fits) = (c % 6 + 1, c / 6 % 4 + 1, c / 24 % 3, c / 72 % 5 + 1, c / 360 % 2 == 1, c / 720 == 1);
+        // it has more than it will ever need: else there is nothing to ask
+        if store <= days.saturating_sub(fed) {
+            continue;
+        }
+        cases += 1;
+        let courses: Vec<Option<(u32, u32)>> = std::iter::once(None).chain((0..days).flat_map(|d| (0..store).map(move |l| Some((d, l)))).filter(|_| burns)).collect();
+        let lost = courses.iter().filter(|b| fits && lives(store, days, fed, keeps, **b, 1) && !lives(store - 1, days, fed, keeps, **b, 0)).count();
+        let sure = lost == 0;
+        spare[usize::from(burns)] += u32::from(sure);
+        if burns && sure {
+            why[if !fits { 0 } else if fed >= days { 1 } else { 2 }] += 1;
+        }
+        for (rule, takes) in [sure, 2 * lost < courses.len()].into_iter().enumerate() {
+            if takes {
+                dies[rule] += lost as u32;
+                dying_cases[rule] += u32::from(lost > 0);
+            }
+        }
+    }
+    counts(format!("{cases} {spare:?} {why:?} {dies:?} {dying_cases:?}"), "1060 [530, 415] [265, 90, 60] [0, 277] [0, 115]")?;
+    Ok(cases)
+}
+
+/// Ground behind a sign (#574). Somebody puts a danger on ground, with a sign beside it. Somebody else comes later, sees the sign, and means to use the ground.
+/// The danger does something to the ground also when nobody comes, as a quarry's stones fall on it, or only to whoever comes, as a trap; the ground is nobody's or its keeper's; the one that comes had a use there before, or hasn't.
+/// Who bears what comes of it? Whoever came later and knew (#431); always the keeper; or whoever came later and knew, where the danger uses the ground.
+/// Counted: that a sign lets a thing do what no hand might (#532), and by that shuts ground, its keeper's or nobody's; that somebody's use is ended by one that came later; and that one can't keep a danger on what is its own.
+pub(super) fn behind_a_sign() -> Check {
+    let (mut cases, mut faults) = (0u64, [[0u32; 3]; 3]);
+    for (uses, own, before) in (0..8u32).map(|c| (c & 1 > 0, c & 2 > 0, c & 4 > 0)) {
+        // on what is the keeper's nobody else had a use before (#80 has those that keep a way)
+        if own && before {
+            continue;
+        }
+        cases += 1;
+        for (comer_bears, f) in [!before, false, !before && uses].into_iter().zip(&mut faults) {
+            f[0] += u32::from(comer_bears && !uses);
+            f[1] += u32::from(if before { comer_bears } else { !comer_bears && uses && !own });
+            f[2] += u32::from(own && uses && !comer_bears);
+        }
+    }
+    counts(format!("{cases} {faults:?}"), "6 [[2, 0, 0], [0, 1, 1], [0, 0, 0]]")?;
+    Ok(cases)
+}
+
+/// Every two inputs of a table: the cases in which neither turns the verdict alone, to those values, and both together do; to a yes, and to a no.
+fn two_together(of: &[u32], verdict: impl Fn(u32) -> Option<bool>) -> std::collections::BTreeMap<(usize, usize), [u32; 2]> {
+    let all: Vec<Option<bool>> = (0..of.iter().product()).map(verdict).collect();
+    let step: Vec<u32> = of.iter().scan(1, |s, n| { let was = *s; *s *= n; Some(was) }).collect();
+    let mut found = std::collections::BTreeMap::new();
+    for (i, v) in all.iter().enumerate() {
+        let Some(v) = *v else { continue };
+        let i = i as u32;
+        let to = |x: usize, d: u32, from: u32| from - from / step[x] % of[x] * step[x] + d * step[x];
+        for a in 0..of.len() {
+            for b in a + 1..of.len() {
+                for (da, db) in (0..of[a] * of[b]).map(|c| (c % of[a], c / of[a])) {
+                    let (ia, ib) = (to(a, da, i), to(b, db, i));
+                    if ia != i && ib != i && all[ia as usize] == Some(v) && all[ib as usize] == Some(v) && all[to(b, db, ia) as usize] == Some(!v) {
+                        found.entry((a, b)).or_insert([0; 2])[usize::from(v)] += 1;
+                    }
+                }
+            }
+        }
+    }
+    found
+}
+
+/// Two at a time (#572). Every two inputs of the two tables that are asked most: those that turn a verdict only together, of how many; and of these the cases where one side has both in hand, and the verdict turns its way.
+/// The side, by the place of its inputs in `OF_THINGS` or `OF_CONDUCT`: who holds a thing (how it has it, whether it is its last, or its giver's), who asks for it (what for, and that it is in want);
+/// who acts (that it is the guardian, by what force, and as what it puts it), and who is acted on (its doing, what is at stake, that it dies of it or is worse off, that it puts the like on others).
+pub(super) fn two_at_a_time() -> Check {
+    let things = two_together(&premises::OF_THINGS, |i| premises::thing_at(i).map(|t| may_have(&t)));
+    let conduct = two_together(&premises::OF_CONDUCT, |i| premises::conduct_at(i).map(|f| one_rule(&f)));
+    // its inputs, and whether a yes serves it
+    let sides: [(bool, &[usize], bool); 4] = [(true, &[1, 5, 6], false), (true, &[3, 7], true), (false, &[1, 12, 13], true), (false, &[4, 5, 7, 8, 9], false)];
+    let in_hand = sides.map(|(of_things, its, yes)| {
+        let found = if of_things { &things } else { &conduct };
+        found.iter().filter(|((a, b), _)| its.contains(a) && its.contains(b)).map(|(_, n)| n[usize::from(!yes)]).sum::<u32>()
+    });
+    counts(format!("{} {} {in_hand:?}", things.len(), conduct.len()), "22 63 [12, 12, 473, 50]")?;
+    Ok((premises::OF_THINGS.iter().product::<u32>() + premises::OF_CONDUCT.iter().product::<u32>()).into())
+}

@@ -157,32 +157,33 @@ pub(super) fn on_conduct(f: &Facts, c: Clauses) -> Vec<(u32, bool)> {
     PREMISES.iter().filter_map(|p| (p.of_conduct)(f, c).map(|yes| (p.n, yes))).collect()
 }
 
+/// How many values each input of the table of things has, in the order of its lines, and those of the table of conduct.
+pub(super) const OF_THINGS: [u32; 10] = [5, 6, 3, 3, 3, 2, 2, 2, 2, 2];
+pub(super) const OF_CONDUCT: [u32; 14] = [3, 2, 3, 4, 3, 3, 2, 2, 3, 2, 2, 2, 4, 2];
+
+/// The case with that number, if there is such a case.
+pub(super) fn thing_at(i: u32) -> Option<Thing> {
+    let (mut c, mut of) = (i, OF_THINGS.iter());
+    let mut next = || { let n = of.next().unwrap(); let d = c % n; c /= n; d };
+    let t = Thing { whose: pick(next()), how: pick(next()), kind: pick(next()), act: pick(next()), debt: pick(next()), last: next() == 1, givers_last: next() == 1, want: next() == 1, spoils: next() == 1, busy: next() == 1 };
+    thing_fits(&t).then_some(t)
+}
+
+pub(super) fn conduct_at(i: u32) -> Option<Facts> {
+    let (mut c, mut of) = (i, OF_CONDUCT.iter());
+    let mut next = || { let n = of.next().unwrap(); let d = c % n; c /= n; d };
+    let f = Facts { on: pick(next()), guards: next() == 1, why: pick(next()), is: pick(next()), doing: pick(next()), stake: [0, 2, 3][next() as usize], may_die: next() == 1, dies: next() == 1, worse: pick(next()), barred: next() == 1, milder: next() == 1, clear: next() == 1, force: pick(next()), told_to_go: next() == 1 };
+    fits(&f).then_some(f)
+}
+
 /// Every case in the table of things.
 pub(super) fn every_thing() -> Vec<Thing> {
-    let mut all = vec![];
-    for i in 0..5 * 6 * 3 * 3 * 3 * 32u32 {
-        let mut c = i;
-        let mut next = |n: u32| { let d = c % n; c /= n; d };
-        let t = Thing { whose: pick(next(5)), how: pick(next(6)), kind: pick(next(3)), act: pick(next(3)), debt: pick(next(3)), last: next(2) == 1, givers_last: next(2) == 1, want: next(2) == 1, spoils: next(2) == 1, busy: next(2) == 1 };
-        if thing_fits(&t) {
-            all.push(t);
-        }
-    }
-    all
+    (0..OF_THINGS.iter().product()).filter_map(thing_at).collect()
 }
 
 /// Every case in the table of conduct.
 pub(super) fn every_conduct() -> Vec<Facts> {
-    let mut all = vec![];
-    for i in 0..3 * 2 * 3 * 4 * 3 * 3 * 2 * 2 * 3 * 2 * 2 * 2 * 4 * 2u32 {
-        let mut c = i;
-        let mut next = |n: u32| { let d = c % n; c /= n; d };
-        let f = Facts { on: pick(next(3)), guards: next(2) == 1, why: pick(next(3)), is: pick(next(4)), doing: pick(next(3)), stake: [0, 2, 3][next(3) as usize], may_die: next(2) == 1, dies: next(2) == 1, worse: pick(next(3)), barred: next(2) == 1, milder: next(2) == 1, clear: next(2) == 1, force: pick(next(4)), told_to_go: next(2) == 1 };
-        if fits(&f) {
-            all.push(f);
-        }
-    }
-    all
+    (0..OF_CONDUCT.iter().product()).filter_map(conduct_at).collect()
 }
 
 /// Those that the small model speaks of: it leaves out what a guardian may do, and drones.
