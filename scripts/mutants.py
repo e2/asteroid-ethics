@@ -81,7 +81,8 @@ open(base+'mod.rs','w').write(t)
 if ONLY is not None:
     if ONLY - {m['fn'] for m in muts}: sys.exit('nothing to break in ' + ', '.join(ONLY - {m['fn'] for m in muts}))
     muts = [m for m in muts if m['fn'] in ONLY]
-names=re.findall(r'^\s*\("(.*?)", "(.*?)", (\w+)\),',body,re.M)
+names=re.findall(r'^\s*\("(.*?)", "(.*?)", (?:\w+::)?(\w+)\),',body,re.M)
+assert len(names)==len(re.findall(r'^\s*\("',body,re.M)),'a check in mod.rs that this script misses would shift all after it' 
 json.dump(dict(muts=muts,checks=names),open('muts.json','w'))
 p='src/lib.rs'; t=open(p).read()
 t+='''
@@ -141,7 +142,7 @@ ORIG = {}
 def lines(m):
     L = ORIG.setdefault(m['file'], open(ROOT + '/rust/justify/' + m['file']).read().split('\n')); n = m['line'] - 1
     return ' '.join(L[n:n + 2])
-left = [m for m in muts if res[m['id']] == 'survived']
+left = [m for m in muts if res[m['id']] in ('survived', 'nocheck')]
 loose = [m for m in left if 'fail(' in lines(m) and m['kind'] != 'negated condition']
 def everywhere(m):
     return m, not any(run(idx[f], m['id'], max(3, tm[f] * 8)) != base[f] for f in idx)
