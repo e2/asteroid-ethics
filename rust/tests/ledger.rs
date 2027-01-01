@@ -949,3 +949,26 @@ fn every_fact_is_asked_or_excused() {
         }
     }
 }
+
+/// What an earlier result said, and a later one turned round. A page that is read as it stands may name the earlier one, or its theorem, only where it names the later one as well, in the same paragraph; and so may a line of docs/assurance.md on it.
+/// To add one: the later result, the earlier ones, and the theorems that only say what follows if the earlier rule is supposed.
+const TURNED_ROUND: [(u32, &[u32], &[&str]); 1] = [(563, &[466, 469, 472, 474], &["bars_iff", "may_not_enter", "surely_unused_is_open", "seat_for_each"])];
+
+#[test]
+fn a_rule_that_was_turned_round_is_not_told_as_it_was() {
+    let pages = ["README.md", "docs/paper.md", "docs/paper-short.md", "docs/criticisms.md", "docs/core.md", "docs/rules.md", "docs/a-priori.md", "docs/tour.md", "docs/without-agreement.md", "docs/review-guide.md", "docs/open.md", "docs/principles.md", "docs/routes.md", "docs/assurance.md", "docs/glossary.md"];
+    let mut told = vec![];
+    for page in pages {
+        let text = read(page);
+        for par in text.split('\n') {
+            for (later, earlier, theorems) in TURNED_ROUND {
+                let names = |n: &u32| par.match_indices(&format!("#{n}")).any(|(i, m)| !par[i + m.len()..].starts_with(|c: char| c.is_ascii_digit()));
+                let old = earlier.iter().any(names) || theorems.iter().any(|t| par.contains(&format!("`{t}`")));
+                if old && !names(&later) {
+                    told.push(format!("{page}: {}", par.chars().take(160).collect::<String>()));
+                }
+            }
+        }
+    }
+    assert!(told.is_empty(), "these name what #563 turned round, and not #563 (see `TURNED_ROUND`):\n{}", told.join("\n"));
+}

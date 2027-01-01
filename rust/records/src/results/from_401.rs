@@ -949,7 +949,7 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         stand: &[113, 157, 237, 243, 247, 248, 249, 257, 263, 264, 267, 268, 282, 286, 288, 298, 301, 305, 326, 339, 343, 344, 345, 349, 350, 352, 360, 387, 409, 411, 413, 423, 437, 443, 452, 453, 454, 455, 461, 462, 468],
         gloss: &[
-            (341, "(6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again"),
+            (341, "(6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again; and since #563 only by its owner's leave"),
         ],
         ..NONE
     },

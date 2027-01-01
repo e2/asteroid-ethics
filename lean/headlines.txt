@@ -685,7 +685,6 @@ theorem AE.Denies.none_counts : ∀ {R M : Type} (objects : R → M → Prop) (c
 theorem AE.Division.kept : ∀ {R S A : Type} (whose : S → Option R) (by_ : A → R) (step : S → A → S), (∀ (s : S) (a : A) (r : R), whose s = some r → by_ a ≠ r → whose (step s a) = some r) → ∀ (r : R) (acts : List A) (s : S), whose s = some r → (∀ (a : A), a ∈ acts → by_ a ≠ r) → whose (List.foldl step s acts) = some r
 theorem AE.DoingNothing.stop_giving : ∀ (stock : Nat), ¬AE.DoingNothing.lives stock 0 < AE.DoingNothing.lives stock 0
 theorem AE.Dominance.stopped_iff : ∀ (bs : List Bool) (s : Int × Int), (AE.Dominance.run bs s).snd ≤ (AE.Dominance.run bs s).fst ↔ s.snd + 2 * ↑(List.count true bs) ≤ s.fst
-theorem AE.Doorway.bars_iff : ∀ (bars comes loses : Prop), (bars ↔ ¬comes) → (¬loses → comes) → (loses → ¬comes) → (bars ↔ loses)
 theorem AE.Dropped.put_back : ∀ (without left : Nat), without ≤ left → AE.Dropped.loss without left = 0 ∧ ∀ (other : Nat), AE.Dropped.loss without left ≤ other
 theorem AE.Dropped.shot : ∀ (without left : Nat), 0 < AE.Dropped.loss without left ↔ left < without
 theorem AE.Duty.disaster : ∀ {R W : Type} (ground owes : R → W → Prop), AE.Duty.ByActs ground owes → ∀ (w : W), (∀ (x : R), ¬ground x w) → ∀ (x : R), ¬owes x w

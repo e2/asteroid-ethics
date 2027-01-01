@@ -10,7 +10,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 |---|---|---|
 | #81 | #563 | what nobody gives up stays closed, without the exception for a use that gives way |
 | #90 | #377 | evidence for a claim still open is kept: once somebody has begun to look |
-| #91 | #560 | strangers are barred while the thing has an owner: from using it in their own right, and not from a use that gives way |
+| #91 | #560 | strangers are barred while the thing has an owner: from using it in their own right, and since #563 also from a use that gives way, unless its owner gives leave |
 | #117 | #563 | a use in the meantime passes: if its owner lets it |
 | #127 | #563 | what leaves a thing fit for the use it had: that is no leave to use it |
 | #137 | #377 | a killer is barred from what is left: if it killed by a wrong or a mistake, and not in defence |
@@ -43,7 +43,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #292 | #479 | a lent thing goes back when its owner says so: if it gave no day |
 | #298 | #455 | one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise |
 | #339 | #478 | how several that owe the whole settle it between them was left open: #478 (5) has it |
-| #341 | #469 | (6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again |
+| #341 | #469 | (6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again; and since #563 only by its owner's leave |
 | #342 | #550 | a guest isn't put out for its host's life: while its leave runs, or if its host's own act brought it to this |
 | #342 | #563 | an empty room may still be used by one that can go again: by leave only |
 | #344 | #522 | whoever would have been told had it asked answers for what it did by way of others or of nature: only if it was shown that there was something to ask |

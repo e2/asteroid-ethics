@@ -808,7 +808,7 @@ pub(super) const ROWS: &[Result] = &[
         amends: &[88],
         stand: &[28, 122, 256, 333, 373, 376, 377, 380, 451, 508, 511],
         gloss: &[
-            (91, "strangers are barred while the thing has an owner: from using it in their own right, and not from a use that gives way"),
+            (91, "strangers are barred while the thing has an owner: from using it in their own right, and since #563 also from a use that gives way, unless its owner gives leave"),
         ],
         full: "301-350",
         ..NONE

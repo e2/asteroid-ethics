@@ -95,7 +95,7 @@ One table says what may be done to whom, and six questions come to the same in e
 Whoever takes these premises takes these as well. We have looked for them, and state them as plainly as what speaks for the model.
 
 1. **Somebody may starve beside a full store**, and its owner has wronged nobody (`put_back`, #237).
-2. **A castaway has no place of its own.** It may use an empty one only if its owner surely won't need it (`may_not_enter`, #469). Once inside it isn't put out to die. But its owner may stop the air it supplies (`stop_giving`, #349).
+2. **A castaway has no place of its own.** It may use an empty one only if nobody has it, or by its owner's leave (#563). Once inside it isn't put out to die. But its owner may stop the air it supplies (`stop_giving`, #349).
 3. **One that surely never will argue is a good**, a human no less than an animal. Doubt protects it, and certainty doesn't (#145). *It rests on what (3b) rests on:* that nothing tells against an act but a loss to somebody who can object. Whoever protects such a being for its own sake, since it feels, say, refuses that. That is consistent, and leaves title and all the rest as they are (#334); it has to say which marks count, and nothing here chooses one.
 4. **A guardian may kill somebody that only wants to live**, where that one would kill a blameless danger to save itself (`one_goes`, #398).
 5. **The life of whoever is killed has no price.** The care is owed, and pain that nothing would have relieved isn't answered (`no_price`, #119).
