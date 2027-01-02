@@ -779,7 +779,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R21, R33],
         lean: &["force_faulted", "suffering_faulted", "lethal_ceiling", "for_good", "for_a_time", "goods", "finer_open"],
         shown: "(`AE.Stakes`); E `ae justify second` (both measures, every pair of losses)",
-        see: &[5, 118, 131, 148, 156, 162, 590, 594],
+        see: &[5, 118, 131, 148, 156, 162, 590, 594, 618],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -1185,8 +1185,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R6, R15, R18, R25, R36, C15],
         lean: &["only_word", "word_safe", "some_cut", "any_pause", "no_pause", "only_on_return"],
         shown: "(`AE.Over`, any histories, sights and signs); E `ae justify second` (four histories, every sight, end, word and sign)",
-        see: &[81, 84, 85, 86, 113, 156, 194],
-        see_in: "criticism 1; C7, R13, R17, R24, R25; #81, #84–#86, #113, #156, #194; occupancy and use",
+        see: &[81, 84, 85, 86, 113, 156, 194, 618],
+        see_in: "criticism 1; C7, R13, R17, R24, R25; #81, #84–#86, #113, #156, #194; occupancy and use; #618",
         full: "151-200",
         ..NONE
     },
@@ -1198,8 +1198,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R34, R35, R36, F1, F4, F6],
         lean: &["defence_clash", "heard_open", "defence_open", "late_unheard", "no_choice", "from_the_start", "meanwhile_clash", "meanwhile_open"],
         shown: "(`AE.Road`, any robots, things and conduct); E `ae justify second` (all 1260 cases, as written and repaired)",
-        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605, 615],
-        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605; #615",
+        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605, 615, 618],
+        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605; #615; #618",
         amends: &[194],
         full: "151-200",
         ..NONE

@@ -22,7 +22,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R37],
         lean: &["owned_leaves_none", "answers_everywhere", "could_have_stopped"],
         shown: "(`AE.CoreJoined`, any places, robots, situations and grounds); E `ae justify second` (7326 cases, eleven sentences in three wordings, beside both tables: 21978)",
-        see: &[62, 113, 154, 157, 164, 167, 193, 196, 204, 237, 292, 339, 341, 345, 346, 396, 602, 603, 617],
+        see: &[62, 113, 154, 157, 164, 167, 193, 196, 204, 237, 292, 339, 341, 345, 346, 396, 602, 603, 617, 618],
         also: "criticism 2",
         full: "301-350",
         ..NONE
@@ -747,7 +747,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R20, R21, R25, R31, R33],
         lean: &["first_has_it", "last_is_robbed", "back_iff"],
         shown: "(`AE.FirstOwner`, any robots, and any number of sales); E `ae justify second` (120 rules for up to four sales; both tables on a home and a voice)",
-        see: &[20, 74, 115, 157, 248, 341, 345, 357, 383, 406, 407, 409, 436, 454, 605, 611],
+        see: &[20, 74, 115, 157, 248, 341, 345, 357, 383, 406, 407, 409, 436, 454, 605, 611, 618],
         also: "criticism 2; good-faith purchase, bankruptcy",
         amends: &[248, 341, 345, 352, 406, 407, 409, 454],
         stand: &[113, 129, 226, 246, 247, 249, 250, 257, 263, 282, 284, 285, 286, 287, 288, 339, 342, 343, 344, 346, 347, 348, 349, 350, 353, 354, 355, 356, 358, 359, 360, 361, 364, 368, 371, 372, 373, 375, 378, 379, 383, 384, 385, 401, 403, 404, 408, 410, 411, 414, 416, 417, 418, 421, 423, 436, 437, 442],

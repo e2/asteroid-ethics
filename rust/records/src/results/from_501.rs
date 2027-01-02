@@ -851,7 +851,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[113],
         lean: &["nothing_meanwhile", "shut_is_sparing"],
         shown: "(`AE.OwnersSay`, any uses and acts); E `ae justify second` (six uses, six acts, three signs, four rules; and both tables beside what they said before)",
-        see: &[82, 112, 222, 365, 373, 508, 601, 602, 603, 616],
+        see: &[82, 112, 222, 365, 373, 508, 601, 602, 603, 616, 618],
         also: "criticisms 1, 2, 7; public property; Hoppe",
         amends: &[113, 246, 346, 352, 387, 436, 438, 442, 466, 469, 472, 474, 521, 560],
         stand: &[112, 157, 196, 231, 237, 243, 247, 248, 257, 264, 268, 286, 298, 301, 302, 305, 316, 317, 326, 339, 340, 341, 345, 350, 351, 353, 354, 356, 358, 359, 360, 364, 366, 368, 371, 372, 373, 378, 385, 390, 396, 407, 408, 416, 417, 421, 423, 437, 448, 452, 453, 454, 455, 456, 457, 462, 473, 479, 504, 506, 508, 512, 518, 523, 524, 525, 527, 530, 533, 545, 546, 550, 554, 559],
@@ -1514,7 +1514,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R19, R31, R33, R37],
         lean: &["nothing_answers"],
         shown: "(`AE.DidNothing`, any acts); E `ae justify second` (256 rules)",
-        see: &[96, 174, 177, 190, 196, 206, 398, 455, 461, 480, 533, 590, 592, 616],
+        see: &[96, 174, 177, 190, 196, 206, 398, 455, 461, 480, 533, 590, 592, 616, 618],
         also: "the innocent threat; Kinsella and Tinsley on mere behaviour; Rothbard on shields",
         full: "301-350",
         ..NONE
@@ -1626,7 +1626,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[],
         lean: &[],
         shown: "E `ae records check` (four rules); `ae justify second` (what the first would have found, and when)",
-        see: &[546, 564, 578, 581, 599, 611, 614],
+        see: &[546, 564, 578, 581, 599, 611, 614, 618],
         also: "regression tests; stale caches",
         full: "301-350",
         ..NONE
@@ -1687,6 +1687,20 @@ pub(super) const ROWS: &[Result] = &[
         shown: "L `lean/Small.lean` (`whole`, `whole_can_be_met`): any number of robots, any record",
         see: &[402, 406, 490, 516, 592],
         also: "core.md; criticism 1",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 618,
+        title: "Plain cases, put to the premises",
+        says: "#613 found that most checks write the premises down anew, so that an old one isn't told when a premise is read otherwise. *Each of the eleven sentences has had one function of its own since #402;* what was missing was that the list of plain cases asks it. **Now it does:** nine cases in everyday words are put to these functions and to the tables, and each has to come out as the last result on it says. *If a premise is changed, the build fails and names the case in words.* This doesn't show that a premise is right, only that the two can't drift apart unnoticed.",
+        standing: ToReview,
+        rests: &[],
+        on: &[402, 613],
+        lean: &[],
+        shown: "E `ae justify second` (nine cases, eleven functions, two tables)",
+        see: &[164, 195, 196, 283, 392, 455, 563, 605],
+        also: "regression tests",
         full: "301-350",
         ..NONE
     },

@@ -1197,7 +1197,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R21, R37],
         lean: &["keeping_like_taking", "taker_doesnt_count"],
         shown: "(`AE.KeptByAWrong`, any acts and losses); E `ae justify second` (sixteen rules on whose loss counts, each by its own lights, over every row of up to five holders among three robots: 1488 cases)",
-        see: &[66, 143, 194, 270, 273, 279, 283, 289, 293, 295, 315, 383, 388, 389, 587],
+        see: &[66, 143, 194, 270, 273, 279, 283, 289, 293, 295, 315, 383, 388, 389, 587, 618],
         also: "criticism 1",
         amends: &[389],
         full: "301-350",

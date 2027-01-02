@@ -14791,6 +14791,50 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// Plain cases, put to the premises (#618). Cases in everyday words from `ae_records::grounds::CASES`, each as a case of the two tables. Three answers have to agree: what the functions of the eleven sentences say, what the tables say, and what the last result on it says.
+/// `done`: what the sentence speaks of is the act in the table, and not its being left undone. Counted: the cases, and how often a premise spoke in them.
+pub(super) fn plain_cases() -> Check {
+    use super::premises::{on_conduct, on_thing, NOW};
+    let thing = |whose, how, kind, act, last, want| Thing { whose, how, kind, act, debt: Debt::Nothing, last, givers_last: false, want, spoils: false, busy: false };
+    let danger = |is, doing, stake, force| Facts { on: On::Robot, guards: false, why: Why::Danger, is, doing, stake, may_die: false, dies: false, worse: Worse::No, told_to_go: false, barred: false, milder: false, clear: true, force };
+    let things = [
+        ("others walk over a yard that nobody is using, without leave", thing(Whose::Holders, How::InOwnRight, Sort::Place, Act::Use, false, false), true),
+        ("the last buyer of a stolen home stays, and its first owner dies", thing(Whose::Askers, How::GoodFaith, Sort::Place, Act::Have, true, true), false),
+        ("whoever comes takes a loaf that nobody has", thing(Whose::Nobodys, How::NotInHand, Sort::Loaf, Act::Have, false, false), true),
+        ("bread is taken from whoever has it, by somebody in want", thing(Whose::Holders, How::InOwnRight, Sort::Loaf, Act::Have, false, true), true),
+        ("a stolen thing is taken back from the thief", thing(Whose::Askers, How::ByWrong, Sort::Loaf, Act::Have, false, false), true),
+    ];
+    let acts = [
+        ("a danger that did nothing is killed, as nothing less will do", danger(Is::Surely, Doing::NoWrong, 3, Force::Kill)),
+        ("an attacker is killed to save the life that it attacks, as nothing less will do", danger(Is::Surely, Doing::OwnWrong, 3, Force::Kill)),
+        ("an attacker is hurt when it is surely over", danger(Is::SurelyNot, Doing::OwnWrong, 3, Force::Harm)),
+        ("a thief is killed for a loaf", danger(Is::Surely, Doing::OwnWrong, 0, Force::Kill)),
+    ];
+    let mut asked: Vec<(&str, Vec<(u32, bool)>, Vec<(u32, bool)>, bool)> = vec![];
+    for (case, t, done) in &things {
+        if !thing_fits(t) {
+            return fail("no such case", (case, t));
+        }
+        asked.push((case, on_thing(t, NOW), thing_table(t, true), *done));
+    }
+    asked.extend(acts.iter().map(|(case, f)| (*case, on_conduct(f, NOW), table(f, true), true)));
+    let mut spoke = 0;
+    for (case, premises, rules, done) in &asked {
+        let Some(last) = ae_records::grounds::CASES.iter().find(|c| c.0 == *case).and_then(|c| c.1.last()) else {
+            return fail("not among the plain cases", case);
+        };
+        let should = last.1 == *done;
+        spoke += premises.len();
+        // the tables have a yes of one rule and a no of another: done is what none forbids
+        let by_rules = rules.iter().all(|r| r.1);
+        if premises.is_empty() || premises.iter().any(|p| p.1 != should) || by_rules != should {
+            return fail("a plain case comes out otherwise", (case, should, premises, rules));
+        }
+    }
+    counts(format!("{} {spoke}", asked.len()), "9 10")?;
+    Ok(asked.len() as u64)
+}
+
 /// Out of my hand (#616). Somebody has what it surely never needs, and somebody else surely dies without it. May it be taken from the table, and out of the hand? Every rule on these two.
 /// Asked of it: that nobody is touched that did nothing (R31, #605), and that the owner can't step round it by taking the thing in its hand (#563). How many rules are left, and how many without each; and which.
 pub(super) fn out_of_hand() -> Check {

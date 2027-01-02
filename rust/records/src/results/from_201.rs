@@ -1027,7 +1027,7 @@ pub(super) const ROWS: &[Result] = &[
         rests_in: "R5, R17, R19, R21, R23, R37, F9; that a thing is open at the outset",
         lean: &["same_verdict", "from_going_on", "title_from_grounds", "names_the_moment", "a_reason_for"],
         shown: "(`AE.Going`, any robots, happenings, grounds and lengths); E `ae justify second` (the 4096 rules of #279 with this in the place of the moment: title alone is left; every rule on want, on nobody's having begun and on having begun: want closes a beginning and not a going on only where one of the last two is let count: 103424 cases)",
-        see: &[157, 194, 204, 263, 269, 273, 275, 279, 282, 617],
+        see: &[157, 194, 204, 263, 269, 273, 275, 279, 282, 617, 618],
         also: "criticisms 1, 7; Locke's proviso; Nozick (NZ2)",
         full: "251-300",
         ..NONE
