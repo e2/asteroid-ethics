@@ -239,7 +239,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R20, R31, R37],
         lean: &["at_one_number", "more_want_less_guard", "none_by_itself"],
         shown: "(`AE.EnoughForTheOthers`, any numbers); E `ae justify second` (up to six units and seven in want, any amount taken: 168 cases)",
-        see: &[143, 151, 165, 251, 275, 315, 587, 592],
+        see: &[143, 151, 165, 251, 275, 315, 587, 592, 593],
         also: r#"criticism 7; Locke's "enough and as good"; the Lockean proviso"#,
         full: "301-350",
         ..NONE
@@ -353,7 +353,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R25, R33, R39, F3],
         lean: &["some_time_it_breaks", "beyond_the_longest", "swap_secures_nothing"],
         shown: "(`AE.CouldNeed`, any amounts, robots and things); E `ae justify second` (four things worth up to three days each, and every longest time up to twelve: 3,328 cases)",
-        see: &[156, 200, 322, 323, 324, 327],
+        see: &[156, 200, 322, 323, 324, 327, 593],
         also: "criticisms 5, 7; great fortunes; a ceiling on wealth",
         full: "301-350",
         ..NONE
@@ -1236,7 +1236,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R19, R25, R31],
         lean: &["enough_owners", "others_in_its_care", "room_for_all_that_take", "it_stands"],
         shown: "(`AE.GreatStore`, any amounts and numbers); E `ae justify second` (864 stores and needs with everything known, and seven ways in which one thing is otherwise: 6916 cases)",
-        see: &[126, 138, 156, 200, 207, 211, 323, 324, 327, 328, 330, 331, 391, 393, 592],
+        see: &[126, 138, 156, 200, 207, 211, 323, 324, 327, 328, 330, 331, 391, 393, 592, 593],
         also: "criticism 7",
         amends: &[391, 393],
         full: "301-350",

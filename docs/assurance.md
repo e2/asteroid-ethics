@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2472 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2474 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-486 results have a theorem, 518 have a count over cases, and 415 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+487 results have a theorem, 519 have a count over cases, and 416 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -135,6 +135,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | if a loss counts against force exactly where something of it is left once all that is owed is paid, and nothing that one can end by letting go of what isn’t one’s own is put on one, which losses count is settled by what is owed (#590) | `just_what_is_missing`, `paid_is_no_loss` | `ae justify second`: 16 rules, thirteen losses | which losses a payment answers, and which one can end | R19, R33, R37, #119, #164, #588 |
 | if whoever brought a harm answers for it, others joining in clear nobody, and nobody answers who is what brings it in no company, then one has a part exactly if with some of the others it is what brings the harm (#591) | `one_rule_on_parts`, `a_friend_clears` | `ae justify second`: 2304 cases, four rules | that to join in is an act of another’s, and clears nobody | R5, R21, R31 |
 | with being heard, and like cases told alike, granted, rules on goods can part from title in four places only: what its holder surely can spare, in use or walked off from, want before the first use, and a wrong that frees its doer (#592) | `four_places` | `ae justify second`: 128 rules | that the six premises are used in these seven places, and that what one may come to need is settled by being heard and like grounds | R5, R17, R19, R21, R31, R33, R37, #448, #486, #587, #588 |
+| whatever somebody would give what its holder can live by for, may save its holder; so that one surely has no need of a thing that saves somebody else’s life can be said only where no swap can come in time, or where as much is given for it; and a rule by which such a thing may be taken makes by itself that nobody will swap for it (#593) | `what_saves_you_saves_me`, `by_its_own_rule` | `ae justify second`: six cases on eight courses | that somebody who would swap may come, as the taker shows that there is such a want; that stores have been lost | R17, R19, R25, R33, R37, #573, #576 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

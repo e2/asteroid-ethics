@@ -14791,6 +14791,29 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// It could be swapped (#593). Somebody would die without a thing that can't feed or heal its owner. Its owner may live on, or surely doesn't see tomorrow and has nobody in its care; and the taker gives nothing, or its word, or at once what would save the owner as well. On eight courses: the owner's store is lost or not; somebody comes who would give bread for the thing, now or later, or nobody does; and the taker lives to keep its word, or not.
+/// Of each of these six cases: on how many courses the owner dies of the taking. Then whether "it may be taken" agrees with itself, and "it may not", if nobody swaps for what may be taken.
+pub(super) fn swapped() -> Check {
+    let lives = |store_lost: bool, got_bread: bool| !store_lost || got_bread;
+    let mut table = vec![];
+    let mut cases = 0u64;
+    for gives in 0..3u32 {
+        for lives_on in [true, false] {
+            let dies_of_it = (0..8u32).filter(|course| {
+                cases += 1;
+                let (lost, swap, kept_word) = (course & 1 == 1, course & 2 == 2, course & 4 == 4);
+                let without = lives(lost, swap);
+                let with = lives(lost, gives == 2 || gives == 1 && kept_word);
+                lives_on && without && !with
+            });
+            table.push(dies_of_it.count());
+        }
+    }
+    let agrees: Vec<bool> = [true, false].into_iter().filter(|&may_be_taken| { let swaps = !may_be_taken; let may_save = swaps; !may_save == may_be_taken }).collect();
+    counts(format!("{table:?} {agrees:?}"), "[2, 0, 1, 0, 0, 0] [true, false]")?;
+    Ok(cases)
+}
+
 /// What is left of three premises (#587). Eight places: whether one loses its body by another's act, or by nobody's; a thing in hand by either; a thing that was taken and is still there; who bears it that a storm broke a thing (its owner, or a third); who bears it that a wrong used one up (its owner, the wrongdoer, or a third); whether to walk off lets go; whether another's want shuts what nobody has used. Every way to fill them in.
 /// Asked of it, without R5, R21 and R31: that others end nobody's way to object; that whoever began may finish, whatever happens and whatever others do; that what told against a taking tells against the keeping; and that whoever is made to bear a loss loses what it has in hand, by nobody's act or by another's. Then with the three.
 pub(super) fn three_premises() -> Check {

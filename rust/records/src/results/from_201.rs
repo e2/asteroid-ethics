@@ -62,7 +62,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R31, R33, R35, R37, F3, F6],
         lean: &["wish_silences", "unagreed_silences", "need_silences", "title_left", "title_silences", "spare_leaves", "floor", "packed"],
         shown: "(`AE.Floor`, any robots, things and answers); E `ae justify second` (three robots, three things: ways, owners and answers)",
-        see: &[126, 154, 157, 193, 199, 200, 204],
+        see: &[126, 154, 157, 193, 199, 200, 204, 593],
         also: "criticisms 1, 2, 7; egalitarian rivals; kidneys",
         full: "201-250",
         ..NONE
@@ -478,7 +478,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R21, R31],
         lean: &["must_repay", "cant_repay", "only_a_loan", "gives_itself", "excused"],
         shown: "(`AE.Mover`, any robots and amounts); E `ae justify second` (three robots, whoever moves, from and to whom, how much and how much is given back: 180 cases)",
-        see: &[18, 115, 124, 143, 155, 200, 207, 221, 232, 235, 238],
+        see: &[18, 115, 124, 143, 155, 200, 207, 221, 232, 235, 238, 593],
         also: "criticism 7; Feinberg's cabin; Waldron; taxes for the poor",
         full: "201-250",
         ..NONE

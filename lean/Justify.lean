@@ -27608,3 +27608,17 @@ theorem four_places {P : Type} (settled spare walked_off want wrong_frees : P �
   (all p).resolve_left fun s => d (agree p s)
 
 end AE.TwoCritics
+
+/-! ## It could be swapped (#593) -/
+
+namespace AE.Swapped
+
+/-- **What saves you can save me**: if somebody may come who would give what I live by for whatever would save its own life, and my store may be lost when that happens, then nothing that would save somebody's life surely can't save mine. -/
+theorem what_saves_you_saves_me {T C : Type} (saves_somebody : T → Prop) (may_be : C → Prop) (lost : C → Prop) (would_swap : C → T → Prop) (saves_me : C → T → Prop) (by_swap : ∀ c t, lost c → would_swap c t → saves_me c t) (comes : ∀ t, saves_somebody t → ∃ c, may_be c ∧ lost c ∧ would_swap c t) (t : T) (s : saves_somebody t) : ¬ ∀ c, may_be c → ¬ saves_me c t :=
+  fun never => (comes t s).elim fun c h => never c h.1 (by_swap c t h.2.1 h.2.2)
+
+/-- **By its own rule**: if others swap for a thing exactly where it may not be taken, and it is of use to its owner exactly where others swap for it, then that it may be taken exactly where it is of no use says nothing: it is so whatever the verdict is. -/
+theorem by_its_own_rule (taken swapped_for of_use : Prop) (a : swapped_for ↔ ¬ taken) (b : of_use ↔ swapped_for) : taken ↔ ¬ of_use :=
+  ⟨fun t u => a.1 (b.1 u) t, fun n => Classical.byContradiction fun t => n (b.2 (a.2 t))⟩
+
+end AE.Swapped

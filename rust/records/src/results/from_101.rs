@@ -832,7 +832,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, C15],
         lean: &["precedent_only", "one_finding", "finer_fewer", "finest", "coarsest"],
         shown: "(`AE.Precedent`, any cases and looks); E `ae justify second` (four cases, three looks, every finding)",
-        see: &[11, 139, 144, 145, 148, 156, 165],
+        see: &[11, 139, 144, 145, 148, 156, 165, 593],
         also: "disorders of consciousness; the argument from marginal cases; criticism 9",
         full: "151-200",
         ..NONE
@@ -1249,7 +1249,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R25, R31, R34, R35],
         lean: &["steady", "drained", "sure_iff", "no_bound", "why_me"],
         shown: "(`AE.Spare`, any robots and numbers); E `ae justify second` (three robots with up to four units each, every order of takings; savers and rounds; 210 cases)",
-        see: &[26, 37, 110, 113, 143, 151, 155, 156, 182, 199],
+        see: &[26, 37, 110, 113, 143, 151, 155, 156, 182, 199, 593],
         also: "criticisms 7, 9; the duty to help from surplus, welfare rights",
         full: "151-200",
         ..NONE

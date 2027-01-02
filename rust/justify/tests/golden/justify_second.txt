@@ -456,6 +456,7 @@ results proved in Lean, written a second time and tested over small cases
   what is still missing when all is paid           #590        holds in all 29 cases
   nobody gets clear by company                     #591        holds in all 2304 cases
   two that are left to talk to                     #592        holds in all 128 cases
+  it could be swapped                              #593        holds in all 48 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

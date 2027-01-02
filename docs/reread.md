@@ -110,4 +110,5 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #518 | #552 | a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it |
 | #528 | #573 | what a critic has to know besides: that the rest of the store will surely last |
 | #533 | #550 | one whose leave had only run out isn't put out even then: it is, if the owner would die otherwise and didn't bring it to this |
+| #580 | #593 | the sure critic has less than it says: what would save somebody's eye can be swapped as well (#593) |
 | #582 | #586 | #251 isn't a choice any more, so #156 follows as well |
