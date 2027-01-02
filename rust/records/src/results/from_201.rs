@@ -782,7 +782,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R13, R15, R19, R21, R25, R33, F9],
         lean: &["never_said", "must_stop", "kept_at_last", "by_its_word", "let_me_have"],
         shown: "(`AE.Finish`, every run and every history); E `ae justify second` (moves in ten rounds under seven limits, every sign for whether another place will do, newcomers in eight rounds: 11776 cases)",
-        see: &[78, 79, 85, 156, 195, 201, 245, 262],
+        see: &[78, 79, 85, 156, 195, 201, 245, 262, 599],
         also: "HT3; criticisms 1, 3, 5; Murphy and Callahan",
         full: "251-300",
         ..NONE

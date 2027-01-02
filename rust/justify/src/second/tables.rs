@@ -14791,6 +14791,21 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// The other eleven (#599). Fourteen places at which R7, R8, R9, R10, R12, R13, R14, R23, R27, R35 and R39 speak, each answered with yes or no, and what settles ten of them: being heard (R33), that only what tells against an act counts (R37), and that no wrong helps its doer (R21).
+/// How many rules are left; how many without each of these three; and at which places those that are left part.
+pub(super) fn other_eleven() -> Check {
+    // 0 an attack may be met, 1 when it is over, 2 with more than is enough, 3 a sleeper may be silenced, 4 one that never spoke, 5 nobody may look after that one, 6 a word got by threatening a wrong counts,
+    // 7 what was let go stays shut, 8 whoever speaks from a thing may be sent elsewhere, 9 a harm without hands counts, 10 a silent owner's thing that it may need is open, 11 the same if it surely never needs it, 12 a word shuts what nobody uses, 13 the last cup is for the one in want
+    let says = |rule: u32, place: u32| rule >> place & 1 == 1;
+    let no = |rule: u32, places: &[u32]| places.iter().all(|&p| !says(rule, p));
+    let asked: [Asks; 3] = [&|r| no(r, &[1, 3, 8, 10]), &|r| no(r, &[2, 5, 7, 12]) && says(r, 9), &|r| no(r, &[6])];
+    let (left, without) = left_by(1 << 14, &asked);
+    let passing: Vec<u32> = (0..1u32 << 14).filter(|&r| asked.iter().all(|a| a(r))).collect();
+    let part: Vec<u32> = (0..14).filter(|&p| passing.iter().any(|&r| says(r, p)) && passing.iter().any(|&r| !says(r, p))).collect();
+    counts(format!("{left} {without:?} {part:?}"), "16 [256, 512, 32] [0, 4, 11, 13]")?;
+    Ok(1 << 14)
+}
+
 /// Lent is lent, also what one reasons with (#598). The part is one's own or lent; another would do or not; its time is up or not. Every rule on when it goes back. Asked of it: that nobody is silenced (R33); that what nobody lent goes to nobody (R5); that a leave holds while it runs; and that no claim ends by another's use (R21).
 /// How many rules are left, and how many without each of these.
 pub(super) fn lent_part() -> Check {

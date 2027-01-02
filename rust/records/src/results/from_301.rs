@@ -49,8 +49,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R1, R13, F7],
         lean: &["any_rule_made_right", "next_generation", "but_for_the_force"],
         shown: "(`AE.Unheard`, any beings and rules); E `ae justify second` (three beings of four kinds: 4096 cases)",
-        see: &[11, 139, 187, 194, 202, 277, 281],
-        see_in: "R8, R9; #11, #139, #187, #194, #202, #277, #281; criticism 9; OF4–OF6; future generations",
+        see: &[11, 139, 187, 194, 202, 277, 281, 599],
+        see_in: "R8, R9; #11, #139, #187, #194, #202, #277, #281; criticism 9; OF4–OF6; future generations; #599",
         full: "301-350",
         ..NONE
     },
@@ -177,7 +177,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R27, R31, R34, F4],
         lean: &["word_loses_no_use", "no_longer_there", "word_or_want", "word_reaches_further"],
         shown: "(`AE.WhatItBrings`, any robots, things and amounts); E `ae justify second` (two robots, each using, telling, holding a share, in want, or on its way: 1024 cases)",
-        see: &[109, 112, 194, 239, 275, 301, 310, 312, 313],
+        see: &[109, 112, 194, 239, 275, 301, 310, 312, 313, 599],
         also: "criticisms 1, 7; KZ1, WD5; miners in flight",
         full: "301-350",
         ..NONE
@@ -315,7 +315,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R14, R20, R25, R33, R39, F3],
         lean: &["need_alone_shuts", "kind_alone_is_title", "other_rules_mix", "two_that_mix"],
         shown: "(`AE.OneMeasure`, any degrees of need); E `ae justify second` (every rule on two kinds of loss and three degrees of need on either side: 262,144 cases)",
-        see: &[204, 275, 283, 287, 315, 317, 321, 322, 324, 596],
+        see: &[204, 275, 283, 287, 315, 317, 321, 322, 324, 596, 599],
         also: "criticisms 5, 7; need first until begun; limits on title",
         full: "301-350",
         ..NONE

@@ -462,6 +462,7 @@ results proved in Lean, written a second time and tested over small cases
   nothing is surely as good                        #596        holds in all 474 cases
   how alike, and how careful                       #597        holds in all 4224 cases
   lent is lent                                     #598        holds in all 256 cases
+  the other eleven                                 #599        holds in all 16384 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

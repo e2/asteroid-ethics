@@ -353,7 +353,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R19, R24, R27],
         lean: &["each_shuts_the_last_out", "no_part_in_what_nobody_had", "going_about_counts"],
         shown: "(`AE.Together`, any acts and uses); E `ae justify second` (four places, who goes about where, up to four takers: 160 worlds, 320 takings, by three readings)",
-        see: &[80, 112, 154, 155, 231, 243, 297, 300, 302, 316, 338, 591],
+        see: &[80, 112, 154, 155, 231, 243, 297, 300, 302, 316, 338, 591, 599],
         also: "criticism 2; the proviso, commons, nomads",
         amends: &[297],
         full: "301-350",
@@ -1195,7 +1195,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R37, R19, R39],
         lean: &["no_more_against", "nothing_against", "ties_need_more", "weighing_passes"],
         shown: "(`AE.BothWays`, any weights); E `ae justify second` (all 512 rules on three weights)",
-        see: &[192, 204, 270, 283, 325, 393, 448, 592],
+        see: &[192, 204, 270, 283, 325, 393, 448, 592, 599],
         also: "criticism 7",
         full: "301-350",
         ..NONE
@@ -1208,7 +1208,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R23, R33],
         lean: &["heard_out_and_open", "only_unspoken"],
         shown: "(`AE.FoundAndSilent`); E `ae justify second` (all 16 rules by whether the user argues and whether another speaks for it)",
-        see: &[70, 192, 245, 270, 276, 393, 485],
+        see: &[70, 192, 245, 270, 276, 393, 485, 599],
         full: "301-350",
         ..NONE
     },

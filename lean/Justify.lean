@@ -27691,3 +27691,13 @@ theorem no_longer_than_its_ground {C : Type} (back silenced : C → Prop) (heard
   ⟨heard c, title c⟩
 
 end AE.LentPart
+
+/-! ## The other eleven (#599) -/
+
+namespace AE.Eleven
+
+/-- **No way but by force**: if whoever is attacked is heard afterwards only if it does something that stops the attack, and a rule lets nobody do that, then nothing that the rule lets it do keeps it heard. -/
+theorem no_way_but_by_force {A : Type} (may heard stops : A → Prop) (only : ∀ a, heard a → stops a) (none : ∀ a, stops a → ¬ may a) : ¬ ∃ a, may a ∧ heard a :=
+  fun ⟨a, m, h⟩ => none a (only a h) m
+
+end AE.Eleven
