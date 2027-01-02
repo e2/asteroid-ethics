@@ -239,7 +239,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R20, R31, R37],
         lean: &["at_one_number", "more_want_less_guard", "none_by_itself"],
         shown: "(`AE.EnoughForTheOthers`, any numbers); E `ae justify second` (up to six units and seven in want, any amount taken: 168 cases)",
-        see: &[143, 151, 165, 251, 275, 315],
+        see: &[143, 151, 165, 251, 275, 315, 587],
         also: r#"criticism 7; Locke's "enough and as good"; the Lockean proviso"#,
         full: "301-350",
         ..NONE
@@ -877,7 +877,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R21, R25, R31],
         lean: &["takes_and_gives", "each_needed"],
         shown: "(`AE.WhatChanges`, every sort of change); E `ae justify second` (20 sorts of change, each premise left out in turn; every history of three robots over up to six events: 1111131 cases)",
-        see: &[1, 3, 32, 66, 71, 74, 84, 110, 124, 155, 222, 289, 365, 586],
+        see: &[1, 3, 32, 66, 71, 74, 84, 110, 124, 155, 222, 289, 365, 586, 587],
         also: "criticisms 6, 7; consolidation, parsimony",
         full: "301-350",
         ..NONE
@@ -1197,7 +1197,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R21, R37],
         lean: &["keeping_like_taking", "taker_doesnt_count"],
         shown: "(`AE.KeptByAWrong`, any acts and losses); E `ae justify second` (sixteen rules on whose loss counts, each by its own lights, over every row of up to five holders among three robots: 1488 cases)",
-        see: &[66, 143, 194, 270, 273, 279, 283, 289, 293, 295, 315, 383, 388, 389],
+        see: &[66, 143, 194, 270, 273, 279, 283, 289, 293, 295, 315, 383, 388, 389, 587],
         also: "criticism 1",
         amends: &[389],
         full: "301-350",

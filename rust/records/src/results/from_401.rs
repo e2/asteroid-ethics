@@ -1246,7 +1246,7 @@ pub(super) const ROWS: &[Result] = &[
         rests_in: "R5, R17, R19, R23, R37, F9; that a thing is open at the outset",
         lean: &["asked_too_much", "title_can_be_met", "title_from_less"],
         shown: "(`AE.CanBeMet`, any robots, happenings and lengths); E `ae justify second` (every record of up to four events before a use and two after)",
-        see: &[66, 79, 279, 283, 392, 406],
+        see: &[66, 79, 279, 283, 392, 406, 587],
         also: "criticism 1",
         amends: &[279, 283],
         full: "301-350",

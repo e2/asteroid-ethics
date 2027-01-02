@@ -14693,6 +14693,24 @@ pub(super) fn sure_or_maybe() -> Check {
     Ok((1 << 7) + 44 * 9)
 }
 
+/// What is left of three premises (#587). Eight places: whether one loses its body by another's act, or by nobody's; a thing in hand by either; a thing that was taken and is still there; who bears it that a storm broke a thing (its owner, or a third); who bears it that a wrong used one up (its owner, the wrongdoer, or a third); whether to walk off lets go; whether another's want shuts what nobody has used. Every way to fill them in.
+/// Asked of it, without R5, R21 and R31: that others end nobody's way to object; that whoever began may finish, whatever happens and whatever others do; that what told against a taking tells against the keeping; and that whoever is made to bear a loss loses what it has in hand, by nobody's act or by another's. Then with the three.
+pub(super) fn three_premises() -> Check {
+    let bit = |r: u32, i: u32| r >> i & 1 == 1;
+    // bits: 0, 1 the body (another's act, nobody's); 2, 3 in hand; 4 taken and there; 5 the storm falls on a third; 6 walking off; 7 want; above these who bears a wrong: 0 its owner, 1 its doer, 2 a third
+    let whose = |r: u32| r >> 8;
+    let asked: [Asks; 4] = [&|r| !bit(r, 0) && !bit(r, 1), &|r| !bit(r, 2) && !bit(r, 3), &|r| bit(r, 4) == bit(r, 2), &|r| (!bit(r, 5) || bit(r, 3)) && (whose(r) != 2 || bit(r, 2))];
+    let (left, without) = left_by(3 << 8, &asked);
+    let passing: Vec<u32> = (0..3 << 8).filter(|&r| asked.iter().all(|a| a(r))).collect();
+    let open: Vec<u32> = (0..8).filter(|&i| passing.iter().any(|&r| bit(r, i) != bit(passing[0], i))).collect();
+    let bearers: std::collections::BTreeSet<u32> = passing.iter().map(|&r| whose(r)).collect();
+    let with_all = passing.iter().filter(|&&r| !bit(r, 6) && whose(r) == 1 && !bit(r, 7)).count();
+    // what a taker has to give up while the thing is there, and once it has burnt it
+    let way_out: Vec<u32> = bearers.iter().copied().filter(|&w| w != 1).collect();
+    counts(format!("{left} {without:?} {open:?} {bearers:?} {with_all} {way_out:?}"), "8 [32, 60, 16, 24] [6, 7] {0, 1} 1 [0]")?;
+    Ok(3 << 8)
+}
+
 /// Because others are there (#586). What may be done to one that did no wrong, to save another from a like loss, where up to two more are as it is and up to two more are to be saved with it. Every rule.
 /// Asked of it: that another of those that would be touched makes no difference, and that another of those that are to be saved makes none. Then the orders in which up to four more arrive: in how many a rule by the sum takes away a leave that somebody had.
 pub(super) fn because_others_are_there() -> Check {

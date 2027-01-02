@@ -27519,3 +27519,23 @@ theorem a_sum_takes (n : Nat) : (n ≤ n ∧ ¬ n + 1 ≤ n) ∧ (¬ n < n ∧ n
   ⟨⟨Nat.le_refl n, Nat.not_succ_le_self n⟩, Nat.lt_irrefl n, Nat.lt_succ_self n⟩
 
 end AE.BecauseOthersAreThere
+
+/-! ## What is left of three premises (#587)
+
+R5, R21 and R31, place by place: what do "let me finish" and "nobody's way to object is ended by others" say already? -/
+
+namespace AE.ThreePremises
+
+/-- **Its owner or the wrongdoer**: if somebody bears the loss of a thing that a wrong has used up, and whoever bears it, but for its owner, loses what it has in hand, which one loses only by one's own act, then its owner bears it or whoever did it. -/
+theorem somebody_bears_it {R : Type} (bears loses did : R → Prop) (owner : R) (some_ : ∃ x, bears x) (costs : ∀ x, bears x → x ≠ owner → loses x) (own_act : ∀ x, loses x → did x) : bears owner ∨ ∃ x, bears x ∧ did x :=
+  some_.elim fun x b => (Classical.em (x = owner)).elim (fun e => .inl (e ▸ b)) (fun n => .inr ⟨x, b, own_act x (costs x b n)⟩)
+
+/-- **What a storm broke is its owner's loss**: there nobody did it. -/
+theorem a_storm_is_the_owners {R : Type} (bears loses did : R → Prop) (owner : R) (some_ : ∃ x, bears x) (costs : ∀ x, bears x → x ≠ owner → loses x) (own_act : ∀ x, loses x → did x) (nobody : ∀ x, ¬ did x) : bears owner :=
+  (somebody_bears_it bears loses did owner some_ costs own_act).elim id fun ⟨x, _, d⟩ => absurd d (nobody x)
+
+/-- **To burn it is a way out**: where a taker has to give back what is there and owes nothing for what is gone, it gets rid of what it has to give by using the thing up; where it owes for what is gone it doesn't. -/
+theorem burning_is_a_way_out (there owes_for_gone : Prop) (must : Prop) (told : must ↔ there ∨ (¬ there ∧ owes_for_gone)) (gone : ¬ there) : (¬ owes_for_gone → ¬ must) ∧ (owes_for_gone → must) :=
+  ⟨fun n m => (told.1 m).elim gone fun h => n h.2, fun o => told.2 (.inr ⟨gone, o⟩)⟩
+
+end AE.ThreePremises

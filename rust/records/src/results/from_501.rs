@@ -1245,4 +1245,18 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 587,
+        title: "What is left of three premises",
+        says: "R5, R21 and R31 stand under some 200 decisions each. *Where can they be refused?* Not for a body: by R33 others end nobody's way to object. Not for a thing in hand: whoever may finish, whatever others do, has that already. Nor for a thing that was taken and is there still (#392), nor for what a storm broke. **Three places are left:** whether *walking off* lets go; whether want *before the first use* shuts a thing; and who bears the loss *when a wrong has used the thing up*. In the last one only its owner or the wrongdoer can. *And if the owner does, a thief need only burn what it took.*",
+        standing: ToReview,
+        rests: &[R5, R17, R19, R21, R31, R33, R37],
+        on: &[369, 392],
+        lean: &["somebody_bears_it", "a_storm_is_the_owners", "burning_is_a_way_out"],
+        shown: "(`AE.ThreePremises`, any robots); E `ae justify second` (768 rules on eight places)",
+        see: &[124, 197, 273, 319, 489, 490, 564, 586],
+        also: "criticisms 6, 8",
+        full: "301-350",
+        ..NONE
+    },
 ];
