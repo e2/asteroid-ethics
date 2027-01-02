@@ -5380,18 +5380,9 @@ pub(super) fn unseen() -> Check {
     Ok(cases)
 }
 
-/// Exceptions and what they rest on (#359): docs/exceptions.md is read. Each ground named there is a premise, a result, another exception, or a decision of the author's; none is the rule that the exception breaks; and going from ground to ground never comes back.
+/// Exceptions and what they rest on (#359): `EXCEPTIONS` in ../../../records/src/model.rs, printed in docs/exceptions.md. Each ground named there is a premise, a result, another exception, or a decision of the author's; none is the rule that the exception breaks; and going from ground to ground never comes back.
 pub(super) fn exceptions() -> Check {
-    const PAGE: &str = include_str!("../../../../docs/exceptions.md");
-    let mut rows: Vec<(String, String, Vec<String>, String)> = vec![];
-    for line in PAGE.lines().filter(|l| l.starts_with("| X")) {
-        let c: Vec<&str> = line.trim_matches('|').split('|').map(str::trim).collect();
-        if c.len() != 5 {
-            return fail("a row of five", line);
-        }
-        let rule = c[1].split(':').next().unwrap_or("").to_string();
-        rows.push((c[0].to_string(), rule, c[3].split(", ").map(String::from).collect(), c[4].to_string()));
-    }
+    let rows: Vec<(String, String, Vec<String>, String)> = ae_records::model::EXCEPTIONS.iter().map(|e| (e.x.to_string(), e.rule.split(':').next().unwrap_or("").to_string(), e.rests.split(", ").map(String::from).collect(), e.kind.to_string())).collect();
     let find = |x: &str| rows.iter().find(|r| r.0 == x);
     // whether everything below ends, and in what: 0 premises only, 1 a convention among them, 2 a bare decision
     fn down(x: &str, find: &dyn Fn(&str) -> Option<Vec<String>>, seen: &mut Vec<String>) -> Result<u8, String> {
@@ -5610,22 +5601,17 @@ pub(super) fn what_it_was_for() -> Check {
     Ok(cases)
 }
 
-/// What counts against a rule (#364): the table in docs/exceptions.md of the results that call a rule at fault, and for what. No standing one counts a harm that was only left to happen, nor that somebody is kept from what is another's; those that did were withdrawn, or rest on something else now.
+/// What counts against a rule (#364): `FAULTS` in ../../../records/src/model.rs, the results that call a rule at fault, and for what. No standing one counts a harm that was only left to happen, nor that somebody is kept from what is another's; those that did were withdrawn, or rest on something else now.
 pub(super) fn what_counts() -> Check {
-    const PAGE: &str = include_str!("../../../../docs/exceptions.md");
     let (mut cases, mut fell) = (0u64, 0u32);
-    for line in PAGE.lines().filter(|l| l.starts_with("| #")) {
-        let c: Vec<&str> = line.trim_matches('|').split('|').map(str::trim).collect();
-        if c.len() != 4 {
-            return fail("a row of four", line);
-        }
-        let sound = match c[2] {
+    for f in ae_records::model::FAULTS {
+        let sound = match f.kind {
             "lets" | "shuts" => true,
             "shuts from another's" | "left undone" => false,
             other => return fail("a kind", other),
         };
-        if sound != (c[3] == "stands") {
-            return fail("a standing result that counts what doesn't count", line);
+        if sound != (f.now == "stands") {
+            return fail("a standing result that counts what doesn't count", f.of);
         }
         fell += u32::from(!sound);
         cases += 1;

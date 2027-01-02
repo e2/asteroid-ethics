@@ -1,6 +1,6 @@
 //! How the pages are printed. Each table stands in a page under a header that is found by its words; what is around it is written by hand and stays as it is.
 
-use crate::{claims::{self, Claim}, criticisms, decision::{Use, Weight}, decisions, grounds, literature, papers_read, premises, questions, results, Decision, Id, Kind, Premise, Result, Standing};
+use crate::{claims::{self, Claim}, criticisms, decision::{Use, Weight}, decisions, grounds, literature, model, papers_read, premises, questions, results, Decision, Id, Kind, Premise, Result, Standing};
 
 fn list(ns: &[u32]) -> String {
     ns.iter().map(|n| format!("#{n}")).collect::<Vec<_>>().join(", ")
@@ -116,7 +116,7 @@ fn assurance_page(old: &str) -> std::result::Result<String, String> {
 
 /// The pages that are printed from here, each with what makes the new one from the old.
 type Print = fn(&str) -> std::result::Result<String, String>;
-pub const PAGES: [(&str, Print); 9] = [
+pub const PAGES: [(&str, Print); 14] = [
     ("docs/premises.md", premises_page),
     ("docs/assurance.md", assurance_page),
     ("docs/decisions.md", decisions_page),
@@ -126,7 +126,67 @@ pub const PAGES: [(&str, Print); 9] = [
     ("docs/open.md", questions_page),
     ("docs/papers-checked.md", papers_page),
     ("docs/literature.md", literature_page),
+    ("docs/core.md", core_page),
+    ("docs/a-priori.md", a_priori_page),
+    ("docs/rules.md", rules_page),
+    ("docs/routes.md", routes_page),
+    ("docs/exceptions.md", exceptions_page),
 ];
+
+/// The page with other lines for those after `from` that begin so, and as many of them.
+fn with_lines(page: &str, from: &str, begins: &dyn Fn(usize, &str) -> bool, new: &[String]) -> std::result::Result<String, String> {
+    let start = page.find(from).ok_or(format!("no {from:?}"))?;
+    let (mut out, mut k) = (page[..start].to_string(), 0);
+    for line in page[start..].split_inclusive('\n') {
+        if k < new.len() && begins(k, line) {
+            out += &new[k];
+            out.push('\n');
+            k += 1;
+        } else {
+            out += line;
+        }
+    }
+    if k == new.len() { Ok(out) } else { Err(format!("{k} lines after {from:?}, and not {}", new.len())) }
+}
+
+fn ids(all: &[Id]) -> String {
+    all.iter().map(|p| p.printed()).collect::<Vec<_>>().join(", ")
+}
+
+fn core_page(old: &str) -> std::result::Result<String, String> {
+    let sentences: Vec<String> = model::SENTENCES.iter().map(|s| format!("> **{}. {}** ({}). {}", s.n, s.name, ids(s.ledger), s.says)).collect();
+    let mut page = with_lines(old, "# ", &|k, l| l.starts_with(&format!("> **{}. ", k + 1)), &sentences)?;
+    for (part, from) in [(model::Part::Body, "## 3."), (model::Part::Force, "## 4."), (model::Part::Owed, "## 5.")] {
+        let row = |f: &model::Follows| format!("| {} | {} | {} | {} |", f.row, f.says, f.lean.iter().map(|n| format!("`{n}`")).collect::<Vec<_>>().join(", "), f.results);
+        page = with_table(&page, from, "| | What follows", &model::FOLLOWS.iter().filter(|f| f.of == part).map(row).collect::<Vec<_>>())?;
+    }
+    let costs: Vec<String> = model::COSTS.iter().enumerate().map(|(i, c)| format!("{}. {c}", i + 1)).collect();
+    page = with_lines(&page, "## 6.", &|k, l| l.starts_with(&format!("{}. ", k + 1)), &costs)?;
+    with_table(&page, "## 7.", "| Refused |", &model::REFUSED.iter().map(|r| format!("| {} | {} | {} |", r.which, r.then, r.consistent)).collect::<Vec<_>>())
+}
+
+fn a_priori_page(old: &str) -> std::result::Result<String, String> {
+    use model::Group::*;
+    let mut page = old.to_string();
+    for (group, from, header) in [(Claimed, "## 2.", "| | What it says | Why"), (Goods, "## 3.", "| | What it says | What"), (GoodsByTheFirstTest, "The older road", "| | What it says | What"), (Force, "## 4.", "| | What it says | What"), (Follows, "## 5.", "| | What it says | From"), (Unused, "## 6.", "| | What it says | Why")] {
+        page = with_table(&page, from, header, &model::WITHOUT.iter().filter(|w| w.is == group).map(|w| format!("| {} | {} | {} |", w.id.printed(), w.says, w.then)).collect::<Vec<_>>())?;
+    }
+    Ok(page)
+}
+
+fn rules_page(old: &str) -> std::result::Result<String, String> {
+    let page = with_table(old, "## The table", "| What is done |", &model::CONDUCT.iter().map(|c| format!("| {} | {} | {} |", c.what, c.robot, c.drone)).collect::<Vec<_>>())?;
+    with_table(&page, "## The table", "| What is done to a thing |", &model::THINGS.iter().map(|(what, says)| format!("| {what} | {says} |")).collect::<Vec<_>>())
+}
+
+fn routes_page(old: &str) -> std::result::Result<String, String> {
+    with_table(old, "# How far", "| | What one has", &model::STEPS.iter().enumerate().map(|(i, s)| format!("| {} | {} | {} | {} | {} |", i + 1, s.has, s.rests, s.not_yet, s.off)).collect::<Vec<_>>())
+}
+
+fn exceptions_page(old: &str) -> std::result::Result<String, String> {
+    let page = with_table(old, "## What counts", "| Result |", &model::FAULTS.iter().map(|f| format!("| #{} | {} | {} | {} |", f.of, f.counts, f.kind, f.now)).collect::<Vec<_>>())?;
+    with_table(&page, "## The exceptions there are", "| No. |", &model::EXCEPTIONS.iter().map(|e| format!("| {} | {} | {} | {} | {} |", e.x, e.rule, e.except, e.rests, e.kind)).collect::<Vec<_>>())
+}
 
 fn criticisms_page(old: &str) -> std::result::Result<String, String> {
     let answered = |all: &[criticisms::Answered]| all.iter().map(|a| format!("| {} | {} | {} | {} |", a.n, a.says, a.how, a.shown)).collect::<Vec<_>>();

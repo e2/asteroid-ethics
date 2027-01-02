@@ -85,6 +85,7 @@ pub fn all(lean: &str, full_texts: &dyn Fn(&str) -> Option<String>) -> Vec<Strin
     bad.extend(unclaimed());
     bad.extend(elsewhere());
     bad.extend(crate::grounds::faults());
+    bad.extend(crate::model::faults(&proved.iter().filter_map(|p| p.rsplit('.').next()).collect()));
     let last = results().count() as u32;
     for (i, r) in results().enumerate() {
         let n = r.n;
