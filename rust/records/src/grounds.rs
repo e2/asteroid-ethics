@@ -227,7 +227,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("494", By(&[203])),
     ("495", By(&[])),
     ("496", By(&[])),
-    ("498", Own("what was done first weighs as much as the last step; or whoever did wrong goes")),
+    ("498", By(&[595])),
     ("499", By(&[498])),
     ("500", By(&[498])),
     ("501", Own("whoever goes on feeling or remembering is the same, whatever else was handed on")),

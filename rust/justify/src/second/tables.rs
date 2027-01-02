@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 29 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 28 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,54 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// The day before, for a wrongdoer too (#595). Each of two has three homes, and by choice either ends one of its own or one of the other's, till one is left that will do for one only. Every such past is told by four facts: was the last step on its doer's own home, had that doer done a wrong before, had the other, and was it the other that began?
+/// A rule says for each of these 16 whether the doer of the last step goes, or the other. It fails if on the day before one of the two could do nothing so as surely to be heard, since the other might lawfully take that step and it would have to go (R33); or if a last step that is a wrong puts the other out (R21).
+/// The pasts; of the 65536 rules, how many pass the first, the second and both; and of four rules, in how many pasts each fails the first and the second.
+pub(super) fn day_before() -> Check {
+    #[derive(Clone, Copy)]
+    struct Past {
+        own: bool,
+        doer_wronged: bool,
+        other_wronged: bool,
+        other_began: bool,
+    }
+    fn steps(homes: [u8; 2], done: &mut Vec<(usize, usize)>, pasts: &mut Vec<Past>) {
+        if homes[0] + homes[1] == 1 {
+            let (doer, whose) = done[done.len() - 1];
+            let before = &done[..done.len() - 1];
+            let wronged = |r: usize| before.iter().any(|&(d, w)| d == r && w != r);
+            pasts.push(Past { own: doer == whose, doer_wronged: wronged(doer), other_wronged: wronged(1 - doer), other_began: done[0].0 != doer });
+            return;
+        }
+        for (doer, whose) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
+            if homes[whose] > 0 {
+                let mut left = homes;
+                left[whose] -= 1;
+                done.push((doer, whose));
+                steps(left, done, pasts);
+                done.pop();
+            }
+        }
+    }
+    let mut pasts = vec![];
+    steps([3, 3], &mut vec![], &mut pasts);
+    let code = |p: &Past| u32::from(p.own) | u32::from(p.doer_wronged) << 1 | u32::from(p.other_wronged) << 2 | u32::from(p.other_began) << 3;
+    // the pasts that occur, of each kind: those in which the last step was lawful, and those in which it was a wrong
+    let seen = |own: bool| pasts.iter().filter(|p| p.own == own).fold(0u32, |all, p| all | 1 << code(p));
+    let (lawful, wrong) = (seen(true), seen(false));
+    let mut pass = [0u32; 3];
+    for rule in 0..1u32 << 16 {
+        let (heard, unkept) = (rule & lawful == lawful, rule & wrong == wrong);
+        pass[0] += u32::from(heard);
+        pass[1] += u32::from(unkept);
+        pass[2] += u32::from(heard && unkept);
+    }
+    let rules: [fn(&Past) -> bool; 4] = [|_| true, |p| p.doer_wronged || !p.own || !p.other_wronged, |p| !p.other_began, |p| !p.own];
+    let fails = rules.map(|doer_goes| [true, false].map(|own| pasts.iter().filter(|p| p.own == own && !doer_goes(p)).count()));
+    counts(format!("{} {pass:?} {fails:?}", pasts.len()), "640 [256, 256, 1] [[0, 0], [44, 0], [160, 160], [320, 0]]")?;
+    Ok(pasts.len() as u64 + (1 << 16))
 }
 
 /// No way to be sure (#594). A danger next door: would stopping it cost its keeper only what can be made good; did the neighbour agree to it; would something milder do; and is it sure to go off? In each of these 16 cases it may stay, or be stopped for nothing, or be stopped and paid for.

@@ -1023,6 +1023,8 @@ const ANSWERED: &[(&str, &str, Shuts, &str)] = &[
     ("167", "never", N(164), "the one in danger would lose as much"),
     ("182", "only when it is sure", P(Id::R33), "while it may go off the neighbour has nothing it can do so as surely to be heard"),
     ("182", "on any doubt", N(582), "where the stop costs as much, nobody is made to lose that on a doubt"),
+    ("498", "whoever meant a wrong goes", N(595), "then it had no conduct from its wrong on that kept it heard"),
+    ("498", "the wrong is asked first", N(595), "then it had no conduct from its wrong on that kept it heard"),
 ];
 
 /// Do they follow? (#581) Each decision that is said to follow, from premises alone or once some other choice is made: every rival of it has to break something, a sentence of `BROKEN` that ours keeps, or what `ANSWERED` names. That has to be a premise that the decision stands on, or one that is granted, or a result on its way down.
@@ -1082,6 +1084,6 @@ pub(super) fn rivals_are_shut() -> Check {
     if !bad.is_empty() {
         return Err(format!("{}: {}", bad.len(), bad.join("\n")));
     }
-    counts(format!("{n:?} {elsewhere:?}"), "[221, 76, 165, 67] [24931, 25918, 44, 147]")?;
+    counts(format!("{n:?} {elsewhere:?}"), "[222, 76, 167, 67] [25477, 26044, 44, 149]")?;
     Ok(cases)
 }

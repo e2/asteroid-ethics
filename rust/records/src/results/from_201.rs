@@ -245,7 +245,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7, R7_1, R25, R33],
         lean: &["false_ground", "another_says", "whoever_strikes", "leave_back", "hearing_alike", "sealed", "innocent_too", "one_case", "exception_stands", "quick_unstopped"],
         shown: "(`AE.Forfeit`); E `ae justify second` (all 4096 rules by the target's record, a hearing, and who strikes; sights and delays: 5264 cases)",
-        see: &[24, 44, 82, 114, 169, 196, 210, 217, 218],
+        see: &[24, 44, 82, 114, 169, 196, 210, 217, 218, 595],
         also: "criticisms 6, 9; Kinsella, Dominiak, Wysocki and Wójtowicz, Steinhoff",
         full: "201-250",
         ..NONE
@@ -453,7 +453,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R20, R21, R31],
         lean: &["put_back", "shot", "nothing_forbidden", "outlawed", "through_a_child"],
         shown: "(`AE.Dropped`, any amounts); E `ae justify second` (how long one lives without the act, with it, kept from the thing, shot, and without an old wrong: 525 cases)",
-        see: &[154, 157, 165, 189, 215, 219, 220, 221, 224, 226, 229, 232, 233, 234, 235, 236],
+        see: &[154, 157, 165, 189, 215, 219, 220, 221, 224, 226, 229, 232, 233, 234, 235, 236, 595],
         also: "criticisms 2, 9; necessity",
         amends: &[157, 219],
         full: "201-250",

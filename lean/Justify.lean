@@ -27642,3 +27642,20 @@ theorem only_the_stop_is_left {W C R : Type} (could : W → Prop) (heard : Bool 
   | false => exact absurd (r33 ⟨true, both⟩ near) (a_maybe_is_enough could _ each)
 
 end AE.NoWay
+
+/-! ## The day before, for a wrongdoer too (#595) -/
+
+namespace AE.DayBefore
+
+/-- **Whoever ends it goes.** `goes p d r`: after the past `p`, if `d` takes the last step, `r` has to go. One of the two goes. If on the day before each can do something that keeps it heard, whatever the other may lawfully do, then nobody goes for a step of the other's; so the one goes that took it, whatever either did before. `lawful p d`: `d` may take that step. -/
+theorem whoever_ends_it_goes {P : Type} (goes : P → Bool → Bool → Prop) (lawful : P → Bool → Prop) (one : ∀ p d, goes p d true ∨ goes p d false) (heard : ∀ p r d, d ≠ r → lawful p d → ¬ goes p d r) (p : P) (d : Bool) (l : lawful p d) : goes p d d := by
+  cases d with
+  | true => exact (one p true).elim id fun h => absurd h (heard p false true (by decide) l)
+  | false => exact (one p false).elim (fun h => absurd h (heard p true false (by decide) l)) id
+
+/-- **To ask it only once is to outlaw**: if it is enough that somebody had a way before its first wrong, then after any wrong whatever, anything at all may be done to it, and the rule is as it was. -/
+theorem once_is_outlawry {D A : Type} (wronged : D → Prop) (way : D → Prop)
+    (meets : (D → A → Prop) → Prop) (only_before : ∀ may, meets may ↔ ∀ d a, ¬ wronged d → may d a → way d) : meets fun d _ => wronged d :=
+  (only_before _).2 fun _ _ n w => absurd w n
+
+end AE.DayBefore
