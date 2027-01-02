@@ -353,6 +353,9 @@ pub const CASES: &[(&str, &[(u32, bool)])] = &[
     ("an attacker is killed to save the life that it attacks, as nothing less will do", &[(164, true)]),
     ("an attacker is hurt when it is surely over", &[(196, false)]),
     ("a thief is killed for a loaf", &[(164, false)]),
+    ("a keeper whose own machine runs on towards somebody, and who could turn it off at once, is pressed to", &[(378, false), (621, true)]),
+    ("whoever set off a device is pressed to turn it off", &[(507, false), (525, false), (615, true)]),
+    ("a surgeon that walked out is made to finish", &[(355, false), (620, false)]),
 ];
 
 /// The first result from `since` on that would have had somebody ask again about `n`: one that names it, or one that became a ground of some other decision (#613).

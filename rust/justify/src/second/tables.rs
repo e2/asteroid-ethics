@@ -14791,6 +14791,27 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// One's own machine (#621). A harm is under way that somebody let come about: a machine of its own runs on, a fire burns that it lit, a wound that it opened, or a tree of its own falls. It can tell or can't; it can end it at once, by work, or not at all; and something milder does, or nothing.
+/// For three rules on whether it may be pressed: nobody who neglects, everybody who does and could end it, and whoever lets its own machine run on, can tell and can end it at once. Counted: pressed though nothing of its doing runs on or to end it is work; and let be though its machine runs on, it can tell, can end it at once, and nothing milder does.
+pub(super) fn own_machine() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Ends { AtOnce, ByWork, No }
+    let mut found = [[0u32; 2]; 3];
+    let mut cases = 0;
+    for (what, tells, ends, milder) in (0..48u32).map(|i| (i % 4, i / 4 % 2 == 1, [Ends::AtOnce, Ends::ByWork, Ends::No][(i / 8 % 3) as usize], i / 24 == 1)) {
+        cases += 1;
+        let runs = what == 0;
+        let doing = runs && tells && ends == Ends::AtOnce;
+        let rules = [false, tells && ends != Ends::No && !milder, doing && !milder];
+        for (pressed, n) in rules.into_iter().zip(&mut found) {
+            n[0] += u32::from(pressed && !doing);
+            n[1] += u32::from(!pressed && doing && !milder);
+        }
+    }
+    counts(format!("{found:?}"), "[[0, 1], [7, 0], [0, 0]]")?;
+    Ok(cases)
+}
+
 /// Not made to go on (#620). Somebody lives only as long as another goes on giving: a patient that a surgeon opened, and one inside a bearer; each came to that by the other's own act, or not. Every rule on in which of these four the other may stop giving.
 /// Asked of it: that the surgeon may, though it owes (#355); that whoever had no part may (#349); and that to go on giving is the same whether with one's hands or with one's body. How many rules are left, and how many without each.
 pub(super) fn not_made_to_go_on() -> Check {

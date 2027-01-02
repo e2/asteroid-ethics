@@ -665,7 +665,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R20, R25, R31, C12],
         lean: &["disaster", "everyone_fails", "neglect_only", "bystander", "joining"],
         shown: "(`AE.Duty`, any robots and happenings)",
-        see: &[26, 40, 138, 154, 600, 602, 609],
+        see: &[26, 40, 138, 154, 600, 602, 609, 621],
         also: "positive duties, rescue; Kinsella on unchosen obligations; negligence",
         full: "151-200",
         ..NONE
@@ -727,7 +727,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R21],
         lean: &["some_force", "ways_exceed", "least_keeps", "both_iff", "attack_unshielded", "no_way_left", "over"],
         shown: "(`AE.Regain`, any ways); E `ae justify second` (two ways each, all 65536 cases; `both_iff`, `attack_unshielded`)",
-        see: &[66, 73, 97, 107, 116, 118, 617],
+        see: &[66, 73, 97, 107, 116, 118, 617, 621],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -1012,8 +1012,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R24, R25, R31, R33],
         lean: &["stop_only", "stop_meets", "none_threatened", "milder_first", "sure_waits", "any_doubt_stops_all", "made_good"],
         shown: "(`AE.Undo`, any dangers, stops and robots); E `ae justify second` (three choices, two ways, two robots, every permission)",
-        see: &[37, 40, 148, 149, 156, 167, 169, 179, 181, 594],
-        see_in: "open question 026; #37, #40, #148, #149, #156, #167, #169, #179, #181; precaution, nuisance, weapons of mass destruction (KG5); #594",
+        see: &[37, 40, 148, 149, 156, 167, 169, 179, 181, 594, 621],
+        see_in: "open question 026; #37, #40, #148, #149, #156, #167, #169, #179, #181; precaution, nuisance, weapons of mass destruction (KG5); #594; #621",
         full: "151-200",
         ..NONE
     },

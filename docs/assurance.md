@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-509 results have a theorem, 545 have a count over cases, and 438 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+509 results have a theorem, 546 have a count over cases, and 438 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -163,6 +163,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | nine plain cases come out the same by the premises, by the tables and by the last result that speaks of each (#618) | – | `ae justify second`: nine cases | which case in the tables a sentence in everyday words is, is read by hand | #402, #613 |
 | wherever a decision and all its named rivals turn on the same fact, there is a ground for letting that fact count (#619) | – | `ae justify second`: all coded decisions | that the ground named for a fact fits each of its decisions was read, and not proved | R5, R25, R31, R37, #167, #196, #499, #582, #613 |
 | if nobody is made to work for having brought somebody into need, whoever bears another by its own act may stop giving; and a claim that would be made in any case tells nobody which case it is (#620) | `says_it_in_any_case` | `ae justify second`: 16 rules | that to bear somebody is to give, and not only to be somewhere; this is a reading | R31, #349, #355, #615 |
+| that nobody who neglects is touched, and that whoever lets its own machine run on may be pressed to turn it off, clash exactly where the harm comes from a machine of its own that it surely can turn off at once (#621) | – | `ae justify second`: 48 cases | what counts as a machine that runs, and not as a fire that burns, is an input | #349, #378, #615 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

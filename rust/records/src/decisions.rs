@@ -1029,7 +1029,7 @@ pub const ALL: &[Decision] = &[
         says: "The goods of whoever answers for a neglect may be used at once, against its will, to turn the harm away, as far as it owes, *but for what it sold at its price to one that couldn't tell (#379), and an older claim goes first where its owner would really go short (#382)*",
         rival: "it pays afterwards, and its goods are left alone till then",
         tells: "a doctor that leaves with the only instruments, to somebody that needs them as much",
-        since: &[(459, "also what it sold, if the price is of no use")],
+        since: &[(459, "also what it sold, if the price is of no use"), (621, "and where a machine of its own runs on towards somebody, it may be pressed to turn it off")],
         ..NONE
     },
     Decision {

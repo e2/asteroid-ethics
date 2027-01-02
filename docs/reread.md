@@ -61,6 +61,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #359 | #527 | a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun |
 | #360 | #527 | a helper may hold both that fight: each that was seen to strike, and not one only since it may have begun |
 | #361 | #422 | (1), a guardian answers whether or not it was careless: not for what its drone does while somebody has it that stole it, if that was by no act of the guardian's |
+| #361 | #621 | nobody is made to act, but whoever keeps a machine that runs on may be pressed to turn it off: that is to leave off (#621) |
 | #367 | #550 | the hand waits where the holder lives in the thing or speaks by it: no longer, if the seller would be lost otherwise |
 | #370 | #522 | (4), "told" takes in whoever would have been told had it asked: only if it was shown that there was something to ask |
 | #371 | #533 | a loaf goes back though it be the last, and only a place or the part it speaks with waits: so does what keeps it alive while it does nothing, as the coat it has on |

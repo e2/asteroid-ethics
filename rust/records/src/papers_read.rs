@@ -357,6 +357,7 @@ pub const ALL: &[(u32, &[u32], Found)] = &[
     (285, &[609], NotNamed),
     (507, &[615], NotNamed),
     (525, &[615], NotNamed),
+    (378, &[621], NotNamed),
     (262, &[601], Corrected("being heard reaches the things one can't be heard without")),
     (145, &[600], Corrected("a means in hand changes nothing until it is used")),
     (542, &[600], Corrected("a link counts once it is in")),
