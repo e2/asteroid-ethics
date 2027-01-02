@@ -824,7 +824,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R21, R25, R31],
         lean: &["as_it_was_shown", "custom"],
         shown: "(`AE.Unsaid`, any act and condition); E `ae justify second` (five acts, five sorts of condition, met or not, the other doing more or not: 90 cases, three rules)",
-        see: &[18, 69, 82, 146, 153, 181, 203, 222, 355, 356, 358, 363, 584],
+        see: &[18, 69, 82, 146, 153, 181, 203, 222, 355, 356, 358, 363, 584, 608],
         also: "C1, C2, C7; criticism 8; implied terms, custom, incomplete contracts",
         full: "301-350",
         ..NONE

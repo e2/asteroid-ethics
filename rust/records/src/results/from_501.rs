@@ -1356,7 +1356,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[582, 590],
         lean: &["only_the_stop_is_left", "a_maybe_is_enough"],
         shown: "(`AE.NoWay`, any worlds and conducts); E `ae justify second` (16 cases, three verdicts)",
-        see: &[37, 156, 164, 182, 185, 573, 593, 595, 596],
+        see: &[37, 156, 164, 182, 185, 573, 593, 595, 596, 608],
         also: "criticism 5",
         amends: &[183],
         stand: &[182, 184, 185, 188, 359, 364, 401],
@@ -1371,7 +1371,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R21, R31, R33],
         lean: &["whoever_ends_it_goes", "once_is_outlawry"],
         shown: "(`AE.DayBefore`, any pasts); E `ae justify second` (every way from six homes to one, 65536 rules)",
-        see: &[220, 237, 473, 498, 500, 523, 588, 594],
+        see: &[220, 237, 473, 498, 500, 523, 588, 594, 608],
         also: "Kinsella on estoppel (KP4); criticism 7",
         full: "301-350",
         ..NONE
@@ -1543,6 +1543,19 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.SameOne`, any robots); E `ae justify second` (65536 rules)",
         see: &[10, 175, 501, 531, 535, 586, 589],
         also: "Parfit; Locke on memory",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 608,
+        title: "Or else",
+        says: "\"Give me that, or I'll kill you later.\" *One may say: a threat is a word, and an attack begins with the act.* **Then what can the one threatened do, so as surely to be heard? Only pay, with what it may keep. And the one that threatens could simply take it back (R33).** So it may be held till it does (#176). *And an offer that takes over whoever accepts it?* If to accept is at one's own risk, one is safe only by listening to nobody, and nobody argues so. What was hidden nobody gave leave for (R10, R25). So its sender did it, with a tool (#31).",
+        standing: ToReview,
+        rests: &[R5, R10, R21, R25, R33],
+        lean: &["only_by_paying"],
+        shown: "(`AE.OrElse`, any conducts); E `ae justify second` (256 rules)",
+        see: &[31, 50, 146, 162, 169, 176, 180, 365, 594, 595],
+        also: "Kinsella and Rothbard on threats; criticism 6",
         full: "301-350",
         ..NONE
     },

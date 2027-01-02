@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 18 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 16 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,18 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Or else (#608). A threat: is what it says it will do a wrong, and is it on a life? An offer: does it take over whoever accepts it, and was that shown? Every rule on which of these eight may be met by a hold.
+/// Asked of it: what one may do may be threatened; a threat on a life leaves the other a way that costs it nothing; for goods nobody is held so; whoever takes over by what it hid is met; and what was shown, or takes over nobody, isn't. How many are left, and how many without each; and what two rivals fail: nothing that is said, and anything.
+pub(super) fn or_else() -> Check {
+    // threats: bit wrong | life << 1; offers: 4 + (takes over | shown << 1)
+    let met = |rule: u32, case: u32| rule >> case & 1 == 1;
+    let asked: [Asks; 5] = [&|r| !met(r, 0) && !met(r, 2), &|r| met(r, 3), &|r| !met(r, 1), &|r| met(r, 5), &|r| !met(r, 4) && !met(r, 6) && !met(r, 7)];
+    let left = left_by(1 << 8, &asked);
+    let fails = |r: u32| asked.iter().map(|a| u32::from(!a(r))).collect::<Vec<_>>();
+    counts(format!("{left:?} {:?} {:?}", fails(0), fails(255)), "(1, [4, 2, 2, 2, 8]) [0, 1, 0, 1, 0] [1, 0, 1, 0, 1]")?;
+    Ok(1 << 8)
 }
 
 /// Still the same one (#607). Somebody stands there: did it go on, does it remember, is it of the same parts, and is another there that has the same claim to be the one? Every rule on which of these sixteen is the one that was there.

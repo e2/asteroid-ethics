@@ -20,7 +20,7 @@ use Ground::*;
 
 /// Every decision in use that shapes the model.
 pub const ALL: &[(&str, Ground)] = &[
-    ("31", Own("a word that somebody takes up freely is only a word, whatever it hides")),
+    ("31", By(&[608])),
     ("131", By(&[128, 130])),
     ("133", Own("what a victim lets grow is still the wrongdoer's alone")),
     ("135", Own("a hold ends by what others can tell, and no victim has a say in it")),
@@ -44,7 +44,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("171", By(&[156])),
     ("173", By(&[156])),
     ("174", By(&[156, 167])),
-    ("176", Own("a threat is a word, and an attack begins with the act")),
+    ("176", By(&[608])),
     ("177", By(&[167, 174])),
     ("178", Own("pain is owed for at what it was worth, or not at all")),
     ("179", By(&[124, 156])),

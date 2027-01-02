@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 225 | only as far as the premises are |
-| Follows, once some other choice is made | 6 | as far as that choice is, and the premises |
-| **A choice of its own** | **17** | **yes** |
+| Follows from the premises alone | 228 | only as far as the premises are |
+| Follows, once some other choice is made | 5 | as far as that choice is, and the premises |
+| **A choice of its own** | **15** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 1 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -21,13 +21,11 @@
 
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
-| #176 | A threat to do what one may not do voids what is handed over for it | a threat is a word, and an attack begins with the act | 2 |
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
 | #304 | Whoever force kept from ever arguing is answered as if it argued | what was never there can't have been wronged | 2 |
 | #397 | For a death the care is owed that the blow took, as after a maiming | nothing is owed for what nobody is left to lack | 2 |
 | #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
 | #509 | A second theft takes neither standing nor title, and its doer owes what keeps it off | whoever does it again has shown that it doesn't hold back, and loses its standing | 2 |
-| #31 | A disguised proposal that takes over whoever accepts it is an attack on a body | a word that somebody takes up freely is only a word, whatever it hides | 1 |
 | #133 | Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | what a victim lets grow is still the wrongdoer's alone | 1 |
 | #135 | A held attacker is let go when its victim agrees and everybody else in danger is warned | a hold ends by what others can tell, and no victim has a say in it | 1 |
 | #178 | Pain that something would have relieved is owed at what the relief would have cost | pain is owed for at what it was worth, or not at all | 1 |
@@ -46,8 +44,8 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 
 | Premise | On it |
 |---|---|
-| R21, settled until changed | 214 |
-| R5, letting go | 209 |
+| R21, settled until changed | 215 |
+| R5, letting go | 210 |
 | R31, acts, not circumstances | 208 |
 | R19, security | 158 |
 | R37, only what tells against it | 148 |
@@ -70,7 +68,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 
 | Decision | Follows from | Choices at the bottom | Refusable premises at the bottom |
 |---|---|---|---|
-| #31, A disguised proposal that takes over whoever accepts it is an attack on a body | *a choice of its own* | #31 | R10 |
+| #31, A disguised proposal that takes over whoever accepts it is an attack on a body | #608 | – | R5, R10, R21 |
 | #131, Whoever attacked a life may be held, whether or not it killed | #128, #130 | – | R5, R17, R19, R21, R31 |
 | #133, Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | *a choice of its own* | #133 | R5, R21 |
 | #135, A held attacker is let go when its victim agrees and everybody else in danger is warned | *a choice of its own* | #135 | R19, R21, R31 |
@@ -94,7 +92,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #171, A milder means rules out a stronger one only if it does as well however things may be | #156 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #173, Whoever tied somebody up sees to it, or lets it go | #156 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #174, A bystander may be put at risk only if it surely isn't left worse off than without that | #156, #167 | – | R5, R17, R19, R21, R27, R31, R37 |
-| #176, A threat to do what one may not do voids what is handed over for it | *a choice of its own* | #176 | R5, R10, R17, R19, R21, R31 |
+| #176, A threat to do what one may not do voids what is handed over for it | #608 | – | R5, R10, R17, R19, R21, R31 |
 | #177, The rules of force: a bystander first, and whoever surely attacks is taken to do it itself | #167, #174 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #178, Pain that something would have relieved is owed at what the relief would have cost | *a choice of its own* | #178 | R5, R21, R31 |
 | #179, A doubt that a wrong made falls on its doer | #124, #156 | – | R5, R19, R21, R27, R31, R37 |
@@ -260,7 +258,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #474, Only a seat that was given now counts | #18, #113, #563 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31 |
 | #475, That an owner is long gone or silent doesn't make it sure that it won't come | #134, #222, #563 | – | R5, R17, R19, R21, R23, R27, R31 |
 | #476, To sell or give a thing is a use as much as to eat it | #563 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
-| #477, To pay for a wrong is no leave to do it | #6, #176 | #176 | R5, R7, R10, R12, R13, R17, R19, R21, R27, R31 |
+| #477, To pay for a wrong is no leave to do it | #6, #176 | – | R5, R7, R10, R12, R13, R17, R19, R21, R27, R31 |
 | #478, One threatened into a wrong owes what the one that threatened can't pay | #370 | – | R5, R21, R31 |
 | #479, A loan for a set time ends on its day, and not before | #474 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31 |
 | #480, Whoever is about to kill by its own act may be stopped, by mistake or not | #163, #461 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31, R37 |

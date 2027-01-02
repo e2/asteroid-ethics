@@ -551,7 +551,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R19, R25, R29, R33, F1],
         lean: &["ask_first", "stand_down_only", "standoff_strikes", "both_strike", "contract_needs_owner"],
         shown: "(`AE.Truce`); E `ae justify second` (all 65536 rules on what can be told); S `ae variation world` (strike first)",
-        see: &[6, 131],
+        see: &[6, 131, 608],
         also: "Hobbes; strangers and contracts",
         full: "101-150",
         ..NONE
@@ -754,7 +754,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7, R17, R19, R21, R33],
         lean: &["lethal_only", "lethal_fair", "both_keep", "robber", "no_ceiling", "no_choice"],
         shown: "(`AE.Lethal`, any acts); E `ae justify second` (three acts, all 4096 cases; `lethal_only`, `no_ceiling`)",
-        see: &[5, 96, 118, 131, 146, 150, 160],
+        see: &[5, 96, 118, 131, 146, 150, 160, 608],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -845,7 +845,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R18, R19, R20, R25],
         lean: &["hold_only", "shown_ends", "only_for_a_life", "thief"],
         shown: "(`AE.Holding`); E `ae justify second` (four ways, three looks, every wrong and lesser means; `hold_only`), `ae variation killers`, `rust/engine/tests/justice.rs` (`let_go_when_shown`, `held_functional_units`)",
-        see: &[125, 128, 130, 131, 134, 135, 156, 167],
+        see: &[125, 128, 130, 131, 134, 135, 156, 167, 608],
         also: "open question 012; preventive detention; criticism 6",
         full: "151-200",
         ..NONE
@@ -934,7 +934,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R10, R15, R17, R19, R25],
         lean: &["void_only", "same_entry", "secret_sign", "outlasts", "held_while_open", "empty_threat", "later_isnt_now"],
         shown: "(`AE.Threats`, any threats and looks); E `ae justify second` (four threats, every delay up to 11 rounds, every pair of looks at four entries)",
-        see: &[6, 14, 25, 131, 146, 150, 156, 159, 169, 175],
+        see: &[6, 14, 25, 131, 146, 150, 156, 159, 169, 175, 608],
         also: "extortion and blackmail (Block, Rothbard); assault by words",
         full: "151-200",
         ..NONE
@@ -986,8 +986,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R7_2, R15, R21, R25, C5],
         lean: &["each_whole", "no_shares", "both_cover", "falls_on_author", "advice_free"],
         shown: "(`AE.Word`, any robots, any number that chose it); E `ae justify second` (three robots, every rule with amounts up to two)",
-        see: &[20, 50, 123, 124, 179, 591],
-        see_in: "open question 024; Kinsella and Tinsley on causation (KF5); #20, #50, #123, #124, #179; #591",
+        see: &[20, 50, 123, 124, 179, 591, 608],
+        see_in: "open question 024; Kinsella and Tinsley on causation (KF5); #20, #50, #123, #124, #179; #591; #608",
         full: "151-200",
         ..NONE
     },

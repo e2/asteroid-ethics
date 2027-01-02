@@ -27794,3 +27794,13 @@ theorem whoever_went_on {R : Type} (is : R → Bool → Prop) (first second : R)
   | false => exact fun h => not_both ⟨went_on, (alike second).2 h⟩
 
 end AE.SameOne
+
+/-! ## Or else (#608) -/
+
+namespace AE.OrElse
+
+/-- **Only by paying**: if nothing may be done about a threat, and whoever doesn't pay may be killed later for all that it can do, then every conduct that surely leaves the threatened one a voice is one in which it pays. -/
+theorem only_by_paying {C : Type} (pays heard : C → Prop) (threat : ∀ c, ¬ pays c → ¬ heard c) : ∀ c, heard c → pays c :=
+  fun c h => Classical.byContradiction fun n => threat c n h
+
+end AE.OrElse
