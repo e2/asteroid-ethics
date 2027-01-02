@@ -4,7 +4,7 @@ Good criticism is what this project runs on. Most of what goes wrong in one goes
 
 | Ask yourself | Why it matters | Look at |
 |---|---|---|
-| **1. Which sentence do I refuse?** Name it. | Everything here is "if this, then that". Whoever refuses nothing has to find a mistake in a proof. Whoever drops a *fact* has refused something too, so say so. | The eleven sentences in [core.md](core.md). What each one costs: [drop-one.md](drop-one.md) |
+| **1. Which sentence do I refuse?** Name it. | Everything here is "if this, then that". Whoever refuses nothing has to find a mistake in a proof. Whoever drops a *fact* has refused something too, so say so. | The eleven sentences in [core.md](core.md), or the nine lines of `Supposed` in [Small.lean](../lean/Small.lean), from which everything follows in one theorem. What each one costs: [drop-one.md](drop-one.md) |
 | **2. Did I leave out that arguing takes things?** | Nobody argues with a bare body. It takes room, air, and something to live on, and a robot needs current. *Pull the plug, and nobody has touched the robot. It is silent all the same.* (fact F3) | [#448](results/301-350.md#448), [#601](results/301-350.md#601) |
 | **3. Does the proof that I quote speak for me, or for nobody?** | "Conditions on bodies say nothing about goods" lets title pass, and lets "nobody owns anything" pass just as well. Silence isn't zero. | `silent_on_goods`, [#262](results/251-300.md#262) |
 | **4. Is my new premise just my conclusion?** | "Only harm to a body counts" isn't a ground for "nobody owns things". It says the same. Ours had this fault as well, and we list where. | [criticism 1](criticisms.md) |
@@ -19,7 +19,7 @@ Good criticism is what this project runs on. Most of what goes wrong in one goes
 
 You needn't look for these. You contradict nothing if you say that
 
-- a sure want goes before what its owner surely never needs, or before the first use;
+- a sure want goes before the first use, or before what its owner surely never needs (and then that to hold on to one's own is a wrong once somebody else needs it, [#616](results/301-350.md#616));
 - once a thing is used up, nobody owes for it;
 - nobody may use force, not even against an attack;
 - only those count who have argued already;
