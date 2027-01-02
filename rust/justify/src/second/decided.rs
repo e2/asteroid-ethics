@@ -556,6 +556,35 @@ pub(super) fn read_one_by_one() -> Check {
     Ok(pairs)
 }
 
+/// Told in words that one doesn't know (#612), in every decision that #571 answers by #412. It was told, and by the row it saw it; or the words were none that it knows, and it could have asked what they mean, or couldn't.
+/// Of each decision: does that turn the verdict, if it could have asked, and if it couldn't? It never tells against the one that didn't understand; and where the other was told so, it never frees whoever told it.
+pub(super) fn in_words_not_known() -> Result<(u64, String), String> {
+    let of: BTreeSet<&str> = READ.iter().filter(|r| r.2 == 412).flat_map(|r| r.1.split(", ")).collect();
+    let (mut cases, mut turned) = (0, [vec![], vec![], vec![]]);
+    for d in decided().iter().filter(|d| of.contains(d.of)) {
+        let at = |w: &[bool]| (d.ours)(&W::of(&|f| d.facts.iter().position(|&g| g == f).is_some_and(|i| w[i])));
+        for (k, _) in worlds(d.facts) {
+            let was: Vec<bool> = (0..d.facts.len()).map(|i| k >> i & 1 == 1).collect();
+            // what it was told; the same words unknown to it, with somebody to ask and with nobody; and the other's knowing, where it was the other that was told
+            for (i, off) in [&[F::saw, F::meant][..], &[F::saw, F::meant, F::could], &[F::o_knew]].into_iter().enumerate() {
+                let heard = if i == 2 { F::o_knew } else if d.facts.contains(&F::saw) { F::saw } else { F::could };
+                if !d.facts.iter().zip(&was).any(|(&f, &on)| f == heard && on) {
+                    continue;
+                }
+                cases += 1;
+                let now: Vec<bool> = d.facts.iter().zip(&was).map(|(f, &on)| on && !off.contains(f)).collect();
+                match (at(&was), at(&now)) {
+                    (false, true) if i < 2 => return Err(format!("#{}: not to have understood tells against it", d.of)),
+                    (true, false) if i == 2 => return Err(format!("#{}: words that the other didn't know free it", d.of)),
+                    (a, b) if a != b && !turned[i].contains(&d.of) => turned[i].push(d.of),
+                    _ => {}
+                }
+            }
+        }
+    }
+    Ok((cases, format!("{} {turned:?}", of.len())))
+}
+
 /// Who can make it so (#565). For each other move: how many decisions turn on it. For all of them one result shuts that way, and it has to be there. A move that turns nothing has to go from the list.
 pub(super) fn who_can_make_it_so() -> Check {
     let all = decided();

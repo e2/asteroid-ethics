@@ -76,7 +76,7 @@ fn counts(got: String, quoted: &str) -> Result<(), String> {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 474] = [
+    let checks: [(&str, &str, fn() -> Check); 475] = [
         ("a proposal in disguise", "#31", disguised),
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
@@ -551,6 +551,7 @@ pub fn report() -> String {
         ("counted twice, and half a ground", "#609", half_ground),
         ("what a wrong leaves behind", "#610", left_behind),
         ("the last of the list", "#611", last_of_list),
+        ("heard, and not understood", "#612", not_understood),
     ];
     for (what, result, check) in checks {
         out += &match check() {

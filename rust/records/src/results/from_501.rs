@@ -1603,4 +1603,18 @@ pub(super) const ROWS: &[Result] = &[
         full: "301-350",
         ..NONE
     },
+    Result {
+        n: 612,
+        title: "Heard, and not understood",
+        says: "Two armed strangers have no language in common. Each asks the other to disarm, and hears only noise. #146 as proved lets each strike, #412 by its letter takes each to have known what was asked, and #156 lets neither strike. **Told is read as told in clear: in words or signs that the hearer knows, as others can tell.** Then one rule is left for when somebody was told, and one for when an armed stranger may be struck. *The price:* one that stands there armed, and has never shown that it knows the words or the sign, may not be struck for that. Against a strike that is coming there is still #150. *Proposed from outside, written with Claude; not adopted.*",
+        standing: Plain,
+        rests: &[R17, R19, R25, R29, R33, F1],
+        on: &[146, 156, 412],
+        lean: &["told_in_clear", "only_once_clear", "can_be_met"],
+        shown: "(`AE.NotUnderstood`, any rule on what can be told); E `ae justify second` (32768 rules on when one was told, 4096 on when one may be struck; the 27 decisions that #571 answers by #412)",
+        see: &[131, 150, 154, 163, 182, 290, 291, 372, 411, 419, 421, 423, 432, 445, 489, 522, 571, 584],
+        also: "strangers without a common language",
+        full: "301-350",
+        ..NONE
+    },
 ];

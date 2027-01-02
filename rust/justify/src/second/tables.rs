@@ -15244,3 +15244,34 @@ pub(super) fn which_pain() -> Check {
     counts(format!("{one} {without:?} {told:?}"), "1 [2, 2, 2, 2] [(0, 0), (6, 0), (42, 0), (24, 18)]")?;
     Ok((1 << 8) + 4 * 48 * (1 + stretches.len() as u64))
 }
+
+/// Heard, and not understood (#612). Two questions, each with one thing more that others can tell: whether it was said in words or signs that the hearer knows.
+/// When is it taken to have known? It was told nothing, or told in words it doesn't know or in clear, and listened or didn't; it saw it by itself, which can be shown, or can't, or it didn't: 15 states, every rule on them. Asked what #412 asks, where only what was said in clear was told.
+/// When may an armed stranger be struck? It wasn't asked, or was, in clear or not; it has stood down or not; less would do or not: 12 states, every rule on them. Asked: one that would stand down if it understood is never struck, nor one that has; one that understood and didn't can be; and not where less would do.
+/// How many are left, and how many without each; and what #146 as worded and "never" fail. Then every other decision that leans on #412, where the words were none that the hearer knows.
+pub(super) fn not_understood() -> Check {
+    let (told, seen) = ([(0u32, false), (1, false), (1, true), (2, false), (2, true)], [(false, false), (true, false), (true, true)]);
+    let states: Vec<_> = told.iter().flat_map(|&(said, heard)| seen.iter().map(move |&(saw, shown)| (said, heard, saw, shown))).collect();
+    let knew = |rule: u32, i: usize| rule >> i & 1 == 1;
+    let each = |ok: &dyn Fn(usize, (u32, bool, bool, bool)) -> bool| states.iter().enumerate().all(|(i, &s)| ok(i, s));
+    let known: [Asks; 4] = [
+        &|r| each(&|i, (said, _, saw, _)| said == 2 || saw || !knew(r, i)),
+        &|r| each(&|i, (said, _, _, shown)| each(&|j, (said2, _, _, shown2)| (said, shown) != (said2, shown2) || knew(r, i) == knew(r, j))),
+        &|r| each(&|i, (said, heard, _, _)| said < 2 || !heard || knew(r, i)),
+        &|r| each(&|i, (_, _, _, shown)| !shown || knew(r, i)),
+    ];
+    let may = |rule: u32, asked: u32, stood: bool, less: bool| rule >> (asked * 4 + 2 * u32::from(stood) + u32::from(less)) & 1 == 1;
+    let both = [false, true];
+    let struck: [Asks; 4] = [
+        &|r| (0..3).all(|q| both.iter().all(|&l| !may(r, q, q == 2, l))),
+        &|r| (0..3).all(|q| both.iter().all(|&l| !may(r, q, true, l))),
+        &|r| may(r, 2, false, false),
+        &|r| (0..3).all(|q| both.iter().all(|&s| !may(r, q, s, true))),
+    ];
+    let fails = |r: u32| struck.iter().map(|a| u32::from(!a(r))).collect::<Vec<_>>();
+    let as_worded = 1 << 4 | 1 << 8;
+    counts(format!("{:?} {:?} {:?} {:?}", left_by(1 << 15, &known), left_by(1 << 12, &struck), fails(as_worded), fails(0)), "(1, [4, 32, 2, 4]) (1, [4, 4, 2, 2]) [1, 0, 0, 0] [0, 0, 1, 0]")?;
+    let (cases, turned) = super::decided::in_words_not_known()?;
+    counts(turned, "27 [[\"#146\", \"#180\", \"#502 (3)\", \"#502 (4)\", \"#370 (3)\", \"#411\", \"#415\", \"#423\", \"#427\", \"#431\", \"#432\", \"#443\", \"#445\", \"#458\", \"#461\", \"#567\", \"#489\"], [\"#146\", \"#180\", \"#290\", \"#502 (3)\", \"#502 (4)\", \"#360\", \"#370 (3)\", \"#379\", \"#411\", \"#413\", \"#415\", \"#417\", \"#419\", \"#420\", \"#421\", \"#423\", \"#427\", \"#428\", \"#430\", \"#431\", \"#432\", \"#443\", \"#445\", \"#458\", \"#461\", \"#567\", \"#489\"], [\"#419\", \"#445\"]]")?;
+    Ok((1 << 15) + (1 << 12) + cases)
+}
