@@ -50,7 +50,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("179", By(&[124, 156])),
     ("180", By(&[124, 179])),
     ("181", Own("nobody is touched without its word, asleep or not")),
-    ("182", Own("where nobody did a wrong, the doubt lies where it fell")),
+    ("182", By(&[594])),
     ("184", By(&[])),
     ("185", By(&[167, 182])),
     ("186", Own("a no is a no, however muddled")),

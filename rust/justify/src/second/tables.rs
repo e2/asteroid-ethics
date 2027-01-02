@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 30 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 29 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,57 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// No way to be sure (#594). A danger next door: would stopping it cost its keeper only what can be made good; did the neighbour agree to it; would something milder do; and is it sure to go off? In each of these 16 cases it may stay, or be stopped for nothing, or be stopped and paid for.
+/// The neighbour may stay or go away, and where it goes another may keep the like if the rule lets it. A verdict fails if somebody has no conduct that keeps it heard however things turn out, while another verdict leaves everybody one (R33); or if it takes something where that isn't so of letting it be (R19, R37).
+/// How many verdicts are left in each case; then, for five rules, in how many cases each leaves the neighbour without a way though that needn't be, in how many the keeper, and in how many it stops for nothing.
+pub(super) fn no_way() -> Check {
+    #[derive(Clone, Copy, PartialEq)]
+    enum Verdict {
+        Stays,
+        Unpaid,
+        Paid,
+    }
+    use Verdict::*;
+    let mut cases = 0u64;
+    // who surely has a way: the neighbour, and the keeper
+    let mut ways = |v: Verdict, undo: bool, agreed: bool, less: bool, sure: bool| {
+        let neighbour = agreed || less || v != Stays || [false, true].into_iter().any(|goes| {
+            (0..8u32).filter(|world| !sure || world & 1 == 1).all(|world| {
+                cases += 1;
+                let (here, kept_there, there) = (world & 1 == 1, world & 2 == 2, world & 4 == 4);
+                !(if goes { kept_there && there } else { here })
+            })
+        });
+        let keeper = v == Stays || undo && [false, true].into_iter().all(|store_lost| !store_lost || v == Paid);
+        (neighbour, keeper)
+    };
+    let rules: [fn(bool, bool, bool, bool) -> Verdict; 5] = [
+        |undo, agreed, less, _| if undo && !agreed && !less { Paid } else { Stays },
+        |_, _, _, _| Stays,
+        |undo, agreed, less, sure| if undo && !agreed && !less && sure { Paid } else { Stays },
+        |undo, agreed, less, _| if undo && !agreed && !less { Unpaid } else { Stays },
+        |_, agreed, _, _| if agreed { Stays } else { Paid },
+    ];
+    let (mut left, mut table) = (vec![], [(0u32, 0u32, 0u32); 5]);
+    for code in 0..16u32 {
+        let [undo, agreed, less, sure] = [0, 1, 2, 3].map(|bit| code >> bit & 1 == 1);
+        let all = [Stays, Unpaid, Paid].map(|v| (v, ways(v, undo, agreed, less, sure)));
+        let some_leaves_all = all.iter().any(|(_, w)| w.0 && w.1);
+        let stays_is_well = all[0].1 == (true, true);
+        let without = |v: Verdict| all.iter().filter(|(u, _)| *u == v && some_leaves_all).fold((false, false), |_, (_, w)| (!w.0, !w.1));
+        let for_nothing = |v: Verdict| v != Stays && stays_is_well;
+        left.push([Stays, Unpaid, Paid].into_iter().filter(|&v| without(v) == (false, false) && !for_nothing(v)).count());
+        for (rule, row) in rules.iter().zip(&mut table) {
+            let v = rule(undo, agreed, less, sure);
+            row.0 += u32::from(without(v).0);
+            row.1 += u32::from(without(v).1);
+            row.2 += u32::from(for_nothing(v));
+        }
+    }
+    counts(format!("{left:?} {table:?}"), "[3, 1, 1, 1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1, 1] [(0, 0, 0), (2, 0, 0), (1, 0, 0), (0, 2, 0), (0, 2, 4)]")?;
+    Ok(cases)
 }
 
 /// It could be swapped (#593). Somebody would die without a thing that can't feed or heal its owner. Its owner may live on, or surely doesn't see tomorrow and has nobody in its care; and the taker gives nothing, or its word, or at once what would save the owner as well. On eight courses: the owner's store is lost or not; somebody comes who would give bread for the thing, now or later, or nobody does; and the taker lives to keep its word, or not.

@@ -677,7 +677,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R6, R15, R25, C15],
         lean: &["one_standard", "actor_bears", "doer_bears", "never_same", "hurry_same", "mistake_same", "sure_together", "degree_fails", "bare_freezes"],
         shown: "(`AE.Proof`, any ways things may be); E `ae justify second` (three ways, every ground and doubt; groups up to 39)",
-        see: &[89, 104, 128, 139, 149, 150],
+        see: &[89, 104, 128, 139, 149, 150, 594],
         also: "reasonable doubt, statistical evidence (the gatecrasher and prisoner cases)",
         full: "151-200",
         ..NONE
@@ -779,7 +779,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R21, R33],
         lean: &["force_faulted", "suffering_faulted", "lethal_ceiling", "for_good", "for_a_time", "goods", "finer_open"],
         shown: "(`AE.Stakes`); E `ae justify second` (both measures, every pair of losses)",
-        see: &[5, 118, 131, 148, 156, 162, 590],
+        see: &[5, 118, 131, 148, 156, 162, 590, 594],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -1012,8 +1012,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R24, R25, R31, R33],
         lean: &["stop_only", "stop_meets", "none_threatened", "milder_first", "sure_waits", "any_doubt_stops_all", "made_good"],
         shown: "(`AE.Undo`, any dangers, stops and robots); E `ae justify second` (three choices, two ways, two robots, every permission)",
-        see: &[37, 40, 148, 149, 156, 167, 169, 179, 181],
-        see_in: "open question 026; #37, #40, #148, #149, #156, #167, #169, #179, #181; precaution, nuisance, weapons of mass destruction (KG5)",
+        see: &[37, 40, 148, 149, 156, 167, 169, 179, 181, 594],
+        see_in: "open question 026; #37, #40, #148, #149, #156, #167, #169, #179, #181; precaution, nuisance, weapons of mass destruction (KG5); #594",
         full: "151-200",
         ..NONE
     },
@@ -1024,8 +1024,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R18, R20, R25, R31],
         lean: &["falls_there", "sure_both_ways", "one_measure", "both_sides", "small_chances", "exact_pay", "vain_stop"],
         shown: "(`AE.Fall`, any ways things may be, any numbers); E `ae justify second` (three ways, every danger and stop; twelve dangers; pay up to nine)",
-        see: &[182, 115, 119, 120, 155, 156, 164],
-        see_in: "rivals of #182; #115, #119, #120, #155, #156, #164; precaution, strict liability",
+        see: &[115, 119, 120, 155, 156, 164, 182, 594],
+        see_in: "rivals of #182; #115, #119, #120, #155, #156, #164; precaution, strict liability; #594",
         full: "151-200",
         ..NONE
     },
@@ -1051,7 +1051,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R18, R19, R20, R21, R25, R31, R33],
         lean: &["detain_clash", "shift_clash", "help_clash", "time_clash", "free_iff", "as_before", "doubt_only_undoes", "never_for_its_good", "always", "word_against"],
         shown: "(`AE.Aided`); E `ae justify second` (all 1248 cases, as written and repaired)",
-        see: &[119, 156, 162, 163, 167, 169, 174, 177, 181, 182, 183, 184, 590],
+        see: &[119, 156, 162, 163, 167, 169, 174, 177, 181, 182, 183, 184, 590, 594],
         also: "criticisms 6, 8; quarantine, preventive detention",
         full: "151-200",
         ..NONE

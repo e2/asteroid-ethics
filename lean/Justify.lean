@@ -27622,3 +27622,23 @@ theorem by_its_own_rule (taken swapped_for of_use : Prop) (a : swapped_for ↔ �
   ⟨fun t u => a.1 (b.1 u) t, fun n => Classical.byContradiction fun t => n (b.2 (a.2 t))⟩
 
 end AE.Swapped
+
+/-! ## No way to be sure (#594) -/
+
+namespace AE.NoWay
+
+/-- Somebody has a way: some conduct of its own keeps it heard however things may be. -/
+def Way {W C : Type} (could : W → Prop) (heard : C → W → Prop) : Prop := ∃ c, ∀ w, could w → heard c w
+
+/-- **A maybe is enough**: if of everything that one can do it may be that one isn't heard after it, one has no way, however unlikely each of these may be. -/
+theorem a_maybe_is_enough {W C : Type} (could : W → Prop) (heard : C → W → Prop) (each : ∀ c, ∃ w, could w ∧ ¬ heard c w) : ¬ Way could heard :=
+  fun ⟨c, h⟩ => (each c).elim fun w k => k.2 (h w k.1)
+
+/-- **Only the stop is left**: a rule either lets the danger stay or lets it be stopped. If it stays, whatever the neighbour does may be its end; if it is stopped and paid for, both have a way; and a rule that leaves somebody none fails where another leaves everybody one. Then it may be stopped. `heard s r c w`: with the danger stopped or not (`s`), `r` is heard after conduct `c` in world `w`. -/
+theorem only_the_stop_is_left {W C R : Type} (could : W → Prop) (heard : Bool → R → C → W → Prop) (stopped : Bool) (near : R) (each : ∀ c, ∃ w, could w ∧ ¬ heard false near c w) (both : ∀ r, Way could (heard true r))
+    (r33 : (∃ s, ∀ r, Way could (heard s r)) → ∀ r, Way could (heard stopped r)) : stopped = true := by
+  cases stopped with
+  | true => rfl
+  | false => exact absurd (r33 ⟨true, both⟩ near) (a_maybe_is_enough could _ each)
+
+end AE.NoWay
