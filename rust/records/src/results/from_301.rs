@@ -177,7 +177,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R27, R31, R34, F4],
         lean: &["word_loses_no_use", "no_longer_there", "word_or_want", "word_reaches_further"],
         shown: "(`AE.WhatItBrings`, any robots, things and amounts); E `ae justify second` (two robots, each using, telling, holding a share, in want, or on its way: 1024 cases)",
-        see: &[109, 112, 194, 239, 275, 301, 310, 312, 313, 599],
+        see: &[109, 112, 194, 239, 275, 301, 310, 312, 313, 599, 610],
         also: "criticisms 1, 7; KZ1, WD5; miners in flight",
         full: "301-350",
         ..NONE
@@ -1262,7 +1262,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R21, R25],
         lean: &["more_never_less", "finishing_pays", "no_fixed_price"],
         shown: "(`AE.DeathOwed`, any functions, prices and times); E `ae justify second` (256 blows, five rules: 1280 cases)",
-        see: &[115, 119, 132, 137, 148, 178, 359, 377],
+        see: &[115, 119, 132, 137, 148, 178, 359, 377, 610],
         also: "criticism 9",
         full: "301-350",
         ..NONE
@@ -1286,7 +1286,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R15, R21, R25, R31],
         lean: &["surely_is_nothing", "never_short", "each_its_own", "still_open"],
         shown: "(`AE.DeathAdopted`, any functions, times and robots); E `ae justify second` (nine ways to die beside nine older results, blows by two, times of life, and who lets off: 348 cases)",
-        see: &[115, 119, 137, 148, 149, 152, 170, 174, 178, 295, 326, 361, 363, 397],
+        see: &[115, 119, 137, 148, 149, 152, 170, 174, 178, 295, 326, 361, 363, 397, 610],
         also: "criticism 9",
         amends: &[119, 178, 397],
         full: "301-350",

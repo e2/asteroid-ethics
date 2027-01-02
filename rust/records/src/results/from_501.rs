@@ -1501,7 +1501,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[579],
         lean: &["no_word_raises_it"],
         shown: "(`AE.MightHave`, any claims); E `ae justify second` (2187 rules)",
-        see: &[17, 115, 170, 225, 405, 439, 564, 582, 597],
+        see: &[17, 115, 170, 225, 405, 439, 564, 582, 597, 610],
         also: "lost profits",
         full: "301-350",
         ..NONE
@@ -1573,6 +1573,20 @@ pub(super) const ROWS: &[Result] = &[
         amends: &[285],
         stand: &[288, 307, 341, 342, 483, 504, 554],
         gloss: &[(284, "to end the use of one's own body needs no other leave where one had no part in the other's coming (#349)"), (286, "by the third mark an owner might turn off the air: since #349 it may, so that is no reason against it any more")],
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 610,
+        title: "What a wrong leaves behind",
+        says: "Six choices on what is owed have one question in common: *does this lower what the wrongdoer owes?* **That it kills as well as maims, that it waits till the pain is over, that it sends a friend: each is its own doing, or may be, and nobody gets clear by a further wrong or by company (#588, #591).** That a storm *may* have ended it all anyway is a doubt that its wrong made (#170). So #178, #397, #405 and #152 follow. *A broken arm is owed for as a broken cart is (#119): a choice that nobody had listed.* The cap on what a victim lets grow (#133) isn't settled by this, stays.",
+        standing: ToReview,
+        rests: &[R5, R21, R31, R37],
+        on: &[588, 591],
+        lean: &["no_way_out_of_it"],
+        shown: "(`AE.LeftBehind`, any events); E `ae justify second` (64 rules)",
+        see: &[112, 115, 119, 133, 152, 170, 178, 314, 397, 399, 405, 604],
+        also: "criticism 7",
         full: "301-350",
         ..NONE
     },

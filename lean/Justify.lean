@@ -27813,3 +27813,13 @@ namespace AE.HalfGround
 theorem stops_giving {A : Type} (may : A → Prop) (not_giving had_a_part : A → Prop) (no_duty : ∀ a, not_giving a → ¬ had_a_part a → may a) (a : A) (only_that : not_giving a) (none : ¬ had_a_part a) : may a := no_duty a only_that none
 
 end AE.HalfGround
+
+/-! ## What a wrong leaves behind (#610) -/
+
+namespace AE.LeftBehind
+
+/-- **No way out of it**: if whatever lowers what is owed is nobody's doing and surely happened, then nothing does that the wrongdoer did, or a friend of its, and nothing that only may have happened. -/
+theorem no_way_out_of_it {E : Type} (lowers by_somebody sure : E → Prop) (only : ∀ e, lowers e → ¬ by_somebody e ∧ sure e) (e : E) (h : by_somebody e ∨ ¬ sure e) : ¬ lowers e :=
+  fun l => h.elim (only e l).1 fun n => n (only e l).2
+
+end AE.LeftBehind

@@ -8,10 +8,10 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 230 | only as far as the premises are |
-| Follows, once some other choice is made | 4 | as far as that choice is, and the premises |
-| **A choice of its own** | **14** | **yes** |
-| *Not counted above:* choices in results that nobody had called decisions | 1 | yes |
+| Follows from the premises alone | 235 | only as far as the premises are |
+| Follows, once some other choice is made | 3 | as far as that choice is, and the premises |
+| **A choice of its own** | **10** | **yes** |
+| *Not counted above:* choices in results that nobody had called decisions | 0 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
 
@@ -22,20 +22,15 @@
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
-| #397 | For a death the care is owed that the blow took, as after a maiming | nothing is owed for what nobody is left to lack | 2 |
 | #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
 | #509 | A second theft takes neither standing nor title, and its doer owes what keeps it off | whoever does it again has shown that it doesn't hold back, and loses its standing | 2 |
 | #133 | Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | what a victim lets grow is still the wrongdoer's alone | 1 |
 | #135 | A held attacker is let go when its victim agrees and everybody else in danger is warned | a hold ends by what others can tell, and no victim has a say in it | 1 |
-| #178 | Pain that something would have relieved is owed at what the relief would have cost | pain is owed for at what it was worth, or not at all | 1 |
 | #186 | A no that may be panic is overruled only where the danger is sure | a no is a no, however muddled | 1 |
 | #244 | A doubt about which norm is right gives no leave to use force | a doubt about the norm protects as a doubt about a fact does | 1 |
-| #405 (2) | Where something only may have ended the use, the care goes on | only what is certain is owed: if its victim may have died anyway, the care ends | 1 |
-| #405 (4) | Whoever takes up a claim left to nobody has the rounds that it collected | whoever takes up a claim has all of it, and not each round as it collects it | 1 |
 | #408 | A loan goes back when its time is up, unless its holder would lose something for good | a voice stays with whoever can't wait for another, also when the loan is over | 1 |
 | #493 | Consent is asked of acts, and not of rules | rules need consent as acts do; or neither does | 1 |
 | #507 | Whoever set something off isn't hurt until it tells how to stop it | whoever did a wrong may be made to act, so as to undo it | 1 |
-| #152 | By way of a friend | a bar holds for the next that has the thing, and no further | 1 |
 
 ## The premises that can be refused
 
@@ -45,16 +40,16 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 |---|---|
 | R21, settled until changed | 215 |
 | R5, letting go | 210 |
-| R31, acts, not circumstances | 208 |
-| R19, security | 158 |
-| R37, only what tells against it | 148 |
-| R17, acts, not contents | 129 |
-| R27, publicity yields only to security | 102 |
-| R23, arguing finds, it doesn't make | 90 |
+| R31, acts, not circumstances | 209 |
+| R19, security | 163 |
+| R37, only what tells against it | 150 |
+| R17, acts, not contents | 134 |
+| R27, publicity yields only to security | 103 |
+| R23, arguing finds, it doesn't make | 91 |
 | R13, openness | 38 |
 | R7, the exemption | 30 |
 | R8, prevention | 25 |
-| R35, the answer that counts | 19 |
+| R35, the answer that counts | 20 |
 | R9, possibility | 17 |
 | R12, fresh start | 16 |
 | R10, duress | 10 |
@@ -93,7 +88,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #174, A bystander may be put at risk only if it surely isn't left worse off than without that | #156, #167 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #176, A threat to do what one may not do voids what is handed over for it | #608 | – | R5, R10, R17, R19, R21, R31 |
 | #177, The rules of force: a bystander first, and whoever surely attacks is taken to do it itself | #167, #174 | – | R5, R17, R19, R21, R27, R31, R37 |
-| #178, Pain that something would have relieved is owed at what the relief would have cost | *a choice of its own* | #178 | R5, R21, R31 |
+| #178, Pain that something would have relieved is owed at what the relief would have cost | #610 | – | R5, R17, R19, R21, R31, R37 |
 | #179, A doubt that a wrong made falls on its doer | #124, #156 | – | R5, R19, R21, R27, R31, R37 |
 | #180, Everybody that chose the loss owes the whole, and it is paid once | #124, #179 | – | R5, R19, R21, R27, R31, R37 |
 | #181, One that can't be asked may be helped, by the least that surely leaves it no worse off | #602 | – | R5, R17, R19, R31, R37 |
@@ -190,11 +185,11 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #383, A later buyer keeps what its owner let be seen as sold | #365 | – | R5, R10, R21, R31, R37 |
 | #387, A change is idle if uses of that kind were seen to go on across it | #314 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #392, A use that was begun holds against what others do, and not only against what happens | – | – | R5, R17, R19, R21, R37 |
-| #397, For a death the care is owed that the blow took, as after a maiming | *a choice of its own* | #397 | R5, R21 |
-| #399, That care is owed until its victim would surely be gone, and nobody lets the killer off | #115, #152, #397 | #152, #397 | R5, R7, R21, R31, R37 |
+| #397, For a death the care is owed that the blow took, as after a maiming | #610 | – | R5, R17, R19, R21, R31, R37 |
+| #399, That care is owed until its victim would surely be gone, and nobody lets the killer off | #115, #152, #397 | – | R5, R7, R17, R19, R21, R31, R37 |
 | #402, Being heard says what others may not do, and not what they have to provide | #154 | – | R5, R17, R19, R21, R23, R31, R37 |
-| #405 (2), Where something only may have ended the use, the care goes on | *a choice of its own* | #405 (2) | R5, R7, R21, R31, R37 |
-| #405 (4), Whoever takes up a claim left to nobody has the rounds that it collected | *a choice of its own* | #405 (4) | R5, R7, R21, R31, R37 |
+| #405 (2), Where something only may have ended the use, the care goes on | #610 | – | R5, R7, R17, R19, R21, R31, R37 |
+| #405 (4), Whoever takes up a claim left to nobody has the rounds that it collected | #112, #314 | – | R5, R7, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #406 (4), Where one of two goes without for good, it isn't one whose leave runs, nor one that the other's act brought to this | – | – | R5, R17, R19, R21, R23, R31, R37 |
 | #407, A borrower with no other voice keeps the part only while it has leave, or if its lender's act brought it to this | #208, #292, #358, #371 | – | R5, R7, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #408, A loan goes back when its time is up, unless its holder would lose something for good | *a choice of its own* | #408 | R5, R21, R31 |

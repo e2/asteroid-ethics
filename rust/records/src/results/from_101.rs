@@ -142,8 +142,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R19, R21, R24, R25, R27, F4],
         lean: &["one_use", "bars_fixed", "wish_fills", "whole_iff", "fills_keeps", "covers_iff", "own_only", "own_all", "work_fills", "corner", "ring_shuts", "inside_open"],
         shown: "(`AE.Whole`, any uses, places and robots); E `ae justify second`",
-        see: &[80, 109, 601],
-        see_in: "criticism 8 (what one act of use takes up); #80, #109; open question 019; #601",
+        see: &[80, 109, 601, 610],
+        see_in: "criticism 8 (what one act of use takes up); #80, #109; open question 019; #601; #610",
         full: "101-150",
         ..NONE
     },
@@ -390,7 +390,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R21, R25, C12],
         lean: &["cap_least", "prudent_free", "whole_wastes", "told_cap", "no_way"],
         shown: "(`AE.Causes`, any losses and costs); E `ae justify second`",
-        see: &[123],
+        see: &[123, 610],
         also: "mitigation in the law of damages",
         full: "101-150",
         ..NONE
@@ -627,7 +627,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R21, R25],
         lean: &["never_his", "others_same", "follow_only", "dead_gift"],
         shown: "(`AE.Status`, any history of one body)",
-        see: &[148, 137],
+        see: &[137, 148, 610],
         also: "the slayer rule",
         full: "151-200",
         ..NONE
@@ -858,7 +858,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R19, R21, R25, R31],
         lean: &["outlasts", "freeze", "refusal_counts_iff", "destroying_pays", "nothing_left", "word_only", "liar_gains", "no_word"],
         shown: "(`AE.Elsewhere`, any robots, claims and losses); E `ae justify second` (up to 5 steps; three ways, losses up to two, every rule)",
-        see: &[90, 111, 115, 154, 155, 156, 158, 604],
+        see: &[90, 111, 115, 154, 155, 156, 158, 604, 610],
         also: "criticism 2; open question 023; spoliation of evidence, discovery, the right to silence",
         full: "151-200",
         ..NONE
@@ -960,7 +960,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R25, R31, C12],
         lean: &["no_ceiling", "facts_bounded", "word_bounded", "waiting_pays", "waiting_never", "own_offer", "arranged", "no_relief", "killing_cheaper"],
         shown: "(`AE.Pain`, any harms, prices and lengths); E `ae justify second` (every pain over five rounds with every price of relief up to two; every offer)",
-        see: &[115, 119, 133, 155, 170, 590],
+        see: &[115, 119, 133, 155, 170, 590, 610],
         also: "criticisms 8, 9; damages for pain, wrongful death",
         full: "151-200",
         ..NONE

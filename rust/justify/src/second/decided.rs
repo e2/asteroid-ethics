@@ -1040,6 +1040,10 @@ const ANSWERED: &[(&str, &str, Shuts, &str)] = &[
     ("31", "to propose is speech", N(608), "then one is safe only by listening to nobody"),
     ("31", "for anything that it kept to itself", N(608), "what takes over nobody uses nobody’s body"),
     ("304", "what was never there can't have been wronged", P(Id::R8), "that is what to refuse R8 means"),
+    ("178", "pain is owed for at what it was worth, or not at all", N(610), "the one is a mere word without an upper end, and by the other one gets clear by waiting"),
+    ("397", "nothing is owed for what nobody is left to lack", N(610), "that nobody is left is its own doing"),
+    ("405 (2)", "it ends there", N(610), "its own wrong made the doubt"),
+    ("405 (4)", "whoever takes up a claim has all of it", N(112), "one has of what nobody has as much as one uses"),
 ];
 
 /// Do they follow? (#581) Each decision that is said to follow, from premises alone or once some other choice is made: every rival of it has to break something, a sentence of `BROKEN` that ours keeps, or what `ANSWERED` names. That has to be a premise that the decision stands on, or one that is granted, or a result on its way down.
@@ -1099,6 +1103,6 @@ pub(super) fn rivals_are_shut() -> Check {
     if !bad.is_empty() {
         return Err(format!("{}: {}", bad.len(), bad.join("\n")));
     }
-    counts(format!("{n:?} {elsewhere:?}"), "[234, 78, 173, 74] [29958, 27863, 47, 149]")?;
+    counts(format!("{n:?} {elsewhere:?}"), "[238, 78, 174, 77] [31278, 28487, 47, 149]")?;
     Ok(cases)
 }

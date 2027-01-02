@@ -46,7 +46,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("174", By(&[156, 167])),
     ("176", By(&[608])),
     ("177", By(&[167, 174])),
-    ("178", Own("pain is owed for at what it was worth, or not at all")),
+    ("178", By(&[610])),
     ("179", By(&[124, 156])),
     ("180", By(&[124, 179])),
     ("181", By(&[602])),
@@ -143,11 +143,11 @@ pub const ALL: &[(&str, Ground)] = &[
     ("383", By(&[365])),
     ("387", By(&[314])),
     ("392", By(&[])),
-    ("397", Own("nothing is owed for what nobody is left to lack")),
+    ("397", By(&[610])),
     ("399", By(&[115, 152, 397])),
     ("402", By(&[154])),
-    ("405 (2)", Own("only what is certain is owed: if its victim may have died anyway, the care ends")),
-    ("405 (4)", Own("whoever takes up a claim has all of it, and not each round as it collects it")),
+    ("405 (2)", By(&[610])),
+    ("405 (4)", By(&[112, 314])),
     ("406 (4)", By(&[])),
     ("407", By(&[208, 292, 358, 371])),
     ("408", Own("a voice stays with whoever can't wait for another, also when the loan is over")),
@@ -311,11 +311,10 @@ pub fn stands(p: Id) -> Stands {
 
 /// Choices that stand in a result which nobody had called a decision (#581), each with what somebody holds that refuses it.
 pub const HIDDEN: &[(&str, &str)] = &[
-    ("152", "a bar holds for the next that has the thing, and no further"),
 ];
 
 /// Results that had a choice in them, or that nobody had called decisions, and what it was traced to since.
-pub const TRACED: &[(u32, &[u32])] = &[(156, &[582]), (115, &[604])];
+pub const TRACED: &[(u32, &[u32])] = &[(156, &[582]), (115, &[604]), (119, &[610]), (152, &[610])];
 
 /// What a decision comes down to.
 #[derive(Default, Clone, PartialEq, Eq, Debug)]
