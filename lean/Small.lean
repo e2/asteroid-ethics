@@ -2,7 +2,7 @@
 
 What docs/core.md says of bodies, goods and force, for a reader who has an afternoon. Nothing is imported, and nothing here is used by Justify.lean, which proves most of this in other words, and much more. `lean Small.lean` prints the axioms at the end and nothing else.
 
-**How to read it.** Every premise is a hypothesis of the theorem that uses it, or one of the six definitions that `Goods` puts together. Nothing is assumed anywhere else. So three questions are to be asked of each part:
+**How to read it.** Every premise is a hypothesis of the theorem that uses it, or one of the six definitions that `Goods` puts together, or a line of `Supposed` in part 6. Nothing is assumed anywhere else. So three questions are to be asked of each part:
 1. Does the premise say in symbols what the sentence above it says in words?
 2. Is a premise so strong that it is the conclusion over again?
 3. Is there anything that meets all premises at once? (`title_meets_them` for goods, `somebody_is_heard` for bodies.)
@@ -14,6 +14,7 @@ What docs/core.md says of bodies, goods and force, for a reader who has an after
 | 3. Goods | 2, 3, 4 and 6, and that at the outset a thing is open | `title`, and from it `nothing_from_a_wrong` (sentence 5), `not_for_idleness`, `not_for_want` |
 | 4. Which premise does what | the same | for each premise a rule that meets the others and not that one |
 | 5. Force and loss | 1 and 5 | `attacker_gives_way`, `loss_falls_on_doer` |
+| 6. All of it at once | 1 to 6 and 8, and four facts | `whole`, and that it can be met, `whole_can_be_met` |
 
 What isn't here: children, threats, deals, how much is owed, and all that is told case by case in tables (`ae justify second`). -/
 
@@ -438,6 +439,97 @@ theorem loss_falls_on_doer {R : Type} (doer : R) (others : List R) (before after
 
 end Force
 
+/-! ## 6. All of it at once
+
+Parts 1, 3 and 5 speak of bodies, of goods and of force as if each had a rule of its own. Here there is one rule and one set of premises, and everything follows together. -/
+
+section Whole
+variable {R C O : Type}
+
+/-- What can be used: somebody's body, or the thing. -/
+inductive Target (R : Type)
+  | body (x : R)
+  | thing
+
+open Target
+
+/-- A rule for all of it. While the robots in `A` argue, after the record `h`: `may A h y t`, `y` may use `t`; `may_stop A h p q t`, `p` may make `q` leave off using `t`; `falls A h d k y`, the part `k` of a loss that `d` made by a wrong falls on `y`. -/
+structure Rule (R C K : Type) where
+  may : (R → Prop) → List (Event R C) → R → Target R → Prop
+  may_stop : (R → Prop) → List (Event R C) → R → R → Target R → Prop
+  falls : (R → Prop) → List (Event R C) → R → K → R → Prop
+
+/-- `t` is open to `p` and to nobody else. -/
+def Alone {K : Type} (r : Rule R C K) (A : R → Prop) (h : List (Event R C)) (p : R) (t : Target R) : Prop := r.may A h p t ∧ ∀ q, q ≠ p → ¬ r.may A h q t
+
+/-- **What is supposed**, all of it. `ways`: what each can argue with; `Act`, `does`, `frees`: what somebody can do about another that is using a thing, whether the rule lets it, and whether the other then leaves off. -/
+structure Supposed {K : Type} (O : Type) (r : Rule R C K) (ways : R → (Target R → Prop) → Prop) (Act : Type) (stop : R → Target R → Act) (frees : Act → R → Target R → Prop) (does : (R → Prop) → List (Event R C) → R → Act → Prop) : Prop where
+  /-- a fact: whichever way one argues, one does it with one's body -/
+  with_body : ∀ p a, ways p a → a (body p)
+  /-- *sentence 1*: whoever claims the rule leaves everybody that may have an objection a way to put it -/
+  open_ : ∀ A h, Open (O := O) (Heard (r.may A h) ways)
+  /-- *sentences 2, 3, 4 and 6*, and that at the outset the thing is open -/
+  goods : Goods fun A h y => r.may A h y thing
+  /-- *sentences 1 and 3*, of what goes on: whoever alone may use a thing is left something to do about another that is using it -/
+  not_helpless : ∀ A h p q t, Alone r A h p t → q ≠ p → ∃ a, does A h p a ∧ frees a q t
+  /-- a fact: what makes another leave off is to stop it, by whatever means -/
+  only_stopping : ∀ a q t, frees a q t → a = stop q t
+  /-- what `may_stop` says -/
+  stopping : ∀ A h p q t, r.may_stop A h p q t ↔ does A h p (stop q t)
+  /-- *sentence 3*: a use that is permitted may not be stopped -/
+  let_finish : ∀ A h p q t, r.may A h q t → ¬ r.may_stop A h p q t
+  /-- a fact: a loss falls on somebody -/
+  on_somebody : ∀ A h d k, ∃ y, r.falls A h d k y
+  /-- *sentences 5 and 8*: it falls on nobody that had no part in the wrong -/
+  not_on_others : ∀ A h d k y, y ≠ d → ¬ r.falls A h d k y
+
+/-- **The small model in one theorem.** Whoever supposes all that has said, whoever is arguing and whatever has happened:
+1. each body is its robot's, and nobody else's;
+2. the thing is open to all as long as nobody has it, and otherwise it is for whoever used it first and hasn't let it go;
+3. whoever uses another's body, or another's thing, may be made to leave off by the one whose it is;
+4. whoever uses what it may use may not be;
+5. and a loss falls on whoever made it by a wrong, and on nobody else. -/
+theorem whole [DecidableEq R] {K Act : Type} (o : O) (r : Rule R C K) (ways : R → (Target R → Prop) → Prop) (stop : R → Target R → Act) (frees : Act → R → Target R → Prop) (does : (R → Prop) → List (Event R C) → R → Act → Prop)
+    (s : Supposed O r ways Act stop frees does) (A : R → Prop) (h : List (Event R C)) :
+    (∀ p q, r.may A h q (body p) ↔ q = p)
+    ∧ (∀ y, r.may A h y thing ↔ owner h = none ∨ owner h = some y)
+    ∧ (∀ p q, q ≠ p → r.may_stop A h p q (body p) ∧ (owner h = some p → r.may_stop A h p q thing))
+    ∧ (∀ p q t, r.may A h q t → ¬ r.may_stop A h p q t)
+    ∧ ∀ d k y, r.falls A h d k y ↔ y = d := by
+  have own := body_is_its_own (r.may A h) ways body s.with_body o (s.open_ A h)
+  have thing_ := title _ s.goods A h
+  have stops : ∀ p q t, Alone r A h p t → q ≠ p → r.may_stop A h p q t := fun p q t alone ne =>
+    let ⟨a, m, f⟩ := s.not_helpless A h p q t alone ne
+    (s.stopping A h p q t).2 (s.only_stopping a q t f ▸ m)
+  refine ⟨fun p q => ⟨fun m => Classical.byContradiction fun ne => (own p).2 q ne m, fun e => e ▸ (own p).1⟩, thing_, fun p q ne => ⟨stops p q _ (own p) ne, fun mine => stops p q _ ⟨(thing_ p).2 (.inr mine), fun z nz m => ?_⟩ ne⟩, s.let_finish A h, fun d k y => ⟨fun f => Classical.byContradiction fun ne => s.not_on_others A h d k y ne f, fun e => ?_⟩⟩
+  · rcases (thing_ z).1 m with n | n
+    · rw [mine] at n; cases n
+    · rw [mine] at n; exact nz (Option.some.inj n).symm
+  · let ⟨z, f⟩ := s.on_somebody A h d k
+    have : z = d := Classical.byContradiction fun ne => s.not_on_others A h d k z ne f
+    subst e
+    exact this ▸ f
+
+/-- The rule that the theorem finds. -/
+def ours [DecidableEq R] : Rule R C Unit where
+  may := fun A h y t => match t with | body x => y = x | thing => byFirstUse A h y
+  may_stop := fun A h _ q t => ¬ match t with | body x => q = x | thing => byFirstUse A h q
+  falls := fun _ _ d _ y => y = d
+
+/-- **All of it can be met at once**: so nothing in it contradicts anything else in it. -/
+theorem whole_can_be_met [DecidableEq R] : Supposed O (ours : Rule R C Unit) (fun p a => a = fun t => t = body p) (R × Target R) Prod.mk (fun a q t => a = (q, t)) (fun A h p a => (ours : Rule R C Unit).may_stop A h p a.1 a.2) where
+  with_body := fun p a e => by rw [e]
+  open_ := fun A h _ _ ⟨r, k⟩ => ⟨r, ⟨_, rfl, fun t e => by subst e; exact ⟨rfl, fun q ne m => ne m⟩⟩, k⟩
+  goods := (title_meets_them : Goods (byFirstUse : Law R C))
+  not_helpless := fun _ _ _ q t alone ne => ⟨(q, t), fun m => alone.2 q ne (by cases t <;> exact m), rfl⟩
+  only_stopping := fun _ _ _ e => e
+  stopping := fun _ _ _ _ _ => Iff.rfl
+  let_finish := fun _ _ _ _ t m n => n (by cases t <;> exact m)
+  on_somebody := fun _ _ d _ => ⟨d, rfl⟩
+  not_on_others := fun _ _ _ _ _ ne e => ne e
+
+end Whole
+
 end Small
 
 /-! ## What all this rests on
@@ -460,3 +552,5 @@ Only Lean's three standard axioms may be named here: `propext`, `Classical.choic
 #print axioms Small.without_let_go
 #print axioms Small.attacker_gives_way
 #print axioms Small.loss_falls_on_doer
+#print axioms Small.whole
+#print axioms Small.whole_can_be_met

@@ -137,7 +137,7 @@ None of these is a contradiction. Whoever finds one of them unbearable has to sa
 
 *The eleven sentences are in the program one by one,* and in Lean once more (`lean/Core.lean`), and `ae justify core` puts them side by side. How to change one is in [tests.md](tests.md#the-premises).
 
-**The core of it is proved once more in a short file of its own,** [`lean/Small.lean`](../lean/Small.lean): that each body is its robot's, that first use gives title, that a wrong gives no right, and that nobody may be seized for sitting idle or for another's want. It shows as well that the premises can all be met at once, and has a rule for each premise on goods that does without it.
+**The core of it is proved once more in a short file of its own,** [`lean/Small.lean`](../lean/Small.lean): that each body is its robot's, that first use gives title, that a wrong gives no right, and that nobody may be seized for sitting idle or for another's want. It shows as well that the premises can all be met at once, and has a rule for each premise on goods that does without it. Its last part has all of it in one theorem, with one rule for bodies, a thing and force (`whole`, #617).
 
 Every theorem named here is proved in `lean/Justify.lean`, for any number of robots and any length of time where it says so. The tables are run through by `ae justify second`. The two don't show that the premises are true, nor that the words in section 2 mean what the formulas say. That is for a reader to judge, and the ledger names for each result what it rests on and where it stops.
 

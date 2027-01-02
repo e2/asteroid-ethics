@@ -188,7 +188,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R21, R23, R37],
         lean: &["blind_from_grounds", "title_from_two", "or_names_who_argues", "excess_is_late", "two_ways_apart"],
         shown: "(`AE.SixPriorities`, any robots, uses and lengths); E `ae justify second` (7326 cases of the two tables; 166 kinds of attack)",
-        see: &[160, 283, 295, 402, 482, 487, 490, 515],
+        see: &[160, 283, 295, 402, 482, 487, 490, 515, 617],
         amends: &[487, 490],
         full: "301-350",
         ..NONE
@@ -1325,7 +1325,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[448, 486, 587, 588],
         lean: &["four_places"],
         shown: "(`AE.TwoCritics`, any rules); E `ae justify second` (128 rules on seven places)",
-        see: &[319, 393, 395, 488, 489, 573, 576, 593, 596, 599, 601, 603, 605, 612, 616],
+        see: &[319, 393, 395, 488, 489, 573, 576, 593, 596, 599, 601, 603, 605, 612, 616, 617],
         also: "criticisms 1, 7, 8",
         full: "301-350",
         ..NONE
@@ -1673,6 +1673,20 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.OutOfHand`, any cases); E `ae justify second` (4 rules)",
         see: &[273, 319, 393, 593, 596, 599, 601, 606, 612],
         also: "criticisms 1 and 7",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 617,
+        title: "In one theorem",
+        says: "**The main line is one theorem now** (`whole`, in lean/Small.lean): *one* rule for bodies, a thing and force, one set of premises, and from them that each body is its robot's; that what nobody has is open and the rest is for whoever used it first and hasn't let it go; that whoever uses what is another's may be made to leave off; that whoever uses what it may use may not; and that a loss falls on whoever made it by a wrong. Until now these were proved apart. *That all premises can be met at once is proved too* (`whole_can_be_met`), so they don't contradict one another. **No premise became weaker by it.**",
+        standing: ToReview,
+        rests: &[R5, R17, R19, R21, R23, R31, R33, R37],
+        on: &[160, 193, 283],
+        lean: &[],
+        shown: "L `lean/Small.lean` (`whole`, `whole_can_be_met`): any number of robots, any record",
+        see: &[402, 406, 490, 516, 592],
+        also: "core.md; criticism 1",
         full: "301-350",
         ..NONE
     },

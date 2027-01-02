@@ -172,7 +172,7 @@ const FORMER: [&str; 1] = ["C14"];
 #[test]
 fn documents_cite_only_what_exists() {
     let dir = format!("{}/..", env!("CARGO_MANIFEST_DIR"));
-    let mut code = read("lean/Justify.lean") + &read("lean/axioms.sh") + &read("reproduce.sh");
+    let mut code = read("lean/Justify.lean") + &read("lean/Small.lean") + &read("lean/Core.lean") + &read("lean/axioms.sh") + &read("reproduce.sh");
     for sub in ["rust/src", "rust/tests", "rust/engine", "rust/justify"] {
         for p in sources(&format!("{dir}/{sub}")) {
             code += &std::fs::read_to_string(p).unwrap();

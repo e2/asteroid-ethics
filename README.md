@@ -217,7 +217,7 @@ Not finished. Here is the honest dashboard.
 What stands behind it:
 
 - **2499 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
-- **616 results, each listing its assumptions.**
+- **617 results, each listing its assumptions.**
 - **869 published claims** checked, from 83 sources (fans, critics and neighbours).
 - Small worlds only. The checker counts every history of a tiny asteroid. Bigger ones, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).
@@ -230,7 +230,7 @@ A software developer with 20+ years of making things work, and one wish: a freer
 
 To a philosopher, Hoppe's idea was a claim to fight over. To a developer it looked like a **spec**, and a spec you can test. What was missing was the time to test it. Then AI made that affordable. One AI got argued with for hours, while the proofs of another ran in the background. That made **over 1,200 commits in three weeks.** The assumptions keep getting fewer and sharper.
 
-It's a good time to try. In November 2026 somebody announced a computer-checked proof of the **Riemann hypothesis**, which mathematicians had chased since 1859. An AI helped to write it. It runs to 17 million lines, and humans are still catching up: by mid-December, volunteers had [signed off 3 of its 803 parts](https://arxiv.org/abs/2612.08225). *Ethics has one big difference:* it needs assumptions that people fight about. So we keep the heart of it short enough for a human to read: [one file, under 500 lines](lean/Small.lean).
+It's a good time to try. In November 2026 somebody announced a computer-checked proof of the **Riemann hypothesis**, which mathematicians had chased since 1859. An AI helped to write it. It runs to 17 million lines, and humans are still catching up: by mid-December, volunteers had [signed off 3 of its 803 parts](https://arxiv.org/abs/2612.08225). *Ethics has one big difference:* it needs assumptions that people fight about. So we keep the heart of it short enough for a human to read: [one file, under 600 lines](lean/Small.lean).
 
 ## Libertarians: what you can claim
 

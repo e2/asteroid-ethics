@@ -727,7 +727,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R21],
         lean: &["some_force", "ways_exceed", "least_keeps", "both_iff", "attack_unshielded", "no_way_left", "over"],
         shown: "(`AE.Regain`, any ways); E `ae justify second` (two ways each, all 65536 cases; `both_iff`, `attack_unshielded`)",
-        see: &[66, 73, 97, 107, 116, 118],
+        see: &[66, 73, 97, 107, 116, 118, 617],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -1158,8 +1158,8 @@ pub(super) const ROWS: &[Result] = &[
         rests_in: "F1, F4, F6, R23, R32, R33, closure, use",
         lean: &["some_way_secure", "body_secure", "every_body", "from_elsewhere", "every_way", "by_luck", "not_later", "spokesman", "all_or_silenced"],
         shown: "(`AE.Heard`, any robots, things and ways); E `ae justify second` (every rule, two ways to object over three uses)",
-        see: &[63, 68, 70, 146, 191, 192],
-        see_in: "criticisms 1, 3, 4; R17, R19; #63, #68, #70, #146, #191, #192",
+        see: &[63, 68, 70, 146, 191, 192, 617],
+        see_in: "criticisms 1, 3, 4; R17, R19; #63, #68, #70, #146, #191, #192; #617",
         amends: &[191, 192],
         full: "151-200",
         ..NONE
