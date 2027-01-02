@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 23 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 22 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,17 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// For whom is it kept (#603)? Somebody wants a room for itself: nobody has it and nobody else is there; nobody has it and a castaway is there too; it is in use when a castaway comes; it is idle and its owner's when a castaway comes. Every rule on in which of these four it may have it.
+/// Asked of it: nothing is forbidden for nobody; whoever begins first has it; a want that came later stops no use; and an idle thing is told as one in use. How many are left, and how many without each; and what the two rivals fail: one room kept free from the start, and need first.
+pub(super) fn kept_open() -> Check {
+    let has = |rule: u32, i: u32| rule >> i & 1 == 1;
+    let asked: [Asks; 4] = [&|r| has(r, 0), &|r| has(r, 1), &|r| has(r, 2), &|r| has(r, 2) == has(r, 3)];
+    let left = left_by(1 << 4, &asked);
+    let fails = |r: u32| asked.iter().map(|a| u32::from(!a(r))).collect::<Vec<_>>();
+    counts(format!("{left:?} {:?} {:?}", fails(0b1100), fails(0b0101)), "(1, [2, 2, 2, 2]) [1, 1, 0, 0] [0, 1, 0, 1]")?;
+    Ok(1 << 4)
 }
 
 /// Nothing to say against it (#602). Somebody can't be asked. Did it say no before? Would it surely end no worse off than if left alone? Would something milder surely do as well? Every rule on which of these eight may be touched.

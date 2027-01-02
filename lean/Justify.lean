@@ -27737,3 +27737,13 @@ theorem nothing_to_say {C L : Type} (act left : C → L → Prop) (forbidden : P
   fun f => (needs_an_answer f).elim fun c h => h.elim fun l k => k.2 (sure c l k.1)
 
 end AE.Unasked
+
+/-! ## For whom is it kept? (#603) -/
+
+namespace AE.KeptOpen
+
+/-- **For nobody**: if an act is forbidden only where somebody that is there loses by it, then while nobody is there it isn't forbidden, whoever may come later. -/
+theorem for_nobody {R : Type} (there loses : R → Prop) (forbidden : Prop) (needs_an_answer : forbidden → ∃ r, there r ∧ loses r) (nobody : ∀ r, ¬ there r) : ¬ forbidden :=
+  fun f => (needs_an_answer f).elim fun r h => nobody r h.1
+
+end AE.KeptOpen

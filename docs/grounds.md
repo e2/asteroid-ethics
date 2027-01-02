@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 209 | only as far as the premises are |
-| Follows, once some other choice is made | 18 | as far as that choice is, and the premises |
-| **A choice of its own** | **21** | **yes** |
+| Follows from the premises alone | 214 | only as far as the premises are |
+| Follows, once some other choice is made | 14 | as far as that choice is, and the premises |
+| **A choice of its own** | **20** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 2 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -21,7 +21,6 @@
 
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
-| #242 | No room has to be kept open for all | whoever is kept from what it needs isn't left able, whether it was using it or not | 5 |
 | #115 | What a wrongdoer owes beyond what it took | what was likely lost is owed for, as far as it was likely | 4 |
 | #163 | A danger that has done no wrong may be held, and never killed | whoever is in danger may save itself, also from one that did no wrong | 3 |
 | #535 | A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on | whoever wakes remembering all of it is the same one, and has moved | 3 |
@@ -54,17 +53,17 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | R21, settled until changed | 212 |
 | R5, letting go | 207 |
 | R31, acts, not circumstances | 207 |
-| R19, security | 157 |
+| R19, security | 158 |
 | R37, only what tells against it | 144 |
 | R17, acts, not contents | 129 |
 | R27, publicity yields only to security | 102 |
-| R23, arguing finds, it doesn't make | 89 |
+| R23, arguing finds, it doesn't make | 90 |
 | R13, openness | 38 |
 | R7, the exemption | 30 |
 | R8, prevention | 24 |
+| R35, the answer that counts | 19 |
 | R9, possibility | 17 |
 | R12, fresh start | 16 |
-| R35, the answer that counts | 14 |
 | R10, duress | 10 |
 | R14, instrument | 5 |
 | R39, one measure for a loss | 4 |
@@ -129,12 +128,12 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #223, A thing is taken back only by a group in which its owner surely is | #156 | – | R5, R19, R21, R27, R31, R37 |
 | #225, What is owed isn't raised by what the only taker asks | #115 | #115 | R5, R7, R21, R31 |
 | #237, Want is no exception to title | – | – | R21, R31 |
-| #242, No room has to be kept open for all | *a choice of its own* | #242 | R37 |
+| #242, No room has to be kept open for all | #603 | – | R19, R23, R35, R37 |
 | #244, A doubt about which norm is right gives no leave to use force | *a choice of its own* | #244 | R27, R37 |
-| #246, Whoever is let into an empty room by the rules isn't put out of it to die | #243, #242 | #242 | R13, R19, R21, R23, R27, R37 |
-| #248, On conduct there is one table, and it settles every case | #237, #246 | #242 | R13, R17, R19, R21, R23, R27, R31, R37 |
-| #249, Two that want one thing may never both use force | #248 | #242 | R13, R17, R19, R21, R23, R27, R31, R37 |
-| #250, Among guardians' orders, one means is always left where the table permits any | #248, #188 | #242 | R5, R8, R9, R13, R17, R19, R21, R23, R27, R31, R37 |
+| #246, Whoever is let into an empty room by the rules isn't put out of it to die | #243, #242 | – | R13, R19, R21, R23, R27, R35, R37 |
+| #248, On conduct there is one table, and it settles every case | #237, #246 | – | R13, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #249, Two that want one thing may never both use force | #248 | – | R13, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #250, Among guardians' orders, one means is always left where the table permits any | #248, #188 | – | R5, R8, R9, R13, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #251, Losses are asked of each by itself, and not added up over people | #586 | – | R5, R19, R21, R31 |
 | #253, An act is barred by where it leads only if that is sure | #156, #157, #164 | – | R5, R7, R17, R19, R21, R23, R27, R31, R37 |
 | #255, No act of another's changes whose a thing is | – | – | R31, R35 |

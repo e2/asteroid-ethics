@@ -652,8 +652,8 @@ pub(super) const ROWS: &[Result] = &[
         rests_in: "R5, R18, R19, R21, R23, R24, F3; that an unused good is open to all; that whoever comes has a place",
         lean: &["fixed_rest", "title_stays", "place_kept", "all_owned"],
         shown: "(`AE.Whole`, every length, any laws), `comes_keeps`, `keeps_place`, `ruined` (`AE.Arrive`)",
-        see: &[62, 71, 138],
-        see_in: "criticisms 2 and 12; #62, #71, #138; immigration, full land",
+        see: &[62, 71, 138, 603],
+        see_in: "criticisms 2 and 12; #62, #71, #138; immigration, full land; #603",
         full: "151-200",
         ..NONE
     },

@@ -239,7 +239,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R20, R31, R37],
         lean: &["at_one_number", "more_want_less_guard", "none_by_itself"],
         shown: "(`AE.EnoughForTheOthers`, any numbers); E `ae justify second` (up to six units and seven in want, any amount taken: 168 cases)",
-        see: &[143, 151, 165, 251, 275, 315, 587, 592, 593, 596],
+        see: &[143, 151, 165, 251, 275, 315, 587, 592, 593, 596, 603],
         also: r#"criticism 7; Locke's "enough and as good"; the Lockean proviso"#,
         full: "301-350",
         ..NONE

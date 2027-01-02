@@ -515,7 +515,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R18_1, R30],
         lean: &["one_left", "refused_once", "fits_both", "plain_reading"],
         shown: "(`AE.Kept`); E `ae justify second` (up to four rooms, every choice of five robots, with and without a room kept: 256 cases)",
-        see: &[62, 73, 138, 140, 154, 205, 213, 237, 239],
+        see: &[62, 73, 138, 140, 154, 205, 213, 237, 239, 603],
         also: "criticism 2; Locke's proviso; the public forum",
         full: "201-250",
         ..NONE
@@ -527,7 +527,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R19, R21, R33],
         lean: &["kept_out", "always_met", "one_seat", "idle_silent"],
         shown: "(`AE.Able`, any robots and things); E `ae justify second` (three robots, up to three seats, every way of sitting, all rules on who may put whom out: 1280 cases)",
-        see: &[157, 196, 202, 205, 213, 237, 238, 240, 242],
+        see: &[157, 196, 202, 205, 213, 237, 238, 240, 242, 603],
         also: "criticism 2",
         full: "201-250",
         ..NONE
@@ -1080,7 +1080,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7, R17, R19, R31, R37],
         lean: &["own_loss", "gain_takes", "begun_only"],
         shown: "(`AE.ForAnAct`, any acts, robots and losses); E `ae justify second` (every choice of the three, every loss and gain up to four: 160 cases)",
-        see: &[163, 167, 181, 204, 237, 248, 251, 262, 263, 273, 275, 283],
+        see: &[163, 167, 181, 204, 237, 248, 251, 262, 263, 273, 275, 283, 603],
         also: "criticisms 1, 7",
         full: "251-300",
         ..NONE

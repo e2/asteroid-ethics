@@ -74,7 +74,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("223", By(&[156])),
     ("225", By(&[115])),
     ("237", By(&[])),
-    ("242", Own("whoever is kept from what it needs isn't left able, whether it was using it or not")),
+    ("242", By(&[603])),
     ("244", Own("a doubt about the norm protects as a doubt about a fact does")),
     ("246", By(&[243, 242])),
     ("248", By(&[237, 246])),
