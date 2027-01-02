@@ -2767,4 +2767,14 @@ pub const ALL: &[Decision] = &[
         tells: "a machine that throws a stone across a field every hour does use it, if nobody had it before",
         ..NONE
     },
+    Decision {
+        of: "585",
+        weight: Shapes,
+        serves: &[Heard, Least],
+        short: "Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own",
+        says: "*Confirmed by the author, 2 January 2027.* Among the losses that no force may put on somebody for a thing is pain in which it can't speak, or that it can't end by letting go of what isn't its own. How much it hurts isn't asked",
+        rival: "great pain, as it stood in #167",
+        tells: "a hold that hurts, and ends as soon as one lets go",
+        ..NONE
+    },
 ];

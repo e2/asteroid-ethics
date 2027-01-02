@@ -80,7 +80,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("248", By(&[237, 246])),
     ("249", By(&[248])),
     ("250", By(&[248, 188])),
-    ("251", Own("the losses of many count for more than the loss of one")),
+    ("251", By(&[586])),
     ("253", By(&[156, 157, 164])),
     ("255", By(&[])),
     ("259", By(&[168])),
@@ -267,6 +267,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("569", By(&[370, 566])),
     ("570", By(&[458, 502])),
     ("574", By(&[112, 314, 532])),
+    ("585", By(&[167, 185])),
 ];
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

@@ -42,6 +42,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #290 | #480 | (1), who is killed turns on whether it chose the harm: no, on whether it does it by an act of its own, also by mistake. Who is held afterwards turns on what it chose |
 | #291 | #522 | (4), whoever would have been told had it asked owes: only if it was shown that there was something to ask |
 | #292 | #479 | a lent thing goes back when its owner says so: if it gave no day |
+| #296 | #586 | adding up is consistent for whoever refuses R5 or R31, and not beside them |
 | #298 | #455 | one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise |
 | #339 | #478 | how several that owe the whole settle it between them was left open: #478 (5) has it |
 | #341 | #469 | (6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again; and since #563 only by its owner's leave |
@@ -109,3 +110,4 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #518 | #552 | a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it |
 | #528 | #573 | what a critic has to know besides: that the rest of the store will surely last |
 | #533 | #550 | one whose leave had only run out isn't put out even then: it is, if the owner would die otherwise and didn't bring it to this |
+| #582 | #586 | #251 isn't a choice any more, so #156 follows as well |

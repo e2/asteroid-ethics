@@ -27496,3 +27496,26 @@ theorem a_hold_may_hurt {P : Type} (silences ends counts : P → Prop) (told : �
   fun h => ((told p).1 h).elim s (fun n => n e)
 
 end AE.WhichPain
+
+/-! ## Because others are there (#586)
+
+A rule that adds up losses over people takes from somebody what it had, because others have come. -/
+
+namespace AE.BecauseOthersAreThere
+
+/-- **What one has isn't lost by who else comes**: if no arrival ends a leave or a claim, it is there after every arrival. -/
+theorem whoever_comes {A : Type} (has : List A → Prop) (keeps : ∀ h a, has h → has (a :: h)) (at_first : has []) : ∀ h, has h
+  | [] => at_first
+  | a :: h => keeps h a (whoever_comes has keeps at_first h)
+
+/-- **Each is told as if it were alone**: if neither one more that would be touched nor one more that is to be saved changes the verdict, it is for any numbers what it is for one and one. -/
+theorem as_if_alone (may : Nat → Nat → Prop) (a : ∀ t s, may (t + 1) s ↔ may t s) (b : ∀ t s, may t (s + 1) ↔ may t s) : ∀ t s, may t s ↔ may 0 0
+  | 0, 0 => Iff.rfl
+  | 0, s + 1 => (b 0 s).trans (as_if_alone may a b 0 s)
+  | t + 1, s => (a t s).trans (as_if_alone may a b t s)
+
+/-- **A sum takes what one had**, whatever the numbers are: where as many may be touched as are saved, one that may be stopped may not be once another has come; and where more have to be saved than are touched, one that may not be touched may be once another is in danger. -/
+theorem a_sum_takes (n : Nat) : (n ≤ n ∧ ¬ n + 1 ≤ n) ∧ (¬ n < n ∧ n < n + 1) :=
+  ⟨⟨Nat.le_refl n, Nat.not_succ_le_self n⟩, Nat.lt_irrefl n, Nat.lt_succ_self n⟩
+
+end AE.BecauseOthersAreThere

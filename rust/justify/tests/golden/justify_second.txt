@@ -442,13 +442,14 @@ results proved in Lean, written a second time and tested over small cases
   the granary attacked                             #575        holds in all 301 cases
   what keeps nobody alive                          #576        holds in all 28 cases
   a number can't be found                          #577        holds in all 132300 cases
-  the same bar for everybody                       #579        holds in all 415 cases
+  the same bar for everybody                       #579        holds in all 416 cases
   likelier than you                                #580        holds in all 6561 cases
-  what shuts the rivals                            #581        holds in all 1372 cases
+  what shuts the rivals                            #581        holds in all 2408 cases
   sure, or maybe                                   #582        holds in all 524 cases
   shown that one should ask                        #583        holds in all 4144 cases
   only words                                       #584        holds in all 4150 cases
   which pain counts                                #585        holds in all 5824 cases
+  because others are there                         #586        holds in all 542 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 34 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 33 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14691,6 +14691,30 @@ pub(super) fn sure_or_maybe() -> Check {
     let best: Vec<usize> = (0..9).filter(|&i| wrong[i] == least).collect();
     counts(format!("{one} {without:?} {best:?} {} {least}", wrong[8]), "1 [31, 2, 2, 2] [4] 84 50")?;
     Ok((1 << 7) + 44 * 9)
+}
+
+/// Because others are there (#586). What may be done to one that did no wrong, to save another from a like loss, where up to two more are as it is and up to two more are to be saved with it. Every rule.
+/// Asked of it: that another of those that would be touched makes no difference, and that another of those that are to be saved makes none. Then the orders in which up to four more arrive: in how many a rule by the sum takes away a leave that somebody had.
+pub(super) fn because_others_are_there() -> Check {
+    let may = |rule: u32, touched: u32, saved: u32| rule >> (touched * 3 + saved) & 1 == 1;
+    let (one, without) = left_by(1 << 9, &[&|r| (0..2).all(|t| (0..3).all(|s| may(r, t, s) == may(r, t + 1, s))), &|r| (0..3).all(|t| (0..2).all(|s| may(r, t, s) == may(r, t, s + 1)))]);
+    let (mut orders, mut taken) = (0u32, 0u32);
+    for n in 1..=4u32 {
+        for order in 0..1u32 << n {
+            orders += 1;
+            let (mut touched, mut saved, mut lost) = (1, 1, false);
+            for i in 0..n {
+                let had = touched <= saved;
+                let danger = order >> i & 1;
+                touched += danger;
+                saved += 1 - danger;
+                lost |= had && touched > saved;
+            }
+            taken += u32::from(lost);
+        }
+    }
+    counts(format!("{one} {without:?} {taken} of {orders}"), "2 [8, 8] 18 of 30")?;
+    Ok((1 << 9) + u64::from(orders))
 }
 
 /// Shown that one should ask (#583). A harm came of what somebody did with its own hand, or by way of nature from what it did on its own or kept. Before that nothing was shown to it, or a sign that there was something to ask, or the danger itself; and it took that in, or says that it didn't. Every rule on when it owes.

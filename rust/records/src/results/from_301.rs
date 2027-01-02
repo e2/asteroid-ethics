@@ -877,7 +877,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R21, R25, R31],
         lean: &["takes_and_gives", "each_needed"],
         shown: "(`AE.WhatChanges`, every sort of change); E `ae justify second` (20 sorts of change, each premise left out in turn; every history of three robots over up to six events: 1111131 cases)",
-        see: &[1, 3, 32, 66, 71, 74, 84, 110, 124, 155, 222, 289, 365],
+        see: &[1, 3, 32, 66, 71, 74, 84, 110, 124, 155, 222, 289, 365, 586],
         also: "criticisms 6, 7; consolidation, parsimony",
         full: "301-350",
         ..NONE

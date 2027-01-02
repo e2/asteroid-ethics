@@ -6,11 +6,11 @@
 
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
-| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 58 | 46 |
+| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 59 | 46 |
 | **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 62 | 71 |
 | **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 130 | 117 |
 | **Told** | Only what others can tell counts. | R25 | 87 | 39 |
-| **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R17, R19, R27, R30, R26 | 40 | 23 |
+| **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R17, R19, R27, R30, R26 | 41 | 23 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 20 | 0 |
 
 **They are no ranking.** Two of them set limits to all the others, and three have to be read together:
@@ -23,7 +23,7 @@
 
 ## Which are in use
 
-297 decisions: 287 in use, 10 not. Of those in use 173 have a row of their own beside their rivals and a check, 5 a row, 108 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
+298 decisions: 288 in use, 10 not. Of those in use 173 have a row of their own beside their rivals and a check, 5 a row, 109 a check, and 1 neither (#524). Four more that had neither, on proposals in disguise (#31), on which beings count (#145), on leaving enough (#151) and on what an intuition shows (#165), were given a check on 31 December 2026.
 
 **Not in use:**
 
@@ -42,7 +42,7 @@
 
 ## Which of them matter
 
-247 shape the model, 2 are conventions, and 38 say how something is told.
+248 shape the model, 2 are conventions, and 38 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -411,3 +411,4 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #569 | Whoever hands on a danger answers for as much as those after it didn’t seem good for | Acts, Told |
 | #570 | A claim reaches also what was given away before the wrong, with the wrong in view | Acts, Told |
 | #574 | A danger holds ground that nobody has only as far as it uses it when nobody comes | Own, Acts |
+| #585 | Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own | Heard, Least |
