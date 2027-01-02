@@ -1119,3 +1119,59 @@ pub(super) fn rivals_are_shut() -> Check {
     counts(format!("{n:?} {elsewhere:?}"), "[245, 79, 178, 85] [34455, 30251, 47, 151]")?;
     Ok(cases)
 }
+
+/// Why a fact counts at all (#619): what shuts the rival "that makes no difference", for facts on which ours and every rival that was named turn.
+const COUNTS: &[(F, Shuts, &str)] = &[
+    (F::let_go, P(Id::R5), "whoever lets go has done with it"),
+    (F::did, P(Id::R31), "nobody answers for what it had no part in"),
+    (F::wrong, P(Id::R31), "what it did is its part"),
+    (F::meant, P(Id::R31), "so is what it meant"),
+    (F::saw, P(Id::R31), "so is what it saw coming"),
+    (F::could, P(Id::R31), "so is what it could have told"),
+    (F::avert, P(Id::R31), "nobody has a part in what it couldn't help"),
+    (F::third, P(Id::R31), "what another did is the other's"),
+    (F::o_part, P(Id::R31), "the same of the other"),
+    (F::o_knew, P(Id::R31), "the same of the other"),
+    (F::agreed, P(Id::R5), "its word about its own"),
+    (F::says_no, P(Id::R5), "its word about its own"),
+    (F::o_agreed, P(Id::R5), "the other's word about its own"),
+    (F::grave, N(167), "no such loss is put on one to spare another a lesser one"),
+    (F::o_grave, N(167), "no such loss is put on one to spare another a lesser one"),
+    (F::going, N(196), "force ends with what it stops"),
+    (F::sure, N(582), "a maybe is no ground against somebody that did nothing"),
+    (F::shown, P(Id::R25), "what is permitted turns on what others can tell"),
+    (F::less, P(Id::R28), "no more than is enough"),
+    (F::idle, N(563), "its owner may begin at any moment"),
+    (F::keeps, P(Id::R31), "to keep something is a part in what it does"),
+    (F::first, N(455), "where neither had a part it is the first owner's"),
+    (F::o_first, N(455), "where neither had a part it is the first owner's"),
+    (F::let_in, N(157), "whoever was let in is there by the other's act"),
+    (F::over, N(157), "whoever was let in is there by the other's act, and as long as that said"),
+    (F::o_back, N(408), "only what is lost for good has to fall on one of them"),
+    (F::gave_up, N(345), "a claim reaches what it reached before, and no more"),
+    (F::o_paid, N(345), "a claim reaches what it reached before, and no more"),
+];
+
+/// What nobody asked (#619). Of each decision and each fact on which it turns: does every rival that was named turn on that fact too? Then nobody asked whether it should count, and `COUNTS` has to say why it does.
+/// Counted: the pairs; those that nobody asked about; and how many facts these are.
+pub(super) fn not_asked_why() -> Check {
+    let (mut pairs, mut granted, mut facts) = (0u32, 0u32, BTreeSet::new());
+    for d in &decided() {
+        let ws = worlds(d.facts);
+        for (i, &f) in d.facts.iter().enumerate().filter(|(i, _)| turning(d.ours, &ws, *i) != (0, 0)) {
+            pairs += 1;
+            if d.rivals.iter().all(|r| turning(r.1, &ws, i) != (0, 0)) {
+                granted += 1;
+                facts.insert(f);
+                if !COUNTS.iter().any(|c| c.0 == f) {
+                    return fail("no rival asks why this counts, and no ground is named for it", (d.of, f, say(f)));
+                }
+            }
+        }
+    }
+    if let Some(c) = COUNTS.iter().find(|c| match c.1 { P(_) => false, N(n) => ae_records::result(n).is_none() }) {
+        return fail("no such ground", (c.0, c.2));
+    }
+    counts(format!("{pairs} {granted} {}", facts.len()), "376 127 26")?;
+    Ok(u64::from(pairs))
+}

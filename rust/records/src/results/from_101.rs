@@ -819,7 +819,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R33],
         lean: &["proportion", "up_to_degree", "arm_for_apple", "hold_passes", "fewer_count"],
         shown: "(`AE.Kinds`, any kinds); E `ae justify second` (three kinds, all 512 cases)",
-        see: &[5, 107, 119, 129, 130, 164, 166, 590, 615],
+        see: &[5, 107, 119, 129, 130, 164, 166, 590, 615, 619],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -1198,8 +1198,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R34, R35, R36, F1, F4, F6],
         lean: &["defence_clash", "heard_open", "defence_open", "late_unheard", "no_choice", "from_the_start", "meanwhile_clash", "meanwhile_open"],
         shown: "(`AE.Road`, any robots, things and conduct); E `ae justify second` (all 1260 cases, as written and repaired)",
-        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605, 615, 618],
-        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605; #615; #618",
+        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605, 615, 618, 619],
+        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605; #615; #618; #619",
         amends: &[194],
         full: "151-200",
         ..NONE

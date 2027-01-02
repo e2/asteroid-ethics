@@ -632,7 +632,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R20, R31],
         lean: &["enough_helpers", "small_ones", "now_or_ever", "no_matter_when"],
         shown: "(`AE.AddUp`, any numbers); E `ae justify second` (up to five of three kinds against up to three saved, and five waves of danger: 1332 cases)",
-        see: &[164, 167, 174, 177, 179, 229, 249, 250, 586],
+        see: &[164, 167, 174, 177, 179, 229, 249, 250, 586, 619],
         also: "criticisms 6, 9; Otsuka (OT1–OT6); Taurek (not read); the shot-down airliner",
         full: "251-300",
         ..NONE

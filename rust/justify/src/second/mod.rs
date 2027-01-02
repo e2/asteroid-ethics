@@ -34,7 +34,7 @@ pub mod pages;
 mod priorities;
 mod register;
 
-use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*, decided::decisions_as_code, faculties::{handed_on, old_words}, priorities::priorities, register::{mirror_images, register, under_priorities}};
+use {goods::*, need::*, bodies::*, force::*, arguing::*, tables::*, terms::*, premises::*, variants::*, decided::{decisions_as_code, not_asked_why}, faculties::{handed_on, old_words}, priorities::priorities, register::{mirror_images, register, under_priorities}};
 use rustc_hash::FxHashSet;
 
 pub use {decided::rules_side_by_side, premises::{core, core_table}, register::decisions, tables::SIX, verdicts::verdicts};
@@ -76,7 +76,7 @@ fn counts(got: String, quoted: &str) -> Result<(), String> {
 
 pub fn report() -> String {
     let mut out = String::from("results proved in Lean, written a second time and tested over small cases\n\n");
-    let checks: [(&str, &str, fn() -> Check); 480] = [
+    let checks: [(&str, &str, fn() -> Check); 481] = [
         ("a proposal in disguise", "#31", disguised),
         ("force where act and dialogue share something", "#107", interests),
         ("partners come in by every owner's word", "#108", consent),
@@ -557,6 +557,7 @@ pub fn report() -> String {
         ("let go", "#615", let_go),
         ("out of my hand", "#616", out_of_hand),
         ("plain cases, put to the premises", "#618", plain_cases),
+        ("what nobody asked", "#619", not_asked_why),
     ];
     for (what, result, check) in checks {
         out += &match check() {

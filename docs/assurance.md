@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-508 results have a theorem, 543 have a count over cases, and 437 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+508 results have a theorem, 544 have a count over cases, and 437 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -161,6 +161,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | a rule by which a sure want goes before what its owner surely never needs either lets somebody be touched that did nothing, or is stepped round by taking the thing in one's hand (#616) | `want_makes_the_wrong` | `ae justify second`: 4 rules | that to take a thing out of a hand is to touch whoever holds it | R17, R19, R31, #563, #592, #605 |
 | one rule for bodies, a thing and force that meets one set of premises gives each its body, things to whoever used them first, lets a wrong use be stopped and a rightful one not, and lays a loss on whoever made it by a wrong (#617) | – | `whole` and `whole_can_be_met` in `lean/Small.lean` | `ways`: what one argues with; `frees`: what makes another leave off; `falls`: who bears a part of a loss | R5, R17, R19, R21, R23, R31, R33, R37, #160, #193, #283 |
 | nine plain cases come out the same by the premises, by the tables and by the last result that speaks of each (#618) | – | `ae justify second`: nine cases | which case in the tables a sentence in everyday words is, is read by hand | #402, #613 |
+| wherever a decision and all its named rivals turn on the same fact, there is a ground for letting that fact count (#619) | – | `ae justify second`: all coded decisions | that the ground named for a fact fits each of its decisions was read, and not proved | R5, R25, R31, R37, #167, #196, #499, #582, #613 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |
