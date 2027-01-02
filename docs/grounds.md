@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 228 | only as far as the premises are |
-| Follows, once some other choice is made | 5 | as far as that choice is, and the premises |
-| **A choice of its own** | **15** | **yes** |
+| Follows from the premises alone | 230 | only as far as the premises are |
+| Follows, once some other choice is made | 4 | as far as that choice is, and the premises |
+| **A choice of its own** | **14** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 1 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -22,7 +22,6 @@
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
-| #304 | Whoever force kept from ever arguing is answered as if it argued | what was never there can't have been wronged | 2 |
 | #397 | For a death the care is owed that the blow took, as after a maiming | nothing is owed for what nobody is left to lack | 2 |
 | #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
 | #509 | A second theft takes neither standing nor title, and its doer owes what keeps it off | whoever does it again has shown that it doesn't hold back, and loses its standing | 2 |
@@ -54,7 +53,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | R23, arguing finds, it doesn't make | 90 |
 | R13, openness | 38 |
 | R7, the exemption | 30 |
-| R8, prevention | 24 |
+| R8, prevention | 25 |
 | R35, the answer that counts | 19 |
 | R9, possibility | 17 |
 | R12, fresh start | 16 |
@@ -147,8 +146,8 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #297, An act has a part in a harm if with some of the others it is what brings it | #591 | – | R5, R17, R19, R21, R23, R31 |
 | #300, What everybody puts on everybody wrongs nobody | – | – | R14, R17, R19, R21, R23 |
 | #301, What counts against an act is the harm that it added to what was there | #297 | – | R5, R17, R19, R21, R23, R31 |
-| #304, Whoever force kept from ever arguing is answered as if it argued | *a choice of its own* | #304 | R12, R13 |
-| #307, Whoever was kept from arguing by anything done to it counts, permitted or not | #304 | #304 | R8, R12, R13 |
+| #304, Whoever force kept from ever arguing is answered as if it argued | – | – | R8, R12, R13 |
+| #307, Whoever was kept from arguing by anything done to it counts, permitted or not | #304 | – | R8, R12, R13 |
 | #308, Whoever was made in another's room owes nothing for a stay that it couldn't end | #155, #187 | – | R5, R8, R9, R17, R19, R21, R31, R37 |
 | #311, A maker can't hold its robot to orders that it locked against question | #180, #182 | – | R5, R8, R17, R19, R21, R23, R27, R31, R37 |
 | #314, A thing that nobody uses isn't shut by what somebody says of it | #194, #301 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |

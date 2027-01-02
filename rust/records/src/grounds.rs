@@ -99,7 +99,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("297", By(&[591])),
     ("300", By(&[])),
     ("301", By(&[297])),
-    ("304", Own("what was never there can't have been wronged")),
+    ("304", By(&[])),
     ("307", By(&[304])),
     ("308", By(&[155, 187])),
     ("311", By(&[180, 182])),

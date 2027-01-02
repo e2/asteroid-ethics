@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2493 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2494 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-502 results have a theorem, 534 have a count over cases, and 431 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+503 results have a theorem, 535 have a count over cases, and 432 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -151,6 +151,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | if no force is allowed, then nobody may stop a defender, and nobody an attacker; all rules that say so differ only in what they call wrong; and if only those count who have said something, then whether somebody may be silenced turns on whether it is done before its first word (#606) | `the_defender_is_as_free`, `only_if_quick` | `ae justify second`: 256 rules | that to stop somebody takes force | R33, R37, #599 |
 | if at most one is the one that was there, if whoever went on is, and if who somebody is doesn’t turn on whether another is there, then a second one never is (#607) | `whoever_went_on` | `ae justify second` | that others can tell a second one from one that went on | R5, R21, R25, R31 |
 | if a threat of a wrong on a life may not be met until it is carried out, whoever is threatened is surely heard only by giving up what it may keep, while whoever threatens could take it back (#608) | `only_by_paying` | `ae justify second` | that the threat was made and meant, and that others can tell | R5, R10, R21, R25, R33 |
+| to end what one’s own body gives is to stop giving, which is open to whoever had no part in the other’s being there; whether it is where one had a part, or where a hand must be laid on the other, isn’t settled by that (#609) | `stops_giving` | `ae justify second` | that what a body does of itself is its owner’s doing, as with a machine (#349) | R5, R8, R31, R33, #349 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |
@@ -495,7 +496,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | what counts against each is the harm its act brought, with what was there before; so early and late fires, and harm from the first bit on, fall under one rule (#301) | `parts_make_the_whole`, `room_enough`, `from_the_first_bit`, `taken_back` | `ae justify second`: 968 cases | that this is what "as much" means in #184 and #300 is a reading, confirmed by the author | R18, R21, R24, R25 |
 | whoever comes to fish when no more grows back than is caught stops those that fished before; if each begins only while there is room, all get their catch for good (#302) | `goes_on`, `runs_out`, `room_for_all` | `ae justify second`: 3456 cases | nothing new: #231 and #297 read of fish | R18, R24, R25 |
 | where all have each side equally often, nobody gains by making others pay, and each loses what the force cost; whoever is always on the stronger side gains (#303) | `in_turns`, `free_force`, `same_side` | `ae justify second`: 1920 cases | it shows when the rules pay, and is no ground for them | R5, R31 |
-| if force is never to change whether a rule is right, whoever would have argued without it counts, begun or not (#304) | `any_rule_made_right`, `next_generation`, `but_for_the_force` | `ae justify second`: 4096 cases | that force may never change this is the ground of R8, confirmed by the author | R1, R13, F7 |
+| if force is never to change whether a rule is right, whoever would have argued without it counts, begun or not (#304) | `any_rule_made_right`, `next_generation`, `but_for_the_force` | `ae justify second`: 4096 cases | that force may never change this is the ground of R8, confirmed by the author; to refuse it is to refuse R8 (#609) | R1, R8, R13, F7 |
 | one may have another stopped if that one surely brought more, or if it surely brought none itself; then never each the other (#305) | `never_each_other`, `perhaps_oneself` | `ae justify second`: 8505 cases | the rules were transcribed by hand; the mend is read off from #231 and #249 | R18, R21, R24, R25 |
 | whoever is always outvoted and may leave never loses more in all than leaving costs, and that much can be taken from it; with a bound agreed beforehand it loses nothing (#306) | `never_more`, `but_that_much`, `with_a_bound` | `ae justify second`: 1225 cases | what it may have by agreement; no norm follows | R5, R31 |
 | whoever was kept from arguing by anything done to it counts, permitted or not; else a rule could be made right without a wrong; to count is to be answered and not to be spared (#307) | `without_a_wrong`, `only_by_nobodys_act`, `answered_not_spared` | `ae justify second`: 8000 cases | "anything done to it" in place of "force" is a reading, confirmed by the author; the table was transcribed by hand | R1, R8, R13, F7 |

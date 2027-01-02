@@ -665,7 +665,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R20, R25, R31, C12],
         lean: &["disaster", "everyone_fails", "neglect_only", "bystander", "joining"],
         shown: "(`AE.Duty`, any robots and happenings)",
-        see: &[26, 40, 138, 154, 600, 602],
+        see: &[26, 40, 138, 154, 600, 602, 609],
         also: "positive duties, rescue; Kinsella on unchosen obligations; negligence",
         full: "151-200",
         ..NONE
@@ -690,7 +690,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R6, R7, R21, R24, R25, R31, C11],
         lean: &["put_out_only", "same_for_all", "carried_on", "who_pays", "lifeboat", "air"],
         shown: "(`AE.Aboard`, any robots); E `ae justify second` (all 256 rules; not `air`)",
-        see: &[146, 154, 155, 598],
+        see: &[146, 154, 155, 598, 609],
         also: "criticism 2; stowaways, evictionism (Block), lifeboat cases",
         full: "151-200",
         ..NONE
@@ -1090,8 +1090,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R8, R9, R15, R17, R18, R19, R25, R31, R33, F1, F7],
         lean: &["only_three", "two_fail", "falls_on_guardian", "guardian_snoc", "willing", "not_taken", "rescuer", "drone_on_doubt", "drone_never_killed", "no_end"],
         shown: "(`AE.Standing`); E `ae justify second` (every two classes with every rule; every run of five events; every danger)",
-        see: &[11, 138, 145, 146, 147, 148, 155, 163, 169, 180, 181, 182, 183, 184, 185, 186, 187, 600],
-        see_in: "#11, #138, #145–#148, #155, #163, #169, #180–#187; criticism 9; children, wards, animals; Kinsella 2006; Block, Smith and Reel 2014; #600",
+        see: &[11, 138, 145, 146, 147, 148, 155, 163, 169, 180, 181, 182, 183, 184, 185, 186, 187, 600, 609],
+        see_in: "#11, #138, #145–#148, #155, #163, #169, #180–#187; criticism 9; children, wards, animals; Kinsella 2006; Block, Smith and Reel 2014; #600; #609",
         full: "151-200",
         ..NONE
     },

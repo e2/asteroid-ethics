@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 16 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 15 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,16 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Counted twice, and half a ground (#609). One lives inside another's body. Did the bearer's own act bring it there? Does it stop giving, or is a hand laid on the one inside? Every rule on which of these four are open to the bearer.
+/// What is settled: to stop giving where it had no part. How many rules are left, in how many of the four they part, and whether the author's (all four) is one and "never" another.
+pub(super) fn half_ground() -> Check {
+    let open = |rule: u32, own_act: u32, hand: u32| rule >> (own_act | hand << 1) & 1 == 1;
+    let left: Vec<u32> = (0..16).filter(|&r| open(r, 0, 0)).collect();
+    let part = (0..4).filter(|c| left.iter().any(|r| r >> c & 1 == 1) && left.iter().any(|r| r >> c & 1 == 0)).count();
+    counts(format!("{} {part} {} {}", left.len(), left.contains(&15), left.contains(&0)), "8 3 true false")?;
+    Ok(16)
 }
 
 /// Or else (#608). A threat: is what it says it will do a wrong, and is it on a life? An offer: does it take over whoever accepts it, and was that shown? Every rule on which of these eight may be met by a hold.

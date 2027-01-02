@@ -27804,3 +27804,12 @@ theorem only_by_paying {C : Type} (pays heard : C → Prop) (threat : ∀ c, ¬ 
   fun c h => Classical.byContradiction fun n => threat c n h
 
 end AE.OrElse
+
+/-! ## Counted twice, and half a ground (#609) -/
+
+namespace AE.HalfGround
+
+/-- **Stops giving**: if nobody has to give over what it had no part in, and to end what one's own body gives is only not to give, then whoever had no part may end it. -/
+theorem stops_giving {A : Type} (may : A → Prop) (not_giving had_a_part : A → Prop) (no_duty : ∀ a, not_giving a → ¬ had_a_part a → may a) (a : A) (only_that : not_giving a) (none : ¬ had_a_part a) : may a := no_duty a only_that none
+
+end AE.HalfGround

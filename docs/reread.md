@@ -38,6 +38,8 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #274 | #600 | an upgrade is meant that is there and waits, or that gives back what its like have (#600) |
 | #280 | #552 | (4), to lie to the neighbour that asks uses none of its means: but if it takes no water because of that, whoever lied owes it the loss |
 | #282 | #563 | one that uses a thing meanwhile goes when its owner comes: and it had to ask first |
+| #284 | #609 | to end the use of one's own body needs no other leave where one had no part in the other's coming (#349) |
+| #286 | #609 | by the third mark an owner might turn off the air: since #349 it may, so that is no reason against it any more |
 | #288 | #563 | the owner needs the room if a use of its own would be stopped: and it may begin one whenever it likes |
 | #290 | #372 | what one could have learnt by asking is shown by whoever claims it: where one struck somebody, it's for the one that struck to show that it couldn't tell |
 | #290 | #480 | (1), who is killed turns on whether it chose the harm: no, on whether it does it by an act of its own, also by mistake. Who is held afterwards turns on what it chose |

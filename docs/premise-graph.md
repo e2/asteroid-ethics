@@ -298,7 +298,7 @@ on its own line.
 | Smoke, small effects and free riders together (#301) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, F9 |
 | Fish in a lake that nobody has (#302) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, F9 |
 | De Jasay's story, again and again (#303) | R5, R31 |
-| Why nobody may be kept from ever arguing (#304) | argumentative justification, universality, closure, use, R3, R12, R13, R19, F4, F7 |
+| Why nobody may be kept from ever arguing (#304) | argumentative justification, universality, closure, use, R3, R12, R13, R19, F4, F7; **or** R8 |
 | Smoke, fish and wells, when nobody knows who was first (#305) | argumentative justification, universality, R17, R18, R19, R21, R23, R25, F9 |
 | Always outvoted (#306) | R5, R31 |
 | Who is answered, beside the rules on drones (#307) | argumentative justification, universality, closure, use, R3, R8, R12, R13, R19, F4, F7 |
@@ -1118,6 +1118,7 @@ Premises joined by `+` are needed together. Two rows of type `gives` or `used by
 | #302 | used by | R18 + R24 + R25 | `goes_on`, `runs_out`, `room_for_all` |
 | #303 | used by | R5 + R31 | `in_turns`, `free_force`, `same_side` |
 | #304 | used by | R1 + R13 + F7 | `any_rule_made_right`, `next_generation`, `but_for_the_force` |
+| #304 | used by | R8 | (the same under another name, #609) |
 | #305 | used by | R18 + R21 + R24 + R25 | `never_each_other`, `perhaps_oneself` |
 | #306 | used by | R5 + R31 | `never_more`, `but_that_much`, `with_a_bound` |
 | #307 | used by | R1 + R8 + R13 + F7 | `without_a_wrong`, `only_by_nobodys_act`, `answered_not_spared` |

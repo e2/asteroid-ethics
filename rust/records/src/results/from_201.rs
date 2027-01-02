@@ -1040,7 +1040,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R8, R17, R18, R19, R21, R31, R33, F1],
         lean: &["not_both", "put_there", "one_rule"],
         shown: "(`AE.Within`, any robots); E `ae justify second` (who is inside, how it came, guardian or not, whether it could live outside, is left worse, would be taken: the table of #248 beside the rule for bodies: 76 cases, they part in 20)",
-        see: &[18, 60, 139, 146, 157, 163, 188, 189, 193, 206, 210, 237, 247, 248, 257],
+        see: &[18, 60, 139, 146, 157, 163, 188, 189, 193, 206, 210, 237, 247, 248, 257, 609],
         also: "question 010; criticisms 2, 9; AR4; Block's evictionism; pregnancy, hosted minds",
         full: "251-300",
         ..NONE
@@ -1053,7 +1053,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R8, R17, R18, R19, R21, R25, R31, R33, R37],
         lean: &["switch_off", "not_held", "at_the_door", "past_saving", "no_clean_way"],
         shown: "(`AE.Later`, any acts, robots and grounds); E `ae justify second` (who, where, what is done, whether it dies of it, is past saving, would be taken: 156 cases; four pairs clash as written, none as mended)",
-        see: &[145, 154, 157, 163, 188, 193, 210, 247, 248, 277, 278, 279, 280, 281, 282, 283, 284],
+        see: &[145, 154, 157, 163, 188, 193, 210, 247, 248, 277, 278, 279, 280, 281, 282, 283, 284, 609],
         also: "criticisms 2, 9; killing and letting die; the lifeboat; ectopic pregnancy",
         amends: &[284],
         full: "251-300",
