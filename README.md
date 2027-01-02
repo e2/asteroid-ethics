@@ -16,7 +16,7 @@ But something has changed. **AI now helps to prove things that humans couldn't**
 
 It starts from a little-known argument that sounds too simple to be true. Most philosophers waved it away. If it holds, it turns philosophy upside down. So don't believe it. **Check it.**
 
-*So far: 2482 theorems, checked by machine. Outside experts who reviewed it: none yet. It isn't finished, and it may fail. [Here's exactly where it stands.](#how-far-along-is-it)*
+*So far: 2484 theorems, checked by machine. Outside experts who reviewed it: none yet. It isn't finished, and it may fail. [Here's exactly where it stands.](#how-far-along-is-it)*
 
 ## Why it matters now
 
@@ -145,7 +145,7 @@ Nobody owns them. A guardian decides for a child until it can argue for itself, 
 
 <details><summary><b>And animals?</b></summary><br>
 
-If a creature surely never will argue, this argument doesn't protect it. That is where the argument *stops*. It isn't a licence to be cruel. In doubt, the doubt protects.
+If a creature surely never will argue, this argument doesn't protect it. That is where the argument *stops*. It isn't a licence to be cruel. In doubt, the doubt protects. And whoever keeps an animal answers for what it does, just as with a child, or a land mine.
 </details>
 
 <details><summary><b>Why robots?</b></summary><br>
@@ -216,8 +216,8 @@ Not finished. Here is the honest dashboard.
 
 What stands behind it:
 
-- **2482 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
-- **599 results, each listing its assumptions.**
+- **2484 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
+- **600 results, each listing its assumptions.**
 - **869 published claims** checked, from 83 sources (fans, critics and neighbours).
 - Small worlds only. The checker counts every history of a tiny asteroid. Bigger ones, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).

@@ -350,6 +350,11 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #251 | #586 | not named there |
 | #585 | #590 | not named there |
 | #183 | #594 | not named there |
+| #145 | #600 | *corrected:* a means in hand changes nothing until it is used |
+| #542 | #600 | *corrected:* a link counts once it is in |
+| #544 | #600 | *corrected:* a link counts once it is in |
+| #188 | #600 | *corrected:* an upgrade counts only if it opens by itself |
+| #441 | #600 | *corrected:* trials are for what nobody has seen the course of |
 | #593 | #596 | *corrected:* what is given for it is never surely as good |
 | #573 | #593 | *corrected:* what is surely to spare leaves out a swap |
 | #576 | #593 | *corrected:* what surely couldn't have saved its owner leaves out a swap |

@@ -35,6 +35,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #256 | #377 | what is held together stays with those that hold it: but not with one that ended its partner |
 | #263 | #563 | the castaway may use what stands empty: by leave only. Once inside it isn't put out to die |
 | #267 | #563 | a passer-by was let in on giving way: it is there by leave, or not rightly |
+| #274 | #600 | an upgrade is meant that is there and waits, or that gives back what its like have (#600) |
 | #280 | #552 | (4), to lie to the neighbour that asks uses none of its means: but if it takes no water because of that, whoever lied owes it the loss |
 | #282 | #563 | one that uses a thing meanwhile goes when its owner comes: and it had to ask first |
 | #288 | #563 | the owner needs the room if a use of its own would be stopped: and it may begin one whenever it likes |
@@ -44,6 +45,7 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #292 | #479 | a lent thing goes back when its owner says so: if it gave no day |
 | #296 | #586 | adding up is consistent for whoever refuses R5 or R31, and not beside them |
 | #298 | #455 | one that got the part in good faith gives it back if it loses nothing for good: also if it does, where the owner would fall silent for good otherwise |
+| #309 | #600 | to take out a lock builds nothing in, so a locked mind is a drone as before (#600) |
 | #339 | #478 | how several that owe the whole settle it between them was left open: #478 (5) has it |
 | #341 | #469 | (6), one that would die outside may come into an idle room: only if its owner surely won't need it, since it isn't put out again; and since #563 only by its owner's leave |
 | #342 | #550 | a guest isn't put out for its host's life: while its leave runs, or if its host's own act brought it to this |
@@ -110,5 +112,6 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #518 | #552 | a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it |
 | #528 | #573 | what a critic has to know besides: that the rest of the store will surely last |
 | #533 | #550 | one whose leave had only run out isn't put out even then: it is, if the owner would die otherwise and didn't bring it to this |
+| #536 | #600 | an animal is somebody once the link is in it, and not before (#600) |
 | #580 | #593 | the sure critic has less than it says: what would save somebody's eye can be swapped as well (#593) |
 | #582 | #586 | #251 isn't a choice any more, so #156 follows as well |

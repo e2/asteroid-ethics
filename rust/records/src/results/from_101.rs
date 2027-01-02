@@ -464,8 +464,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, R30],
         lean: &["protected_iff", "doubt_covers", "known_fewer", "never_unprotected", "silent_without"],
         shown: "(`AE.Silent`, any robots and situations); E `ae justify second`",
-        see: &[11, 589, 597],
-        see_in: "criticism 9; #11; marginal cases, animals; #589; #597",
+        see: &[11, 589, 597, 600],
+        see_in: "criticism 9; #11; marginal cases, animals; #589; #597; #600",
         full: "101-150",
         ..NONE
     },
@@ -538,8 +538,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, R27, R30, F1, C15],
         lean: &["never_good", "organ_good", "organ_joins", "category_changes", "any_means"],
         shown: "(`AE.Whose`, any robots, acts, things and means); E `ae justify second` (every set of ways to argue with three things, and four lines to draw: 261 cases)",
-        see: &[11, 139, 141, 144, 589],
-        see_in: "criticism 9; #139, #141, #144, #11; Kinsella 2006; organ transplants; #589",
+        see: &[11, 139, 141, 144, 589, 600],
+        see_in: "criticism 9; #139, #141, #144, #11; Kinsella 2006; organ transplants; #589; #600",
         full: "101-150",
         ..NONE
     },
@@ -564,7 +564,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R19, R25],
         lean: &["silence_both", "creed_excludes", "conduct_alike", "signs_all", "slip"],
         shown: "(`AE.Forum`, any robots, theses and contracts)",
-        see: &[48, 67, 145],
+        see: &[48, 67, 145, 600],
         also: "criticism 4; capacity in the law of contract",
         full: "101-150",
         ..NONE
@@ -665,7 +665,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R20, R25, R31, C12],
         lean: &["disaster", "everyone_fails", "neglect_only", "bystander", "joining"],
         shown: "(`AE.Duty`, any robots and happenings)",
-        see: &[26, 40, 138, 154],
+        see: &[26, 40, 138, 154, 600],
         also: "positive duties, rescue; Kinsella on unchosen obligations; negligence",
         full: "151-200",
         ..NONE
@@ -767,7 +767,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R19, R21, R25, R33, F7],
         lean: &["blameless_only", "price", "one_or_other", "guardian"],
         shown: "(`AE.Blameless`); E `ae justify second` (all 65536 pairs of rules)",
-        see: &[11, 96, 146, 149, 156, 157, 162],
+        see: &[11, 96, 146, 149, 156, 157, 162, 600],
         also: "innocent threats in the ethics of self-defence; criticism 6",
         full: "151-200",
         ..NONE
@@ -832,7 +832,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, C15],
         lean: &["precedent_only", "one_finding", "finer_fewer", "finest", "coarsest"],
         shown: "(`AE.Precedent`, any cases and looks); E `ae justify second` (four cases, three looks, every finding)",
-        see: &[11, 139, 144, 145, 148, 156, 165, 593, 597],
+        see: &[11, 139, 144, 145, 148, 156, 165, 593, 597, 600],
         also: "disorders of consciousness; the argument from marginal cases; criticism 9",
         full: "151-200",
         ..NONE
@@ -1090,8 +1090,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R8, R9, R15, R17, R18, R19, R25, R31, R33, F1, F7],
         lean: &["only_three", "two_fail", "falls_on_guardian", "guardian_snoc", "willing", "not_taken", "rescuer", "drone_on_doubt", "drone_never_killed", "no_end"],
         shown: "(`AE.Standing`); E `ae justify second` (every two classes with every rule; every run of five events; every danger)",
-        see: &[11, 138, 145, 146, 147, 148, 155, 163, 169, 180, 181, 182, 183, 184, 185, 186, 187],
-        see_in: "#11, #138, #145–#148, #155, #163, #169, #180–#187; criticism 9; children, wards, animals; Kinsella 2006; Block, Smith and Reel 2014",
+        see: &[11, 138, 145, 146, 147, 148, 155, 163, 169, 180, 181, 182, 183, 184, 185, 186, 187, 600],
+        see_in: "#11, #138, #145–#148, #155, #163, #169, #180–#187; criticism 9; children, wards, animals; Kinsella 2006; Block, Smith and Reel 2014; #600",
         full: "151-200",
         ..NONE
     },

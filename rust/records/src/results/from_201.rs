@@ -917,7 +917,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R8, R9, R31],
         lean: &["still_open", "put_off", "no_day_shows", "takes_all", "may_not_bar"],
         shown: "(`AE.Later`, any courses and choices); E `ae justify second` (every course of up to ten days and every stretch of it seen; every choice of means, with others barred or not: 18658 cases)",
-        see: &[11, 138, 155, 156, 187, 188, 263, 272],
+        see: &[11, 138, 155, 156, 187, 188, 263, 272, 600],
         also: "Gewirth (RM24); NZ12; KU6; Feinberg on an open future (not read)",
         full: "251-300",
         ..NONE

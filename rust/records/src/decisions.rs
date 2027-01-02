@@ -55,6 +55,7 @@ pub const ALL: &[Decision] = &[
         weight: Shapes,
         serves: &[Heard],
         short: "Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good",
+        since: &[(600, "a means that is in hand counts for whoever has it in")],
         ..NONE
     },
     Decision {
@@ -286,6 +287,7 @@ pub const ALL: &[Decision] = &[
         weight: Shapes,
         serves: &[Heard, Acts],
         short: "There are robots, drones and goods, and no fourth kind; what a drone does falls on its guardian",
+        since: &[(600, "a drone comes to argue if it is let be and cared for; what somebody could build in doesn't count")],
         ..NONE
     },
     Decision {
@@ -1541,7 +1543,7 @@ pub const ALL: &[Decision] = &[
         says: "It is shown that one can't argue once every known way of arguing was tried on it, or on others alike; *it mends #435, and brings back a part of #168*",
         rival: "no feature that everybody shown to be unable lacks (#435); or nobody that looked so argued (#168, first half)",
         tells: "a way is known, and nobody can afford to try it",
-        since: &[(444, r#""alike" is: in all but what is known to make no difference"#)],
+        since: &[(444, r#""alike" is: in all but what is known to make no difference"#), (600, "only where nobody has seen what becomes of its like; an animal is a good that moves")],
         ..NONE
     },
     Decision {
@@ -2602,7 +2604,7 @@ pub const ALL: &[Decision] = &[
         says: "An animal is covered once there is a link in hand that would argue nothing by itself; an empty machine isn't, as a stored mind would argue anywhere",
         rival: "whatever would argue by the means in hand is covered; or nothing to which something must be added",
         tells: "a link that does half of the thinking",
-        since: &[(544, "it needs a body of its own too, and what is added may bring none of the three that stay with whoever argues")],
+        since: &[(544, "it needs a body of its own too, and what is added may bring none of the three that stay with whoever argues"), (600, "for an animal a link counts once it is in; what its like have by themselves may be given back to a child")],
         ..NONE
     },
     Decision {
@@ -2623,6 +2625,7 @@ pub const ALL: &[Decision] = &[
         says: "A link may do any part of the work but to understand, to hold two things together and to settle; and a store, a link or a spare part isn't somebody",
         rival: "whatever does most of the work is what argues; or a link may do no thinking at all",
         tells: "a part that brings a little of one of the three",
+        since: &[(600, "for an animal a link counts once it is in; what its like have by themselves may be given back to a child")],
         ..NONE
     },
     Decision {

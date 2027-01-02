@@ -14791,6 +14791,18 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// What becomes of it by itself (#600). What others can tell of a being: it argues; let be it comes to argue; let be it never does; or nobody has seen what becomes of its like. And whether enough could be built into it. Every rule on which of these eight are spared.
+/// Asked of it: that whoever argues is; that whoever would come to argue is, or a rule could be made right by keeping it from starting (R8, #304); that in doubt it is; that what never would isn't, as nobody is kept from anything (R37); and that what somebody could do and doesn't makes no difference to that (R31).
+/// How many rules are left, and how many without each of these.
+pub(super) fn by_itself() -> Check {
+    // 0 it argues, 1 it comes to, 2 it never does, 3 not known; and 4 more if enough could be built in
+    let spared = |rule: u32, is: u32, built_in: bool| rule >> (is + 4 * u32::from(built_in)) & 1 == 1;
+    let both = |rule: u32, is: u32| spared(rule, is, false) && spared(rule, is, true);
+    let left = left_by(1 << 8, &[&|r| both(r, 0), &|r| both(r, 1), &|r| both(r, 3), &|r| !spared(r, 2, false), &|r| !spared(r, 2, true)]);
+    counts(format!("{left:?}"), "(1, [4, 4, 4, 2, 2])")?;
+    Ok(1 << 8)
+}
+
 /// The other eleven (#599). Fourteen places at which R7, R8, R9, R10, R12, R13, R14, R23, R27, R35 and R39 speak, each answered with yes or no, and what settles ten of them: being heard (R33), that only what tells against an act counts (R37), and that no wrong helps its doer (R21).
 /// How many rules are left; how many without each of these three; and at which places those that are left part.
 pub(super) fn other_eleven() -> Check {

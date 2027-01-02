@@ -27701,3 +27701,19 @@ theorem no_way_but_by_force {A : Type} (may heard stops : A → Prop) (only : �
   fun ⟨a, m, h⟩ => none a (only a h) m
 
 end AE.Eleven
+
+/-! ## What becomes of it by itself (#600) -/
+
+namespace AE.ByItself
+
+/-- `argues none b`: let be and cared for, `b` comes to argue. `argues (some a) b`: it does after `a` was done to it. An act keeps it from arguing if it would have argued otherwise and doesn't now. -/
+def Kept {B A : Type} (argues : Option A → B → Prop) (a : A) (b : B) : Prop := argues none b ∧ ¬ argues (some a) b
+
+/-- **Nobody was kept**: whatever is done to what would never have come to argue, it kept nobody from arguing, also if something else that might have been done would have brought it to that. -/
+theorem nobody_was_kept {B A : Type} (argues : Option A → B → Prop) (b : B) (never : ¬ argues none b) : ∀ a, ¬ Kept argues a b := fun _ k => never k.1
+
+/-- **Kept only who would**: if something could end its arguing, then it can be kept from it exactly if it would have come to argue when let be. -/
+theorem kept_only_who_would {B A : Type} (argues : Option A → B → Prop) (b : B) (ends : ∃ a, ¬ argues (some a) b) : (∃ a, Kept argues a b) ↔ argues none b :=
+  ⟨fun ⟨_, k⟩ => k.1, fun h => ends.elim fun a n => ⟨a, h, n⟩⟩
+
+end AE.ByItself

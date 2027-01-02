@@ -49,8 +49,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R1, R13, F7],
         lean: &["any_rule_made_right", "next_generation", "but_for_the_force"],
         shown: "(`AE.Unheard`, any beings and rules); E `ae justify second` (three beings of four kinds: 4096 cases)",
-        see: &[11, 139, 187, 194, 202, 277, 281, 599],
-        see_in: "R8, R9; #11, #139, #187, #194, #202, #277, #281; criticism 9; OF4–OF6; future generations; #599",
+        see: &[11, 139, 187, 194, 202, 277, 281, 599, 600],
+        see_in: "R8, R9; #11, #139, #187, #194, #202, #277, #281; criticism 9; OF4–OF6; future generations; #599; #600",
         full: "301-350",
         ..NONE
     },
@@ -86,7 +86,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R1, R8, R13, F7],
         lean: &["without_a_wrong", "only_by_nobodys_act", "answered_not_spared"],
         shown: "(`AE.DronesAnswered`, any beings and rules); E `ae justify second` (three robots or drones, and what became of each: 8000 cases)",
-        see: &[11, 155, 187, 188, 247, 274, 284, 285, 286, 304],
+        see: &[11, 155, 187, 188, 247, 274, 284, 285, 286, 304, 600],
         also: "question 010; criticisms 2, 9",
         amends: &[304],
         full: "301-350",
@@ -113,7 +113,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R8, R13, R20, R25, R31],
         lean: &["assent_shows_nothing", "outmade", "built_to_say_yes", "lock_unbinds"],
         shown: "(`AE.MadeToAgree`, any minds, rules and offers); E `ae justify second` (an audience of three, each of four kinds, and up to three made minds: 256 cases)",
-        see: &[145, 147, 156, 187, 188, 202, 217, 274, 281, 306, 307],
+        see: &[145, 147, 156, 187, 188, 202, 217, 274, 281, 306, 307, 600],
         also: "NZ28; criticism 9; copies and sock puppets; designed consent",
         full: "301-350",
         ..NONE

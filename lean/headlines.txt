@@ -635,6 +635,7 @@ theorem AE.Bound.in_time : ∀ {C : Type} (over off : C → Nat) (c : C), (∀ (
 theorem AE.Bound.nobody_looks : ∀ {W : Type} (could on : W → Prop) (P : Prop), AE.Proof.Standard could on (fun (x : W) => False) P → P → AE.Proof.Sure could on
 theorem AE.Burdens.consent_enf : AE.Burdens.Enf AE.Burdens.consent
 theorem AE.Burdens.consent_test : AE.Burdens.Test AE.Burdens.consent
+theorem AE.ByItself.nobody_was_kept : ∀ {B A : Type} (argues : Option A → B → Prop) (b : B), ¬argues none b → ∀ (a : A), ¬AE.ByItself.Kept argues a b
 theorem AE.ByTrying.one_way_untried : ∀ {W : Type} (known tried : W → Prop) (w : W), known w → ¬tried w → ∃ (can : W → Prop), (∀ (v : W), tried v → ¬can v) ∧ ∃ (v : W), known v ∧ can v
 theorem AE.Bystander.nobody_gets : ∀ {R T : Type} (had has : R → T → Prop) (x : R), (∀ (p q : R) (t : T), has p t → has q t → p = q) → AE.Bystander.ByOwnAct had has x → ∀ (o q : R) (t : T), had o t → o ≠ x → q ≠ o → ¬has q t
 theorem AE.Bystander.want_alone : ∀ {R E : Type} (want keeps : E → R → Prop), (∀ (e : E) (b c : R), want e b → c ≠ b → ¬keeps e c) → ∀ (b c : R), c ≠ b → ∀ (before after : E), keeps before c → want after b → keeps before c ∧ ¬keeps after c
