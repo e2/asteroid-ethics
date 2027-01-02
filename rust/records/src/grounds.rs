@@ -448,7 +448,7 @@ mod tests {
     fn a_chain_leads_to_the_choice_and_the_premises_at_its_end() {
         let b = bottom("539");
         assert_eq!((b.choices, b.premises), (BTreeSet::from(["485"]), BTreeSet::new()), "whoever wants to find out: #485, and nothing that can be refused");
-        assert!(bottom("502").choices.contains("498"), "over #500 as well");
+        assert!(bottom("502").results.contains(&498), "over #500 as well");
         assert!(bottom("154").choices.is_empty() && bottom("154").premises.contains(&R5));
     }
 
