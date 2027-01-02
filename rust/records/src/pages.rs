@@ -238,6 +238,15 @@ fn literature_page(old: &str) -> std::result::Result<String, String> {
     }
 }
 
+/// The ledger as it is printed: a line for each premise, and after a blank one a line for each result.
+pub static LEDGER: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+    let lines = premises::ALL.iter().map(premise_row).chain([String::new()]).chain(results::ALL.iter().flat_map(|p| p.iter()).map(row));
+    format!("\n{}\n", lines.collect::<Vec<_>>().join("\n"))
+});
+
+/// The decisions as they are printed, a line for each.
+pub static DECISIONS: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| decisions::ALL.iter().filter(|d| !d.says.is_empty()).map(decision_row).collect::<Vec<_>>().join("\n"));
+
 fn premises_page(old: &str) -> std::result::Result<String, String> {
     let of = |kind: Kind| premises::ALL.iter().filter(|p| p.of == kind).map(premise_row).collect::<Vec<_>>();
     let page = with_table(old, "### Readings (", "| Id |", &of(Kind::Readings))?;

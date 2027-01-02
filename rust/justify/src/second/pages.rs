@@ -88,6 +88,23 @@ fn register_page(old: &str) -> Page {
     fill(&page, "no fact shows it ({}).", &[other.last().map_or("", |l| l.trim_matches(['(', ')']))])
 }
 
+fn papers_and_code(old: &str) -> Page {
+    let (rows, facts) = premises::placed()?;
+    with_table(&with_table(old, "## The premises in the code", "| Premise |", &rows)?, "## The facts in the code", "| Fact |", &facts)
+}
+
+fn drop_one(old: &str) -> Page {
+    with_table(old, "# What You Lose", "| | things: open", &premises::lost_with_each()?.1)
+}
+
+fn variants_page(old: &str) -> Page {
+    with_table(old, "# ", "| The rival | instead of | permits", &variants::switched_on()?.1)
+}
+
+fn terms_page(old: &str) -> Page {
+    with_table(old, "## Which table asks what", "| Fact |", &tables::ASKED_WHERE.iter().map(|f| format!("| {} | {} | {} | {} |", f.what, f.asked, f.not_asked, f.open)).collect::<Vec<_>>())
+}
+
 /// Each page, with what makes the new one from the old.
 pub type Print = fn(&str) -> Page;
-pub const PAGES: [(&str, Print); 3] = [("docs/decisions-as-code.md", decisions_as_code), ("docs/priorities.md", priorities_page), ("docs/register.md", register_page)];
+pub const PAGES: [(&str, Print); 7] = [("docs/decisions-as-code.md", decisions_as_code), ("docs/priorities.md", priorities_page), ("docs/register.md", register_page), ("docs/papers-and-code.md", papers_and_code), ("docs/drop-one.md", drop_one), ("docs/variants.md", variants_page), ("docs/terms.md", terms_page)];

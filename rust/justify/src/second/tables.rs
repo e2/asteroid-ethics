@@ -14327,19 +14327,36 @@ const TURNED: &[(&str, &str, u32, &str)] = &[
     ("who pays", "victim", 431, "a sign binds only those that come later, and had the choice"),
 ];
 
+/// A fact that decides something, and where each of the nine tables has it from: an input of it, why it doesn't ask, or that no result says yet.
+pub(super) struct Fact { pub(super) what: &'static str, pub(super) asked: &'static str, pub(super) not_asked: &'static str, pub(super) open: &'static str }
+
+/// docs/terms.md has them, printed from here.
+pub(super) const ASKED_WHERE: &[Fact] = &[
+    Fact { what: "what it is: a robot, a drone, a good", asked: "conduct `on`; harms `kind`; neglect `is`; who pays `is`", not_asked: "two at once: both are robots; guardians: always a drone; rooms: a drone goes by the same rule but for its own guardian (#247); things: always a good; deals: a drone's word lets go of nothing (#188)", open: "none" },
+    Fact { what: "whose it is, or who has it in its care", asked: "conduct `guards`, `why`; two at once `thing`, `word`; rooms `guards`; things `whose`; deals `owners`; harms `held_by`; neglect `is`; who pays `is`", not_asked: "guardians: its guardian is the one that is asked about", open: "none" },
+    Fact { what: "what somebody could tell", asked: "harms `held_by`; neglect `could`; who pays `knew`; things `how`", not_asked: "conduct: goes by whose wrong made the doubt; two at once: the other was told and comes on all the same; rooms: whoever could have gone and knew it is there by its own wrong (#411); deals: settled before, by what the other was shown (#358)", open: "guardians: does it lose the drone for good if it was only careless?" },
+    Fact { what: "how one came by it, or came there", asked: "conduct `doing`; two at once `first`; rooms `came`; things `how`", not_asked: "guardians: how it became guardian changes nothing; deals: that is what a deal decides; harms: goes by who has it (#289); neglect: goes by who has it (#361); who pays: goes by who has it (#370)", open: "none" },
+    Fact { what: "how whoever had it came to be without it", asked: "guardians `sent`; deals `let_go`", not_asked: "conduct: asks of now; two at once: asks of now; rooms: asks of now; things: whose it is says it; harms: `first_answers` (#430); who pays: `first_answers` (#430)", open: "neglect: #428 has the chain, and not the harm that would have come anyway" },
+    Fact { what: "what the harmed one had to do with it", asked: "conduct `barred`; neglect `victim`; who pays `victim`", not_asked: "two at once: neither has been harmed; guardians: a drone can't agree to a danger; rooms: who came how says it; things: no harm yet; deals: no harm; harms: read with who pays (#415)", open: "none" },
+    Fact { what: "whether another's wrong came in between", asked: "who pays `other`", not_asked: "conduct: whoever does the wrong is dealt with first; two at once: there are only two; guardians: whoever sent the drone is `sent`; rooms: brought by somebody is one way to have come; things: got from one that did wrong is one way to have it; deals: a threat makes the word not free; harms: read with who pays (#415); neglect: read with who pays (#415)", open: "none" },
+    Fact { what: "how sure it is", asked: "conduct `is`, `may_die`; two at once `sure`; guardians `danger`, `breach`", not_asked: "things: whose it is may be past telling, else as if sure (#352); harms: goes by what is shown (#372); neglect: goes by what is shown (#372); who pays: goes by what is shown (#372)", open: "rooms: is there a doubt whether the owner would die if it stayed?; deals: may one keep what perhaps wasn't let go of?" },
+    Fact { what: "what is at stake", asked: "conduct `stake`, `dies`, `worse`, `told_to_go`; two at once `cost`; guardians `does`; rooms `dies`, `worse`, `now`; things `want`, `last`, `givers_last`, `kind`; deals `last`", not_asked: "harms: whatever it is; neglect: whatever it is; who pays: how much is owed is asked after", open: "none" },
+    Fact { what: "whether something milder, or somebody else, would do", asked: "conduct `milder`; guardians `does`; rooms `taker`; neglect `others`", not_asked: "two at once: by way of conduct; things: another thing that would do as well is #382; deals: no force; harms: nobody acts; who pays: the harm is done", open: "none" },
+    Fact { what: "what is done, and by whom", asked: "conduct `force`, `clear`; two at once `force`; guardians `act`; things `act`, `busy`, `spoils`, `debt`; deals `free`", not_asked: "rooms: to put out is the one act; harms: the harm is done; neglect: nothing was done; who pays: whether force was permitted is #418", open: "none" },
+];
+
 /// The tables, input by input (#572). Every input of the nine tables is read in `TURNED`. Then the two tables that are asked most: what nobody else has to do with turns nothing. And whoever has the danger now and plainly can't stand for it frees nobody, in every case of the table on who had it before.
 pub(super) fn who_turns_the_tables() -> Check {
-    let page = include_str!("../../../../docs/terms.md").split("## Which table asks what").nth(1).unwrap_or("");
     let mut named: std::collections::BTreeSet<(String, String)> = Default::default();
-    for row in page.lines().skip_while(|l| !l.starts_with("|---")).skip(1).take_while(|l| l.starts_with("| ")) {
-        for part in row.split(" | ").nth(1).unwrap_or("").split("; ") {
+    for fact in ASKED_WHERE {
+        for part in fact.asked.split("; ") {
             let table = part.split(" `").next().unwrap_or("").trim().to_string();
             named.extend(part.split('`').skip(1).step_by(2).map(|i| (table.clone(), i.to_string())));
         }
     }
     let read: std::collections::BTreeSet<(String, String)> = TURNED.iter().map(|t| (t.0.to_string(), t.1.to_string())).collect();
     if read != named || read.len() != TURNED.len() {
-        return fail("inputs that only one of `TURNED` and docs/terms.md has", read.symmetric_difference(&named).collect::<Vec<_>>());
+        return fail("inputs that only one of `TURNED` and `ASKED_WHERE` has", read.symmetric_difference(&named).collect::<Vec<_>>());
     }
     if let Some(t) = TURNED.iter().find(|t| !ae_records::results().any(|r| r.n == t.2)) {
         return fail("not in the ledger", t);

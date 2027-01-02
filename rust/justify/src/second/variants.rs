@@ -33,9 +33,13 @@ fn rivals() -> Vec<(&'static str, u32, Rival)> {
 }
 
 /// What each rival changes (#354): cases that it permits and we forbid, and the other way round; those in which somebody dies or is silenced by the act, and is or isn't in the wrong; those in which somebody can't do without what is refused, or permitted; and the results that would have to go with it.
-/// The page docs/variants.md has the same table, and this fails if the two differ.
+/// The page docs/variants.md is printed from this.
 pub(super) fn variants() -> Check {
-    const PAGE: &str = include_str!("../../../../docs/variants.md");
+    switched_on().map(|(cases, _)| cases)
+}
+
+/// How many cases, and a row for each rival: docs/variants.md.
+pub(super) fn switched_on() -> Result<(u64, Vec<String>), String> {
     let mut cases = 0u64;
     let mut rows = vec![];
     let (conduct, things) = (every_conduct(), every_thing());
@@ -75,10 +79,5 @@ pub(super) fn variants() -> Check {
         let falls: Vec<String> = falls.iter().map(|r| format!("#{r}")).collect();
         rows.push(format!("| {name} | #{from} | {} | {} | {} | {} | {} | {} | {} |", n[0], n[1], n[2], n[3], n[5], n[4], falls.join(", ")));
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("{cases}\n{}", rows.join("\n"));
-    } else if let Some(row) = rows.iter().find(|r| !PAGE.contains(r.as_str())) {
-        return fail("docs/variants.md is out of date", row);
-    }
-    Ok(cases)
+    Ok((cases, rows))
 }

@@ -595,8 +595,8 @@ pub(super) fn decisions_as_code() -> Check {
 
 /// What docs/decisions-as-code.md says, in parts, and in how many cases it was tried.
 pub(super) fn read() -> Result<(Vec<String>, u64), String> {
-    const LIST: &str = include_str!("../../../../docs/decisions.md");
-    const LEDGER: &str = include_str!("../../../../docs/premises.md");
+    let list = ae_records::pages::DECISIONS.as_str();
+    let ledger_lines = ae_records::pages::LEDGER.as_str();
     let all = decided();
     let mut cases = 0u64;
     let mut rows = vec![];
@@ -689,8 +689,7 @@ pub(super) fn read() -> Result<(Vec<String>, u64), String> {
     let number = |s: &str| s.trim_start_matches(['#', '|', ' ']).chars().take_while(char::is_ascii_digit).collect::<String>();
     let mut here: BTreeSet<String> = all.iter().map(|d| number(d.of)).collect();
     here.extend(ELSEWHERE.iter().flat_map(|e| e.1.split(' ').map(String::from)));
-    let list = LIST.split("## The rows by the rule").next().unwrap_or("");
-    let asked = list.lines().filter(|l| l.starts_with("| #")).chain(LEDGER.lines().filter(|l| l.starts_with("| ") && number(l) != "" && ["decision of the author", "ecided* (the author", "onfirmed by the author", "ecided by the author"].iter().any(|p| l.contains(p))));
+    let asked = list.lines().filter(|l| l.starts_with("| #")).chain(ledger_lines.lines().filter(|l| l.starts_with("| ") && number(l) != "" && ["decision of the author", "ecided* (the author", "onfirmed by the author", "ecided by the author"].iter().any(|p| l.contains(p))));
     let missing: Vec<String> = asked.map(number).filter(|n| !here.contains(n) && n != "499").collect();
     if !missing.is_empty() {
         return Err(format!("decisions that are neither coded nor excused: {:?}", missing));

@@ -975,3 +975,25 @@ fn a_rule_that_was_turned_round_is_not_told_as_it_was() {
     }
     assert!(told.is_empty(), "these name what #563 turned round, and not #563 (see `TURNED_ROUND`):\n{}", told.join("\n"));
 }
+
+/// The model is in the program (the author, 2 January 2027): what is checked of it is checked against the records and the functions. No file of the two reads a page, but for the full texts of the results, which give reasons and decide nothing. The other way round is fine: a page is printed from the records, or compared with them here.
+#[test]
+fn the_model_is_checked_without_the_pages() {
+    fn walk(dir: &std::path::Path, bad: &mut Vec<String>, seen: &mut u32) {
+        for e in std::fs::read_dir(dir).unwrap().map(|e| e.unwrap().path()) {
+            if e.is_dir() {
+                walk(&e, bad, seen);
+            } else if e.extension().is_some_and(|x| x == "rs") {
+                *seen += 1;
+                let text = std::fs::read_to_string(&e).unwrap();
+                bad.extend(text.lines().filter(|l| l.contains("include_str!(") && l.contains("docs/") && !l.contains("docs/results/")).map(|l| format!("{}: {}", e.display(), l.trim())));
+            }
+        }
+    }
+    let (mut bad, mut seen) = (vec![], 0);
+    for part in ["justify/src", "records/src"] {
+        walk(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(part), &mut bad, &mut seen);
+    }
+    assert!(seen > 50, "{seen} files");
+    assert!(bad.is_empty(), "{bad:#?}");
+}

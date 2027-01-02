@@ -638,7 +638,7 @@ pub fn core_table() -> String {
     out
 }
 
-const LEDGER: &str = include_str!("../../../../docs/premises.md");
+use ae_records::pages::LEDGER;
 
 /// The results that name a premise: number, name, and whether `ae justify second` and Lean have it.
 fn results_on(id: &str) -> Vec<(u32, &'static str, bool, bool)> {
@@ -735,16 +735,13 @@ mod tests {
         }
     }
 
-    /// Numbers, names and lines are the same here, in docs/core.md and in the ledger.
+    /// Each of the eleven functions is for the sentence of that number in the records, and docs/core.md is printed from those.
     #[test]
-    fn the_pages_have_the_same_premises() {
-        let page = include_str!("../../../../docs/core.md");
-        for p in &PREMISES {
-            let head = format!("**{}. {}** ({})", p.n, p.name, p.ledger);
-            assert!(page.contains(&head), "docs/core.md has no {head}");
-            p.ledger.split(", ").for_each(|id| assert!(LEDGER.contains(&format!("\n| {id} |")), "{id} isn't in docs/premises.md"));
-        }
-        assert_eq!(page.lines().filter(|l| l.starts_with("> **")).count(), PREMISES.len());
+    fn the_functions_are_for_the_sentences_in_the_records() {
+        let here: Vec<(u32, &str, &str)> = PREMISES.iter().map(|p| (p.n, p.name, p.ledger)).collect();
+        let named: Vec<String> = ae_records::model::SENTENCES.iter().map(|s| s.ledger.iter().map(|i| i.printed()).collect::<Vec<_>>().join(", ")).collect();
+        let there: Vec<(u32, &str, &str)> = ae_records::model::SENTENCES.iter().zip(&named).map(|(s, l)| (s.n, s.name, l.as_str())).collect();
+        assert_eq!(here, there);
     }
 
     /// No premise of the ledger is without any check: those that are named here have a proof or a reading only.
@@ -771,32 +768,30 @@ const IN_THE_MODEL: &[(&str, &str, &str)] = &[
 const WORDS: [&str; 5] = ["refuted", "upgrade", "**M (fresh start):**", "**(b) openness:**", "**instrument:**"];
 
 /// The facts, and the words by which each is known where the code supposes it (#506).
-const FACTS: [(&str, &str, &str, &str); 11] = [
-    ("F1", "burdens.rs", include_str!("../burdens.rs"), "a robot argues with its body only while it controls it"),
-    ("F2", "justify.rs", include_str!("../justify.rs"), "Two robots, A and B, each with a body"),
-    ("F3", "necessity.rs", include_str!("../necessity.rs"), "a robot argues in a round only if it held a unit in the round"),
-    ("F4", "characterise.rs", include_str!("../characterise.rs"), "holds the good, round by round"),
-    ("F5", "justify.rs", include_str!("../justify.rs"), "pub copyable: bool"),
-    ("F6", "justify.rs", include_str!("../justify.rs"), "pub resets: bool"),
-    ("F7", "force.rs", include_str!("../force.rs"), "by those dialogues against a strike only"),
-    ("F8", "justify.rs", include_str!("../justify.rs"), "A and B act for the same human owner"),
-    ("F9", "justify.rs", include_str!("../justify.rs"), "reliance: bool"),
-    ("F10", "second/force.rs", include_str!("force.rs"), "fn interests"),
-    ("F11", "second/goods.rs", include_str!("goods.rs"), "fn pauses"),
+const FACTS: [(&str, &str, &str, &str, &str); 11] = [
+    ("F1", "burdens.rs", include_str!("../burdens.rs"), "a robot argues with its body only while it controls it", "whoever is silenced can't argue meanwhile"),
+    ("F2", "justify.rs", include_str!("../justify.rs"), "Two robots, A and B, each with a body", "two robots, and either may hold, take or propose"),
+    ("F3", "necessity.rs", include_str!("../necessity.rs"), "a robot argues in a round only if it held a unit in the round", "no unit in one round, no arguing in the next"),
+    ("F4", "characterise.rs", include_str!("../characterise.rs"), "holds the good, round by round", "one holder in each round, and everybody sees it; `cotenancy.rs` lets go of this"),
+    ("F5", "justify.rs", include_str!("../justify.rs"), "pub copyable: bool", "a switch, off unless asked for (`--copyable`)"),
+    ("F6", "justify.rs", include_str!("../justify.rs"), "pub resets: bool", "a switch as well (`--resets`), with the rival reading beside it"),
+    ("F7", "force.rs", include_str!("../force.rs"), "by those dialogues against a strike only", "custody that bars a strike and lets one operate the drone"),
+    ("F8", "justify.rs", include_str!("../justify.rs"), "A and B act for the same human owner", "two robots of one owner that never argues"),
+    ("F9", "justify.rs", include_str!("../justify.rs"), "reliance: bool", "the switch `reliance`: what one holds is what one argues from"),
+    ("F10", "second/force.rs", include_str!("force.rs"), "fn interests", "the interests that an act engages, and those that force takes (#107)"),
+    ("F11", "second/goods.rs", include_str!("goods.rs"), "fn pauses", "a use that may be only paused, as far as was seen (#125)"),
 ];
 
 /// Where each premise of the ledger is (#505): one function here, or the part of the model that is made so, or what it follows from, or why it isn't used. docs/papers-and-code.md has the table. Fails if one is nowhere.
 pub(super) fn where_they_are() -> Check {
-    const LEDGER: &str = include_str!("../../../../docs/premises.md");
-    const SORTED: &str = include_str!("../../../../docs/a-priori.md");
-    const PAGE: &str = include_str!("../../../../docs/papers-and-code.md");
-    let first = |l: &'static str| l.strip_prefix("| ").and_then(|l| l.split(" | ").next()).filter(|id| id.starts_with('R') && id[1..].starts_with(|c: char| c.is_ascii_digit()));
-    // the first table of the ledger has them all
-    let table = LEDGER.split("| R1 |").nth(1).and_then(|t| t.split("\n\n").next()).unwrap_or("");
-    let ids: Vec<&str> = std::iter::once("R1").chain(table.lines().filter_map(first)).collect();
-    let part = |from: &str, to: &str| SORTED.split(from).nth(1).and_then(|t| t.split(to).next()).unwrap_or("");
-    let row = |section: &'static str, id: &str| section.lines().find(|l| first(l) == Some(id)).and_then(|l| l.trim_end_matches(" |").rsplit(" | ").next());
-    let (derived, unused) = (part("## 5.", "## 6."), part("## 6.", "## What"));
+    placed().map(|(rows, _)| (rows.len() + FACTS.len()) as u64)
+}
+
+/// A row for each premise, and one for each fact: docs/papers-and-code.md.
+pub(super) fn placed() -> Result<(Vec<String>, Vec<String>), String> {
+    use ae_records::model::{Group, WITHOUT};
+    let ids: Vec<&str> = ae_records::premises::ALL.iter().filter(|p| p.of == ae_records::Kind::Readings).map(|p| p.id.printed()).collect();
+    let row = |group: Group, id: &str| WITHOUT.iter().find(|w| w.is == group && w.id.printed() == id).map(|w| w.then);
     let mut nowhere = vec![];
     let mut rows = vec![];
     let mut kinds = [0u32; 4];
@@ -806,7 +801,7 @@ pub(super) fn where_they_are() -> Check {
         if let Some((m, _)) = model.filter(|(m, w)| !m.2.contains(w)) {
             return fail("a premise that isn't where it is said to be", (m.0, m.1));
         }
-        let (kind, says) = match (own.as_slice(), model, row(derived, id), row(unused, id)) {
+        let (kind, says) = match (own.as_slice(), model, row(Group::Follows, id), row(Group::Unused, id)) {
             ([name], None, _, _) => (0, format!("a function of its own: *{name}*")),
             ([], Some((m, _)), _, None) => (1, format!("the model in `{}`", m.1)),
             ([], None, Some(from), None) => (2, format!("no function; it follows from {}", from.split(" (#").next().unwrap_or(from))),
@@ -819,16 +814,11 @@ pub(super) fn where_they_are() -> Check {
     if !nowhere.is_empty() || ids.len() < 40 {
         return fail("premises that are nowhere in the code, or in two places", (nowhere, ids.len()));
     }
-    if std::env::var("AE_SHOW").is_ok() {
-        println!("== where\n{}\n== end", rows.join("\n"));
-    } else if let Some(r) = rows.iter().find(|r| !PAGE.contains(r.as_str())) {
-        return fail("docs/papers-and-code.md is out of date", r);
-    }
     // the facts have a table of their own, and each is supposed in one place at least
-    let stated: Vec<&str> = LEDGER.lines().filter_map(|l| l.strip_prefix("| ")?.split(" | ").next()).filter(|id| id.starts_with('F') && id[1..].parse::<u32>().is_ok()).collect();
+    let stated: Vec<&str> = ae_records::premises::ALL.iter().filter(|p| p.of == ae_records::Kind::Facts).map(|p| p.id.printed()).collect();
     for id in &stated {
         match FACTS.iter().find(|f| f.0 == *id) {
-            Some(f) if f.2.contains(f.3) && PAGE.contains(&format!("| {} | `{}` |", f.0, f.1)) => {}
+            Some(f) if f.2.contains(f.3) => {}
             _ => return fail("a fact that isn't where it is said to be", id),
         }
     }
@@ -836,7 +826,7 @@ pub(super) fn where_they_are() -> Check {
         return fail("a fact that the ledger doesn't have", stated);
     }
     counts(format!("{kinds:?}"), "[21, 5, 13, 4]")?;
-    Ok((ids.len() + FACTS.len()) as u64)
+    Ok((rows, FACTS.iter().map(|f| format!("| {} | `{}` | {} |", f.0, f.1, f.4)).collect()))
 }
 
 /// P5 as a function, asked of the table of things (#506). Two that have done nothing to each other: somebody has a thing in its own right, or nobody has it. Each may need it or not. Whose loss tells against the taker, by the table? And by two rivals: need goes first until somebody has begun; and what its holder doesn't need is open to whoever does.
@@ -944,9 +934,29 @@ pub(super) fn tried_blind() -> Check {
 }
 
 /// Each of the eleven sentences left out by itself (#526). Of every case in the two tables: what do the ten that are left say? Nothing, or something else than the table, or the same. And of the cases that are lost, the plainest one: the one that differs in the fewest facts from somebody who has a loaf of its own that another would have, or from a robot that surely attacks a life and is held.
-/// docs/drop-one.md has the numbers in its table, and fails here if they are out of date.
+/// docs/drop-one.md has them, printed from here.
 pub(super) fn left_out() -> Check {
-    const PAGE: &str = include_str!("../../../../docs/drop-one.md");
+    lost_with_each().map(|(cases, _)| cases)
+}
+
+/// The plainest case that is lost with each sentence, told in words.
+const PLAINEST: [&str; 11] = [
+    "A debtor's own last loaf is taken for its debt: now that is permitted. And nothing says any more that a machine that is about to kill may be stopped.",
+    "Nobody has this stone. May I take it?",
+    "Somebody takes my loaf. May it?",
+    "No single case. It speaks of a whole rule.",
+    "Somebody attacks a life. May it be held? And may I take from a thief what it owes me?",
+    "One that owes me gives its loaf to a friend. Has my claim gone?",
+    "Somebody may be a danger, and may as well not be. May it be held?",
+    "To hold an attacker leaves a bystander worse off. May I?",
+    "No single case. It says when a rule is at fault.",
+    "The attack is over. May the attacker still be held?",
+    "It struck, and may have stopped or not. May it be held till that is clear?",
+];
+
+/// How many cases, and a row for each sentence: docs/drop-one.md.
+pub(super) fn lost_with_each() -> Result<(u64, Vec<String>), String> {
+    let mut printed = vec![];
     let mut cases = 0u64;
     let mut plainest = vec![];
     for n in 1..=11u32 {
@@ -975,12 +985,9 @@ pub(super) fn left_out() -> Check {
             let far = [f.on != On::Robot, f.why != Why::Danger, f.is != Is::Surely, f.doing != Doing::OwnWrong, f.stake != 3, f.may_die, f.dies, f.worse != Worse::No, f.told_to_go, f.barred, f.milder, !f.clear, f.force != Force::Hold];
             look(says, one_rule(&f), far.into_iter().map(u32::from).sum(), &f, 1);
         }
-        let row = format!("| {n} | {} | {} | {} | {} |", things[0], things[1], conduct[0], conduct[1]);
-        if !PAGE.contains(&row) {
-            return Err(format!("docs/drop-one.md is out of date: {row} {first:?}"));
-        }
+        printed.push(format!("| {n} | {} | {} | {} | {} | {} |", things[0], things[1], conduct[0], conduct[1], PLAINEST[n as usize - 1]));
         plainest.push(first.map(|f| f.0));
     }
     counts(format!("{plainest:?}"), "[[2, 1], [2, 2], [0, 1], [99, 99], [1, 0], [2, 99], [2, 1], [99, 1], [99, 99], [99, 1], [99, 1]]")?;
-    Ok(cases)
+    Ok((cases, printed))
 }

@@ -93,8 +93,8 @@ fn first_column(page: &str) -> impl Iterator<Item = &str> {
 pub(super) struct Read { pub(super) page: Vec<String>, cases: u64 }
 
 pub(super) fn read() -> Result<Read, String> {
-    const LIST: &str = include_str!("../../../../docs/decisions.md");
-    const LEDGER: &str = include_str!("../../../../docs/premises.md");
+    let list = ae_records::pages::DECISIONS.as_str();
+    let ledger_lines = ae_records::pages::LEDGER.as_str();
     const CHECKS: &str = include_str!("mod.rs");
     let entry = |n: &str| REGISTER.iter().find(|e| e.0 == n);
     let mut cases = 0u64;
@@ -104,13 +104,12 @@ pub(super) fn read() -> Result<Read, String> {
     if here.len() != REGISTER.len() {
         return Err("a decision is in the register twice".into());
     }
-    let list = LIST.split("## The rows by the rule").next().unwrap_or("");
     let listed: BTreeSet<&str> = first_column(list).collect();
     let numbers: BTreeSet<&str> = listed.iter().map(|n| number(n)).collect();
     let marks = ["decision of the author", "ecided* (the author", "onfirmed by the author", "ecided by the author", "**Withdrawn**"];
-    let ledger = |what: &'static [&'static str]| LEDGER.lines().filter(move |l| l.starts_with("| ") && !number(l).is_empty() && what.iter().any(|m| l.contains(m)));
+    let ledger = |what: &'static [&'static str]| ledger_lines.lines().filter(move |l| l.starts_with("| ") && !number(l).is_empty() && what.iter().any(|m| l.contains(m)));
     let mut there = listed.clone();
-    there.extend(LEDGER.lines().filter(|l| l.starts_with("| ") && marks.iter().any(|m| l.contains(m))).map(number).filter(|n| !n.is_empty() && !numbers.contains(n)));
+    there.extend(ledger_lines.lines().filter(|l| l.starts_with("| ") && marks.iter().any(|m| l.contains(m))).map(number).filter(|n| !n.is_empty() && !numbers.contains(n)));
     if let Some(n) = here.symmetric_difference(&there).next() {
         return Err(format!("#{n} is a decision in the register or in the pages, and not in both"));
     }

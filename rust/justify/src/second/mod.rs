@@ -49,7 +49,7 @@ fn bits(m: u32, n: u32) -> impl Iterator<Item = u32> {
     (0..n).filter(move |i| m >> i & 1 == 1)
 }
 
-fn fail<T: std::fmt::Debug>(what: &str, case: T) -> Check {
+fn fail<T: std::fmt::Debug, R>(what: &str, case: T) -> Result<R, String> {
     Err(format!("{what}: {case:?}"))
 }
 
