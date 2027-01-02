@@ -27768,3 +27768,17 @@ theorem nothing_answers {R : Type} (may_kill : R → Prop) (did has_mine : R →
   fun k => (answered r k).elim nothing not_mine
 
 end AE.DidNothing
+
+/-! ## Two critics, a little nearer (#606) -/
+
+namespace AE.TwoCritics
+
+/-- **The defender is as free**: if to stop an act takes force, and no force is allowed, then no act may be stopped; not a defence, and not an attack either. -/
+theorem the_defender_is_as_free {A : Type} (allowed force : A → Prop) (stops : A → A → Prop) (to_stop : ∀ s a, stops s a → force s) (no_force : ∀ a, force a → ¬ allowed a) (a : A) : ¬ ∃ s, stops s a ∧ allowed s :=
+  fun h => h.elim fun s k => no_force s (to_stop s a k.1) k.2
+
+/-- **Only if quick**: if whoever has said something may not be silenced, and whoever hasn't may be, then the same one may be silenced just before its first word, and not just after. -/
+theorem only_if_quick {T : Type} (spoken may_silence : T → Prop) (rule : ∀ t, may_silence t ↔ ¬ spoken t) (before after : T) (b : ¬ spoken before) (a : spoken after) : may_silence before ∧ ¬ may_silence after :=
+  ⟨(rule before).2 b, fun m => (rule after).1 m a⟩
+
+end AE.TwoCritics

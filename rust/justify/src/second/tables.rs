@@ -14791,6 +14791,22 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// Two critics, a little nearer (#606). Four acts: to attack, to ward that off, to help somebody ward it off, to strike when it is over. A rule says of each whether it is wrong, and whether others may stop it.
+/// How many rules let nothing be stopped, and in how many ways they let people be hindered; how many of them call nothing wrong; how many stop just what they call wrong, and how many of those let nothing be stopped; and in which acts ours hinders somebody and "no force" nobody. Then: in how many of the four cases (had it spoken; is it silenced now) a rule by which only whoever has spoken counts tells like losses otherwise.
+pub(super) fn last_two() -> Check {
+    let (wrong, stopped) = (|r: u32| r & 15, |r: u32| r >> 4);
+    let none: Vec<u32> = (0..256).filter(|&r| stopped(r) == 0).collect();
+    let ways: std::collections::BTreeSet<u32> = none.iter().map(|&r| stopped(r)).collect();
+    let free = none.iter().filter(|&&r| wrong(r) == 0).count();
+    let held_to: Vec<u32> = (0..256).filter(|&r| wrong(r) == stopped(r)).collect();
+    let (ours, pacifist) = (0b1001u32 | 0b1001 << 4, 0b1111u32);
+    let part: Vec<u32> = (0..4).filter(|a| (stopped(ours) ^ stopped(pacifist)) >> a & 1 == 1).collect();
+    let silenced = [false, true].map(|spoken| [false, true].map(|silenced| silenced && spoken));
+    let otherwise = (0..2).filter(|&s| silenced[0][s] != silenced[1][s]).count();
+    counts(format!("{} {} {free} {} {} {part:?} {otherwise}", none.len(), ways.len(), held_to.len(), held_to.iter().filter(|&&r| stopped(r) == 0).count()), "16 1 1 16 1 [0, 3] 1")?;
+    Ok(256 + 4)
+}
+
 /// It did nothing (#605). Somebody will die if I do a certain thing. Is what threatens me its own act? Is what I take from it mine? Would I die otherwise? Every rule on which of these eight it is open to me in.
 /// Asked of it: whoever did nothing and has nothing of mine isn't killed for my need; its own act may be met; I don't die for want of what is mine; and nobody is killed where I wouldn't die. How many are left, and how many without each; and what three rivals fail.
 pub(super) fn did_nothing() -> Check {

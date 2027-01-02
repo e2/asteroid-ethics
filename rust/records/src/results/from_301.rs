@@ -49,8 +49,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R1, R13, F7],
         lean: &["any_rule_made_right", "next_generation", "but_for_the_force"],
         shown: "(`AE.Unheard`, any beings and rules); E `ae justify second` (three beings of four kinds: 4096 cases)",
-        see: &[11, 139, 187, 194, 202, 277, 281, 599, 600],
-        see_in: "R8, R9; #11, #139, #187, #194, #202, #277, #281; criticism 9; OF4–OF6; future generations; #599; #600",
+        see: &[11, 139, 187, 194, 202, 277, 281, 599, 600, 606],
+        see_in: "R8, R9; #11, #139, #187, #194, #202, #277, #281; criticism 9; OF4–OF6; future generations; #599; #600; #606",
         full: "301-350",
         ..NONE
     },

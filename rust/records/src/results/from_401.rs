@@ -1195,7 +1195,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R37, R19, R39],
         lean: &["no_more_against", "nothing_against", "ties_need_more", "weighing_passes"],
         shown: "(`AE.BothWays`, any weights); E `ae justify second` (all 512 rules on three weights)",
-        see: &[192, 204, 270, 283, 325, 393, 448, 592, 599],
+        see: &[192, 204, 270, 283, 325, 393, 448, 592, 599, 606],
         also: "criticism 7",
         full: "301-350",
         ..NONE

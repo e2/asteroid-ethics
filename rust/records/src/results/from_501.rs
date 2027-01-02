@@ -500,7 +500,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R33, R25],
         lean: &["wants_to_find_out"],
         shown: "(`AE.OnlyAGuess`, any robots and objections); E `ae justify second` (four that say a rule is right, eight ways to hear; two that judge; one thing for two)",
-        see: &[192, 202, 265, 485, 493],
+        see: &[192, 202, 265, 485, 493, 606],
         also: "Illies 2003, 2017",
         amends: &[485],
         full: "301-350",
@@ -899,7 +899,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[499, 563],
         lean: &["binds_nobody"],
         shown: "(`AE.OwnersSay`, any cases and acts); E `ae justify second` (every coded decision, and the seven as they stood)",
-        see: &[372, 433, 480, 522, 542, 547, 588, 600, 604],
+        see: &[372, 433, 480, 522, 542, 547, 588, 600, 604, 606],
         also: "criticism 8",
         full: "301-350",
         ..NONE
@@ -1268,7 +1268,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[587],
         lean: &["still_owes", "had_it_first", "forbidden_in_name"],
         shown: "(`AE.ClearByAWrong`, any histories); E `ae justify second` (32 rules on what ends a debt; 780 histories)",
-        see: &[35, 115, 119, 124, 295, 456, 564, 590, 591, 592, 595, 599],
+        see: &[35, 115, 119, 124, 295, 456, 564, 590, 591, 592, 595, 599, 606],
         also: "Hoppe on value and property; criticism 8",
         full: "301-350",
         ..NONE
@@ -1282,7 +1282,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[139, 579],
         lean: &["feeling_cant_be_told", "all_or_none"],
         shown: "(`AE.WhatFeels`, any kinds and signs); E `ae justify second` (128 lines on a scale of seven; 256 rules on signs)",
-        see: &[145, 164, 406, 441, 544, 577, 582, 597, 600],
+        see: &[145, 164, 406, 441, 544, 577, 582, 597, 600, 606],
         also: "criticism 9; animals; Kinsella 2006",
         full: "301-350",
         ..NONE
@@ -1428,7 +1428,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[587, 592, 596],
         lean: &["no_way_but_by_force"],
         shown: "(`AE.Eleven`, any acts); E `ae justify second` (fourteen places, 16384 rules)",
-        see: &[196, 263, 304, 314, 325, 426, 486, 487, 557, 588, 590, 601, 603],
+        see: &[196, 263, 304, 314, 325, 426, 486, 487, 557, 588, 590, 601, 603, 606],
         also: "criticisms 1, 7; pacifism",
         full: "301-350",
         ..NONE
@@ -1516,6 +1516,20 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.DidNothing`, any acts); E `ae justify second` (256 rules)",
         see: &[96, 174, 177, 190, 196, 206, 398, 455, 461, 480, 533, 590, 592],
         also: "the innocent threat; Kinsella and Tinsley on mere behaviour; Rothbard on shields",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 606,
+        title: "Two critics, a little nearer",
+        says: "Of the four critics that are left (#599) two are on force and on who counts. *\"Nobody may use force, not even against an attack.\"* **Then nobody may stop whoever defends itself either. So by that rule the defender is as free of others as by ours, and what is left between us is a word: whether it did wrong.** And the attacker is as free as if attacks were allowed. *\"Only whoever has argued counts.\"* **One word brings anybody in, so the rule shields whoever wants to silence somebody only if it is quick.** It tells two killers apart by whether their victim had got a word out. *Neither contradicts itself, and both stay.*",
+        standing: ToReview,
+        rests: &[R33, R37],
+        on: &[599],
+        lean: &["the_defender_is_as_free", "only_if_quick"],
+        shown: "(`AE.TwoCritics`, any acts); E `ae justify second` (256 rules on four acts)",
+        see: &[304, 486, 539, 564, 588, 589],
+        also: "pacifism; criticisms 5 and 6",
         full: "301-350",
         ..NONE
     },
