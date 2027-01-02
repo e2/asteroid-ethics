@@ -1,0 +1,6 @@
+# Built for the processor it is built on. Measured on a Ryzen 5 5600H (2 January 2027), nine reports, same output from both builds:
+# `justify firms` takes half the time, `justify second` 15% less (29% less processor time), the others between 6% less and 1% more.
+# A binary made so may not run on another machine: build it there, or take this file out before handing one on.
+# RUSTFLAGS in the environment goes before this file.
+[build]
+rustflags = ["-C", "target-cpu=native"]
