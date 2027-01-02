@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 220 | only as far as the premises are |
-| Follows, once some other choice is made | 9 | as far as that choice is, and the premises |
-| **A choice of its own** | **19** | **yes** |
+| Follows from the premises alone | 225 | only as far as the premises are |
+| Follows, once some other choice is made | 6 | as far as that choice is, and the premises |
+| **A choice of its own** | **17** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 1 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -21,13 +21,11 @@
 
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
-| #535 | A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on | whoever wakes remembering all of it is the same one, and has moved | 3 |
 | #176 | A threat to do what one may not do voids what is handed over for it | a threat is a word, and an attack begins with the act | 2 |
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
 | #304 | Whoever force kept from ever arguing is answered as if it argued | what was never there can't have been wronged | 2 |
 | #397 | For a death the care is owed that the blow took, as after a maiming | nothing is owed for what nobody is left to lack | 2 |
 | #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
-| #501 | Five things can't be handed on without its being another that argues | whoever goes on feeling or remembering is the same, whatever else was handed on | 2 |
 | #509 | A second theft takes neither standing nor title, and its doer owes what keeps it off | whoever does it again has shown that it doesn't hold back, and loses its standing | 2 |
 | #31 | A disguised proposal that takes over whoever accepts it is an attack on a body | a word that somebody takes up freely is only a word, whatever it hides | 1 |
 | #133 | Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | what a victim lets grow is still the wrongdoer's alone | 1 |
@@ -48,8 +46,8 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 
 | Premise | On it |
 |---|---|
-| R21, settled until changed | 212 |
-| R5, letting go | 208 |
+| R21, settled until changed | 214 |
+| R5, letting go | 209 |
 | R31, acts, not circumstances | 208 |
 | R19, security | 158 |
 | R37, only what tells against it | 148 |
@@ -282,7 +280,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #498, Of two that each chose a part, the one goes that chose the last step | #595 | – | R5, R21, R31 |
 | #499, Leave to destroy is leave, a warning frees no thief, and a deal puts nobody out to die | #498 | – | R5, R21, R31 |
 | #500, Of several that burnt a home each, whoever knowingly burnt the last goes | #498 | – | R5, R21, R31 |
-| #501, Five things can't be handed on without its being another that argues | *a choice of its own* | #501 | R31 |
+| #501, Five things can't be handed on without its being another that argues | #607 | – | R5, R21, R31 |
 | #502, If whoever answers first has nothing to give, the next is asked | #498, #500 | – | R5, R21, R31 |
 | #507, Whoever set something off isn't hurt until it tells how to stop it | *a choice of its own* | #507 | R17, R19, R21, R31 |
 | #508, Of what was poured together each has what it put in, and the loss is the pourer's | – | – | R5, R21, R31, R37 |
@@ -297,18 +295,18 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #527, Of two that fight each is asked by itself: whoever was seen to strike may be held until it is shown that it had to | #185, #372 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #529, A word counts for the occasion it was said for, and of a mind that comes and goes the last clear word counts, as late as one can wait | #181, #208, #292 | – | R5, R13, R17, R19, R21, R31, R37 |
 | #530, Of several of whom one is a danger, only those are held that let themselves be, or that can't be asked and would die otherwise, or the only one left | #170, #181, #185 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
-| #531, If a robot is copied the old one keeps what it had and owed; if nobody can tell which is the old one, they share both | #508, #535 | #535 | R5, R21, R31, R37 |
+| #531, If a robot is copied the old one keeps what it had and owed; if nobody can tell which is the old one, they share both | #508, #535 | – | R5, R21, R31, R37 |
 | #532, A device may do to whoever comes only what a hand might do to each that may come | #156, #349 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #533, What keeps somebody alive while it does nothing isn't taken off it so that it dies; what it would first have to take up or eat may be | #341 | – | R5, R7, R17, R19, R21, R23, R27, R31 |
-| #535, A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on | *a choice of its own* | #535 | R5, R21, R31 |
+| #535, A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on | #607 | – | R5, R21, R31 |
 | #536, A mind that is only stored is a thing; a machine that is switched off and would argue in its own body is asleep | #145, #155 | – | R5, R27, R31, R37 |
 | #537, What was agreed for being late is due as far as it was handed over beforehand, and not if the other made one late | #18, #356 | – | R5, R10, R12, R13, R19, R21, R31, R37 |
 | #538, An owner that silently watches another build in good faith keeps its ground, and owes for what was spent since it saw | #361, #433, #440 | – | R5, R19, R21, R27, R31, R37 |
 | #539, Whoever wants to find out whether its rule is right has to hear everyone, as whoever has found it right does | #485 | #485 | – |
-| #540, A robot cut in two, of which each half goes on, has gone on twice: they share what it had, and each owes all that it owed | #180, #535 | #535 | R5, R7, R19, R21, R27, R31, R37 |
+| #540, A robot cut in two, of which each half goes on, has gone on twice: they share what it had, and each owes all that it owed | #180, #535 | – | R5, R7, R19, R21, R27, R31, R37 |
 | #542, Something is somebody already if what has to be added to it couldn't argue without it | #145, #536 | – | R5, R27, R31, R37 |
 | #543, If one mishap strikes us both, what is mine stays mine unless it would have stopped being mine by what befell me and it alone | #283 | – | R5, R17, R19, R21, R23, R31, R37 |
-| #544, Something is somebody already if it has a body of its own and what has to be added brings none of what can't be handed on: to understand, to hold two things together, to settle | #501, #536 | #501 | R5, R27, R31, R37 |
+| #544, Something is somebody already if it has a body of its own and what has to be added brings none of what can't be handed on: to understand, to hold two things together, to settle | #501, #536 | – | R5, R21, R27, R31, R37 |
 | #545, Whoever could tell that it wouldn't be able to go on the day, and let the owner count on it, goes where one of the two has to; told in time, the owner may not end its other place | #407, #442, #458, #498 | – | R5, R7, R12, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #547, What both did tells them apart no more than what neither did, and the next question is asked | #462 | – | R5, R17, R19, R21, R23, R31, R37 |
 | #548, Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one | #155, #174, #361 | – | R5, R17, R19, R21, R27, R31, R37 |

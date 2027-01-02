@@ -11,7 +11,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R3, R31, F1, F6],
         lean: &["shown_the_same", "to_check_is_enough"],
         shown: "(`AE.Handed`, any cases and any way of answering); E `ae justify second` (all 512 sets, without seals and with them, and the kinds: 81152 cases), [faculties.md](faculties.md)",
-        see: &[147, 158, 175, 188, 206, 208, 292, 309],
+        see: &[147, 158, 175, 188, 206, 208, 292, 309, 607],
         full: "301-350",
         ..NONE
     },
@@ -393,7 +393,7 @@ pub(super) const ROWS: &[Result] = &[
         standing: ToReview,
         rests: &[R5, R21, R25, R31, R37, F6],
         shown: "E `ae justify second` (up to four things and four debts, copied by itself, by a stranger or by a fault, told apart or not: 150 cases)",
-        see: &[138, 175, 483, 501, 508],
+        see: &[138, 175, 483, 501, 508, 607],
         full: "301-350",
         ..NONE
     },
@@ -446,7 +446,7 @@ pub(super) const ROWS: &[Result] = &[
         standing: ToReview,
         rests: &[R5, R21, R25, R31, F6],
         shown: "E `ae justify second` (five ways, wanted, done by a stranger or by a fault: 15 cases, four rules)",
-        see: &[10, 18, 137, 148, 175, 531],
+        see: &[10, 18, 137, 148, 175, 531, 607],
         amends: &[531],
         full: "301-350",
         ..NONE
@@ -1237,7 +1237,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[369],
         lean: &["whoever_comes", "as_if_alone", "a_sum_takes"],
         shown: "(`AE.BecauseOthersAreThere`, any arrivals and numbers); E `ae justify second` (512 rules, 30 orders of arrival)",
-        see: &[251, 295, 319, 320, 582],
+        see: &[251, 295, 319, 320, 582, 607],
         also: "criticism 7; Otsuka; Taurek (not read)",
         amends: &[251],
         stand: &[257, 287, 315, 319, 320, 321, 347, 576, 580],
@@ -1282,7 +1282,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[139, 579],
         lean: &["feeling_cant_be_told", "all_or_none"],
         shown: "(`AE.WhatFeels`, any kinds and signs); E `ae justify second` (128 lines on a scale of seven; 256 rules on signs)",
-        see: &[145, 164, 406, 441, 544, 577, 582, 597, 600, 606],
+        see: &[145, 164, 406, 441, 544, 577, 582, 597, 600, 606, 607],
         also: "criticism 9; animals; Kinsella 2006",
         full: "301-350",
         ..NONE
@@ -1530,6 +1530,19 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.TwoCritics`, any acts); E `ae justify second` (256 rules on four acts)",
         see: &[304, 486, 539, 564, 588, 589],
         also: "pacifism; criticisms 5 and 6",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 607,
+        title: "Still the same one",
+        says: "A robot is copied and the old body destroyed. Has it moved? By #535 no: it has died. *One may say: whoever remembers all of it is the same one.* **Then, if the old one is still there, two are the one, and each can be made to pay for what the other does (R31). Add \"if nobody else remembers it\", and who somebody is turns on what was done to another, perhaps in another town (R5).** And whoever goes on stays who it is, or one gets rid of a debt by changing parts (R21). Of 65536 rules one is left. So #535 follows, and #501: whoever has another settle what it claims has another claim it.",
+        standing: ToReview,
+        rests: &[R5, R21, R25, R31],
+        lean: &["whoever_went_on"],
+        shown: "(`AE.SameOne`, any robots); E `ae justify second` (65536 rules)",
+        see: &[10, 175, 501, 531, 535, 586, 589],
+        also: "Parfit; Locke on memory",
         full: "301-350",
         ..NONE
     },

@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 20 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 18 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,19 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Still the same one (#607). Somebody stands there: did it go on, does it remember, is it of the same parts, and is another there that has the same claim to be the one? Every rule on which of these sixteen is the one that was there.
+/// Asked of it: whoever went on is; not both of two are; and it doesn't turn on whether another is there. How many are left, and how many without each; and what three rivals fail.
+pub(super) fn same_one() -> Check {
+    // bit 0 went on, 1 remembers, 2 same parts, 3 another is there
+    let is = |rule: u32, case: u32| rule >> case & 1 == 1;
+    let asked: [Asks; 3] = [&|r| (0..16).filter(|c| c & 1 == 1).all(|c| is(r, c)), &|r| (8..16).filter(|c| c & 1 == 1).all(|a| (8..16).filter(|c| c & 1 == 0).all(|b| !(is(r, a) && is(r, b)))), &|r| (0..8).all(|c| is(r, c) == is(r, c | 8))];
+    let left = left_by(1 << 16, &asked);
+    let rule = |f: &dyn Fn(u32) -> bool| (0..16u32).filter(|&c| f(c)).map(|c| 1 << c).sum::<u32>();
+    let fails = |r: u32| asked.iter().map(|a| u32::from(!a(r))).collect::<Vec<_>>();
+    counts(format!("{left:?} {:?} {:?} {:?}", fails(rule(&|c| c & 2 != 0)), fails(rule(&|c| c & 2 != 0 && (c & 8 == 0 || c & 1 == 1))), fails(rule(&|c| c & 4 != 0))), "(1, [31, 16, 16]) [1, 1, 0] [1, 0, 1] [1, 1, 0]")?;
+    Ok(1 << 16)
 }
 
 /// Two critics, a little nearer (#606). Four acts: to attack, to ward that off, to help somebody ward it off, to strike when it is over. A rule says of each whether it is wrong, and whether others may stop it.

@@ -921,7 +921,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R25, F6],
         lean: &["key_only", "how_many", "after_notice", "notice_moves_nothing", "stays_stopped", "reaching_back"],
         shown: "(`AE.Keys`, any robots, every length); E `ae justify second` (up to 8 keys; every record of up to 5 lines)",
-        see: &[8, 15, 158, 159, 172],
+        see: &[8, 15, 158, 159, 172, 607],
         also: "good-faith buyers, key revocation, threshold signatures",
         full: "151-200",
         ..NONE

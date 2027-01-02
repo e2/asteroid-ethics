@@ -27782,3 +27782,15 @@ theorem only_if_quick {T : Type} (spoken may_silence : T → Prop) (rule : ∀ t
   ⟨(rule before).2 b, fun m => (rule after).1 m a⟩
 
 end AE.TwoCritics
+
+/-! ## Still the same one (#607) -/
+
+namespace AE.SameOne
+
+/-- **Whoever went on**: `is r other`: `r` is the one that was there, `other` telling whether somebody else is there as well. If whoever went on is it, if of two that are there at once not both are, and if it doesn't turn on whether another is there, then a second one is never it. -/
+theorem whoever_went_on {R : Type} (is : R → Bool → Prop) (first second : R) (went_on : is first true) (not_both : ¬ (is first true ∧ is second true)) (alike : ∀ r, is r true ↔ is r false) (other : Bool) : ¬ is second other := by
+  cases other with
+  | true => exact fun h => not_both ⟨went_on, h⟩
+  | false => exact fun h => not_both ⟨went_on, (alike second).2 h⟩
+
+end AE.SameOne
