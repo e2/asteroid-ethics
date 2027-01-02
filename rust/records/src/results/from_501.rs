@@ -899,7 +899,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[499, 563],
         lean: &["binds_nobody"],
         shown: "(`AE.OwnersSay`, any cases and acts); E `ae justify second` (every coded decision, and the seven as they stood)",
-        see: &[372, 433, 480, 522, 542, 547, 588, 600, 604, 606],
+        see: &[372, 433, 480, 522, 542, 547, 588, 600, 604, 606, 612],
         also: "criticism 8",
         full: "301-350",
         ..NONE
@@ -1040,7 +1040,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[168, 193, 206, 393],
         lean: &["saves_me_too", "no_store_is_enough", "good_to_you_alone"],
         shown: "(`AE.SpareOne`, any robots and things); E `ae justify second` (1060 cases, stores up to six, every fire; two rules)",
-        see: &[242, 323, 391, 438, 492, 493, 528, 563, 592, 593, 594, 596, 603],
+        see: &[242, 323, 391, 438, 492, 493, 528, 563, 592, 593, 594, 596, 603, 612],
         also: "criticism 7; the Lockean proviso",
         amends: &[395, 488],
         stand: &[406, 438, 448, 450, 452, 453, 476, 489, 492, 520, 526, 534, 549],
@@ -1325,7 +1325,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[448, 486, 587, 588],
         lean: &["four_places"],
         shown: "(`AE.TwoCritics`, any rules); E `ae justify second` (128 rules on seven places)",
-        see: &[319, 393, 395, 488, 489, 573, 576, 593, 596, 599, 601, 603, 605],
+        see: &[319, 393, 395, 488, 489, 573, 576, 593, 596, 599, 601, 603, 605, 612],
         also: "criticisms 1, 7, 8",
         full: "301-350",
         ..NONE
@@ -1528,7 +1528,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[599],
         lean: &["the_defender_is_as_free", "only_if_quick"],
         shown: "(`AE.TwoCritics`, any acts); E `ae justify second` (256 rules on four acts)",
-        see: &[304, 486, 539, 564, 588, 589],
+        see: &[304, 486, 539, 564, 588, 589, 612],
         also: "pacifism; criticisms 5 and 6",
         full: "301-350",
         ..NONE
@@ -1600,6 +1600,20 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.LastOfList`, any rules); E `ae justify second` (1024 rules)",
         see: &[133, 135, 169, 186, 244, 284, 408, 455, 485, 493, 507, 509, 582, 595, 597, 602],
         also: "criticism 11",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 612,
+        title: "Who was quicker",
+        says: "*\"What is gone is gone.\"* **Then a thief who is caught with my loaf gives it back, and one who has eaten it owes nothing. I have lost the same. What tells the two apart is who was quicker, and it was the thief.** So like losses are told otherwise (R37), by what the one does that is to be bound (#606). *And the last cup?* **There it is our rule that goes by who was quicker.** The critic's best point: nobody has begun, one is dying, and the other took it first. We answer that whoever comes second loses a chance and no use (R35). *So the cup stays open, and is smaller than it looked.*",
+        standing: ToReview,
+        rests: &[R21, R35, R37],
+        on: &[588, 596, 599],
+        lean: &["the_quick_thief"],
+        shown: "(`AE.Quicker`, any times); E `ae justify second` (five rules in eight cases)",
+        see: &[319, 325, 493, 564, 573, 592, 606],
+        also: "criticisms 1 and 7",
         full: "301-350",
         ..NONE
     },

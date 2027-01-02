@@ -27833,3 +27833,13 @@ theorem an_attacker_says_no {R Rule Act : Type} (agrees : R → Rule → Prop) (
   Classical.byContradiction fun n => (only_by_consent r a n).elim fun u h => says_no u h.1
 
 end AE.LastOfList
+
+/-! ## Who was quicker (#612) -/
+
+namespace AE.Quicker
+
+/-- **The quick thief**: if something is owed only as long as the thing isn't used up, and the thief chooses when to use it up, then at any moment at which it has the thing it can do something after which it owes nothing. -/
+theorem the_quick_thief {S : Type} (owes has gone : S → Prop) (eats : S → S) (only_while_there : ∀ s, owes s → ¬ gone s) (used_up : ∀ s, has s → gone (eats s)) (s : S) (h : has s) : ¬ owes (eats s) :=
+  fun o => only_while_there _ o (used_up s h)
+
+end AE.Quicker

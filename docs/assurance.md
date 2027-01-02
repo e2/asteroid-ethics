@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2496 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2497 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-505 results have a theorem, 537 have a count over cases, and 434 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+506 results have a theorem, 538 have a count over cases, and 435 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -154,6 +154,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | to end what one’s own body gives is to stop giving, which is open to whoever had no part in the other’s being there; whether it is where one had a part, or where a hand must be laid on the other, isn’t settled by that (#609) | `stops_giving` | `ae justify second` | that what a body does of itself is its owner’s doing, as with a machine (#349) | R5, R8, R31, R33, #349 |
 | if nothing that the wrongdoer does itself lowers what it owes, nor what a friend does, nor what only may have happened, then only what surely happened without it does (#610) | `no_way_out_of_it` | `ae justify second` | that what happened can be told apart from what the wrongdoer did | R5, R21, R31, R37, #588, #591 |
 | if a rule binds only whoever agrees to it, then whoever wants to silence another is bound by none; and if standing is lost after some number of wrongs, nothing tells that number from the one before (#611) | `an_attacker_says_no` | `ae justify second` | that the five rivals are the ones that somebody would hold | R5, R19, R31, R33, R37 |
+| a rule by which what is used up is owed for by nobody tells like losses of an owner apart by whether its thief was quicker; title does so nowhere but at the first taking (#612) | `the_quick_thief` | `ae justify second` | that the thief chooses when it uses the thing up | R21, R35, R37, #588, #596, #599 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

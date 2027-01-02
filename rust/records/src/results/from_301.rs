@@ -239,7 +239,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R20, R31, R37],
         lean: &["at_one_number", "more_want_less_guard", "none_by_itself"],
         shown: "(`AE.EnoughForTheOthers`, any numbers); E `ae justify second` (up to six units and seven in want, any amount taken: 168 cases)",
-        see: &[143, 151, 165, 251, 275, 315, 587, 592, 593, 596, 603],
+        see: &[143, 151, 165, 251, 275, 315, 587, 592, 593, 596, 603, 612],
         also: r#"criticism 7; Locke's "enough and as good"; the Lockean proviso"#,
         full: "301-350",
         ..NONE
@@ -315,7 +315,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R14, R20, R25, R33, R39, F3],
         lean: &["need_alone_shuts", "kind_alone_is_title", "other_rules_mix", "two_that_mix"],
         shown: "(`AE.OneMeasure`, any degrees of need); E `ae justify second` (every rule on two kinds of loss and three degrees of need on either side: 262,144 cases)",
-        see: &[204, 275, 283, 287, 315, 317, 321, 322, 324, 596, 599],
+        see: &[204, 275, 283, 287, 315, 317, 321, 322, 324, 596, 599, 612],
         also: "criticisms 5, 7; need first until begun; limits on title",
         full: "301-350",
         ..NONE

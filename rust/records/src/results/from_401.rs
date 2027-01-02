@@ -1289,7 +1289,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R25, R33, R37],
         lean: &["own_test", "no_chance_counts", "title_by_consent", "need_asks_none"],
         shown: "(`AE.WithoutConsent`, any robots and wants); E `ae justify second` (all 256 accounts of whose loss counts)",
-        see: &[8, 186, 217, 393, 449, 450, 485, 492, 611],
+        see: &[8, 186, 217, 393, 449, 450, 485, 492, 611, 612],
         also: "criticisms 1, 7",
         amends: &[450, 485],
         full: "301-350",

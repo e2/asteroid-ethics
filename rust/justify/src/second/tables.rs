@@ -14791,6 +14791,31 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// Who was quicker (#612). Four pairs of cases that differ only in who was quicker: of two that reach for what nobody has, one dying and one not, which has it; a stolen loaf, eaten before the thief is caught or not; somebody silenced before its first word or after; and an attack, stopped before it is over or not.
+/// For five rules, in how many of the four pairs the one that loses is told otherwise: title with liability, title where what is gone is gone, need first at the outset, only who has spoken counts, and no force.
+pub(super) fn quicker() -> Check {
+    #[derive(Clone, Copy)]
+    struct Rule {
+        need_at_the_outset: bool,
+        owes_for_what_is_gone: bool,
+        only_who_has_spoken: bool,
+        force: bool,
+    }
+    // whether the one that loses has something to say for itself; `quick`: the other was quicker
+    let told = |r: Rule, pair: u32, quick: bool| match pair {
+        0 => r.need_at_the_outset || !quick,
+        1 => r.owes_for_what_is_gone || !quick,
+        2 => !r.only_who_has_spoken || !quick,
+        // an attack that is over is answered by what is owed, and one that isn't by force as well
+        _ => r.owes_for_what_is_gone || (r.force && !quick),
+    };
+    let title = Rule { need_at_the_outset: false, owes_for_what_is_gone: true, only_who_has_spoken: false, force: true };
+    let rules = [title, Rule { owes_for_what_is_gone: false, ..title }, Rule { need_at_the_outset: true, ..title }, Rule { need_at_the_outset: true, only_who_has_spoken: true, ..title }, Rule { need_at_the_outset: true, force: false, ..title }];
+    let otherwise = rules.map(|r| (0..4).filter(|&p| told(r, p, true) != told(r, p, false)).count());
+    counts(format!("{otherwise:?}"), "[1, 3, 0, 1, 0]")?;
+    Ok(5 * 8)
+}
+
 /// The last of the list (#611). Is standing lost after the first, second, third, fourth wrong, or any? Is a held attacker let go: does its victim agree, is somebody else in danger and unwarned? May somebody be stopped on a doubt about the norm? Every rule on these: four, four and two bits.
 /// Asked of it: one wrong outlaws nobody; what speaks for one number speaks for the next; who is held for nobody goes; whoever is in danger and not warned has a say; and nobody is stopped on such a doubt, whichever of the two norms one doubts. How many are left, and how many without each.
 pub(super) fn last_of_list() -> Check {
