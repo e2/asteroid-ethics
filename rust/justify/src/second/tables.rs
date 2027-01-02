@@ -14791,6 +14791,17 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// Out of my hand (#616). Somebody has what it surely never needs, and somebody else surely dies without it. May it be taken from the table, and out of the hand? Every rule on these two.
+/// Asked of it: that nobody is touched that did nothing (R31, #605), and that the owner can't step round it by taking the thing in its hand (#563). How many rules are left, and how many without each; and which.
+pub(super) fn out_of_hand() -> Check {
+    let (table, hand) = (|r: u32| r & 1 == 1, |r: u32| r & 2 == 2);
+    let asked: [Asks; 2] = [&|r| !hand(r), &|r| !table(r) || hand(r)];
+    let left = left_by(1 << 2, &asked);
+    let which: Vec<u32> = (0..4).filter(|&r| asked.iter().all(|a| a(r))).collect();
+    counts(format!("{left:?} {which:?}"), "(1, [3, 2]) [0]")?;
+    Ok(1 << 2)
+}
+
 /// Let go (#615). May somebody that did a wrong be pressed until it does something? Hands round a throat; a device of its own that runs, and it surely can turn it off; the same, and it may not be able to; a wound that it left open; and a debt. Every rule on these five.
 /// Asked of it: that an attacker may be pressed to let go (#196); that what a machine does is its owner's doing, so that the device is as the hands (#349); that nobody is pressed who may have no way to end it (#582); and that nobody is made to work, for a wound or for a debt (#355).
 /// How many rules are left, and how many without each; and whether #507's is among those left without the second.

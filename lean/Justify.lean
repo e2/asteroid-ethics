@@ -27853,3 +27853,13 @@ theorem a_switch_is_a_grip {C : Type} (doing ends_it pressed runs : C → Prop) 
   attacker c (machine c r) e
 
 end AE.LetGo
+
+/-! ## Out of my hand (#616) -/
+
+namespace AE.OutOfHand
+
+/-- **Want makes the wrong**: if what somebody has in hand may be taken from it exactly when somebody else is in want, and nobody may be touched but for something of its own doing, then somebody that did the same in both cases is touched in neither. So whoever lets want open a hand has to let somebody be touched for what it had no part in. -/
+theorem want_makes_the_wrong {D : Type} (touched : D → Bool → Prop) (own_doing : ∀ d, touched d true → touched d false) (no_want : ∀ d, ¬ touched d false) (d : D) : ¬ touched d true :=
+  fun t => no_want d (own_doing d t)
+
+end AE.OutOfHand

@@ -903,7 +903,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R19, R23, R24, R31, R36, F9],
         lean: &["lasts", "no_matter_what", "yielding_cuts", "need_first_meets", "reads_want"],
         shown: "(`AE.Begun`, any robots, happenings and lengths); E `ae justify second` (five rules, every record of up to five entries, whoever argues: 186620 cases)",
-        see: &[79, 126, 143, 195, 237, 239, 240, 262, 263, 264, 269, 270],
+        see: &[79, 126, 143, 195, 237, 239, 240, 262, 263, 264, 269, 270, 616],
         also: "criticisms 2, 7; Waldron; Locke's proviso",
         amends: &[240, 269],
         full: "251-300",

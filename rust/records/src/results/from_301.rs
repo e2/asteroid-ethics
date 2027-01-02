@@ -239,7 +239,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R20, R31, R37],
         lean: &["at_one_number", "more_want_less_guard", "none_by_itself"],
         shown: "(`AE.EnoughForTheOthers`, any numbers); E `ae justify second` (up to six units and seven in want, any amount taken: 168 cases)",
-        see: &[143, 151, 165, 251, 275, 315, 587, 592, 593, 596, 603, 612],
+        see: &[143, 151, 165, 251, 275, 315, 587, 592, 593, 596, 603, 612, 616],
         also: r#"criticism 7; Locke's "enough and as good"; the Lockean proviso"#,
         full: "301-350",
         ..NONE
@@ -1210,7 +1210,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R19, R25, R33, R37],
         lean: &["idle_unless", "who_ends_names_a_loss", "term_cuts_its_defence", "finish_what_one_needs"],
         shown: "(`AE.Unless`, any losses and whatever comes about); E `ae justify second` (all 16384 rules on seven things that may come about, with a thing that can be spared or not; eleven rules that have been held: 16401 cases)",
-        see: &[78, 126, 129, 193, 263, 276, 283, 294, 312, 313, 315, 321, 322, 323, 327, 388, 389, 391, 392, 592],
+        see: &[78, 126, 129, 193, 263, 276, 283, 294, 312, 313, 315, 321, 322, 323, 327, 388, 389, 391, 392, 592, 616],
         also: "criticisms 1 and 7",
         amends: &[283, 322, 392],
         full: "301-350",
