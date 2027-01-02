@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2485 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2486 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-495 results have a theorem, 527 have a count over cases, and 424 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+496 results have a theorem, 528 have a count over cases, and 425 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -144,6 +144,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | of the eleven premises that hadn’t been asked place by place two bring in a critic that wasn’t met before: that no force may be used against an attack either, and that only whoever has argued already counts; the others follow from what is granted, or are refused with one of the six (#599) | `no_way_but_by_force` | `ae justify second`: fourteen places, 16384 rules | which places there are, and what settles each, was read from the results | R17, R19, R21, R25, R33, R37, #587, #592, #596 |
 | whoever would have come to argue if it had been let be and cared for can be kept from it by what is done to it, and nobody else can; so what somebody could build into a thing doesn’t make a drone of it, and a being whose course is known and doesn’t lead to arguing is a good, also if it moves (#600) | `nobody_was_kept`, `kept_only_who_would` | `ae justify second`: 256 rules on what others can tell | that no animal was seen to take or turn down a proposal; that care builds nothing in | R8, R25, R31, R37, #304, #307 |
 | a rule by which only what is in somebody’s hand is safe lets others take what it can’t be heard without, and so fails with being heard, if arguing takes more than a body; what is left of it is a rule on what can be spared (#601) | `a_bare_body_isnt_enough` | `ae justify second`: 16 rules | that arguing takes room, air and something to live on (F3) | R33, R37, F3, #448 |
+| if whatever an act would take from one that can’t be asked it would surely lose as well if left alone, then nothing tells against the act; so it isn’t forbidden, and where it said no, or may end worse off, or something milder does as well, it is (#602) | `nothing_to_say` | `ae justify second`: 256 rules | that what each would bring is known to others; that a no which nobody could see isn’t counted | R19, R25, R33, R37 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

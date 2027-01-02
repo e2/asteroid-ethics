@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 25 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 23 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,24 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Nothing to say against it (#602). Somebody can't be asked. Did it say no before? Would it surely end no worse off than if left alone? Would something milder surely do as well? Every rule on which of these eight may be touched.
+/// Asked of it: a no holds; what nothing tells against isn't forbidden; what may leave it worse off is; and so is more than was needed. How many are left, and how many without each; and which of these #181's two rivals fail.
+pub(super) fn unasked_ground() -> Check {
+    let may = |rule: u32, no: u32, sure: u32, milder: u32| rule >> (no | sure << 1 | milder << 2) & 1 == 1;
+    let both = [0, 1];
+    let asked: [Asks; 4] = [
+        &|r| both.iter().all(|&s| both.iter().all(|&m| !may(r, 1, s, m))),
+        &|r| may(r, 0, 1, 0),
+        &|r| both.iter().all(|&m| !may(r, 0, 0, m)),
+        &|r| both.iter().all(|&s| !may(r, 0, s, 1)),
+    ];
+    let left = left_by(1 << 8, &asked);
+    let fails = |r: u32| asked.iter().map(|a| u32::from(!a(r))).collect::<Vec<_>>();
+    let unless_no = (0..8u32).filter(|c| c & 1 == 0).map(|c| 1 << c).sum::<u32>();
+    counts(format!("{left:?} {:?} {:?}", fails(0), fails(unless_no)), "(1, [16, 2, 2, 2]) [0, 1, 0, 0] [0, 0, 1, 1]")?;
+    Ok(1 << 8)
 }
 
 /// Pull the plug (#601). A thing is in somebody's hand or not, and that one can be heard without it or not. Every rule on which of these four are safe from others.

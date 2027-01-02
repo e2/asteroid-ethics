@@ -154,7 +154,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R19, R24, R25, R27, F4],
         lean: &["gap_fixed", "bar_all", "bar_none", "more_known", "doubt_refuses", "any_time", "till_then", "never_back", "alone_fails", "wear_safe", "yield_no_claim", "stay_claims"],
         shown: "(`AE.Gap`)",
-        see: &[112],
+        see: &[112, 602],
         also: "criticism 8; occupancy and use (Carson, KC3); rights to cross open land",
         full: "101-150",
         ..NONE
@@ -665,7 +665,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R20, R25, R31, C12],
         lean: &["disaster", "everyone_fails", "neglect_only", "bystander", "joining"],
         shown: "(`AE.Duty`, any robots and happenings)",
-        see: &[26, 40, 138, 154, 600],
+        see: &[26, 40, 138, 154, 600, 602],
         also: "positive duties, rescue; Kinsella on unchosen obligations; negligence",
         full: "151-200",
         ..NONE
@@ -999,8 +999,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R18, R19, R25, R31],
         lean: &["unasked_only", "unasked_meets", "own_sake", "ask_first", "light_touch", "grave_sure", "sure_saves_nobody", "cant_tell"],
         shown: "(`AE.Unasked`, any acts, losses and ways things may be); E `ae justify second` (three acts, two ways, two kinds of loss, every permission)",
-        see: &[82, 113, 156, 167, 168, 174],
-        see_in: "open question 025; #82, #113, #156, #167, #168, #174; rescue, implied consent and *negotiorum gestio* (KG4)",
+        see: &[82, 113, 156, 167, 168, 174, 602],
+        see_in: "open question 025; #82, #113, #156, #167, #168, #174; rescue, implied consent and *negotiorum gestio* (KG4); #602",
         full: "151-200",
         ..NONE
     },
@@ -1064,8 +1064,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R18, R19, R25, R31],
         lean: &["sure_word_empties", "content_empties", "cry_iff", "saves_nothing", "answer_ends", "unclear_changes_nothing", "clear_word"],
         shown: "(`AE.Cry`, any acts, losses and ways things may be); E `ae justify second` (three ways things may be, every danger, word and answer; every run of five words)",
-        see: &[115, 156, 167, 181, 185],
-        see_in: "open question 025; #115, #156, #167, #181, #185; refusal of treatment, suicide",
+        see: &[115, 156, 167, 181, 185, 602],
+        see_in: "open question 025; #115, #156, #167, #181, #185; refusal of treatment, suicide; #602",
         full: "151-200",
         ..NONE
     },
@@ -1198,8 +1198,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R34, R35, R36, F1, F4, F6],
         lean: &["defence_clash", "heard_open", "defence_open", "late_unheard", "no_choice", "from_the_start", "meanwhile_clash", "meanwhile_open"],
         shown: "(`AE.Road`, any robots, things and conduct); E `ae justify second` (all 1260 cases, as written and repaired)",
-        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 599],
-        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599",
+        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599],
+        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595",
         amends: &[194],
         full: "151-200",
         ..NONE

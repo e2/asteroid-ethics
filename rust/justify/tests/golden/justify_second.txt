@@ -444,7 +444,7 @@ results proved in Lean, written a second time and tested over small cases
   a number can't be found                          #577        holds in all 132300 cases
   the same bar for everybody                       #579        holds in all 416 cases
   likelier than you                                #580        holds in all 6561 cases
-  what shuts the rivals                            #581        holds in all 2528 cases
+  what shuts the rivals                            #581        holds in all 2544 cases
   sure, or maybe                                   #582        holds in all 524 cases
   shown that one should ask                        #583        holds in all 4144 cases
   only words                                       #584        holds in all 4150 cases
@@ -465,6 +465,7 @@ results proved in Lean, written a second time and tested over small cases
   the other eleven                                 #599        holds in all 16384 cases
   what becomes of it by itself                     #600        holds in all 256 cases
   pull the plug                                    #601        holds in all 16 cases
+  nothing to say against it                        #602        holds in all 256 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

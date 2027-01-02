@@ -22,7 +22,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R37],
         lean: &["owned_leaves_none", "answers_everywhere", "could_have_stopped"],
         shown: "(`AE.CoreJoined`, any places, robots, situations and grounds); E `ae justify second` (7326 cases, eleven sentences in three wordings, beside both tables: 21978)",
-        see: &[62, 113, 154, 157, 164, 167, 193, 196, 204, 237, 292, 339, 341, 345, 346, 396],
+        see: &[62, 113, 154, 157, 164, 167, 193, 196, 204, 237, 292, 339, 341, 345, 346, 396, 602],
         also: "criticism 2",
         full: "301-350",
         ..NONE

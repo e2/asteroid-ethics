@@ -27727,3 +27727,13 @@ theorem a_bare_body_isnt_enough {R T : Type} (in_hand needs : R → T → Prop) 
   fun heard => f3.elim fun r h => h.elim fun t k => heard r t ((only_bodies r t).2 k.2) k.1
 
 end AE.Plug
+
+/-! ## Nothing to say against it (#602) -/
+
+namespace AE.Unasked
+
+/-- **Nothing to say**: if somebody would lose by being left alone whatever it may lose by the act, in every way that things may be, then nothing tells against the act rather than against leaving it; so if only that can forbid it, it isn't forbidden. A touch may be among the losses. -/
+theorem nothing_to_say {C L : Type} (act left : C → L → Prop) (forbidden : Prop) (sure : ∀ c l, act c l → left c l) (needs_an_answer : forbidden → ∃ c l, act c l ∧ ¬ left c l) : ¬ forbidden :=
+  fun f => (needs_an_answer f).elim fun c h => h.elim fun l k => k.2 (sure c l k.1)
+
+end AE.Unasked

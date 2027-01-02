@@ -270,7 +270,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R21, R25, R31, C12],
         lean: &["only_word", "silence_rival", "unknowing_too", "word_saves", "stays_unshown"],
         shown: "(`AE.Quiet`); E `ae justify second` (all 256 rules; every history of up to seven acts: 22101 cases)",
-        see: &[15, 67, 69, 81, 115, 133, 217],
+        see: &[15, 67, 69, 81, 115, 133, 217, 602],
         also: "question 017; criticism 8; prescription, adverse possession, acquiescence, laches",
         full: "201-250",
         ..NONE
