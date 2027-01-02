@@ -1096,7 +1096,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R7_2, R21, R25, R31],
         lean: &["one_answer", "no_feud"],
         shown: "(`AE.WhatIsLeft`, any questions and readings); E `ae justify second` (the ten conventions of #153 as settled, three of them either way, each settled one turned back, every history of up to five events)",
-        see: &[51, 53, 114, 129, 139, 153, 155, 167, 180, 340, 345, 356, 358, 361, 365, 367, 370, 375, 383],
+        see: &[51, 53, 114, 129, 139, 153, 155, 167, 180, 340, 345, 356, 358, 361, 365, 367, 370, 375, 383, 614],
         also: "C1–C15; criticism 8",
         full: "301-350",
         ..NONE

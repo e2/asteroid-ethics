@@ -1040,7 +1040,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R8, R17, R18, R19, R21, R31, R33, F1],
         lean: &["not_both", "put_there", "one_rule"],
         shown: "(`AE.Within`, any robots); E `ae justify second` (who is inside, how it came, guardian or not, whether it could live outside, is left worse, would be taken: the table of #248 beside the rule for bodies: 76 cases, they part in 20)",
-        see: &[18, 60, 139, 146, 157, 163, 188, 189, 193, 206, 210, 237, 247, 248, 257, 609, 611],
+        see: &[18, 60, 139, 146, 157, 163, 188, 189, 193, 206, 210, 237, 247, 248, 257, 609, 611, 614],
         also: "question 010; criticisms 2, 9; AR4; Block's evictionism; pregnancy, hosted minds",
         full: "251-300",
         ..NONE

@@ -7,10 +7,10 @@
 | Decisions in use | How many | A gap? |
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
-| A convention: several answers pass, and people may agree on any | 2 | no |
+| A convention: several answers pass, and people may agree on any | 3 | no |
 | Follows from the premises alone | 241 | only as far as the premises are |
 | Follows, once some other choice is made | 2 | as far as that choice is, and the premises |
-| **A choice of its own** | **5** | **yes** |
+| **A choice of its own** | **4** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 0 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -23,7 +23,6 @@
 |---|---|---|---|
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
 | #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
-| #133 | Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | what a victim lets grow is still the wrongdoer's alone | 1 |
 | #186 | A no that may be panic is overruled only where the danger is sure | a no is a no, however muddled | 1 |
 | #507 | Whoever set something off isn't hurt until it tells how to stop it | whoever did a wrong may be made to act, so as to undo it | 1 |
 
@@ -33,8 +32,8 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 
 | Premise | On it |
 |---|---|
-| R21, settled until changed | 216 |
-| R5, letting go | 214 |
+| R21, settled until changed | 215 |
+| R5, letting go | 213 |
 | R31, acts, not circumstances | 211 |
 | R19, security | 166 |
 | R37, only what tells against it | 153 |
@@ -59,7 +58,6 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 |---|---|---|---|
 | #31, A disguised proposal that takes over whoever accepts it is an attack on a body | #608 | – | R5, R10, R21 |
 | #131, Whoever attacked a life may be held, whether or not it killed | #128, #130 | – | R5, R17, R19, R21, R31 |
-| #133, Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | *a choice of its own* | #133 | R5, R21 |
 | #135, A held attacker is let go when its victim agrees and everybody else in danger is warned | #594 | – | R5, R17, R19, R21, R31, R37 |
 | #145, Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good | #589 | – | R5, R27, R31, R37 |
 | #146, A stranger is struck only if it is armed, was asked, didn't stand down, and nothing less stops it | #150 | – | R5, R17, R19, R21, R27, R31, R37 |

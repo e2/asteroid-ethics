@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 59 | 46 |
 | **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 62 | 71 |
-| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 130 | 117 |
+| **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 129 | 117 |
 | **Told** | Only what others can tell counts. | R25 | 87 | 39 |
 | **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R17, R19, R27, R30, R26 | 41 | 23 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 20 | 0 |
@@ -42,7 +42,7 @@
 
 ## Which of them matter
 
-248 shape the model, 2 are conventions, and 38 say how something is told.
+247 shape the model, 3 are conventions, and 38 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -126,7 +126,7 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 |---|---|---|
 | #31 | A disguised proposal that takes over whoever accepts it is an attack on a body | Heard |
 | #131 | Whoever attacked a life may be held, whether or not it killed | Heard, Told |
-| #133 | Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | Acts |
+| #133 | Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | a convention |
 | #135 | A held attacker is let go when its victim agrees and everybody else in danger is warned | Heard, Told |
 | #145 | Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good | Heard |
 | #146 | A stranger is struck only if it is armed, was asked, didn't stand down, and nothing less stops it | Told, Least |

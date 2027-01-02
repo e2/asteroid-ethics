@@ -30,8 +30,8 @@ pub const ALL: &[Decision] = &[
     },
     Decision {
         of: "133",
-        weight: Shapes,
-        serves: &[Acts],
+        weight: Convention,
+        serves: &[],
         short: "Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed",
         ..NONE
     },

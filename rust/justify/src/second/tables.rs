@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 5 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 4 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,15 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Settled beforehand (#614). The five choices that were left: may a loss grow at the wrongdoer's cost, a no that may be panic, a body within a body, whoever set something off, and what it is to have found something.
+/// Of each: whether an answer to it silences somebody, and whether those it is about can settle it between them beforehand. A convention is what silences nobody and can be settled so. Which are?
+pub(super) fn beforehand() -> Check {
+    let all: [(u32, bool, bool); 5] = [(133, false, true), (186, true, true), (284, true, false), (485, false, false), (507, true, false)];
+    let conventions: Vec<u32> = all.iter().filter(|c| !c.1 && c.2).map(|c| c.0).collect();
+    counts(format!("{conventions:?}"), "[133]")?;
+    Ok(5)
 }
 
 /// Why it took so long (#613). Ten choices whose grounds were there long before anybody saw them: the decision, the result at which its ground was there, and the one at which it was seen.

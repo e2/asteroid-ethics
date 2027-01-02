@@ -22,7 +22,6 @@ use Ground::*;
 pub const ALL: &[(&str, Ground)] = &[
     ("31", By(&[608])),
     ("131", By(&[128, 130])),
-    ("133", Own("what a victim lets grow is still the wrongdoer's alone")),
     ("135", By(&[594])),
     ("145", By(&[589])),
     ("146", By(&[150])),
@@ -332,11 +331,10 @@ pub enum OnItsSide {
 
 /// The choices that are left, each with the result up to which its rival was asked, and with what of ours speaks for that rival (#613).
 pub const ASKED: &[(&str, u32, OnItsSide, &str)] = &[
-    ("133", 613, OnItsSide::Premise(R31), "to leave something undone isn't to do something"),
-    ("186", 613, OnItsSide::Result(582), "if it was its word, one acts against somebody that did no wrong without being sure"),
-    ("284", 613, OnItsSide::Result(349), "whoever let somebody in supplies it until it can live elsewhere, and a hand on it kills"),
-    ("485", 613, OnItsSide::AWord, "what it is to have found something"),
-    ("507", 613, OnItsSide::Result(196), "it could end the force at any moment, by telling"),
+    ("186", 614, OnItsSide::Result(582), "if it was its word, one acts against somebody that did no wrong without being sure"),
+    ("284", 614, OnItsSide::Result(349), "whoever let somebody in supplies it until it can live elsewhere, and a hand on it kills"),
+    ("485", 614, OnItsSide::AWord, "what it is to have found something"),
+    ("507", 614, OnItsSide::Result(196), "it could end the force at any moment, by telling"),
 ];
 
 /// Plain cases, and what results say of them (#613): where a later one says otherwise than an earlier one, some later result has to say that it amends the earlier.

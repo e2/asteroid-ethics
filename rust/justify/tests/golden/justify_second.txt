@@ -442,7 +442,7 @@ results proved in Lean, written a second time and tested over small cases
   the granary attacked                             #575        holds in all 301 cases
   what keeps nobody alive                          #576        holds in all 28 cases
   a number can't be found                          #577        holds in all 132300 cases
-  the same bar for everybody                       #579        holds in all 416 cases
+  the same bar for everybody                       #579        holds in all 415 cases
   likelier than you                                #580        holds in all 6561 cases
   what shuts the rivals                            #581        holds in all 2604 cases
   sure, or maybe                                   #582        holds in all 524 cases
@@ -477,6 +477,7 @@ results proved in Lean, written a second time and tested over small cases
   the last of the list                             #611        holds in all 1024 cases
   who was quicker                                  #612        holds in all 40 cases
   why it took so long                              #613        holds in all 10 cases
+  settled beforehand                               #614        holds in all 5 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

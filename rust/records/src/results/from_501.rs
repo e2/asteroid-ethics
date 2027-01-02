@@ -79,7 +79,7 @@ pub(super) const ROWS: &[Result] = &[
         standing: Reviewed,
         rests: &[R17, R19, R21, R31, R33],
         shown: "E `ae justify second` (who set it off, what it knows, what others can tell, where the code is, what taking it costs: 32 cases, five rules)",
-        see: &[146, 155, 166, 169, 311, 355, 361, 461, 481, 501, 504, 611],
+        see: &[146, 155, 166, 169, 311, 355, 361, 461, 481, 501, 504, 611, 614],
         also: "torture",
         full: "301-350",
         ..NONE
@@ -1598,7 +1598,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R19, R31, R33, R37],
         lean: &["an_attacker_says_no"],
         shown: "(`AE.LastOfList`, any rules); E `ae justify second` (1024 rules)",
-        see: &[133, 135, 169, 186, 244, 284, 408, 455, 485, 493, 507, 509, 582, 595, 597, 602, 613],
+        see: &[133, 135, 169, 186, 244, 284, 408, 455, 485, 493, 507, 509, 582, 595, 597, 602, 613, 614],
         also: "criticism 11",
         full: "301-350",
         ..NONE
@@ -1626,8 +1626,22 @@ pub(super) const ROWS: &[Result] = &[
         on: &[],
         lean: &[],
         shown: "E `ae records check` (four rules); `ae justify second` (what the first would have found, and when)",
-        see: &[546, 564, 578, 581, 599, 611],
+        see: &[546, 564, 578, 581, 599, 611, 614],
         also: "regression tests; stale caches",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 614,
+        title: "Settled beforehand, or not at all",
+        says: "**What a victim is owed for a loss that it let grow is a convention** (#133; the author, 2 January 2027). Its rival: it is owed the whole. Either passes every test, nobody is silenced by either, and two can settle it between them before anything happens. So it is no choice on what is right. *Where nobody said anything, #133 stands as the default:* the lesser of the loss and what stopping it would have cost. **Four choices are left:** #186, #284, #485, #507. *A word said beforehand could settle #186 as well,* whether a muddled no counts. That is proposed, and not adopted.",
+        standing: ToReview,
+        rests: &[],
+        on: &[133, 611],
+        lean: &[],
+        shown: "E `ae records check`; `ae justify second` (who can settle it, and who is silenced, in five choices)",
+        see: &[186, 284, 384, 507, 613],
+        also: "C12; mitigation of damages",
         full: "301-350",
         ..NONE
     },
