@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 26 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 25 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,17 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Lent is lent, also what one reasons with (#598). The part is one's own or lent; another would do or not; its time is up or not. Every rule on when it goes back. Asked of it: that nobody is silenced (R33); that what nobody lent goes to nobody (R5); that a leave holds while it runs; and that no claim ends by another's use (R21).
+/// How many rules are left, and how many without each of these.
+pub(super) fn lent_part() -> Check {
+    // bits of a case: 1 it was lent, 2 another would do, 4 the time is up
+    let back = |rule: u32, case: u32| rule >> case & 1 == 1;
+    let none = |rule: u32, of: fn(u32) -> bool| (0..8).filter(|&c| of(c)).all(|c| !back(rule, c));
+    let left = left_by(1 << 8, &[&|r| none(r, |c| c & 2 == 0), &|r| none(r, |c| c & 1 == 0), &|r| none(r, |c| c & 4 == 0), &|r| back(r, 7)]);
+    counts(format!("{left:?}"), "(1, [2, 2, 2, 2])")?;
+    Ok(1 << 8)
 }
 
 /// How alike, and how careful (#597). First: a being has something that is known to rule arguing out, or not, and differs from one that turned out to argue in nothing up to five things. Every rule on which of these twelve are protected. Asked of it: that how many differences there are makes no difference, as long as there are some; that one who turned out to argue in spite of a difference is covered; that nothing known to be unable is, or nobody could eat; and that whoever is alike in everything is.

@@ -1143,7 +1143,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R18, R33, C15],
         lean: &["somebody_stands", "another_will_do", "keeps_one", "repair_opens"],
         shown: "(`AE.Lent`, any robots and parts); E `ae justify second` (three rules on lent parts, every start with up to three own, lent and in the shop, five steps on: 1893 cases)",
-        see: &[37, 82, 115, 119, 129, 145, 148, 157, 180, 188, 206, 290],
+        see: &[37, 82, 115, 119, 129, 145, 148, 157, 180, 188, 206, 290, 598],
         also: "criticism 9; testimony, transhumanism",
         full: "251-300",
         ..NONE

@@ -27681,3 +27681,13 @@ theorem no_degree (rule : Nat → Prop) (m : Nat) (next : ∀ n, m ≤ n → (ru
   | step h ih => exact (next _ h).symm.trans ih
 
 end AE.Degrees
+
+/-! ## Lent is lent, also what one reasons with (#598) -/
+
+namespace AE.LentPart
+
+/-- **No longer than its ground**: a thing is its owner's, and goes back to it unless something keeps it where it is. If only being heard may keep it, it stays exactly where its holder couldn't be heard without it. -/
+theorem no_longer_than_its_ground {C : Type} (back silenced : C → Prop) (heard : ∀ c, back c → ¬ silenced c) (title : ∀ c, ¬ silenced c → back c) (c : C) : back c ↔ ¬ silenced c :=
+  ⟨heard c, title c⟩
+
+end AE.LentPart

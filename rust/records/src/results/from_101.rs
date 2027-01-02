@@ -690,7 +690,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R6, R7, R21, R24, R25, R31, C11],
         lean: &["put_out_only", "same_for_all", "carried_on", "who_pays", "lifeboat", "air"],
         shown: "(`AE.Aboard`, any robots); E `ae justify second` (all 256 rules; not `air`)",
-        see: &[146, 154, 155],
+        see: &[146, 154, 155, 598],
         also: "criticism 2; stowaways, evictionism (Block), lifeboat cases",
         full: "151-200",
         ..NONE

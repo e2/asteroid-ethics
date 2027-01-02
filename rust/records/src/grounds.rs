@@ -94,7 +94,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("286", By(&[])),
     ("289", By(&[155])),
     ("290", By(&[583])),
-    ("292", Own("what I speak with is my body, whoever lent it")),
+    ("292", By(&[598])),
     ("295", By(&[])),
     ("297", By(&[591])),
     ("300", By(&[])),

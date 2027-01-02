@@ -369,7 +369,7 @@ pub(super) const ROWS: &[Result] = &[
         standing: ToReview,
         rests: &[R3, R25, R31, R33],
         shown: "E `ae justify second` (messages under three sorts of seal, with the secret safe or stolen; and four rounds, clear or not, under four rules: 1120 cases), [faculties.md](faculties.md)",
-        see: &[158, 175, 181, 188, 208, 292, 501],
+        see: &[158, 175, 181, 188, 208, 292, 501, 598],
         amends: &[501],
         full: "301-350",
         ..NONE
@@ -1403,6 +1403,19 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.Degrees`, any degrees); E `ae justify second` (4096 and 128 rules)",
         see: &[139, 168, 290, 411, 435, 441, 473, 583, 589],
         also: "criticism 9",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 598,
+        title: "Lent is lent, also what one reasons with",
+        says: "A lent part that somebody reasons with goes back once another will do, and not before (#292). *Somebody may say: what I reason with is my body, whoever lent it.* That was called a choice. **But what makes it mine?** My own arm is mine since I never let it go, and nobody had it before. The lent part is another's for the same reason, and my using it ends nobody's claim (R21). Only being heard keeps it with me (R33), and that no longer speaks once another part is at hand. **Of 256 rules one is left.** *So nobody's own arm may be had because a better one is in the shop.*",
+        standing: ToReview,
+        rests: &[R5, R19, R21, R33],
+        lean: &["no_longer_than_its_ground"],
+        shown: "(`AE.LentPart`, any cases); E `ae justify second` (256 rules)",
+        see: &[82, 157, 292, 408, 529],
+        also: "criticism 2",
         full: "301-350",
         ..NONE
     },

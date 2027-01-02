@@ -102,7 +102,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R20, R21, R25, R31, R33],
         lean: &["one_state_one_verdict", "no_turn_owed", "both_in_time", "goes_back_iff"],
         shown: "(`AE.SameState`, any states and rules); E `ae justify second` (108 verdicts on 36 states, and four rules run for four rounds: 508 cases)",
-        see: &[82, 157, 188, 208, 210, 292, 298, 343, 345, 352, 406, 407],
+        see: &[82, 157, 188, 208, 210, 292, 298, 343, 345, 352, 406, 407, 598],
         also: "criticism 2",
         amends: &[292, 298, 343, 345, 407],
         full: "301-350",
