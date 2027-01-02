@@ -160,8 +160,8 @@ fn readme_dashboard_matches_sources() {
 }
 
 /// Names from other people's formalisations, cited as theirs: Fuenmayor and Benzmüller's Isabelle theorems,
-/// and Devrim's Lean theorems (literature.md).
-const EXTERNAL: [&str; 4] = ["PGC_strong", "PGC_weak", "criterion_clash", "time_turnabout"];
+/// and Devrim's Lean theorems (literature.md). And two lines of lean/Small.lean that #617 speaks of and #622 took away.
+const EXTERNAL: [&str; 6] = ["PGC_strong", "PGC_weak", "criterion_clash", "time_turnabout", "not_helpless", "only_stopping"];
 /// Premise ids retired and cited as such ("formerly C14").
 const FORMER: [&str; 1] = ["C14"];
 

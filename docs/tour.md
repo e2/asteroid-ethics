@@ -412,7 +412,7 @@ tool is `ae`.
 | [`decisions-as-code.md`](decisions-as-code.md) | every decision and its rivals run on the same facts, and the patterns across them |
 | [`justification.md`](justification.md) | the justification model in detail (`ae justify`): an index of its eleven parts, in [`justification/`](justification/) |
 | [`kernel.md`](kernel.md) | the engine: a robot community, some broken or hostile, under the derived rules |
-| [`lean/Small.lean`](../lean/Small.lean) | **the small model's proofs by themselves,** some 550 lines: the body, goods, a rule for each premise that does without it, and force. Start here if you read Lean |
+| [`lean/Small.lean`](../lean/Small.lean) | **the small model's proofs by themselves,** some 570 lines: the body, goods, a rule for each premise that does without it, and force. Start here if you read Lean |
 | [`lean/Justify.lean`](../lean/Justify.lean) | the proofs (Lean 4, no libraries) |
 | [`rust/`](../rust/README.md) | the exhaustive checks (`rust/justify/`), the engine and the sampler (`rust/engine/`), and the command that runs them |
 

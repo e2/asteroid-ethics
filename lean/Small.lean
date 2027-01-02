@@ -14,7 +14,7 @@ What docs/core.md says of bodies, goods and force, for a reader who has an after
 | 3. Goods | 2, 3, 4 and 6, and that at the outset a thing is open | `title`, and from it `nothing_from_a_wrong` (sentence 5), `not_for_idleness`, `not_for_want` |
 | 4. Which premise does what | the same | for each premise a rule that meets the others and not that one |
 | 5. Force and loss | 1 and 5 | `attacker_gives_way`, `loss_falls_on_doer` |
-| 6. All of it at once | 1 to 6 and 8, and four facts | `whole`, and that it can be met, `whole_can_be_met` |
+| 6. All of it at once | 1 to 8, 10 and 11, and three facts | `whole`; that it can be met, `whole_can_be_met`; and which line the pacifist refuses, `no_force_breaks_one` |
 
 What isn't here: children, threats, deals, how much is owed, and all that is told case by case in tables (`ae justify second`). -/
 
@@ -453,80 +453,94 @@ inductive Target (R : Type)
 
 open Target
 
-/-- A rule for all of it. While the robots in `A` argue, after the record `h`: `may A h y t`, `y` may use `t`; `may_stop A h p q t`, `p` may make `q` leave off using `t`; `falls A h d k y`, the part `k` of a loss that `d` made by a wrong falls on `y`. -/
-structure Rule (R C K : Type) where
-  may : (R → Prop) → List (Event R C) → R → Target R → Prop
-  may_stop : (R → Prop) → List (Event R C) → R → R → Target R → Prop
-  falls : (R → Prop) → List (Event R C) → R → K → R → Prop
+/-- How things are: who is arguing, and the record. -/
+abbrev State (R C : Type) := (R → Prop) × List (Event R C)
 
-/-- `t` is open to `p` and to nobody else. -/
-def Alone {K : Type} (r : Rule R C K) (A : R → Prop) (h : List (Event R C)) (p : R) (t : Target R) : Prop := r.may A h p t ∧ ∀ q, q ≠ p → ¬ r.may A h q t
+/-- A rule for all of it, in the state `s`: `may s y t`, `y` may use `t`; `may_do s p a`, `p` may do `a` about what others are using; `falls s d k y`, the part `k` of a loss that `d` made by a wrong falls on `y`. -/
+structure Rule (R C Act K : Type) where
+  may : State R C → R → Target R → Prop
+  may_do : State R C → R → Act → Prop
+  falls : State R C → R → K → R → Prop
 
-/-- **What is supposed**, all of it. `ways`: what each can argue with; `Act`, `does`, `frees`: what somebody can do about another that is using a thing, whether the rule lets it, and whether the other then leaves off. -/
-structure Supposed {K : Type} (O : Type) (r : Rule R C K) (ways : R → (Target R → Prop) → Prop) (Act : Type) (stop : R → Target R → Act) (frees : Act → R → Target R → Prop) (does : (R → Prop) → List (Event R C) → R → Act → Prop) : Prop where
+/-- **What is supposed**, all of it. `ways`: what each can argue with. `ends a z t`: by the act `a`, `z` leaves off using `t`. `maybe z s s'`: as far as others can tell in the state `s`, it might be `s'`, and that they can't tell isn't due to a wrong of `z`. -/
+structure Supposed {Act K : Type} (O : Type) (r : Rule R C Act K) (ways : R → (Target R → Prop) → Prop) (ends : Act → R → Target R → Prop) (maybe : R → State R C → State R C → Prop) : Prop where
   /-- a fact: whichever way one argues, one does it with one's body -/
   with_body : ∀ p a, ways p a → a (body p)
   /-- *sentence 1*: whoever claims the rule leaves everybody that may have an objection a way to put it -/
-  open_ : ∀ A h, Open (O := O) (Heard (r.may A h) ways)
+  open_ : ∀ s, Open (O := O) (Heard (r.may s) ways)
   /-- *sentences 2, 3, 4 and 6*, and that at the outset the thing is open -/
-  goods : Goods fun A h y => r.may A h y thing
-  /-- *sentences 1 and 3*, of what goes on: whoever alone may use a thing is left something to do about another that is using it -/
-  not_helpless : ∀ A h p q t, Alone r A h p t → q ≠ p → ∃ a, does A h p a ∧ frees a q t
-  /-- a fact: what makes another leave off is to stop it, by whatever means -/
-  only_stopping : ∀ a q t, frees a q t → a = stop q t
-  /-- what `may_stop` says -/
-  stopping : ∀ A h p q t, r.may_stop A h p q t ↔ does A h p (stop q t)
-  /-- *sentence 3*: a use that is permitted may not be stopped -/
-  let_finish : ∀ A h p q t, r.may A h q t → ¬ r.may_stop A h p q t
+  goods : Goods fun A h y => r.may (A, h) y thing
+  /-- a fact: that things are as they are can't be ruled out -/
+  as_it_is : ∀ z s, maybe z s s
+  /-- *sentences 3 and 7*: no act may end a use that somebody may make, or may make for all that others can tell -/
+  spares : ∀ s p a, r.may_do s p a → ∀ z t, ends a z t → ∀ s', maybe z s s' → ¬ r.may s' z t
+  /-- *sentences 2, 8 and 11*: an act is forbidden only for such a loss. That one has to leave off what one may not do is no such loss, as one could have left it; nor is a doubt that one made by a wrong (it isn't in `maybe`) -/
+  needs_an_answer : ∀ s p a, ¬ r.may_do s p a → ∃ z t, ends a z t ∧ ∃ s', maybe z s s' ∧ r.may s' z t
   /-- a fact: a loss falls on somebody -/
-  on_somebody : ∀ A h d k, ∃ y, r.falls A h d k y
+  on_somebody : ∀ s d k, ∃ y, r.falls s d k y
   /-- *sentences 5 and 8*: it falls on nobody that had no part in the wrong -/
-  not_on_others : ∀ A h d k y, y ≠ d → ¬ r.falls A h d k y
+  not_on_others : ∀ s d k y, y ≠ d → ¬ r.falls s d k y
 
 /-- **The small model in one theorem.** Whoever supposes all that has said, whoever is arguing and whatever has happened:
 1. each body is its robot's, and nobody else's;
 2. the thing is open to all as long as nobody has it, and otherwise it is for whoever used it first and hasn't let it go;
-3. whoever uses another's body, or another's thing, may be made to leave off by the one whose it is;
-4. whoever uses what it may use may not be;
-5. and a loss falls on whoever made it by a wrong, and on nobody else. -/
-theorem whole [DecidableEq R] {K Act : Type} (o : O) (r : Rule R C K) (ways : R → (Target R → Prop) → Prop) (stop : R → Target R → Act) (frees : Act → R → Target R → Prop) (does : (R → Prop) → List (Event R C) → R → Act → Prop)
-    (s : Supposed O r ways Act stop frees does) (A : R → Prop) (h : List (Event R C)) :
-    (∀ p q, r.may A h q (body p) ↔ q = p)
-    ∧ (∀ y, r.may A h y thing ↔ owner h = none ∨ owner h = some y)
-    ∧ (∀ p q, q ≠ p → r.may_stop A h p q (body p) ∧ (owner h = some p → r.may_stop A h p q thing))
-    ∧ (∀ p q t, r.may A h q t → ¬ r.may_stop A h p q t)
-    ∧ ∀ d k y, r.falls A h d k y ↔ y = d := by
-  have own := body_is_its_own (r.may A h) ways body s.with_body o (s.open_ A h)
-  have thing_ := title _ s.goods A h
-  have stops : ∀ p q t, Alone r A h p t → q ≠ p → r.may_stop A h p q t := fun p q t alone ne =>
-    let ⟨a, m, f⟩ := s.not_helpless A h p q t alone ne
-    (s.stopping A h p q t).2 (s.only_stopping a q t f ▸ m)
-  refine ⟨fun p q => ⟨fun m => Classical.byContradiction fun ne => (own p).2 q ne m, fun e => e ▸ (own p).1⟩, thing_, fun p q ne => ⟨stops p q _ (own p) ne, fun mine => stops p q _ ⟨(thing_ p).2 (.inr mine), fun z nz m => ?_⟩ ne⟩, s.let_finish A h, fun d k y => ⟨fun f => Classical.byContradiction fun ne => s.not_on_others A h d k y ne f, fun e => ?_⟩⟩
-  · rcases (thing_ z).1 m with n | n
-    · rw [mine] at n; cases n
-    · rw [mine] at n; exact nz (Option.some.inj n).symm
-  · let ⟨z, f⟩ := s.on_somebody A h d k
-    have : z = d := Classical.byContradiction fun ne => s.not_on_others A h d k z ne f
+3. whatever ends nothing but somebody's use of another's body may be done;
+4. and so may what ends nothing but somebody's use of the thing, if it surely is another's;
+5. what ends anything that somebody may do, or for all that others can tell may do, may not be done: so no more force than it takes, none when it is over, and none on a guess;
+6. and a loss falls on whoever made it by a wrong, and on nobody else. -/
+theorem whole [DecidableEq R] {Act K : Type} (o : O) (r : Rule R C Act K) (ways : R → (Target R → Prop) → Prop) (ends : Act → R → Target R → Prop) (maybe : R → State R C → State R C → Prop)
+    (s : Supposed O r ways ends maybe) (now : State R C) :
+    (∀ p q, r.may now q (body p) ↔ q = p)
+    ∧ (∀ y, r.may now y thing ↔ owner now.2 = none ∨ owner now.2 = some y)
+    ∧ (∀ x p q a, q ≠ p → (∀ z t, ends a z t → z = q ∧ t = body p) → r.may_do now x a)
+    ∧ (∀ x q a, (∀ z t, ends a z t → z = q ∧ t = thing) → (∀ s', maybe q now s' → ∃ p, p ≠ q ∧ owner s'.2 = some p) → r.may_do now x a)
+    ∧ (∀ x a z t s', ends a z t → maybe z now s' → r.may s' z t → ¬ r.may_do now x a)
+    ∧ ∀ d k y, r.falls now d k y ↔ y = d := by
+  have own := fun s' => body_is_its_own (r.may s') ways body s.with_body o (s.open_ s')
+  have thing_ := fun s' : State R C => title _ s.goods s'.1 s'.2
+  refine ⟨fun p q => ⟨fun m => Classical.byContradiction fun ne => (own now p).2 q ne m, fun e => e ▸ (own now p).1⟩, thing_ now, fun x p q a ne only => ?_, fun x q a only sure => ?_, fun x a z t s' e m may d => s.spares now x a d z t e s' m may, fun d k y => ⟨fun f => Classical.byContradiction fun ne => s.not_on_others now d k y ne f, fun e => ?_⟩⟩
+  · refine Classical.byContradiction fun n => ?_
+    obtain ⟨z, t, e, s', _, m⟩ := s.needs_an_answer now x a n
+    obtain ⟨rfl, rfl⟩ := only z t e
+    exact (own s' p).2 _ ne m
+  · refine Classical.byContradiction fun n => ?_
+    obtain ⟨z, t, e, s', k, m⟩ := s.needs_an_answer now x a n
+    obtain ⟨rfl, rfl⟩ := only z t e
+    obtain ⟨p, ne, o⟩ := sure s' k
+    rcases (thing_ s' z).1 m with j | j
+    · rw [o] at j; cases j
+    · rw [o] at j; exact ne (Option.some.inj j)
+  · let ⟨z, f⟩ := s.on_somebody now d k
+    have : z = d := Classical.byContradiction fun ne => s.not_on_others now d k z ne f
     subst e
     exact this ▸ f
 
-/-- The rule that the theorem finds. -/
-def ours [DecidableEq R] : Rule R C Unit where
-  may := fun A h y t => match t with | body x => y = x | thing => byFirstUse A h y
-  may_stop := fun A h _ q t => ¬ match t with | body x => q = x | thing => byFirstUse A h q
-  falls := fun _ _ d _ y => y = d
+/-- The rule that the theorem finds, for any acts and whatever can be told. -/
+def ours [DecidableEq R] {Act : Type} (ends : Act → R → Target R → Prop) (maybe : R → State R C → State R C → Prop) : Rule R C Act Unit where
+  may := fun s y t => match t with | body x => y = x | thing => byFirstUse s.1 s.2 y
+  may_do := fun s _ a => ∀ z t, ends a z t → ∀ s', maybe z s s' → ¬ match t with | body x => z = x | thing => byFirstUse s'.1 s'.2 z
+  falls := fun _ d _ y => y = d
 
-/-- **All of it can be met at once**: so nothing in it contradicts anything else in it. -/
-theorem whole_can_be_met [DecidableEq R] : Supposed O (ours : Rule R C Unit) (fun p a => a = fun t => t = body p) (R × Target R) Prod.mk (fun a q t => a = (q, t)) (fun A h p a => (ours : Rule R C Unit).may_stop A h p a.1 a.2) where
+/-- **All of it can be met at once**, whatever acts there are and whatever can be told: so nothing in it contradicts anything else in it. -/
+theorem whole_can_be_met [DecidableEq R] {Act : Type} (ends : Act → R → Target R → Prop) (maybe : R → State R C → State R C → Prop) (as_it_is : ∀ z s, maybe z s s) :
+    Supposed O (ours ends maybe) (fun p a => a = fun t => t = body p) ends maybe where
   with_body := fun p a e => by rw [e]
-  open_ := fun A h _ _ ⟨r, k⟩ => ⟨r, ⟨_, rfl, fun t e => by subst e; exact ⟨rfl, fun q ne m => ne m⟩⟩, k⟩
+  open_ := fun _ _ _ ⟨r, k⟩ => ⟨r, ⟨_, rfl, fun t e => by subst e; exact ⟨rfl, fun q ne m => ne m⟩⟩, k⟩
   goods := (title_meets_them : Goods (byFirstUse : Law R C))
-  not_helpless := fun _ _ _ q t alone ne => ⟨(q, t), fun m => alone.2 q ne (by cases t <;> exact m), rfl⟩
-  only_stopping := fun _ _ _ e => e
-  stopping := fun _ _ _ _ _ => Iff.rfl
-  let_finish := fun _ _ _ _ t m n => n (by cases t <;> exact m)
-  on_somebody := fun _ _ d _ => ⟨d, rfl⟩
-  not_on_others := fun _ _ _ _ _ ne e => ne e
+  as_it_is := as_it_is
+  spares := fun _ _ _ d z t e s' m k => d z t e s' m (by cases t <;> exact k)
+  needs_an_answer := fun s _ a n => Classical.byContradiction fun none => n fun z t e s' m k => none ⟨z, t, e, s', m, by cases t <;> exact k⟩
+  on_somebody := fun _ d _ => ⟨d, rfl⟩
+  not_on_others := fun _ _ _ _ ne e => ne e
+
+/-- **What the pacifist refuses.** A rule by which nobody may do anything about what others use meets all that is supposed but for `needs_an_answer`: it forbids acts for which nobody has a loss to name. -/
+theorem no_force_breaks_one [DecidableEq R] {Act : Type} (ends : Act → R → Target R → Prop) (maybe : R → State R C → State R C → Prop) (x y : R) (ne : x ≠ y) (a : Act) (only : ∀ z t, ends a z t → z = x ∧ t = body y) (s : State R C) :
+    let r : Rule R C Act Unit := { ours ends maybe with may_do := fun _ _ _ => False }
+    (∀ s p a, r.may_do s p a → ∀ z t, ends a z t → ∀ s', maybe z s s' → ¬ r.may s' z t) ∧ ¬ ∀ s p a, ¬ r.may_do s p a → ∃ z t, ends a z t ∧ ∃ s', maybe z s s' ∧ r.may s' z t :=
+  ⟨fun _ _ _ f => f.elim, fun h => by
+    obtain ⟨z, t, e, s', _, m⟩ := h s x a id
+    obtain ⟨rfl, rfl⟩ := only z t e
+    exact ne m⟩
 
 end Whole
 
@@ -554,3 +568,4 @@ Only Lean's three standard axioms may be named here: `propext`, `Classical.choic
 #print axioms Small.loss_falls_on_doer
 #print axioms Small.whole
 #print axioms Small.whole_can_be_met
+#print axioms Small.no_force_breaks_one

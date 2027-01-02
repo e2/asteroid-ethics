@@ -677,7 +677,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R6, R15, R25, C15],
         lean: &["one_standard", "actor_bears", "doer_bears", "never_same", "hurry_same", "mistake_same", "sure_together", "degree_fails", "bare_freezes"],
         shown: "(`AE.Proof`, any ways things may be); E `ae justify second` (three ways, every ground and doubt; groups up to 39)",
-        see: &[89, 104, 128, 139, 149, 150, 594],
+        see: &[89, 104, 128, 139, 149, 150, 594, 622],
         also: "reasonable doubt, statistical evidence (the gatecrasher and prisoner cases)",
         full: "151-200",
         ..NONE
@@ -727,7 +727,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R21],
         lean: &["some_force", "ways_exceed", "least_keeps", "both_iff", "attack_unshielded", "no_way_left", "over"],
         shown: "(`AE.Regain`, any ways); E `ae justify second` (two ways each, all 65536 cases; `both_iff`, `attack_unshielded`)",
-        see: &[66, 73, 97, 107, 116, 118, 617, 621],
+        see: &[66, 73, 97, 107, 116, 118, 617, 621, 622],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -1198,8 +1198,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R34, R35, R36, F1, F4, F6],
         lean: &["defence_clash", "heard_open", "defence_open", "late_unheard", "no_choice", "from_the_start", "meanwhile_clash", "meanwhile_open"],
         shown: "(`AE.Road`, any robots, things and conduct); E `ae justify second` (all 1260 cases, as written and repaired)",
-        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605, 615, 618, 619],
-        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605; #615; #618; #619",
+        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605, 615, 618, 619, 622],
+        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605; #615; #618; #619; #622",
         amends: &[194],
         full: "151-200",
         ..NONE

@@ -762,7 +762,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R19, R21, R33],
         on: &[167, 516],
         shown: "E `ae justify second` (15 pairs of six ways; 63 sets of what may be at hand)",
-        see: &[102, 105, 107, 171, 517, 599],
+        see: &[102, 105, 107, 171, 517, 599, 622],
         also: "[simplify.md](../simplify.md)",
         full: "301-350",
         ..NONE
@@ -1174,7 +1174,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[251, 324, 579],
         lean: &["nothing_between", "maybe_reaches_all", "half_adds_up"],
         shown: "(`AE.SureOrMaybe`, any scale, any robots and numbers); E `ae justify second` (128 rules on a scale of seven; 44 mixtures, nine rules)",
-        see: &[156, 168, 488, 577, 580, 581, 586, 589, 594, 596, 604, 611, 615, 619],
+        see: &[156, 168, 488, 577, 580, 581, 586, 589, 594, 596, 604, 611, 615, 619, 622],
         also: "criticism 7; standards of proof",
         amends: &[581],
         full: "301-350",
@@ -1325,7 +1325,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[448, 486, 587, 588],
         lean: &["four_places"],
         shown: "(`AE.TwoCritics`, any rules); E `ae justify second` (128 rules on seven places)",
-        see: &[319, 393, 395, 488, 489, 573, 576, 593, 596, 599, 601, 603, 605, 612, 616, 617],
+        see: &[319, 393, 395, 488, 489, 573, 576, 593, 596, 599, 601, 603, 605, 612, 616, 617, 622],
         also: "criticisms 1, 7, 8",
         full: "301-350",
         ..NONE
@@ -1428,7 +1428,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[587, 592, 596],
         lean: &["no_way_but_by_force"],
         shown: "(`AE.Eleven`, any acts); E `ae justify second` (fourteen places, 16384 rules)",
-        see: &[196, 263, 304, 314, 325, 426, 486, 487, 557, 588, 590, 601, 603, 606, 609, 613, 616],
+        see: &[196, 263, 304, 314, 325, 426, 486, 487, 557, 588, 590, 601, 603, 606, 609, 613, 616, 622],
         also: "criticisms 1, 7; pacifism",
         full: "301-350",
         ..NONE
@@ -1528,7 +1528,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[599],
         lean: &["the_defender_is_as_free", "only_if_quick"],
         shown: "(`AE.TwoCritics`, any acts); E `ae justify second` (256 rules on four acts)",
-        see: &[304, 486, 539, 564, 588, 589, 612, 616],
+        see: &[304, 486, 539, 564, 588, 589, 612, 616, 622],
         also: "pacifism; criticisms 5 and 6",
         full: "301-350",
         ..NONE
@@ -1612,7 +1612,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[588, 596, 599],
         lean: &["the_quick_thief"],
         shown: "(`AE.Quicker`, any times); E `ae justify second` (five rules in eight cases)",
-        see: &[319, 325, 493, 564, 573, 592, 606, 616],
+        see: &[319, 325, 493, 564, 573, 592, 606, 616, 622],
         also: "criticisms 1 and 7",
         full: "301-350",
         ..NONE
@@ -1671,7 +1671,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[563, 592, 605],
         lean: &["want_makes_the_wrong"],
         shown: "(`AE.OutOfHand`, any cases); E `ae justify second` (4 rules)",
-        see: &[273, 319, 393, 593, 596, 599, 601, 606, 612],
+        see: &[273, 319, 393, 593, 596, 599, 601, 606, 612, 622],
         also: "criticisms 1 and 7",
         full: "301-350",
         ..NONE
@@ -1685,7 +1685,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[160, 193, 283],
         lean: &[],
         shown: "L `lean/Small.lean` (`whole`, `whole_can_be_met`): any number of robots, any record",
-        see: &[402, 406, 490, 516, 592],
+        see: &[402, 406, 490, 516, 592, 622],
         also: "core.md; criticism 1",
         full: "301-350",
         ..NONE
@@ -1746,6 +1746,22 @@ pub(super) const ROWS: &[Result] = &[
         shown: "E `ae justify second` (48 cases, three rules)",
         see: &[155, 160, 182, 355, 361, 507, 532, 574, 594],
         also: "C12; control of one's robots",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 622,
+        title: "What the pacifist refuses",
+        says: "**That one may resist isn't a premise of its own.** The line that #617 had for it is gone. An act is forbidden only for a loss that it puts on somebody, and *to have to leave off what one may not do is no such loss* (sentences 2 and 8). From that it follows that a wrong use may be stopped. So whoever forbids all force refuses one of these two (`no_force_breaks_one`). *What others can tell, doubts and the least force are in it now as well (7, 10, 11): no act may end what somebody may do, for all that others can tell.* **Only the ninth sentence is left out.**",
+        standing: ToReview,
+        rests: &[R5, R7, R15, R17, R19, R21, R23, R25, R31, R33, R37],
+        on: &[617],
+        amends: &[617],
+        stand: &[160, 193, 283, 402, 406, 490, 516, 592],
+        lean: &[],
+        shown: "L `lean/Small.lean` (`whole`, `whole_can_be_met`, `no_force_breaks_one`): any acts, any robots, whatever can be told",
+        see: &[156, 160, 196, 557, 582, 592, 599, 606, 612, 616],
+        also: "criticism 6",
         full: "301-350",
         ..NONE
     },

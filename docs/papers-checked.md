@@ -354,6 +354,7 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #507 | #615 | not named there |
 | #525 | #615 | not named there |
 | #378 | #621 | not named there |
+| #617 | #622 | not named there |
 | #262 | #601 | *corrected:* being heard reaches the things one can't be heard without |
 | #145 | #600 | *corrected:* a means in hand changes nothing until it is used |
 | #542 | #600 | *corrected:* a link counts once it is in |
