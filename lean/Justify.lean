@@ -27659,3 +27659,13 @@ theorem once_is_outlawry {D A : Type} (wronged : D → Prop) (way : D → Prop)
   (only_before _).2 fun _ _ n w => absurd w n
 
 end AE.DayBefore
+
+/-! ## Nothing is surely as good (#596) -/
+
+namespace AE.AsGood
+
+/-- **What it needs it can't match**: a thing `t` is had; `g` is given for it. If for everything `g` that isn't `t` there is something that `g` can't serve for, and somebody may come who has that and gives it only for `t`, then what is surely as good as `t` is `t`. So whoever has it doesn't need `t`. `lives c x`: on course `c` the owner lives if it has `x`. -/
+theorem what_it_needs_it_cant_match {T C : Type} (may_be : C → Prop) (lives : C → T → Prop) (t : T) (comes : ∀ g, g ≠ t → ∃ c, may_be c ∧ lives c t ∧ ¬ lives c g) (g : T) (as_good : ∀ c, may_be c → lives c t → lives c g) : g = t :=
+  Classical.byContradiction fun n => (comes g n).elim fun c h => h.2.2 (as_good c h.1 h.2.1)
+
+end AE.AsGood

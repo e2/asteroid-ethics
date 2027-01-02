@@ -16,7 +16,7 @@ But something has changed. **AI now helps to prove things that humans couldn't**
 
 It starts from a little-known argument that sounds too simple to be true. Most philosophers waved it away. If it holds, it turns philosophy upside down. So don't believe it. **Check it.**
 
-*So far: 2478 theorems, checked by machine. Outside experts who reviewed it: none yet. It isn't finished, and it may fail. [Here's exactly where it stands.](#how-far-along-is-it)*
+*So far: 2479 theorems, checked by machine. Outside experts who reviewed it: none yet. It isn't finished, and it may fail. [Here's exactly where it stands.](#how-far-along-is-it)*
 
 ## Why it matters now
 
@@ -216,8 +216,8 @@ Not finished. Here is the honest dashboard.
 
 What stands behind it:
 
-- **2478 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
-- **595 results, each listing its assumptions.**
+- **2479 theorems in the Lean files.** No gaps in the proofs. Whether the assumptions are *true* is another matter.
+- **596 results, each listing its assumptions.**
 - **869 published claims** checked, from 83 sources (fans, critics and neighbours).
 - Small worlds only. The checker counts every history of a tiny asteroid. Bigger ones, it can't.
 - When we find a mistake, we [write it down](docs/patterns.md).

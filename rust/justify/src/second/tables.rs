@@ -14791,6 +14791,25 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// Nothing is surely as good (#596). Five kinds of things. Somebody needs the first, which its owner surely never needs itself, and gives a set of things for it. The owner comes to lack any one of the others; and nobody comes, or somebody who has what the owner lacks and wants any one of the five for it.
+/// Of the sets without the first thing, which are surely as good for the owner as the first was; of the sets with it, how many; and without the one that comes, how many of the sets without it.
+pub(super) fn as_good() -> Check {
+    const KINDS: u32 = 5;
+    let mut cases = 0u64;
+    let mut surely = |given: u32, comes: bool| {
+        (1..KINDS).all(|lacks| (0..=KINDS).filter(|&wants| wants == KINDS || comes && wants != lacks).all(|wants| {
+            cases += 1;
+            let lives = |has: u32| has >> lacks & 1 == 1 || wants < KINDS && has >> wants & 1 == 1;
+            !lives(1) || lives(given)
+        }))
+    };
+    let without: Vec<u32> = (0..1u32 << KINDS).filter(|g| g & 1 == 0 && surely(*g, true)).collect();
+    let with = (0..1u32 << KINDS).filter(|g| g & 1 == 1 && surely(*g, true)).count();
+    let if_nobody_comes = (0..1u32 << KINDS).filter(|g| g & 1 == 0 && surely(*g, false)).count();
+    counts(format!("{without:?} {with} {if_nobody_comes}"), "[30] 16 16")?;
+    Ok(cases)
+}
+
 /// The day before, for a wrongdoer too (#595). Each of two has three homes, and by choice either ends one of its own or one of the other's, till one is left that will do for one only. Every such past is told by four facts: was the last step on its doer's own home, had that doer done a wrong before, had the other, and was it the other that began?
 /// A rule says for each of these 16 whether the doer of the last step goes, or the other. It fails if on the day before one of the two could do nothing so as surely to be heard, since the other might lawfully take that step and it would have to go (R33); or if a last step that is a wrong puts the other out (R21).
 /// The pasts; of the 65536 rules, how many pass the first, the second and both; and of four rules, in how many pasts each fails the first and the second.

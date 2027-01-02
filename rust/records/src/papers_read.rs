@@ -354,6 +354,7 @@ pub const ALL: &[(u32, &[u32], Found)] = &[
     (251, &[586], NotNamed),
     (585, &[590], NotNamed),
     (183, &[594], NotNamed),
+    (593, &[596], Corrected("what is given for it is never surely as good")),
     (573, &[593], Corrected("what is surely to spare leaves out a swap")),
     (576, &[593], Corrected("what surely couldn't have saved its owner leaves out a swap")),
 ];

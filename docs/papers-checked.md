@@ -350,5 +350,6 @@ A test (`the_papers_were_read_after_each_amendment`) finds the amendments in the
 | #251 | #586 | not named there |
 | #585 | #590 | not named there |
 | #183 | #594 | not named there |
+| #593 | #596 | *corrected:* what is given for it is never surely as good |
 | #573 | #593 | *corrected:* what is surely to spare leaves out a swap |
 | #576 | #593 | *corrected:* what surely couldn't have saved its owner leaves out a swap |
