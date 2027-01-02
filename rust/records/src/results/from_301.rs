@@ -12,7 +12,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R21, R24, R25],
         lean: &["parts_make_the_whole", "room_enough", "from_the_first_bit", "taken_back"],
         shown: "(`AE.WhoBrought`, any amounts); E `ae justify second` (two or three fires in every order, with and without a cleaner: 968 cases)",
-        see: &[115, 155, 184, 231, 246, 289, 297, 298, 299, 300],
+        see: &[115, 155, 184, 231, 246, 289, 297, 298, 299, 300, 591],
         also: "question 027; LP1, LP6",
         full: "301-350",
         ..NONE

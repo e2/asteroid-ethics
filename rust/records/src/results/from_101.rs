@@ -464,8 +464,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, R30],
         lean: &["protected_iff", "doubt_covers", "known_fewer", "never_unprotected", "silent_without"],
         shown: "(`AE.Silent`, any robots and situations); E `ae justify second`",
-        see: &[11],
-        see_in: "criticism 9; #11; marginal cases, animals",
+        see: &[11, 589],
+        see_in: "criticism 9; #11; marginal cases, animals; #589",
         full: "101-150",
         ..NONE
     },
@@ -538,8 +538,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, R27, R30, F1, C15],
         lean: &["never_good", "organ_good", "organ_joins", "category_changes", "any_means"],
         shown: "(`AE.Whose`, any robots, acts, things and means); E `ae justify second` (every set of ways to argue with three things, and four lines to draw: 261 cases)",
-        see: &[139, 141, 144, 11],
-        see_in: "criticism 9; #139, #141, #144, #11; Kinsella 2006; organ transplants",
+        see: &[11, 139, 141, 144, 589],
+        see_in: "criticism 9; #139, #141, #144, #11; Kinsella 2006; organ transplants; #589",
         full: "101-150",
         ..NONE
     },
@@ -779,7 +779,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R21, R33],
         lean: &["force_faulted", "suffering_faulted", "lethal_ceiling", "for_good", "for_a_time", "goods", "finer_open"],
         shown: "(`AE.Stakes`); E `ae justify second` (both measures, every pair of losses)",
-        see: &[5, 118, 131, 148, 156, 162],
+        see: &[5, 118, 131, 148, 156, 162, 590],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -819,7 +819,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R33],
         lean: &["proportion", "up_to_degree", "arm_for_apple", "hold_passes", "fewer_count"],
         shown: "(`AE.Kinds`, any kinds); E `ae justify second` (three kinds, all 512 cases)",
-        see: &[5, 107, 119, 129, 130, 164, 166],
+        see: &[5, 107, 119, 129, 130, 164, 166, 590],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -960,7 +960,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R25, R31, C12],
         lean: &["no_ceiling", "facts_bounded", "word_bounded", "waiting_pays", "waiting_never", "own_offer", "arranged", "no_relief", "killing_cheaper"],
         shown: "(`AE.Pain`, any harms, prices and lengths); E `ae justify second` (every pain over five rounds with every price of relief up to two; every offer)",
-        see: &[115, 119, 133, 155, 170],
+        see: &[115, 119, 133, 155, 170, 590],
         also: "criticisms 8, 9; damages for pain, wrongful death",
         full: "151-200",
         ..NONE
@@ -986,8 +986,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R7_2, R15, R21, R25, C5],
         lean: &["each_whole", "no_shares", "both_cover", "falls_on_author", "advice_free"],
         shown: "(`AE.Word`, any robots, any number that chose it); E `ae justify second` (three robots, every rule with amounts up to two)",
-        see: &[20, 50, 123, 124, 179],
-        see_in: "open question 024; Kinsella and Tinsley on causation (KF5); #20, #50, #123, #124, #179",
+        see: &[20, 50, 123, 124, 179, 591],
+        see_in: "open question 024; Kinsella and Tinsley on causation (KF5); #20, #50, #123, #124, #179; #591",
         full: "151-200",
         ..NONE
     },
@@ -1051,7 +1051,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R18, R19, R20, R21, R25, R31, R33],
         lean: &["detain_clash", "shift_clash", "help_clash", "time_clash", "free_iff", "as_before", "doubt_only_undoes", "never_for_its_good", "always", "word_against"],
         shown: "(`AE.Aided`); E `ae justify second` (all 1248 cases, as written and repaired)",
-        see: &[119, 156, 162, 163, 167, 169, 174, 177, 181, 182, 183, 184],
+        see: &[119, 156, 162, 163, 167, 169, 174, 177, 181, 182, 183, 184, 590],
         also: "criticisms 6, 8; quarantine, preventive detention",
         full: "151-200",
         ..NONE

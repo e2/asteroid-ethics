@@ -27560,3 +27560,41 @@ theorem forbidden_in_name {D : Type} (may_forbidding may_permitting in_time afte
   ⟨fun m => ((when d).elim (fun i => f₁ d i m) (fun a => f₂ d a m)).elim, fun m => (p d m).elim⟩
 
 end AE.ClearByAWrong
+
+/-! ## Three choices that follow (#589 to #591) -/
+
+namespace AE.WhatFeels
+
+/-- **A feeling can't be what a rule goes by**: if it goes by what others can tell, two that show the same are told alike, whether or not one of them feels. -/
+theorem feeling_cant_be_told {X S : Type} (shows : X → S) (feels counts : X → Prop) (by_signs : ∀ x y, shows x = shows y → (counts x ↔ counts y)) (being doll : X) (same : shows being = shows doll) (_ : feels being ∧ ¬ feels doll) : counts being ↔ counts doll :=
+  by_signs being doll same
+
+/-- **All or none**: where nothing tells one step of a scale from the next, all on it count or none does. -/
+theorem all_or_none (counts : Nat → Prop) (next : ∀ n, counts (n + 1) ↔ counts n) : (∀ n, counts n) ∨ ∀ n, ¬ counts n :=
+  have same : ∀ n, counts n ↔ counts 0 := fun n => Nat.recOn n Iff.rfl fun n i => (next n).trans i
+  (Classical.em (counts 0)).elim (fun h => .inl fun n => (same n).2 h) fun h => .inr fun n c => h ((same n).1 c)
+
+end AE.WhatFeels
+
+namespace AE.StillMissing
+
+/-- **Just what is still missing counts**: if what one can end by letting go of what isn't one's own isn't put on one, and what is paid in full is no loss, while whatever else is missing is one, then which losses count is settled by what is owed and by what one can end. -/
+theorem just_what_is_missing {L : Type} (counts paid ends : L → Prop) (p : ∀ l, paid l → ¬ counts l) (e : ∀ l, ends l → ¬ counts l) (m : ∀ l, ¬ paid l → ¬ ends l → counts l) (l : L) : counts l ↔ ¬ paid l ∧ ¬ ends l :=
+  ⟨fun c => ⟨fun h => p l h c, fun h => e l h c⟩, fun h => m l h.1 h.2⟩
+
+/-- **What is paid in full is no loss**: whoever has as much after the payment as it had before the harm is left with nothing that tells against it. -/
+theorem paid_is_no_loss (before harm paid : Nat) (all : paid = harm) (had : harm ≤ before) : before - (before - harm + paid) = 0 := by omega
+
+end AE.StillMissing
+
+namespace AE.Company
+
+/-- **One rule on parts**: whoever is what brings the harm in a company has a part in it; others joining in clear nobody; and whoever has a part is what brings it in some company among those there. Then one has a part exactly if with some of those there it is what brings it. -/
+theorem one_rule_on_parts {A : Type} (within : A → A → Prop) (part brings : A → Prop) (alone : ∀ s, brings s → part s) (joining : ∀ t s, within t s → part t → part s) (no_more : ∀ s, part s → ∃ t, within t s ∧ brings t) (s : A) : part s ↔ ∃ t, within t s ∧ brings t :=
+  ⟨no_more s, fun ⟨t, w, b⟩ => joining t s w (alone t b)⟩
+
+/-- **A friend clears**: by "whoever could be left out had no part", one that kills alone answers, and of two that each would have killed neither does. -/
+theorem a_friend_clears (enough mine yours : Nat) (pos : 0 < enough) (m : enough ≤ mine) (y : enough ≤ yours) : (enough ≤ mine ∧ ¬ enough ≤ 0) ∧ enough ≤ yours ∧ enough ≤ mine :=
+  ⟨⟨m, Nat.not_le.2 pos⟩, y, m⟩
+
+end AE.Company

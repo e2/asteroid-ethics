@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2465 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2471 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-482 results have a theorem, 514 have a count over cases, and 411 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+485 results have a theorem, 517 have a count over cases, and 414 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -131,6 +131,9 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | if neither another that is a danger nor another that is in danger changes what may be done to one, each is told as if it were alone; a rule that goes by the sum takes a leave, or a claim, from somebody when others arrive (#586) | `whoever_comes`, `as_if_alone`, `a_sum_takes` | `ae justify second`: 512 rules, 30 orders of arrival | that a leave to stop a danger is something that one has, as a thing is | R5, R19, R21, R31, #369 |
 | given that others end nobody’s way to object, that whoever began may finish, that a thing kept is told like one in hand, and that whoever owes loses what it has, R5, R21 and R31 are left with three places: walking off, want before the first use, and a thing that a wrong has used up (#587) | `somebody_bears_it`, `a_storm_is_the_owners`, `burning_is_a_way_out` | `ae justify second`: 768 rules | that these eight places are all that the three premises speak of | R5, R17, R19, R21, R31, R33, R37, #369, #392 |
 | if no wrong frees its doer of what it has to give back, whoever used a thing up owes for it, as it had the thing first; and if nothing may be done after an act that nobody can stop in time, to forbid it lets nobody do anything that permitting it wouldn’t (#588) | `still_owes`, `had_it_first`, `forbidden_in_name` | `ae justify second`: 32 rules, 780 histories | that to use a thing up is to have it first, and that another as good is a giving back | R17, R19, R21, R31, #587 |
+| a rule that goes by what others can tell treats alike whatever shows the same signs, whether or not it feels; and if nothing tells one step of a scale of feeling from the next, all on it count or none does (#589) | `feeling_cant_be_told`, `all_or_none` | `ae justify second`: 128 lines, 256 rules | that nobody can rule out that a plant feels, and that arguing is shown by doing it | R25, R31, R33, R37, #139, #579 |
+| if a loss counts against force exactly where something of it is left once all that is owed is paid, and nothing that one can end by letting go of what isn’t one’s own is put on one, which losses count is settled by what is owed (#590) | `just_what_is_missing`, `paid_is_no_loss` | `ae justify second`: 16 rules, thirteen losses | which losses a payment answers, and which one can end | R19, R33, R37, #119, #164, #588 |
+| if whoever brought a harm answers for it, others joining in clear nobody, and nobody answers who is what brings it in no company, then one has a part exactly if with some of the others it is what brings the harm (#591) | `one_rule_on_parts`, `a_friend_clears` | `ae justify second`: 2304 cases, four rules | that to join in is an act of another’s, and clears nobody | R5, R21, R31 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 33 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 30 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14713,6 +14713,69 @@ pub(super) fn clear_by_a_wrong() -> Check {
     }
     counts(format!("{one} {without:?} {clear} {by_itself} {ours_clear}"), "1 [2, 2, 2, 2, 2] 120 4 660")?;
     Ok((1 << 5) + histories)
+}
+
+/// What feels, and what argues (#589). A scale of seven from a stone to one that argues, and every line on it by which things count. Asked of it: that what one step tells from the next, where nothing does, makes no difference; that the stone doesn't count; that whoever argues does; and that something is left to eat.
+/// Then every rule on whether something counts that feels or doesn't, shows signs of it or doesn't, and argues or doesn't: how many go by what others can tell, and count whoever argues; and how many count an animal that feels and shows it and not a doll that only shows it, before others have to be able to tell and after.
+pub(super) fn what_feels() -> Check {
+    let counted = |rule: u32, step: u32| rule >> step & 1 == 1;
+    let (one, without) = left_by(1 << 7, &[&|r| (2..6).all(|s| counted(r, s) == counted(r, 1)), &|r| !counted(r, 0), &|r| counted(r, 6), &|r| !(1..6).all(|s| counted(r, s))]);
+    // bits: 1 it feels, 2 it shows signs, 4 it argues
+    let argues: Vec<u32> = (0..1u32 << 8).filter(|r| (4..8).all(|i| counted(*r, i))).collect();
+    let told: Vec<u32> = argues.iter().copied().filter(|r| (0..8).step_by(2).all(|i| counted(*r, i) == counted(*r, i + 1))).collect();
+    let apart = [&argues, &told].map(|rules| rules.iter().filter(|&&r| counted(r, 0b011) && !counted(r, 0b010)).count());
+    counts(format!("{one} {without:?} {} {apart:?}", told.len()), "1 [31, 2, 2, 2] 4 [4, 0]")?;
+    Ok((1 << 7) + (1 << 8))
+}
+
+/// What is still missing when all is paid (#590). A loss may be answered in full by what is owed for it, or not; and one may be able to end it by letting go of what isn't one's own, or not. Every rule on which of these four count against force.
+/// Asked of it: that what is paid in full doesn't; that what one can end so doesn't; and that what is still missing, and was put on one, does. Then thirteen losses: whether the rule that is left says of each what #167 and #585 have.
+pub(super) fn still_missing() -> Check {
+    let counted = |rule: u32, paid: bool, ends: bool| rule >> (u32::from(paid) + 2 * u32::from(ends)) & 1 == 1;
+    let asked: [Asks; 3] = [&|r| !counted(r, true, false) && !counted(r, true, true), &|r| !counted(r, false, true) && !counted(r, true, true), &|r| counted(r, false, false)];
+    let (one, without) = left_by(1 << 4, &asked);
+    let rule = (0..1u32 << 4).find(|&r| asked.iter().all(|a| a(r))).ok_or("no rule is left")?;
+    // the loss, whether a payment answers it, whether one can end it by letting go of what isn't one's own, and whether it is on the list
+    let losses = [
+        ("a loaf", true, false, false), ("a pane", true, false, false), ("a day without one's cart", true, false, false), ("a hold, while it clings to the thing", false, true, false),
+        ("a sore wrist, while it pulls", false, true, false), ("home without the loaf", true, true, false), ("a hand", false, false, true), ("its voice", false, false, true),
+        ("its life", false, false, true), ("an arm that heals", false, false, true), ("being used", false, false, true), ("pain that goes on", false, false, true), ("locked up, having done nothing", false, false, true),
+    ];
+    if let Some(l) = losses.iter().find(|l| counted(rule, l.1, l.2) != l.3) {
+        return Err(format!("{}: the list says otherwise", l.0));
+    }
+    counts(format!("{one} {without:?}"), "1 [2, 2, 2]")?;
+    Ok((1 << 4) + losses.len() as u64)
+}
+
+/// Nobody gets clear by company (#591). Up to four acts, each of nothing up to three, and an amount at which a harm begins. Four rules on who had a part in it: whoever is what brings it with some of the others; whoever couldn't be left out; whoever did anything towards it; whoever was there.
+/// Counted of each, over the cases with a harm: those with nobody to answer; those in which somebody would answer if one of the others weren't there, and with it doesn't; and those in which one answers that is what brings it in no company.
+pub(super) fn company() -> Check {
+    let sum = |acts: &[u32; 4], who: u32| (0..4).filter(|&i| who >> i & 1 == 1).map(|i| acts[i as usize]).sum::<u32>();
+    // whether `i` is what brings it in the company `who`
+    let brings = |acts: &[u32; 4], from: u32, who: u32, i: u32| sum(acts, who) >= from && sum(acts, who & !(1 << i)) < from;
+    let some_company = |acts: &[u32; 4], from: u32, who: u32, i: u32| (0..16).any(|t: u32| t & !who == 0 && t >> i & 1 == 1 && brings(acts, from, t, i));
+    let part = |rule: usize, acts: &[u32; 4], from: u32, who: u32, i: u32| {
+        who >> i & 1 == 1 && sum(acts, who) >= from && match rule { 0 => some_company(acts, from, who, i), 1 => brings(acts, from, who, i), 2 => acts[i as usize] > 0, _ => true }
+    };
+    let (mut cases, mut harms, mut bad) = (0u64, 0u32, [[0u32; 3]; 4]);
+    for k in 0..256u32 {
+        let acts = [k % 4, k / 4 % 4, k / 16 % 4, k / 64];
+        for from in 1..=9u32 {
+            cases += 1;
+            if sum(&acts, 15) < from {
+                continue;
+            }
+            harms += 1;
+            for (rule, b) in bad.iter_mut().enumerate() {
+                b[0] += u32::from((0..4).all(|i| !part(rule, &acts, from, 15, i)));
+                b[1] += u32::from((0..4).any(|i| !part(rule, &acts, from, 15, i) && (0..4).any(|j| j != i && part(rule, &acts, from, 15 & !(1 << j), i))));
+                b[2] += u32::from((0..4).any(|i| part(rule, &acts, from, 15, i) && !some_company(&acts, from, 15, i)));
+            }
+        }
+    }
+    counts(format!("{harms} {bad:?}"), "1515 [[0, 0, 0], [866, 624, 0], [0, 0, 324], [0, 0, 1008]]")?;
+    Ok(cases)
 }
 
 /// What is left of three premises (#587). Eight places: whether one loses its body by another's act, or by nobody's; a thing in hand by either; a thing that was taken and is still there; who bears it that a storm broke a thing (its owner, or a third); who bears it that a wrong used one up (its owner, the wrongdoer, or a third); whether to walk off lets go; whether another's want shuts what nobody has used. Every way to fill them in.

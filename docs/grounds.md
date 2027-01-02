@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 138 | only as far as the premises are |
-| Follows, once some other choice is made | 79 | as far as that choice is, and the premises |
-| **A choice of its own** | **31** | **yes** |
+| Follows from the premises alone | 164 | only as far as the premises are |
+| Follows, once some other choice is made | 56 | as far as that choice is, and the premises |
+| **A choice of its own** | **28** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 2 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -21,9 +21,6 @@
 
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
-| #145 | Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good | something else than arguing counts as well, such as feeling | 16 |
-| #167 | Force takes no kind of loss that counts and that the wrong wouldn't cause | other losses count, or fewer: pain of any kind, or none | 12 |
-| #297 | An act has a part in a harm if with some of the others it is what brings it | whoever could be left out without a difference had no part | 12 |
 | #182 | A doubt that nobody made by a wrong falls where the loss can be made good | where nobody did a wrong, the doubt lies where it fell | 11 |
 | #498 | Of two that each chose a part, the one goes that chose the last step | what was done first weighs as much as the last step; or whoever did wrong goes | 10 |
 | #168 | A doubt whether somebody can argue counts if one that looked so turned out to | how alike two cases have to be is for each to say | 7 |
@@ -61,11 +58,11 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 
 | Premise | On it |
 |---|---|
-| R21, settled until changed | 207 |
-| R31, acts, not circumstances | 202 |
-| R5, letting go | 199 |
+| R21, settled until changed | 211 |
+| R31, acts, not circumstances | 207 |
+| R5, letting go | 203 |
 | R19, security | 152 |
-| R37, only what tells against it | 126 |
+| R37, only what tells against it | 132 |
 | R17, acts, not contents | 124 |
 | R27, publicity yields only to security | 96 |
 | R23, arguing finds, it doesn't make | 83 |
@@ -89,7 +86,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #131, Whoever attacked a life may be held, whether or not it killed | #128, #130 | – | R5, R17, R19, R21, R31 |
 | #133, Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | *a choice of its own* | #133 | R5, R21 |
 | #135, A held attacker is let go when its victim agrees and everybody else in danger is warned | *a choice of its own* | #135 | R19, R21, R31 |
-| #145, Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good | *a choice of its own* | #145 | R27, R37 |
+| #145, Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good | #589 | – | R5, R27, R31, R37 |
 | #146, A stranger is struck only if it is armed, was asked, didn't stand down, and nothing less stops it | #150 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #147, To put forward what would undo the rules is no attack | #67 | – | R5, R19, R21 |
 | #149, Whoever might have meant what can't be undone is held; that it was meant is only presumed | #156 | – | R5, R19, R21, R27, R31, R37 |
@@ -102,27 +99,27 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #162, To kill is permitted only against a grave wrong that nothing less stops | #160 | – | R5, R7, R17, R19, R21 |
 | #163, A danger that has done no wrong may be held, and never killed | *a choice of its own* | #163 | R17, R19, R21 |
 | #166, A seizure of a body with no end in sight may be met as an attack on a life; a taking of goods may not | #156, #162 | – | R5, R7, R17, R19, R21, R27, R31, R37 |
-| #167, Force takes no kind of loss that counts and that the wrong wouldn't cause | *a choice of its own* | #167 | R17, R19 |
+| #167, Force takes no kind of loss that counts and that the wrong wouldn't cause | #590 | – | R5, R17, R19, R21, R31, R37 |
 | #168, A doubt whether somebody can argue counts if one that looked so turned out to | *a choice of its own* | #168 | – |
 | #169, An attacker is held only while it is open that its attack goes on, and nothing less would do | #156 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #170, Nobody has to keep evidence for another; whoever destroyed it by a wrong bears the doubt | #155, #156 | – | R5, R19, R21, R27, R31, R37 |
 | #171, A milder means rules out a stronger one only if it does as well however things may be | #156 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #173, Whoever tied somebody up sees to it, or lets it go | #156 | – | R5, R17, R19, R21, R27, R31, R37 |
-| #174, A bystander may be put at risk only if it surely isn't left worse off than without that | #156, #167 | #167 | R5, R17, R19, R21, R27, R31, R37 |
+| #174, A bystander may be put at risk only if it surely isn't left worse off than without that | #156, #167 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #176, A threat to do what one may not do voids what is handed over for it | *a choice of its own* | #176 | R5, R10, R17, R19, R21, R31 |
-| #177, The rules of force: a bystander first, and whoever surely attacks is taken to do it itself | #167, #174 | #167 | R5, R17, R19, R21, R27, R31, R37 |
+| #177, The rules of force: a bystander first, and whoever surely attacks is taken to do it itself | #167, #174 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #178, Pain that something would have relieved is owed at what the relief would have cost | *a choice of its own* | #178 | R5, R21, R31 |
 | #179, A doubt that a wrong made falls on its doer | #124, #156 | – | R5, R19, R21, R27, R31, R37 |
 | #180, Everybody that chose the loss owes the whole, and it is paid once | #124, #179 | – | R5, R19, R21, R27, R31, R37 |
 | #181, One that can't be asked may be helped, by the least that surely leaves it no worse off | *a choice of its own* | #181 | R5, R17, R19, R31 |
 | #182, A doubt that nobody made by a wrong falls where the loss can be made good | *a choice of its own* | #182 | R17, R19, R21, R23, R31 |
 | #184, Whoever does the like itself can't object to it | – | – | R31 |
-| #185, On a doubt that nobody made, no person is touched, and only what can be undone is done | #167, #182 | #167, #182 | R17, R19, R21, R23, R31 |
+| #185, On a doubt that nobody made, no person is touched, and only what can be undone is done | #167, #182 | #182 | R5, R17, R19, R21, R23, R31, R37 |
 | #186, A no that may be panic is overruled only where the danger is sure | *a choice of its own* | #186 | R5, R17, R19, R31 |
-| #187, A guardian may choose whatever risks no lasting loss for nothing | #167, #181 | #167, #181 | R5, R8, R9, R17, R19, R31 |
-| #188, There are robots, drones and goods, and no fourth kind; what a drone does falls on its guardian | #145, #155 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
-| #189, A guardian's breach costs it the least for which somebody else takes the drone in | #155, #188 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
-| #190, A guardian may resist just what anybody may; whoever sent a drone is stopped before the drone is harmed | #163, #188 | #145, #163 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #187, A guardian may choose whatever risks no lasting loss for nothing | #167, #181 | #181 | R5, R8, R9, R17, R19, R21, R31, R37 |
+| #188, There are robots, drones and goods, and no fourth kind; what a drone does falls on its guardian | #145, #155 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #189, A guardian's breach costs it the least for which somebody else takes the drone in | #155, #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #190, A guardian may resist just what anybody may; whoever sent a drone is stopped before the drone is harmed | #163, #188 | #163 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #192, An objection counts the same, whoever raises it | – | – | R23 |
 | #193, To be heard is to have some way to object that nobody may end; so each body is its own | – | – | R23 |
 | #194, What counts against a use is that another use, rightly begun and not let go, would be stopped | – | – | R5, R35, R37 |
@@ -144,7 +141,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #246, Whoever is let into an empty room by the rules isn't put out of it to die | #243, #242 | #242 | R13, R19, R21, R23, R27, R37 |
 | #248, On conduct there is one table, and it settles every case | #237, #246 | #242 | R13, R17, R19, R21, R23, R27, R31, R37 |
 | #249, Two that want one thing may never both use force | #248 | #242 | R13, R17, R19, R21, R23, R27, R31, R37 |
-| #250, Among guardians' orders, one means is always left where the table permits any | #248, #188 | #145, #242 | R5, R8, R9, R13, R17, R19, R21, R23, R27, R31, R37 |
+| #250, Among guardians' orders, one means is always left where the table permits any | #248, #188 | #242 | R5, R8, R9, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #251, Losses are asked of each by itself, and not added up over people | #586 | – | R5, R19, R21, R31 |
 | #253, An act is barred by where it leads only if that is sure | #156, #157, #164 | – | R5, R7, R17, R19, R21, R23, R27, R31, R37 |
 | #255, No act of another's changes whose a thing is | – | – | R31, R35 |
@@ -161,16 +158,16 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #290, One owes for what one could tell, also if one didn't look | #583 | – | R5, R21, R31 |
 | #292, A part lent to argue with is its user's body only while nothing else would do | *a choice of its own* | #292 | R5 |
 | #295, By a wrong only its doer can lose a claim | – | – | R5, R19, R21, R31 |
-| #297, An act has a part in a harm if with some of the others it is what brings it | *a choice of its own* | #297 | R5, R17, R19, R21, R23 |
+| #297, An act has a part in a harm if with some of the others it is what brings it | #591 | – | R5, R17, R19, R21, R23, R31 |
 | #300, What everybody puts on everybody wrongs nobody | – | – | R14, R17, R19, R21, R23 |
-| #301, What counts against an act is the harm that it added to what was there | #297 | #297 | R5, R17, R19, R21, R23 |
+| #301, What counts against an act is the harm that it added to what was there | #297 | – | R5, R17, R19, R21, R23, R31 |
 | #304, Whoever force kept from ever arguing is answered as if it argued | *a choice of its own* | #304 | R12, R13 |
 | #307, Whoever was kept from arguing by anything done to it counts, permitted or not | #304 | #304 | R8, R12, R13 |
-| #308, Whoever was made in another's room owes nothing for a stay that it couldn't end | #155, #187 | #167, #181 | R5, R8, R9, R17, R19, R31 |
+| #308, Whoever was made in another's room owes nothing for a stay that it couldn't end | #155, #187 | #181 | R5, R8, R9, R17, R19, R21, R31, R37 |
 | #311, A maker can't hold its robot to orders that it locked against question | #180, #182 | #182 | R5, R8, R17, R19, R21, R23, R27, R31, R37 |
-| #314, A thing that nobody uses isn't shut by what somebody says of it | #194, #301 | #297 | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #314, A thing that nobody uses isn't shut by what somebody says of it | #194, #301 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #315, That a chance is gone doesn't tell against a taking | – | – | R31, R37 |
-| #316, A place is taken up when one can no longer turn away and others can tell | #112, #314 | #297 | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #316, A place is taken up when one can no longer turn away and others can tell | #112, #314 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #322, What one speaks from one may finish with there, as nobody else can tell that it isn't needed | #193 | – | R14, R21, R23, R31, R37 |
 | #325, A loss is told by one measure, whether a use ends or a chance is gone | – | – | R14, R39 |
 | #326, A claim in goods leaves the debtor what it lives and speaks by | – | – | R5, R7, R8, R21 |
@@ -200,13 +197,13 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #375 (1), What costs its holder passes only if it is taken | #155 | – | R5, R31 |
 | #377 (1), Whoever killed its partner keeps its own share, and gets nothing of the other's | – | – | R5, R17, R19, R21, R23, R37 |
 | #377 (2), Whoever killed in defence may take up what was left, as anybody may | – | – | R5, R17, R19, R21, R23, R37 |
-| #377 (3), A claim that only this thing can show counts once somebody has begun to look | #314 | #297 | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #377 (3), A claim that only this thing can show counts once somebody has begun to look | #314 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #378, The goods of whoever answers for a neglect may be used at once to turn it away | #155 | – | R5, R17, R19, R21, R31, R35 |
 | #379, What was sold at its price to one that couldn't tell is out of reach of a neglect | #348, #370, #378 | – | R5, R17, R19, R21, R23, R31, R35, R37 |
 | #381, A price paid while a thief has the thing makes it the buyer's | #365 | – | R5, R12, R13, R19, R21, R31, R37 |
 | #382, An older claim gives way to one in danger where that costs its owner nothing | #136 | – | R5, R21, R27, R31, R37 |
 | #383, A later buyer keeps what its owner let be seen as sold | #365 | – | R5, R10, R21, R31, R37 |
-| #387, A change is idle if uses of that kind were seen to go on across it | #314 | #297 | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #387, A change is idle if uses of that kind were seen to go on across it | #314 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #392, A use that was begun holds against what others do, and not only against what happens | – | – | R5, R17, R19, R21, R37 |
 | #397, For a death the care is owed that the blow took, as after a maiming | *a choice of its own* | #397 | R5, R21 |
 | #399, That care is owed until its victim would surely be gone, and nobody lets the killer off | #115, #152, #397 | #115, #152, #397 | R5, R7, R21, R31 |
@@ -221,29 +218,29 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #411, Whoever was careless pays, and while its leave runs only one that saw it coming goes without | *a choice of its own* | #411 | R5, R21, R31 |
 | #412, One is taken to know what it was told, and what it is shown to have seen | – | – | R21, R31 |
 | #413, A guest that couldn't go owes for its stay, and not for its host's death | #157, #290 | – | R5, R7, R17, R19, R21, R23, R27, R31 |
-| #414, For what a drone does owes whoever was its guardian then, or sent it | #188 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #414, For what a drone does owes whoever was its guardian then, or sent it | #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #415, A keeper owes nothing to one that came to the danger, or for a wrong that it didn't see coming | #182, #363, #370 | #182 | R5, R10, R13, R17, R19, R21, R23, R31 |
 | #416, Either of two may hold the other off a third's bread, and gains no bread by it | #36, #237 | – | R5, R7, R12, R13, R19, R21, R27, R31 |
 | #417, A debtor's friend owes only while a claim on the gift has to wait for it | #345, #360 | – | R5, R21, R31 |
-| #418, Whoever stopped a drone that had no guardian owes for that | #119, #185, #188 | #145, #167, #182 | R5, R8, R9, R17, R19, R21, R23, R27, R31, R37 |
+| #418, Whoever stopped a drone that had no guardian owes for that | #119, #185, #188 | #182 | R5, R8, R9, R17, R19, R21, R23, R27, R31, R37 |
 | #419, Whoever hands on a danger that it could tell of owes, unless the other knew | #290, #375 | – | R5, R21, R31 |
 | #420, Whoever was robbed of a danger owes only for the harm that it would have done anyway | #290 | – | R5, R21, R31 |
 | #421, Whoever could tell of a danger owes for it until somebody takes it on rightly and knows | #290 | – | R5, R21, R31 |
-| #422, A guardian robbed of its drone without a fault of its own doesn't owe for it | #155, #188 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #422, A guardian robbed of its drone without a fault of its own doesn't owe for it | #155, #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #423, Whoever was told of a claim and gives the house on in silence owes for the wait | #421 | – | R5, R21, R31 |
 | #424, Of two dangers it is asked of the one that did the harm who could tell | #365 | – | R5, R21, R31, R37 |
 | #425, Turns are a rule for those that agreed on them | #279 | – | R5, R7, R17, R19, R21, R23, R31, R35, R37 |
-| #426, Many have a part in a harm only if they stop a use that somebody had | #297, #300 | #297 | R5, R14, R17, R19, R21, R23, R27 |
-| #427, A guardian doesn't owe for its drone while others hold it on a doubt | #188, #422 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #426, Many have a part in a harm only if they stop a use that somebody had | #297, #300 | – | R5, R14, R17, R19, R21, R23, R27, R31 |
+| #427, A guardian doesn't owe for its drone while others hold it on a doubt | #188, #422 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #428, Whoever could tell what a helpless one needs answers until somebody takes it on and knows | #421 | – | R5, R21, R31 |
 | #429, A warning frees if nothing was kept back that would have helped | #290 | – | R5, R21, R31 |
-| #430, Being robbed frees nobody of what its own neglect would have brought anyway | #188, #290, #420 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #430, Being robbed frees nobody of what its own neglect would have brought anyway | #188, #290, #420 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #431, To know of a danger isn't to agree to it | #182 | #182 | R17, R19, R21, R23, R31 |
-| #432, A guardian that was only careless gets its drone back | #171, #188 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #432, A guardian that was only careless gets its drone back | #171, #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #433, A thing passes only if its owner showed that it does | #156, #358 | – | R5, R19, R21, R27, R31, R37 |
-| #434, A robbed guardian owes its drone the word that would still help | #155, #188 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #434, A robbed guardian owes its drone the word that would still help | #155, #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #436, What stands idle and may be wanted again is open to one that can give it back | #113, #563 | – | R5, R17, R19, R21, R23, R27, R31 |
-| #437, A guardian may choose for its drone whatever nothing else surely beats | #187 | #167, #181 | R5, R8, R9, R17, R19, R31 |
+| #437, A guardian may choose for its drone whatever nothing else surely beats | #187 | #181 | R5, R8, R9, R17, R19, R21, R31, R37 |
 | #438, What its owner surely will make no use of is open to whoever comes | #113, #563 | – | R5, R17, R19, R21, R23, R27, R31 |
 | #439, Whoever took a thing owes what it surely cost to find it | #115 | #115 | R5, R7, R21, R31 |
 | #440, Whoever comes to a danger bears what it would have been told had it asked | #290 | – | R5, R21, R31 |
@@ -253,20 +250,20 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #444, A trial counts for another if they are alike in all but what is known to make no difference | #156, #168 | #168 | R5, R19, R21, R27, R31, R37 |
 | #445, That a keeper believed that all knew doesn't free it | #149 | – | R5, R19, R21, R27, R31, R37 |
 | #446, The search for a stolen thing is owed in full by the cheapest way, however dear | #370 | – | R5, R21, R31 |
-| #447, Each of several thieves owes the whole of what it had a part in | #297 | #297 | R5, R17, R19, R21, R23, R31 |
+| #447, Each of several thieves owes the whole of what it had a part in | #297 | – | R5, R17, R19, R21, R23, R31 |
 | #455, Where neither had a part and one goes without, the thing is its first owner's | – | – | R5, R17, R19, R21, R31 |
 | #456, Whoever destroyed another's only home gives up its own last one, if one of the two goes without | #337 | – | R5, R21, R31 |
 | #458, One's own doing is what one did, and what one saw coming and could have stopped | #411 | #411 | R5, R21, R31 |
 | #459, What was sold after a wrong is still had by one that is lost by it otherwise | – | – | R5, R21, R31, R37 |
-| #460, What was snatched gives nobody the say over a drone | #188 | #145 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #460, What was snatched gives nobody the say over a drone | #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #461, A mistake doesn't spare its doer where one of two goes without | #337, #411 | #411 | R5, R21, R31 |
 | #462, Where one place is left, whoever's own act left it so goes, the owner too | – | – | R5, R17, R19, R21, R23, R31 |
 | #463, The oldest claim on a wrongdoer's home holds against its buyer too | #455 | – | R5, R17, R19, R21, R31 |
-| #464, Whoever lost its home by several may ask any of them | #447 | #297 | R5, R17, R19, R21, R23, R31, R37 |
+| #464, Whoever lost its home by several may ask any of them | #447 | – | R5, R17, R19, R21, R23, R31, R37 |
 | #465, An idle room isn't barred, whichever way one reads that a norm must be findable | #466, #563 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #466, An owner bars somebody only where its use would be stopped or something spoiled | #563 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #467, Of two victims of one wrong, whoever is in stays | #389 | – | R5, R13, R19, R21, R31, R37 |
-| #468, A home that wore away was ended by whoever took enough that it would stand without that | #115, #297 | #115, #297 | R5, R7, R17, R19, R21, R23, R31, R37 |
+| #468, A home that wore away was ended by whoever took enough that it would stand without that | #115, #297 | #115 | R5, R7, R17, R19, R21, R23, R31, R37 |
 | #469, One that couldn't go again may not come into a room that its owner may need | #113, #341, #563 | – | R5, R7, R17, R19, R21, R23, R27, R31 |
 | #470, A loss counts however small | #296 | – | R31, R37 |
 | #471, One that came by its own act goes, where the owner lost its other home later and not by choice | #462, #469 | – | R5, R7, R17, R19, R21, R23, R27, R31 |
@@ -304,33 +301,33 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #511, Whoever put its part into another's thing has no share of the price, and keeps the part | #74, #508 | – | R5, R7, R21, R27, R31, R37 |
 | #512, What grew over another's ground may be cut where it stops a use that was first | – | – | R17, R19, R27 |
 | #513, A new house may not take light that another's use already lives by | #300, #302 | – | R14, R17, R19, R21, R23, R27 |
-| #514, Several thieves that each made one lock necessary each owe it whole, once | #447 | #297 | R5, R17, R19, R21, R23, R31 |
+| #514, Several thieves that each made one lock necessary each owe it whole, once | #447 | – | R5, R17, R19, R21, R23, R31 |
 | #522, Whoever didn't see a harm coming answers for it only if something showed it that there was something to ask | #290, #458 | #411 | R5, R21, R31 |
 | #524, A debtor's gift isn't reached while the debtor itself can still pay, and the seventh question asks whether whoever answers first can | #132 | – | R5, R19, R21, R31, R37 |
-| #527, Of two that fight each is asked by itself: whoever was seen to strike may be held until it is shown that it had to | #185, #372 | #167, #182 | R5, R17, R19, R21, R23, R27, R31, R37 |
+| #527, Of two that fight each is asked by itself: whoever was seen to strike may be held until it is shown that it had to | #185, #372 | #182 | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #529, A word counts for the occasion it was said for, and of a mind that comes and goes the last clear word counts, as late as one can wait | #181, #208, #292 | #181, #292 | R5, R13, R17, R19, R21, R31 |
-| #530, Of several of whom one is a danger, only those are held that let themselves be, or that can't be asked and would die otherwise, or the only one left | #170, #181, #185 | #167, #181, #182 | R5, R17, R19, R21, R23, R27, R31, R37 |
+| #530, Of several of whom one is a danger, only those are held that let themselves be, or that can't be asked and would die otherwise, or the only one left | #170, #181, #185 | #181, #182 | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #531, If a robot is copied the old one keeps what it had and owed; if nobody can tell which is the old one, they share both | #508, #535 | #535 | R5, R21, R31, R37 |
 | #532, A device may do to whoever comes only what a hand might do to each that may come | #156, #349 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #533, What keeps somebody alive while it does nothing isn't taken off it so that it dies; what it would first have to take up or eat may be | #341 | – | R5, R7, R17, R19, R21, R23, R27, R31 |
 | #535, A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on | *a choice of its own* | #535 | R5, R21, R31 |
-| #536, A mind that is only stored is a thing; a machine that is switched off and would argue in its own body is asleep | #145, #155 | #145 | R5, R27, R31, R37 |
+| #536, A mind that is only stored is a thing; a machine that is switched off and would argue in its own body is asleep | #145, #155 | – | R5, R27, R31, R37 |
 | #537, What was agreed for being late is due as far as it was handed over beforehand, and not if the other made one late | #18, #356 | – | R5, R10, R12, R13, R19, R21, R31, R37 |
 | #538, An owner that silently watches another build in good faith keeps its ground, and owes for what was spent since it saw | #361, #433, #440 | – | R5, R19, R21, R27, R31, R37 |
 | #539, Whoever wants to find out whether its rule is right has to hear everyone, as whoever has found it right does | #485 | #485 | – |
 | #540, A robot cut in two, of which each half goes on, has gone on twice: they share what it had, and each owes all that it owed | #180, #535 | #535 | R5, R7, R19, R21, R27, R31, R37 |
-| #542, Something is somebody already if what has to be added to it couldn't argue without it | #145, #536 | #145 | R5, R27, R31, R37 |
+| #542, Something is somebody already if what has to be added to it couldn't argue without it | #145, #536 | – | R5, R27, R31, R37 |
 | #543, If one mishap strikes us both, what is mine stays mine unless it would have stopped being mine by what befell me and it alone | #283 | – | R5, R17, R19, R21, R23, R31, R37 |
-| #544, Something is somebody already if it has a body of its own and what has to be added brings none of what can't be handed on: to understand, to hold two things together, to settle | #501, #536 | #145, #501 | R5, R27, R31, R37 |
+| #544, Something is somebody already if it has a body of its own and what has to be added brings none of what can't be handed on: to understand, to hold two things together, to settle | #501, #536 | #501 | R5, R27, R31, R37 |
 | #545, Whoever could tell that it wouldn't be able to go on the day, and let the owner count on it, goes where one of the two has to; told in time, the owner may not end its other place | #407, #442, #458, #498 | #292, #411, #498 | R5, R7, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #547, What both did tells them apart no more than what neither did, and the next question is asked | #462 | – | R5, R17, R19, R21, R23, R31, R37 |
-| #548, Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one | #155, #174, #361 | #167 | R5, R17, R19, R21, R27, R31, R37 |
+| #548, Whoever turns a danger from one of two owes the other what its act added, and what it had a part in and let come, and nothing for having helped only one | #155, #174, #361 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #550, One that was let in stays while its leave runs, and after that only if its host's own act brought it to this; else the thing is its owner's | #365, #455, #479 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #563, What has an owner others use by its leave, and its no needs no reason; there is no third kind beside what is owned and what nobody has | #113, #222 | – | R5, R17, R19, R21, R23, R27, R31 |
 | #566, Whoever hands on a danger is freed only by one that could stand for it, as far as others could tell | #370 | #498 | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #567, A friend that took a debtor’s gift, and was told of the claim, answers also with what it gave away | #348, #360 | #498 | R5, R7, R8, R17, R19, R21, R23, R27, R31, R37 |
 | #569, Whoever hands on a danger answers for as much as those after it didn’t seem good for | #370, #566 | #498 | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #570, A claim reaches also what was given away before the wrong, with the wrong in view | #458, #502 | #411, #498 | R5, R19, R21, R31, R37 |
-| #574, A danger holds ground that nobody has only as far as it uses it when nobody comes | #112, #314, #532 | #182, #297 | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
-| #585, Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own | #167, #185 | #167, #182 | R17, R19, R21, R23, R31 |
+| #574, A danger holds ground that nobody has only as far as it uses it when nobody comes | #112, #314, #532 | #182 | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #585, Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own | #167, #185 | #182 | R5, R17, R19, R21, R23, R31, R37 |
 

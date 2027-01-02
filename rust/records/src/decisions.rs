@@ -2775,6 +2775,7 @@ pub const ALL: &[Decision] = &[
         says: "*Confirmed by the author, 2 January 2027.* Among the losses that no force may put on somebody for a thing is pain in which it can't speak, or that it can't end by letting go of what isn't its own. How much it hurts isn't asked",
         rival: "great pain, as it stood in #167",
         tells: "a hold that hurts, and ends as soon as one lets go",
+        since: &[(590, "what counts is what is still missing when all is paid")],
         ..NONE
     },
 ];

@@ -24,7 +24,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("131", By(&[128, 130])),
     ("133", Own("what a victim lets grow is still the wrongdoer's alone")),
     ("135", Own("a hold ends by what others can tell, and no victim has a say in it")),
-    ("145", Own("something else than arguing counts as well, such as feeling")),
+    ("145", By(&[589])),
     ("146", By(&[150])),
     ("147", By(&[67])),
     ("149", By(&[156])),
@@ -37,7 +37,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("162", By(&[160])),
     ("163", Own("whoever is in danger may save itself, also from one that did no wrong")),
     ("166", By(&[156, 162])),
-    ("167", Own("other losses count, or fewer: pain of any kind, or none")),
+    ("167", By(&[590])),
     ("168", Own("how alike two cases have to be is for each to say")),
     ("169", By(&[156])),
     ("170", By(&[155, 156])),
@@ -96,7 +96,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("290", By(&[583])),
     ("292", Own("what I speak with is my body, whoever lent it")),
     ("295", By(&[])),
-    ("297", Own("whoever could be left out without a difference had no part")),
+    ("297", By(&[591])),
     ("300", By(&[])),
     ("301", By(&[297])),
     ("304", Own("what was never there can't have been wronged")),
@@ -378,6 +378,24 @@ pub fn bottom(of: &str) -> Bottom {
     b
 }
 
+/// A way from a decision's grounds back to that decision, over grounds and over what results take as given (#590: a ground that was found later may rest on something that rested on the decision).
+fn round_trip(n: u32, older: &[u32]) -> Option<Vec<u32>> {
+    let (mut seen, mut todo): (BTreeSet<u32>, Vec<Vec<u32>>) = (BTreeSet::new(), older.iter().map(|&k| vec![k]).collect());
+    while let Some(way) = todo.pop() {
+        let k = *way.last()?;
+        if k == n {
+            return Some(way);
+        }
+        if !seen.insert(k) {
+            continue;
+        }
+        let given = result(k).map_or(&[][..], |r| r.on).iter().copied();
+        let grounds = of_result(k).filter_map(|(_, g)| if let By(older) = g { Some(older.iter().copied()) } else { None }).flatten();
+        todo.extend(given.chain(grounds).map(|next| [&way[..], &[next]].concat()));
+    }
+    None
+}
+
 /// Whether a chain of grounds leads from one result to another.
 fn leads_to(from: u32, to: u32) -> bool {
     let (mut seen, mut todo) = (BTreeSet::new(), vec![from]);
@@ -404,6 +422,9 @@ pub fn faults() -> Vec<String> {
     for (of, g) in ALL {
         let n: u32 = of.split(' ').next().and_then(|n| n.parse().ok()).unwrap_or(0);
         let By(older) = g else { continue };
+        if let Some(way) = round_trip(n, older) {
+            bad.push(format!("grounds.rs: #{of} stands on itself, by way of {way:?}"));
+        }
         for &k in *older {
             match result(k) {
                 None => bad.push(format!("grounds.rs: #{of} follows from #{k}, and there is none")),
@@ -439,6 +460,13 @@ mod tests {
             assert_eq!(all.contains(&p), stands(p) == Stands::Refusable, "{p:?}");
             assert!(all.iter().all(|&q| stands(q) == Stands::Refusable));
         }
+    }
+
+    #[test]
+    fn a_ground_that_comes_back_to_its_decision_is_found() {
+        assert_eq!(round_trip(498, &[502]), Some(vec![502, 500, 498]));
+        assert_eq!(round_trip(167, &[590]), None);
+        assert_eq!(round_trip(369, &[586]), Some(vec![586, 369]), "over what a result takes as given as well");
     }
 
     #[test]

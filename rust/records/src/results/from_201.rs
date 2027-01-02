@@ -1205,7 +1205,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R18, R21, R24, R25],
         lean: &["never_reached", "brings_it", "some_step", "leave_one_out", "each_has_a_part", "one_missing"],
         shown: "(`AE.Smoke`, any number of fires and amounts); E `ae justify second` (up to five fires of three sizes in every order: 2541 cases)",
-        see: &[112, 115, 123, 180, 182, 231, 249, 290, 296],
+        see: &[112, 115, 123, 180, 182, 231, 249, 290, 296, 591],
         also: "criticisms 6, 8; question 027; Parfit 1984; Rothbard 1982b (LP1); pollution, causation in law",
         full: "251-300",
         ..NONE
