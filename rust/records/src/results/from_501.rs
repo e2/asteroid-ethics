@@ -79,7 +79,7 @@ pub(super) const ROWS: &[Result] = &[
         standing: Reviewed,
         rests: &[R17, R19, R21, R31, R33],
         shown: "E `ae justify second` (who set it off, what it knows, what others can tell, where the code is, what taking it costs: 32 cases, five rules)",
-        see: &[146, 155, 166, 169, 311, 355, 361, 461, 481, 501, 504],
+        see: &[146, 155, 166, 169, 311, 355, 361, 461, 481, 501, 504, 611],
         also: "torture",
         full: "301-350",
         ..NONE
@@ -102,7 +102,7 @@ pub(super) const ROWS: &[Result] = &[
         standing: Reviewed,
         rests: &[R15, R20, R21, R25, R31],
         shown: "E `ae justify second` (six robots on every two occasions; four rules on what follows: 280 cases)",
-        see: &[133, 163, 167, 188, 203, 220, 221, 258, 370, 439, 481, 501],
+        see: &[133, 163, 167, 188, 203, 220, 221, 258, 370, 439, 481, 501, 595, 597, 611],
         also: "criticism 9; repeat offenders, insurance",
         amends: &[259],
         full: "301-350",
@@ -1174,7 +1174,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[251, 324, 579],
         lean: &["nothing_between", "maybe_reaches_all", "half_adds_up"],
         shown: "(`AE.SureOrMaybe`, any scale, any robots and numbers); E `ae justify second` (128 rules on a scale of seven; 44 mixtures, nine rules)",
-        see: &[156, 168, 488, 577, 580, 581, 586, 589, 594, 596, 604],
+        see: &[156, 168, 488, 577, 580, 581, 586, 589, 594, 596, 604, 611],
         also: "criticism 7; standards of proof",
         amends: &[581],
         full: "301-350",
@@ -1371,7 +1371,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R21, R31, R33],
         lean: &["whoever_ends_it_goes", "once_is_outlawry"],
         shown: "(`AE.DayBefore`, any pasts); E `ae justify second` (every way from six homes to one, 65536 rules)",
-        see: &[220, 237, 473, 498, 500, 523, 588, 594, 608],
+        see: &[220, 237, 473, 498, 500, 523, 588, 594, 608, 611],
         also: "Kinsella on estoppel (KP4); criticism 7",
         full: "301-350",
         ..NONE
@@ -1401,7 +1401,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[579],
         lean: &["no_degree"],
         shown: "(`AE.Degrees`, any degrees); E `ae justify second` (4096 and 128 rules)",
-        see: &[139, 168, 290, 411, 435, 441, 473, 583, 589, 600, 604],
+        see: &[139, 168, 290, 411, 435, 441, 473, 583, 589, 600, 604, 611],
         also: "criticism 9",
         full: "301-350",
         ..NONE
@@ -1474,7 +1474,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R19, R25, R33, R37],
         lean: &["nothing_to_say"],
         shown: "(`AE.Unasked`, any losses); E `ae justify second` (256 rules)",
-        see: &[113, 155, 186, 222, 402, 563, 590],
+        see: &[113, 155, 186, 222, 402, 563, 590, 611],
         also: "Kinsella on presumed consent; question 025",
         full: "301-350",
         ..NONE
@@ -1587,6 +1587,19 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.LeftBehind`, any events); E `ae justify second` (64 rules)",
         see: &[112, 115, 119, 133, 152, 170, 178, 314, 397, 399, 405, 604],
         also: "criticism 7",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 611,
+        title: "The last of the list",
+        says: "**Five more follow.** *A second theft takes no standing (#509):* why two and not one (#595, #597)? *A held attacker goes when its victim agrees and others are warned (#135):* else it is held for nobody (R37). *A doubt about the norm gives no leave for force (#244):* else anybody could be stopped (#582). *A loan goes back unless something is lost for good (#408):* that is #455. *Consent is asked of acts, not rules (#493):* if rules needed it, an attacker need only say no (R33). **Four stay choices, and here the rival has something of ours on its side:** #133, #186, #284, #507. And #485, what it is to have found something.",
+        standing: ToReview,
+        rests: &[R5, R19, R31, R33, R37],
+        lean: &["an_attacker_says_no"],
+        shown: "(`AE.LastOfList`, any rules); E `ae justify second` (1024 rules)",
+        see: &[133, 135, 169, 186, 244, 284, 408, 455, 485, 493, 507, 509, 582, 595, 597, 602],
+        also: "criticism 11",
         full: "301-350",
         ..NONE
     },

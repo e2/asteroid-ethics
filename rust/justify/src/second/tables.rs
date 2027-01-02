@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 10 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 5 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,16 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// The last of the list (#611). Is standing lost after the first, second, third, fourth wrong, or any? Is a held attacker let go: does its victim agree, is somebody else in danger and unwarned? May somebody be stopped on a doubt about the norm? Every rule on these: four, four and two bits.
+/// Asked of it: one wrong outlaws nobody; what speaks for one number speaks for the next; who is held for nobody goes; whoever is in danger and not warned has a say; and nobody is stopped on such a doubt, whichever of the two norms one doubts. How many are left, and how many without each.
+pub(super) fn last_of_list() -> Check {
+    let on = |rule: u32, i: u32| rule >> i & 1 == 1;
+    // 0..4: lost after i+1 wrongs; 4 + (agrees | unwarned << 1): let go; 8, 9: stopped on a doubt about the one norm, or the other
+    let asked: [Asks; 5] = [&|r| !on(r, 0), &|r| (0..3).all(|i| on(r, i) == on(r, i + 1)), &|r| on(r, 5), &|r| !on(r, 4) && !on(r, 6) && !on(r, 7), &|r| !on(r, 8) && !on(r, 9)];
+    counts(format!("{:?}", left_by(1 << 10, &asked)), "(1, [2, 8, 2, 8, 4])")?;
+    Ok(1 << 10)
 }
 
 /// What a wrong leaves behind (#610). Something happens after a wrong: the wrongdoer's own further wrong; its waiting; a friend's hand; something that may have ended it all anyway; something that surely did; or what was broken is a body and not a thing. Every rule on which of these six lower what is owed.

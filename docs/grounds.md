@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 235 | only as far as the premises are |
-| Follows, once some other choice is made | 3 | as far as that choice is, and the premises |
-| **A choice of its own** | **10** | **yes** |
+| Follows from the premises alone | 241 | only as far as the premises are |
+| Follows, once some other choice is made | 2 | as far as that choice is, and the premises |
+| **A choice of its own** | **5** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 0 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -23,13 +23,8 @@
 |---|---|---|---|
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
 | #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
-| #509 | A second theft takes neither standing nor title, and its doer owes what keeps it off | whoever does it again has shown that it doesn't hold back, and loses its standing | 2 |
 | #133 | Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | what a victim lets grow is still the wrongdoer's alone | 1 |
-| #135 | A held attacker is let go when its victim agrees and everybody else in danger is warned | a hold ends by what others can tell, and no victim has a say in it | 1 |
 | #186 | A no that may be panic is overruled only where the danger is sure | a no is a no, however muddled | 1 |
-| #244 | A doubt about which norm is right gives no leave to use force | a doubt about the norm protects as a doubt about a fact does | 1 |
-| #408 | A loan goes back when its time is up, unless its holder would lose something for good | a voice stays with whoever can't wait for another, also when the loan is over | 1 |
-| #493 | Consent is asked of acts, and not of rules | rules need consent as acts do; or neither does | 1 |
 | #507 | Whoever set something off isn't hurt until it tells how to stop it | whoever did a wrong may be made to act, so as to undo it | 1 |
 
 ## The premises that can be refused
@@ -38,12 +33,12 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 
 | Premise | On it |
 |---|---|
-| R21, settled until changed | 215 |
-| R5, letting go | 210 |
-| R31, acts, not circumstances | 209 |
-| R19, security | 163 |
-| R37, only what tells against it | 150 |
-| R17, acts, not contents | 134 |
+| R21, settled until changed | 216 |
+| R5, letting go | 214 |
+| R31, acts, not circumstances | 211 |
+| R19, security | 166 |
+| R37, only what tells against it | 153 |
+| R17, acts, not contents | 136 |
 | R27, publicity yields only to security | 103 |
 | R23, arguing finds, it doesn't make | 91 |
 | R13, openness | 38 |
@@ -65,7 +60,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #31, A disguised proposal that takes over whoever accepts it is an attack on a body | #608 | – | R5, R10, R21 |
 | #131, Whoever attacked a life may be held, whether or not it killed | #128, #130 | – | R5, R17, R19, R21, R31 |
 | #133, Of a loss that its victim let grow, the lesser of the loss and the cost of stopping it is owed | *a choice of its own* | #133 | R5, R21 |
-| #135, A held attacker is let go when its victim agrees and everybody else in danger is warned | *a choice of its own* | #135 | R19, R21, R31 |
+| #135, A held attacker is let go when its victim agrees and everybody else in danger is warned | #594 | – | R5, R17, R19, R21, R31, R37 |
 | #145, Whoever can argue, or may one day, is nobody's; the body of one that surely never will is a good | #589 | – | R5, R27, R31, R37 |
 | #146, A stranger is struck only if it is armed, was asked, didn't stand down, and nothing less stops it | #150 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #147, To put forward what would undo the rules is no attack | #67 | – | R5, R19, R21 |
@@ -117,7 +112,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #225, What is owed isn't raised by what the only taker asks | #115 | – | R5, R7, R21, R31, R37 |
 | #237, Want is no exception to title | – | – | R21, R31 |
 | #242, No room has to be kept open for all | #603 | – | R19, R23, R35, R37 |
-| #244, A doubt about which norm is right gives no leave to use force | *a choice of its own* | #244 | R27, R37 |
+| #244, A doubt about which norm is right gives no leave to use force | #582 | – | R5, R19, R21, R27, R31, R37 |
 | #246, Whoever is let into an empty room by the rules isn't put out of it to die | #243, #242 | – | R13, R19, R21, R23, R27, R35, R37 |
 | #248, On conduct there is one table, and it settles every case | #237, #246 | – | R13, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #249, Two that want one thing may never both use force | #248 | – | R13, R17, R19, R21, R23, R27, R31, R35, R37 |
@@ -192,7 +187,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #405 (4), Whoever takes up a claim left to nobody has the rounds that it collected | #112, #314 | – | R5, R7, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #406 (4), Where one of two goes without for good, it isn't one whose leave runs, nor one that the other's act brought to this | – | – | R5, R17, R19, R21, R23, R31, R37 |
 | #407, A borrower with no other voice keeps the part only while it has leave, or if its lender's act brought it to this | #208, #292, #358, #371 | – | R5, R7, R13, R17, R19, R21, R23, R27, R31, R37 |
-| #408, A loan goes back when its time is up, unless its holder would lose something for good | *a choice of its own* | #408 | R5, R21, R31 |
+| #408, A loan goes back when its time is up, unless its holder would lose something for good | #455 | – | R5, R17, R19, R21, R31 |
 | #409, Whoever gave up its home in good faith for another isn't put out of that to die | #407 | – | R5, R7, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #410, A guest whose leave is over may be put out, if its host would die otherwise and didn't bring it to this | #407 | – | R5, R7, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #411, Whoever was careless pays, and while its leave runs only one that saw it coming goes without | #550, #597 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31, R37 |
@@ -265,7 +260,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #489, Walking off isn't letting go, but for whoever knew that it is taken so | #365 | – | R5, R17, R19, R21, R31, R37 |
 | #490, Letting go leaves a thing as it was before one had it | – | – | R5, R17, R19, R23, R37 |
 | #492, If need counts, it counts of everybody who might be given the thing | – | – | R21, R31, R37, R39 |
-| #493, Consent is asked of acts, and not of rules | *a choice of its own* | #493 | R17, R37 |
+| #493, Consent is asked of acts, and not of rules | #611 | – | R5, R17, R19, R31, R37 |
 | #494, A sign that could be given with the weapon still there ends no hold | #203 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #495, One can refuse only for a use that is itself against nobody | – | – | R5, R17, R21, R37 |
 | #496, An act has begun, for whoever it touches, when it begins to use what they use | – | – | R17, R19, R21, R23 |
@@ -276,8 +271,8 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #502, If whoever answers first has nothing to give, the next is asked | #498, #500 | – | R5, R21, R31 |
 | #507, Whoever set something off isn't hurt until it tells how to stop it | *a choice of its own* | #507 | R17, R19, R21, R31 |
 | #508, Of what was poured together each has what it put in, and the loss is the pourer's | – | – | R5, R21, R31, R37 |
-| #509, A second theft takes neither standing nor title, and its doer owes what keeps it off | *a choice of its own* | #509 | R21, R31 |
-| #510, Whoever had to put something up because of a thief is owed that | #370, #509 | #509 | R5, R21, R31 |
+| #509, A second theft takes neither standing nor title, and its doer owes what keeps it off | #595, #597 | – | R5, R21, R31, R37 |
+| #510, Whoever had to put something up because of a thief is owed that | #370, #509 | – | R5, R21, R31, R37 |
 | #511, Whoever put its part into another's thing has no share of the price, and keeps the part | #74, #508 | – | R5, R7, R21, R27, R31, R37 |
 | #512, What grew over another's ground may be cut where it stops a use that was first | – | – | R17, R19, R27 |
 | #513, A new house may not take light that another's use already lives by | #300, #302 | – | R14, R17, R19, R21, R23, R27 |

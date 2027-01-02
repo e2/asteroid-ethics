@@ -27823,3 +27823,13 @@ theorem no_way_out_of_it {E : Type} (lowers by_somebody sure : E → Prop) (only
   fun l => h.elim (only e l).1 fun n => n (only e l).2
 
 end AE.LeftBehind
+
+/-! ## The last of the list (#611) -/
+
+namespace AE.LastOfList
+
+/-- **An attacker says no**: if a rule binds only whoever agrees to it, then whoever agrees to none may do anything to anybody. -/
+theorem an_attacker_says_no {R Rule Act : Type} (agrees : R → Rule → Prop) (forbids : Rule → Act → Prop) (may : R → Act → Prop) (only_by_consent : ∀ r a, ¬ may r a → ∃ u, agrees r u ∧ forbids u a) (r : R) (says_no : ∀ u, ¬ agrees r u) (a : Act) : may r a :=
+  Classical.byContradiction fun n => (only_by_consent r a n).elim fun u h => says_no u h.1
+
+end AE.LastOfList

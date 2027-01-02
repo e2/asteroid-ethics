@@ -390,7 +390,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R21, R25, C12],
         lean: &["cap_least", "prudent_free", "whole_wastes", "told_cap", "no_way"],
         shown: "(`AE.Causes`, any losses and costs); E `ae justify second`",
-        see: &[123, 610],
+        see: &[123, 610, 611],
         also: "mitigation in the law of damages",
         full: "101-150",
         ..NONE
@@ -416,7 +416,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_3, R25, R29],
         lean: &["release_fixed", "victim_enough", "all_warned", "one_holds"],
         shown: "(`AE.Release`, any robots); E `rust/engine/tests/justice.rs`; E `ae justify second`",
-        see: &[131, 128],
+        see: &[128, 131, 594, 611],
         also: "parole",
         full: "101-150",
         ..NONE
@@ -845,7 +845,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R18, R19, R20, R25],
         lean: &["hold_only", "shown_ends", "only_for_a_life", "thief"],
         shown: "(`AE.Holding`); E `ae justify second` (four ways, three looks, every wrong and lesser means; `hold_only`), `ae variation killers`, `rust/engine/tests/justice.rs` (`let_go_when_shown`, `held_functional_units`)",
-        see: &[125, 128, 130, 131, 134, 135, 156, 167, 608],
+        see: &[125, 128, 130, 131, 134, 135, 156, 167, 608, 611],
         also: "open question 012; preventive detention; criticism 6",
         full: "151-200",
         ..NONE
@@ -1064,8 +1064,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R18, R19, R25, R31],
         lean: &["sure_word_empties", "content_empties", "cry_iff", "saves_nothing", "answer_ends", "unclear_changes_nothing", "clear_word"],
         shown: "(`AE.Cry`, any acts, losses and ways things may be); E `ae justify second` (three ways things may be, every danger, word and answer; every run of five words)",
-        see: &[115, 156, 167, 181, 185, 602],
-        see_in: "open question 025; #115, #156, #167, #181, #185; refusal of treatment, suicide; #602",
+        see: &[115, 156, 167, 181, 185, 602, 611],
+        see_in: "open question 025; #115, #156, #167, #181, #185; refusal of treatment, suicide; #602; #611",
         full: "151-200",
         ..NONE
     },
