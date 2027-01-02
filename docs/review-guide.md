@@ -12,7 +12,7 @@ checks and bounds behind it, and, at its end, what is assumed rather than checke
 
 **Start with [`lean/Small.lean`](../lean/Small.lean).** It has the core of the project in some 550 lines, by itself: the body, goods, force. Every premise is a hypothesis or one of six short definitions, and each stands under the sentence it is meant to say. Three questions are enough for a first review, and they are at its head: *does each premise say what its sentence says; is any so strong that it is the conclusion over again; can they all be met at once?* The third isn't idle. Writing this file showed that two theorems in the big one had premises that contradicted each other (#490). They are mended, and **the theorems beyond `Small.lean` haven't been gone through for that.** What follows is about the big file.
 
-**Setup.** `lean/Justify.lean` is one file (about 25,600 lines, 2499 theorems), with no dependencies beyond
+**Setup.** `lean/Justify.lean` is one file (about 25,600 lines, 2500 theorems), with no dependencies beyond
 Lean's core, pinned by `lean/lean-toolchain` (v4.36.0). In `lean/`:
 ```sh
 lean Justify.lean    # no output: every proof checks (about 15 s)

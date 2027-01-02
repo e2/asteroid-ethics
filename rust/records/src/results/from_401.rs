@@ -1182,7 +1182,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R33, R25],
         lean: &["any_method", "a_guess_may_be_right"],
         shown: "(`AE.FoundRight`, any robots and objections); E `ae justify second` (two robots heard or not, at the start and now: 16 ways, each with fixed and with new objections)",
-        see: &[67, 192, 202, 209, 210, 483, 611],
+        see: &[67, 192, 202, 209, 210, 483, 611, 620],
         also: "criticism 3",
         full: "301-350",
         ..NONE

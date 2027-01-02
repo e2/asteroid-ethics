@@ -618,7 +618,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R20, R21, R25, R31, R33],
         lean: &["stop_giving", "take_away", "hand_and_machine", "never_stop"],
         shown: "(`AE.DoingNothing`, any stock and supply); E `ae justify second` (stocks and times outside of up to four rounds, supply by hand, by machine or none, four acts of the owner: 300 cases, three readings)",
-        see: &[26, 155, 157, 174, 180, 187, 188, 237, 243, 286, 341, 342, 601, 615],
+        see: &[26, 155, 157, 174, 180, 187, 188, 237, 243, 286, 341, 342, 601, 615, 620],
         also: "criticisms 2, 5; acts and omissions, withdrawing life support",
         amends: &[341],
         full: "301-350",
@@ -694,7 +694,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R18, R19, R20, R25, R31, R33],
         lean: &["who_pays", "no_guardian_made", "part_had_none"],
         shown: "(`AE.HalfDone`, any acts and words); E `ae justify second` (why it stopped, what the patient said, who is there: 96 cases, three rules on who pays)",
-        see: &[18, 115, 133, 155, 181, 186, 188, 208, 214, 289, 290, 341, 349, 615],
+        see: &[18, 115, 133, 155, 181, 186, 188, 208, 214, 289, 290, 341, 349, 615, 620],
         also: "criticism 5; neglect, contingency, walking off the job",
         full: "301-350",
         ..NONE

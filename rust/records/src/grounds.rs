@@ -88,7 +88,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("274", By(&[])),
     ("282", By(&[])),
     ("283", By(&[])),
-    ("284", Own("whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere")),
+    ("284", Own("whoever lives inside another is taken out by nobody's hand, where it dies of that")),
     ("285", By(&[284])),
     ("286", By(&[])),
     ("289", By(&[155])),
@@ -216,7 +216,6 @@ pub const ALL: &[(&str, Ground)] = &[
     ("481", By(&[184, 365])),
     ("483", By(&[])),
     ("484", By(&[])),
-    ("485", Own("one may have found something without being able to tell if it were otherwise")),
     ("486", By(&[])),
     ("488", By(&[156])),
     ("489", By(&[365])),
@@ -332,9 +331,8 @@ pub enum OnItsSide {
 
 /// The choices that are left, each with the result up to which its rival was asked, and with what of ours speaks for that rival (#613).
 pub const ASKED: &[(&str, u32, OnItsSide, &str)] = &[
-    ("186", 615, OnItsSide::Result(582), "if it was its word, one acts against somebody that did no wrong without being sure"),
-    ("284", 615, OnItsSide::Result(349), "whoever let somebody in supplies it until it can live elsewhere, and a hand on it kills"),
-    ("485", 615, OnItsSide::AWord, "what it is to have found something"),
+    ("186", 620, OnItsSide::Result(582), "if it was its word, one acts against somebody that did no wrong without being sure"),
+    ("284", 620, OnItsSide::Result(163), "nobody is killed by another's hand that did no wrong"),
 ];
 
 /// Plain cases, and what results say of them (#613): where a later one says otherwise than an earlier one, some later result has to say that it amends the earlier.
@@ -527,8 +525,9 @@ mod tests {
 
     #[test]
     fn a_chain_leads_to_the_choice_and_the_premises_at_its_end() {
+        assert_eq!(bottom("285").choices, BTreeSet::from(["284"]), "the bearer's word: #284");
         let b = bottom("539");
-        assert_eq!((b.choices, b.premises), (BTreeSet::from(["485"]), BTreeSet::new()), "whoever wants to find out: #485, and nothing that can be refused");
+        assert_eq!((b.choices, b.premises), (BTreeSet::new(), BTreeSet::new()), "whoever wants to find out: a word (#620), and nothing that can be refused");
         assert!(bottom("502").results.contains(&498), "over #500 as well");
         assert!(bottom("154").choices.is_empty() && bottom("154").premises.contains(&R5));
     }

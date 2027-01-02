@@ -689,7 +689,7 @@ fn the_papers_were_read_after_each_amendment() {
     let mut amended = std::collections::BTreeSet::new();
     for (n, text) in &texts {
         for word in ["mended", "orrected", "arrowed"] {
-            for after in text.split(word).skip(1) {
+            for after in text.split(word).skip(1).filter(|after| !after.starts_with(')')) {
                 let Some(at) = after.char_indices().take(14).find(|c| c.1 == '#').map(|c| c.0) else { continue };
                 for by in after[at..].split(", ").map_while(|s| s.strip_prefix('#')) {
                     let by_whom = number(by);

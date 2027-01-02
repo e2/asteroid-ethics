@@ -2002,7 +2002,7 @@ pub const ALL: &[Decision] = &[
     },
     Decision {
         of: "485",
-        weight: Shapes,
+        weight: Telling,
         serves: &[Heard, Told],
         short: "To have found a rule right is to have left others a way to show that it is wrong",
         says: "To have found a rule right asks that one would have said otherwise had it been wrong, as far as the rule itself could hide that; so whoever claims it grants P1",

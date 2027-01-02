@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 3 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 2 17 [\"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,17 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Not made to go on (#620). Somebody lives only as long as another goes on giving: a patient that a surgeon opened, and one inside a bearer; each came to that by the other's own act, or not. Every rule on in which of these four the other may stop giving.
+/// Asked of it: that the surgeon may, though it owes (#355); that whoever had no part may (#349); and that to go on giving is the same whether with one's hands or with one's body. How many rules are left, and how many without each.
+pub(super) fn not_made_to_go_on() -> Check {
+    // bit 1: a bearer; bit 0: by its own act
+    let may = |rule: u32, bearer: bool, own_act: bool| rule >> (2 * u32::from(bearer) + u32::from(own_act)) & 1 == 1;
+    let both = [false, true];
+    let asked: [Asks; 3] = [&|r| may(r, false, true), &|r| may(r, false, false) && may(r, true, false), &|r| both.iter().all(|&own| may(r, false, own) == may(r, true, own))];
+    counts(format!("{:?}", left_by(1 << 4, &asked)), "(1, [2, 2, 2])")?;
+    Ok(1 << 4)
 }
 
 /// Plain cases, put to the premises (#618). Cases in everyday words from `ae_records::grounds::CASES`, each as a case of the two tables. Three answers have to agree: what the functions of the eleven sentences say, what the tables say, and what the last result on it says.

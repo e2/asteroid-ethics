@@ -1064,8 +1064,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R18, R19, R25, R31],
         lean: &["sure_word_empties", "content_empties", "cry_iff", "saves_nothing", "answer_ends", "unclear_changes_nothing", "clear_word"],
         shown: "(`AE.Cry`, any acts, losses and ways things may be); E `ae justify second` (three ways things may be, every danger, word and answer; every run of five words)",
-        see: &[115, 156, 167, 181, 185, 602, 611, 614],
-        see_in: "open question 025; #115, #156, #167, #181, #185; refusal of treatment, suicide; #602; #611; #614",
+        see: &[115, 156, 167, 181, 185, 602, 611, 614, 620],
+        see_in: "open question 025; #115, #156, #167, #181, #185; refusal of treatment, suicide; #602; #611; #614; #620",
         full: "151-200",
         ..NONE
     },

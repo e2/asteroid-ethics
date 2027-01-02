@@ -6,10 +6,10 @@
 
 | | In a sentence | Premises that say it | decisions that serve it | coded decisions that turn on it |
 |---|---|---|---|---|
-| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 59 | 47 |
+| **Heard** | Nobody's way to object is ended by another's act: not its body, its voice or its life. | R33, R18, R13, R20 | 58 | 47 |
 | **Own** | What one rightly began is one's own until one lets it go, by one's own word or hand. | R17, R19, R5, R24, R35 | 62 | 71 |
 | **Acts** | Everybody answers for its own acts, and nobody for what it had no part in. A wrong gives its doer nothing, and takes no claim from anybody else. | R31, R21, R15, R7, R7″ | 130 | 118 |
-| **Told** | Only what others can tell counts. | R25 | 87 | 40 |
+| **Told** | Only what others can tell counts. | R25 | 86 | 40 |
 | **Least** | Nothing is forbidden for nothing, and no force goes further than it has to. | R17, R19, R27, R30, R26 | 42 | 23 |
 | **Same** | What counts, counts the same, whoever it is and whenever. | R37, R23, R39 | 20 | 0 |
 
@@ -42,7 +42,7 @@
 
 ## Which of them matter
 
-248 shape the model, 3 are conventions, and 38 say how something is told.
+247 shape the model, 3 are conventions, and 39 say how something is told.
 
 - *It shapes the model* if its rival gives up a priority.
 - *It is a convention* if its rival gives up none. People may agree otherwise, and it holds where they haven't.
@@ -337,7 +337,7 @@ What is left to suppose under each, by the numbers of [core.md](core.md):
 | #482 | That the doer bears the doubt is told as following, and not as a premise | told: Acts |
 | #483 | Neither of two in one body is cut away to save the other | Heard, Same |
 | #484 | A creditor uses its debtor's thing until the debt is made up, and doesn't sell it | Own, Acts |
-| #485 | To have found a rule right is to have left others a way to show that it is wrong | Heard, Told |
+| #485 | To have found a rule right is to have left others a way to show that it is wrong | told: Heard, Told |
 | #486 | What tells for an act tells against stopping it, by one rule | Same |
 | #487 | That a verdict doesn't turn on who argues isn't granted with being heard | told: Same |
 | #488 | Whoever takes because it loses more has to be sure of it | Told |

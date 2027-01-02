@@ -27863,3 +27863,13 @@ theorem want_makes_the_wrong {D : Type} (touched : D → Bool → Prop) (own_doi
   fun t => no_want d (own_doing d t)
 
 end AE.OutOfHand
+
+/-! ## Not made to go on (#620) -/
+
+namespace AE.NotMadeToGoOn
+
+/-- **Said in any case**: if somebody says the same however things are, then that it says so fits every way that things may be, and its opposite, said in the same way, fits them all as well. So it tells nobody which of them is so. -/
+theorem says_it_in_any_case {W : Type} (says : W → Prop) (any : ∀ w, says w) (a b : W) : says a ↔ says b :=
+  ⟨fun _ => any b, fun _ => any a⟩
+
+end AE.NotMadeToGoOn

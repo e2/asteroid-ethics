@@ -6,11 +6,11 @@
 
 | Decisions in use | How many | A gap? |
 |---|---|---|
-| How something is worded, asked or proved | 38 | no |
+| How something is worded, asked or proved | 39 | no |
 | A convention: several answers pass, and people may agree on any | 3 | no |
-| Follows from the premises alone | 243 | only as far as the premises are |
-| Follows, once some other choice is made | 2 | as far as that choice is, and the premises |
-| **A choice of its own** | **3** | **yes** |
+| Follows from the premises alone | 244 | only as far as the premises are |
+| Follows, once some other choice is made | 1 | as far as that choice is, and the premises |
+| **A choice of its own** | **2** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 0 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -21,8 +21,7 @@
 
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
-| #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
-| #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
+| #284 | Nobody's body is used against its word, not by one inside it either | whoever lives inside another is taken out by nobody's hand, where it dies of that | 2 |
 | #186 | A no that may be panic is overruled only where the danger is sure | a no is a no, however muddled | 1 |
 
 ## The premises that can be refused
@@ -251,7 +250,6 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #481, Whoever says that one may do a wrong and pay gives that leave against itself | #184, #365 | – | R5, R21, R31, R37 |
 | #483, Neither of two in one body is cut away to save the other | – | – | R31, R37 |
 | #484, A creditor uses its debtor's thing until the debt is made up, and doesn't sell it | – | – | R5, R21 |
-| #485, To have found a rule right is to have left others a way to show that it is wrong | *a choice of its own* | #485 | – |
 | #486, What tells for an act tells against stopping it, by one rule | – | – | R19, R37, R39 |
 | #488, Whoever takes because it loses more has to be sure of it | #156 | – | R5, R19, R21, R27, R31, R37, R39 |
 | #489, Walking off isn't letting go, but for whoever knew that it is taken so | #365 | – | R5, R17, R19, R21, R31, R37 |
@@ -286,7 +284,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #536, A mind that is only stored is a thing; a machine that is switched off and would argue in its own body is asleep | #145, #155 | – | R5, R27, R31, R37 |
 | #537, What was agreed for being late is due as far as it was handed over beforehand, and not if the other made one late | #18, #356 | – | R5, R10, R12, R13, R19, R21, R31, R37 |
 | #538, An owner that silently watches another build in good faith keeps its ground, and owes for what was spent since it saw | #361, #433, #440 | – | R5, R19, R21, R27, R31, R37 |
-| #539, Whoever wants to find out whether its rule is right has to hear everyone, as whoever has found it right does | #485 | #485 | – |
+| #539, Whoever wants to find out whether its rule is right has to hear everyone, as whoever has found it right does | #485 | – | – |
 | #540, A robot cut in two, of which each half goes on, has gone on twice: they share what it had, and each owes all that it owed | #180, #535 | – | R5, R7, R19, R21, R27, R31, R37 |
 | #542, Something is somebody already if what has to be added to it couldn't argue without it | #145, #536 | – | R5, R27, R31, R37 |
 | #543, If one mishap strikes us both, what is mine stays mine unless it would have stopped being mine by what befell me and it alone | #283 | – | R5, R17, R19, R21, R23, R31, R37 |

@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2499 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2500 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-508 results have a theorem, 544 have a count over cases, and 437 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+509 results have a theorem, 545 have a count over cases, and 438 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -162,6 +162,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | one rule for bodies, a thing and force that meets one set of premises gives each its body, things to whoever used them first, lets a wrong use be stopped and a rightful one not, and lays a loss on whoever made it by a wrong (#617) | – | `whole` and `whole_can_be_met` in `lean/Small.lean` | `ways`: what one argues with; `frees`: what makes another leave off; `falls`: who bears a part of a loss | R5, R17, R19, R21, R23, R31, R33, R37, #160, #193, #283 |
 | nine plain cases come out the same by the premises, by the tables and by the last result that speaks of each (#618) | – | `ae justify second`: nine cases | which case in the tables a sentence in everyday words is, is read by hand | #402, #613 |
 | wherever a decision and all its named rivals turn on the same fact, there is a ground for letting that fact count (#619) | – | `ae justify second`: all coded decisions | that the ground named for a fact fits each of its decisions was read, and not proved | R5, R25, R31, R37, #167, #196, #499, #582, #613 |
+| if nobody is made to work for having brought somebody into need, whoever bears another by its own act may stop giving; and a claim that would be made in any case tells nobody which case it is (#620) | `says_it_in_any_case` | `ae justify second`: 16 rules | that to bear somebody is to give, and not only to be somewhere; this is a reading | R31, #349, #355, #615 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |
