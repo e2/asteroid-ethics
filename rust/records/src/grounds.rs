@@ -231,7 +231,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("500", By(&[498])),
     ("501", By(&[607])),
     ("502", By(&[498, 500])),
-    ("507", Own("whoever did a wrong may be made to act, so as to undo it")),
+    ("507", By(&[615])),
     ("508", By(&[])),
     ("509", By(&[595, 597])),
     ("510", By(&[370, 509])),
@@ -266,6 +266,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("569", By(&[370, 566])),
     ("570", By(&[458, 502])),
     ("574", By(&[112, 314, 532])),
+    ("615", By(&[169, 196, 349])),
     ("585", By(&[167, 185])),
 ];
 
@@ -331,10 +332,9 @@ pub enum OnItsSide {
 
 /// The choices that are left, each with the result up to which its rival was asked, and with what of ours speaks for that rival (#613).
 pub const ASKED: &[(&str, u32, OnItsSide, &str)] = &[
-    ("186", 614, OnItsSide::Result(582), "if it was its word, one acts against somebody that did no wrong without being sure"),
-    ("284", 614, OnItsSide::Result(349), "whoever let somebody in supplies it until it can live elsewhere, and a hand on it kills"),
-    ("485", 614, OnItsSide::AWord, "what it is to have found something"),
-    ("507", 614, OnItsSide::Result(196), "it could end the force at any moment, by telling"),
+    ("186", 615, OnItsSide::Result(582), "if it was its word, one acts against somebody that did no wrong without being sure"),
+    ("284", 615, OnItsSide::Result(349), "whoever let somebody in supplies it until it can live elsewhere, and a hand on it kills"),
+    ("485", 615, OnItsSide::AWord, "what it is to have found something"),
 ];
 
 /// Plain cases, and what results say of them (#613): where a later one says otherwise than an earlier one, some later result has to say that it amends the earlier.

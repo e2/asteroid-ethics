@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2497 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2498 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-506 results have a theorem, 540 have a count over cases, and 435 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+507 results have a theorem, 541 have a count over cases, and 436 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -157,6 +157,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | a rule by which what is used up is owed for by nobody tells like losses of an owner apart by whether its thief was quicker; title does so nowhere but at the first taking (#612) | `the_quick_thief` | `ae justify second` | that the thief chooses when it uses the thing up | R21, R35, R37, #588, #596, #599 |
 | asking each open choice again whenever a result that is a ground names it, or a new ground is found, would have found most of the late grounds many results sooner (#613) | – | `ae justify second`: ten late grounds | that somebody who is asked sees the ground | none |
 | of the five choices that were left, one is a convention: either answer passes, silences nobody, and can be settled by those it is about (#614) | – | `ae justify second`: five choices | who can settle it beforehand is read from each case, by hand | #133, #611 |
+| if what one's machine does is one's own doing, whoever may press an attacker to let go may press it to turn off its device, and that says nothing of whoever is asked for work (#615) | `a_switch_is_a_grip` | `ae justify second`: 32 rules | that to tell a code is to turn the device off, and not to give something; this is a reading | R17, R19, R33, #169, #196, #349, #582 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

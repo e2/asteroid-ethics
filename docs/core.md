@@ -86,7 +86,7 @@ One table says what may be done to whom, and six questions come to the same in e
 | b | The wrongdoer pays first, then whoever had a part and did no wrong, then the loss stays with the victim, and it never falls on a stranger | `falls_in_turn` | #370 (1) |
 | c | A harm to a body is answered in goods, by what would stand in for what was lost, and never by the like harm | `no_body_answer` | #119 |
 | d | **For a death too:** what the blow took is owed for, until its victim would surely be gone, and where that is in doubt it goes on (11). Whoever takes more never owes less | `more_never_less`, `never_short` | #397, #399 |
-| e | Whoever had a part, could tell and could have averted a harm answers for it by paying. Nobody is made to act | `neglect`, `nothing_to_stop` | #361, #378 |
+| e | Whoever had a part, could tell and could have averted a harm answers for it by paying. Nobody is made to work | `neglect`, `nothing_to_stop` | #361, #378 |
 | f | Claims go in turn, and go along with what a debtor gives away. It keeps what it needs so as to live and be heard, unless its victim is in want by that very wrong | `turn_unique`, `never_lost`, `doer_goes_without` | #136, #129, #337 |
 | g | In a deal, what was shown to the other is due, and may be taken as far as others can tell it too. What was only meant isn't a term | `as_it_was_shown`, `shown_is_term` | #365, #401 |
 

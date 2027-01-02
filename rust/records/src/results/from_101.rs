@@ -819,7 +819,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R18, R19, R20, R33],
         lean: &["proportion", "up_to_degree", "arm_for_apple", "hold_passes", "fewer_count"],
         shown: "(`AE.Kinds`, any kinds); E `ae justify second` (three kinds, all 512 cases)",
-        see: &[5, 107, 119, 129, 130, 164, 166, 590],
+        see: &[5, 107, 119, 129, 130, 164, 166, 590, 615],
         also: "criticism 6",
         full: "151-200",
         ..NONE
@@ -845,7 +845,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R18, R19, R20, R25],
         lean: &["hold_only", "shown_ends", "only_for_a_life", "thief"],
         shown: "(`AE.Holding`); E `ae justify second` (four ways, three looks, every wrong and lesser means; `hold_only`), `ae variation killers`, `rust/engine/tests/justice.rs` (`let_go_when_shown`, `held_functional_units`)",
-        see: &[125, 128, 130, 131, 134, 135, 156, 167, 608, 611],
+        see: &[125, 128, 130, 131, 134, 135, 156, 167, 608, 611, 615],
         also: "open question 012; preventive detention; criticism 6",
         full: "151-200",
         ..NONE
@@ -986,8 +986,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R7_2, R15, R21, R25, C5],
         lean: &["each_whole", "no_shares", "both_cover", "falls_on_author", "advice_free"],
         shown: "(`AE.Word`, any robots, any number that chose it); E `ae justify second` (three robots, every rule with amounts up to two)",
-        see: &[20, 50, 123, 124, 179, 591, 608],
-        see_in: "open question 024; Kinsella and Tinsley on causation (KF5); #20, #50, #123, #124, #179; #591; #608",
+        see: &[20, 50, 123, 124, 179, 591, 608, 615],
+        see_in: "open question 024; Kinsella and Tinsley on causation (KF5); #20, #50, #123, #124, #179; #591; #608; #615",
         full: "151-200",
         ..NONE
     },
@@ -1198,8 +1198,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R34, R35, R36, F1, F4, F6],
         lean: &["defence_clash", "heard_open", "defence_open", "late_unheard", "no_choice", "from_the_start", "meanwhile_clash", "meanwhile_open"],
         shown: "(`AE.Road`, any robots, things and conduct); E `ae justify second` (all 1260 cases, as written and repaired)",
-        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605],
-        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605",
+        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605, 615],
+        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605; #615",
         amends: &[194],
         full: "151-200",
         ..NONE

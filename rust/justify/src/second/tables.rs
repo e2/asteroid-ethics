@@ -7697,7 +7697,7 @@ pub(super) fn great_stores() -> Check {
 /// The six questions of docs/rules.md, word for word: a test in rust/tests/ledger.rs asks that the page has them so, and `six_questions` that they come to the one rule.
 /// Whoever changes a question changes it here, and in `six` below, or the build fails.
 pub const SIX: [&str; 6] = [
-    "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186). And what is done has to stop it by itself: no robot is made to act by force, not even whoever did the wrong (#355, #507).",
+    "**Is there something to stop, or to save?** An attack or a danger, somebody at a thing that isn't its own, or a loss that threatens the one that is touched. Whether a robot is to be saved is for its own word to say (#186). And what is done has to stop it by itself: no robot is made to work by force, not even whoever did the wrong (#355). To leave off isn't work, nor is to turn off what one set going (#615).",
     "**Is that sure?** If it isn't: *a robot* that may be a danger may be held if its own wrong made the doubt, and otherwise isn't touched (#156, #169, #185). *A drone* may be held, and *a thing* stopped, where what is at stake can't be made good; a thing not where those at risk agreed to it or do the like (#182, #184, #188). *Somebody at another's thing* is dealt with as if it were sure, where its own wrong made the doubt or it may be only pausing (#156, #157). *Whoever may be lost otherwise* may be touched in ways that cost it nothing lasting (#181), and by its guardian also in ways that cost it less than it may lose (#437). *Whoever was seen to strike* may be held until it is shown that it had to, since that it struck is sure, and so may both of two that fight (#346, #372).",
     "**Does it take no more than it saves, however things may be?** Counted are losses that can't be made good: life, the ability to argue, a function of the body, pain in which one can't speak or that one can't end by letting go (#167, #585). Told without the act that brought it about (#237). To be put out of where one is, and to die of that, counts as a life; to be kept from another's thing, and to die, doesn't (#341). Whoever is touched for its own sake has to lose less by it than otherwise (#181); by its guardian, no more (#437).",
     "**Does nothing milder do as well?** Asking, holding, or handing over to somebody who will take it (#171, #247).",
@@ -12950,11 +12950,11 @@ pub(super) fn the_last_step() -> Check {
     Ok(cases)
 }
 
-/// How an act on somebody is to stop a danger: by itself, or by bringing it to do something (#507).
+/// How an act on somebody is to stop a danger: by itself, by bringing it to do something (#507), or by bringing it to leave off, its own running device included (#615).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub(super) enum Helps { ByItself, ByMakingItAct }
+pub(super) enum Helps { ByItself, ByMakingItAct, ByItsLettingGo }
 
-/// The one rule, told also who chose the last step and how the act is to help: no robot is made to act by force, whatever it did (#355, #507).
+/// The one rule, told also who chose the last step and how the act is to help: no robot is made to work by force, whatever it did (#355); to let go isn't work (#615).
 pub(super) fn one_rule_told_all(f: &Facts, step: Step, how: Helps) -> bool {
     !(f.on == On::Robot && how == Helps::ByMakingItAct) && one_rule_with_step(f, step)
 }
@@ -12962,17 +12962,17 @@ pub(super) fn one_rule_told_all(f: &Facts, step: Step, how: Helps) -> bool {
 /// The six questions with the first one as it is worded since #525.
 fn six_told_all(f: &Facts, step: Step, how: Helps) -> [bool; 6] {
     let mut asked = six_with_step(f, step);
-    asked[0] &= f.on != On::Robot || how == Helps::ByItself;
+    asked[0] &= f.on != On::Robot || how != Helps::ByMakingItAct;
     asked
 }
 
 /// What only it can stop, in the six questions (#525). *First,* every case of the table on a robot, with who chose the last step and with how the act is to help: do the six say what the rule says, and how many verdicts turn to no?
-/// *Then* the 32 cases of #507. The device still runs, so its maker still attacks. That it knows the code is sure, or in doubt by its own wrong, or surely not so; whoever had no part is no danger. May the code be taken, and may it be hurt until it tells? Counted: how often the six say otherwise than #507 on the taking, and on the hurting, as they were and as they are.
+/// *Then* the 32 cases of #507. The device still runs, so its maker still attacks. That it knows the code is sure, or in doubt by its own wrong, or surely not so; whoever had no part is no danger. May the code be taken, and may it be hurt until it tells? Counted: how often the six say otherwise than #507 on the taking; how often they had it hurt before #525; and how often they do since #615, by which to tell is to let go for whoever set it off and surely knows.
 pub(super) fn only_it_can_stop_in_six() -> Check {
     let (mut cases, mut turned) = (0u64, 0u32);
     for f in every_conduct().into_iter().filter(|f| f.on == On::Robot) {
         for step in [Step::Nobody, Step::ItsOwn, Step::TheActors] {
-            for how in [Helps::ByItself, Helps::ByMakingItAct] {
+            for how in [Helps::ByItself, Helps::ByMakingItAct, Helps::ByItsLettingGo] {
                 cases += 1;
                 let (rule, asked) = (one_rule_told_all(&f, step, how), six_told_all(&f, step, how));
                 if rule != asked.iter().all(|yes| *yes) {
@@ -13001,9 +13001,9 @@ pub(super) fn only_it_can_stop_in_six() -> Check {
         taken += u32::from(take);
         apart[0] += u32::from(take != (set_it && !says_only && (surely || (may_know && !costs))));
         apart[1] += u32::from(six_with_step(&hurt, Step::Nobody).iter().all(|yes| *yes));
-        apart[2] += u32::from(six_told_all(&hurt, Step::Nobody, Helps::ByMakingItAct).iter().all(|yes| *yes));
+        apart[2] += u32::from(six_told_all(&hurt, Step::Nobody, if set_it && surely { Helps::ByItsLettingGo } else { Helps::ByMakingItAct }).iter().all(|yes| *yes));
     }
-    counts(format!("{turned} {taken} {apart:?}"), "437 4 [0, 2, 0]")?;
+    counts(format!("{turned} {taken} {apart:?}"), "437 4 [0, 2, 2]")?;
     Ok(cases)
 }
 
@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 4 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 3 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,19 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// Let go (#615). May somebody that did a wrong be pressed until it does something? Hands round a throat; a device of its own that runs, and it surely can turn it off; the same, and it may not be able to; a wound that it left open; and a debt. Every rule on these five.
+/// Asked of it: that an attacker may be pressed to let go (#196); that what a machine does is its owner's doing, so that the device is as the hands (#349); that nobody is pressed who may have no way to end it (#582); and that nobody is made to work, for a wound or for a debt (#355).
+/// How many rules are left, and how many without each; and whether #507's is among those left without the second.
+pub(super) fn let_go() -> Check {
+    let pressed = |rule: u32, case: u32| rule >> case & 1 == 1;
+    let asked: [Asks; 5] = [&|r| pressed(r, 0), &|r| pressed(r, 0) == pressed(r, 1), &|r| !pressed(r, 2), &|r| !pressed(r, 3), &|r| !pressed(r, 4)];
+    let left = left_by(1 << 5, &asked);
+    let of_507 = 0b00001;
+    let fails: Vec<usize> = (0..5).filter(|&i| !asked[i](of_507)).collect();
+    counts(format!("{left:?} {fails:?}"), "(1, [2, 2, 2, 2, 2]) [1]")?;
+    Ok(1 << 5)
 }
 
 /// Settled beforehand (#614). The five choices that were left: may a loss grow at the wrongdoer's cost, a no that may be panic, a body within a body, whoever set something off, and what it is to have found something.

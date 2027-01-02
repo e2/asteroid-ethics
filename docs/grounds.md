@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 3 | no |
-| Follows from the premises alone | 241 | only as far as the premises are |
+| Follows from the premises alone | 243 | only as far as the premises are |
 | Follows, once some other choice is made | 2 | as far as that choice is, and the premises |
-| **A choice of its own** | **4** | **yes** |
+| **A choice of its own** | **3** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 0 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -24,7 +24,6 @@
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
 | #485 | To have found a rule right is to have left others a way to show that it is wrong | one may have found something without being able to tell if it were otherwise | 2 |
 | #186 | A no that may be panic is overruled only where the danger is sure | a no is a no, however muddled | 1 |
-| #507 | Whoever set something off isn't hurt until it tells how to stop it | whoever did a wrong may be made to act, so as to undo it | 1 |
 
 ## The premises that can be refused
 
@@ -32,18 +31,18 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 
 | Premise | On it |
 |---|---|
-| R21, settled until changed | 215 |
-| R5, letting go | 213 |
-| R31, acts, not circumstances | 211 |
-| R19, security | 166 |
-| R37, only what tells against it | 153 |
-| R17, acts, not contents | 136 |
-| R27, publicity yields only to security | 103 |
-| R23, arguing finds, it doesn't make | 91 |
-| R13, openness | 38 |
+| R21, settled until changed | 216 |
+| R5, letting go | 215 |
+| R31, acts, not circumstances | 212 |
+| R19, security | 167 |
+| R37, only what tells against it | 155 |
+| R17, acts, not contents | 137 |
+| R27, publicity yields only to security | 105 |
+| R23, arguing finds, it doesn't make | 93 |
+| R13, openness | 40 |
 | R7, the exemption | 30 |
 | R8, prevention | 25 |
-| R35, the answer that counts | 20 |
+| R35, the answer that counts | 22 |
 | R9, possibility | 17 |
 | R12, fresh start | 16 |
 | R10, duress | 10 |
@@ -267,7 +266,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #500, Of several that burnt a home each, whoever knowingly burnt the last goes | #498 | – | R5, R21, R31 |
 | #501, Five things can't be handed on without its being another that argues | #607 | – | R5, R21, R31 |
 | #502, If whoever answers first has nothing to give, the next is asked | #498, #500 | – | R5, R21, R31 |
-| #507, Whoever set something off isn't hurt until it tells how to stop it | *a choice of its own* | #507 | R17, R19, R21, R31 |
+| #507, Whoever set off what still runs, and surely can end it, may be pressed to | #615 | – | R5, R13, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #508, Of what was poured together each has what it put in, and the loss is the pourer's | – | – | R5, R21, R31, R37 |
 | #509, A second theft takes neither standing nor title, and its doer owes what keeps it off | #595, #597 | – | R5, R21, R31, R37 |
 | #510, Whoever had to put something up because of a thief is owed that | #370, #509 | – | R5, R21, R31, R37 |
@@ -302,5 +301,6 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #569, Whoever hands on a danger answers for as much as those after it didn’t seem good for | #370, #566 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #570, A claim reaches also what was given away before the wrong, with the wrong in view | #458, #502 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #574, A danger holds ground that nobody has only as far as it uses it when nobody comes | #112, #314, #532 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
+| #615, To turn off what one set going is to let go of it, and no work | #169, #196, #349 | – | R5, R13, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #585, Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own | #167, #185 | – | R5, R17, R19, R21, R23, R31, R37 |
 

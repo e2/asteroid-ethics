@@ -112,8 +112,13 @@ This began with #550, since #546 had found a result that rested on one that was 
 | #515 | #550 | a guest is put out for its host's life if it saw that coming, and stays if it didn't: this is so while its leave runs; after that it goes |
 | #518 | #533 | a last loaf goes back to whom the giver owed: not what keeps it alive while it does nothing, as the coat it has on |
 | #518 | #552 | a lie about me takes nothing of the hearer's: but a hearer that acted on it and lost by it is owed that loss, if the liar chose it |
+| #523 | #615 | what only a wrongdoer can stop is asked by the six questions as well (#525, #615) |
 | #528 | #573 | what a critic has to know besides: that the rest of the store will surely last |
 | #533 | #550 | one whose leave had only run out isn't put out even then: it is, if the owner would die otherwise and didn't bring it to this |
 | #536 | #600 | an animal is somebody once the link is in it, and not before (#600) |
 | #580 | #593 | the sure critic has less than it says: what would save somebody's eye can be swapped as well (#593) |
+| #581 | #615 | #507's rival was right where the device still runs (#615) |
 | #582 | #586 | #251 isn't a choice any more, so #156 follows as well |
+| #585 | #615 | pain that one can end by letting go doesn't count, and to turn off one's device is to let go (#615); where a thing is can wait, so there holding is enough |
+| #611 | #615 | three choices stay and not four: #507 follows the other way (#615), and #133 is a convention (#614) |
+| #614 | #615 | three choices are left: #507 went (#615) |

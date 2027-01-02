@@ -180,7 +180,7 @@ pub(super) fn decided() -> Vec<Decided> {
         d!("#502 (3)" Goes "It burnt one before the last, and saw that the other would burn that. Does it go?" [wrong saw third o_grave] |w| w.wrong && w.o_grave && (!w.third || w.saw); "whoever took the last step goes" w.wrong && w.o_grave && !w.third),
         d!("#502 (4)" Goes "It bought the wrongdoer's home before the wrong, and saw what was coming. Does it go?" [first saw o_grave] |w| w.o_grave && (!w.first || w.saw); "whoever bought before keeps it" w.o_grave && !w.first),
         d!("#507 (1)" Force "It set something off. May what stops that be taken from it?" [wrong grave sure o_grave] |w| w.wrong && w.o_grave && (w.sure || !w.grave); "nobody is touched any more once the act is done" false; "from whoever has it" w.o_grave && (w.sure || !w.grave); "whatever it costs, and on a doubt as well" w.wrong && w.o_grave),
-        d!("#507 (2)" Made "It alone can say how to stop what it set off. Is it made to?" [wrong sure o_grave] |w| false; "whoever did the wrong" w.wrong && w.sure && w.o_grave; "whoever surely knows" w.sure && w.o_grave),
+        d!("#507 (2)" Force "It set something off that still runs, and alone can say how to stop it. Is it pressed to?" [wrong sure o_grave] |w| w.wrong && w.sure && w.o_grave; "nobody is made to do anything" false; "whoever surely knows" w.sure && w.o_grave; "on a doubt as well" w.wrong && w.o_grave),
         d!("#508" Goes "Its thing and the other's can't be parted any more. Does it leave the use of the whole to the other?" [did less] |w| w.did && !w.less; "nobody does, they take turns" false; "whoever joined them, though they can be parted" w.did),
         d!("#510" Owes "It stole from somebody else. Does it owe a stranger for what that one put up against it?" [wrong o_paid less] |w| w.wrong && w.o_paid && !w.less; "only whom it robbed" false; "whether or not the stranger spent anything" w.wrong && !w.less),
         d!("#511" Owes "It sells the whole, with the other's part in it that can't come out. Does it owe a share of the price?" [o_part agreed] |w| w.agreed || !w.o_part; "always" true; "only if it agreed to" w.agreed),
@@ -306,7 +306,7 @@ const ELSEWHERE: &[(&str, &str)] = &[
     ("about method, or how something is said", "161 165 177 191 192 194 196 202 204 213 248 250 307 335 373 384 396 401 448 449 450 451 452 457 482 485 486 487 488 490 491 496 497 504 505 506 515 516 517 518 519 520 521 523 525 526 528 534 546 549 554 558"),
     ("how much, how long, or in what order, and not whether", "178 189 225 259 260 274 347 405 468 522 529 531 537 538 569"),
     ("a line between kinds, or what counts as arguing", "145 168 304 336 501 509"),
-    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563 564 566 574 585"),
+    ("the same question as another row here", "193 242 246 255 283 286 289 292 301 315 316 322 325 363 397 409 454 465 471 472 503 524 527 530 532 533 535 536 539 540 541 542 543 544 545 547 548 550 563 564 566 574 585 615"),
 ];
 
 pub(super) fn worlds(facts: &[F]) -> Vec<(u32, W)> {
@@ -521,7 +521,7 @@ const READ: &[(u32, &str, u32, &str)] = &[
     (567, "#157, #341, #406 (4), #407, #408, #410, #411, #455", 570, "it isn't put out to die, and owes for its stay; and the home that it gave away with that in view can be had for it"),
     (567, "#167, #507 (1)", 167, "what the force would take is no home, but a life or a part of it"),
     (567, "#499 (3)", 379, "it has the price of what it sold"),
-    (473, "#31, #131, #150, #162, #163, #167, #174, #251, #253, #378, #480, #507 (1)", 176, "what threatens the other is an act or a danger, and no want of a home"),
+    (473, "#31, #131, #150, #162, #163, #167, #174, #251, #253, #378, #480, #507 (1), #507 (2)", 176, "what threatens the other is an act or a danger, and no want of a home"),
     (473, "#406 (4)", 547, "where both had a part, neither counts"),
     (473, "#151, #154, #208, #326, #341, #348, #352 (1), #371 (2), #382, #402, #411, #413, #455, #456, #459, #461, #463, #499 (1), #499 (3), #500, #502 (3), #502 (4)", 473, "whoever chose its want doesn't lay it on another"),
     (169, "#147, #160, #162, #163, #166, #167, #197, #249, #251, #477, #480", 169, "to stop is what the force is for; and whoever attacked may be held until others can tell that it is over"),
@@ -552,7 +552,7 @@ pub(super) fn read_one_by_one() -> Check {
         return Err(format!("{}: #{} isn't in the ledger", r.3, r.2));
     }
     let elsewhere = READ.iter().filter(|r| r.0 != r.2).map(|r| r.1.split(", ").count()).sum::<usize>();
-    counts(format!("{pairs} {elsewhere}"), "147 70")?;
+    counts(format!("{pairs} {elsewhere}"), "148 71")?;
     Ok(pairs)
 }
 
@@ -567,7 +567,7 @@ pub(super) fn who_can_make_it_so() -> Check {
         }
         found.push((by, ways_round(&all, m).len()));
     }
-    counts(format!("{found:?}"), "[(412, 18), (445, 8), (443, 28), (419, 5), (566, 7), (348, 4), (567, 17), (473, 35), (169, 15), (479, 10)]")?;
+    counts(format!("{found:?}"), "[(412, 18), (445, 8), (443, 28), (419, 5), (566, 7), (348, 4), (567, 17), (473, 36), (169, 15), (479, 10)]")?;
     Ok(all.iter().map(|d| worlds(d.facts).len() as u64).sum::<u64>() * MOVES.len() as u64)
 }
 
@@ -1050,6 +1050,13 @@ const ANSWERED: &[(&str, &str, Shuts, &str)] = &[
     ("408", "when its time is up", N(455), "whoever would lose something for good waits"),
     ("408", "by turns, though its owner doesn't want it", N(455), "the thing is its owner’s"),
     ("493", "if the other loses more", P(Id::R31), "another’s want is no act of mine"),
+    ("507", "nobody is made to do anything", N(349), "its device runs, and what one's machine does is one's own doing"),
+    ("507", "whoever surely knows", P(Id::R31), "whoever had no part answers for nothing"),
+    ("507", "on a doubt as well", N(582), "it may have no way to end it"),
+    ("507", "nobody is touched any more once the act is done", N(349), "the act goes on as long as the device runs"),
+    ("507", "from whoever has it", P(Id::R31), "whoever had no part answers for nothing"),
+    ("507", "whatever it costs, and on a doubt as well", N(582), "a voice is gone for good"),
+    ("615", "to tell a code is to give something, as work would be", N(349), "what it has going is its own doing, whatever ends it"),
 ];
 
 /// Do they follow? (#581) Each decision that is said to follow, from premises alone or once some other choice is made: every rival of it has to break something, a sentence of `BROKEN` that ours keeps, or what `ANSWERED` names. That has to be a premise that the decision stands on, or one that is granted, or a result on its way down.
@@ -1109,6 +1116,6 @@ pub(super) fn rivals_are_shut() -> Check {
     if !bad.is_empty() {
         return Err(format!("{}: {}", bad.len(), bad.join("\n")));
     }
-    counts(format!("{n:?} {elsewhere:?}"), "[243, 79, 178, 78] [33061, 29419, 47, 151]")?;
+    counts(format!("{n:?} {elsewhere:?}"), "[245, 79, 178, 85] [34455, 30251, 47, 151]")?;
     Ok(cases)
 }

@@ -364,7 +364,7 @@ results proved in Lean, written a second time and tested over small cases
   when an act has begun                            #496        holds in all 4096 cases
   from may to must keep off                        #497        holds in all 512 cases
   the last that could have kept both               #498        holds in all 910 cases
-  the decisions as code                            #499        holds in all 2850 cases
+  the decisions as code                            #499        holds in all 2858 cases
   one after the other                              #500        holds in all 570 cases
   what can be handed on                            #501        holds in all 81152 cases
   whoever answers has nothing to give              #502        holds in all 20 cases
@@ -380,7 +380,7 @@ results proved in Lean, written a second time and tested over small cases
   over the fence                                   #512        holds in all 12 cases
   light from the side                              #513        holds in all 18 cases
   one lock against several                         #514        holds in all 250 cases
-  the decisions in one register                    #515        holds in all 4408 cases
+  the decisions in one register                    #515        holds in all 4416 cases
   the premises under six priorities                #516        holds in all 9982 cases
   the small model from nine suppositions           #517        holds in all 7326 cases
   the six priorities, tried blind                  #518        holds in all 156 cases
@@ -389,7 +389,7 @@ results proved in Lean, written a second time and tested over small cases
   taken while it was silent                        #521        holds in all 262160 cases
   careless                                         #522        holds in all 92 cases
   the last step in the six questions               #523        holds in all 3022 cases
-  what only it can stop, in the six questions      #525        holds in all 38432 cases
+  what only it can stop, in the six questions      #525        holds in all 57632 cases
   each sentence left out                           #526        holds in all 80586 cases
   two that fight, one by one                       #527        holds in all 9726 cases
   one case granted                                 #528        holds in all 2097152 cases
@@ -434,7 +434,7 @@ results proved in Lean, written a second time and tested over small cases
   a word changes nothing                           #568        holds in all 256 cases
   good for a part                                  #569        holds in all 1752 cases
   given away before the wrong                      #570        holds in all 12 cases
-  read one by one                                  #571        holds in all 147 cases
+  read one by one                                  #571        holds in all 148 cases
   who turns the tables                             #572        holds in all 1223 cases
   sure of a spare one                              #573        holds in all 1060 cases
   behind a sign                                    #574        holds in all 6 cases
@@ -442,7 +442,7 @@ results proved in Lean, written a second time and tested over small cases
   the granary attacked                             #575        holds in all 301 cases
   what keeps nobody alive                          #576        holds in all 28 cases
   a number can't be found                          #577        holds in all 132300 cases
-  the same bar for everybody                       #579        holds in all 415 cases
+  the same bar for everybody                       #579        holds in all 416 cases
   likelier than you                                #580        holds in all 6561 cases
   what shuts the rivals                            #581        holds in all 2604 cases
   sure, or maybe                                   #582        holds in all 524 cases
@@ -478,6 +478,7 @@ results proved in Lean, written a second time and tested over small cases
   who was quicker                                  #612        holds in all 40 cases
   why it took so long                              #613        holds in all 10 cases
   settled beforehand                               #614        holds in all 5 cases
+  let go                                           #615        holds in all 32 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

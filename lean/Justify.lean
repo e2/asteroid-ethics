@@ -27843,3 +27843,13 @@ theorem the_quick_thief {S : Type} (owes has gone : S → Prop) (eats : S → S)
   fun o => only_while_there _ o (used_up s h)
 
 end AE.Quicker
+
+/-! ## Let go (#615) -/
+
+namespace AE.LetGo
+
+/-- **A switch is a grip**: if whoever is still doing a wrong, and can end it, may be pressed to, and what one's running machine does is one's own doing, then whoever can turn off its machine, where what that does is a wrong, may be pressed to. -/
+theorem a_switch_is_a_grip {C : Type} (doing ends_it pressed runs : C → Prop) (attacker : ∀ c, doing c → ends_it c → pressed c) (machine : ∀ c, runs c → doing c) (c : C) (r : runs c) (e : ends_it c) : pressed c :=
+  attacker c (machine c r) e
+
+end AE.LetGo

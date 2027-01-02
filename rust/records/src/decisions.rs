@@ -2237,11 +2237,11 @@ pub const ALL: &[Decision] = &[
         of: "507",
         weight: Shapes,
         serves: &[Heard, Least],
-        short: "Whoever set something off isn't hurt until it tells how to stop it",
-        says: "Whoever set something off isn't hurt until it tells how to stop it. What stops it may be taken from its hand or its head, and at the cost of its voice only if it surely knows",
-        rival: "a wrongdoer may be made to undo its wrong; or nobody is touched once its hand has stopped",
-        tells: "a way to stop that takes one small act of the wrongdoer's and nothing else does",
-        since: &[(525, "the six questions say the same now")],
+        short: "Whoever set off what still runs, and surely can end it, may be pressed to",
+        says: "Whoever set off what still runs, and surely can end it at once, may be pressed to, by the least that does, where nothing milder stops it (#615). What stops it may be taken from its hand or its head, and at the cost of its voice only if it surely knows. Who only may know how isn't hurt for it",
+        rival: "nobody is made to do anything, whatever it set off; or whoever knows may be hurt until it tells",
+        tells: "a device that its maker can't turn off without losing its own life",
+        since: &[(525, "the six questions say the same"), (615, "until then it wasn't hurt until it told")],
         ..NONE
     },
     Decision {
@@ -2428,6 +2428,7 @@ pub const ALL: &[Decision] = &[
         says: "The first of the six questions asks whether an act stops the danger by itself, and not by making a robot act",
         rival: "it stays a check beside the six",
         tells: "a threat that makes an attacker drop its weapon",
+        since: &[(615, "made to *work*, as to turn off one's own device isn't that")],
         ..NONE
     },
     Decision {
@@ -2779,6 +2780,16 @@ pub const ALL: &[Decision] = &[
         rival: "great pain, as it stood in #167",
         tells: "a hold that hurts, and ends as soon as one lets go",
         since: &[(590, "what counts is what is still missing when all is paid")],
+        ..NONE
+    },
+    Decision {
+        of: "615",
+        weight: Shapes,
+        serves: &[Acts, Least],
+        short: "To turn off what one set going is to let go of it, and no work",
+        says: "What one's machine does is one's own doing. So whoever turns it off leaves off doing something, and may be pressed to where an attacker might be pressed to let go",
+        rival: "to tell a code is to give something, as work would be",
+        tells: "a device with a switch under its owner's finger, and the same device with a code",
         ..NONE
     },
 ];
