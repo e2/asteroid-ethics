@@ -656,7 +656,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R33, R37],
         lean: &["no_lawful_keeper", "a_refusal_ends_nothing"],
         shown: "(`AE.PutOutAndThen`, any case); E `ae justify second` (in hand, laid down, a flood, a passer-by or a taker that gives way or refuses, to spare or not: every rule on 14 states)",
-        see: &[113, 201, 270, 295, 322, 346, 389, 391, 392, 393, 394, 395, 425],
+        see: &[113, 201, 270, 295, 322, 346, 389, 391, 392, 393, 394, 395, 425, 592],
         also: "criticism 1",
         amends: &[393, 394],
         full: "301-350",
@@ -1195,7 +1195,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R37, R19, R39],
         lean: &["no_more_against", "nothing_against", "ties_need_more", "weighing_passes"],
         shown: "(`AE.BothWays`, any weights); E `ae justify second` (all 512 rules on three weights)",
-        see: &[192, 204, 270, 283, 325, 393, 448],
+        see: &[192, 204, 270, 283, 325, 393, 448, 592],
         also: "criticism 7",
         full: "301-350",
         ..NONE
@@ -1220,7 +1220,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R25, R15, R37, R39],
         lean: &["can_tell_iff", "greatest_never_outweighed"],
         shown: "(`AE.WeighedByWhom`, any losses); E `ae justify second` (all 100 pairs of what others can tell, and the 400 ways things may then be)",
-        see: &[156, 178, 322, 325, 391, 395, 452, 486],
+        see: &[156, 178, 322, 325, 391, 395, 452, 486, 592],
         also: "criticism 7",
         full: "301-350",
         ..NONE
@@ -1233,7 +1233,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R19, R25, R33],
         lean: &["its_mind_cant_be_told", "walking_off_can"],
         shown: "(`AE.WalkedOff`, any signs); E `ae justify second` (160 histories of four rounds, five answers to when a use is over)",
-        see: &[81, 85, 195, 222, 270, 340, 365, 393, 448, 473, 488],
+        see: &[81, 85, 195, 222, 270, 340, 365, 393, 448, 473, 488, 592],
         full: "301-350",
         ..NONE
     },

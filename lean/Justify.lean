@@ -27598,3 +27598,13 @@ theorem a_friend_clears (enough mine yours : Nat) (pos : 0 < enough) (m : enough
   ⟨⟨m, Nat.not_le.2 pos⟩, y, m⟩
 
 end AE.Company
+
+/-! ## Two that are left to talk to (#592) -/
+
+namespace AE.TwoCritics
+
+/-- **Four places**: if two rules say the same wherever being heard and like cases settle it, and they aren't the same, then they part over what its holder surely can spare, in use or walked off from, over want before the first use, or over whether a wrong frees its doer. -/
+theorem four_places {P : Type} (settled spare walked_off want wrong_frees : P → Prop) (all : ∀ p, settled p ∨ spare p ∨ walked_off p ∨ want p ∨ wrong_frees p) (title other : P → Prop) (agree : ∀ p, settled p → (title p ↔ other p)) (p : P) (d : ¬ (title p ↔ other p)) : spare p ∨ walked_off p ∨ want p ∨ wrong_frees p :=
+  (all p).resolve_left fun s => d (agree p s)
+
+end AE.TwoCritics

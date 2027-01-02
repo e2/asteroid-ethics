@@ -14778,6 +14778,19 @@ pub(super) fn company() -> Check {
     Ok(cases)
 }
 
+/// Two that are left to talk to (#592). Seven places in which R5, R17, R19, R21, R31 and R37 are used for goods. Does one lose its body to others; what it has and may come to need; what it has and surely never needs; the same, when it has walked off; may a thing that nobody has be shut for nothing; does want shut the last cup to others before anybody has begun; and does a wrong free its doer of what it owes. Every rule.
+/// Asked of it is what is granted: being heard, and like cases told alike. Then how many are left, in which places they part, and how many of them one holds that lets need go first and nothing else, or that lets a wrong free its doer and nothing else.
+pub(super) fn two_critics() -> Check {
+    let yes = |r: u32, place: u32| r >> place & 1 == 1;
+    let (left, without) = left_by(1 << 7, &[&|r| !yes(r, 0), &|r| !yes(r, 1), &|r| !yes(r, 4)]);
+    let passing: Vec<u32> = (0..1u32 << 7).filter(|&r| !yes(r, 0) && !yes(r, 1) && !yes(r, 4)).collect();
+    let part: Vec<u32> = (0..7).filter(|&p| passing.iter().any(|&r| yes(r, p))).collect();
+    let need = passing.iter().filter(|&&r| !yes(r, 6) && r != 0).count();
+    let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
+    counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
+    Ok(1 << 7)
+}
+
 /// What is left of three premises (#587). Eight places: whether one loses its body by another's act, or by nobody's; a thing in hand by either; a thing that was taken and is still there; who bears it that a storm broke a thing (its owner, or a third); who bears it that a wrong used one up (its owner, the wrongdoer, or a third); whether to walk off lets go; whether another's want shuts what nobody has used. Every way to fill them in.
 /// Asked of it, without R5, R21 and R31: that others end nobody's way to object; that whoever began may finish, whatever happens and whatever others do; that what told against a taking tells against the keeping; and that whoever is made to bear a loss loses what it has in hand, by nobody's act or by another's. Then with the three.
 pub(super) fn three_premises() -> Check {
