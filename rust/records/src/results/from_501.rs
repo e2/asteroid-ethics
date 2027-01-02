@@ -899,7 +899,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[499, 563],
         lean: &["binds_nobody"],
         shown: "(`AE.OwnersSay`, any cases and acts); E `ae justify second` (every coded decision, and the seven as they stood)",
-        see: &[372, 433, 480, 522, 542, 547],
+        see: &[372, 433, 480, 522, 542, 547, 588],
         also: "criticism 8",
         full: "301-350",
         ..NONE
@@ -1214,7 +1214,7 @@ pub(super) const ROWS: &[Result] = &[
     Result {
         n: 585,
         title: "Which pain counts",
-        says: "#167 says what may not be done to somebody that only takes a thing: take its voice, a part of its body, or cause it great pain. *How great?* #577 found that nobody can have found that, and called it a number of ours. **It needs none. Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own.** A hold that hurts while the thief pulls may be had: it ends when it lets go, as the hold itself does (#185). Loss of voice counts already, and so does being used. *So \"great pain\" goes.* Of the rules with a number 7 are left, and none is ours.",
+        says: "#167 says what may not be done to somebody that only takes a thing: take its voice, a part of its body, or cause it great pain. *How great?* #577 found that nobody can have found that, and called it a number of ours. **It needs none. Pain counts if one can't speak in it, or can't end it by letting go of what isn't one's own.** A hold may hurt while the thief pulls: that ends when it lets go (#185). Loss of voice counts already, and so does being used. *So \"great pain\" goes.* Of the rules with a number 7 are left, and none is ours.",
         standing: Confirmed("2 January 2027"),
         rests: &[R17, R19, R33],
         on: &[167, 185],
@@ -1254,8 +1254,22 @@ pub(super) const ROWS: &[Result] = &[
         on: &[369, 392],
         lean: &["somebody_bears_it", "a_storm_is_the_owners", "burning_is_a_way_out"],
         shown: "(`AE.ThreePremises`, any robots); E `ae justify second` (768 rules on eight places)",
-        see: &[124, 197, 273, 319, 489, 490, 564, 586],
+        see: &[124, 197, 273, 319, 489, 490, 564, 586, 588],
         also: "criticisms 6, 8",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 588,
+        title: "Clear by a further wrong",
+        says: "I stole your loaf. While I have it I must give it back. *Now I eat it. Do I owe you nothing?* Hoppe says that one owns things, not their worth. **But whoever uses a thing up has it first, and then has to give it back. If using it up ended that, a wrong would free its doer.** So what is owed for what is gone rests on one sentence: *nobody gets clear by a further wrong.* \"I can't give it back any more\" is no way out: that is one's own wrong again, and another loaf would do. Whoever refuses the sentence forbids in name only what is over before anybody can stop it.",
+        standing: ToReview,
+        rests: &[R17, R19, R21, R31],
+        on: &[587],
+        lean: &["still_owes", "had_it_first", "forbidden_in_name"],
+        shown: "(`AE.ClearByAWrong`, any histories); E `ae justify second` (32 rules on what ends a debt; 780 histories)",
+        see: &[35, 115, 119, 124, 295, 456, 564],
+        also: "Hoppe on value and property; criticism 8",
         full: "301-350",
         ..NONE
     },

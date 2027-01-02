@@ -1180,7 +1180,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R19, R21, R25, R31],
         lean: &["nobody_gets", "only_the_doer", "doer_alone_too_little", "want_alone", "sham"],
         shown: "(`AE.Bystander`, any robots, things and rules); E `ae justify second` (every change of three owners by one act, and all 32 rules on five sources of want: 2219 cases)",
-        see: &[61, 66, 124, 157, 222, 230, 232, 289, 293],
+        see: &[61, 66, 124, 157, 222, 230, 232, 289, 293, 588],
         also: "criticism 7; Steiner 1994",
         full: "251-300",
         ..NONE

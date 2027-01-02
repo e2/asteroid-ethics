@@ -14693,6 +14693,28 @@ pub(super) fn sure_or_maybe() -> Check {
     Ok((1 << 7) + 44 * 9)
 }
 
+/// Clear by a further wrong (#588). Somebody has what is another's, and has to give it back. What ends that: it gives back the thing or one as good; the owner lets it off; a storm breaks the thing; another takes it; it uses the thing up itself. Every rule on these five.
+/// Asked of it: that giving back ends it; that the owner's word does; that what nobody did doesn't; that what another did doesn't; and that no wrong of its own does. Then every history of up to four of these happenings: in how many the one that says "what is gone is gone" is clear though its owner has neither had anything back nor let it off; in how many of these by its own wrong alone; and in how many it is clear by the rule that is left, which are those in which its owner had something back or let it off.
+pub(super) fn clear_by_a_wrong() -> Check {
+    let ends = |rule: u32, by: u32| rule >> by & 1 == 1;
+    let (one, without) = left_by(1 << 5, &[&|r| ends(r, 0), &|r| ends(r, 1), &|r| !ends(r, 2), &|r| !ends(r, 3), &|r| !ends(r, 4)]);
+    let (ours, gone_is_gone) = (0b00011u32, 0b11111u32);
+    let (mut histories, mut clear, mut by_itself, mut ours_clear) = (0u64, 0u32, 0u32, 0u32);
+    for n in 1..=4u32 {
+        for h in 0..5u32.pow(n) {
+            histories += 1;
+            let what: Vec<u32> = (0..n).map(|i| h / 5u32.pow(i) % 5).collect();
+            let answered = what.iter().any(|&e| e < 2);
+            let free = |rule: u32| what.iter().any(|&e| ends(rule, e));
+            clear += u32::from(free(gone_is_gone) && !answered);
+            by_itself += u32::from(!answered && what.iter().all(|&e| e == 4));
+            ours_clear += u32::from(free(ours));
+        }
+    }
+    counts(format!("{one} {without:?} {clear} {by_itself} {ours_clear}"), "1 [2, 2, 2, 2, 2] 120 4 660")?;
+    Ok((1 << 5) + histories)
+}
+
 /// What is left of three premises (#587). Eight places: whether one loses its body by another's act, or by nobody's; a thing in hand by either; a thing that was taken and is still there; who bears it that a storm broke a thing (its owner, or a third); who bears it that a wrong used one up (its owner, the wrongdoer, or a third); whether to walk off lets go; whether another's want shuts what nobody has used. Every way to fill them in.
 /// Asked of it, without R5, R21 and R31: that others end nobody's way to object; that whoever began may finish, whatever happens and whatever others do; that what told against a taking tells against the keeping; and that whoever is made to bear a loss loses what it has in hand, by nobody's act or by another's. Then with the three.
 pub(super) fn three_premises() -> Check {

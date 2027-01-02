@@ -27539,3 +27539,24 @@ theorem burning_is_a_way_out (there owes_for_gone : Prop) (must : Prop) (told : 
   ⟨fun n m => (told.1 m).elim gone fun h => n h.2, fun o => told.2 (.inr ⟨gone, o⟩)⟩
 
 end AE.ThreePremises
+
+/-! ## Clear by a further wrong (#588)
+
+Somebody has what is another's, and has to give it back. Then it uses it up. -/
+
+namespace AE.ClearByAWrong
+
+/-- **It still owes**: if neither a further wrong of its own, nor what others do, nor what nobody does frees one of what it has to give back, then whoever had to give a thing back still has to after any run of these. -/
+theorem still_owes {E : Type} (owes : List E → Prop) (frees : E → Prop) (only : ∀ h e, owes h → ¬ frees e → owes (e :: h)) (h : List E) (had : owes h) : ∀ l : List E, (∀ e ∈ l, ¬ frees e) → owes (l ++ h)
+  | [], _ => had
+  | e :: l, n => only (l ++ h) e (still_owes owes frees only h had l fun x m => n x (List.mem_cons_of_mem e m)) (n e List.mem_cons_self)
+
+/-- **Whoever used it up had it first**: if a thing is used up only by one that has it, whoever has another's thing has to give it back, and no wrong frees its doer, then whoever wrongly used it up owes. -/
+theorem had_it_first {S : Type} (next : S → S → Prop) (has owes : S → Prop) (used_up wrong : S → S → Prop) (first : ∀ s t, used_up s t → next s t ∧ has s) (give_back : ∀ s, has s → owes s) (no_way_out : ∀ s t, next s t → wrong s t → owes s → owes t) (s t : S) (u : used_up s t) (w : wrong s t) : owes t :=
+  no_way_out s t (first s t u).1 w (give_back s (first s t u).2)
+
+/-- **Forbidden in name**: if an act can't be stopped in time, and nothing may be done once it is over, then a rule that forbids it lets nobody do anything that one that permits it wouldn't. -/
+theorem forbidden_in_name {D : Type} (may_forbidding may_permitting in_time after_ : D → Prop) (when : ∀ d, in_time d ∨ after_ d) (f₁ : ∀ d, in_time d → ¬ may_forbidding d) (f₂ : ∀ d, after_ d → ¬ may_forbidding d) (p : ∀ d, ¬ may_permitting d) (d : D) : may_forbidding d ↔ may_permitting d :=
+  ⟨fun m => ((when d).elim (fun i => f₁ d i m) (fun a => f₂ d a m)).elim, fun m => (p d m).elim⟩
+
+end AE.ClearByAWrong

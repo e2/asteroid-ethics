@@ -768,7 +768,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R15, R20, R21, R33],
         lean: &["no_shelter", "reaches_iff"],
         shown: "(`AE.StolenOrDestroyed`, any rule, goods and claims); E `ae justify second` (a loaf, a home and a voice, stolen or destroyed, kept or passed on: 18 cases)",
-        see: &[124, 129, 145, 157, 198, 326, 337, 339, 341, 345, 352, 406, 408, 455],
+        see: &[124, 129, 145, 157, 198, 326, 337, 339, 341, 345, 352, 406, 408, 455, 588],
         also: "criticism 2",
         amends: &[337, 339, 341, 352],
         stand: &[113, 246, 247, 249, 250, 263, 282, 286, 288, 326, 338, 342, 343, 344, 345, 347, 348, 349, 350, 353, 354, 355, 356, 358, 359, 360, 361, 364, 368, 371, 373, 377, 378, 379, 382, 385, 396, 401, 402, 403, 406, 407, 408, 409, 410, 411, 416, 417, 421, 436, 442, 453, 454, 455],
