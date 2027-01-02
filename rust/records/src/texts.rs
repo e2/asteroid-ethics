@@ -30,6 +30,11 @@ pub fn names_limits(n: u32) -> bool {
     SAID.get_or_init(|| texts().filter(|(_, t)| ["imits:", "imit:", "doesn't show:"].iter().any(|w| t.contains(w))).map(|(n, _)| n).collect()).contains(&n)
 }
 
+/// The results whose full text says that something in them was decided, or isn't derived (#613).
+pub fn decided() -> impl Iterator<Item = u32> {
+    texts().filter(|(_, t)| ["*Decided*", "made here, not derived", "Confirmed by the author"].iter().any(|w| t.contains(w))).map(|(n, _)| n)
+}
+
 /// The results that the full text of this one names.
 pub fn named_by(n: u32) -> &'static BTreeSet<u32> {
     static NAMED: OnceLock<BTreeMap<u32, BTreeSet<u32>>> = OnceLock::new();

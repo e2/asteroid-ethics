@@ -316,6 +316,84 @@ pub const HIDDEN: &[(&str, &str)] = &[
 /// Results that had a choice in them, or that nobody had called decisions, and what it was traced to since.
 pub const TRACED: &[(u32, &[u32])] = &[(156, &[582]), (115, &[604]), (119, &[610]), (152, &[610])];
 
+/// What says of itself that it was decided, and isn't on the list of decisions, with where it is (#613).
+pub const DECIDED_ELSEWHERE: &[(u32, &str)] = &[(164, "it is #166 that decides it")];
+
+/// What of ours speaks for the rival of a choice (#613).
+#[derive(Clone, Copy, Debug)]
+pub enum OnItsSide {
+    /// A premise that the rival can point to.
+    Premise(Id),
+    /// A result that it can point to.
+    Result(u32),
+    /// It is about what a word is taken to mean, and not about anybody's conduct.
+    AWord,
+}
+
+/// The choices that are left, each with the result up to which its rival was asked, and with what of ours speaks for that rival (#613).
+pub const ASKED: &[(&str, u32, OnItsSide, &str)] = &[
+    ("133", 613, OnItsSide::Premise(R31), "to leave something undone isn't to do something"),
+    ("186", 613, OnItsSide::Result(582), "if it was its word, one acts against somebody that did no wrong without being sure"),
+    ("284", 613, OnItsSide::Result(349), "whoever let somebody in supplies it until it can live elsewhere, and a hand on it kills"),
+    ("485", 613, OnItsSide::AWord, "what it is to have found something"),
+    ("507", 613, OnItsSide::Result(196), "it could end the force at any moment, by telling"),
+];
+
+/// Plain cases, and what results say of them (#613): where a later one says otherwise than an earlier one, some later result has to say that it amends the earlier.
+pub const CASES: &[(&str, &[(u32, bool)])] = &[
+    ("an owner turns off the air that a castaway lives on", &[(285, false), (341, false), (349, true)]),
+    ("a rule by which only what is in hand is safe passes being heard, for what one can't spare", &[(262, true), (448, false), (601, false)]),
+    ("an animal counts as soon as there is a link that would let it speak", &[(145, true), (600, false)]),
+    ("others walk over a yard that nobody is using, without leave", &[(113, true), (387, true), (563, false)]),
+    ("something is owed for a death by itself", &[(119, false), (399, true)]),
+    ("my coat is taken back from somebody that dies without it, though I wouldn't", &[(339, true), (533, false)]),
+    ("the last buyer of a stolen home stays, and its first owner dies", &[(454, true), (455, false)]),
+    ("a danger that did nothing is killed, as nothing less will do", &[(163, false), (480, false), (605, false)]),
+    ("a room has to be kept open for whoever may come", &[(154, false), (242, false), (603, false)]),
+    ("a careless guest goes, for its life", &[(411, false), (597, false)]),
+];
+
+/// The first result from `since` on that would have had somebody ask again about `n`: one that names it, or one that became a ground of some other decision (#613).
+pub fn asks_again(n: u32, since: u32) -> Option<u32> {
+    crate::results().map(|r| r.n).filter(|&k| k > n && k >= since).find(|&k| result(k).is_some_and(|r| r.names(n)))
+}
+
+/// The results that some decision, or some choice that was traced, is said to follow from.
+fn grounds() -> BTreeSet<u32> {
+    let by = ALL.iter().filter_map(|g| if let By(older) = g.1 { Some(older) } else { None });
+    by.chain(TRACED.iter().map(|t| t.1)).flatten().copied().collect()
+}
+
+/// Choices that weren't asked again, or of whose rival nobody says what speaks for it; decisions on no list; and cases with two verdicts (#613).
+fn not_asked(asked: &[(&str, u32, OnItsSide, &str)], cases: &[(&str, &[(u32, bool)])]) -> Vec<String> {
+    let mut bad = vec![];
+    let open: BTreeSet<&str> = ALL.iter().filter(|g| matches!(g.1, Own(_))).map(|g| g.0).chain(HIDDEN.iter().map(|h| h.0)).collect();
+    let have: BTreeSet<&str> = asked.iter().map(|a| a.0).collect();
+    bad.extend(open.difference(&have).map(|of| format!("grounds.rs: #{of} is a choice: up to which result was its rival asked, and what of ours speaks for it? If nothing does, it falls, or it is a premise that is refused")));
+    bad.extend(have.difference(&open).map(|of| format!("grounds.rs: #{of} isn't a choice any more, and is on the list of those that are asked again")));
+    for &(of, upto, side, _) in asked {
+        let n: u32 = of.split(' ').next().and_then(|n| n.parse().ok()).unwrap_or(0);
+        let newer: BTreeSet<u32> = crate::results().filter(|r| r.n > upto && r.names(n)).map(|r| r.n).chain(grounds().into_iter().filter(|&k| k > upto)).collect();
+        if !newer.is_empty() {
+            bad.push(format!("grounds.rs: #{of} was last asked at #{upto}, and since then there are {newer:?}: does one of them settle it?"));
+        }
+        let there = match side { OnItsSide::Premise(p) => !matches!(stands(p), Stands::Beside), OnItsSide::Result(k) => result(k).is_some(), OnItsSide::AWord => true };
+        if !there {
+            bad.push(format!("grounds.rs: what speaks for the rival of #{of} isn't there"));
+        }
+    }
+    let listed: BTreeSet<u32> = decisions::ALL.iter().map(|d| d.n()).chain(TRACED.iter().map(|t| t.0)).chain(HIDDEN.iter().filter_map(|h| h.0.parse().ok())).chain(DECIDED_ELSEWHERE.iter().map(|d| d.0)).collect();
+    bad.extend(crate::texts::decided().filter(|n| !listed.contains(n)).map(|n| format!("grounds.rs: the text of #{n} says that something was decided, and it is on no list")));
+    for (case, said) in cases {
+        for (i, &(older, was)) in said.iter().enumerate() {
+            if said[i + 1..].iter().any(|s| s.1 != was) && !crate::results().any(|r| r.n > older && r.amends.contains(&older)) {
+                bad.push(format!("grounds.rs: \"{case}\": a later result says otherwise than #{older}, and none says that it amends it"));
+            }
+        }
+    }
+    bad
+}
+
 /// What a decision comes down to.
 #[derive(Default, Clone, PartialEq, Eq, Debug)]
 pub struct Bottom {
@@ -434,6 +512,7 @@ pub fn faults() -> Vec<String> {
         }
     }
     bad.extend(HIDDEN.iter().filter(|h| ALL.iter().any(|g| g.0.split(' ').next() == Some(h.0))).map(|h| format!("grounds.rs: #{} is a decision, and has its ground there", h.0)));
+    bad.extend(not_asked(ASKED, CASES));
     bad.extend(HIDDEN.iter().filter(|h| !ALL.iter().any(|g| bottom(g.0).choices.contains(h.0))).map(|h| format!("grounds.rs: nothing hangs on #{}", h.0)));
     bad
 }
@@ -465,6 +544,16 @@ mod tests {
         assert_eq!(round_trip(498, &[502]), Some(vec![502, 500, 498]));
         assert_eq!(round_trip(167, &[590]), None);
         assert_eq!(round_trip(369, &[586]), Some(vec![586, 369]), "over what a result takes as given as well");
+    }
+
+    #[test]
+    fn what_isnt_asked_again_is_found() {
+        assert_eq!(not_asked(ASKED, CASES), Vec::<String>::new());
+        let late: Vec<_> = ASKED.iter().map(|&(of, _, side, why)| (of, 590, side, why)).collect();
+        assert_eq!(not_asked(&late, CASES).len(), ASKED.len(), "each was named, or a ground was found, since #590");
+        assert_eq!(not_asked(&ASKED[1..], CASES).len(), 1, "a choice that nobody asked about");
+        assert_eq!(not_asked(ASKED, &[("one case", &[(1, true), (613, false)])]).len(), 1, "two verdicts, and nobody says that one amends the other");
+        assert!(crate::texts::decided().any(|n| n == 119) && crate::texts::decided().any(|n| n == 115), "what was hidden is seen");
     }
 
     #[test]

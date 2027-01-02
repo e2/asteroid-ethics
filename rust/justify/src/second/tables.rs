@@ -14791,6 +14791,17 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// Why it took so long (#613). Ten choices whose grounds were there long before anybody saw them: the decision, the result at which its ground was there, and the one at which it was seen.
+/// For each: the first result from then on that names it, which would have had somebody ask again. Then how many results lay between ground and sight, all together; and between ground and that question.
+pub(super) fn so_long() -> Check {
+    const LATE: [(u32, u32, u32); 10] = [(163, 461, 605), (196, 237, 602), (242, 402, 603), (304, 304, 609), (405, 405, 610), (408, 455, 611), (493, 493, 611), (535, 535, 607), (152, 564, 610), (115, 579, 604)];
+    let asked: Vec<u32> = LATE.iter().map(|&(n, there, seen)| ae_records::grounds::asks_again(n, there).map_or(seen, |k| k.min(seen))).collect();
+    let took: u32 = LATE.iter().map(|l| l.2 - l.1).sum();
+    let would: u32 = LATE.iter().zip(&asked).map(|(l, a)| a - l.1).sum();
+    counts(format!("{asked:?} {took} {would}"), "[480, 243, 465, 307, 467, 456, 495, 536, 581, 581] 1637 176")?;
+    Ok(10)
+}
+
 /// Who was quicker (#612). Four pairs of cases that differ only in who was quicker: of two that reach for what nobody has, one dying and one not, which has it; a stolen loaf, eaten before the thief is caught or not; somebody silenced before its first word or after; and an attack, stopped before it is over or not.
 /// For five rules, in how many of the four pairs the one that loses is told otherwise: title with liability, title where what is gone is gone, need first at the outset, only who has spoken counts, and no force.
 pub(super) fn quicker() -> Check {
