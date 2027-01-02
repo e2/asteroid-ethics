@@ -56,7 +56,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R7, R7_2, R21, R25, R31, R37],
         lean: &["tool_and_care", "only_what_is_collected", "passed_over"],
         shown: "(`AE.LastThree`, any times, robots and rounds); E `ae justify second` (what is owed by three measures, a friend that has the claim, every way to fill the berths: 201 cases)",
-        see: &[2, 115, 119, 136, 137, 148, 152, 156, 170, 178, 235, 344, 347, 367, 377, 397, 399, 400],
+        see: &[2, 115, 119, 136, 137, 148, 152, 156, 170, 178, 235, 344, 347, 367, 377, 397, 399, 400, 604],
         amends: &[115, 347, 399],
         stand: &[114, 117, 119, 120, 123, 124, 146, 149, 150, 155, 170, 174, 177, 179, 181, 182, 183, 186, 189, 215, 220, 222, 225, 230, 235, 236, 239, 289, 290, 291, 292, 296, 297, 301, 317, 339, 344, 352, 355, 360, 361, 363, 367, 370, 372, 374, 394, 397, 400, 404],
         gloss: &[
@@ -531,7 +531,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R15, R21, R25],
         lean: &["the_search_is_owed", "no_more_than_before"],
         shown: "(`AE.FindAndFetch`, any case); E `ae justify second` (who took it and how, whether it can be seen where it is, given back or refused or fetched too soon: 18 cases, three readings)",
-        see: &[43, 52, 115, 133, 289, 290, 291, 370],
+        see: &[43, 52, 115, 133, 289, 290, 291, 370, 604],
         also: "[a reply](reply-panopticon-tax.md)",
         amends: &[43, 291],
         full: "301-350",

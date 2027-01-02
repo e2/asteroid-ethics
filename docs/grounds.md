@@ -8,10 +8,10 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 214 | only as far as the premises are |
-| Follows, once some other choice is made | 14 | as far as that choice is, and the premises |
+| Follows from the premises alone | 217 | only as far as the premises are |
+| Follows, once some other choice is made | 11 | as far as that choice is, and the premises |
 | **A choice of its own** | **20** | **yes** |
-| *Not counted above:* choices in results that nobody had called decisions | 2 | yes |
+| *Not counted above:* choices in results that nobody had called decisions | 1 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
 
@@ -21,7 +21,6 @@
 
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
-| #115 | What a wrongdoer owes beyond what it took | what was likely lost is owed for, as far as it was likely | 4 |
 | #163 | A danger that has done no wrong may be held, and never killed | whoever is in danger may save itself, also from one that did no wrong | 3 |
 | #535 | A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on | whoever wakes remembering all of it is the same one, and has moved | 3 |
 | #176 | A threat to do what one may not do voids what is handed over for it | a threat is a word, and an attack begins with the act | 2 |
@@ -54,7 +53,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | R5, letting go | 207 |
 | R31, acts, not circumstances | 207 |
 | R19, security | 158 |
-| R37, only what tells against it | 144 |
+| R37, only what tells against it | 147 |
 | R17, acts, not contents | 129 |
 | R27, publicity yields only to security | 102 |
 | R23, arguing finds, it doesn't make | 90 |
@@ -126,7 +125,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #217, Nobody is bound to join by what it would be bound by if it refused | – | – | R5, R31, R35 |
 | #222, Silence lets nothing go | – | – | R5, R21, R31 |
 | #223, A thing is taken back only by a group in which its owner surely is | #156 | – | R5, R19, R21, R27, R31, R37 |
-| #225, What is owed isn't raised by what the only taker asks | #115 | #115 | R5, R7, R21, R31 |
+| #225, What is owed isn't raised by what the only taker asks | #115 | – | R5, R7, R21, R31, R37 |
 | #237, Want is no exception to title | – | – | R21, R31 |
 | #242, No room has to be kept open for all | #603 | – | R19, R23, R35, R37 |
 | #244, A doubt about which norm is right gives no leave to use force | *a choice of its own* | #244 | R27, R37 |
@@ -198,7 +197,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #387, A change is idle if uses of that kind were seen to go on across it | #314 | – | R5, R17, R19, R21, R23, R27, R31, R35, R37 |
 | #392, A use that was begun holds against what others do, and not only against what happens | – | – | R5, R17, R19, R21, R37 |
 | #397, For a death the care is owed that the blow took, as after a maiming | *a choice of its own* | #397 | R5, R21 |
-| #399, That care is owed until its victim would surely be gone, and nobody lets the killer off | #115, #152, #397 | #115, #152, #397 | R5, R7, R21, R31 |
+| #399, That care is owed until its victim would surely be gone, and nobody lets the killer off | #115, #152, #397 | #152, #397 | R5, R7, R21, R31, R37 |
 | #402, Being heard says what others may not do, and not what they have to provide | #154 | – | R5, R17, R19, R21, R23, R31, R37 |
 | #405 (2), Where something only may have ended the use, the care goes on | *a choice of its own* | #405 (2) | R5, R7, R21, R31, R37 |
 | #405 (4), Whoever takes up a claim left to nobody has the rounds that it collected | *a choice of its own* | #405 (4) | R5, R7, R21, R31, R37 |
@@ -234,7 +233,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #436, What stands idle and may be wanted again is open to one that can give it back | #113, #563 | – | R5, R17, R19, R21, R23, R27, R31 |
 | #437, A guardian may choose for its drone whatever nothing else surely beats | #187 | – | R5, R8, R9, R17, R19, R21, R31, R37 |
 | #438, What its owner surely will make no use of is open to whoever comes | #113, #563 | – | R5, R17, R19, R21, R23, R27, R31 |
-| #439, Whoever took a thing owes what it surely cost to find it | #115 | #115 | R5, R7, R21, R31 |
+| #439, Whoever took a thing owes what it surely cost to find it | #115 | – | R5, R7, R21, R31, R37 |
 | #440, Whoever comes to a danger bears what it would have been told had it asked | #290 | – | R5, R21, R31 |
 | #441, That one can't argue is shown by trying every known way | #203 | – | R5, R17, R19, R21, R27, R31, R37 |
 | #442, Whoever gave up its home, and could tell that only others' would be left, is kept out | #410 | – | R5, R7, R13, R17, R19, R21, R23, R27, R31, R37 |
@@ -255,7 +254,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #465, An idle room isn't barred, whichever way one reads that a norm must be findable | #466, #563 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #466, An owner bars somebody only where its use would be stopped or something spoiled | #563 | – | R5, R17, R19, R21, R23, R27, R31, R37 |
 | #467, Of two victims of one wrong, whoever is in stays | #389 | – | R5, R13, R19, R21, R31, R37 |
-| #468, A home that wore away was ended by whoever took enough that it would stand without that | #115, #297 | #115 | R5, R7, R17, R19, R21, R23, R31, R37 |
+| #468, A home that wore away was ended by whoever took enough that it would stand without that | #115, #297 | – | R5, R7, R17, R19, R21, R23, R31, R37 |
 | #469, One that couldn't go again may not come into a room that its owner may need | #113, #341, #563 | – | R5, R7, R17, R19, R21, R23, R27, R31 |
 | #470, A loss counts however small | #296 | – | R31, R37 |
 | #471, One that came by its own act goes, where the owner lost its other home later and not by choice | #462, #469 | – | R5, R7, R17, R19, R21, R23, R27, R31 |

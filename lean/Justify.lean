@@ -27747,3 +27747,14 @@ theorem for_nobody {R : Type} (there loses : R → Prop) (forbidden : Prop) (nee
   fun f => (needs_an_answer f).elim fun r h => nobody r h.1
 
 end AE.KeptOpen
+
+/-! ## I might have sold it for more (#604) -/
+
+namespace AE.MightHave
+
+/-- **No word raises it**: `owed claims`, after the victim has said of each claim in the list that it might have had that. If to say one more raises nothing, then after any number of them no more is owed than before the first. -/
+theorem no_word_raises_it {C : Type} (owed : List C → Nat) (one_more : ∀ c l, owed (c :: l) ≤ owed l) : ∀ l, owed l ≤ owed []
+  | [] => Nat.le_refl _
+  | c :: l => Nat.le_trans (one_more c l) (no_word_raises_it owed one_more l)
+
+end AE.MightHave

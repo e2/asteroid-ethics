@@ -1092,6 +1092,6 @@ pub(super) fn rivals_are_shut() -> Check {
     if !bad.is_empty() {
         return Err(format!("{}: {}", bad.len(), bad.join("\n")));
     }
-    counts(format!("{n:?} {elsewhere:?}"), "[228, 76, 171, 71] [27570, 27170, 45, 149]")?;
+    counts(format!("{n:?} {elsewhere:?}"), "[228, 76, 171, 71] [27540, 27200, 45, 149]")?;
     Ok(cases)
 }

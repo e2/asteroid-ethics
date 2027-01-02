@@ -311,12 +311,11 @@ pub fn stands(p: Id) -> Stands {
 
 /// Choices that stand in a result which nobody had called a decision (#581), each with what somebody holds that refuses it.
 pub const HIDDEN: &[(&str, &str)] = &[
-    ("115", "what was likely lost is owed for, as far as it was likely"),
     ("152", "a bar holds for the next that has the thing, and no further"),
 ];
 
 /// Results that had a choice in them, or that nobody had called decisions, and what it was traced to since.
-pub const TRACED: &[(u32, &[u32])] = &[(156, &[582])];
+pub const TRACED: &[(u32, &[u32])] = &[(156, &[582]), (115, &[604])];
 
 /// What a decision comes down to.
 #[derive(Default, Clone, PartialEq, Eq, Debug)]

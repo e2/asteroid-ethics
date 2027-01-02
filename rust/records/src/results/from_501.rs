@@ -899,7 +899,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[499, 563],
         lean: &["binds_nobody"],
         shown: "(`AE.OwnersSay`, any cases and acts); E `ae justify second` (every coded decision, and the seven as they stood)",
-        see: &[372, 433, 480, 522, 542, 547, 588, 600],
+        see: &[372, 433, 480, 522, 542, 547, 588, 600, 604],
         also: "criticism 8",
         full: "301-350",
         ..NONE
@@ -1174,7 +1174,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[251, 324, 579],
         lean: &["nothing_between", "maybe_reaches_all", "half_adds_up"],
         shown: "(`AE.SureOrMaybe`, any scale, any robots and numbers); E `ae justify second` (128 rules on a scale of seven; 44 mixtures, nine rules)",
-        see: &[156, 168, 488, 577, 580, 581, 586, 589, 594, 596],
+        see: &[156, 168, 488, 577, 580, 581, 586, 589, 594, 596, 604],
         also: "criticism 7; standards of proof",
         amends: &[581],
         full: "301-350",
@@ -1401,7 +1401,7 @@ pub(super) const ROWS: &[Result] = &[
         on: &[579],
         lean: &["no_degree"],
         shown: "(`AE.Degrees`, any degrees); E `ae justify second` (4096 and 128 rules)",
-        see: &[139, 168, 290, 411, 435, 441, 473, 583, 589, 600],
+        see: &[139, 168, 290, 411, 435, 441, 473, 583, 589, 600, 604],
         also: "criticism 9",
         full: "301-350",
         ..NONE
@@ -1489,6 +1489,20 @@ pub(super) const ROWS: &[Result] = &[
         shown: "(`AE.KeptOpen`, anybody that may come); E `ae justify second` (16 rules)",
         see: &[154, 287, 319, 402, 563, 573, 592, 599],
         also: "criticism 2; Locke's proviso",
+        full: "301-350",
+        ..NONE
+    },
+    Result {
+        n: 604,
+        title: "I might have sold it for more",
+        says: "A wrongdoer owes what was surely lost (#115). *One may say: what was likely lost, as far as it was likely; or all that may have been lost, since its wrong made the doubt.* **But what somebody would have chosen has no upper end: I might have sold it for ten, or for a thousand.** So with \"all that may have been\" a victim sets by its word what it gets. \"As far as it was likely\" needs a number that nobody can find right (#582, #597). *What was there, with what grows by itself, is owed in any case, and no word of the wrongdoer's lowers it (#405).* Of 2187 rules one is left.",
+        standing: ToReview,
+        rests: &[R21, R25, R31],
+        on: &[579],
+        lean: &["no_word_raises_it"],
+        shown: "(`AE.MightHave`, any claims); E `ae justify second` (2187 rules)",
+        see: &[17, 115, 170, 225, 405, 439, 564, 582, 597],
+        also: "lost profits",
         full: "301-350",
         ..NONE
     },

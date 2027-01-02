@@ -308,7 +308,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7_2, R25, R31],
         lean: &["feeds_itself", "apart", "takes_iff"],
         shown: "(`AE.Sole`, any amounts); E `ae justify second` (every least, debt and wealth up to twelve, the taker asking what brings it most: 1008 cases)",
-        see: &[115, 119, 150, 170, 176, 189, 215],
+        see: &[115, 119, 150, 170, 176, 189, 215, 604],
         also: "monopoly, holding out, bilateral bargaining",
         full: "201-250",
         ..NONE

@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 22 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 21 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,20 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// I might have sold it for more (#604). What may have come, had the wrong been left out, is some set of three sizes of loss; the smallest of them is lost in any case. Every rule on what is owed for each of the seven sets.
+/// Asked of it: if only one thing may have come, that is owed; never less than what was surely lost; and that somebody says it might have done better still raises nothing. How many are left, and how many without each; and how often two rivals fail the last: the most that may have been, and the middle.
+pub(super) fn might_have() -> Check {
+    let owed = |rule: u32, set: u32| rule / 3u32.pow(set - 1) % 3;
+    let least = |set: u32| set.trailing_zeros();
+    let most = |set: u32| 31 - set.leading_zeros();
+    let raised = |owed: &dyn Fn(u32) -> u32| (1..8u32).flat_map(|s| (most(s) + 1..3).map(move |h| (s, s | 1 << h))).filter(|&(s, more)| owed(more) > owed(s)).count();
+    let asked: [Asks; 3] = [&|r| (0..3).all(|k| owed(r, 1 << k) == k), &|r| (1..8).all(|s| owed(r, s) >= least(s)), &|r| raised(&|s| owed(r, s)) == 0];
+    let left = left_by(3u32.pow(7), &asked);
+    let rivals = (raised(&most), raised(&|s| (least(s) + most(s)) / 2), raised(&least));
+    counts(format!("{left:?} {rivals:?}"), "(1, [75, 2, 54]) (4, 2, 0)")?;
+    Ok(3u64.pow(7))
 }
 
 /// For whom is it kept (#603)? Somebody wants a room for itself: nobody has it and nobody else is there; nobody has it and a castaway is there too; it is in use when a castaway comes; it is idle and its owner's when a castaway comes. Every rule on in which of these four it may have it.

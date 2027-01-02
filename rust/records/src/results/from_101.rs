@@ -858,7 +858,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R19, R21, R25, R31],
         lean: &["outlasts", "freeze", "refusal_counts_iff", "destroying_pays", "nothing_left", "word_only", "liar_gains", "no_word"],
         shown: "(`AE.Elsewhere`, any robots, claims and losses); E `ae justify second` (up to 5 steps; three ways, losses up to two, every rule)",
-        see: &[90, 111, 115, 154, 155, 156, 158],
+        see: &[90, 111, 115, 154, 155, 156, 158, 604],
         also: "criticism 2; open question 023; spoliation of evidence, discovery, the right to silence",
         full: "151-200",
         ..NONE
