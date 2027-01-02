@@ -27669,3 +27669,15 @@ theorem what_it_needs_it_cant_match {T C : Type} (may_be : C → Prop) (lives : 
   Classical.byContradiction fun n => (comes g n).elim fun c h => h.2.2 (as_good c h.1 h.2.1)
 
 end AE.AsGood
+
+/-! ## How alike, and how careful (#597) -/
+
+namespace AE.Degrees
+
+/-- **No degree**: if from `m` on no degree is told from the next, a rule says the same of all of them. So whoever covers one of them covers them all, and whoever lets one off lets them all off. -/
+theorem no_degree (rule : Nat → Prop) (m : Nat) (next : ∀ n, m ≤ n → (rule n ↔ rule (n + 1))) : ∀ n, m ≤ n → (rule n ↔ rule m) := fun n h => by
+  induction h with
+  | refl => exact Iff.rfl
+  | step h ih => exact (next _ h).symm.trans ih
+
+end AE.Degrees

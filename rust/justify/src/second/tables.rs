@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 28 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 26 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,18 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// How alike, and how careful (#597). First: a being has something that is known to rule arguing out, or not, and differs from one that turned out to argue in nothing up to five things. Every rule on which of these twelve are protected. Asked of it: that how many differences there are makes no difference, as long as there are some; that one who turned out to argue in spite of a difference is covered; that nothing known to be unable is, or nobody could eat; and that whoever is alike in everything is.
+/// Then: a guest saw when the ship sails or was told, or would have found out by one question up to five, or couldn't have. Every rule on which of these seven go. Asked of it: that one question more or less makes no difference; that whoever knew goes; that nobody goes for what it couldn't tell; and that nobody has to have asked everything.
+/// How many rules are left, and how many without each of these.
+pub(super) fn degrees() -> Check {
+    let has = |rule: u32, i: u32| rule >> i & 1 == 1;
+    // bit: the number of differences, and 6 more if one of them is known to rule arguing out
+    let alike = left_by(1 << 12, &[&|r| (1..5).all(|n| has(r, n) == has(r, n + 1)), &|r| (1..6).any(|n| has(r, n)), &|r| !(6..12).any(|n| has(r, n)), &|r| has(r, 0)]);
+    let careful = left_by(1 << 7, &[&|r| (1..5).all(|n| has(r, n) == has(r, n + 1)), &|r| has(r, 0), &|r| !has(r, 6), &|r| !(1..6).all(|n| has(r, n))]);
+    counts(format!("{alike:?} {careful:?}"), "(1, [31, 2, 64, 2]) (1, [31, 2, 2, 2])")?;
+    Ok((1 << 12) + (1 << 7))
 }
 
 /// Nothing is surely as good (#596). Five kinds of things. Somebody needs the first, which its owner surely never needs itself, and gives a set of things for it. The owner comes to lack any one of the others; and nobody comes, or somebody who has what the owner lacks and wants any one of the five for it.

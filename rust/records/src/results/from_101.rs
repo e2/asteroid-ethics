@@ -464,8 +464,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, R30],
         lean: &["protected_iff", "doubt_covers", "known_fewer", "never_unprotected", "silent_without"],
         shown: "(`AE.Silent`, any robots and situations); E `ae justify second`",
-        see: &[11, 589],
-        see_in: "criticism 9; #11; marginal cases, animals; #589",
+        see: &[11, 589, 597],
+        see_in: "criticism 9; #11; marginal cases, animals; #589; #597",
         full: "101-150",
         ..NONE
     },
@@ -832,7 +832,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R25, C15],
         lean: &["precedent_only", "one_finding", "finer_fewer", "finest", "coarsest"],
         shown: "(`AE.Precedent`, any cases and looks); E `ae justify second` (four cases, three looks, every finding)",
-        see: &[11, 139, 144, 145, 148, 156, 165, 593],
+        see: &[11, 139, 144, 145, 148, 156, 165, 593, 597],
         also: "disorders of consciousness; the argument from marginal cases; criticism 9",
         full: "151-200",
         ..NONE
