@@ -769,7 +769,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R19, R25, R31, R33, R35],
         lean: &["silent_on_goods", "let_alone_title"],
         shown: "(`AE.Asked`, any robots, every length); E `ae justify second` (fifteen rules by three answers, every situation: 420 cases)",
-        see: &[143, 151, 194, 199, 205, 238, 239, 252, 255, 260],
+        see: &[143, 151, 194, 199, 205, 238, 239, 252, 255, 260, 601],
         also: "criticisms 1, 7, 11",
         full: "251-300",
         ..NONE

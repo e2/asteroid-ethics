@@ -142,8 +142,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R19, R21, R24, R25, R27, F4],
         lean: &["one_use", "bars_fixed", "wish_fills", "whole_iff", "fills_keeps", "covers_iff", "own_only", "own_all", "work_fills", "corner", "ring_shuts", "inside_open"],
         shown: "(`AE.Whole`, any uses, places and robots); E `ae justify second`",
-        see: &[80, 109],
-        see_in: "criticism 8 (what one act of use takes up); #80, #109; open question 019",
+        see: &[80, 109, 601],
+        see_in: "criticism 8 (what one act of use takes up); #80, #109; open question 019; #601",
         full: "101-150",
         ..NONE
     },

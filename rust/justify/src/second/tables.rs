@@ -14791,6 +14791,21 @@ pub(super) fn two_critics() -> Check {
     Ok(1 << 7)
 }
 
+/// Pull the plug (#601). A thing is in somebody's hand or not, and that one can be heard without it or not. Every rule on which of these four are safe from others.
+/// Asked of it: that what is in hand is, as one would have to touch the body; and that what one can't be heard without is (R33, F3). How many are left, and how many without each; whether "only what is in hand" is among them, and title; and where those that are left part.
+pub(super) fn plug() -> Check {
+    // 0 on the table and to spare, 1 in hand and to spare, 2 on the table and needed, 3 in hand and needed
+    let safe = |rule: u32, case: u32| rule >> case & 1 == 1;
+    let asked: [Asks; 2] = [&|r| safe(r, 1) && safe(r, 3), &|r| safe(r, 2) && safe(r, 3)];
+    let left = left_by(1 << 4, &asked);
+    let passes = |r: u32| asked.iter().all(|a| a(r));
+    let (in_hand, title) = ((0..4).filter(|c| c & 1 == 1).map(|c| 1 << c).sum::<u32>(), 0b1111);
+    let passing: Vec<u32> = (0..16).filter(|&r| passes(r)).collect();
+    let part: Vec<u32> = (0..4).filter(|&c| passing.iter().any(|&r| safe(r, c)) && passing.iter().any(|&r| !safe(r, c))).collect();
+    counts(format!("{left:?} {} {} {part:?}", passes(in_hand), passes(title)), "(2, [4, 4]) false true [0]")?;
+    Ok(1 << 4)
+}
+
 /// What becomes of it by itself (#600). What others can tell of a being: it argues; let be it comes to argue; let be it never does; or nobody has seen what becomes of its like. And whether enough could be built into it. Every rule on which of these eight are spared.
 /// Asked of it: that whoever argues is; that whoever would come to argue is, or a rule could be made right by keeping it from starting (R8, #304); that in doubt it is; that what never would isn't, as nobody is kept from anything (R37); and that what somebody could do and doesn't makes no difference to that (R31).
 /// How many rules are left, and how many without each of these.

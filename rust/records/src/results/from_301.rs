@@ -618,7 +618,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R18, R20, R21, R25, R31, R33],
         lean: &["stop_giving", "take_away", "hand_and_machine", "never_stop"],
         shown: "(`AE.DoingNothing`, any stock and supply); E `ae justify second` (stocks and times outside of up to four rounds, supply by hand, by machine or none, four acts of the owner: 300 cases, three readings)",
-        see: &[26, 155, 157, 174, 180, 187, 188, 237, 243, 286, 341, 342],
+        see: &[26, 155, 157, 174, 180, 187, 188, 237, 243, 286, 341, 342, 601],
         also: "criticisms 2, 5; acts and omissions, withdrawing life support",
         amends: &[341],
         full: "301-350",

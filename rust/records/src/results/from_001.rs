@@ -76,7 +76,7 @@ pub(super) const ROWS: &[Result] = &[
     },
     Result {
         n: 8,
-        says: "Transfers by delivery; title by declaration and voluntary slavery refuted",
+        says: "Transfers by delivery; title by declaration and voluntary slavery refuted. *That a body is never let go isn't put in by hand:* no word may leave somebody without a way to take it back (R33, #196)",
         rests: &[R1, R2, R3, R4, R5, F2],
         rests_in: "R1–R5, F2",
         lean: &["gift"],

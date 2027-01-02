@@ -22173,7 +22173,7 @@ namespace AE.Asked
 
 variable {R : Type}
 
-/-- **Silent on goods**: a condition that reads only the part on bodies holds of a rule whatever its part on goods is. -/
+/-- **Silent on goods**: a condition that reads only the part on bodies holds of a rule whatever its part on goods is. So it lets title pass, and that nobody owns anything as well, and speaks for neither. Being heard (R33) isn't such a condition, since arguing takes goods (F3; #448, #601). -/
 theorem silent_on_goods {B G : Type} (condition : B × G → Prop) (reads : ∀ b g k, condition (b, g) → condition (b, k)) (b : B) (g k : G) : condition (b, g) ↔ condition (b, k) := ⟨reads b g k, reads b k g⟩
 
 /-- Somebody uses a thing, or lets it go. -/
@@ -27717,3 +27717,13 @@ theorem kept_only_who_would {B A : Type} (argues : Option A → B → Prop) (b :
   ⟨fun ⟨_, k⟩ => k.1, fun h => ends.elim fun a n => ⟨a, h, n⟩⟩
 
 end AE.ByItself
+
+/-! ## Pull the plug (#601) -/
+
+namespace AE.Plug
+
+/-- **A bare body isn't enough**: if there is a thing that somebody can't be heard without and that it hasn't in hand, then a rule by which others may take whatever isn't in hand lets them silence somebody without touching it. -/
+theorem a_bare_body_isnt_enough {R T : Type} (in_hand needs : R → T → Prop) (may_take : R → T → Prop) (only_bodies : ∀ r t, may_take r t ↔ ¬ in_hand r t) (f3 : ∃ r t, needs r t ∧ ¬ in_hand r t) : ¬ ∀ r t, may_take r t → ¬ needs r t :=
+  fun heard => f3.elim fun r h => h.elim fun t k => heard r t ((only_bodies r t).2 k.2) k.1
+
+end AE.Plug
