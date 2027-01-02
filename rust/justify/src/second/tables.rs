@@ -14629,7 +14629,7 @@ pub(super) fn the_same_bar() -> Check {
         choices.extend(b.choices);
         premises.extend(b.premises);
     }
-    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 21 17 [\"485\", \"539\"]")?;
+    counts(format!("{turned:?} {} {} {found:?}", choices.len(), premises.len()), "[1, 2, 3, 3, 3, 3, 2, 1] 20 17 [\"485\", \"539\"]")?;
     Ok(cases)
 }
 
@@ -14789,6 +14789,19 @@ pub(super) fn two_critics() -> Check {
     let a_wrong = passing.iter().filter(|&&r| r == 1 << 6).count();
     counts(format!("{left} {without:?} {part:?} {need} {a_wrong}"), "16 [32, 32, 32] [2, 3, 5, 6] 7 1")?;
     Ok(1 << 7)
+}
+
+/// It did nothing (#605). Somebody will die if I do a certain thing. Is what threatens me its own act? Is what I take from it mine? Would I die otherwise? Every rule on which of these eight it is open to me in.
+/// Asked of it: whoever did nothing and has nothing of mine isn't killed for my need; its own act may be met; I don't die for want of what is mine; and nobody is killed where I wouldn't die. How many are left, and how many without each; and what three rivals fail.
+pub(super) fn did_nothing() -> Check {
+    let may = |rule: u32, act: u32, mine: u32, die: u32| rule >> (act | mine << 1 | die << 2) & 1 == 1;
+    let both = [0, 1];
+    let asked: [Asks; 4] = [&|r| !may(r, 0, 0, 1), &|r| both.iter().all(|&m| may(r, 1, m, 1)), &|r| may(r, 0, 1, 1), &|r| both.iter().all(|&a| both.iter().all(|&m| !may(r, a, m, 0)))];
+    let left = left_by(1 << 8, &asked);
+    let rule = |f: &dyn Fn(u32, u32, u32) -> bool| (0..8u32).filter(|c| f(c & 1, c >> 1 & 1, c >> 2)).map(|c| 1 << c).sum::<u32>();
+    let fails = |r: u32| asked.iter().map(|a| u32::from(!a(r))).collect::<Vec<_>>();
+    counts(format!("{left:?} {:?} {:?} {:?}", fails(rule(&|_, _, d| d == 1)), fails(rule(&|a, _, d| a + d == 2)), fails(0)), "(1, [2, 4, 2, 16]) [1, 0, 0, 0] [0, 0, 1, 0] [0, 1, 1, 0]")?;
+    Ok(1 << 8)
 }
 
 /// I might have sold it for more (#604). What may have come, had the wrong been left out, is some set of three sizes of loss; the smallest of them is lost in any case. Every rule on what is owed for each of the seven sets.

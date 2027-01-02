@@ -35,7 +35,7 @@ pub const ALL: &[(&str, Ground)] = &[
     ("157", By(&[154])),
     ("160", By(&[])),
     ("162", By(&[160])),
-    ("163", Own("whoever is in danger may save itself, also from one that did no wrong")),
+    ("163", By(&[605])),
     ("166", By(&[156, 162])),
     ("167", By(&[590])),
     ("168", By(&[597])),

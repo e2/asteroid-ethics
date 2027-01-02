@@ -7,7 +7,7 @@ map for reviewers. Its tables are printed from `rust/records/src/claims.rs` by `
 row covers (`assurance_map_agrees_with_the_ledger`); bounds and prose are reviewed by hand.
 
 **Last full reproduction:** `./reproduce.sh --all` at commit cf869fe (2027-01-01, Lean 4.36.0, rustc
-1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2488 in all) checked with standard axioms only, every
+1.93.1), from a fresh clone, in one run: all the Lean theorems (2428 then; the file now has 2489 in all) checked with standard axioms only, every
 test that isn't marked ignored passed (one is), and all 98 reports identical to their golden files; the proofs and tests of [inquiry](../inquiry/README.md) passed too. It covers the results up to #567. The run used the stricter
 scripts: `axioms.sh` accepts only Lean's three standard axioms, and `reproduce.sh` stops if a report's command fails.
 
@@ -39,7 +39,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 
 ## What each sort of support can't see
 
-498 results have a theorem, 530 have a count over cases, and 427 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
+499 results have a theorem, 531 have a count over cases, and 428 have both. What a single check leaves out stands under *Limits* in the full text of its result; `ae records limits` lists the older ones that don't say.
 
 | Support | What it establishes | Over what | Held against | What it can't see |
 |---|---|---|---|---|
@@ -147,6 +147,7 @@ So "proved" is said of a statement in Lean, and "checked" of cases in Rust. Wher
 | if whatever an act would take from one that can’t be asked it would surely lose as well if left alone, then nothing tells against the act; so it isn’t forbidden, and where it said no, or may end worse off, or something milder does as well, it is (#602) | `nothing_to_say` | `ae justify second`: 256 rules | that what each would bring is known to others; that a no which nobody could see isn’t counted | R19, R25, R33, R37 |
 | if nothing is forbidden that nobody who is there loses by, and a want that came later ends no use, then no room has to be kept open: not while nobody has come, and not once it is in use (#603) | `for_nobody` | `ae justify second`: 16 rules | that somebody who may come some day isn’t somebody who loses now | R19, R23, R33, R35, R37 |
 | if what was there is owed in full, and nobody raises what it is owed by saying that it might have done better, then what is owed is what was surely lost (#604) | `no_word_raises_it` | `ae justify second`: 2187 rules | that what somebody would have chosen has no upper end, and can’t be told by others | R21, R25, R31, #579 |
+| if somebody’s death is answered only by what it did or by its having what is another’s, then whoever did nothing and has nothing of mine isn’t killed, whatever I need (#605) | `nothing_answers` | `ae justify second`: 256 rules | that the danger isn’t its own doing; that my need isn’t counted for the act | R5, R19, R31, R33, R37 |
 | something is somebody already exactly if it has a body of its own and what has to be added brings none of the three abilities that can't be handed on (#544) | – | `ae justify second`: ten kinds, six rules | that others can tell which of the abilities a part brings | R25, R27, R30, F1 |
 | of an owner that lent its home until a set day and the borrower that can't go, whoever took the last step that it could tell goes, a silence counted as a step; else the owner (#545) | – | `ae justify second`: 24 histories, four rules | who told whom, and when, is an input; *since:* its last row is a decision and doesn’t follow (#546); *since:* adopted (#550) | R5, R25, R31, R33 |
 | what both did tells two apart no more than what neither did, so the next question is asked (#547) | `both_is_neither` | `ae justify second`: 12 cases, five rules | that they did the same is an input; the list of rules was made by reading | R25, R31, R37 |

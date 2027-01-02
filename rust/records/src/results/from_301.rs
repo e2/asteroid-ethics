@@ -1274,7 +1274,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R7, R17, R18, R19, R20, R21, R33],
         lean: &["one_goes", "any_two", "kidney_too"],
         shown: "(`AE.BlamelessDanger`); E `ae justify second` (4096 rules on who may be killed, and who may defend whom)",
-        see: &[36, 162, 163, 164, 165, 190, 237],
+        see: &[36, 162, 163, 164, 165, 190, 237, 605],
         also: "criticism 9",
         full: "301-350",
         ..NONE

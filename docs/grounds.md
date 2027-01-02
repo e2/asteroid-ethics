@@ -8,9 +8,9 @@
 |---|---|---|
 | How something is worded, asked or proved | 38 | no |
 | A convention: several answers pass, and people may agree on any | 2 | no |
-| Follows from the premises alone | 217 | only as far as the premises are |
-| Follows, once some other choice is made | 11 | as far as that choice is, and the premises |
-| **A choice of its own** | **20** | **yes** |
+| Follows from the premises alone | 220 | only as far as the premises are |
+| Follows, once some other choice is made | 9 | as far as that choice is, and the premises |
+| **A choice of its own** | **19** | **yes** |
 | *Not counted above:* choices in results that nobody had called decisions | 1 | yes |
 
 **So what has to come down isn't the number of decisions.** It is the two lists that follow: what somebody can refuse without contradicting anything.
@@ -21,7 +21,6 @@
 
 | Decision | What we hold | What somebody holds that refuses it | On it |
 |---|---|---|---|
-| #163 | A danger that has done no wrong may be held, and never killed | whoever is in danger may save itself, also from one that did no wrong | 3 |
 | #535 | A robot that is copied and destroyed has died, and hasn't moved; one that is repaired part by part, reset or carried over goes on | whoever wakes remembering all of it is the same one, and has moved | 3 |
 | #176 | A threat to do what one may not do voids what is handed over for it | a threat is a word, and an attack begins with the act | 2 |
 | #284 | Nobody's body is used against its word, not by one inside it either | whoever lets another into its body, or makes it there, has given it the use of it until it can live elsewhere | 2 |
@@ -50,10 +49,10 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | Premise | On it |
 |---|---|
 | R21, settled until changed | 212 |
-| R5, letting go | 207 |
-| R31, acts, not circumstances | 207 |
+| R5, letting go | 208 |
+| R31, acts, not circumstances | 208 |
 | R19, security | 158 |
-| R37, only what tells against it | 147 |
+| R37, only what tells against it | 148 |
 | R17, acts, not contents | 129 |
 | R27, publicity yields only to security | 102 |
 | R23, arguing finds, it doesn't make | 90 |
@@ -88,7 +87,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #157, A ship's owner may put out whom it likes where that one can live | #154 | – | R5, R7, R17, R19, R21, R23, R27, R31 |
 | #160, A wrong takes no use from its victim, so the least force that restores it is permitted | – | – | R5, R17, R19, R21 |
 | #162, To kill is permitted only against a grave wrong that nothing less stops | #160 | – | R5, R7, R17, R19, R21 |
-| #163, A danger that has done no wrong may be held, and never killed | *a choice of its own* | #163 | R17, R19, R21 |
+| #163, A danger that has done no wrong may be held, and never killed | #605 | – | R5, R17, R19, R21, R31, R37 |
 | #166, A seizure of a body with no end in sight may be met as an attack on a life; a taking of goods may not | #156, #162 | – | R5, R7, R17, R19, R21, R27, R31, R37 |
 | #167, Force takes no kind of loss that counts and that the wrong wouldn't cause | #590 | – | R5, R17, R19, R21, R31, R37 |
 | #168, A doubt whether somebody can argue counts if one that looked so turned out to | #597 | – | R5, R37 |
@@ -110,7 +109,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #187, A guardian may choose whatever risks no lasting loss for nothing | #167, #181 | – | R5, R8, R9, R17, R19, R21, R31, R37 |
 | #188, There are robots, drones and goods, and no fourth kind; what a drone does falls on its guardian | #145, #155 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #189, A guardian's breach costs it the least for which somebody else takes the drone in | #155, #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
-| #190, A guardian may resist just what anybody may; whoever sent a drone is stopped before the drone is harmed | #163, #188 | #163 | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
+| #190, A guardian may resist just what anybody may; whoever sent a drone is stopped before the drone is harmed | #163, #188 | – | R5, R8, R9, R17, R19, R21, R27, R31, R37 |
 | #192, An objection counts the same, whoever raises it | – | – | R23 |
 | #193, To be heard is to have some way to object that nobody may end; so each body is its own | – | – | R23 |
 | #194, What counts against a use is that another use, rightly begun and not let go, would be stopped | – | – | R5, R35, R37 |
@@ -266,7 +265,7 @@ What each is, and what is left without it, is in [a-priori.md](a-priori.md). *On
 | #477, To pay for a wrong is no leave to do it | #6, #176 | #176 | R5, R7, R10, R12, R13, R17, R19, R21, R27, R31 |
 | #478, One threatened into a wrong owes what the one that threatened can't pay | #370 | – | R5, R21, R31 |
 | #479, A loan for a set time ends on its day, and not before | #474 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31 |
-| #480, Whoever is about to kill by its own act may be stopped, by mistake or not | #163, #461 | #163 | R5, R12, R13, R17, R19, R21, R23, R27, R31, R37 |
+| #480, Whoever is about to kill by its own act may be stopped, by mistake or not | #163, #461 | – | R5, R12, R13, R17, R19, R21, R23, R27, R31, R37 |
 | #481, Whoever says that one may do a wrong and pay gives that leave against itself | #184, #365 | – | R5, R21, R31, R37 |
 | #483, Neither of two in one body is cut away to save the other | – | – | R31, R37 |
 | #484, A creditor uses its debtor's thing until the debt is made up, and doesn't sell it | – | – | R5, R21 |

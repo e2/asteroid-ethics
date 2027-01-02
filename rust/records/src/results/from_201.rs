@@ -74,7 +74,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R23, R25, R31, R33, R34, R35, F6],
         lean: &["no_part_alone", "comes_off", "surely_spare", "lasts_iff", "guarding_silences", "looks_alike"],
         shown: "(`AE.Part`, any robots, parts and acts); E `ae justify second` (every rule for a body, a part and a room, and every way to take the part; every claim over four acts)",
-        see: &[155, 156, 168, 193, 200, 202, 205],
+        see: &[155, 156, 168, 193, 200, 202, 205, 605],
         also: "criticisms 1, 3, 7; survival lotteries; levelling down",
         full: "201-250",
         ..NONE

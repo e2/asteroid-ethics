@@ -767,7 +767,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R17, R19, R21, R25, R33, F7],
         lean: &["blameless_only", "price", "one_or_other", "guardian"],
         shown: "(`AE.Blameless`); E `ae justify second` (all 65536 pairs of rules)",
-        see: &[11, 96, 146, 149, 156, 157, 162, 600],
+        see: &[11, 96, 146, 149, 156, 157, 162, 600, 605],
         also: "innocent threats in the ethics of self-defence; criticism 6",
         full: "151-200",
         ..NONE
@@ -909,7 +909,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R17, R18, R19, R20, R21, R25, R31],
         lean: &["must_be_sure", "ruled_out_only_by_clear", "may_is_clear", "defended_iff", "sooner", "in_the_end"],
         shown: "(`AE.Aside`, any options, bystanders and ways); E `ae justify second` (three options, two ways, every loss the attack may bring; `defended_iff`)",
-        see: &[26, 96, 115, 124, 156, 163, 167, 168, 171],
+        see: &[26, 96, 115, 124, 156, 163, 167, 168, 171, 605],
         also: "innocent shields (Rothbard, Block), collateral damage, the shot-down airliner; criticism 6",
         full: "151-200",
         ..NONE
@@ -947,7 +947,7 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R15, R17, R18, R19, R20, R21, R25, R31, R33],
         lean: &["hold_clash", "clear_clash", "own_clash", "is_lethal", "is_blameless", "is_holding", "bounds", "none_idle", "harm_to_blameless", "cause_matters"],
         shown: "(`AE.Together`); E `ae justify second` (nine rules, all 576 cases, as written and repaired)",
-        see: &[117, 146, 149, 150, 156, 160, 162, 163, 167, 169, 171, 174],
+        see: &[117, 146, 149, 150, 156, 160, 162, 163, 167, 169, 171, 174, 605],
         also: "open question 012; criticisms 6, 8",
         full: "151-200",
         ..NONE
@@ -1116,8 +1116,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R21, R25, R31, R33],
         lean: &["fault_clash", "as_anyone", "rescue_clash", "out_or_for_good", "out_keeps", "deadlock", "order_only"],
         shown: "(`AE.Guarded`); E `ae justify second` (all 1584 cases, as written and repaired)",
-        see: &[36, 155, 156, 163, 171, 177, 179, 180, 182, 185, 187, 188, 189],
-        see_in: "#36, #155, #156, #163, #171, #177, #179, #180, #182, #185, #187–#189; criticism 8; taking children into care",
+        see: &[36, 155, 156, 163, 171, 177, 179, 180, 182, 185, 187, 188, 189, 605],
+        see_in: "#36, #155, #156, #163, #171, #177, #179, #180, #182, #185, #187–#189; criticism 8; taking children into care; #605",
         full: "151-200",
         ..NONE
     },
@@ -1198,8 +1198,8 @@ pub(super) const ROWS: &[Result] = &[
         rests: &[R5, R15, R17, R18, R19, R20, R21, R23, R25, R31, R33, R34, R35, R36, F1, F4, F6],
         lean: &["defence_clash", "heard_open", "defence_open", "late_unheard", "no_choice", "from_the_start", "meanwhile_clash", "meanwhile_open"],
         shown: "(`AE.Road`, any robots, things and conduct); E `ae justify second` (all 1260 cases, as written and repaired)",
-        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599],
-        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595",
+        see: &[113, 160, 167, 169, 177, 181, 182, 185, 187, 188, 191, 192, 193, 194, 195, 595, 599, 605],
+        see_in: "criticism 6; R7, R29; #113, #160, #167, #169, #177, #181, #182, #185, #187, #188, #191–#195; #599; #595; #605",
         amends: &[194],
         full: "151-200",
         ..NONE

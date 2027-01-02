@@ -27758,3 +27758,13 @@ theorem no_word_raises_it {C : Type} (owed : List C → Nat) (one_more : ∀ c l
   | c :: l => Nat.le_trans (one_more c l) (no_word_raises_it owed one_more l)
 
 end AE.MightHave
+
+/-! ## It did nothing (#605) -/
+
+namespace AE.DidNothing
+
+/-- **Nothing answers**: if somebody may be killed only for what it did, or for having what is another's, then whoever did nothing and has nothing of another's may not be, whoever needs it. -/
+theorem nothing_answers {R : Type} (may_kill : R → Prop) (did has_mine : R → Prop) (answered : ∀ r, may_kill r → did r ∨ has_mine r) (r : R) (nothing : ¬ did r) (not_mine : ¬ has_mine r) : ¬ may_kill r :=
+  fun k => (answered r k).elim nothing not_mine
+
+end AE.DidNothing
