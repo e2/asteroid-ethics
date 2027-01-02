@@ -475,6 +475,7 @@ results proved in Lean, written a second time and tested over small cases
   counted twice, and half a ground                 #609        holds in all 16 cases
   what a wrong leaves behind                       #610        holds in all 64 cases
   the last of the list                             #611        holds in all 1024 cases
+  heard, and not understood                        #612        holds in all 37123 cases
 
 not checked here: #122, whose events with co-owners, loans and agents only Lean runs; #126 on common ownership, which
 would only repeat its definition; #128, which speaks of every length at once (#125's check covers its cases)

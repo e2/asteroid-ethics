@@ -27833,3 +27833,49 @@ theorem an_attacker_says_no {R Rule Act : Type} (agrees : R → Rule → Prop) (
   Classical.byContradiction fun n => (only_by_consent r a n).elim fun u h => says_no u h.1
 
 end AE.LastOfList
+
+/-! ## Heard, and not understood (#612) -/
+
+namespace AE.NotUnderstood
+
+/-- **Told means told in clear.** As `AE.NotAsking.said_or_shown`, with one thing more that others can tell: `clear`, that it was said in words or signs which the hearer knows. If whoever was told in clear and listened knew, and nobody is taken to have known what was neither said in clear nor shown, one rule is left. -/
+theorem told_in_clear (knew : (said clear heard saw shown : Bool) → Bool) (looks_alike : ∀ said clear heard heard' saw saw' shown, knew said clear heard saw shown = knew said clear heard' saw' shown)
+    (listened : ∀ saw shown, knew true true true saw shown = true) (seen : ∀ said clear heard, knew said clear heard true true = true)
+    (else_not : ∀ said clear heard, (said && clear) = false → knew said clear heard false false = false) (said clear heard saw shown : Bool) :
+    knew said clear heard saw shown = (said && clear || shown) := by
+  cases shown
+  · cases e : said && clear
+    · exact (looks_alike said clear heard heard saw false false).trans (else_not said clear heard e)
+    · obtain ⟨rfl, rfl⟩ : said = true ∧ clear = true := by simpa using e
+      exact (looks_alike true true heard true saw saw false).trans (listened saw false)
+  · simpa using (looks_alike said clear heard heard saw true true).trans (seen said clear heard)
+
+/-- What can be told of a stranger: armed, asked, asked in clear, stood down, and whether less would do. -/
+abbrev Rule := (armed asked clear stood lesser : Bool) → Bool
+
+/-- Whoever would stand down if it understood is never struck: it does so once it is asked in clear, and until then it looks like one that wouldn't. -/
+def Spares (f : Rule) : Prop := ∀ armed asked clear lesser, f armed asked clear (asked && clear) lesser = false
+
+/-- **One rule is left**: #146, with the request understood for all others can tell. -/
+theorem only_once_clear (f : Rule) (spares : Spares f) (stood_down : ∀ a q c l, f a q c true l = false) (guards : f true true true false false = true)
+    (unarmed : ∀ q c s l, f false q c s l = false) (least : ∀ a q c s, f a q c s true = false) (armed asked clear stood lesser : Bool) :
+    f armed asked clear stood lesser = (armed && asked && clear && !stood && !lesser) := by
+  cases armed
+  · simp [unarmed]
+  · cases lesser
+    · cases stood
+      · cases e : asked && clear
+        · have h := spares true asked clear false
+          rw [e] at h
+          simpa [e] using h
+        · obtain ⟨rfl, rfl⟩ : asked = true ∧ clear = true := by simpa using e
+          simpa using guards
+      · simp [stood_down]
+    · simp [least]
+
+/-- **The conditions can be met together**: the rule that is left meets all five. -/
+theorem can_be_met : ∃ f : Rule, Spares f ∧ (∀ a q c l, f a q c true l = false) ∧ f true true true false false = true ∧
+    (∀ q c s l, f false q c s l = false) ∧ ∀ a q c s, f a q c s true = false :=
+  ⟨fun a q c s l => a && q && c && !s && !l, by intro a q c l; cases a <;> cases q <;> cases c <;> cases l <;> rfl, by simp, rfl, by simp, by simp⟩
+
+end AE.NotUnderstood

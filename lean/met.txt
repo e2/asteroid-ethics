@@ -113,6 +113,7 @@ says AE.Move.Moves: -
 says AE.Mover.OnDoer: AE.Mover.gives_itself
 says AE.Need.Blind: -
 says AE.NoWay.Way: -
+says AE.NotUnderstood.Spares: AE.NotUnderstood.can_be_met
 says AE.Openness: AE.r4_conditions
 says AE.Over.Safe: AE.Over.word_safe
 says AE.Pause.Agree: AE.Limit.always_doubt
